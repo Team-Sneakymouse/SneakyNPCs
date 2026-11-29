@@ -17,7 +17,6 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.util.UUID
 import java.util.concurrent.CompletableFuture
-import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentMap
 
 class PlayerData(
@@ -204,7 +203,8 @@ internal fun loadPlayerDataFromConfig(
 }
 
 class PersistenceManager(val plugin: SneakyNPCs): Listener {
-    val dataCache: ConcurrentMap<UUID, PlayerData> = ConcurrentHashMap()
+    private val cache = PlayerDataCache(::loadPlayerData)
+    val dataCache: ConcurrentMap<UUID, PlayerData> get() = cache.loaded
     val saveTask: BukkitTask;
 
     init {
@@ -223,6 +223,7 @@ class PersistenceManager(val plugin: SneakyNPCs): Listener {
 
             // evict players who haven't been online since the last check from cache if it's clean
             for ((uuid, data) in dataCache.entries.toList()) {
+                if (Bukkit.getPlayer(uuid) != null) continue
                 val offlinePlayer = Bukkit.getOfflinePlayer(uuid)
 
                 if (data.isDirty) continue // data either got dirty again just now or there is a saving problem. do nothing for now.
@@ -255,66 +256,56 @@ class PersistenceManager(val plugin: SneakyNPCs): Listener {
         }
     }
 
-    val loadingCache = ConcurrentHashMap<UUID, CompletableFuture<PlayerData>>()
-    fun getPlayerData(uuid: UUID): CompletableFuture<PlayerData> {
-        dataCache[uuid]?.let {
-            plugin.logger.warning("Cache hit for player data $uuid")
-            return CompletableFuture.completedFuture(it)
+    /** Completes with the instance held in [dataCache], loading it from disk first if needed. */
+    fun getPlayerData(uuid: UUID): CompletableFuture<PlayerData> = cache.get(uuid)
+
+    // Runs off the main thread
+    private fun loadPlayerData(uuid: UUID): PlayerData {
+        val playerFile = plugin.dataFolder.resolve("players").resolve("$uuid.yaml")
+
+        if (!playerFile.exists()) {
+            plugin.logger.fine("Creating new player data for $uuid")
+            return PlayerData(
+                uuid = uuid,
+                completedQuests = mutableSetOf(),
+                reputation = mutableMapOf(),
+                npcWallets = mutableMapOf(),
+                shopItemStocks = mutableMapOf(),
+            )
         }
 
-        loadingCache.computeIfAbsent(uuid) {
-            val future = CompletableFuture.supplyAsync {
-                val playerFile = plugin.dataFolder.resolve("players").resolve("$uuid.yaml")
-
-                if (!playerFile.exists()) {
-                    plugin.logger.fine("Creating new player data for $uuid")
-                    return@supplyAsync PlayerData(
-                        uuid = uuid,
-                        completedQuests = mutableSetOf(),
-                        reputation = mutableMapOf(),
-                        npcWallets = mutableMapOf(),
-                        shopItemStocks = mutableMapOf(),
-                    ).also { dataCache[uuid] = it }
-                }
-
-                plugin.logger.fine("Loading player data for $uuid")
-                val config = YamlConfiguration()
-                try {
-                    playerFile.reader().use { reader -> config.load(reader) }
-                } catch (e: Exception) {
-                    when (e) {
-                        is IOException, is InvalidConfigurationException -> {
-                            plugin.logger.severe("CORRUPT DATA for $uuid (${e.message})! Backing up and creating new data.")
-                            Bukkit.getPlayer(uuid)?.sendMessage(plugin.prefix.append(
-                                Component.text("Failed to load player data. Please tell Dani so we can check what can be recovered!", NamedTextColor.RED)
-                            ))
-                            try {
-                                val backupFile = plugin.dataFolder.resolve("players")
-                                    .resolve("$uuid.corrupt-${System.currentTimeMillis()}.yaml")
-                                moveFile(playerFile, backupFile)
-                            } catch (backupException: IOException) {
-                                plugin.logger.severe("Failed to backup corrupt file for $uuid: ${backupException.message}")
-                                plugin.logger.warning(playerFile.readText())
-                            }
-                        }
-
-                        else -> throw e
+        plugin.logger.fine("Loading player data for $uuid")
+        val config = YamlConfiguration()
+        try {
+            playerFile.reader().use { reader -> config.load(reader) }
+        } catch (e: Exception) {
+            when (e) {
+                is IOException, is InvalidConfigurationException -> {
+                    plugin.logger.severe("CORRUPT DATA for $uuid (${e.message})! Backing up and creating new data.")
+                    Bukkit.getPlayer(uuid)?.sendMessage(plugin.prefix.append(
+                        Component.text("Failed to load player data. Please tell Dani so we can check what can be recovered!", NamedTextColor.RED)
+                    ))
+                    try {
+                        val backupFile = plugin.dataFolder.resolve("players")
+                            .resolve("$uuid.corrupt-${System.currentTimeMillis()}.yaml")
+                        moveFile(playerFile, backupFile)
+                    } catch (backupException: IOException) {
+                        plugin.logger.severe("Failed to backup corrupt file for $uuid: ${backupException.message}")
+                        plugin.logger.warning(playerFile.readText())
                     }
                 }
 
-                val playerData = loadPlayerDataFromConfig(uuid, config, plugin.npcs.keys)
-                plugin.logger.fine(
-                    "Loaded player data for $uuid: ${playerData.getCompletedQuests(null).size} completed quests, " +
-                        "${playerData.getReputationEntries().size} reputation entries, ${playerData.getNpcWalletCount()} npc wallets, " +
-                        "${playerData.getShopItemStockCount()} shop item stocks"
-                )
-                return@supplyAsync playerData.also { dataCache[uuid] = it }
+                else -> throw e
             }
-            future.whenComplete { _, _ -> loadingCache.remove(uuid, future) }
-            future
         }
 
-        return loadingCache[uuid]!!
+        val playerData = loadPlayerDataFromConfig(uuid, config, plugin.npcs.keys)
+        plugin.logger.fine(
+            "Loaded player data for $uuid: ${playerData.getCompletedQuests(null).size} completed quests, " +
+                "${playerData.getReputationEntries().size} reputation entries, ${playerData.getNpcWalletCount()} npc wallets, " +
+                "${playerData.getShopItemStockCount()} shop item stocks"
+        )
+        return playerData
     }
 
     private fun savePlayerData(data: PlayerData) {

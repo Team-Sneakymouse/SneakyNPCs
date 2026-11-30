@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPC Dialogue Editor</title>
+<style>
+:root {
+  --bg: #0d1712; --panel: #13221a; --panel2: #1a2e23; --line: #2c4535; --text: #ece4cf; --muted: #9fb59a;
+  --brass: #e2b24e; --brass-dark: #80561e; --red: #c4503c; --green: #5fd35f; --blue: #6fb7e8; --warn: #f0a24a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.4 "Segoe UI", system-ui, sans-serif; }
+button, select, input, textarea { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; }
+button { padding: 4px 10px; cursor: pointer; }
+button:hover { border-color: var(--brass); }
+button.primary { background: var(--brass-dark); border-color: var(--brass); }
+button.danger:hover { border-color: var(--red); color: #ffb3a6; }
+button.small { padding: 1px 6px; font-size: 12px; }
+input, select, textarea { padding: 3px 6px; }
+input[type=number] { width: 70px; }
+textarea { width: 100%; resize: vertical; min-height: 80px; }
+label { color: var(--muted); font-size: 12px; }
+header { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+header h1 { font-size: 15px; margin: 0 10px 0 0; color: var(--brass); letter-spacing: .5px; }
+header .spacer { flex: 1; }
+#status { color: var(--muted); font-size: 12px; }
+#status.dirty { color: var(--warn); }
+main { display: grid; grid-template-columns: 1fr 380px 420px; height: calc(100% - 46px); }
+#graph { position: relative; overflow: hidden; background:
+  radial-gradient(circle, #1c3125 1px, transparent 1px) 0 0 / 24px 24px, var(--bg); cursor: grab; }
+#graph.panning { cursor: grabbing; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#edges { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.node { position: absolute; width: 290px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 14px #0008; user-select: none; }
+.node.sel { border-color: var(--brass); box-shadow: 0 0 0 2px #e2b24e55, 0 4px 14px #0008; }
+.node.unreachable { opacity: .65; border-style: dashed; }
+.node .head { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--panel2); border-radius: 8px 8px 0 0; cursor: move; border-bottom: 1px solid var(--line); }
+.node .head .id { font-weight: 600; color: var(--brass); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { font-size: 10px; padding: 0 5px; border-radius: 8px; border: 1px solid; white-space: nowrap; }
+.badge.entry { color: var(--green); border-color: var(--green); }
+.badge.once { color: var(--blue); border-color: var(--blue); }
+.badge.warn { color: var(--warn); border-color: var(--warn); }
+.badge.gift { color: var(--brass); border-color: var(--brass); }
+.node .body { padding: 6px 8px; color: #d9d2bd; font-size: 12px; max-height: 70px; overflow: hidden; white-space: pre-wrap; }
+.node .opts { border-top: 1px solid var(--line); }
+.node .opt { position: relative; display: flex; gap: 6px; align-items: center; padding: 4px 22px 4px 8px; font-size: 12px; border-bottom: 1px solid #ffffff08; }
+.node .opt .n { color: var(--brass); font-weight: 600; }
+.node .opt .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.node .opt.hidden3 { opacity: .45; }
+.port { position: absolute; right: -7px; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; background: var(--brass); border: 2px solid var(--panel); cursor: crosshair; }
+.port.end { background: var(--red); }
+.port.hub { background: var(--blue); }
+.node .add { padding: 4px 8px; font-size: 11px; color: var(--muted); cursor: pointer; }
+.node .add:hover { color: var(--brass); }
+.endtag { position: absolute; font-size: 10px; padding: 1px 6px; border-radius: 8px; pointer-events: none; }
+.endtag.end { background: #4a1d17; color: #ffb3a6; }
+.endtag.hub { background: #17334a; color: #b5dcf7; }
+aside { overflow-y: auto; border-left: 1px solid var(--line); background: var(--panel); }
+#inspector { padding: 10px 12px 40px; }
+h2 { font-size: 13px; margin: 14px 0 6px; color: var(--brass); text-transform: uppercase; letter-spacing: .8px; display: flex; align-items: center; gap: 8px; }
+h2:first-child { margin-top: 0; }
+h2 .grow { flex: 1; }
+.row { display: flex; gap: 6px; align-items: center; margin: 4px 0; flex-wrap: wrap; }
+.row > label { min-width: 64px; }
+.row input[type=text], .row select.grow { flex: 1; min-width: 80px; }
+.card { background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; padding: 8px; margin: 8px 0; }
+.card.opt-hidden { opacity: .6; }
+.card .cardhead { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+.card .cardhead .n { width: 20px; height: 20px; border-radius: 50%; background: var(--brass); color: #3c280c; font-weight: 700; display: grid; place-items: center; font-size: 12px; }
+.mini { border-left: 2px solid var(--line); padding-left: 8px; margin: 6px 0 2px; }
+.mini .row { margin: 3px 0; }
+.mini .title { font-size: 11px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.hint { color: var(--muted); font-size: 11px; }
+.warnline { color: var(--warn); font-size: 12px; margin: 3px 0; }
+.infoline { color: var(--muted); font-size: 12px; margin: 3px 0; }
+#preview { padding: 10px 12px 40px; }
+#screen { width: 100%; image-rendering: auto; border-radius: 6px; cursor: pointer; display: block; background: #000; }
+details { margin: 4px 0; }
+summary { cursor: pointer; color: var(--muted); }
+.kbd { font-family: ui-monospace, Consolas, monospace; font-size: 11px; background: #0006; padding: 0 4px; border-radius: 3px; }
+#problems { margin-top: 8px; }
+#empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); text-align: center; pointer-events: none; }
+@media (max-width: 1200px) { main { grid-template-columns: 1fr 360px; } #previewAside { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); } main { height: auto; } #graph { height: 70vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>💬 NPC Dialogue Editor</h1>
+  <button id="openDir" class="primary" title="Pick src/main/resources/dialogue in your SneakyNPCs checkout (Chrome / Edge)">Open dialogue folder</button>
+  <select id="fileSel" title="Dialogue file"></select>
+  <button id="newFile">New dialogue</button>
+  <button id="saveBtn" title="Ctrl+S">Save</button>
+  <span class="spacer"></span>
+  <button id="addNode">+ Node</button>
+  <button id="layoutBtn" title="Arrange the tree left to right">Auto layout</button>
+  <button id="fitBtn">Fit</button>
+  <button id="undoBtn" title="Ctrl+Z">Undo</button>
+  <button id="importBtn">Import</button>
+  <button id="exportBtn">Download</button>
+  <input type="file" id="importFile" accept=".json" hidden>
+  <span id="status">No file open</span>
+</header>
+<main>
+  <section id="graph">
+    <div id="world"><svg id="edges" width="1" height="1"></svg></div>
+    <div id="empty"><div>Open the dialogue folder (<span class="kbd">SneakyNPCs/src/main/resources/dialogue</span>)<br>or start a new dialogue.</div></div>
+  </section>
+  <aside><div id="inspector"></div></aside>
+  <aside id="previewAside"><div id="preview">
+    <h2>In-game preview <span class="grow"></span><span class="hint" id="pvMode"></span></h2>
+    <canvas id="screen" width="704" height="912"></canvas>
+    <div class="row" style="margin-top:8px">
+      <button id="playBtn" class="primary" title="Type out this node with its voice">▶ Play node</button>
+      <button id="testBtn" title="Walk the whole conversation as a character would, from the entry">Playtest</button>
+      <button id="resetMem" title="Forget the playtest character's flags and once-only answers">Reset memory</button>
+    </div>
+    <div class="row"><label>Player name</label><input type="text" id="pvName" value="Rawb" style="width:110px"><label style="min-width:0">Rep</label><input type="number" id="pvRep" value="0" style="width:60px"></div>
+    <div class="row"><label><input type="checkbox" id="pvTags" checked> tags &amp; permissions pass</label> <label><input type="checkbox" id="pvSound" checked> blips</label></div>
+    <div id="pvLog" class="hint"></div>
+    <details><summary>How the preview matches the game</summary>
+      <p class="hint">It uses the real talk screen art, portraits and font widths that <span class="kbd">tools/npc3_art.py</span> writes to <span class="kbd">npc3-assets.js</span>, and wraps text, pages, pauses and picks answers the same way the plugin does (20 ticks a second; a blip every few letters; pauses after <span class="kbd">. ! ?</span> and <span class="kbd">, ; :</span>). Blips are synthesised stand-ins for the Minecraft sound. Click the preview to skip, continue or pick an answer.</p>
+    </details>
+    <div id="problems"></div>
+  </div></aside>
+</main>
+<script src="npc3-assets.js"></script>
+<script>
+"use strict";
+const A = window.NPC3;
+const S = A.S, L = A.layout;
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "style") el.style.cssText = v;
+    else if (v === true) el.setAttribute(k, "");
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+  return el;
+};
+
+// ------------------------------------------------------------------ state
+let dirHandle = null;
+const files = {};          // file name -> {handle, doc, dirty}
+let current = null;        // file name
+let doc = null;            // the open dialogue (the JSON the plugin reads)
+let selected = null;       // node id
+const history = [];
+let view = { x: 40, y: 40, z: 0.8 };
+
+const SOUNDS = ["bit", "pling", "banjo", "harp", "bell", "chime", "flute", "guitar", "xylophone", "iron_xylophone", "cow_bell", "didgeridoo", "bass", "basedrum", "snare", "hat"];
+const COND_TYPES = { flag: "has flag", noflag: "doesn't have flag", rep: "reputation", permission: "permission", tag: "character tag", chance: "chance" };
+const ACT_TYPES = { item: "give item", rep: "reputation +/-", flag: "set flag", unflag: "clear flag", command: "run command", sound: "play sound" };
+const END = "", HUB = "@hub";
+
+function blank(npc) {
+  return {
+    npc, label: "Talk", hint: "Have a word", speed: 1,
+    voice: { sound: "minecraft:block.note_block.bit", pitch: 1.2, variance: 0.15, volume: 0.5, every: 2 },
+    entries: [{ node: "greet" }],
+    nodes: { greet: { text: "Hello there!", options: [{ id: rid("greet"), text: "Hello!" }, { id: rid("greet"), text: "Goodbye." }], editor: { x: 40, y: 60 } } },
+  };
+}
+function rid(node) { return `${node}_${Math.random().toString(36).slice(2, 6)}`; }
+function fileName(npc) { return `${npc.toLowerCase()}.json`; }
+
+function snapshot() { history.push(JSON.stringify(doc)); if (history.length > 200) history.shift(); }
+let typingTimer = 0;
+function changed(opts = {}) {
+  if (!doc) return;
+  files[current].dirty = true;
+  if (!opts.noGraph) renderGraph();
+  if (!opts.noInspector) renderInspector();
+  renderStatus();
+  refreshPreview();
+}
+function edit(fn, opts = {}) { snapshot(); fn(); changed(opts); }
+// text fields: one undo step per burst of typing
+function editTyping(fn) {
+  if (!typingTimer) snapshot();
+  clearTimeout(typingTimer);
+  typingTimer = setTimeout(() => typingTimer = 0, 800);
+  fn();
+  changed({ noInspector: true });
+}
+
+// ------------------------------------------------------------------ files
+async function openDir() {
+  if (!window.showDirectoryPicker) return alert("This browser can't open folders. Use Chrome or Edge, or Import / Download single files.");
+  try { dirHandle = await window.showDirectoryPicker({ mode: "readwrite", id: "sneakynpcs-dialogue" }); } catch { return; }
+  for (const k of Object.keys(files)) delete files[k];
+  for await (const [name, handle] of dirHandle.entries()) {
+    if (handle.kind !== "file" || !name.endsWith(".json")) continue;
+    try { files[name] = { handle, doc: JSON.parse(await (await handle.getFile()).text()), dirty: false }; }
+    catch (e) { alert(`${name} isn't valid JSON: ${e.message}`); }
+  }
+  const names = Object.keys(files).sort();
+  renderFileSel();
+  if (names.length) load(names[0]); else { current = null; doc = null; renderAll(); }
+}
+function renderFileSel() {
+  const sel = $("#fileSel");
+  sel.replaceChildren(...Object.keys(files).sort().map(n => h("option", { value: n, selected: n === current }, (files[n].dirty ? "● " : "") + n)));
+}
+function load(name) {
+  current = name; doc = files[name].doc; history.length = 0;
+  selected = doc.entries?.[0]?.node || Object.keys(doc.nodes || {})[0] || null;
+  if (!doc.nodes) doc.nodes = {};
+  let i = 0;
+  for (const n of Object.values(doc.nodes)) { if (!n.editor) n.editor = { x: 40 + (i % 4) * 380, y: 60 + Math.floor(i / 4) * 260 }; i++; }
+  renderAll(); fit();
+}
+function serialise(d) {
+  const clean = o => JSON.parse(JSON.stringify(o, (k, v) => {
+    if ((k === "if" || k === "do") && Array.isArray(v) && !v.length) return undefined;
+    if ((k === "once" || k === "not") && v === false) return undefined;
+    if (k === "next" && v === "") return undefined;
+    return v;
+  }));
+  const out = { npc: d.npc, label: d.label, hint: d.hint, voice: d.voice, speed: d.speed, entries: d.entries, nodes: d.nodes };
+  if (d.editor) out.editor = d.editor;
+  return JSON.stringify(clean(out), null, 2) + "\n";
+}
+async function save() {
+  if (!doc) return;
+  const f = files[current];
+  if (!f.handle && dirHandle) f.handle = await dirHandle.getFileHandle(current, { create: true });
+  if (!f.handle) return download();
+  try {
+    const w = await f.handle.createWritable();
+    await w.write(serialise(doc)); await w.close();
+    f.dirty = false; renderStatus(); renderFileSel();
+  } catch (e) { alert("Couldn't save: " + e.message); }
+}
+function download() {
+  if (!doc) return;
+  const a = h("a", { href: URL.createObjectURL(new Blob([serialise(doc)], { type: "application/json" })), download: current || "dialogue.json" });
+  a.click(); URL.revokeObjectURL(a.href);
+  files[current].dirty = false; renderStatus(); renderFileSel();
+}
+function newFile() {
+  const known = Object.keys(A.npcs).sort();
+  const npc = prompt(`NPC id (as in npc/<id>.yml), e.g.\n${known.join(", ")}`);
+  if (!npc) return;
+  const name = fileName(npc.trim());
+  if (files[name] && !confirm(`${name} is already open. Replace it with a new one?`)) return;
+  files[name] = { handle: null, doc: blank(npc.trim()), dirty: true };
+  renderFileSel(); load(name);
+}
+
+// ------------------------------------------------------------------ graph
+const graph = $("#graph"), world = $("#world"), edges = $("#edges");
+function applyView() { world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`; }
+function reachable() {
+  const seen = new Set(), stack = (doc.entries || []).map(e => e.node);
+  while (stack.length) {
+    const id = stack.pop();
+    if (seen.has(id) || !doc.nodes[id]) continue;
+    seen.add(id);
+    for (const o of doc.nodes[id].options || []) if (o.next && o.next !== HUB) stack.push(o.next);
+  }
+  return seen;
+}
+function hasGift(list) { return (list || []).some(a => a.type === "item" || a.type === "command"); }
+function renderGraph() {
+  $("#empty").style.display = doc ? "none" : "grid";
+  world.querySelectorAll(".node,.endtag").forEach(n => n.remove());
+  edges.replaceChildren();
+  if (!doc) return;
+  const reach = reachable();
+  const entryIds = new Set((doc.entries || []).map(e => e.node));
+  for (const [id, n] of Object.entries(doc.nodes)) {
+    const opts = n.options || [];
+    const el = h("div", { class: `node${id === selected ? " sel" : ""}${reach.has(id) ? "" : " unreachable"}`, "data-id": id, style: `left:${n.editor.x}px;top:${n.editor.y}px` },
+      h("div", { class: "head" },
+        h("span", { class: "id" }, id),
+        entryIds.has(id) && h("span", { class: "badge entry" }, `entry ${[...doc.entries].findIndex(e => e.node === id) + 1}`),
+        n.once && h("span", { class: "badge once" }, "once"),
+        hasGift(n.do) && h("span", { class: "badge gift" }, "gives"),
+        opts.length > 3 && h("span", { class: "badge warn" }, `${opts.length} options`),
+        !reach.has(id) && h("span", { class: "badge warn" }, "unreachable")),
+      h("div", { class: "body" }, n.text || "(no text)"),
+      h("div", { class: "opts" },
+        opts.map((o, i) => h("div", { class: `opt${i >= 3 ? " hidden3" : ""}`, "data-opt": i },
+          h("span", { class: "n" }, i + 1),
+          h("span", { class: "t", title: o.text }, o.text || "(empty)"),
+          o.once && h("span", { class: "badge once" }, "once"),
+          hasGift(o.do) && h("span", { class: "badge gift" }, "gives"),
+          (o.if || []).length > 0 && h("span", { class: "badge warn", title: "only shown when its conditions pass" }, "if"),
+          h("span", { class: `port${!o.next ? " end" : o.next === HUB ? " hub" : ""}`, "data-port": i, title: "Drag to a node to link; drop on empty space for a new node" }))),
+        h("div", { class: "add", onclick: e => { e.stopPropagation(); addOption(id); } }, "+ add answer")));
+    world.append(el);
+  }
+  requestAnimationFrame(drawEdges);
+}
+function portPos(el) {
+  const r = el.getBoundingClientRect(), w = world.getBoundingClientRect();
+  return { x: (r.left + r.width / 2 - w.left) / view.z, y: (r.top + r.height / 2 - w.top) / view.z };
+}
+function curve(a, b, colour, dashed) {
+  const dx = Math.max(60, Math.abs(b.x - a.x) * 0.5);
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  p.setAttribute("d", `M${a.x},${a.y} C${a.x + dx},${a.y} ${b.x - dx},${b.y} ${b.x},${b.y}`);
+  p.setAttribute("fill", "none"); p.setAttribute("stroke", colour); p.setAttribute("stroke-width", "2.2");
+  if (dashed) p.setAttribute("stroke-dasharray", "6 5");
+  edges.append(p);
+  const arrow = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  arrow.setAttribute("d", `M${b.x - 9},${b.y - 5} L${b.x},${b.y} L${b.x - 9},${b.y + 5}`);
+  arrow.setAttribute("fill", "none"); arrow.setAttribute("stroke", colour); arrow.setAttribute("stroke-width", "2.2");
+  edges.append(arrow);
+  return p;
+}
+function drawEdges() {
+  edges.replaceChildren();
+  world.querySelectorAll(".endtag").forEach(n => n.remove());
+  if (!doc) return;
+  for (const [id, n] of Object.entries(doc.nodes)) {
+    (n.options || []).forEach((o, i) => {
+      const port = world.querySelector(`.node[data-id="${CSS.escape(id)}"] [data-port="${i}"]`);
+      if (!port) return;
+      const a = portPos(port);
+      if (!o.next || o.next === HUB) {
+        const tag = h("span", { class: `endtag ${o.next ? "hub" : "end"}`, style: `left:${a.x + 12}px;top:${a.y - 8}px` }, o.next ? "back to hub" : "end");
+        world.append(tag);
+        return;
+      }
+      const target = doc.nodes[o.next];
+      if (!target) {
+        world.append(h("span", { class: "endtag end", style: `left:${a.x + 12}px;top:${a.y - 8}px` }, `missing: ${o.next}`));
+        return;
+      }
+      const b = { x: target.editor.x - 2, y: target.editor.y + 16 };
+      curve(a, b, i >= 3 ? "#6b6250" : (o.once ? "#6fb7e8" : "#e2b24e"), (o.if || []).length > 0);
+    });
+  }
+}
+// interaction: pan, zoom, drag nodes, drag links
+let drag = null;
+graph.addEventListener("mousedown", e => {
+  if (e.button !== 0) return;
+  const port = e.target.closest(".port");
+  const nodeEl = e.target.closest(".node");
+  if (port && nodeEl) {
+    drag = { kind: "link", from: nodeEl.dataset.id, opt: +port.dataset.port, start: portPos(port) };
+    e.preventDefault(); return;
+  }
+  if (nodeEl) {
+    select(nodeEl.dataset.id);
+    if (e.target.closest(".head")) {
+      const n = doc.nodes[nodeEl.dataset.id];
+      snapshot();
+      drag = { kind: "node", id: nodeEl.dataset.id, ox: n.editor.x, oy: n.editor.y, mx: e.clientX, my: e.clientY, moved: false };
+    }
+    return;
+  }
+  drag = { kind: "pan", ox: view.x, oy: view.y, mx: e.clientX, my: e.clientY };
+  graph.classList.add("panning");
+});
+window.addEventListener("mousemove", e => {
+  if (!drag) return;
+  if (drag.kind === "pan") { view.x = drag.ox + e.clientX - drag.mx; view.y = drag.oy + e.clientY - drag.my; applyView(); }
+  else if (drag.kind === "node") {
+    const n = doc.nodes[drag.id];
+    n.editor.x = Math.round(drag.ox + (e.clientX - drag.mx) / view.z);
+    n.editor.y = Math.round(drag.oy + (e.clientY - drag.my) / view.z);
+    drag.moved = true;
+    const el = world.querySelector(`.node[data-id="${CSS.escape(drag.id)}"]`);
+    el.style.left = n.editor.x + "px"; el.style.top = n.editor.y + "px";
+    drawEdges();
+  } else if (drag.kind === "link") {
+    drawEdges();
+    const w = world.getBoundingClientRect();
+    curve(drag.start, { x: (e.clientX - w.left) / view.z, y: (e.clientY - w.top) / view.z }, "#f6e7b0", true);
+  }
+});
+window.addEventListener("mouseup", e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  graph.classList.remove("panning");
+  if (d.kind === "node") { if (d.moved) { files[current].dirty = true; renderStatus(); } else history.pop(); }
+  if (d.kind === "link") {
+    const target = document.elementFromPoint(e.clientX, e.clientY)?.closest(".node");
+    const w = world.getBoundingClientRect();
+    if (target && target.dataset.id !== undefined) {
+      edit(() => doc.nodes[d.from].options[d.opt].next = target.dataset.id);
+    } else if (e.target.closest("#graph")) {
+      edit(() => {
+        const id = uniqueId("node");
+        doc.nodes[id] = { text: "", options: [], editor: { x: Math.round((e.clientX - w.left) / view.z), y: Math.round((e.clientY - w.top) / view.z) - 16 } };
+        doc.nodes[d.from].options[d.opt].next = id;
+        selected = id;
+      });
+    } else drawEdges();
+  }
+});
+graph.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = graph.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  const z = Math.min(2, Math.max(0.25, view.z * (e.deltaY < 0 ? 1.1 : 1 / 1.1)));
+  view.x = mx - (mx - view.x) * z / view.z; view.y = my - (my - view.y) * z / view.z; view.z = z;
+  applyView();
+}, { passive: false });
+function fit() {
+  if (!doc || !Object.keys(doc.nodes).length) return;
+  const xs = Object.values(doc.nodes).map(n => n.editor.x), ys = Object.values(doc.nodes).map(n => n.editor.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs) + 300, minY = Math.min(...ys), maxY = Math.max(...ys) + 220;
+  const r = graph.getBoundingClientRect();
+  view.z = Math.min(1.1, Math.max(0.25, Math.min(r.width / (maxX - minX + 80), r.height / (maxY - minY + 80))));
+  view.x = (r.width - (maxX - minX) * view.z) / 2 - minX * view.z;
+  view.y = (r.height - (maxY - minY) * view.z) / 2 - minY * view.z;
+  applyView(); requestAnimationFrame(drawEdges);
+}
+function autoLayout() {
+  edit(() => {
+    const depth = {}, order = [];
+    const queue = (doc.entries || []).map(e => [e.node, 0]);
+    while (queue.length) {
+      const [id, dpt] = queue.shift();
+      if (!doc.nodes[id] || depth[id] !== undefined) continue;
+      depth[id] = dpt; order.push(id);
+      for (const o of doc.nodes[id].options || []) if (o.next && o.next !== HUB) queue.push([o.next, dpt + 1]);
+    }
+    let maxD = Math.max(0, ...Object.values(depth));
+    for (const id of Object.keys(doc.nodes)) if (depth[id] === undefined) { depth[id] = maxD + 1; order.push(id); }
+    const perCol = {};
+    for (const id of order) {
+      const col = depth[id], row = perCol[col] = (perCol[col] ?? -1) + 1;
+      doc.nodes[id].editor = { x: 40 + col * 370, y: 40 + row * 250 };
+    }
+  });
+  fit();
+}
+function uniqueId(base) { let id = base, i = 2; while (doc.nodes[id]) id = `${base}_${i++}`; return id; }
+function addNode() {
+  if (!doc) return;
+  edit(() => {
+    const r = graph.getBoundingClientRect();
+    const id = uniqueId("node");
+    doc.nodes[id] = { text: "", options: [], editor: { x: Math.round((r.width / 2 - view.x) / view.z - 145), y: Math.round((r.height / 2 - view.y) / view.z - 60) } };
+    selected = id;
+  });
+}
+function addOption(id) { edit(() => { selected = id; (doc.nodes[id].options ||= []).push({ id: rid(id), text: "" }); }); }
+function select(id) { if (selected === id) return; selected = id; renderGraph(); renderInspector(); stopPlay(); refreshPreview(); }
+
+// ------------------------------------------------------------------ inspector
+function field(label, input, hint) { return h("div", { class: "row" }, h("label", {}, label), input, hint && h("span", { class: "hint" }, hint)); }
+function txt(value, oninput, attrs = {}) { return h("input", { type: "text", value: value ?? "", ...attrs, oninput: e => oninput(e.target.value) }); }
+function num(value, oninput, attrs = {}) { return h("input", { type: "number", value: value ?? "", ...attrs, oninput: e => oninput(e.target.value === "" ? undefined : +e.target.value) }); }
+function chk(value, onchange, label) { return h("label", {}, h("input", { type: "checkbox", checked: !!value, onchange: e => onchange(e.target.checked) }), " ", label); }
+function nodeSelect(value, onchange, { specials = true } = {}) {
+  const sel = h("select", { class: "grow", onchange: e => onchange(e.target.value) },
+    specials && h("option", { value: END, selected: !value }, "— end conversation —"),
+    specials && h("option", { value: HUB, selected: value === HUB }, "↩ back to the hub"),
+    Object.keys(doc.nodes).map(id => h("option", { value: id, selected: value === id }, id)),
+    specials && h("option", { value: "__new" }, "+ new node…"),
+    value && value !== HUB && !doc.nodes[value] && h("option", { value, selected: true }, `missing: ${value}`));
+  return sel;
+}
+function listEditor(title, list, types, setList, rowFields) {
+  const box = h("div", { class: "mini" });
+  box.append(h("div", { class: "title" }, title, h("button", { class: "small", onclick: () => edit(() => setList([...(list || []), { type: Object.keys(types)[0] }])) }, "+")));
+  (list || []).forEach((item, i) => {
+    const row = h("div", { class: "row" },
+      h("select", { onchange: e => edit(() => { list[i] = { type: e.target.value }; }) }, Object.entries(types).map(([k, v]) => h("option", { value: k, selected: item.type === k }, v))),
+      rowFields(item),
+      h("button", { class: "small danger", title: "Remove", onclick: () => edit(() => list.splice(i, 1)) }, "✕"));
+    box.append(row);
+  });
+  return box;
+}
+const T = fn => v => editTyping(() => fn(v));
+function condFields(c) {
+  switch (c.type) {
+    case "flag": case "noflag": return txt(c.flag, T(v => c.flag = v), { placeholder: "flag name", style: "width:130px" });
+    case "rep": return h("span", {}, num(c.min, T(v => c.min = v), { placeholder: "min" }), " – ", num(c.max, T(v => c.max = v), { placeholder: "max" }));
+    case "permission": return txt(c.permission, T(v => c.permission = v), { placeholder: "permission.node", style: "width:150px" });
+    case "tag": return h("span", {}, txt(c.tag, T(v => c.tag = v), { placeholder: "chartag key", style: "width:110px" }), " ", chk(c.not, v => edit(() => c.not = v), "not"));
+    case "chance": return h("span", {}, num(c.percent, T(v => c.percent = v), { placeholder: "50" }), " %");
+  }
+  return "";
+}
+function actFields(a) {
+  switch (a.type) {
+    case "item": return h("span", {}, txt(a.item, T(v => a.item = v), { placeholder: "MagicItem id", style: "width:140px" }), " × ", num(a.amount ?? 1, T(v => a.amount = v), { style: "width:50px" }));
+    case "rep": return num(a.amount, T(v => a.amount = v), { placeholder: "+5" });
+    case "flag": case "unflag": return txt(a.flag, T(v => a.flag = v), { placeholder: "flag name", style: "width:130px" });
+    case "command": return h("span", {}, txt(a.command, T(v => a.command = v), { placeholder: "give %player% …", style: "width:170px" }), " ", chk(a.console !== false, v => edit(() => a.console = v), "console"));
+    case "sound": return h("span", {}, txt(a.sound, T(v => a.sound = v), { placeholder: "minecraft:…", style: "width:120px" }), num(a.pitch ?? 1, T(v => a.pitch = v), { step: 0.1, style: "width:50px" }));
+  }
+  return "";
+}
+function renderInspector() {
+  const box = $("#inspector");
+  box.replaceChildren();
+  if (!doc) { box.append(h("p", { class: "hint" }, "Nothing open.")); return; }
+  // --- dialogue settings
+  const npcInfo = A.npcs[doc.npc] || {};
+  const voice = doc.voice ||= {};
+  const soundName = (voice.sound || "").replace("minecraft:block.note_block.", "");
+  box.append(h("details", { open: !selected },
+    h("summary", {}, h("b", { style: "color:var(--brass)" }, `${doc.npc}`), "  ·  settings, voice & entries"),
+    field("NPC id", txt(doc.npc, T(v => doc.npc = v)), npcInfo.name ? `${npcInfo.name}` : "not in screens.yml"),
+    field("Hub row", txt(doc.label, T(v => doc.label = v), { style: "width:100px" })),
+    field("Row hint", txt(doc.hint, T(v => doc.hint = v))),
+    field("Speed", num(doc.speed ?? 1, T(v => doc.speed = v), { min: 1, max: 20 }), "letters per tick (1 = 20/s)"),
+    h("div", { class: "row" }, h("label", {}, "Voice"),
+      h("select", { onchange: e => edit(() => voice.sound = e.target.value === "custom" ? (voice.sound || "") : "minecraft:block.note_block." + e.target.value) },
+        SOUNDS.map(s => h("option", { value: s, selected: soundName === s }, s)), h("option", { value: "custom", selected: !SOUNDS.includes(soundName) }, "custom…")),
+      !SOUNDS.includes(soundName) && txt(voice.sound, T(v => voice.sound = v), { placeholder: "lom:my_voice" }),
+      h("button", { class: "small", onclick: () => { for (let i = 0; i < 6; i++) setTimeout(() => blip(), i * 100); } }, "🔊")),
+    h("div", { class: "row" }, h("label", {}, "Pitch"), num(voice.pitch ?? 1.2, T(v => voice.pitch = v), { step: 0.05, min: 0.5, max: 2 }),
+      h("label", { style: "min-width:0" }, "±"), num(voice.variance ?? 0.15, T(v => voice.variance = v), { step: 0.05, min: 0, max: 1 })),
+    h("div", { class: "row" }, h("label", {}, "Volume"), num(voice.volume ?? 0.5, T(v => voice.volume = v), { step: 0.05, min: 0, max: 2 }),
+      h("label", { style: "min-width:0" }, "blip every"), num(voice.every ?? 2, T(v => voice.every = v), { min: 1, max: 8 }), h("span", { class: "hint" }, "letters")),
+    h("h2", {}, "Entries", h("span", { class: "grow" }), h("button", { class: "small", onclick: () => edit(() => (doc.entries ||= []).push({ node: selected || Object.keys(doc.nodes)[0] })) }, "+ entry")),
+    h("p", { class: "hint" }, "The talk starts at the first entry whose conditions pass (e.g. a first meeting, then the usual greeting)."),
+    (doc.entries || []).map((en, i) => h("div", { class: "card" },
+      h("div", { class: "row" }, h("b", {}, `${i + 1}.`), nodeSelect(en.node, v => edit(() => en.node = v), { specials: false }),
+        h("button", { class: "small", disabled: i === 0, onclick: () => edit(() => doc.entries.splice(i - 1, 0, doc.entries.splice(i, 1)[0])) }, "↑"),
+        h("button", { class: "small danger", onclick: () => edit(() => doc.entries.splice(i, 1)) }, "✕")),
+      listEditor("only if", en.if, COND_TYPES, l => en.if = l, condFields)))));
+  if (!selected || !doc.nodes[selected]) { box.append(h("p", { class: "hint" }, "Select a node in the tree.")); return; }
+  // --- node
+  const id = selected, n = doc.nodes[id];
+  const pages = wrapPages(cleanText(fillName(n.text || "")));
+  box.append(h("h2", {}, "Node", h("span", { class: "grow" }),
+    h("button", { class: "small", onclick: () => edit(() => { const nid = uniqueId(id + "_copy"); doc.nodes[nid] = JSON.parse(JSON.stringify(n)); doc.nodes[nid].editor = { x: n.editor.x + 40, y: n.editor.y + 40 }; doc.nodes[nid].options.forEach(o => o.id = rid(nid)); selected = nid; }) }, "Duplicate"),
+    h("button", { class: "small danger", onclick: () => deleteNode(id) }, "Delete")));
+  const idInput = h("input", { type: "text", value: id, style: "flex:1" });
+  idInput.addEventListener("change", () => renameNode(id, idInput.value.trim()));
+  box.append(field("Id", idInput));
+  const ta = h("textarea", { rows: 6, placeholder: "What the NPC says. {name} is the player's character name; PlaceholderAPI placeholders work. A blank line or Enter starts a new line." }, n.text || "");
+  ta.addEventListener("input", () => editTyping(() => { n.text = ta.value; }));
+  ta.addEventListener("input", () => setTimeout(() => { const p = wrapPages(cleanText(fillName(n.text || ""))); $("#pageInfo").textContent = pageInfo(p); }, 0));
+  box.append(ta, h("div", { class: "hint", id: "pageInfo" }, pageInfo(pages)));
+  box.append(h("div", { class: "row" }, chk(n.once, v => edit(() => n.once = v), "run this node's actions only the first time a character hears it")));
+  box.append(listEditor("when shown, do", n.do, ACT_TYPES, l => n.do = l, actFields));
+  // --- options
+  const opts = n.options ||= [];
+  box.append(h("h2", {}, `Answers (${opts.length})`, h("span", { class: "grow" }), h("button", { class: "small", onclick: () => addOption(id) }, "+ answer")));
+  box.append(h("p", { class: "hint" }, "Up to 3 show at once (2 show as side-by-side cards, 3 as stacked bars). Answers whose conditions fail, or once-only answers already picked, are skipped and the next ones move up. With none left the NPC offers “Farewell.”"));
+  if (opts.length > 3) box.append(h("div", { class: "warnline" }, `${opts.length} answers: only the first 3 that pass show.`));
+  opts.forEach((o, i) => {
+    const card = h("div", { class: `card${i >= 3 ? " opt-hidden" : ""}` },
+      h("div", { class: "cardhead" }, h("span", { class: "n" }, i + 1),
+        txt(o.text, T(v => o.text = v), { placeholder: "What the player says", style: "flex:1" }),
+        h("button", { class: "small", title: "Move up", disabled: i === 0, onclick: () => edit(() => opts.splice(i - 1, 0, opts.splice(i, 1)[0])) }, "↑"),
+        h("button", { class: "small danger", title: "Remove", onclick: () => edit(() => opts.splice(i, 1)) }, "✕")),
+      h("div", { class: "row" }, h("label", {}, "Leads to"), nodeSelect(o.next, v => edit(() => {
+        if (v === "__new") { const nid = uniqueId("node"); doc.nodes[nid] = { text: "", options: [], editor: { x: n.editor.x + 370, y: n.editor.y + i * 140 } }; o.next = nid; }
+        else o.next = v;
+      })), o.next && o.next !== HUB && doc.nodes[o.next] && h("button", { class: "small", onclick: () => select(o.next) }, "go →")),
+      h("div", { class: "row" }, chk(o.once, v => edit(() => o.once = v), "once per character"), h("span", { class: "hint" }, `id ${o.id}`)),
+      listEditor("only if", o.if, COND_TYPES, l => o.if = l, condFields),
+      listEditor("when picked, do", o.do, ACT_TYPES, l => o.do = l, actFields));
+    if (o.once && !o.id) o.id = rid(id);
+    box.append(card);
+  });
+}
+function pageInfo(pages) {
+  const lines = pages.reduce((s, p) => s + p.length, 0);
+  return pages.length > 1 ? `⚠ ${pages.length} pages (${lines} lines): the player clicks to continue between them.` : `${lines} / ${L.lines} lines`;
+}
+function renameNode(old, id) {
+  if (!id || id === old) return;
+  if (doc.nodes[id]) { alert(`There's already a node called ${id}.`); renderInspector(); return; }
+  edit(() => {
+    const rebuilt = {};
+    for (const [k, v] of Object.entries(doc.nodes)) rebuilt[k === old ? id : k] = v;
+    doc.nodes = rebuilt;
+    for (const n of Object.values(doc.nodes)) for (const o of n.options || []) if (o.next === old) o.next = id;
+    for (const e of doc.entries || []) if (e.node === old) e.node = id;
+    selected = id;
+  });
+}
+function deleteNode(id) {
+  const refs = Object.values(doc.nodes).flatMap(n => (n.options || []).filter(o => o.next === id));
+  if (!confirm(`Delete node ${id}?${refs.length ? `\n${refs.length} answer(s) lead here; they will end the conversation instead.` : ""}`)) return;
+  edit(() => {
+    delete doc.nodes[id];
+    refs.forEach(o => delete o.next);
+    doc.entries = (doc.entries || []).filter(e => e.node !== id);
+    selected = null;
+  });
+}
+
+// ------------------------------------------------------------------ problems (the plugin's warnings and a few more)
+function problems() {
+  const out = [];
+  if (!doc) return out;
+  const reach = reachable();
+  if (!(doc.entries || []).length) out.push(["warn", "No entry: the talk starts at the first node."]);
+  for (const e of doc.entries || []) if (!doc.nodes[e.node]) out.push(["warn", `Entry points at missing node “${e.node}”.`]);
+  const onceIds = new Map();
+  for (const [id, n] of Object.entries(doc.nodes)) {
+    if (!reach.has(id)) out.push(["info", `“${id}” can't be reached from an entry.`]);
+    const opts = n.options || [];
+    if (opts.length > 3) out.push(["warn", `“${id}” has ${opts.length} answers; at most 3 show.`]);
+    if (!opts.length) out.push(["info", `“${id}” has no answers: the NPC offers “Farewell.”`]);
+    const p = wrapPages(cleanText(fillName(n.text || "")));
+    if (p.length > 1) out.push(["info", `“${id}” runs to ${p.length} pages.`]);
+    for (const o of opts) {
+      if (o.next && o.next !== HUB && !doc.nodes[o.next]) out.push(["warn", `An answer in “${id}” leads to missing node “${o.next}”.`]);
+      if (o.once) { if (onceIds.has(o.id)) out.push(["warn", `Once-only answer id “${o.id}” is used twice; they share one memory.`]); onceIds.set(o.id, id); }
+      if (!o.text) out.push(["warn", `An answer in “${id}” has no text.`]);
+      for (const a of o.do || []) if (a.type === "item" && !a.item) out.push(["warn", `An answer in “${id}” gives an item with no id.`]);
+      if (hasGift(o.do) && !o.once) out.push(["info", `“${o.text || o.id}” in “${id}” gives something every time it's picked (not once-only).`]);
+    }
+  }
+  return out;
+}
+function renderStatus() {
+  const st = $("#status");
+  if (!doc) { st.textContent = dirHandle ? "Folder open, no file" : "No file open"; st.className = ""; return; }
+  const dirty = files[current]?.dirty;
+  st.textContent = `${current}${dirty ? " · unsaved" : " · saved"}${dirHandle ? "" : " · not linked to a folder"}`;
+  st.className = dirty ? "dirty" : "";
+  renderFileSel();
+  const pr = problems();
+  $("#problems").replaceChildren(h("h2", {}, `Checks (${pr.length})`), pr.length ? pr.map(([k, m]) => h("div", { class: k === "warn" ? "warnline" : "infoline" }, (k === "warn" ? "⚠ " : "· ") + m)) : h("div", { class: "infoline" }, "All good."));
+}
+
+// ------------------------------------------------------------------ text (the plugin's Npc3Text / Npc3TalkLayout, ported)
+function cleanText(t) {
+  return t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, "...").replace(/[–—]/g, "-").replace(/ /g, " ").replace(/\r\n/g, "\n");
+}
+function fillName(t) { return t.replaceAll("{name}", $("#pvName").value || "Rawb"); }
+const fontChar = c => { const code = c.codePointAt(0); return code >= 32 && code <= 126 ? code : 63; };
+function widthOf(font, text) { let w = 0; for (const c of text) w += font.widths[fontChar(c)] || 0; return w; }
+const tw = t => widthOf(A.text, t);
+function fitText(text, max) {
+  if (tw(text) <= max) return text;
+  let cut = text;
+  while (cut.length && tw(cut + "..") > max) cut = cut.slice(0, -1);
+  return cut.trimEnd() + "..";
+}
+const lineX = i => i < L.narrow ? L.narrowX : L.wideX;
+function wrapPages(text) {
+  const room = i => L.right - lineX(i);
+  const pages = []; let lines = [];
+  const push = line => { lines.push(line); if (lines.length === L.lines) { pages.push(lines); lines = []; } };
+  for (const para of text.split("\n")) {
+    let line = "";
+    for (const word of para.split(" ")) {
+      const cand = line ? line + " " + word : word;
+      if (tw(cand) <= room(lines.length)) { line = cand; continue; }
+      if (line) push(line);
+      line = word;
+      while (tw(line) > room(lines.length)) {
+        let cut = line;
+        while (cut.length > 1 && tw(cut) > room(lines.length)) cut = cut.slice(0, -1);
+        push(cut); line = line.slice(cut.length);
+      }
+    }
+    push(line);
+  }
+  if (lines.length) pages.push(lines);
+  return pages.length ? pages : [[""]];
+}
+function cardWrap(text, room, most = 5) {
+  const lines = []; let line = "";
+  for (const word of text.split(" ")) {
+    const cand = line ? line + " " + word : word;
+    if (tw(cand) <= room || !line) line = cand; else { lines.push(line); line = word; }
+  }
+  lines.push(line);
+  return lines.slice(0, most).map(l => fitText(l, room));
+}
+
+// ------------------------------------------------------------------ drawing the talk screen
+const canvas = $("#screen"), ctx = canvas.getContext("2d");
+const imgs = {};
+function img(src) { if (!imgs[src]) { const i = new Image(); i.src = src; i.onload = () => refreshPreview(); imgs[src] = i; } return imgs[src]; }
+for (const font of [A.text, A.name]) { font.index = {}; font.codes.forEach((c, i) => font.index[c] = i); font.img = img(font.sheet); font.tints = {}; }
+function tinted(font, rgb) {
+  const key = rgb.join(",");
+  if (font.tints[key]) return font.tints[key];
+  if (!font.img.complete || !font.img.naturalWidth) return null;
+  const c = document.createElement("canvas");
+  c.width = font.img.naturalWidth; c.height = font.img.naturalHeight;
+  const x = c.getContext("2d");
+  x.drawImage(font.img, 0, 0);
+  x.globalCompositeOperation = "multiply"; x.fillStyle = `rgb(${key})`; x.fillRect(0, 0, c.width, c.height);
+  x.globalCompositeOperation = "destination-in"; x.drawImage(font.img, 0, 0);
+  return font.tints[key] = c;
+}
+function drawText(font, x, y, text, rgb) {
+  const sheet = tinted(font, rgb);
+  for (const ch of text) {
+    const code = fontChar(ch), i = font.index[code];
+    if (sheet && i !== undefined) ctx.drawImage(sheet, (i % font.cols) * font.cell, Math.floor(i / font.cols) * font.cell, font.cell, font.cell, x * S, y * S, font.cell, font.cell);
+    x += font.widths[code] || 0;
+  }
+  return x;
+}
+const C = { gold: A.colours.gold, cream: A.colours.cream, muted: A.colours.muted, ink: [60, 40, 12] };
+const textAt = (x, y, t, c) => drawText(A.text, x, y, t, c);
+const center = (x, y, t, c) => textAt(x - Math.floor(tw(t) / 2), y, t, c);
+const right = (x, y, t, c) => textAt(x - tw(t), y, t, c);
+
+function screenInfo() {
+  const info = A.npcs[doc?.npc] || {};
+  return { name: info.name || (doc?.npc || "").replace(/(?<=[a-z])(?=[A-Z])/g, " "), title: info.title || "", portrait: A.portraits[info.portrait] ? info.portrait : "default" };
+}
+// what the preview shows: {pages, page, shown, state: typing|page|choose, options}
+let pv = null;
+function drawScreen() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!doc || !pv) { ctx.fillStyle = "#0d1712"; ctx.fillRect(0, 0, canvas.width, canvas.height); return; }
+  const info = screenInfo();
+  const n = pv.state === "choose" ? pv.options.length : 0;
+  ctx.drawImage(img(A.art.talk_top), 0, 0);
+  ctx.drawImage(img(A.art[`talk_bottom_${n}`]), 0, A.TOP_H * S);
+  ctx.drawImage(img(A.portraits[info.portrait]), L.portrait[0] * S, L.portrait[1] * S);
+  const nameEnd = drawText(A.name, L.nameX, L.nameY, info.name, C.gold);
+  if (info.title && nameEnd + 8 + tw(info.title) <= 167) right(167, 6, info.title, C.muted);
+  let left = pv.shown;
+  pv.pages[pv.page].forEach((line, i) => { if (left <= 0) return; textAt(lineX(i), L.lineY0 + L.lineStep * i, line.slice(0, left), C.cream); left -= line.length; });
+  const R = L.rows;
+  if (pv.state === "typing") center(88, R[1] + 4, "Click to skip", C.muted);
+  else if (pv.state === "page") center(88, R[1] + 4, "Click to continue", C.gold);
+  else if (n === 1) center(88, R[1] + 4, fitText(pv.options[0].text, 150), C.cream);
+  else if (n === 2) pv.options.forEach((o, i) => {
+    const [x0, x1] = L.cards[i], lines = cardWrap(cleanText(fillName(o.text)), x1 - x0 - 8);
+    const y0 = R[0] + Math.floor((54 - (lines.length * L.lineStep - 2)) / 2);
+    lines.forEach((l, k) => center(Math.floor((x0 + x1) / 2), y0 + L.lineStep * k, l, C.cream));
+  });
+  else pv.options.forEach((o, i) => { center(15, R[i] + 4, String(i + 1), C.ink); textAt(24, R[i] + 4, fitText(cleanText(fillName(o.text)), 141), C.cream); });
+}
+
+// ------------------------------------------------------------------ preview behaviour (Npc3Talk, ported)
+let memory = { flags: new Set(), once: new Set(), heard: new Set() };
+let testing = false, timer = 0;
+function passes(conds) {
+  return (conds || []).every(c => {
+    switch (c.type) {
+      case "flag": return memory.flags.has((c.flag || "").toLowerCase());
+      case "noflag": return !memory.flags.has((c.flag || "").toLowerCase());
+      case "rep": { const r = +$("#pvRep").value || 0; return (c.min == null || r >= c.min) && (c.max == null || r <= c.max); }
+      case "permission": return $("#pvTags").checked;
+      case "tag": return $("#pvTags").checked !== !!c.not;
+      case "chance": return Math.random() * 100 < (c.percent ?? 50);
+    }
+    return true;
+  });
+}
+function visibleOptions(n) {
+  const all = n.options || [];
+  const vis = testing ? all.filter(o => !(o.once && memory.once.has(o.id)) && passes(o.if)) : all;
+  const shown = vis.slice(0, 3);
+  return shown.length ? shown : [{ id: "_farewell", text: "Farewell." }];
+}
+function runActions(list) {
+  for (const a of list || []) {
+    if (a.type === "flag") memory.flags.add((a.flag || "").toLowerCase());
+    if (a.type === "unflag") memory.flags.delete((a.flag || "").toLowerCase());
+    if (a.type === "rep") $("#pvRep").value = (+$("#pvRep").value || 0) + (a.amount || 0);
+  }
+  const gifts = (list || []).filter(a => a.type !== "flag" && a.type !== "unflag" && a.type !== "rep");
+  if (gifts.length) log(gifts.map(a => a.type === "item" ? `🎁 ${a.amount || 1}× ${a.item}` : a.type === "command" ? `⌘ ${a.command}` : `♪ ${a.sound}`).join(", "));
+}
+function log(m) { const el = $("#pvLog"); el.textContent = m; }
+function enterNode(id, animate) {
+  const n = doc.nodes[id];
+  if (!n) return endTalk("(missing node " + id + ")");
+  if (testing) {
+    if (!n.once || !memory.heard.has(id)) { runActions(n.do); if (n.once) memory.heard.add(id); }
+    if (selected !== id) { selected = id; renderGraph(); renderInspector(); }
+  }
+  pv = { node: id, pages: wrapPages(cleanText(fillName(n.text || ""))), page: 0, shown: 0, state: "typing", options: visibleOptions(n), wait: 2, letters: 0 };
+  if (!animate) finishPage(); else startTimer();
+  drawScreen();
+}
+function finishPage() { pv.shown = pv.pages[pv.page].join("").length; pv.state = pv.page < pv.pages.length - 1 ? "page" : "choose"; }
+function startTimer() { clearInterval(timer); timer = setInterval(tick, 50); }
+function stopPlay() { clearInterval(timer); timer = 0; }
+function tick() {
+  if (!pv || pv.state !== "typing") return stopPlay();
+  if (pv.wait > 0) { pv.wait--; return; }
+  const text = pv.pages[pv.page].join(""), every = doc.voice?.every || 2;
+  let b = false;
+  for (let k = 0; k < (doc.speed || 1); k++) {
+    if (pv.shown >= text.length) break;
+    const c = text[pv.shown++];
+    if (/[A-Za-z0-9]/.test(c) && pv.letters++ % every === 0) b = true;
+    const endOfWord = pv.shown >= text.length || text[pv.shown] === " ";
+    if (".!?".includes(c) && endOfWord) { pv.wait = 6; break; }
+    if (",;:".includes(c) && endOfWord) { pv.wait = 3; break; }
+  }
+  if (b) blip();
+  if (pv.shown >= text.length) finishPage();
+  drawScreen();
+}
+function endTalk(why) { stopPlay(); testing = false; $("#pvMode").textContent = ""; log(why); refreshPreview(); }
+function choose(i) {
+  const o = pv.options[i];
+  if (!o) return;
+  click();
+  if (!testing) {
+    if (o.next && o.next !== HUB && doc.nodes[o.next]) { select(o.next); enterNode(o.next, true); }
+    else log(o.next === HUB ? "↩ back to the hub" : "— conversation ends —");
+    return;
+  }
+  if (o.once) memory.once.add(o.id);
+  runActions(o.do);
+  if (!o.next) return endTalk("— conversation ends (window closes) —");
+  if (o.next === HUB) return endTalk("↩ back to the hub");
+  enterNode(o.next, true);
+}
+canvas.addEventListener("click", e => {
+  if (!pv) return;
+  const r = canvas.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width * A.W, y = (e.clientY - r.top) / r.height * (A.TOP_H + A.BOTTOM_H);
+  if (x >= 79 && x <= 97 && y >= 196 && y <= 214) return testing ? endTalk("— left with the X —") : null;
+  if (pv.state === "typing") { finishPage(); stopPlay(); drawScreen(); return; }
+  if (pv.state === "page") { pv.page++; pv.shown = 0; pv.state = "typing"; pv.wait = 2; startTimer(); drawScreen(); return; }
+  const R = L.rows, n = pv.options.length;
+  if (y < R[0] - 1) return;
+  if (n === 1 && y >= R[1] - 1 && y < R[1] + 17) choose(0);
+  else if (n === 2 && y < R[2] + 17) { if (x >= L.cards[0][0] && x <= L.cards[0][1]) choose(0); else if (x >= L.cards[1][0] && x <= L.cards[1][1]) choose(1); }
+  else if (n === 3) { const i = R.findIndex(ry => y >= ry - 1 && y < ry + 17); if (i >= 0) choose(i); }
+});
+function refreshPreview() {
+  if (timer) return;          // don't interrupt a running typewriter
+  if (!doc || !selected || !doc.nodes[selected]) { pv = null; drawScreen(); return; }
+  if (testing && pv?.node === selected) { drawScreen(); return; }
+  const n = doc.nodes[selected];
+  pv = { node: selected, pages: wrapPages(cleanText(fillName(n.text || ""))), page: 0, shown: 0, state: "choose", options: visibleOptions(n), wait: 0, letters: 0 };
+  finishPage();
+  drawScreen();
+}
+
+// ------------------------------------------------------------------ sound: synthesised stand-ins for note block blips
+let audio = null;
+const SYNTH = { bit: ["square", 1, .07], pling: ["sine", 1, .16], banjo: ["sawtooth", 1, .07], harp: ["triangle", 1, .12], bell: ["sine", 4, .2], chime: ["sine", 4, .18],
+  flute: ["sine", 2, .12], guitar: ["sawtooth", .5, .09], xylophone: ["sine", 4, .07], iron_xylophone: ["triangle", 1, .1], cow_bell: ["square", 2, .06], didgeridoo: ["sawtooth", .25, .12],
+  bass: ["triangle", .25, .1], basedrum: ["sine", .125, .06], snare: ["square", .5, .03], hat: ["square", 4, .02] };
+function tone(freq, type, len, vol) {
+  audio ||= new AudioContext();
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len + 0.02);
+}
+function blip() {
+  if (!$("#pvSound").checked || !doc) return;
+  const v = doc.voice || {}, name = (v.sound || "").replace("minecraft:block.note_block.", "");
+  const [type, oct, len] = SYNTH[name] || SYNTH.bit;
+  const pitch = Math.min(2, Math.max(0.5, (v.pitch ?? 1.2) * (1 + (Math.random() * 2 - 1) * (v.variance ?? 0.15))));
+  tone(369.99 * oct * pitch, type, len, 0.12 * (v.volume ?? 0.5) * (type === "square" || type === "sawtooth" ? 0.6 : 1));
+}
+function click() { if ($("#pvSound").checked) tone(900, "triangle", 0.04, 0.05); }
+
+// ------------------------------------------------------------------ wiring
+function renderAll() { renderGraph(); renderInspector(); renderStatus(); refreshPreview(); applyView(); }
+$("#openDir").onclick = openDir;
+$("#fileSel").onchange = e => load(e.target.value);
+$("#newFile").onclick = newFile;
+$("#saveBtn").onclick = save;
+$("#addNode").onclick = addNode;
+$("#layoutBtn").onclick = () => doc && autoLayout();
+$("#fitBtn").onclick = fit;
+$("#undoBtn").onclick = undo;
+$("#exportBtn").onclick = download;
+$("#importBtn").onclick = () => $("#importFile").click();
+$("#importFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { files[f.name] = { handle: null, doc: JSON.parse(await f.text()), dirty: false }; renderFileSel(); load(f.name); }
+  catch (err) { alert("Not valid JSON: " + err.message); }
+  e.target.value = "";
+};
+$("#playBtn").onclick = () => { if (!doc || !selected) return; testing = false; $("#pvMode").textContent = "node"; enterNode(selected, true); };
+$("#testBtn").onclick = () => {
+  if (!doc) return;
+  testing = true; $("#pvMode").textContent = "playtest";
+  const entry = (doc.entries || []).find(e => doc.nodes[e.node] && passes(e.if));
+  if (!entry) return endTalk("No entry passes for this character.");
+  log(""); enterNode(entry.node, true);
+};
+$("#resetMem").onclick = () => { memory = { flags: new Set(), once: new Set(), heard: new Set() }; log("Memory cleared."); };
+$("#pvName").oninput = () => { refreshPreview(); renderStatus(); };
+function undo() { if (!history.length) return; doc = files[current].doc = JSON.parse(history.pop()); files[current].dirty = true; if (!doc.nodes[selected]) selected = null; renderAll(); }
+window.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === "z" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); undo(); }
+});
+window.addEventListener("beforeunload", e => { if (Object.values(files).some(f => f.dirty)) { e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("resize", () => requestAnimationFrame(drawEdges));
+renderAll();
+</script>
+</body>
+</html>

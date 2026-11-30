@@ -357,6 +357,7 @@ internal class Npc3Screen(
                     Npc3Action.Sell -> firstShop?.let { openShop(it, "Wares") } ?: fail("${config.name} isn't buying.")
                     Npc3Action.Leave -> player.closeInventory()
                     is Npc3Action.Legacy -> openLegacy(action.menu)
+                    is Npc3Action.Talk -> openTalk(action.dialogue)
                 }
             }
             Page.SHOP -> {
@@ -401,6 +402,11 @@ internal class Npc3Screen(
         switching = false
     }
 
+    private fun openTalk(dialogue: com.danidipp.sneakynpcs.talk.Dialogue) {
+        player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
+        if (!Npc3Talk(plugin, config, npc, player, dialogue).open()) fail("${firstName()} has nothing to say right now.")
+    }
+
     private fun sellFromCursor(event: InventoryClickEvent) {
         val cursor = event.cursor
         if (cursor.type.isAir || cursor.amount <= 0) return
@@ -434,7 +440,7 @@ internal class Npc3Screen(
         private val NEXT_SLOT = Npc3Layout.slot(4, 5)
         private val SELL_SLOT = Npc3Layout.slot(8, 5)
 
-        private val mask by lazy { Npc3Mask(SneakyNPCs.getInstance()) }
+        internal val mask by lazy { Npc3Mask(SneakyNPCs.getInstance()) }
 
         private fun button(name: String, lore: List<String> = emptyList()) = item(Material.PAPER, name, lore).apply {
             setData(DataComponentTypes.ITEM_MODEL, NamespacedKey("lom", "invisible"))

@@ -21,6 +21,8 @@ internal sealed interface Npc3Action {
     /** opens the shop on the first shop, where the sell box is */
     data object Sell : Npc3Action
     data object Leave : Npc3Action
+    /** talk to the NPC: their dialogue tree (talk/Dialogue.kt) on the talk screen */
+    data class Talk(val dialogue: com.danidipp.sneakynpcs.talk.Dialogue) : Npc3Action
     /** quest, tailor, taxes, bank and external menus: the old chest menu, which returns to the hub on Esc */
     data class Legacy(val menu: NPCMenu) : Npc3Action
 }
@@ -62,6 +64,10 @@ internal data class Npc3Config(
             val roots = (npc.rootMenu as? SelectionMenu)?.childMenus() ?: listOf(npc.rootMenu)
 
             val options = mutableListOf<Npc3Option>()
+            // an NPC with a dialogue file gets Talk as its first row (Rob, 2026-11-30)
+            com.danidipp.sneakynpcs.talk.Dialogue.of(npc.id)?.let { d ->
+                options += Npc3Option(labels?.getString("talk") ?: d.label, d.hint, Material.WRITABLE_BOOK, Npc3Action.Talk(d), icons?.getString("talk"))
+            }
             val lastShop = roots.lastOrNull { it is ShopMenu }
             var shopIndex = 0
             val typeCounts = mutableMapOf<MenuType, Int>()

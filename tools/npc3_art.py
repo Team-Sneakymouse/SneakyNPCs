@@ -50,6 +50,12 @@ OPTION_X = (60, 171)           # option plaques, rows 0-3
 LEDGER = (5, 138, 171, 192)    # purse / till / memory over the hidden inventory
 REP_TRACK = (9, 106, 167, 111.5)       # under the 52-segment reputation bar (text line 104)
 WALLET_TRACK = (92, 155, 166, 160.5)   # under the NPC's 24-segment wallet bar (text line 153)
+# talk screen (Npc3Talk): speech beside the portrait, then full width; options on the hidden inventory
+TALK_LINE_Y0, TALK_LINE_STEP, TALK_LINES = 21, 10, 10   # speech lines y 21, 31 .. 111
+TALK_NARROW = 6                # the first 6 lines sit beside the portrait
+TALK_NARROW_X, TALK_WIDE_X, TALK_RIGHT = 64, 10, 168
+TALK_ROWS = (139, 157, 175)    # the hidden inventory's main rows: option bars
+TALK_CARDS = ((7, 79), (97, 169))   # two options: cards over columns 0-3 and 5-8, rows 0-2
 
 
 def slot_xy(c, r):
@@ -296,6 +302,68 @@ def shop(pal=GOATTOWN):
     return split(im)
 
 
+def plaque(im, box, pal=GOATTOWN):
+    """An option button: a recessed strip with a soft top light and a thin brass rim."""
+    shadow(im, box, 2, blur=6, alpha=120, pal=pal)
+    gradient_fill(im, box, 2, pal["row_top"], pal["row"])
+    metal_ring(im, box, 2, 0.6, pal)
+
+
+def badge(im, cx, cy, pal=GOATTOWN, r=5.0):
+    """A round brass coin the option's number sits on."""
+    d = ImageDraw.Draw(im)
+    x, y, rr = cx * S, cy * S, r * S
+    d.ellipse([x - rr - 2, y - rr - 1, x + rr + 2, y + rr + 3], fill=pal["shadow"])
+    d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=pal["metal_dark"])
+    d.ellipse([x - rr + 3, y - rr + 3, x + rr - 3, y + rr - 3], fill=pal["metal"])
+    d.arc([x - rr + 5, y - rr + 5, x + rr - 5, y + rr - 5], 200, 300, fill=pal["metal_light"], width=3)
+
+
+def talk_base(pal=GOATTOWN):
+    """The talk window without its options: header, portrait frame, a speech tail toward the text, strap, close."""
+    im = window(pal, 17)
+    header(im, pal)
+    px, py = PORTRAIT
+    shadow(im, (px - 1, py - 1, px + 53, py + 53), 2, pal=pal)
+    metal_ring(im, (px - 1.5, py - 1.5, px + 53.5, py + 53.5), 2, 0.75, pal)
+    # a little brass tail from the portrait toward the speech
+    d = ImageDraw.Draw(im)
+    tx, ty = (px + 55) * S, (py + 10) * S
+    d.polygon([(tx, ty - 10), (tx + 14, ty), (tx, ty + 10)], fill=pal["metal_dark"])
+    d.polygon([(tx, ty - 6), (tx + 9, ty), (tx, ty + 6)], fill=pal["metal"])
+    strap(im, pal)
+    x, y = bottom_xy(4, 3)
+    socket(im, x, y, pal, kind="close")
+    cross(im, x, y)
+    for c in (1, 7):
+        stud(im, 8 + 18 * c + 8, y + 8, 2.4, pal)
+    return im
+
+
+def talk(pal=GOATTOWN):
+    """[top, bottom while typing, bottom with 1 / 2 / 3 options]; the top is the same for all of them."""
+    base = talk_base(pal)
+    top, typing = split(base)
+    bottoms = [typing]
+    for n in (1, 2, 3):
+        im = base.copy()
+        if n == 1:
+            plaque(im, (7, TALK_ROWS[1] - 0.5, 169, TALK_ROWS[1] + 16.5), pal)
+        elif n == 2:
+            for x0, x1 in TALK_CARDS:
+                plaque(im, (x0, TALK_ROWS[0] - 0.5, x1, TALK_ROWS[2] + 16.5), pal)
+            mid = (TALK_CARDS[0][1] + TALK_CARDS[1][0]) / 2
+            dd = ImageDraw.Draw(im)
+            dd.line([(mid * S, (TALK_ROWS[0] + 4) * S), (mid * S, (TALK_ROWS[2] + 12) * S)], fill=pal["rule"], width=2)
+            stud(im, mid, (TALK_ROWS[0] + TALK_ROWS[2] + 16) / 2, 2.0, pal)
+        else:
+            for y in TALK_ROWS:
+                plaque(im, (7, y - 0.5, 169, y + 16.5), pal)
+                badge(im, 14, y + 8, pal)
+        bottoms.append(split(im)[1])
+    return [top] + bottoms
+
+
 def portrait_bg(size=208, pal=GOATTOWN):
     """Behind the portrait: a warm lamp glow fading to the alcove's dark green."""
     im = Image.new("RGBA", (size, size))
@@ -340,7 +408,7 @@ BAR_FULL, BAR_EMPTY = 0xE101, 0xE102
 SHIFT_BASE = 0xE110  # E110-E117: -1 .. -128, E118-E11F: +1 .. +128
 SPACE = 3
 KERN = 0xE120        # -1: the plugin puts it after every glyph, undoing the client's +1, so letters sit at their own spacing
-ART_BASE = 0xE200    # hub top, hub bottom, shop top, shop bottom
+ART_BASE = 0xE200    # hub top, hub bottom, shop top, shop bottom, talk top, talk bottom (typing, 1, 2, 3 options)
 PORTRAIT_BASE = 0xE400  # one glyph per PORTRAITS entry, after the window tiles
 # Each window half is cut into TILE x TILE texel glyphs from TILE_BASE on: the vanilla font atlas is 256x256 per page, so a
 # whole 704 px half only rendered while ImmediatelyFast's atlas resizing was on (it turns off for packs with text shaders).
@@ -413,7 +481,9 @@ def build(assets: Path):
     tex = assets / "textures/font/npc3"
     tex.mkdir(parents=True, exist_ok=True)
     (hub_top, hub_bottom), (shop_top, shop_bottom) = hub(), shop()
-    arts = [("hub_top", hub_top, 0), ("hub_bottom", hub_bottom, TOP_H), ("shop_top", shop_top, 0), ("shop_bottom", shop_bottom, TOP_H)]
+    talk_top, *talk_bottoms = talk()
+    arts = [("hub_top", hub_top, 0), ("hub_bottom", hub_bottom, TOP_H), ("shop_top", shop_top, 0), ("shop_bottom", shop_bottom, TOP_H),
+            ("talk_top", talk_top, 0)] + [(f"talk_bottom_{n}", im, TOP_H) for n, im in enumerate(talk_bottoms)]
     providers, widths, art_images, tiles = [], {}, {}, []
     code = TILE_BASE
     for i, (name, im, y) in enumerate(arts):
@@ -496,10 +566,47 @@ def bar(out, cells, widths, ox, x, y, segments, fraction, colour):
         x = draw(out, cells, widths, ox + x, 8 + y, chr(BAR_FULL if full else BAR_EMPTY), colour if full else (52, 74, 50)) - ox
 
 
+def talk_wrap(widths, text):
+    """Speech -> pages of lines, the way Npc3Talk and the dialogue editor wrap it (keep the three in step)."""
+    def room(i):
+        return TALK_RIGHT - (TALK_NARROW_X if i < TALK_NARROW else TALK_WIDE_X)
+    pages, lines = [], []
+    def push(line):
+        nonlocal lines
+        lines.append(line)
+        if len(lines) == TALK_LINES:
+            pages.append(lines)
+            lines = []
+    for para in text.split(chr(10)):
+        line = ""
+        for word in para.split(" "):
+            cand = word if not line else line + " " + word
+            if width_of(widths, cand) <= room(len(lines)):
+                line = cand
+                continue
+            if line:
+                push(line)
+            line = word
+            while width_of(widths, line) > room(len(lines)):
+                cut = line
+                while len(cut) > 1 and width_of(widths, cut) > room(len(lines)):
+                    cut = cut[:-1]
+                push(cut)
+                line = line[len(cut):]
+        push(line)
+    if lines:
+        pages.append(lines)
+    return pages
+
+
+def talk_line_x(i):
+    return TALK_NARROW_X if i < TALK_NARROW else TALK_WIDE_X
+
+
 def preview(path, built):
     art, pics, widths, cells, nwidths, ncells = built
     pad = 8
-    out = Image.new("RGBA", ((W * 2 + pad * 3) * S, (TOP_H + BOTTOM_H + pad * 2) * S), (24, 24, 28, 255))
+    out = Image.new("RGBA", ((W * 4 + pad * 5) * S, (TOP_H + BOTTOM_H + pad * 2) * S), (24, 24, 28, 255))
     items = Image.new("RGBA", (16 * S, 16 * S), (0, 0, 0, 0))
     ImageDraw.Draw(items).rounded_rectangle([8, 8, 56, 56], 10, fill=(150, 110, 60, 255))
 
@@ -549,10 +656,84 @@ def preview(path, built):
             R(ox, 166 - width_of(widths, "1,000 Gold") - 4, 94, "Till", GOLD)
             C(ox, 70, 112, "1 / 2", CREAM)
             R(ox, 147, 112, "Sell", GOLD)
+    speech = ("Oi, you again! Every week the same face at my counter. Fine, fine. Carl has a soft spot for regulars, "
+              "and an even softer spot for regulars with coin. What'll it be?")
+    for i, opts in enumerate(([("What do you sell?"), ("Got anything for free?"), ("Goodbye, Carl.")],
+                              [("Tell me about the sewers under Goat Town."), ("Never mind, I'll be off.")])):
+        ox = pad + (2 + i) * (W + pad)
+        out.alpha_composite(art["talk_top"], (ox * S, pad * S))
+        out.alpha_composite(art[f"talk_bottom_{len(opts)}"], (ox * S, (pad + TOP_H) * S))
+        draw(out, ncells, nwidths, ox + 9, pad + NAME_Y, "Carl the Kobold", GOLD, NAME_H, NAME_CELL)
+        out.alpha_composite(pics["carl"], ((ox + PORTRAIT[0]) * S, (pad + PORTRAIT[1]) * S))
+        for k, line in enumerate(talk_wrap(widths, speech)[0]):
+            T(ox, talk_line_x(k), TALK_LINE_Y0 + TALK_LINE_STEP * k, line, CREAM)
+        if len(opts) == 3:
+            for k, o in enumerate(opts):
+                C(ox, 15, TALK_ROWS[k] + 4, str(k + 1), (60, 40, 12))
+                T(ox, 24, TALK_ROWS[k] + 4, o, CREAM)
+        else:
+            for (x0, x1), o in zip(TALK_CARDS, opts):
+                lines = card_wrap(widths, o, x1 - x0 - 8)
+                y0 = TALK_ROWS[0] + (54 - (len(lines) * 10 - 2)) // 2
+                for k, line in enumerate(lines):
+                    C(ox, (x0 + x1) // 2, y0 + 10 * k, line, CREAM)
     out.save(path)
+
+
+def card_wrap(widths, text, room, most=5):
+    lines, line = [], ""
+    for word in text.split(" "):
+        cand = word if not line else line + " " + word
+        if width_of(widths, cand) <= room or not line:
+            line = cand
+        else:
+            lines.append(line)
+            line = word
+    lines.append(line)
+    return lines[:most]
+
+
+def editor_assets(path, built):
+    """Everything tools/dialogue-editor needs to draw the talk screen exactly like the game: art, portraits, fonts."""
+    import base64, io
+    art, pics, widths, cells, nwidths, ncells = built
+    def uri(im):
+        buf = io.BytesIO()
+        im.save(buf, "PNG", optimize=True)
+        return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    def font(cellmap, wmap, cell):
+        codes = list(cellmap)
+        rows = (len(codes) + COLUMNS - 1) // COLUMNS
+        im = Image.new("RGBA", (cell * COLUMNS, cell * rows), (0, 0, 0, 0))
+        for i, code in enumerate(codes):
+            im.alpha_composite(cellmap[code], ((i % COLUMNS) * cell, (i // COLUMNS) * cell))
+        return {"sheet": uri(im), "cell": cell, "cols": COLUMNS, "codes": codes, "widths": {str(k): v for k, v in wmap.items() if k < 0xE000 or k in cellmap}}
+    npcs, cur = {}, None
+    for line in (ROOT.parent / "src/main/resources/npc3/screens.yml").read_text(encoding="utf-8").splitlines():
+        if line and not line[0].isspace() and not line.startswith("#") and line.rstrip().endswith(":"):
+            cur = npcs.setdefault(line.rstrip()[:-1], {})
+        elif cur is not None and line.startswith("  ") and ":" in line and not line.strip().startswith(("labels", "icons", "#")):
+            k, v = line.strip().split(":", 1)
+            if k in ("name", "title", "portrait"):
+                cur[k] = v.strip().strip("'\"")
+    data = {
+        "npcs": npcs,
+        "S": S, "W": W, "TOP_H": TOP_H, "BOTTOM_H": BOTTOM_H,
+        "layout": {"portrait": PORTRAIT, "nameY": NAME_Y, "nameX": 9, "lineY0": TALK_LINE_Y0, "lineStep": TALK_LINE_STEP,
+                   "lines": TALK_LINES, "narrow": TALK_NARROW, "narrowX": TALK_NARROW_X, "wideX": TALK_WIDE_X,
+                   "right": TALK_RIGHT, "rows": TALK_ROWS, "cards": TALK_CARDS},
+        "colours": {"gold": GOLD, "cream": CREAM, "muted": MUTED},
+        "art": {k: uri(v) for k, v in art.items() if k.startswith("talk_")},
+        "portraits": {k: uri(v) for k, v in pics.items()},
+        "text": font(cells, widths, LINE_CELL),
+        "name": font(ncells, nwidths, NAME_CELL),
+    }
+    head = "// Generated by tools/npc3_art.py: talk screen art, portraits and fonts for the dialogue editor." + chr(10)
+    Path(path).write_text(head + "window.NPC3 = " + json.dumps(data, separators=(",", ":")) + ";" + chr(10), encoding="utf-8")
 
 
 if __name__ == "__main__":
     built = build(Path(sys.argv[1]))
     if len(sys.argv) > 2:
         preview(sys.argv[2], built)
+    editor_assets(ROOT / "dialogue-editor/npc3-assets.js", built)

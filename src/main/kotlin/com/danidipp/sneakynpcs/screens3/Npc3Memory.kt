@@ -13,7 +13,7 @@ import org.bukkit.persistence.PersistentDataType
 internal object Npc3Memory {
     private const val UUID_PLACEHOLDER = "%sneakycharacters_character_uuid%"
 
-    private fun characterId(player: Player): String =
+    fun characterId(player: Player): String =
         (placeholder(player, UUID_PLACEHOLDER) ?: player.uniqueId.toString()).lowercase().filter { it.isLetterOrDigit() || it == '-' }
 
     private fun placeholder(player: Player, placeholder: String): String? {

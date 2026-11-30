@@ -1,0 +1,392 @@
+@file:Suppress("UnstableApiUsage")
+package com.danidipp.sneakynpcs.screens3
+
+import com.danidipp.sneakynpcs.NPC
+import com.danidipp.sneakynpcs.SneakyNPCs
+import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
+import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
+import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
+import com.danidipp.sneakynpcs.talk.Action
+import com.danidipp.sneakynpcs.talk.Condition
+import com.danidipp.sneakynpcs.talk.Dialogue
+import com.danidipp.sneakynpcs.talk.DialogueMemory
+import com.danidipp.sneakynpcs.talk.DialogueNode
+import com.danidipp.sneakynpcs.talk.DialogueOption
+import com.sneakyitems.util.magicitems.MagicItems
+import com.sneakyutils.signals.ChronicleEvent
+import com.sneakyutils.util.DisplayOnlyInventoryHolder
+import io.papermc.paper.datacomponent.DataComponentTypes
+import me.clip.placeholderapi.PlaceholderAPI
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.format.NamedTextColor
+import net.kyori.adventure.text.format.TextDecoration
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
+import org.bukkit.Bukkit
+import org.bukkit.Material
+import org.bukkit.NamespacedKey
+import org.bukkit.SoundCategory
+import org.bukkit.entity.Player
+import org.bukkit.event.EventHandler
+import org.bukkit.event.inventory.InventoryClickEvent
+import org.bukkit.event.inventory.InventoryCloseEvent
+import org.bukkit.event.inventory.InventoryDragEvent
+import org.bukkit.event.inventory.InventoryType
+import org.bukkit.inventory.Inventory
+import org.bukkit.inventory.ItemStack
+import org.bukkit.scheduler.BukkitTask
+import kotlin.random.Random
+import com.danidipp.sneakynpcs.screens3.Npc3TalkLayout.CARDS
+import com.danidipp.sneakynpcs.screens3.Npc3TalkLayout.LINE_STEP
+import com.danidipp.sneakynpcs.screens3.Npc3TalkLayout.LINE_Y0
+import com.danidipp.sneakynpcs.screens3.Npc3TalkLayout.ROWS
+import com.danidipp.sneakynpcs.screens3.Npc3TalkLayout.cardWrap
+import com.danidipp.sneakynpcs.screens3.Npc3TalkLayout.lineX
+import com.danidipp.sneakynpcs.screens3.Npc3TalkLayout.wrap
+
+/**
+ * Talking to an NPC (the hub's Talk row, or /sneakynpcs talk): the NPC's words type out beside their portrait with a
+ * little voice blip every few letters, then two or three answers show as buttons over the hidden inventory. The tree
+ * comes from the NPC's [Dialogue] file. The text grows by retitling the open window ([Npc3Mask.retitle]), so the cursor
+ * never jumps; a click skips the typing. Esc goes back to the hub, the X (or an answer with no next line) leaves.
+ */
+internal class Npc3Talk(
+    private val plugin: SneakyNPCs,
+    private val config: Npc3Config,
+    private val npc: NPC,
+    private val player: Player,
+    private val dialogue: Dialogue,
+) : DisplayOnlyInventoryHolder {
+    private enum class State { TYPING, PAGE_DONE, CHOOSING }
+
+    private var inventory: Inventory = Bukkit.createInventory(this, 54, Component.empty())
+    private var node: DialogueNode? = null
+    private var pages: List<List<String>> = emptyList()
+    private var pageIndex = 0
+    private var shown = 0
+    private var pageText = ""
+    private var state = State.TYPING
+    private var options: List<DialogueOption> = emptyList()
+    private var wait = 0
+    private var letters = 0
+    private var task: BukkitTask? = null
+    private var switching = false
+    /** leaving on purpose (an answer, the X, back to the hub): the close isn't Esc */
+    private var ended = false
+    /** false once retitling failed: the text then shows whole */
+    private var animated = true
+
+    override fun getInventory() = inventory
+
+    fun open(): Boolean {
+        val entry = dialogue.entries.firstOrNull { it.node in dialogue.nodes && passes(it.conditions) } ?: return false
+        enter(entry.node, first = true)
+        return true
+    }
+
+    private fun enter(id: String, first: Boolean = false) {
+        val next = dialogue.nodes[id] ?: return leave()
+        node = next
+        if (!next.once || !DialogueMemory.heardNode(player, npc.id, next.id)) {
+            run(next.actions)
+            if (next.once) DialogueMemory.markHeard(player, npc.id, next.id)
+        }
+        options = visible(next)
+        pages = wrap(fill(next.text)).ifEmpty { listOf(listOf("")) }
+        pageIndex = 0
+        startPage()
+        if (first) openWindow() else redraw()
+        if (task == null) task = Bukkit.getScheduler().runTaskTimer(plugin, Runnable { tick() }, 1L, 1L)
+    }
+
+    private fun startPage() {
+        pageText = pages[pageIndex].joinToString("")
+        shown = 0
+        letters = 0
+        wait = 2
+        state = State.TYPING
+        if (!animated) finishPage()
+    }
+
+    private fun finishPage() {
+        shown = pageText.length
+        state = if (pageIndex < pages.size - 1) State.PAGE_DONE else State.CHOOSING
+    }
+
+    private fun tick() {
+        if (!player.isOnline || player.openInventory.topInventory.holder !== this) return stop()
+        if (state != State.TYPING) return
+        if (wait > 0) {
+            wait--
+            return
+        }
+        var blip = false
+        for (k in 0 until dialogue.speed) {
+            if (shown >= pageText.length) break
+            val c = pageText[shown++]
+            if (c.isLetterOrDigit() && letters++ % dialogue.voice.every == 0) blip = true
+            val endOfWord = shown >= pageText.length || pageText[shown] == ' '
+            if (c in ".!?" && endOfWord) { wait = SENTENCE_PAUSE; break }
+            if (c in ",;:" && endOfWord) { wait = COMMA_PAUSE; break }
+        }
+        if (blip) voice()
+        if (shown >= pageText.length) finishPage()
+        redraw()
+    }
+
+    private fun voice() {
+        val v = dialogue.voice
+        val pitch = (v.pitch * (1f + (Random.nextFloat() * 2f - 1f) * v.variance)).coerceIn(0.5f, 2f)
+        player.playSound(player.location, v.sound, SoundCategory.VOICE, v.volume, pitch)
+    }
+
+    // --- drawing
+
+    private fun title(): Component {
+        val t = Npc3Text().art(TALK_TOP).name(Npc3Layout.NAME_X, config.name, GOLD)
+        val nameEnd = Npc3Layout.NAME_X + Npc3Text.nameWidth(config.name)
+        if (config.title.isNotBlank() && nameEnd + 8 + Npc3Text.width(config.title) <= Npc3Layout.RIGHT) {
+            t.right(Npc3Layout.RIGHT, 6, config.title, MUTED)
+        }
+        val choices = if (state == State.CHOOSING) options.size else 0
+        t.art((TALK_BOTTOM.code + choices).toChar(), 0)
+        t.art(Npc3Layout.portrait(config.portraitName), Npc3Layout.PORTRAIT_X)
+        var left = shown
+        for ((i, line) in pages[pageIndex].withIndex()) {
+            if (left <= 0) break
+            t.text(lineX(i), LINE_Y0 + LINE_STEP * i, line.take(left), CREAM)
+            left -= line.length
+        }
+        when (state) {
+            State.TYPING -> t.center(88, ROWS[1] + 4, "Click to skip", MUTED)
+            State.PAGE_DONE -> t.center(88, ROWS[1] + 4, "Click to continue", GOLD)
+            State.CHOOSING -> when (options.size) {
+                1 -> t.center(88, ROWS[1] + 4, Npc3Text.fit(options[0].text, 150), CREAM)
+                2 -> options.forEachIndexed { i, o ->
+                    val (x0, x1) = CARDS[i]
+                    val lines = cardWrap(o.text, x1 - x0 - 8)
+                    val y0 = ROWS[0] + (54 - (lines.size * LINE_STEP - 2)) / 2
+                    lines.forEachIndexed { k, line -> t.center((x0 + x1) / 2, y0 + LINE_STEP * k, line, CREAM) }
+                }
+                else -> options.forEachIndexed { i, o ->
+                    t.center(15, ROWS[i] + 4, "${i + 1}", BADGE_INK)
+                    t.text(24, ROWS[i] + 4, Npc3Text.fit(o.text, 141), CREAM)
+                }
+            }
+        }
+        return t.build()
+    }
+
+    /** The 36 items over the hidden inventory: the answers' buttons (their tooltips say them in full) and the X. */
+    private fun bottomItems(): Array<ItemStack?> {
+        val items = arrayOfNulls<ItemStack>(36)
+        if (state == State.CHOOSING) {
+            for (i in 0 until 27) {
+                val o = optionAt(i) ?: continue
+                items[i] = button(o.text, if (o.once) listOf("You can only say this once") else emptyList())
+            }
+        }
+        items[CLOSE] = button("Leave")
+        return items
+    }
+
+    /** The answer under hidden-inventory slot [i] (main rows 0-2, then the hotbar), for the answers' layout. */
+    private fun optionAt(i: Int): DialogueOption? {
+        if (i >= 27) return null
+        val row = i / 9
+        val col = i % 9
+        return when (options.size) {
+            1 -> options[0].takeIf { row == 1 }
+            2 -> when (col) { in 0..3 -> options[0]; in 5..8 -> options[1]; else -> null }
+            else -> options.getOrNull(row)
+        }
+    }
+
+    private fun openWindow() {
+        val fresh = Bukkit.createInventory(this, 54, title())
+        inventory = fresh
+        switching = true
+        mask.opening(player, 54)
+        player.openInventory(fresh)
+        mask.opened(player)
+        mask.show(player, bottomItems())
+        player.updateInventory()
+        switching = false
+    }
+
+    private fun redraw() {
+        if (!animated || !mask.retitle(player, title())) {
+            if (animated) {
+                animated = false
+                finishPage()
+            }
+            return openWindow()
+        }
+        mask.show(player, bottomItems())
+        player.updateInventory()
+    }
+
+    // --- clicks
+
+    private fun onClick(event: InventoryClickEvent) {
+        val raw = event.rawSlot
+        if (raw == 54 + CLOSE) return leave()
+        when (state) {
+            State.TYPING -> {
+                finishPage()
+                redraw()
+            }
+            State.PAGE_DONE -> {
+                pageIndex++
+                startPage()
+                redraw()
+            }
+            State.CHOOSING -> {
+                if (raw < 54) return
+                choose(optionAt(raw - 54) ?: return)
+            }
+        }
+    }
+
+    private fun choose(option: DialogueOption) {
+        player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
+        val from = node?.id ?: ""
+        if (option.once) DialogueMemory.markPicked(player, npc.id, option.id)
+        ChronicleEvent.of("sneakynpcs.talk_choice").actor(player).targetNamed("npc:${npc.id.lowercase()}")
+            .detail("node", from).detail("option", option.id).detail("once", option.once).text(option.text).fire()
+        run(option.actions)
+        when (val next = option.next) {
+            null -> leave()
+            Dialogue.HUB -> backToHub()
+            else -> enter(next)
+        }
+    }
+
+    private fun leave() {
+        ended = true
+        stop()
+        player.closeInventory()
+    }
+
+    private fun backToHub() {
+        ended = true
+        stop()
+        Npc3Screen(plugin, config, npc, player).open()
+    }
+
+    private fun stop() {
+        task?.cancel()
+        task = null
+    }
+
+    // --- conditions, actions, text
+
+    private fun visible(n: DialogueNode): List<DialogueOption> =
+        n.options.filter { !(it.once && DialogueMemory.pickedOnce(player, npc.id, it.id)) && passes(it.conditions) }
+            .take(Dialogue.MAX_OPTIONS)
+            .ifEmpty { listOf(DialogueOption("_farewell", "Farewell.", null, false, emptyList(), emptyList())) }
+
+    private fun reputation() = plugin.persistenceManager.dataCache[player.uniqueId]?.getReputation(npc.id) ?: 0.0
+
+    private fun passes(conditions: List<Condition>) = conditions.all { c ->
+        when (c) {
+            is Condition.Flag -> DialogueMemory.hasFlag(player, c.flag) == c.set
+            is Condition.Reputation -> reputation().let { rep -> (c.min == null || rep >= c.min) && (c.max == null || rep <= c.max) }
+            is Condition.Permission -> player.hasPermission(c.permission)
+            is Condition.Tag -> (placeholder("%sneakycharacters_character_hastag_${c.tag}%")?.lowercase() in setOf("true", "yes", "1")) == c.has
+            is Condition.Chance -> Random.nextDouble(100.0) < c.percent
+        }
+    }
+
+    private fun run(actions: List<Action>) {
+        for (a in actions) {
+            when (a) {
+                is Action.GiveItem -> give(a)
+                is Action.Reputation -> plugin.persistenceManager.dataCache[player.uniqueId]?.addReputation(npc.id, a.amount)
+                is Action.SetFlag -> DialogueMemory.setFlag(player, a.flag, a.set)
+                is Action.Command -> {
+                    val command = fillPapi(a.command.replace("%player%", player.name)).removePrefix("/")
+                    if (!Bukkit.dispatchCommand(if (a.console) Bukkit.getConsoleSender() else player, command)) {
+                        plugin.logger.warning("Dialogue '${npc.id}': command '$command' failed for ${player.name}")
+                    }
+                }
+                is Action.Sound -> player.playSound(player.location, a.sound, SoundCategory.MASTER, a.volume, a.pitch)
+            }
+        }
+    }
+
+    private fun give(a: Action.GiveItem) {
+        val magic = MagicItems.getMagicItemFromString(a.item) ?: run {
+            plugin.logger.warning("Dialogue '${npc.id}': item '${a.item}' doesn't exist; ${player.name} got nothing")
+            return
+        }
+        val template = magic.createFor(player, a.amount)
+        var remaining = a.amount
+        val max = template.maxStackSize.coerceAtLeast(1)
+        while (remaining > 0) {
+            val stack = template.clone().apply { amount = minOf(max, remaining) }
+            remaining -= stack.amount
+            player.inventory.addItem(stack).values.forEach { player.world.dropItemNaturally(player.location, it) }
+        }
+        plugin.inventoryTransactionLogger.log(player = player, removedItems = emptyList(), addedItems = listOf(template.clone().apply { amount = a.amount }))
+    }
+
+    /** {name} is the character's name; PlaceholderAPI placeholders are filled in. */
+    private fun fill(text: String) = fillPapi(text.replace("{name}", PlainTextComponentSerializer.plainText().serialize(player.displayName())))
+
+    private fun fillPapi(text: String) =
+        if (text.contains('%') && Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) PlaceholderAPI.setPlaceholders(player, text) else text
+
+    private fun placeholder(p: String): String? {
+        if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) return null
+        return PlaceholderAPI.setPlaceholders(player, p).takeIf { it != p }
+    }
+
+    companion object Listener : org.bukkit.event.Listener {
+        const val TALK_TOP = ''
+        /** E205 while typing, E206-E208 with 1-3 answers */
+        const val TALK_BOTTOM = ''
+
+        private const val CLOSE = 27 + 4
+        private const val BADGE_INK = 0x3C280C
+        private const val SENTENCE_PAUSE = 6
+        private const val COMMA_PAUSE = 3
+
+        private val mask get() = Npc3Screen.mask
+
+        private fun button(name: String, lore: List<String> = emptyList()) = ItemStack(Material.PAPER).apply {
+            editMeta { meta ->
+                meta.displayName(Component.text(name, NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false))
+                meta.lore(lore.map { Component.text(it, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false) })
+            }
+            setData(DataComponentTypes.ITEM_MODEL, NamespacedKey("lom", "invisible"))
+        }
+
+        @EventHandler
+        fun onClick(event: InventoryClickEvent) {
+            val talk = event.inventory.holder as? Npc3Talk ?: return
+            event.isCancelled = true
+            talk.onClick(event)
+        }
+
+        @EventHandler
+        fun onDrag(event: InventoryDragEvent) {
+            if (event.inventory.holder is Npc3Talk) event.isCancelled = true
+        }
+
+        @EventHandler
+        fun onClose(event: InventoryCloseEvent) {
+            val talk = event.inventory.holder as? Npc3Talk ?: return
+            val player = talk.player
+            if (mask.closed(player)) Bukkit.getScheduler().runTask(talk.plugin, Runnable { if (player.isOnline) player.updateInventory() })
+            if (talk.switching) return
+            talk.stop()
+            if (talk.ended) return
+            // Esc: back to the hub
+            Bukkit.getScheduler().runTask(talk.plugin, Runnable {
+                if (player.isOnline && player.openInventory.topInventory.type == InventoryType.CRAFTING) {
+                    Npc3Screen(talk.plugin, talk.config, talk.npc, player).open()
+                }
+            })
+        }
+    }
+}

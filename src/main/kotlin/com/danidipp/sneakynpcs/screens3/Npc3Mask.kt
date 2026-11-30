@@ -4,6 +4,7 @@ import io.netty.channel.ChannelDuplexHandler
 import io.netty.channel.ChannelHandlerContext
 import io.netty.channel.ChannelPromise
 import io.netty.channel.Channel
+import net.kyori.adventure.text.Component
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import org.bukkit.plugin.Plugin
@@ -121,6 +122,49 @@ internal class Npc3Mask(private val plugin: Plugin) {
             shown[p.uniqueId] = Array(36) { i -> items.getOrNull(i)?.let { asNms.invoke(it) } }
         } catch (ex: Throwable) {
             fail(ex)
+        }
+    }
+
+    @Volatile
+    private var titling: Boolean? = null   // null until the first retitle; false once it failed
+    private lateinit var newOpenScreen: MethodHandle
+    private lateinit var asVanilla: MethodHandle
+    private lateinit var send: java.lang.reflect.Method
+
+    /**
+     * Copied from SneakyBirds' Mask: a new title on p's open masked window without reopening it, so the cursor stays
+     * where it is (the talk screen's typewriter text). It sends `ClientboundOpenScreenPacket` with the open menu's
+     * container id and type; the client makes a new screen for the same container in the old one's place, with no close
+     * packet and no recentred cursor. The new screen's slots are empty until the contents come, so call
+     * updateInventory after it. False when it can't be done (the caller reopens instead).
+     */
+    fun retitle(p: Player, title: Component): Boolean {
+        val o = open[p.uniqueId] ?: return false
+        if (broken || o[0] == ANY || titling == false) return false
+        try {
+            if (titling == null) {
+                val l = MethodHandles.publicLookup()
+                val packet = Class.forName("net.minecraft.network.protocol.game.ClientboundOpenScreenPacket")
+                val menuType = Class.forName("net.minecraft.world.inventory.MenuType")
+                val vanilla = Class.forName("net.minecraft.network.chat.Component")
+                newOpenScreen = l.findConstructor(packet, MethodType.methodType(Void.TYPE, Int::class.javaPrimitiveType, menuType, vanilla))
+                asVanilla = l.findStatic(Class.forName("io.papermc.paper.adventure.PaperAdventure"), "asVanilla",
+                    MethodType.methodType(vanilla, Component::class.java))
+                send = Class.forName("net.minecraft.server.network.ServerCommonPacketListenerImpl")
+                    .getMethod("send", Class.forName("net.minecraft.network.protocol.Packet"))
+                titling = true
+            }
+            val sp = p.javaClass.getMethod("getHandle").invoke(p)
+            val menu = sp.javaClass.getField("containerMenu").get(sp)
+            val id = menu.javaClass.getField("containerId").getInt(menu)
+            if (id != o[0]) return false   // not our window any more
+            val type = menu.javaClass.getMethod("getType").invoke(menu)
+            send.invoke(sp.javaClass.getField("connection").get(sp), newOpenScreen.invoke(id, type, asVanilla.invoke(title)))
+            return true
+        } catch (ex: Throwable) {
+            titling = false
+            plugin.logger.warning("Couldn't retitle the NPC talk window ($ex); its text shows all at once instead.")
+            return false
         }
     }
 

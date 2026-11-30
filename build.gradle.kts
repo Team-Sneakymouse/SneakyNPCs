@@ -49,7 +49,7 @@ dependencies {
 		isTransitive = false
 	}
 	compileOnly("io.github.team-sneakymouse:sneakyitems:2026.11.20-b1b03c4a324f")
-	compileOnly("io.github.team-sneakymouse:sneakyutils:2026.11.10-7e1262ebd376")
+	compileOnly("io.github.team-sneakymouse:sneakyutils:2026.11.28-589857918c9b")
 	// Shops: purchases go on a carried pony credit card (PrincessDebtApi); optional at runtime
 	compileOnly("io.github.team-sneakymouse:sneakyhorses:2026.11.28-91be93cbe48d") { isTransitive = false }
 	compileOnly("io.github.team-sneakymouse:sneakyvariables:$sneakyVariablesVersion")

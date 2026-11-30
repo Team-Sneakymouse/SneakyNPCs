@@ -21,6 +21,8 @@ object SneakNPCCommand {
         // NPC Screens 3 is the only NPC window (Rob, 2026-11-27); opengui3 stays as an alias
         root.then(OpenGUI3Command.createCommand("opengui"))
         root.then(OpenGUI3Command.createCommand("opengui3"))
+        root.then(OpenGUI3Command.createCommand("talk", talk = true))
+        root.then(OpenGUI3Command.createResetCommand())
         root.then(QuestCommand.createCommand())
         root.then(ReputationCommand.createCommand())
         root.then(WalletCommand.createCommand())

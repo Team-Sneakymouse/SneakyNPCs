@@ -221,16 +221,14 @@ class PersistenceManager(val plugin: SneakyNPCs): Listener {
                 savePlayerData(data)
             }
 
-            // evict players who haven't been online since the last check from cache if it's clean
-            for ((uuid, data) in dataCache.entries.toList()) {
-                if (Bukkit.getPlayer(uuid) != null) continue
-                val offlinePlayer = Bukkit.getOfflinePlayer(uuid)
-
-                if (data.isDirty) continue // data either got dirty again just now or there is a saving problem. do nothing for now.
-
-                if (offlinePlayer.lastSeen < System.currentTimeMillis() - saveFrequency)
-                    dataCache.remove(uuid)
-            }
+            // Evict clean data of offline players. Runs on the main thread, so a join can't slip in between check and removal.
+            Bukkit.getScheduler().runTask(plugin, Runnable {
+                for ((uuid, data) in dataCache.entries.toList()) {
+                    if (Bukkit.getPlayer(uuid) != null) continue
+                    if (data.isDirty) continue // data either got dirty again just now or there is a saving problem. do nothing for now.
+                    dataCache.remove(uuid, data)
+                }
+            })
         }, saveFrequency, saveFrequency)
     }
 

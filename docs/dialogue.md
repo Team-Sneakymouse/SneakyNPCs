@@ -24,6 +24,12 @@ typing; long speech runs onto pages with "Click to continue". Esc goes back to t
 `/sneakynpcs talk <npc> [player]` opens a conversation directly; `/sneakynpcs talkreset [player] [npc]` forgets the
 current character's once-only answers and heard nodes (and, without an npc, their flags) for testing.
 
+## Who has a dialogue (2026-11-30)
+
+- Carl the Kobold (small example).
+- All 11 Jimmys (50-55 nodes each, 11-14 once-only item rewards each), written from the Jimmy quest sheet. They gossip about each other, and five rivalry groups share `jfeud_*` flags for multi-step arcs across two NPCs, each with a double-cross: Brickton / Slums / Royal, Darkvale / Magic School, Dwarven / Grove, Moonbay / Southshire, Goat Town / Sticky. Every Jimmy sets `jimmy_met_<district>` the first time you talk; Goat Town Jimmy's Great Jimmy Census rewards sets of five met Jimmys ("more than five is a waste").
+- `python tools/dialogue-check.py src/main/resources/dialogue/*.json [--layout]` checks every file (links, answers, page fit, unreachable nodes, once ids across files, item ids against `tools/dialogue-editor/known-items.txt`) and can lay the trees out for the editor.
+
 ## File format
 
 ```json

@@ -1,0 +1,1622 @@
+{
+  "npc": "JimmySouthshire",
+  "label": "Talk",
+  "hint": "Hear why Southshire is the best town, again",
+  "voice": {
+    "sound": "minecraft:block.note_block.pling",
+    "pitch": 1.1,
+    "variance": 0.15,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "s_first",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "jimmy_met_southshire"
+        }
+      ]
+    },
+    {
+      "node": "s_blab_angry",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_secret_blab"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_blab_seen"
+        }
+      ]
+    },
+    {
+      "node": "s_fish_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_fish_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_fish_sdone"
+        }
+      ]
+    },
+    {
+      "node": "s_river_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_river_m"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_river_s"
+        }
+      ]
+    },
+    {
+      "node": "s_peace",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_peace"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_peace_s"
+        }
+      ]
+    },
+    {
+      "node": "s_spy",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_spy_job"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_spy_s"
+        }
+      ]
+    },
+    {
+      "node": "s_fish_dare",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_fish_dare"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_fish_judge"
+        }
+      ]
+    },
+    {
+      "node": "s_greet"
+    }
+  ],
+  "nodes": {
+    "s_first": {
+      "text": "Yo Jimmy! How is hanging! Welcome to Southshire, best town in the city. Blue flowers, fluffy sheep, and a river with REAL fish in it.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jimmy_met_southshire"
+        }
+      ],
+      "options": [
+        {
+          "id": "southshire_s_first_1",
+          "text": "I'm {name}, actually.",
+          "next": "s_first_name"
+        },
+        {
+          "id": "southshire_s_first_2",
+          "text": "Real fish?",
+          "next": "s_first_fish"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "s_first_name": {
+      "text": "{name}, Jimmy, same thing. Here, spell thread. Our blue flowers and sheep drop it. Wizards go nuts for it once it's washed.",
+      "options": [
+        {
+          "id": "southshire_s_first_name_1",
+          "text": "Thanks!",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-spellThread",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_first_name_2",
+          "text": "Wizards?",
+          "next": "s_wizards"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "s_first_fish": {
+      "text": "River fish! Honest fish! Not salty bay fish that taste like a sailor's sock. Don't tell Moonbay Jimmy I said sock. Actually, do.",
+      "options": [
+        {
+          "id": "southshire_s_first_fish_1",
+          "text": "Ha, okay.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_first_fish_2",
+          "text": "Why the feud?",
+          "next": "s_feud_why"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "s_greet": {
+      "text": "Yo {name}! I'm walking here! ...Kidding, I'm standing here. Standing around town is my main job. What's up?",
+      "options": [
+        {
+          "id": "southshire_s_greet_1",
+          "text": "Let's chat.",
+          "next": "s_chat"
+        },
+        {
+          "id": "southshire_s_greet_2",
+          "text": "About Moonbay...",
+          "next": "s_feud"
+        },
+        {
+          "id": "southshire_s_greet_3",
+          "text": "Later, Jimmy."
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "s_chat": {
+      "text": "Chat? I got wizard news, mixtapes, and the best soup opinions in the city. Pick one, Jimmy.",
+      "options": [
+        {
+          "id": "southshire_s_chat_1",
+          "text": "Wizard news.",
+          "next": "s_wizards"
+        },
+        {
+          "id": "southshire_s_chat_2",
+          "text": "Mixtapes!",
+          "next": "s_tapes"
+        },
+        {
+          "id": "southshire_s_chat_3",
+          "text": "Soup opinions.",
+          "next": "s_soup"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "s_wizards": {
+      "text": "Me and the wizard boys meet at my place. We talk about the new spells and how much we hate them. Then card night. Then more hating.",
+      "options": [
+        {
+          "id": "southshire_s_wizards_1",
+          "text": "Card night?",
+          "next": "s_cards"
+        },
+        {
+          "id": "southshire_s_wizards_2",
+          "text": "What spells?",
+          "next": "s_spells"
+        },
+        {
+          "id": "southshire_s_wizards_3",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "s_cards": {
+      "text": "Cards, pizza, and so much mana we cast fifth level spells by accident. Last time a Jimmy turned into a goat. Goat Town Jimmy, so nobody noticed.",
+      "options": [
+        {
+          "id": "southshire_s_cards_1",
+          "text": "Can I come?",
+          "next": "s_cards_invite"
+        },
+        {
+          "id": "southshire_s_cards_2",
+          "text": "Sounds dangerous.",
+          "next": "s_wizards"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "s_cards_invite": {
+      "text": "Sure! Bring the supplies, that's the rule. Practice with this deck. It's only missing five cards. More than five would be a waste.",
+      "options": [
+        {
+          "id": "southshire_s_cards_invite_1",
+          "text": "Thanks, Jimmy!",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-deckofcards",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_cards_invite_2",
+          "text": "Maybe next time.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "s_spells": {
+      "text": "We beat a necromancer last month. He wanted to fuse every sheep into a mega sheep golem. In SOUTHSHIRE. Our sheep, Jimmy!",
+      "options": [
+        {
+          "id": "southshire_s_spells_1",
+          "text": "What happened?",
+          "next": "s_necro"
+        },
+        {
+          "id": "southshire_s_spells_2",
+          "text": "Back.",
+          "next": "s_wizards"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "s_necro": {
+      "text": "We buried him with ninety-nine devilish apples. Standard ritual. Also there's a door in my house that wasn't there yesterday. Unrelated. Probably.",
+      "options": [
+        {
+          "id": "southshire_s_necro_1",
+          "text": "A door?",
+          "next": "s_door"
+        },
+        {
+          "id": "southshire_s_necro_2",
+          "text": "Spooky.",
+          "next": "s_chat"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "s_door": {
+      "text": "Can't open it. I knocked. It knocked back. Five times. I'm told five is a good number, so I'm calling it a friend.",
+      "options": [
+        {
+          "id": "southshire_s_door_1",
+          "text": "Good plan.",
+          "next": "s_chat"
+        },
+        {
+          "id": "southshire_s_door_2",
+          "text": "Let me listen.",
+          "next": "s_door_secret",
+          "if": [
+            {
+              "type": "rep",
+              "min": 4
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "s_door_secret": {
+      "text": "...You hear it too? Waves. Gulls. A guy yelling about the moon. A Moonbay door. In SOUTHSHIRE. Tell nobody, Jimmy.",
+      "options": [
+        {
+          "id": "southshire_s_door_secret_1",
+          "text": "Why does it scare you?",
+          "next": "s_secret_confess"
+        },
+        {
+          "id": "southshire_s_door_secret_2",
+          "text": "Tell nobody. Got it.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "s_tapes": {
+      "text": "Mixtapes, Jimmy! You need a banger for walking here. Free Bird, Journey, Runaway. My workout tape is Eye of the Tiger on loop.",
+      "options": [
+        {
+          "id": "southshire_s_tapes_1",
+          "text": "Got a favourite?",
+          "next": "s_tape_fav"
+        },
+        {
+          "id": "southshire_s_tapes_2",
+          "text": "Walking where?",
+          "next": "s_walking"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "s_tape_fav": {
+      "text": "Bonna Vista. Don't tell anyone. Moonbay Jimmy plays it at his retirement community. I listen through the fence. For research.",
+      "options": [
+        {
+          "id": "southshire_s_tape_fav_1",
+          "text": "Research. Sure.",
+          "next": "s_chat"
+        },
+        {
+          "id": "southshire_s_tape_fav_2",
+          "text": "Spying, you mean?",
+          "next": "s_petty"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "s_walking": {
+      "text": "HERE, Jimmy! I'm walking HERE! It's a lifestyle. Moonbay Jimmy says I stole it from him. He stole it from a cab driver.",
+      "options": [
+        {
+          "id": "southshire_s_walking_1",
+          "text": "What's a cab?",
+          "next": "s_chat"
+        },
+        {
+          "id": "southshire_s_walking_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "s_soup": {
+      "text": "Soup is a drink AND a food. It's the only food that does two jobs. Like me. I stand AND I walk.",
+      "options": [
+        {
+          "id": "southshire_s_soup_1",
+          "text": "Best soup?",
+          "next": "s_soup_best"
+        },
+        {
+          "id": "southshire_s_soup_2",
+          "text": "Back.",
+          "next": "s_chat"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "s_soup_best": {
+      "text": "Cheese soup. Grove stew is fine. Moonbay chowder? That's just ocean with chunks. Here, potatoes for your next soup.",
+      "options": [
+        {
+          "id": "southshire_s_soup_best_1",
+          "text": "Thanks!",
+          "next": "s_chat",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-friedpotatoes",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_soup_best_2",
+          "text": "Ocean with chunks, ha.",
+          "next": "s_chat"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "s_feud": {
+      "text": "Moonbay. Ugh. Salt, sand, and a Jimmy who thinks a puddle with a moon over it is a personality. What about him?",
+      "options": [
+        {
+          "id": "southshire_s_feud_1",
+          "text": "Why the feud?",
+          "next": "s_feud_why"
+        },
+        {
+          "id": "southshire_s_feud_2",
+          "text": "Any news?",
+          "next": "s_feud_more"
+        },
+        {
+          "id": "southshire_s_feud_3",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "s_feud_why": {
+      "text": "He says Moonbay has the best fish. So I'm buying naming rights to the South Shire River. A named river beats a nameless bay.",
+      "options": [
+        {
+          "id": "southshire_s_feud_why_1",
+          "text": "Name it what?",
+          "next": "s_river"
+        },
+        {
+          "id": "southshire_s_feud_why_2",
+          "text": "Gossip on other Jimmys?",
+          "next": "s_gossip"
+        },
+        {
+          "id": "southshire_s_feud_why_3",
+          "text": "Why so mad, really?",
+          "next": "s_secret_confess",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "s_river": {
+      "text": "South Shire River, OFFICIALLY. With a sign. Go tell Moonbay Jimmy. Tell him his bay is just where my river goes to retire.",
+      "options": [
+        {
+          "id": "southshire_s_river_1",
+          "text": "I'll tell him.",
+          "next": "s_river_sent",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_river_claim"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_river_claim"
+            }
+          ]
+        },
+        {
+          "id": "southshire_s_river_2",
+          "text": "Bit petty?",
+          "next": "s_petty"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "s_river_sent": {
+      "text": "Ha! Watch his face. If it goes red like a crab, I want details. Every detail. How red. What kind of crab.",
+      "options": [
+        {
+          "id": "southshire_s_river_sent_1",
+          "text": "Will do."
+        },
+        {
+          "id": "southshire_s_river_sent_2",
+          "text": "I'm walking here!",
+          "next": "s_walking"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "s_petty": {
+      "text": "Petty? I'm COMPETING. He got pools, I got twenty bigger pools. He built a deck, I'm getting a train set. That's healthy.",
+      "options": [
+        {
+          "id": "southshire_s_petty_1",
+          "text": "Train set?",
+          "next": "s_train"
+        },
+        {
+          "id": "southshire_s_petty_2",
+          "text": "Very healthy.",
+          "next": "s_feud"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "s_train": {
+      "text": "Toy train in the basement. Full grandpa mode. Engine, cargo, passenger, caboose. Don't tell Moonbay, he'll put it on his string board.",
+      "options": [
+        {
+          "id": "southshire_s_train_1",
+          "text": "Can I see it?",
+          "next": "s_train_see"
+        },
+        {
+          "id": "southshire_s_train_2",
+          "text": "Your secret's safe.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "s_train_see": {
+      "text": "Choo choo! Careful, the caboose is a spare. ...You know what, take it. Every Jimmy needs a caboose. That's a proverb now.",
+      "options": [
+        {
+          "id": "southshire_s_train_see_1",
+          "text": "Choo choo!",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-toytraincaboose",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_train_see_2",
+          "text": "Keep it.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "s_gossip": {
+      "text": "Gossip? Sure. Grove Jimmy, Dwarven Jimmy, or the rest of the bunch?",
+      "options": [
+        {
+          "id": "southshire_s_gossip_1",
+          "text": "Grove Jimmy.",
+          "next": "s_g_grove"
+        },
+        {
+          "id": "southshire_s_gossip_2",
+          "text": "Dwarven Jimmy.",
+          "next": "s_g_dwarf"
+        },
+        {
+          "id": "southshire_s_gossip_3",
+          "text": "The rest.",
+          "next": "s_g_rest"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "s_g_grove": {
+      "text": "Grove Jimmy's hunting a kraken in his lake. At least lakes are honest. A bay is just a lake that lies about it.",
+      "options": [
+        {
+          "id": "southshire_s_g_grove_1",
+          "text": "Bays lie?",
+          "next": "s_feud"
+        },
+        {
+          "id": "southshire_s_g_grove_2",
+          "text": "Back.",
+          "next": "s_gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "s_g_dwarf": {
+      "text": "Dwarven Jimmy swears he's not a kobold. Nobody asked. He also has a pet boulder. Named it Jimmy. Of course he did.",
+      "options": [
+        {
+          "id": "southshire_s_g_dwarf_1",
+          "text": "A pet boulder?",
+          "next": "s_gossip"
+        },
+        {
+          "id": "southshire_s_g_dwarf_2",
+          "text": "Back.",
+          "next": "s_gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "s_g_rest": {
+      "text": "Slums Jimmy carries pocket sand. Sticky Jimmy wants to steal the ocean. Good, take Moonbay's. Royal Jimmy's revolution is a week away. Always a week away.",
+      "options": [
+        {
+          "id": "southshire_s_g_rest_1",
+          "text": "How many Jimmys?",
+          "next": "s_g_count"
+        },
+        {
+          "id": "southshire_s_g_rest_2",
+          "text": "Back.",
+          "next": "s_gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "s_g_count": {
+      "text": "Last count there were five. Then five more. Then I stopped, because more than five is a waste.",
+      "options": [
+        {
+          "id": "southshire_s_g_count_1",
+          "text": "Fair.",
+          "next": "s_chat"
+        },
+        {
+          "id": "southshire_s_g_count_2",
+          "text": "That's ten.",
+          "next": "s_chat"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "s_feud_more": {
+      "text": "News for Moonbay? Or did HE send YOU? You can tell me, Jimmy. I'm a wizard. Mostly.",
+      "options": [
+        {
+          "id": "southshire_s_feud_more_1",
+          "text": "He's from Southshire.",
+          "next": "s_secret_m",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_secret_m"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_secret_s"
+            }
+          ]
+        },
+        {
+          "id": "southshire_s_feud_more_2",
+          "text": "What's his weakness?",
+          "next": "s_weak"
+        },
+        {
+          "id": "southshire_s_feud_more_3",
+          "text": "Back.",
+          "next": "s_feud"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "s_weak": {
+      "text": "Pools. He's got five. I got twenty. Biggest pool in town, Jimmy, I did NOT skimp. Also shells. He cries if you call them rocks.",
+      "options": [
+        {
+          "id": "southshire_s_weak_1",
+          "text": "Rocks with dreams?",
+          "next": "s_feud"
+        },
+        {
+          "id": "southshire_s_weak_2",
+          "text": "That's mean.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "s_secret_m": {
+      "text": "FROM SOUTHSHIRE?! That traitor! That deserter! That... that guy who left me alone with all the sheep...",
+      "options": [
+        {
+          "id": "southshire_s_secret_m_1",
+          "text": "You miss him?",
+          "next": "s_secret_confess"
+        },
+        {
+          "id": "southshire_s_secret_m_2",
+          "text": "He's a traitor!",
+          "next": "s_secret_angry"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "s_secret_angry": {
+      "text": "TRAITOR! ...Yeah. Okay. I don't hate him. I kind of have a secret too. Don't laugh.",
+      "options": [
+        {
+          "id": "southshire_s_secret_angry_1",
+          "text": "Tell me.",
+          "next": "s_secret_confess"
+        },
+        {
+          "id": "southshire_s_secret_angry_2",
+          "text": "I'll laugh.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "s_secret_confess": {
+      "text": "I love Moonbay. There. I sleep on a Moonbay couch. I'm planning a whole art show of the deep blue sea. If anyone finds out, I'm finished.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jfeud_secret_s"
+        }
+      ],
+      "options": [
+        {
+          "id": "southshire_s_secret_confess_1",
+          "text": "Your secret's safe.",
+          "next": "s_secret_safe",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_secret_confess_2",
+          "text": "Interesting...",
+          "next": "s_secret_worry"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "s_secret_safe": {
+      "text": "You're a real Jimmy, Jimmy. Here, a Southshire lamp. It glows blue. Like the sea. Don't make it weird.",
+      "options": [
+        {
+          "id": "southshire_s_secret_safe_1",
+          "text": "Not weird at all.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-southshirewoodenlamp",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_secret_safe_2",
+          "text": "Little weird.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "s_secret_worry": {
+      "text": "Why'd you say interesting like that? Jimmy? JIMMY? ...I'm gonna go stand somewhere. Nervously.",
+      "options": [
+        {
+          "id": "southshire_s_secret_worry_1",
+          "text": "Relax, Jimmy.",
+          "next": "s_greet"
+        },
+        {
+          "id": "southshire_s_secret_worry_2",
+          "text": "Bye!"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "s_fish_dare": {
+      "text": "Wait. A FISH-OFF? In his POOLS? Against my stormsnappers? Ha! I accept! But we need a judge. You, Jimmy.",
+      "options": [
+        {
+          "id": "southshire_s_fish_dare_1",
+          "text": "I'll judge fairly.",
+          "next": "s_fish_fair",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_judge"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_fish_dare_2",
+          "text": "What's in it for me?",
+          "next": "s_fish_bribe"
+        },
+        {
+          "id": "southshire_s_fish_dare_3",
+          "text": "Not now.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "s_fish_fair": {
+      "text": "Fair! Fine. Fair is good. My fish will win anyway. Go tell him Southshire is ready to fish.",
+      "options": [
+        {
+          "id": "southshire_s_fish_fair_1",
+          "text": "Off I go."
+        },
+        {
+          "id": "southshire_s_fish_fair_2",
+          "text": "Good luck!"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "s_fish_bribe": {
+      "text": "Heh. A Jimmy who gets it. Two burgers and a cola, now. More after, if a certain Southshire fish wins. Deal?",
+      "options": [
+        {
+          "id": "southshire_s_fish_bribe_1",
+          "text": "Deal.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_judge"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_bribed"
+            },
+            {
+              "type": "item",
+              "item": "item-burgersouthshire",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-cola",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_fish_bribe_2",
+          "text": "No, I'll be fair.",
+          "next": "s_fish_fair",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_judge"
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "s_fish_after": {
+      "text": "So. The fish-off. I was there. You were there. Let's talk about what you said, judge.",
+      "options": [
+        {
+          "id": "southshire_s_fish_after_1",
+          "text": "Southshire won!",
+          "next": "s_fish_won",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_swin"
+            }
+          ]
+        },
+        {
+          "id": "southshire_s_fish_after_2",
+          "text": "Moonbay won.",
+          "next": "s_fish_lost",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_mwin"
+            }
+          ]
+        },
+        {
+          "id": "southshire_s_fish_after_3",
+          "text": "It was a tie.",
+          "next": "s_fish_tie",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_tie"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "s_fish_won": {
+      "text": "SOUTHSHIRE WINS! River fish forever! I'm buying a trophy. Two trophies. One to look at, one to point at Moonbay.",
+      "options": [
+        {
+          "id": "southshire_s_fish_won_1",
+          "text": "Congrats, Jimmy!",
+          "next": "s_greet",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_fish_bribed"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_sdone"
+            },
+            {
+              "type": "item",
+              "item": "item-applepie",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_fish_won_2",
+          "text": "Where's my bonus?",
+          "next": "s_fish_bonus",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_bribed"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_sdone"
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "s_fish_bonus": {
+      "text": "Right, the bonus. As agreed. Very legal. Here's your straw. Southshire straw, Jimmy, the finest. What, you wanted gold?",
+      "options": [
+        {
+          "id": "southshire_s_fish_bonus_1",
+          "text": "Straw?!",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-straw",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_fish_bonus_2",
+          "text": "Fine.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "s_fish_lost": {
+      "text": "Moonbay won? MOONBAY? His fish was wearing a little hat! That's cheating! ...Fine. I'll go stand in my field. Sadly.",
+      "options": [
+        {
+          "id": "southshire_s_fish_lost_1",
+          "text": "About our deal...",
+          "next": "s_fish_betrayed",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_bribed"
+            }
+          ]
+        },
+        {
+          "id": "southshire_s_fish_lost_2",
+          "text": "Better luck next time.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_sdone"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "s_fish_betrayed": {
+      "text": "Our DEAL? I gave you burgers, Jimmy! Two burgers and a cola! You double-crossed me for a fish in a hat!",
+      "options": [
+        {
+          "id": "southshire_s_fish_betrayed_1",
+          "text": "Sorry, Jimmy.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_sdone"
+            },
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_fish_betrayed_2",
+          "text": "His fish was better.",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_sdone"
+            },
+            {
+              "type": "rep",
+              "amount": -5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "s_fish_tie": {
+      "text": "A tie. We share a trophy. I get it Monday to Friday, he gets weekends. That's the deal I just made up.",
+      "options": [
+        {
+          "id": "southshire_s_fish_tie_1",
+          "text": "Fair. Cheese?",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_sdone"
+            },
+            {
+              "type": "item",
+              "item": "item-cheese",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_fish_tie_2",
+          "text": "Very fair.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_sdone"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "s_river_after": {
+      "text": "So? What did the crab-faced sailor say about MY river?",
+      "options": [
+        {
+          "id": "southshire_s_river_after_1",
+          "text": "Moonbay River.",
+          "next": "s_river_moon",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_river_moon"
+            }
+          ]
+        },
+        {
+          "id": "southshire_s_river_after_2",
+          "text": "Jimmy River.",
+          "next": "s_river_jimmy",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_river_jimmy"
+            }
+          ]
+        },
+        {
+          "id": "southshire_s_river_after_3",
+          "text": "The {name} River.",
+          "next": "s_river_me",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_river_me"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "s_river_moon": {
+      "text": "MOONBAY RIVER?! It's MY river! I'm writing a petition. Five signatures. More than five is a waste.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jfeud_river_s"
+        }
+      ],
+      "options": [
+        {
+          "id": "southshire_s_river_moon_1",
+          "text": "Good luck.",
+          "next": "s_greet"
+        },
+        {
+          "id": "southshire_s_river_moon_2",
+          "text": "Can I sign?",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "s_river_jimmy": {
+      "text": "Jimmy River. Every Jimmy can say it's named after them. Including me. ESPECIALLY me. Genius. Here, for the peace treaty.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jfeud_river_s"
+        }
+      ],
+      "options": [
+        {
+          "id": "southshire_s_river_jimmy_1",
+          "text": "Peace at last.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-southshirewoodensofasingle",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_river_jimmy_2",
+          "text": "Keep it.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "s_river_me": {
+      "text": "The {name} River? After YOU? ...You know what, fine. Better you than him. Here's the deed. It's a burger. Burgers are deeds here.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jfeud_river_s"
+        }
+      ],
+      "options": [
+        {
+          "id": "southshire_s_river_me_1",
+          "text": "Best deed ever.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-burgersouthshire",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_river_me_2",
+          "text": "Is that legal?",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "s_spy": {
+      "text": "Hey Jimmy. You're looking at my house real hard. Squinty. Like a Moonbay Jimmy would look. What's going on?",
+      "options": [
+        {
+          "id": "southshire_s_spy_1",
+          "text": "Just admiring it.",
+          "next": "s_spy_snoop",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_spy_s"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_spy_real"
+            }
+          ]
+        },
+        {
+          "id": "southshire_s_spy_2",
+          "text": "Moonbay sent me to spy.",
+          "next": "s_spy_turn",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_spy_s"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_spy_fake"
+            }
+          ]
+        },
+        {
+          "id": "southshire_s_spy_3",
+          "text": "Nothing. Never mind.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "unflag",
+              "flag": "jfeud_spy_job"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "s_spy_snoop": {
+      "text": "Aw, thanks! Come on in! Mind the toy trains. And the wizards. That's just Tuesday. Don't touch the door that knocks.",
+      "options": [
+        {
+          "id": "southshire_s_spy_snoop_1",
+          "text": "Nice place!",
+          "next": "s_greet"
+        },
+        {
+          "id": "southshire_s_spy_snoop_2",
+          "text": "Door that knocks?",
+          "next": "s_door"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "s_spy_turn": {
+      "text": "He WHAT? That paranoid shell collector! Okay, double agent. Tell him the shadow following him is a Southshire wizard. Here's your pay.",
+      "options": [
+        {
+          "id": "southshire_s_spy_turn_1",
+          "text": "Pleasure.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_spy_turn_2",
+          "text": "You're terrible.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "s_blab_angry": {
+      "text": "You TOLD him. About the couch. He put up a SIGN, Jimmy. A sign with a couch on it. And my face on the couch.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jfeud_blab_seen"
+        },
+        {
+          "type": "rep",
+          "amount": -5
+        }
+      ],
+      "once": true,
+      "options": [
+        {
+          "id": "southshire_s_blab_angry_1",
+          "text": "I'm sorry.",
+          "next": "s_forgive"
+        },
+        {
+          "id": "southshire_s_blab_angry_2",
+          "text": "It was funny."
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "s_forgive": {
+      "text": "...Fine. He's secretly from here anyway, so we're even. Two Jimmys who love each other's towns. Disgusting.",
+      "options": [
+        {
+          "id": "southshire_s_forgive_1",
+          "text": "Truce?",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_forgive_2",
+          "text": "Very disgusting.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "s_peace": {
+      "text": "A Moonbay chair... from him? Fell off a boat, huh? ...Tell him thanks. And take him this. Tell him it fell off a sheep.",
+      "options": [
+        {
+          "id": "southshire_s_peace_1",
+          "text": "I'll deliver it.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-southshirechair",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_peace_s"
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southshire_s_peace_2",
+          "text": "You two are cute.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_peace_s"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    }
+  }
+}

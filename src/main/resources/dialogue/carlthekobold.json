@@ -13,7 +13,7 @@
       "text": "Ooh! A new face! Carl doesn't get many of those. Most folk walk right past the kobold with the nice threads. Carl is Carl. Carl sells things. Who are you, then?",
       "do": [ { "type": "flag", "flag": "carl_met" } ],
       "options": [
-        { "id": "fm_name", "text": "I'm {name}. Nice to meet you, Carl.", "next": "nice_to_meet" },
+        { "id": "fm_name", "text": "I'm {name}. Nice to meet you.", "next": "nice_to_meet" },
         { "id": "fm_rude", "text": "Nobody you need to know.", "next": "rude" }
       ],
       "editor": { "x": 40, "y": 60 }
@@ -21,7 +21,7 @@
     "nice_to_meet": {
       "text": "{name}! Carl will remember that. Probably. Here, a welcome gift. Carl found it in the sewers, so it's practically new.",
       "options": [
-        { "id": "nm_gift", "text": "Thanks, Carl!", "next": "greet", "once": true, "do": [ { "type": "item", "item": "item-spellThread-dirty", "amount": 1 }, { "type": "rep", "amount": 2 } ] },
+        { "id": "nm_gift", "text": "Thanks, Carl!", "next": "greet", "once": true, "do": [ { "type": "item", "item": "item-spellThread", "amount": 1 }, { "type": "rep", "amount": 2 } ] },
         { "id": "nm_nogift", "text": "I'll pass on the sewer gift.", "next": "greet" }
       ],
       "editor": { "x": 420, "y": 0 }

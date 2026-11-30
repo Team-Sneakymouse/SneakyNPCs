@@ -7,7 +7,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class DialogueTest {
-    private val resources = listOf("carlthekobold")
+    /** every dialogue file in the jar */
+    private val resources = java.io.File(javaClass.getResource("/dialogue")!!.toURI()).listFiles()!!
+        .filter { it.name.endsWith(".json") }.map { it.name.removeSuffix(".json") }
 
     @Test
     fun `bundled dialogues parse without warnings`() {

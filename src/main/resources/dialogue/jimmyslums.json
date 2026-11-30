@@ -1,0 +1,1349 @@
+{
+  "npc": "JimmySlums",
+  "label": "Talk",
+  "hint": "Mind the muk",
+  "voice": {
+    "sound": "minecraft:block.note_block.guitar",
+    "pitch": 1.0,
+    "variance": 0.2,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "jimmy_met_slums"
+        }
+      ]
+    },
+    {
+      "node": "taunt_in",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_brick_taunt"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_slums_reply"
+        }
+      ]
+    },
+    {
+      "node": "decree",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_royal_decree"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_decree_slums"
+        }
+      ]
+    },
+    {
+      "node": "stache_back",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_stache_stolen"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_stache_paid"
+        }
+      ]
+    },
+    {
+      "node": "stache_decoy",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_stache_snitched"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_stache_paid"
+        }
+      ]
+    },
+    {
+      "node": "debt_lie",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_debt_lie"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_debt_slums_seen"
+        }
+      ]
+    },
+    {
+      "node": "finale",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_brick_done"
+        },
+        {
+          "type": "flag",
+          "flag": "jfeud_decree_done"
+        },
+        {
+          "type": "flag",
+          "flag": "jfeud_stache_paid"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_finale_slums"
+        }
+      ]
+    },
+    {
+      "node": "greet"
+    }
+  ],
+  "nodes": {
+    "first": {
+      "text": "Hey Jimmy, welcome to the Slums! Mind the muk. That's the brown stuff. Also the other brown stuff. Ya can dig it right up with your hands!",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jimmy_met_slums"
+        }
+      ],
+      "options": [
+        {
+          "id": "slums_first_whats_muk",
+          "text": "What's muk?",
+          "next": "muk"
+        },
+        {
+          "id": "slums_first_im_name_not_jimmy",
+          "text": "I'm {name}, not Jimmy.",
+          "next": "not_jimmy"
+        },
+        {
+          "id": "slums_first_ew_gross",
+          "text": "Ew. Gross.",
+          "next": "gross"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "not_jimmy": {
+      "text": "{name}? Sure, sure. Down here everybody's Jimmy. Easier that way. When the paladins ask who did it? Jimmy did it. Case closed.",
+      "options": [
+        {
+          "id": "slums_not_jimmy_ha_fair_enough",
+          "text": "Ha. Fair enough.",
+          "next": "muk"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "gross": {
+      "text": "Gross? This is prime real estate, Jimmy! Ya can build a shack anywhere ya want. Except Slum Tower. Last guy who built there is a Goat Town Jimmy now. Hooves and all.",
+      "options": [
+        {
+          "id": "slums_gross_why_not_slum_tower",
+          "text": "Why not Slum Tower?",
+          "next": "muk"
+        },
+        {
+          "id": "slums_gross_fine_tell_me_about",
+          "text": "Fine. Tell me about muk.",
+          "next": "muk"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "muk": {
+      "text": "Muk is life, Jimmy. Dig it, clean it, find treasure. Bake it into pie. Burn it... no wait. Forget I said that. Paladins might be listenin'.",
+      "options": [
+        {
+          "id": "slums_muk_treasure",
+          "text": "Treasure?",
+          "next": "treasure"
+        },
+        {
+          "id": "slums_muk_pie",
+          "text": "Pie?",
+          "next": "pie"
+        },
+        {
+          "id": "slums_muk_burn_it",
+          "text": "Burn it?",
+          "next": "burnt"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "treasure": {
+      "text": "Sneak in some water holdin' muk and scrub it. Bones, tin cans, screws, the odd bolt. One time I found a whole tooth. Wasn't mine. Probably. Southshire Jimmy says teeth wash down here to retire.",
+      "options": [
+        {
+          "id": "slums_treasure_got_a_starter_kit",
+          "text": "Got a starter kit?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-muk",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "slums_treasure_lovely_back_up",
+          "text": "Lovely. Back up.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "pie": {
+      "text": "Muk pie! Nutritious AND delicious. Brickton Jimmy says it's poison. Brickton Jimmy carries a brick everywhere, so who's the real weirdo, huh?",
+      "options": [
+        {
+          "id": "slums_pie_can_i_try_one",
+          "text": "Can I try one?",
+          "next": "pie_eat",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-mukpie",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "slums_pie_a_brick_everywhere",
+          "text": "A brick everywhere?",
+          "next": "brick_beef"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "pie_eat": {
+      "text": "How is it? Crunchy, right? That's the muk. Chewy? Also muk. Ya got a little on your... everywhere. It's fine. It's a look.",
+      "options": [
+        {
+          "id": "slums_pie_eat_its_nutritious",
+          "text": "It's... nutritious.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "slums_pie_eat_im_gonna_be_sick",
+          "text": "I'm gonna be sick.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "burnt": {
+      "text": "Burnt muk? Never heard of it. Who told you about burnt muk? Was it a paladin? You wearin' a wire, Jimmy? Lift your shirt.",
+      "options": [
+        {
+          "id": "slums_burnt_no_wire_jimmy",
+          "text": "No wire, Jimmy.",
+          "next": "burnt2"
+        },
+        {
+          "id": "slums_burnt_maybe",
+          "text": "...Maybe.",
+          "next": "sand_throw"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "burnt2": {
+      "text": "Okay. Okay. Look, the itch gets real bad sometimes and burnt muk scratches it. Totally legal. Mostly. Just don't tell Brickton Jimmy, he works the prison.",
+      "options": [
+        {
+          "id": "slums_burnt2_your_secrets_safe",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "sand_throw": {
+      "text": "POCKET SAND! ...Sorry. Reflex. I hate fights, so I throw sand and run. Problem is, sand's hard to hold onto. Here, take a handful. Every Jimmy needs an exit plan.",
+      "options": [
+        {
+          "id": "slums_sand_throw_my_eyes_thanks",
+          "text": "My eyes! ...Thanks.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-sand",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "slums_sand_throw_was_that_necessary",
+          "text": "Was that necessary?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "greet": {
+      "text": "Jimmy! Er, {name}! Back in the muk, huh? Can't stay away. Nobody can. It's the smell. Whatcha need?",
+      "options": [
+        {
+          "id": "slums_greet_got_any_work",
+          "text": "Got any work?",
+          "next": "@hub"
+        },
+        {
+          "id": "slums_greet_hows_life_jimmy",
+          "text": "How's life, Jimmy?",
+          "next": "life"
+        },
+        {
+          "id": "slums_greet_talk_to_me_about",
+          "text": "Talk to me about Jimmies.",
+          "next": "jimmies"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "life": {
+      "text": "Life's great! Ducks are spyin' on me, the walls whisper at night, and I owe a witch money. Normal Slums stuff.",
+      "options": [
+        {
+          "id": "slums_life_ducks",
+          "text": "Ducks?",
+          "next": "ducks"
+        },
+        {
+          "id": "slums_life_you_owe_a_witch",
+          "text": "You owe a witch?",
+          "next": "witch"
+        },
+        {
+          "id": "slums_life_what_else",
+          "text": "What else?",
+          "next": "life2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "ducks": {
+      "text": "They watch me through my window, Jimmy. Little beady eyes. Every night. I'm leavin' bread by the water as a peace treaty. Help me out? Unless... you're a duck. Quack once if you're a duck.",
+      "options": [
+        {
+          "id": "slums_ducks_ill_deliver_the_bread",
+          "text": "I'll deliver the bread.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-bread",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "slums_ducks_ducks_are_harmless",
+          "text": "Ducks are harmless.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "witch": {
+      "text": "Owe her a pile of pennies. Don't pay by month's end, I'm a frog. Brickton Jimmy owed the shadow wizards and nearly went goat. Jimmies and debt, man.",
+      "options": [
+        {
+          "id": "slums_witch_can_i_help",
+          "text": "Can I help?",
+          "next": "@hub"
+        },
+        {
+          "id": "slums_witch_any_other_debts",
+          "text": "Any other debts?",
+          "next": "goblins"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "goblins": {
+      "text": "Oh, goblins too. They don't take holy writs, medals, EXP, nothin' good. Only gears, bolts and screws. Weird little guys. Love 'em. Terrified of 'em.",
+      "options": [
+        {
+          "id": "slums_goblins_back_up_a_bit",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "life2": {
+      "text": "Also I lost my emotional support rock. And I flushed my scrying orb. And I joined a company called MLM. Busy month.",
+      "options": [
+        {
+          "id": "slums_life2_your_rock",
+          "text": "Your rock?",
+          "next": "rock"
+        },
+        {
+          "id": "slums_life2_you_flushed_your_orb",
+          "text": "You flushed your orb?",
+          "next": "orb"
+        },
+        {
+          "id": "slums_life2_mlm",
+          "text": "MLM?",
+          "next": "mlm"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "rock": {
+      "text": "Little egg-shaped guy. Kept me safe. If ya find one that looks the same, give it to me and lie. I won't check. ...Wait. What's in my pocket?",
+      "options": [
+        {
+          "id": "slums_rock_is_that_him",
+          "text": "Is that him?",
+          "next": "rock_found"
+        },
+        {
+          "id": "slums_rock_hope_you_find_him",
+          "text": "Hope you find him.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "rock_found": {
+      "text": "IT'S HIM! He was in my pocket the whole time! Here, hold him a sec. ...Ya know what? He likes you better. Keep him. Take care of him, Jimmy.",
+      "options": [
+        {
+          "id": "slums_rock_found_ill_guard_him",
+          "text": "I'll guard him.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-eggstone",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "slums_rock_found_hes_yours_jimmy",
+          "text": "He's yours, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "orb": {
+      "text": "Dropped it in the pooper. Still glows down there. Sometimes it rings. I don't answer. What would I even say? 'Hello, you've reached the pooper'?",
+      "options": [
+        {
+          "id": "slums_orb_gross_back_up",
+          "text": "Gross. Back up.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "mlm": {
+      "text": "Sellin' knives and parachutes! Buy a knife, get a parachute free. Recruit five Jimmies and you're a manager! It's a pyramid, the strongest shape! Want in?",
+      "options": [
+        {
+          "id": "slums_mlm_its_a_pyramid_scheme",
+          "text": "It's a pyramid scheme.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "slums_mlm_sign_me_up",
+          "text": "Sign me up!",
+          "next": "mlm_signup"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "mlm_signup": {
+      "text": "Welcome aboard! Here's your starter box. It's empty. Fill it with knives. Buy the knives from me. That's how it works. I think.",
+      "options": [
+        {
+          "id": "slums_mlm_signup_where_are_the_knives",
+          "text": "Where are the knives?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-box",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "slums_mlm_signup_wait_i_changed_my",
+          "text": "Wait, I changed my mind.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "jimmies": {
+      "text": "Jimmies? Brickton Jimmy's a brick with legs. Royal Jimmy's a mustache with a guy attached. And then there's the rest. Pick one.",
+      "options": [
+        {
+          "id": "slums_jimmies_brickton_jimmy",
+          "text": "Brickton Jimmy.",
+          "next": "brick_beef"
+        },
+        {
+          "id": "slums_jimmies_royal_jimmy",
+          "text": "Royal Jimmy.",
+          "next": "royal"
+        },
+        {
+          "id": "slums_jimmies_the_rest",
+          "text": "The rest.",
+          "next": "rest"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "brick_beef": {
+      "text": "He walks into ya, then yells at YOU for walkin'. 'I'm walkin' here!' Pal, we're ALL walkin' here! Built his whole house outta bricks. I'm the wolf in this story.",
+      "options": [
+        {
+          "id": "slums_brick_beef_wanna_prank_him",
+          "text": "Wanna prank him?",
+          "next": "tunnel"
+        },
+        {
+          "id": "slums_brick_beef_back_up_a_bit",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "tunnel": {
+      "text": "Funny ya ask. I'm diggin' a secret tunnel from my shack to a Jimmy's house. Didn't say WHICH Jimmy. Dynamite's pricey though.",
+      "options": [
+        {
+          "id": "slums_tunnel_which_jimmy",
+          "text": "Which Jimmy?",
+          "next": "tunnel2",
+          "if": [
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "id": "slums_tunnel_good_luck_with_that",
+          "text": "Good luck with that.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "tunnel2": {
+      "text": "...Fine. You're good people. It goes under Royal. Under the bank. I'm comin' up in the vault and yellin' 'JIMMY!' as loud as I can. Don't tell nobody.",
+      "options": [
+        {
+          "id": "slums_tunnel2_not_a_word",
+          "text": "Not a word.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "royal": {
+      "text": "Royal Jimmy asks me for papers every time I walk by. So I show him my papers. They're muk. He faints. Every time. Love that guy.",
+      "options": [
+        {
+          "id": "slums_royal_wanna_mess_with_him",
+          "text": "Wanna mess with him?",
+          "next": "stache_offer"
+        },
+        {
+          "id": "slums_royal_back_up_a_bit",
+          "text": "Back up a bit.",
+          "next": "jimmies"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "stache_offer": {
+      "text": "I wanna look spiffy like them royals, but I can't grow a mustache. He keeps a spare in his coat. Swipe it for me, Jimmy?",
+      "options": [
+        {
+          "id": "slums_stache_offer_ill_get_it",
+          "text": "I'll get it.",
+          "next": "stache_go",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_stache_job"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_stache_job"
+            }
+          ]
+        },
+        {
+          "id": "slums_stache_offer_why_not_glue_on",
+          "text": "Why not glue on a rat?",
+          "next": "ratstache"
+        },
+        {
+          "id": "slums_stache_offer_im_no_thief",
+          "text": "I'm no thief.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "stache_go": {
+      "text": "Atta Jimmy! Left inside pocket. Smells like wine and cheese. Don't get caught, them Royal guards got no sense of humor.",
+      "options": [
+        {
+          "id": "slums_stache_go_sneaky_sneaky",
+          "text": "Sneaky sneaky."
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "ratstache": {
+      "text": "Glue and a rat? ...I tried that. He bit my lip. We're still not talkin'. The rat and me, I mean. Royal Jimmy and me never talked.",
+      "options": [
+        {
+          "id": "slums_ratstache_back_to_the_plan",
+          "text": "Back to the plan.",
+          "next": "stache_offer"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "rest": {
+      "text": "Grove Jimmy hugs trees. Darkvale Jimmy prays to the devil. Magic School Jimmy forgot his password. And me and Jimmy argue about punchin' ghosts.",
+      "options": [
+        {
+          "id": "slums_rest_punching_ghosts",
+          "text": "Punching ghosts?",
+          "next": "ghost"
+        },
+        {
+          "id": "slums_rest_more_gossip",
+          "text": "More gossip.",
+          "next": "rest2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "ghost": {
+      "text": "Me and Jimmy argue if ya can punch a ghost. I say yes. He says no. Get me a ghost fish and we'll settle it. Or... swing at the air. Could be one right here.",
+      "options": [
+        {
+          "id": "slums_ghost_swing_at_the_air",
+          "text": "Swing at the air.",
+          "next": "ghost_punch",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 30
+            }
+          ]
+        },
+        {
+          "id": "slums_ghost_i_believe_you_jimmy",
+          "text": "I believe you, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "ghost_punch": {
+      "text": "You swung... and HIT somethin'! Somethin' went 'oof'! I KNEW it! Jimmy owes me a golden muk! Here, you earned it, ghost puncher.",
+      "options": [
+        {
+          "id": "slums_ghost_punch_ghost_puncher",
+          "text": "Ghost puncher!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-goldenmuk",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "slums_ghost_punch_that_was_a_pigeon",
+          "text": "That was a pigeon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "rest2": {
+      "text": "Sticky Jimmy wants ya to steal stuff. Moon Bay Jimmy wants gravy. Goat Town Jimmy visited tomorrow. More than five Jimmies is a waste, I'm tellin' ya.",
+      "options": [
+        {
+          "id": "slums_rest2_why_five",
+          "text": "Why five?",
+          "next": "five"
+        },
+        {
+          "id": "slums_rest2_back_up_a_bit",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "five": {
+      "text": "Count your fingers. Five. Count your Jimmies. If it's more than your fingers, ya can't keep track of who owes ya money. Simple math.",
+      "options": [
+        {
+          "id": "slums_five_got_a_big_dream",
+          "text": "Got a big dream?",
+          "next": "king",
+          "if": [
+            {
+              "type": "rep",
+              "min": 10
+            }
+          ]
+        },
+        {
+          "id": "slums_five_simple_math",
+          "text": "Simple math.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "king": {
+      "text": "YO YO YO. I'M GONNA BE KING OF DIRT. To do it, I need dirt on EVERYONE. Papers. Rumors. Gossip. I got some on you, {name}. Kiddin'! ...Mostly.",
+      "options": [
+        {
+          "id": "slums_king_got_dirt_on_royal",
+          "text": "Got dirt on Royal?",
+          "next": "king_royal"
+        },
+        {
+          "id": "slums_king_long_live_the_king",
+          "text": "Long live the king.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "king_royal": {
+      "text": "Royal Jimmy's mustache? Glued. His wine? Grape juice. His name? Ain't even Jimmy. Heard it's JIMOTHY. Spread it around, King's orders. Here, some paper for the cause.",
+      "options": [
+        {
+          "id": "slums_king_royal_long_live_the_king",
+          "text": "Long live the king.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_jimothy"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "taunt_in": {
+      "text": "Brickton Jimmy said WHAT? My shack got sneezed into the GROVE? That shack survived two muk floods and a pig stampede, Jimmy!",
+      "options": [
+        {
+          "id": "slums_taunt_in_fire_back",
+          "text": "Fire back?",
+          "next": "taunt_reply"
+        },
+        {
+          "id": "slums_taunt_in_he_meant_it_nicely",
+          "text": "He meant it nicely.",
+          "next": "taunt_reply",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "taunt_reply": {
+      "text": "Oh, I'll fire back. Tell him: 'At least my shack ain't held together with spit and red dust.' Mortar, schmortar.",
+      "options": [
+        {
+          "id": "slums_taunt_reply_got_it_burn",
+          "text": "Got it. Burn.",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-mukpie",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_slums_reply"
+            }
+          ]
+        },
+        {
+          "id": "slums_taunt_reply_make_it_meaner",
+          "text": "Make it meaner.",
+          "next": "taunt_meaner"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "taunt_meaner": {
+      "text": "Meaner? Add: 'and your ma counts to six.' In Brickton them's fightin' words. Go! Run! Before I chicken out!",
+      "options": [
+        {
+          "id": "slums_taunt_meaner_running",
+          "text": "Running!",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_slums_reply"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_slums_mean"
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "slums_taunt_meaner_too_far_keep_it",
+          "text": "Too far. Keep it nice.",
+          "next": "taunt_reply"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "decree": {
+      "text": "A royal decree? Lemme read... 'All lesser Jimmies renounce the name.' Renounce. Big word. What's in it for me?",
+      "options": [
+        {
+          "id": "slums_decree_nothing_at_all",
+          "text": "Nothing at all.",
+          "next": "decree_muk",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_decree_slums"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_decree_mukked"
+            }
+          ]
+        },
+        {
+          "id": "slums_decree_sign_as_someone_else",
+          "text": "Sign as someone else?",
+          "next": "decree_fake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_decree_slums"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_decree_fake"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "decree_muk": {
+      "text": "Nothin'? Then he gets my signature in fresh muk. There. Big swirly J. Smudge it a little on the way, for love.",
+      "options": [
+        {
+          "id": "slums_decree_muk_ew_delivering",
+          "text": "Ew. Delivering."
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "decree_fake": {
+      "text": "Ooh, sneaky. 'Jimmy Two.' Technically a different guy. Legally? Who knows. Lawyers are a week away. Always a week away.",
+      "options": [
+        {
+          "id": "slums_decree_fake_perfect_delivering",
+          "text": "Perfect. Delivering."
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "stache_back": {
+      "text": "Ya got it?! Lemme see... ooh, curly. Smells like wine. I look like a DUKE, Jimmy. Somebody fetch me a monocle! Here, golden muk. The good stuff.",
+      "options": [
+        {
+          "id": "slums_stache_back_you_look_great",
+          "text": "You look great.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-goldenmuk",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_stache_paid"
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "slums_stache_back_you_look_ridiculous",
+          "text": "You look ridiculous.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_stache_paid"
+            },
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "stache_decoy": {
+      "text": "Ya got it?! Lemme see... it's warm. Why's it warm? Why's it got a TAIL? Jimmy, why is my mustache MOVING?",
+      "options": [
+        {
+          "id": "slums_stache_decoy_latest_royal_fashion",
+          "text": "Latest royal fashion.",
+          "next": "decoy_fooled",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-muk",
+              "amount": 10
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_stache_paid"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_stache_fooled"
+            }
+          ]
+        },
+        {
+          "id": "slums_stache_decoy_royal_set_you_up",
+          "text": "Royal set you up.",
+          "next": "decoy_truth",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-mukpie",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_stache_paid"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_stache_doublecross"
+            },
+            {
+              "type": "rep",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "decoy_fooled": {
+      "text": "Latest fashion... yeah. YEAH. Royals wear live ones now! I'm so ahead of the curve. Here, a tip for the stylist. Ow. It bit me. Fashion hurts.",
+      "options": [
+        {
+          "id": "slums_decoy_fooled_looking_sharp_jimmy",
+          "text": "Looking sharp, Jimmy."
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "decoy_truth": {
+      "text": "That perfumed weasel! Thanks for the truth, Jimmy. I'm bakin' this rat into a muk pie and mailin' it to him. Take some pies. Not THAT one.",
+      "options": [
+        {
+          "id": "slums_decoy_truth_which_ones_the_rat",
+          "text": "Which one's the rat?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "debt_lie": {
+      "text": "Brickton Jimmy threw a brick through my window yellin' about some debt I never had! Somebody's spreadin' lies, Jimmy. Was it you?",
+      "options": [
+        {
+          "id": "slums_debt_lie_royal_put_me_up",
+          "text": "Royal put me up to it.",
+          "next": "debt_truth",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-sand",
+              "amount": 10
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_debt_slums_seen"
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "slums_debt_lie_wasnt_me",
+          "text": "Wasn't me.",
+          "next": "debt_deny",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_debt_slums_seen"
+            },
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "debt_truth": {
+      "text": "ROYAL?! That perfumed... okay. Okay. Thanks for comin' clean. Here, extra pocket sand. For next time ya see either of 'em.",
+      "options": [
+        {
+          "id": "slums_debt_truth_thanks_jimmy",
+          "text": "Thanks, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "debt_deny": {
+      "text": "Hmm. Your eyes say no. Your pockets jingle like royal gold. I'm watchin' you, Jimmy. Me AND the ducks.",
+      "options": [
+        {
+          "id": "slums_debt_deny_back_up_a_bit",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "finale": {
+      "text": "So I hear you been runnin' messages between me, Brick Boy and Lord Mustache. Playin' all three of us. That's the most Slums thing I ever heard. I'm proud.",
+      "options": [
+        {
+          "id": "slums_finale_learned_from_the_best",
+          "text": "Learned from the best.",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-goldenmuk",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_finale_slums"
+            },
+            {
+              "type": "rep",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "slums_finale_just_keeping_the_peace",
+          "text": "Just keeping the peace.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_finale_slums"
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    }
+  }
+}

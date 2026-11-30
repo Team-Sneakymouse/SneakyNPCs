@@ -1,0 +1,1428 @@
+{
+  "npc": "JimmyBrickton",
+  "label": "Talk",
+  "hint": "Watch it, he's walking here",
+  "voice": {
+    "sound": "minecraft:block.note_block.bit",
+    "pitch": 1.1,
+    "variance": 0.2,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "jimmy_met_brickton"
+        }
+      ]
+    },
+    {
+      "node": "reply_back",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_slums_reply"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_brick_done"
+        }
+      ]
+    },
+    {
+      "node": "decree",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_royal_decree"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_decree_brick"
+        }
+      ]
+    },
+    {
+      "node": "debt_iou",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_debt_iou"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_debt_closed"
+        }
+      ]
+    },
+    {
+      "node": "debt_lie",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_debt_lie"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_debt_closed"
+        }
+      ]
+    },
+    {
+      "node": "finale",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_brick_done"
+        },
+        {
+          "type": "flag",
+          "flag": "jfeud_decree_done"
+        },
+        {
+          "type": "flag",
+          "flag": "jfeud_stache_paid"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_finale_brickton"
+        }
+      ]
+    },
+    {
+      "node": "greet"
+    }
+  ],
+  "nodes": {
+    "first": {
+      "text": "HEY! Watch it, pal, I'm walking here! ...Oh, you're new. Welcome to Brickton. Every Brickton Jimmy carries a brick. So where's yours, huh?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jimmy_met_brickton"
+        }
+      ],
+      "options": [
+        {
+          "id": "brickton_first_i_dont_have_a",
+          "text": "I don't have a brick.",
+          "next": "no_brick"
+        },
+        {
+          "id": "brickton_first_who_are_you",
+          "text": "Who are you?",
+          "next": "who"
+        },
+        {
+          "id": "brickton_first_outta_my_way_jimmy",
+          "text": "Outta my way, Jimmy.",
+          "next": "no_brick",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "who": {
+      "text": "Who am I? I'm Jimmy! Brickton Jimmy. Bricklayer, fisherman, rat hunter. The only Jimmy that matters, no matter what that Royal fop tells ya.",
+      "options": [
+        {
+          "id": "brickton_who_royal_fop",
+          "text": "Royal fop?",
+          "next": "royal_rant"
+        },
+        {
+          "id": "brickton_who_nice_to_meet_you",
+          "text": "Nice to meet you, Jimmy.",
+          "next": "no_brick",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "no_brick": {
+      "text": "No brick?! In BRICKTON? That's like a goat with no hat. Here. A loaner. Find a dirty loose one around town and wash it in water, then it's yours for real.",
+      "options": [
+        {
+          "id": "brickton_no_brick_thanks_jimmy",
+          "text": "Thanks, Jimmy!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-brick",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "brickton_no_brick_ill_find_my_own",
+          "text": "I'll find my own.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "Ey, {name}! I'm walking here, but for you I'll stop. Briefly. Whaddya need?",
+      "options": [
+        {
+          "id": "brickton_greet_got_any_work",
+          "text": "Got any work?",
+          "next": "@hub"
+        },
+        {
+          "id": "brickton_greet_whats_new_in_brickton",
+          "text": "What's new in Brickton?",
+          "next": "news"
+        },
+        {
+          "id": "brickton_greet_lets_talk_jimmies",
+          "text": "Let's talk Jimmies.",
+          "next": "jimmies"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "news": {
+      "text": "What's new? Rats. Always rats. Also somebody swiped my wallet again. Third time this month. Brickton, baby!",
+      "options": [
+        {
+          "id": "brickton_news_tell_me_about_the",
+          "text": "Tell me about the rats.",
+          "next": "rats"
+        },
+        {
+          "id": "brickton_news_your_wallet",
+          "text": "Your wallet?",
+          "next": "wallet"
+        },
+        {
+          "id": "brickton_news_anything_else",
+          "text": "Anything else?",
+          "next": "news2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "rats": {
+      "text": "Rats are outta control. I says to myself, how many could there even be? Like five? Jimmy. There's like five MILLION. One looked me in the eye and ate my lunch.",
+      "options": [
+        {
+          "id": "brickton_rats_ill_hunt_some",
+          "text": "I'll hunt some.",
+          "next": "rats_hunt"
+        },
+        {
+          "id": "brickton_rats_rats_arent_so_bad",
+          "text": "Rats aren't so bad.",
+          "next": "rats_defend"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "rats_hunt": {
+      "text": "That's the spirit! Trap plan: cheese goes in the box, rat goes for the cheese, box goes on the rat. Or somethin'. Take some bait to start.",
+      "options": [
+        {
+          "id": "brickton_rats_hunt_gimme_the_cheese",
+          "text": "Gimme the cheese.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cheese",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "brickton_rats_hunt_got_bigger_jobs",
+          "text": "Got bigger jobs?",
+          "next": "@hub"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "rats_defend": {
+      "text": "Not so bad?! One stole a pizza right outta my hands. Looked me dead in the eye. Rats are the Slums Jimmy of animals, I'm tellin' ya.",
+      "options": [
+        {
+          "id": "brickton_rats_defend_slums_jimmy",
+          "text": "Slums Jimmy?",
+          "next": "slums_rant"
+        },
+        {
+          "id": "brickton_rats_defend_okay_theyre_bad",
+          "text": "Okay, they're bad.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "wallet": {
+      "text": "Had my lunch money in it. I got a theory: it's the Slums Jimmy. Guy's got pockets full of sand and other people's wallets.",
+      "options": [
+        {
+          "id": "brickton_wallet_lend_you_some_gold",
+          "text": "Lend you some gold?",
+          "next": "wallet_lend"
+        },
+        {
+          "id": "brickton_wallet_feelings_arent_proof",
+          "text": "Feelings aren't proof.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "wallet_lend": {
+      "text": "You'd do that for a Jimmy? ...Nah. Brickton Jimmy don't take charity. But here, take a penny from the take-a-penny tray. Somebody robbed it, so this is the last one.",
+      "options": [
+        {
+          "id": "brickton_wallet_lend_thanks_ill_take_it",
+          "text": "Thanks, I'll take it.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "money-penny",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "brickton_wallet_lend_keep_it_for_the",
+          "text": "Keep it for the tray.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "news2": {
+      "text": "Else? The mayor says every building's gotta start with a five. And I got big business plans. And gossip, if ya got the ears for it.",
+      "options": [
+        {
+          "id": "brickton_news2_why_five",
+          "text": "Why five?",
+          "next": "fives"
+        },
+        {
+          "id": "brickton_news2_business_plans",
+          "text": "Business plans?",
+          "next": "plans"
+        },
+        {
+          "id": "brickton_news2_i_got_the_ears",
+          "text": "I got the ears.",
+          "next": "hot_gossip"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "fives": {
+      "text": "5 Brick Street. 55 Brick Street. 555 Brick Street. We ran outta fives, Jimmy! And ya can't use more than five fives. More than five is a waste.",
+      "options": [
+        {
+          "id": "brickton_fives_who_decided_that",
+          "text": "Who decided that?",
+          "next": "five_lore"
+        },
+        {
+          "id": "brickton_fives_makes_sense",
+          "text": "Makes sense.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "five_lore": {
+      "text": "Our ancestors counted on bricks. One brick, two brick, up to five. After five you just got a wall. Nobody needs a number bigger than a wall.",
+      "options": [
+        {
+          "id": "brickton_five_lore_who_taught_them",
+          "text": "Who taught them?",
+          "next": "brick_god"
+        },
+        {
+          "id": "brickton_five_lore_you_can_trust_me",
+          "text": "You can trust me.",
+          "next": "five_secret",
+          "if": [
+            {
+              "type": "rep",
+              "min": 10
+            }
+          ]
+        },
+        {
+          "id": "brickton_five_lore_deep_stuff_jimmy",
+          "text": "Deep stuff, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "five_secret": {
+      "text": "...Alright. Lean in. I'm a secret agent. The name's Jimmy. James Jimmy. When I join the Paladin Order I want my number ready: double-oh-seven. Shaken, not stirred.",
+      "options": [
+        {
+          "id": "brickton_five_secret_your_secrets_safe",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-numberBricktonRed7",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "brickton_five_secret_thats_three_numbers",
+          "text": "That's three numbers.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "brick_god": {
+      "text": "The God of Bricks, Jimmy. Big red fella, lives in the forge, smells like a kiln. I pray every mornin'. He never answers. Strong silent type.",
+      "options": [
+        {
+          "id": "brickton_brick_god_can_i_pray_too",
+          "text": "Can I pray too?",
+          "next": "brick_prayer"
+        },
+        {
+          "id": "brickton_brick_god_listen_for_an_answer",
+          "text": "Listen for an answer.",
+          "next": "brick_god_answers",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 20
+            }
+          ]
+        },
+        {
+          "id": "brickton_brick_god_never_mind",
+          "text": "Never mind.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "brick_prayer": {
+      "text": "Sure. Hold your brick up high and say: 'Bless this brick, may it never crack, may it hit Slums Jimmy in the back.' Last part's optional. Mostly.",
+      "options": [
+        {
+          "id": "brickton_brick_prayer_bless_this_brick",
+          "text": "Bless this brick.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "brickton_brick_prayer_ill_skip_the_last",
+          "text": "I'll skip the last part.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "brick_god_answers": {
+      "text": "Wait. Wait! Didja hear that? Somethin' went CLUNK. A brick fell outta the sky! He answered! Jimmy, he answered YOU! Take it, it's blessed!",
+      "options": [
+        {
+          "id": "brickton_brick_god_answers_praise_the_bricks",
+          "text": "Praise the bricks!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-brick",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "brickton_brick_god_answers_it_fell_off_a",
+          "text": "It fell off a roof.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "plans": {
+      "text": "Trendy mattresses, Jimmy. Tremendous mattresses. The best mattresses anyone ever seen. I just need a small loan from my dad. One million gold.",
+      "options": [
+        {
+          "id": "brickton_plans_thats_not_small",
+          "text": "That's not small.",
+          "next": "plans_loan"
+        },
+        {
+          "id": "brickton_plans_sounds_tremendous",
+          "text": "Sounds tremendous.",
+          "next": "plans_loan"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "plans_loan": {
+      "text": "It's small for a dad! Last time I borrowed, it was off the shadow wizard money gang. Pay up in silver, they said, or we turn you into a goat.",
+      "options": [
+        {
+          "id": "brickton_plans_loan_did_you_pay_them",
+          "text": "Did you pay them?",
+          "next": "goat"
+        },
+        {
+          "id": "brickton_plans_loan_back_up_a_bit",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "goat": {
+      "text": "Paid in full! Mostly in bricks. Wizards don't know what bricks are worth, so they took 'em. Anyway, if ya see a goat named Jimmy around, it ain't me.",
+      "options": [
+        {
+          "id": "brickton_goat_baa",
+          "text": "Baa.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "brickton_goat_glad_youre_not_a",
+          "text": "Glad you're not a goat.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "hot_gossip": {
+      "text": "Gossip? Lemme think. Lotta noise on the streets lately. Somethin' about Royal's face, somethin' about Slums' face. Pick one.",
+      "options": [
+        {
+          "id": "brickton_hot_gossip_royals_mustache",
+          "text": "Royal's mustache?",
+          "next": "g_stache",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_stache_stolen"
+            }
+          ]
+        },
+        {
+          "id": "brickton_hot_gossip_a_rat_on_slums",
+          "text": "A rat on Slums' face?",
+          "next": "g_rat",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_stache_fooled"
+            }
+          ]
+        },
+        {
+          "id": "brickton_hot_gossip_whatevers_hot",
+          "text": "Whatever's hot.",
+          "next": "g_plain"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "g_stache": {
+      "text": "HA! Somebody swiped Royal Jimmy's spare mustache! He's walkin' round with a naked lip, all pink and sad. Whoever did it, I'd buy 'em a burger.",
+      "options": [
+        {
+          "id": "brickton_g_stache_that_was_me",
+          "text": "That was me.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-burgerbrickton",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "brickton_g_stache_no_idea_who",
+          "text": "No idea who.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "g_rat": {
+      "text": "Slums Jimmy's got a RAT glued to his face and he thinks it's a mustache! It squeaks when he talks! Best day of my life. Five stars. Five's the max.",
+      "options": [
+        {
+          "id": "brickton_g_rat_ha_classic",
+          "text": "Ha! Classic.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "g_plain": {
+      "text": "Grove Jimmy started a cult. Dwarven Jimmy says he needs a rival. I says take a number, pal. I already got two and they're both idiots.",
+      "options": [
+        {
+          "id": "brickton_g_plain_who_are_the_two",
+          "text": "Who are the two?",
+          "next": "jimmies"
+        },
+        {
+          "id": "brickton_g_plain_ha_see_ya",
+          "text": "Ha. See ya."
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "jimmies": {
+      "text": "The Jimmies? Pal, there's a Jimmy in every district and every one of 'em is wrong about somethin'. Who ya wanna hear about?",
+      "options": [
+        {
+          "id": "brickton_jimmies_the_slums_jimmy",
+          "text": "The Slums Jimmy.",
+          "next": "slums_rant"
+        },
+        {
+          "id": "brickton_jimmies_the_royal_jimmy",
+          "text": "The Royal Jimmy.",
+          "next": "royal_rant"
+        },
+        {
+          "id": "brickton_jimmies_all_the_other_ones",
+          "text": "All the other ones.",
+          "next": "others"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "slums_rant": {
+      "text": "Slums Jimmy! Guy eats muk pie. On PURPOSE. Says it's nutritious. Throws pocket sand at ya and calls it self-defense. His shack's made of trash and hope.",
+      "options": [
+        {
+          "id": "brickton_slums_rant_got_beef_with_him",
+          "text": "Got beef with him?",
+          "next": "taunt_offer"
+        },
+        {
+          "id": "brickton_slums_rant_muk_pies_not_bad",
+          "text": "Muk pie's not bad.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "taunt_offer": {
+      "text": "Beef? I got a whole cow. Tell that muk-muncher this, word for word: 'Your shack's so flimsy a Brickton sneeze knocked it into the Grove.'",
+      "options": [
+        {
+          "id": "brickton_taunt_offer_ill_tell_him",
+          "text": "I'll tell him.",
+          "next": "taunt_go",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_brick_taunt"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brick_taunt"
+            }
+          ]
+        },
+        {
+          "id": "brickton_taunt_offer_still_on_it_jimmy",
+          "text": "Still on it, Jimmy.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brick_taunt"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_brick_done"
+            }
+          ]
+        },
+        {
+          "id": "brickton_taunt_offer_maybe_later",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "taunt_go": {
+      "text": "Ha! Go on then, get outta here. And watch out for the pocket sand. He aims for the eyes. Always the eyes.",
+      "options": [
+        {
+          "id": "brickton_taunt_go_on_my_way",
+          "text": "On my way."
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "royal_rant": {
+      "text": "Royal Jimmy thinks he's the REAL Jimmy. The original. Wears a glued-on mustache and asks for your papers. I got papers! They're made of brick!",
+      "options": [
+        {
+          "id": "brickton_royal_rant_mess_with_him",
+          "text": "Mess with him?",
+          "next": "royal_mess"
+        },
+        {
+          "id": "brickton_royal_rant_back_up_a_bit",
+          "text": "Back up a bit.",
+          "next": "jimmies"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "royal_mess": {
+      "text": "Mess with him? He owes me twenty-five bricks! Borrowed 'em to brick Dwarven customer support and never paid me back. Go collect, I'll make it worth ya while.",
+      "options": [
+        {
+          "id": "brickton_royal_mess_ill_collect",
+          "text": "I'll collect.",
+          "next": "debt_go",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_brick_debt"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brick_debt"
+            }
+          ]
+        },
+        {
+          "id": "brickton_royal_mess_maybe_later",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "debt_go": {
+      "text": "Twenty-five. Not twenty-four. Not 'next week'. If he says it's a week away, he's lyin'. It's always a week away with that guy.",
+      "options": [
+        {
+          "id": "brickton_debt_go_got_it",
+          "text": "Got it."
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "others": {
+      "text": "Grove Jimmy says birds are real. BIRDS. Darkvale Jimmy prays to the devil. Goat Town Jimmy is a goat, probably. Ya want more?",
+      "options": [
+        {
+          "id": "brickton_others_birds_are_real_jimmy",
+          "text": "Birds are real, Jimmy.",
+          "next": "birds"
+        },
+        {
+          "id": "brickton_others_yeah_give_me_more",
+          "text": "Yeah, give me more.",
+          "next": "others2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "birds": {
+      "text": "That's what THEY want ya to think. Ever seen a baby bird? No. 'Cause they come outta the factory full size. Grove Jimmy's on the payroll.",
+      "options": [
+        {
+          "id": "brickton_birds_whos_they",
+          "text": "Who's 'they'?",
+          "next": "birds_they"
+        },
+        {
+          "id": "brickton_birds_youre_nuts_jimmy",
+          "text": "You're nuts, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "birds_they": {
+      "text": "The pigeon people. I'm layin' seed all over Brickton to prove nothin' eats it. Here, spread some around. Watch nothin' happen.",
+      "options": [
+        {
+          "id": "brickton_birds_they_ill_spread_it",
+          "text": "I'll spread it.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-seeds",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "brickton_birds_they_ill_pass",
+          "text": "I'll pass.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "others2": {
+      "text": "Southshire Jimmy found teeth in the river. Moon Bay Jimmy forgot his own birthday. Dwarven Jimmy forgot how doors work. Me? I forget nothin'. Except lunch.",
+      "options": [
+        {
+          "id": "brickton_others2_dwarven_jimmy",
+          "text": "Dwarven Jimmy?",
+          "next": "dwarven"
+        },
+        {
+          "id": "brickton_others2_back_up_a_bit",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "dwarven": {
+      "text": "I came from Dwarven, ya know. Guarded the old keeps. We had pools, Jimmy. POOLS. Now it's me, a condo, and a brick. I miss the chairs most.",
+      "options": [
+        {
+          "id": "brickton_dwarven_homesick",
+          "text": "Homesick?",
+          "next": "homesick"
+        },
+        {
+          "id": "brickton_dwarven_back_up_a_bit",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "homesick": {
+      "text": "Little bit. Dwarven furniture is solid stone, built to outlast your grandkids. Here everything's made by MLM and falls apart in a week.",
+      "options": [
+        {
+          "id": "brickton_homesick_whats_mlm",
+          "text": "What's MLM?",
+          "next": "mlm"
+        },
+        {
+          "id": "brickton_homesick_chin_up_jimmy",
+          "text": "Chin up, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "mlm": {
+      "text": "MLM Tower, biggest company in Brickton. Hired me and the boys to cater their office party. Ninety-nine burgers, Jimmy. I still dream about 'em.",
+      "options": [
+        {
+          "id": "brickton_mlm_any_leftovers",
+          "text": "Any leftovers?",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "brickton_mlm_sounds_rough",
+          "text": "Sounds rough.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "reply_back": {
+      "text": "WELL?! Ya told him? Whad'he say? Don't sugarcoat it, I'm a big Jimmy, I can take it.",
+      "options": [
+        {
+          "id": "brickton_reply_back_he_fired_back",
+          "text": "He fired back...",
+          "next": "reply_hear"
+        },
+        {
+          "id": "brickton_reply_back_he_said_your_ma",
+          "text": "He said your ma...",
+          "next": "reply_six",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_slums_mean"
+            }
+          ]
+        },
+        {
+          "id": "brickton_reply_back_gimme_a_minute",
+          "text": "Gimme a minute."
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "reply_hear": {
+      "text": "'At least my shack ain't held together with spit and red dust'?! SPIT?! That's MORTAR! ...Ya know what, Jimmy, you did good. Real good. Take this chair, it's a Brickton original.",
+      "options": [
+        {
+          "id": "brickton_reply_hear_glad_to_help",
+          "text": "Glad to help.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-brickchair",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_brick_done"
+            }
+          ]
+        },
+        {
+          "id": "brickton_reply_hear_hes_got_a_point",
+          "text": "He's got a point.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -3
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_brick_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "reply_six": {
+      "text": "My ma... counts to SIX?! My ma stops at five like a decent woman! That's it. That's WAR. You brought me war, Jimmy. Have some fives.",
+      "options": [
+        {
+          "id": "brickton_reply_six_happy_to_serve",
+          "text": "Happy to serve.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-numberBricktonRed5",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 4
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_brick_done"
+            }
+          ]
+        },
+        {
+          "id": "brickton_reply_six_back_to_what_he",
+          "text": "Back to what he said.",
+          "next": "reply_back"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "decree": {
+      "text": "What's that paper? Royal seal? 'I, the undersigned, renounce the name Jimmy forever.' RENOUNCE?! I'll renounce his FACE.",
+      "options": [
+        {
+          "id": "brickton_decree_tear_it_up",
+          "text": "Tear it up.",
+          "next": "decree_torn",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_decree_brick"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_decree_torn"
+            }
+          ]
+        },
+        {
+          "id": "brickton_decree_answer_with_a_brick",
+          "text": "Answer with a brick.",
+          "next": "decree_bricked",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_decree_brick"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_decree_bricked"
+            }
+          ]
+        },
+        {
+          "id": "brickton_decree_just_sign_it_jimmy",
+          "text": "Just sign it, Jimmy.",
+          "next": "decree_nosign"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "decree_nosign": {
+      "text": "Sign it?! My ma named me Jimmy. Her ma named HER Jimmy. I ain't signin' nothin' that ain't a brick order. Try again.",
+      "options": [
+        {
+          "id": "brickton_decree_nosign_okay_okay",
+          "text": "Okay, okay.",
+          "next": "decree"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "decree_torn": {
+      "text": "RIIIIP. There. Bring him the pieces. Tell him Brickton says hi. With love. And bricks. Mostly bricks.",
+      "options": [
+        {
+          "id": "brickton_decree_torn_will_do",
+          "text": "Will do."
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "decree_bricked": {
+      "text": "I'm wrappin' his decree round a brick and writin' NO on the side. Deliver it to his window. Gently. Or not. Here, a spare, in case he wants a second opinion.",
+      "options": [
+        {
+          "id": "brickton_decree_bricked_special_delivery",
+          "text": "Special delivery.",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-brick",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "brickton_decree_bricked_ill_be_gentle",
+          "text": "I'll be gentle."
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "debt_iou": {
+      "text": "Ya got my bricks? ...An IOU? Written in PERFUME? 'Payable next week'?! Jimmy, it's ALWAYS a week away with that guy!",
+      "options": [
+        {
+          "id": "brickton_debt_iou_better_than_nothing",
+          "text": "Better than nothing.",
+          "next": "debt_iou2",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-numberBricktonRed5",
+              "amount": 5
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_debt_closed"
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "brickton_debt_iou_want_me_to_go",
+          "text": "Want me to go back?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "debt_iou2": {
+      "text": "Mayor finally sent the fives. Way too many. More than five is a waste, so take five. Stick 'em on somethin'.",
+      "options": [
+        {
+          "id": "brickton_debt_iou2_thanks_jimmy",
+          "text": "Thanks, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "debt_lie": {
+      "text": "Royal says SLUMS JIMMY nicked my bricks?! I KNEW it! Pocket sand AND pocket bricks! Thanks for the tip, pal. HEY SLUMS! I'M WALKIN' THERE!",
+      "options": [
+        {
+          "id": "brickton_debt_lie_go_get_him",
+          "text": "Go get him!",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_debt_closed"
+            }
+          ]
+        },
+        {
+          "id": "brickton_debt_lie_actually_royal_lied",
+          "text": "Actually, Royal lied.",
+          "next": "debt_truth",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_debt_closed"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_debt_truth"
+            },
+            {
+              "type": "rep",
+              "amount": 5
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "debt_truth": {
+      "text": "Royal LIED to me? Wait, what? He paid YOU to say it? And you're tellin' me straight anyway? ...{name}, you're a real Brickton Jimmy.",
+      "options": [
+        {
+          "id": "brickton_debt_truth_just_doing_right",
+          "text": "Just doing right.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-brickbiglamp",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "brickton_debt_truth_kinda_kept_the_gold",
+          "text": "Kinda kept the gold.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "finale": {
+      "text": "Ey. Word on the street is you been runnin' between me, Muk Boy and Mister Mustache like a pigeon. And pigeons ain't even real. You're a legend, {name}. Here: five burgers. Not six. Five.",
+      "options": [
+        {
+          "id": "brickton_finale_just_doing_my_job",
+          "text": "Just doing my job.",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-burgerbrickton",
+              "amount": 5
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_finale_brickton"
+            },
+            {
+              "type": "rep",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "brickton_finale_pigeons_are_real",
+          "text": "Pigeons are real.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    }
+  }
+}

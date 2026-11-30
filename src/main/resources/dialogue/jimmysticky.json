@@ -1,0 +1,1599 @@
+{
+  "npc": "JimmySticky",
+  "label": "Talk",
+  "hint": "Ehhh, talk business with Jimmy",
+  "voice": {
+    "sound": "minecraft:block.note_block.xylophone",
+    "pitch": 1.3,
+    "variance": 0.2,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "st_first",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "jimmy_met_sticky"
+        }
+      ]
+    },
+    {
+      "node": "st_vault_eaten",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_mimic_hungry"
+        },
+        {
+          "type": "noflag",
+          "flag": "jst_hungry_seen"
+        }
+      ]
+    },
+    {
+      "node": "st_goat_vault",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_goat_sent"
+        },
+        {
+          "type": "noflag",
+          "flag": "jst_goat_seen"
+        }
+      ]
+    },
+    {
+      "node": "st_milk_watered",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_milk_watered"
+        },
+        {
+          "type": "noflag",
+          "flag": "jst_water_seen"
+        }
+      ]
+    },
+    {
+      "node": "st_mimic_arrived",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_mimic_moved"
+        },
+        {
+          "type": "noflag",
+          "flag": "jst_mimic_seen"
+        }
+      ]
+    },
+    {
+      "node": "st_milk_signed",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_milk_signed"
+        },
+        {
+          "type": "noflag",
+          "flag": "jst_milkdeal_seen"
+        }
+      ]
+    },
+    {
+      "node": "st_milk_warned",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_milk_warned"
+        },
+        {
+          "type": "noflag",
+          "flag": "jst_warned_seen"
+        }
+      ]
+    },
+    {
+      "node": "st_snitched",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_goat_snitch"
+        },
+        {
+          "type": "noflag",
+          "flag": "jst_snitch_seen"
+        }
+      ]
+    },
+    {
+      "node": "st_greet"
+    }
+  ],
+  "nodes": {
+    "st_first": {
+      "text": "Ehhh, Jimmy! This your first time in Sticky District? You gotta try the goo. Grab it with your hands, shake it off ya. Useful sticky stuff. Name's Jimmy. Yours?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jimmy_met_sticky"
+        }
+      ],
+      "options": [
+        {
+          "id": "sticky_first_1",
+          "text": "I'm {name}.",
+          "next": "st_first_name"
+        },
+        {
+          "id": "sticky_first_2",
+          "text": "Why's it so sticky?",
+          "next": "st_why_sticky"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "st_first_name": {
+      "text": "{name}. Nice. I'll remember that, in case you ever owe the boss. Here, some goo. On the house. The house is also sticky.",
+      "options": [
+        {
+          "id": "sticky_first_name_1",
+          "text": "Thanks, Jimmy.",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-goo",
+              "amount": 10
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "sticky_first_name_2",
+          "text": "Owe the boss?",
+          "next": "st_boss"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "st_why_sticky": {
+      "text": "Sugar, glue, goo, honey. Sticky is where the city keeps everything that don't wanna let go. Like me, Jimmy. Once you're in with the boys, you're in.",
+      "options": [
+        {
+          "id": "sticky_why_sticky_1",
+          "text": "Who are the boys?",
+          "next": "st_boys"
+        },
+        {
+          "id": "sticky_why_sticky_2",
+          "text": "Okay...",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "st_boys": {
+      "text": "Me and the Jimmies. We crush logs barehanded to get swol, we run a few businesses, we don't ask questions. More than five of us is a waste, so it's five.",
+      "options": [
+        {
+          "id": "sticky_boys_1",
+          "text": "What businesses?",
+          "next": "st_business"
+        },
+        {
+          "id": "sticky_boys_2",
+          "text": "Swol Jimmies. Got it.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "st_greet": {
+      "text": "Ehhh, {name}! Good to see ya. You looking for work, gossip, or are you just here to get stuck? Everybody gets stuck eventually.",
+      "options": [
+        {
+          "id": "sticky_greet_1",
+          "text": "Got any work?",
+          "next": "st_work"
+        },
+        {
+          "id": "sticky_greet_2",
+          "text": "Heard any gossip?",
+          "next": "st_gossip"
+        },
+        {
+          "id": "sticky_greet_3",
+          "text": "Show me your stuff.",
+          "next": "@hub"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "st_work": {
+      "text": "Work. Ehh, I got a few jobs. Nothing too illegal. The boss has problems, and a guy like you can make problems go away. No questions asked.",
+      "options": [
+        {
+          "id": "sticky_work_1",
+          "text": "I know a vault guard.",
+          "next": "st_mimic_offer",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_mimic_ask"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_mimic_deal"
+            }
+          ]
+        },
+        {
+          "id": "sticky_work_2",
+          "text": "What's the problem?",
+          "next": "st_jobs"
+        },
+        {
+          "id": "sticky_work_3",
+          "text": "What's in it for me?",
+          "next": "st_cut"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "st_cut": {
+      "text": "A cut, Jimmy! Everybody gets a cut. Usually in cheese. In Sticky, cheese is money. You wanna make some cheese, you work with the boys.",
+      "options": [
+        {
+          "id": "sticky_cut_1",
+          "text": "Cheese is money?",
+          "next": "st_cheese"
+        },
+        {
+          "id": "sticky_cut_2",
+          "text": "Who gets the rest?",
+          "next": "st_boss"
+        },
+        {
+          "id": "sticky_cut_3",
+          "text": "Back.",
+          "next": "st_work"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "st_cheese": {
+      "text": "Cheese is money, money is cheese. I got a whole vault of it, guarded by big chess pieces so people think I got chess money too. Classy, right?",
+      "options": [
+        {
+          "id": "sticky_cheese_1",
+          "text": "Chess money?",
+          "next": "st_chess"
+        },
+        {
+          "id": "sticky_cheese_2",
+          "text": "Other businesses?",
+          "next": "st_business"
+        },
+        {
+          "id": "sticky_cheese_3",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "st_chess": {
+      "text": "Whoa, this Jimmy has chess money, let's scram. That's the plan. Works on most Jimmies. Rats don't care, though. Rats keep getting in my cheese barrels.",
+      "options": [
+        {
+          "id": "sticky_chess_1",
+          "text": "Rats?",
+          "next": "st_rats"
+        },
+        {
+          "id": "sticky_chess_2",
+          "text": "Can I see the vault?",
+          "next": "st_vault_secret",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
+        },
+        {
+          "id": "sticky_chess_3",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "st_rats": {
+      "text": "I been eyeing them murder machines in Darkvale. Iron maidens. For rats. Light rat murder, Jimmy. Don't tell Jimmy the Rat, he takes it personal.",
+      "options": [
+        {
+          "id": "sticky_rats_1",
+          "text": "Your secret's safe.",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_rats_2",
+          "text": "That's dark, Jimmy.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "st_vault_secret": {
+      "text": "Ehh. You earned it. Past the chess pieces, through the goo curtain, and there she is. Cheese, floor to ceiling. Just don't touch the blue one.",
+      "options": [
+        {
+          "id": "sticky_vault_secret_1",
+          "text": "The blue one?",
+          "next": "st_blue"
+        },
+        {
+          "id": "sticky_vault_secret_2",
+          "text": "Beautiful.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "st_blue": {
+      "text": "The blue one's the boss's. Nobody knows how old it is. Some say it's older than the city. Some say it IS the boss. Take some honey and forget I said that.",
+      "options": [
+        {
+          "id": "sticky_blue_1",
+          "text": "Said what?",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-honey",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "sticky_blue_2",
+          "text": "The cheese is the boss?",
+          "next": "st_boss"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "st_boss": {
+      "text": "The boss is the boss. Nobody sees the boss. The boss sees you, though. Boss says pay what you owe, you pay. Boss says get a new couch, I get a new couch.",
+      "options": [
+        {
+          "id": "sticky_boss_1",
+          "text": "What does he want?",
+          "next": "st_jobs"
+        },
+        {
+          "id": "sticky_boss_2",
+          "text": "Is the boss a Jimmy?",
+          "next": "st_boss_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "st_boss_jimmy": {
+      "text": "Jimmy. Everybody's a Jimmy. Some of us are just bigger Jimmies than others. That's all I'm saying, if you wanna keep your face.",
+      "options": [
+        {
+          "id": "sticky_boss_jimmy_1",
+          "text": "Keep my face?",
+          "next": "st_face"
+        },
+        {
+          "id": "sticky_boss_jimmy_2",
+          "text": "Can I meet the boss?",
+          "next": "st_boss_meet",
+          "if": [
+            {
+              "type": "rep",
+              "min": 10
+            }
+          ]
+        },
+        {
+          "id": "sticky_boss_jimmy_3",
+          "text": "Got it.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "st_face": {
+      "text": "I saw a guy wearing my face last week! Walking around like he owned it. Can't have that. So I got a guillotine. To... talk to him. Professionally.",
+      "options": [
+        {
+          "id": "sticky_face_1",
+          "text": "Yikes.",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_face_2",
+          "text": "Was it a rat?",
+          "next": "st_rats"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "st_boss_meet": {
+      "text": "Boss says... no. But the boss says you're alright, {name}. That's huge. Here, a gambling voucher. From the boss himself. Don't lose it.",
+      "options": [
+        {
+          "id": "sticky_boss_meet_1",
+          "text": "Tell him thanks.",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "sticky_boss_meet_2",
+          "text": "I'm honoured.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "st_business": {
+      "text": "Lamp store, sofa knock-offs, soda research, and my newest idea: rebranding necromancy. Zombies got a bad rap. Spray paint em pink, add sprinkles. Boom.",
+      "options": [
+        {
+          "id": "sticky_business_1",
+          "text": "Pink zombies?",
+          "next": "st_necro"
+        },
+        {
+          "id": "sticky_business_2",
+          "text": "Sofa knock-offs?",
+          "next": "st_sofas"
+        },
+        {
+          "id": "sticky_business_3",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "st_necro": {
+      "text": "Pink, glittery, sprinkled. Who's scared of a sprinkle zombie? Nobody, that's who. Here, take some sprinkles. Spread the brand, Jimmy.",
+      "options": [
+        {
+          "id": "sticky_necro_1",
+          "text": "Spread the brand!",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-sprinkles",
+              "amount": 10
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "sticky_necro_2",
+          "text": "That's cursed.",
+          "next": "st_business"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "st_sofas": {
+      "text": "Zen sofas stuffed with goo instead of fluff. Looks the same, costs a tenth, squishes a little. Goat Town Jimmy's sister bought one. She's still in it.",
+      "options": [
+        {
+          "id": "sticky_sofas_1",
+          "text": "Still IN it?",
+          "next": "st_gtjimmy"
+        },
+        {
+          "id": "sticky_sofas_2",
+          "text": "Next big job?",
+          "next": "st_heist"
+        },
+        {
+          "id": "sticky_sofas_3",
+          "text": "Back.",
+          "next": "st_business"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "st_heist": {
+      "text": "Next big one? We steal the ocean. Bottles, cans, flasks. Scoop it up, sell it back to Moonbay. They won't notice it's gone. It's a week away.",
+      "options": [
+        {
+          "id": "sticky_heist_1",
+          "text": "Can I help?",
+          "next": "st_lucky",
+          "once": true,
+          "if": [
+            {
+              "type": "chance",
+              "percent": 25
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-numberStickyYellow7",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "sticky_heist_2",
+          "text": "The whole ocean?",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_heist_3",
+          "text": "Count me out.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "st_lucky": {
+      "text": "Ehh, you got the look of a lucky Jimmy today. Take these yellow numbers. Put em on your lawn. Stunt on goat boy's pink ones. Yellow is classier.",
+      "options": [
+        {
+          "id": "sticky_lucky_1",
+          "text": "Yellow it is.",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_lucky_2",
+          "text": "Pink is nicer.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "st_jobs": {
+      "text": "The boss has three problems, and they all smell like goat. Goat Town Jimmy, his goats, and his goat milk. Pick one, Jimmy.",
+      "options": [
+        {
+          "id": "sticky_jobs_1",
+          "text": "The goats.",
+          "next": "st_job_goats"
+        },
+        {
+          "id": "sticky_jobs_2",
+          "text": "The milk.",
+          "next": "st_job_milk"
+        },
+        {
+          "id": "sticky_jobs_3",
+          "text": "Goat Town Jimmy.",
+          "next": "st_gtjimmy"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "st_job_goats": {
+      "text": "His goat Gerald ate my cheese bushes. My bushes, Jimmy! I planted cheese in good dirt. It would've grown. I want that goat glued to a fence for a day.",
+      "options": [
+        {
+          "id": "sticky_job_goats_1",
+          "text": "I'll glue the goat.",
+          "next": "st_glue_go",
+          "once": true,
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_goo_prank"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_goo_prank"
+            },
+            {
+              "type": "item",
+              "item": "item-glue",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "sticky_job_goats_2",
+          "text": "Cheese bushes?",
+          "next": "st_cheesebush"
+        },
+        {
+          "id": "sticky_job_goats_3",
+          "text": "Leave the goat alone.",
+          "next": "st_work",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "st_glue_go": {
+      "text": "Attaboy. That's the good glue. Sugar-based, extra grippy. Get Gerald by the fence, slap it on, walk away casual. Anybody asks, you were busy working.",
+      "options": [
+        {
+          "id": "sticky_glue_go_1",
+          "text": "I was busy working."
+        },
+        {
+          "id": "sticky_glue_go_2",
+          "text": "Why sugar glue?",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "st_cheesebush": {
+      "text": "If goo grows outta a bush, why not cheese? Science, Jimmy. Seeds and cheese, in the ground. Then a goat ate the evidence. Now nobody can prove I was right.",
+      "options": [
+        {
+          "id": "sticky_cheesebush_1",
+          "text": "Makes sense.",
+          "next": "st_job_goats",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "sticky_cheesebush_2",
+          "text": "That's not science.",
+          "next": "st_job_goats",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "st_job_milk": {
+      "text": "The boss wants all of Goat Town's milk. Milk makes cheese, cheese makes money. Talk goat boy into a contract. He always wanted to be a milk man.",
+      "options": [
+        {
+          "id": "sticky_job_milk_1",
+          "text": "I'll pitch it.",
+          "next": "st_milk_go",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_milk_ask"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_milk_ask"
+            }
+          ]
+        },
+        {
+          "id": "sticky_job_milk_2",
+          "text": "Isn't that a scam?",
+          "next": "st_milk_scam"
+        },
+        {
+          "id": "sticky_job_milk_3",
+          "text": "Back.",
+          "next": "st_jobs"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "st_milk_go": {
+      "text": "Beautiful. Tell him it's an honest deal. Tell him there's a hat in it, that guy loves a hat. Come back when he signs and I'll make it worth your while.",
+      "options": [
+        {
+          "id": "sticky_milk_go_1",
+          "text": "Will do."
+        },
+        {
+          "id": "sticky_milk_go_2",
+          "text": "A hat?",
+          "next": "st_hats"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "st_milk_scam": {
+      "text": "A scam? Jimmy. It's market research. Like my soda stand. I sell soda, I keep the money, and I call it research. Totally different.",
+      "options": [
+        {
+          "id": "sticky_milk_scam_1",
+          "text": "Sure it is.",
+          "next": "st_job_milk"
+        },
+        {
+          "id": "sticky_milk_scam_2",
+          "text": "Research. Right.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "st_hats": {
+      "text": "Mr. Chapeau charges a fortune for hats. Us Jimmies are sick of it. We're gonna swap his rare hats for cheap flower crowns. Don't tell nobody.",
+      "options": [
+        {
+          "id": "sticky_hats_1",
+          "text": "Lips sealed.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "sticky_hats_2",
+          "text": "I'm telling Chapeau.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -3
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "st_gtjimmy": {
+      "text": "Goat boy. Forgets his own prayers halfway through. Puts big pink numbers on his lawn to stunt on his neighbour. Loves them goats more than cheese.",
+      "options": [
+        {
+          "id": "sticky_gtjimmy_1",
+          "text": "Why hate him?",
+          "next": "st_feud_origin"
+        },
+        {
+          "id": "sticky_gtjimmy_2",
+          "text": "He's kinda sweet.",
+          "next": "st_gt_sweet"
+        },
+        {
+          "id": "sticky_gtjimmy_3",
+          "text": "Back.",
+          "next": "st_jobs"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "st_feud_origin": {
+      "text": "He sold me milk that was half water. I sold his sister a goo sofa. Fair trade! Then his goat ate my bushes. Then he called my glue tacky. TACKY, Jimmy.",
+      "options": [
+        {
+          "id": "sticky_feud_origin_1",
+          "text": "Glue IS tacky.",
+          "next": "st_tacky"
+        },
+        {
+          "id": "sticky_feud_origin_2",
+          "text": "Make peace?",
+          "next": "st_peace"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "st_tacky": {
+      "text": "...That's a pun. You think you're funny? Ehh. That's a little funny. Don't tell goat boy I laughed. Don't tell nobody.",
+      "options": [
+        {
+          "id": "sticky_tacky_1",
+          "text": "Not a soul.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "sticky_tacky_2",
+          "text": "I'm telling everyone.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "st_gt_sweet": {
+      "text": "Sweet? Sweet is MY district, Jimmy. Sprinkles, honey, sugar glue. He ain't sweet, he's confused. ...Okay, he's a little sweet. Don't spread it.",
+      "options": [
+        {
+          "id": "sticky_gt_sweet_1",
+          "text": "Your secret's safe.",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_gt_sweet_2",
+          "text": "Make peace with him?",
+          "next": "st_peace"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "st_peace": {
+      "text": "Peace? With goat boy? Ehh. Bring me something on paper and maybe. I sign with glue, though. Glue makes it permanent.",
+      "options": [
+        {
+          "id": "sticky_peace_1",
+          "text": "I have his treaty.",
+          "next": "st_treaty",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_sweettreaty_draft"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_sweettreaty_signed"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_sweettreaty_torn"
+            }
+          ]
+        },
+        {
+          "id": "sticky_peace_2",
+          "text": "Never mind.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "st_treaty": {
+      "text": "The Treaty of Goat and Goo. No gluing goats, no goats in vaults, everybody gets five cheese. Five! Okay, I can work with that. Thoughts, {name}?",
+      "options": [
+        {
+          "id": "sticky_treaty_1",
+          "text": "Sign it.",
+          "next": "st_treaty_signed",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_sweettreaty_signed"
+            },
+            {
+              "type": "item",
+              "item": "item-stickywoodensofasingle",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "sticky_treaty_2",
+          "text": "Tear it up.",
+          "next": "st_treaty_torn",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_sweettreaty_torn"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "sticky_treaty_3",
+          "text": "Think it over.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "st_treaty_signed": {
+      "text": "Signed! In glue! It ain't coming off now. Here, take a sofa. One of our knock-offs, stuffed with goo. Don't sit on it in the sun.",
+      "options": [
+        {
+          "id": "sticky_treaty_signed_1",
+          "text": "Peace at last.",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_treaty_signed_2",
+          "text": "Goo sofa. Great.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "st_treaty_torn": {
+      "text": "Rrrrip! HA! Now I glue it back wrong. No goats in glue. That'll confuse him for a month. You got a mean streak, Jimmy. The boss is gonna like you.",
+      "options": [
+        {
+          "id": "sticky_treaty_torn_1",
+          "text": "Heh heh.",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_treaty_torn_2",
+          "text": "Poor goat boy.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "st_milk_signed": {
+      "text": "Ehhh! Goat boy signed! Milk for cheese, cheese for money, money for the boss. Here's your cut, Jimmy. Real gold. Don't bite it.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jst_milkdeal_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "sticky_milk_signed_1",
+          "text": "Real gold, huh?",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-chocolategoldencoin",
+              "amount": 10
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "sticky_milk_signed_2",
+          "text": "When's the milk come?",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "st_milk_warned": {
+      "text": "Somebody tipped off goat boy about my milk deal. Somebody squealed. You wouldn't know nothing about that, would ya, {name}?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jst_warned_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "sticky_milk_warned_1",
+          "text": "Not a thing.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "sticky_milk_warned_2",
+          "text": "It was me.",
+          "next": "st_squealer",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -3
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "st_squealer": {
+      "text": "Honest. Honest is rare in Sticky. Stupid, but rare. I'll let it go this once. Next time the boys come round to talk about your face.",
+      "options": [
+        {
+          "id": "sticky_squealer_1",
+          "text": "Understood.",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_squealer_2",
+          "text": "My face stays.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "st_milk_watered": {
+      "text": "This milk is half water! Half lake! There's a FISH in it, Jimmy! I made cheese with it and it came out see-through. Was this your idea?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jst_water_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "sticky_milk_watered_1",
+          "text": "Blame the fish.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "sticky_milk_watered_2",
+          "text": "Yeah. Sorry.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "st_goat_vault": {
+      "text": "THERE'S A GOAT IN MY CHEESE VAULT. It walked past the chess pieces like they ain't even there. It's eating the cheese, Jimmy. It ate a ROOK!",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jst_goat_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "sticky_goat_vault_1",
+          "text": "That's terrible.",
+          "next": "st_goat_vault2"
+        },
+        {
+          "id": "sticky_goat_vault_2",
+          "text": "HA!",
+          "next": "st_goat_vault2",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "st_goat_vault2": {
+      "text": "Her tag says Barbara. I ain't fighting no Barbara. Take some cheese before she eats that too. And tell goat boy this means war.",
+      "options": [
+        {
+          "id": "sticky_goat_vault2_1",
+          "text": "I'll tell him.",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cheese",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "sticky_goat_vault2_2",
+          "text": "Peace instead?",
+          "next": "st_peace"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "st_mimic_offer": {
+      "text": "A chest that eats thieves? Jimmy. JIMMY. Best security system I ever heard of. Better than chess. Tell goat boy I'll take it. No charge, even.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jfeud_mimic_deal"
+        }
+      ],
+      "options": [
+        {
+          "id": "sticky_mimic_offer_1",
+          "text": "I'll tell him."
+        },
+        {
+          "id": "sticky_mimic_offer_2",
+          "text": "It eats everything.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "st_mimic_arrived": {
+      "text": "That chest you sent? Best guard I ever had. Ate two pickpockets and a Paladin's hat. Nobody touches the cheese now. Here, a chair. Our own make.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jst_mimic_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "sticky_mimic_arrived_1",
+          "text": "Thanks, Jimmy.",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-stickychair",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "sticky_mimic_arrived_2",
+          "text": "Feed it bones.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "st_vault_eaten": {
+      "text": "The mimic. Ate. The CHEESE. All of it, Jimmy! Every wheel! Then it wiggled at me. Somebody told it the vault was full of cheese. Somebody.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jst_hungry_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "sticky_vault_eaten_1",
+          "text": "Not me.",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_vault_eaten_2",
+          "text": "...Maybe me.",
+          "next": "st_vault_rage",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -5
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "st_vault_rage": {
+      "text": "YOU?! Get outta my district before I glue you to a goat! ...Okay. Okay. Respect, Jimmy. That's a big play. The boss might wanna meet you someday.",
+      "options": [
+        {
+          "id": "sticky_vault_rage_1",
+          "text": "Sounds ominous.",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_vault_rage_2",
+          "text": "Sorry about the cheese.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "st_snitched": {
+      "text": "Goat boy knows I glued his goat. Somebody pointed a finger. Fingers get sticky, Jimmy. Sometimes they get stuck. You hear what I'm saying?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jst_snitch_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "sticky_snitched_1",
+          "text": "Loud and clear.",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_snitched_2",
+          "text": "Your glue stinks.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "st_gossip": {
+      "text": "Gossip costs, Jimmy. For you, a freebie. Grove Jimmy owes the boys a whole lotta cheese. He's paying in flower crowns. Flower crowns ain't cheese.",
+      "options": [
+        {
+          "id": "sticky_gossip_1",
+          "text": "More!",
+          "next": "st_gossip2"
+        },
+        {
+          "id": "sticky_gossip_2",
+          "text": "He owes cheese?",
+          "next": "st_grove"
+        },
+        {
+          "id": "sticky_gossip_3",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "st_grove": {
+      "text": "Borrowed cheese to open a flower shop, now business is slow. Ehh, everybody's business is slow till the boys visit. Then it picks right up.",
+      "options": [
+        {
+          "id": "sticky_grove_1",
+          "text": "Scary.",
+          "next": "st_gossip"
+        },
+        {
+          "id": "sticky_grove_2",
+          "text": "Poor Grove Jimmy.",
+          "next": "st_gossip"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "st_gossip2": {
+      "text": "Brickton Jimmy's hunting the best burger in town. Sent a guy round every district. Ours is the best. Obviously. Don't ask what was in it last month.",
+      "options": [
+        {
+          "id": "sticky_gossip2_1",
+          "text": "What was in it?",
+          "next": "st_burger"
+        },
+        {
+          "id": "sticky_gossip2_2",
+          "text": "More!",
+          "next": "st_gossip3"
+        },
+        {
+          "id": "sticky_gossip2_3",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "st_burger": {
+      "text": "Our supplier got busted selling rat meat as meat meat. Ehh. We switched suppliers. Mostly. Here, try a Sticky burger. Fresh. Probably.",
+      "options": [
+        {
+          "id": "sticky_burger_1",
+          "text": "Thanks?",
+          "next": "st_gossip2",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-burgersticky",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "sticky_burger_2",
+          "text": "I'll pass.",
+          "next": "st_gossip2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "st_gossip3": {
+      "text": "Moonbay Jimmy's hooked on Carl's kobold gambling. Slums Jimmy joined the MLM in Brickton. And Royal Jimmy got egged. No idea by who. None.",
+      "options": [
+        {
+          "id": "sticky_gossip3_1",
+          "text": "Was it you?",
+          "next": "st_egg"
+        },
+        {
+          "id": "sticky_gossip3_2",
+          "text": "Kobold gambling?",
+          "next": "st_kobold"
+        },
+        {
+          "id": "sticky_gossip3_3",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "st_egg": {
+      "text": "Me? Egging a fancy royal Jimmy with eggs from my attack chickens? ...Okay, it was me. Paladins are after me, so I'm bribing my way out with gold bars.",
+      "options": [
+        {
+          "id": "sticky_egg_1",
+          "text": "Real gold bars?",
+          "next": "st_greet"
+        },
+        {
+          "id": "sticky_egg_2",
+          "text": "Attack chickens?",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "st_kobold": {
+      "text": "Carl the kobold runs it in Goat Town, right under goat boy's nose. I'm thinking of investing. Here, a voucher. Go test it and tell me the odds.",
+      "options": [
+        {
+          "id": "sticky_kobold_1",
+          "text": "Will do.",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-koboldgamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "sticky_kobold_2",
+          "text": "Gambling's bad.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    }
+  }
+}

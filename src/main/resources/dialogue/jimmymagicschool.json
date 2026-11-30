@@ -1,0 +1,1543 @@
+{
+  "npc": "JimmyMagicSchool",
+  "label": "Talk",
+  "hint": "Interrupt Jimmy's studying (he won't mind)",
+  "voice": {
+    "sound": "minecraft:block.note_block.chime",
+    "pitch": 1.0,
+    "variance": 0.15,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "jimmy_met_magicschool"
+        }
+      ]
+    },
+    {
+      "node": "book_arrive",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_book_carry"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_book_ms"
+        }
+      ]
+    },
+    {
+      "node": "scroll_real_end",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_scroll_real"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_scroll_ms"
+        }
+      ]
+    },
+    {
+      "node": "scroll_fake_end",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_scroll_fake"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_scroll_ms"
+        }
+      ]
+    },
+    {
+      "node": "crater_proof_end",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_crater_proof"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_crater_ms"
+        }
+      ]
+    },
+    {
+      "node": "crater_fake_end",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_crater_fake"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_crater_ms"
+        }
+      ]
+    },
+    {
+      "node": "burger_real_end",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_burger_real"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_burger_ms"
+        }
+      ]
+    },
+    {
+      "node": "burger_hex_end",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_burger_hex"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_burger_ms"
+        }
+      ]
+    },
+    {
+      "node": "greet"
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Salutations! Er, I mean, hey Jimmy! Welcome to the Magic School, floating high above the city. Here to enroll? You'll need a wand, a spellbook and an orb.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jimmy_met_magicschool"
+        }
+      ],
+      "options": [
+        {
+          "id": "magicschool_fm_name",
+          "text": "I'm {name}, not Jimmy.",
+          "next": "ms_name"
+        },
+        {
+          "id": "magicschool_fm_enroll",
+          "text": "Sign me up!",
+          "next": "enroll"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "ms_name": {
+      "text": "My orb says you're Jimmy. My orb is never wrong. Well, I forgot its password, so I can't check. But it's never wrong.",
+      "options": [
+        {
+          "id": "magicschool_mn_ok",
+          "text": "Fine. Jimmy it is.",
+          "next": "enroll"
+        },
+        {
+          "id": "magicschool_mn_pw",
+          "text": "You forgot the password?",
+          "next": "password"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "password": {
+      "text": "Totally blanked. I'm eating worms to help me remember. Worms are my comfort food. Don't make that face, they're full of protein and secrets.",
+      "options": [
+        {
+          "id": "magicschool_pw_share",
+          "text": "Can I have some?",
+          "next": "enroll",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-worms",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "magicschool_pw_gross",
+          "text": "That's disgusting.",
+          "next": "enroll"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "enroll": {
+      "text": "Orientation: don't look down, don't feed the books, and don't go near Darkvale. Here's a starter potion. Tastes like blueberries and regret.",
+      "options": [
+        {
+          "id": "magicschool_en_take",
+          "text": "Thanks, Jimmy!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "magicschool_en_down",
+          "text": "Why not look down?",
+          "next": "look_down"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "look_down": {
+      "text": "We float. Gravity has opinions. One student looked down, saw the crater and changed majors mid-fall. Also a broom nearly hit me. I'm walkin' here!",
+      "options": [
+        {
+          "id": "magicschool_ld_ok",
+          "text": "Noted. Eyes up.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "greet": {
+      "text": "Hey {name}! Welcome back to campus. I'm technically in class right now, so make it quick. Or slow. I'm not going back either way.",
+      "options": [
+        {
+          "id": "magicschool_gr_work",
+          "text": "Got work for you.",
+          "next": "@hub"
+        },
+        {
+          "id": "magicschool_gr_chat",
+          "text": "Let's chat.",
+          "next": "chat"
+        },
+        {
+          "id": "magicschool_gr_rivals",
+          "text": "About Darkvale...",
+          "next": "rivals"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "chat": {
+      "text": "Sure! I'm procrastinating professionally now. It's my minor. What do you wanna talk about?",
+      "options": [
+        {
+          "id": "magicschool_ch_school",
+          "text": "How's school going?",
+          "next": "school"
+        },
+        {
+          "id": "magicschool_ch_gossip",
+          "text": "Heard any gossip?",
+          "next": "gossip"
+        },
+        {
+          "id": "magicschool_ch_magic",
+          "text": "Teach me some magic.",
+          "next": "magic"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "school": {
+      "text": "Great! I changed majors again. From Keep Synergy to Numbers That Are a Waste. It's mostly about six. Six through infinity, really.",
+      "options": [
+        {
+          "id": "magicschool_sc_six",
+          "text": "Why six?",
+          "next": "six"
+        },
+        {
+          "id": "magicschool_sc_classes",
+          "text": "How are classes?",
+          "next": "classes"
+        },
+        {
+          "id": "magicschool_sc_life",
+          "text": "What else is new?",
+          "next": "campus"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "six": {
+      "text": "More than five is a waste, Jimmy. Everyone knows it. I'm just the first to get a degree in it. My thesis: six is a scam by Big Dice.",
+      "options": [
+        {
+          "id": "magicschool_sx_inf",
+          "text": "And infinity?",
+          "next": "infinity"
+        },
+        {
+          "id": "magicschool_sx_back",
+          "text": "Big Dice. Sure.",
+          "next": "school"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "infinity": {
+      "text": "My midterm says find infinity. I think it's hiding inside zero. Zeros are just infinities that gave up. I've stared at a zero for three days.",
+      "options": [
+        {
+          "id": "magicschool_if_find",
+          "text": "Find anything?",
+          "next": "infinity2"
+        },
+        {
+          "id": "magicschool_if_back",
+          "text": "Get some sleep.",
+          "next": "school"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "infinity2": {
+      "text": "I found out zero stares back. Here, take this zero. It's a Darkvale zero, even their numbers are emo. I can't look at it anymore. It knows things.",
+      "options": [
+        {
+          "id": "magicschool_i2_take",
+          "text": "I'll hold the zero.",
+          "next": "school",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-numberDarkvaleBlack0",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "magicschool_i2_no",
+          "text": "Keep your zero.",
+          "next": "school"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "classes": {
+      "text": "I slept through Spells 101. And 102. And the makeup class for 101. I have a final in four hours and I can't cast anything.",
+      "options": [
+        {
+          "id": "magicschool_cl_cant",
+          "text": "You can't cast magic?",
+          "next": "cantcast"
+        },
+        {
+          "id": "magicschool_cl_cram",
+          "text": "Need help cramming?",
+          "next": "cram"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "cantcast": {
+      "text": "Shh! Not so loud! I passed every class by... creative means. Spell card packs. Cheat sheets. One time a fish did my homework.",
+      "options": [
+        {
+          "id": "magicschool_cc_fish",
+          "text": "A fish?",
+          "next": "fish"
+        },
+        {
+          "id": "magicschool_cc_safe",
+          "text": "Your secret's safe.",
+          "next": "school",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "magicschool_cc_tell",
+          "text": "I'm telling.",
+          "next": "school",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "fish": {
+      "text": "A bandit fish stole my homework! True story. Mostly true. I needed an excuse, so I caught a bandit fish. Now I have an excuse AND a pet.",
+      "options": [
+        {
+          "id": "magicschool_fi_back",
+          "text": "Two birds, one fish.",
+          "next": "school"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "cram": {
+      "text": "I need stimulants! Chocolate, mint, the strong stuff. Or tutoring! Here, payment in advance. Mana potion. Drink it if I start crying.",
+      "options": [
+        {
+          "id": "magicschool_cr_take",
+          "text": "Deal. Study time.",
+          "next": "school",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-largeManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "magicschool_cr_no",
+          "text": "Study on your own.",
+          "next": "school"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "campus": {
+      "text": "Oh, lots. I forgot how chairs work, my mom says touch grass, and I'm throwing a keg party for every hard working Jimmy in town.",
+      "options": [
+        {
+          "id": "magicschool_cp_chairs",
+          "text": "How do you forget chairs?",
+          "next": "chairs"
+        },
+        {
+          "id": "magicschool_cp_grass",
+          "text": "Did you touch grass?",
+          "next": "grass"
+        },
+        {
+          "id": "magicschool_cp_keg",
+          "text": "Keg party?",
+          "next": "keg"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "chairs": {
+      "text": "Patterns, Jimmy! Fancy chairs distract me and I just hover over them. Wizard squat. Been doing it six weeks. My legs are incredible now.",
+      "options": [
+        {
+          "id": "magicschool_chr_back",
+          "text": "Strong wizard legs.",
+          "next": "campus"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "grass": {
+      "text": "I bought grass at the store and touched it at home. Mom says it doesn't count. Mom doesn't understand modern wizardry.",
+      "options": [
+        {
+          "id": "magicschool_gr2_back",
+          "text": "Mom's kinda right.",
+          "next": "campus"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "keg": {
+      "text": "Every Jimmy is invited! Not more than five per room though, that's a waste. So I need like four hundred rooms. And a keg. A really big keg.",
+      "options": [
+        {
+          "id": "magicschool_kg_invite",
+          "text": "Save me a cup.",
+          "next": "chat"
+        },
+        {
+          "id": "magicschool_kg_back",
+          "text": "Sounds like a lot.",
+          "next": "campus"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "gossip": {
+      "text": "Sound travels up, Jimmy. We hear everything from up here. Mostly arguing about bread. Who do you want dirt on?",
+      "options": [
+        {
+          "id": "magicschool_gs_dv",
+          "text": "The Darkvale Jimmy.",
+          "next": "g_dv"
+        },
+        {
+          "id": "magicschool_gs_royal",
+          "text": "The Royal Jimmy.",
+          "next": "g_royal"
+        },
+        {
+          "id": "magicschool_gs_more",
+          "text": "Somebody else.",
+          "next": "gossip2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "g_dv": {
+      "text": "He worships the devil, sells mixtapes and bought a dungeon by accident. Who buys a dungeon by accident? He signed the deed in blood. His own.",
+      "options": [
+        {
+          "id": "magicschool_gd_hate",
+          "text": "Do you hate him?",
+          "next": "hate"
+        },
+        {
+          "id": "magicschool_gd_back",
+          "text": "Who else?",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "hate": {
+      "text": "Hate is a strong word. I prefer 'academically despise.' He thinks dark magic is cool. I think it's homework with extra screaming.",
+      "options": [
+        {
+          "id": "magicschool_ht_feud",
+          "text": "Tell me about the feud.",
+          "next": "rivals"
+        },
+        {
+          "id": "magicschool_ht_back",
+          "text": "Fair enough.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "g_royal": {
+      "text": "Royal Jimmy replied all on his orb. To the whole city. It was a picture of his new mustache. Now he's fighting customer support about it.",
+      "options": [
+        {
+          "id": "magicschool_grl_back",
+          "text": "Who else?",
+          "next": "gossip"
+        },
+        {
+          "id": "magicschool_grl_done",
+          "text": "Oof. Enough.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "gossip2": {
+      "text": "Southshire Jimmy is feeding a black hole. In my field we call that a waste. Dwarven Jimmy needs a rival. I offered. He said I'm not threatening.",
+      "options": [
+        {
+          "id": "magicschool_g2_more",
+          "text": "More!",
+          "next": "gossip3"
+        },
+        {
+          "id": "magicschool_g2_back",
+          "text": "Harsh.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "gossip3": {
+      "text": "Moonbay Jimmy forgot his own birthday. Sticky Jimmy wants to break the economy. Goat Town Jimmy found a town that doesn't exist. I'd visit, but it's a week away.",
+      "options": [
+        {
+          "id": "magicschool_g3_week",
+          "text": "Always a week away.",
+          "next": "week"
+        },
+        {
+          "id": "magicschool_g3_races",
+          "text": "Any gossip on students?",
+          "next": "students"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "week": {
+      "text": "Everything's a week away, Jimmy. The crater fix, my diploma, the library printer. Time works different for Jimmies. We're all a week away from something.",
+      "options": [
+        {
+          "id": "magicschool_wk_back",
+          "text": "Deep, Jimmy.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "students": {
+      "text": "The giant in my class can't cast at all, so he just holds the wand and nods. The gnome fails twice as often but twice as loud. And the ogre takes notes with both heads.",
+      "options": [
+        {
+          "id": "magicschool_st_elves",
+          "text": "Poor ogre.",
+          "next": "chat"
+        },
+        {
+          "id": "magicschool_st_back",
+          "text": "Diverse campus.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "magic": {
+      "text": "Okay, lesson one: point the wand away from your face. Lesson two is next week. That's all I got, honestly.",
+      "options": [
+        {
+          "id": "magicschool_mg_more",
+          "text": "That's it?",
+          "next": "magic2"
+        },
+        {
+          "id": "magicschool_mg_real",
+          "text": "Show me a real spell.",
+          "next": "realspell"
+        },
+        {
+          "id": "magicschool_mg_card",
+          "text": "Pull a spell card.",
+          "next": "lucky_card",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 25
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "lucky_card": {
+      "text": "Ooh, a holo card! That never happens! The pack must like you. Keep it, it's lucky. And if anyone asks, I've never cheated with these.",
+      "options": [
+        {
+          "id": "magicschool_lc_take",
+          "text": "Shiny! Thanks.",
+          "next": "magic",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-spellCardPack",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "magicschool_lc_back",
+          "text": "You keep it.",
+          "next": "magic"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "magic2": {
+      "text": "Fine! Lesson two. Magic comes from the dragons: light, arcane, fire, ice. Darkvale gets theirs from the devil. That's basically cheating. Says the cheater. Me.",
+      "options": [
+        {
+          "id": "magicschool_m2_dragons",
+          "text": "Tell me about dragons.",
+          "next": "dragons"
+        },
+        {
+          "id": "magicschool_m2_back",
+          "text": "Thanks, professor.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "dragons": {
+      "text": "Ever heard of Goldstandt? A dragon aspect. They say the Grand Paladin slew it and gave its spirit to the devil. That's on my exam. Or it's a rumor. Same thing.",
+      "options": [
+        {
+          "id": "magicschool_dr_mojache",
+          "text": "And the Mojache staff?",
+          "next": "mojache"
+        },
+        {
+          "id": "magicschool_dr_back",
+          "text": "History is wild.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "mojache": {
+      "text": "A wizard used the Mojache staff to drain a river of dragon gold. Started the second horse wars! Says my professor. He also says he's a teapot on Tuesdays.",
+      "options": [
+        {
+          "id": "magicschool_mj_lib",
+          "text": "Can I see the library?",
+          "next": "library",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "id": "magicschool_mj_back",
+          "text": "Is it Tuesday?",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "realspell": {
+      "text": "Okay, watch. Abra-ca... FIVE! ...Did anything happen? Something definitely happened somewhere. Possibly in Darkvale. Again.",
+      "options": [
+        {
+          "id": "magicschool_rs_nothing",
+          "text": "Nothing happened.",
+          "next": "realspell2"
+        },
+        {
+          "id": "magicschool_rs_brows",
+          "text": "Your eyebrows are gone.",
+          "next": "realspell2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "realspell2": {
+      "text": "That's the fifth spell's little cousin. Never cast the real fifth. My professor says it 'ends things.' Last time someone tried, a whole district fell in.",
+      "options": [
+        {
+          "id": "magicschool_r2_lib",
+          "text": "Can I see the library?",
+          "next": "library",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "id": "magicschool_r2_back",
+          "text": "Noted. No fifth.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "library": {
+      "text": "Sure! The printer's out of ink though. Black, white and red. Ashes, guano and blood from Darkvale Jimmy. Red F's hit harder. Wanna see the restricted section?",
+      "options": [
+        {
+          "id": "magicschool_lb_restricted",
+          "text": "Show me.",
+          "next": "restricted",
+          "if": [
+            {
+              "type": "rep",
+              "min": 10
+            }
+          ]
+        },
+        {
+          "id": "magicschool_lb_back",
+          "text": "Maybe later.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "restricted": {
+      "text": "Shh. These books are about the fifth spell. Somebody checked one out the night Darkvale fell. The card just says... Jimmy.",
+      "options": [
+        {
+          "id": "magicschool_rt_which",
+          "text": "Which Jimmy?",
+          "next": "restricted2"
+        },
+        {
+          "id": "magicschool_rt_back",
+          "text": "Let's get out of here.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "restricted2": {
+      "text": "That's the problem, they're ALL Jimmy. Okay, fine, it was me. Extra credit. I cast it up, somebody cast it down, boom. Here, hush money.",
+      "options": [
+        {
+          "id": "magicschool_rt2_take",
+          "text": "My lips are sealed.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-arcanePetal",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-manaBloom",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "magicschool_rt2_wow",
+          "text": "You made the crater?!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "rivals": {
+      "text": "Darkvale. Ugh. They do 'dark magic', which is regular magic with worse lighting. They blame us for the crater. Rude. Possibly accurate, but rude.",
+      "options": [
+        {
+          "id": "magicschool_rv_scroll",
+          "text": "Need anything from him?",
+          "next": "scroll_start",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_scroll_asked"
+            }
+          ]
+        },
+        {
+          "id": "magicschool_rv_crater",
+          "text": "Who made the crater?",
+          "next": "crater_start",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_crater_hired"
+            }
+          ]
+        },
+        {
+          "id": "magicschool_rv_more",
+          "text": "Anything else?",
+          "next": "rivals_jobs"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "rivals_jobs": {
+      "text": "Oh, I've got a whole list. It's color-coded. Darkvale is in black, obviously. They'd want it that way.",
+      "options": [
+        {
+          "id": "magicschool_rj_burger",
+          "text": "You look hungry.",
+          "next": "burger_start",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_burger_ask"
+            }
+          ]
+        },
+        {
+          "id": "magicschool_rj_why",
+          "text": "Why the feud?",
+          "next": "feud_history"
+        },
+        {
+          "id": "magicschool_rj_back",
+          "text": "Never mind.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "feud_history": {
+      "text": "He said my magic is homework with sparkles. I said his is regular magic with bad lighting. He threw a bat at me. I threw a textbook. Then the crater happened.",
+      "options": [
+        {
+          "id": "magicschool_fh_crater",
+          "text": "Did you make the crater?",
+          "next": "realspell2"
+        },
+        {
+          "id": "magicschool_fh_back",
+          "text": "Jimmies, man.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "scroll_start": {
+      "text": "I've got a necromancy exam and I don't know any dead people! Darkvale Jimmy has scrolls of necromancy. Get me one? I'll make it worth your while.",
+      "options": [
+        {
+          "id": "magicschool_ss_yes",
+          "text": "I'll get it.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_asked"
+            }
+          ]
+        },
+        {
+          "id": "magicschool_ss_cheat",
+          "text": "So, cheating?",
+          "next": "scroll_cheat"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "scroll_cheat": {
+      "text": "It's not cheating, it's research by proxy! The dead give references, I write them down. It's basically a group project with ghosts.",
+      "options": [
+        {
+          "id": "magicschool_sch_yes",
+          "text": "Fine, I'll get it.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_asked"
+            }
+          ]
+        },
+        {
+          "id": "magicschool_sch_no",
+          "text": "I'll think about it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "scroll_real_end": {
+      "text": "A real scroll! Now I can get references from dead people! Grandpa Jimmy, here I come! Thanks, {name}. These are from my emergency stash.",
+      "options": [
+        {
+          "id": "magicschool_sre_take",
+          "text": "Ace that exam.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_ms"
+            },
+            {
+              "type": "item",
+              "item": "item-largeManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "magicschool_sre_back",
+          "text": "Good luck, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_ms"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "scroll_fake_end": {
+      "text": "I read it and a ghost appeared. A MIME. He mimed my whole exam. I got a B-minus in interpretive dance. ...Did Darkvale do this?",
+      "options": [
+        {
+          "id": "magicschool_sfe_no",
+          "text": "No idea, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_ms"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_pranked"
+            }
+          ]
+        },
+        {
+          "id": "magicschool_sfe_yes",
+          "text": "Yep. Sorry.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_ms"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_pranked"
+            },
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "book_arrive": {
+      "text": "What's that book? It just wrote 'nice hat, nerd.' I'm not wearing a hat. ...Oh, it's Darkvale Jimmy's. What does he want me to do with it?",
+      "options": [
+        {
+          "id": "magicschool_ba_tame",
+          "text": "Teach it manners.",
+          "next": "book_tame",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_book_tamed"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_book_ms"
+            }
+          ]
+        },
+        {
+          "id": "magicschool_ba_keep",
+          "text": "Keep it. Study it.",
+          "next": "book_keep",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_book_kept"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_book_ms"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "book_tame": {
+      "text": "Done! Spell thread on the spine and one grammar lesson. Now it only writes compliments. He'll HATE that. Here, for the delivery.",
+      "options": [
+        {
+          "id": "magicschool_bt_take",
+          "text": "Thanks, professor.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-spellThread",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "magicschool_bt_back",
+          "text": "Nice work.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "book_keep": {
+      "text": "A book that writes itself! It just did my essay. Five thousand words, all insults about me. A-plus. Here, a blank one for you. Practice your comebacks.",
+      "options": [
+        {
+          "id": "magicschool_bk_take",
+          "text": "Thanks, I guess.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-emptybook",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "magicschool_bk_back",
+          "text": "Enjoy the insults.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "crater_start": {
+      "text": "Darkvale, obviously! Get me proof their ritual made the crater, and the paladins blame them, not us. Snoop on him. Act natural. Compliment his circle.",
+      "options": [
+        {
+          "id": "magicschool_cs_yes",
+          "text": "I'm on it.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_hired"
+            }
+          ]
+        },
+        {
+          "id": "magicschool_cs_shady",
+          "text": "Sounds shady.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "crater_proof_end": {
+      "text": "Ritual notes! In blood! 'Do NOT add a fifth candle!' He added a fifth candle! Darkvale is finished. Here, your spy wages.",
+      "options": [
+        {
+          "id": "magicschool_cpe_take",
+          "text": "Pleasure doing business.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_ms"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_mswin"
+            },
+            {
+              "type": "item",
+              "item": "item-scryingOrb",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "magicschool_cpe_back",
+          "text": "Glad to help.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_ms"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_mswin"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "crater_fake_end": {
+      "text": "You're back! Did you find proof? Tell me you found proof. I've already written the headline. It says DARKVALE DID IT in very big letters.",
+      "options": [
+        {
+          "id": "magicschool_cfe_hand",
+          "text": "Here are his notes.",
+          "next": "crater_fooled",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_ms"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_fooled"
+            }
+          ]
+        },
+        {
+          "id": "magicschool_cfe_snitch",
+          "text": "They're fake. His forgery.",
+          "next": "crater_snitch",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_ms"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_snitch"
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "crater_fooled": {
+      "text": "Wait. These notes say WE did it. In my handwriting. With my doodles. ...Did I do it? Oh no. I have to write a paper confessing to myself.",
+      "options": [
+        {
+          "id": "magicschool_cfo_back",
+          "text": "Good luck with that.",
+          "next": "greet"
+        },
+        {
+          "id": "magicschool_cfo_bye",
+          "text": "Oops. Gotta go."
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "crater_snitch": {
+      "text": "He forged my DOODLES?! That fiend! Thank you, {name}. Take this, and if he asks, you never saw me. I'm very seeable, but still.",
+      "options": [
+        {
+          "id": "magicschool_csn_take",
+          "text": "Our secret.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-lightPetal",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "magicschool_csn_back",
+          "text": "Anytime, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "burger_start": {
+      "text": "My orb won't connect to my Darkvale burger joint. It probably fell in the crater. Me and the boys in detention are starving. Get me a Darkvale burger?",
+      "options": [
+        {
+          "id": "magicschool_bs_yes",
+          "text": "I'll ask Darkvale Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_ask"
+            }
+          ]
+        },
+        {
+          "id": "magicschool_bs_no",
+          "text": "Eat a worm.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "burger_real_end": {
+      "text": "A real Darkvale burger! Detention is saved! The boys will sing songs about you. Bad songs. Have one, there's extra.",
+      "options": [
+        {
+          "id": "magicschool_bre_take",
+          "text": "Don't mind if I do.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_ms"
+            },
+            {
+              "type": "item",
+              "item": "item-burgerdarkvale",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "magicschool_bre_back",
+          "text": "Enjoy, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_ms"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "burger_hex_end": {
+      "text": "The burger was great, but now I can only talk backwards. .ymmiJ ,uoy kcab teg lliw I ...Wait, I think that one came out fine.",
+      "options": [
+        {
+          "id": "magicschool_bhe_sorry",
+          "text": "Ha. Sorry, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_ms"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_hexed"
+            },
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "magicschool_bhe_lol",
+          "text": ".ymmiJ ,eybdooG",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_ms"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_hexed"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    }
+  }
+}

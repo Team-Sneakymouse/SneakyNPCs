@@ -1,0 +1,1718 @@
+{
+  "npc": "JimmyGoatTown",
+  "label": "Talk",
+  "hint": "Help Jimmy count the Jimmies (up to five)",
+  "voice": {
+    "sound": "minecraft:block.note_block.cow_bell",
+    "pitch": 1.2,
+    "variance": 0.15,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "gt_first",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "jimmy_met_goattown"
+        }
+      ]
+    },
+    {
+      "node": "gt_glued",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_goo_prank"
+        },
+        {
+          "type": "noflag",
+          "flag": "jgt_glue_seen"
+        }
+      ]
+    },
+    {
+      "node": "gt_mimic_deal",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_mimic_deal"
+        },
+        {
+          "type": "noflag",
+          "flag": "jgt_mimic_seen"
+        }
+      ]
+    },
+    {
+      "node": "gt_treaty_signed",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_sweettreaty_signed"
+        },
+        {
+          "type": "noflag",
+          "flag": "jgt_treaty_seen"
+        }
+      ]
+    },
+    {
+      "node": "gt_treaty_torn",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_sweettreaty_torn"
+        },
+        {
+          "type": "noflag",
+          "flag": "jgt_torn_seen"
+        }
+      ]
+    },
+    {
+      "node": "gt_greet"
+    }
+  ],
+  "nodes": {
+    "gt_first": {
+      "text": "Hey Jimmy! Welcome to Goat Town! The Light gives us strength, the Light gives us hope, and the Light... uhh. Shoot. I forgot the rest. Anyway, I'm Jimmy. Who are you?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jimmy_met_goattown"
+        }
+      ],
+      "options": [
+        {
+          "id": "goattown_first_1",
+          "text": "I'm {name}.",
+          "next": "gt_first_name"
+        },
+        {
+          "id": "goattown_first_2",
+          "text": "Also Jimmy, probably.",
+          "next": "gt_first_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "gt_first_name": {
+      "text": "{name}! Great name. I'll write it in my census book, right next to the goats. Here, have some milk. I didn't milk it myself. I'm scared of the goats.",
+      "options": [
+        {
+          "id": "goattown_first_name_1",
+          "text": "Thanks, Jimmy!",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-goatmilk",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_first_name_2",
+          "text": "Scared? In Goat Town?",
+          "next": "gt_goatfear"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "gt_first_jimmy": {
+      "text": "Another Jimmy! That makes... uh. I lost count again. Doesn't matter. More than five is a waste anyway.",
+      "options": [
+        {
+          "id": "goattown_first_jimmy_1",
+          "text": "Five what?",
+          "next": "gt_census_intro"
+        },
+        {
+          "id": "goattown_first_jimmy_2",
+          "text": "Fair enough.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "gt_goatfear": {
+      "text": "They stare at you, Jimmy. Sideways eyes, like a mail slot. I wanna be a milk man. I got the hat, I got the cart, I just can't go near the business end.",
+      "options": [
+        {
+          "id": "goattown_goatfear_1",
+          "text": "I'll help sometime.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_goatfear_2",
+          "text": "Tell me about the goats.",
+          "next": "gt_goats"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "gt_greet": {
+      "text": "Hey Hey Hey, {name}! Goat Town's finest Jimmy, at your service. Mostly. What's going on?",
+      "options": [
+        {
+          "id": "goattown_greet_1",
+          "text": "What's new with you?",
+          "next": "gt_news"
+        },
+        {
+          "id": "goattown_greet_2",
+          "text": "How's the Jimmy census?",
+          "next": "gt_census_intro"
+        },
+        {
+          "id": "goattown_greet_3",
+          "text": "Just browsing.",
+          "next": "@hub"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "gt_news": {
+      "text": "Oh, plenty! My goats, my taxes, my mimic, that goo-brained Sticky Jimmy. Where do I even start?",
+      "options": [
+        {
+          "id": "goattown_news_1",
+          "text": "Sticky wants your milk.",
+          "next": "gt_milk_offer",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_milk_ask"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_milk_signed"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_milk_warned"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_milk_watered"
+            }
+          ]
+        },
+        {
+          "id": "goattown_news_2",
+          "text": "Your goats?",
+          "next": "gt_goats"
+        },
+        {
+          "id": "goattown_news_3",
+          "text": "Other stuff?",
+          "next": "gt_news2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "gt_news2": {
+      "text": "Other stuff! I got a mimic problem, I got a Sticky problem, and I got the juiciest gossip in Goat Town. Carl tells me everything.",
+      "options": [
+        {
+          "id": "goattown_news2_1",
+          "text": "Sticky Jimmy?",
+          "next": "gt_sticky"
+        },
+        {
+          "id": "goattown_news2_2",
+          "text": "Your mimic?",
+          "next": "gt_mimic"
+        },
+        {
+          "id": "goattown_news2_3",
+          "text": "Gossip!",
+          "next": "gt_gossip"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "gt_goats": {
+      "text": "I love my goats. I hate my goats. Both, Jimmy. One day I'm giving Gerald a bubble bath, next day he eats my tax forms. That's goat life.",
+      "options": [
+        {
+          "id": "goattown_goats_1",
+          "text": "Who is Gerald?",
+          "next": "gt_gerald"
+        },
+        {
+          "id": "goattown_goats_2",
+          "text": "He ate your taxes?",
+          "next": "gt_taxes"
+        },
+        {
+          "id": "goattown_goats_3",
+          "text": "Back to the news.",
+          "next": "gt_news"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "gt_gerald": {
+      "text": "Gerald's my pet goat. Real stinker. I scrubbed him with Southshire soap last week and he went straight to roll in the muk. I think he does it to spite me.",
+      "options": [
+        {
+          "id": "goattown_gerald_1",
+          "text": "Sounds like a goat.",
+          "next": "gt_goats"
+        },
+        {
+          "id": "goattown_gerald_2",
+          "text": "Does he know Sticky?",
+          "next": "gt_gerald_sticky"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "gt_gerald_sticky": {
+      "text": "Gerald ate half of Sticky Jimmy's cheese bushes. Allegedly! Sticky planted cheese in the dirt and swears it would have grown. Gerald says baa.",
+      "options": [
+        {
+          "id": "goattown_gerald_sticky_1",
+          "text": "Good boy, Gerald.",
+          "next": "gt_goats",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_gerald_sticky_2",
+          "text": "Cheese doesn't grow.",
+          "next": "gt_sticky"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "gt_taxes": {
+      "text": "The Grand Paladin Order audited me, Jimmy! They say I can't declare my goats as dependents. They depend on me! Gerald can't even open a door.",
+      "options": [
+        {
+          "id": "goattown_taxes_1",
+          "text": "Need help with it?",
+          "next": "gt_taxes_help"
+        },
+        {
+          "id": "goattown_taxes_2",
+          "text": "Did you pay up?",
+          "next": "gt_taxes_pay"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "gt_taxes_help": {
+      "text": "Would ya? I need books and one of those fancy ink pens. Actually, just take these crafting notes I found in the forms. They were confusing me.",
+      "options": [
+        {
+          "id": "goattown_taxes_help_1",
+          "text": "Happy to help.",
+          "next": "gt_goats",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_taxes_help_2",
+          "text": "Maybe later.",
+          "next": "gt_goats"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "gt_taxes_pay": {
+      "text": "I planted money to grow a money tree and pay in tree money. Five gold went in the ground. Gerald dug it up and ate it. Very expensive goat.",
+      "options": [
+        {
+          "id": "goattown_taxes_pay_1",
+          "text": "Why five gold?",
+          "next": "gt_numbers"
+        },
+        {
+          "id": "goattown_taxes_pay_2",
+          "text": "Back.",
+          "next": "gt_news"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "gt_numbers": {
+      "text": "Five's the best number! I got five big pink Goat Town numbers on my lawn. My neighbour only has four. I'm stunting on him so hard. Want one?",
+      "options": [
+        {
+          "id": "goattown_numbers_1",
+          "text": "Yes please!",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-numberGoatTownPink5",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_numbers_2",
+          "text": "Got any cherries?",
+          "next": "gt_cherry",
+          "once": true,
+          "if": [
+            {
+              "type": "chance",
+              "percent": 30
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cherry",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "goattown_numbers_3",
+          "text": "I'll stick with four.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "gt_cherry": {
+      "text": "Cherries? Do you love cherries as much as me? HA! HA HA! I think not! But you got lucky, I got a pocket full today. Take a few.",
+      "options": [
+        {
+          "id": "goattown_cherry_1",
+          "text": "HA HA!",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goattown_cherry_2",
+          "text": "Thanks, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "gt_sticky": {
+      "text": "Sticky Jimmy. Ehhh this, ehhh that. Talks like his mouth is full of goo, cause it usually is. He's always got a scam, {name}. Always.",
+      "options": [
+        {
+          "id": "goattown_sticky_1",
+          "text": "What kind of scam?",
+          "next": "gt_sticky_scams"
+        },
+        {
+          "id": "goattown_sticky_2",
+          "text": "Why do you two fight?",
+          "next": "gt_feud_origin"
+        },
+        {
+          "id": "goattown_sticky_3",
+          "text": "Back.",
+          "next": "gt_news2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "gt_sticky_scams": {
+      "text": "Counterfeit sofas stuffed with goo. A soda stand for research. He sold me a chocolate coin and said it was real gold. I bit it. It WAS chocolate.",
+      "options": [
+        {
+          "id": "goattown_sticky_scams_1",
+          "text": "Did you pay?",
+          "next": "gt_sticky_paid"
+        },
+        {
+          "id": "goattown_sticky_scams_2",
+          "text": "Back.",
+          "next": "gt_sticky"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "gt_sticky_paid": {
+      "text": "Full price! Then he said the chocolate was the interest. Now I think I owe the boss? Who even is the boss, Jimmy? Nobody's ever seen him.",
+      "options": [
+        {
+          "id": "goattown_sticky_paid_1",
+          "text": "Probably a Jimmy.",
+          "next": "gt_sticky"
+        },
+        {
+          "id": "goattown_sticky_paid_2",
+          "text": "Want revenge?",
+          "next": "gt_revenge"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "gt_feud_origin": {
+      "text": "It started with Gerald and the cheese bushes. Then Sticky sold my sister a goo sofa. She's still stuck in it. Then I sold him milk that was mostly... milk.",
+      "options": [
+        {
+          "id": "goattown_feud_origin_1",
+          "text": "Want revenge?",
+          "next": "gt_revenge"
+        },
+        {
+          "id": "goattown_feud_origin_2",
+          "text": "Make peace?",
+          "next": "gt_peace"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "gt_revenge": {
+      "text": "Revenge? Me? I'm a gentle goat man. ...Okay, if somebody left a goat in his cheese vault, I wouldn't cry. Goats eat everything, Jimmy. Everything.",
+      "options": [
+        {
+          "id": "goattown_revenge_1",
+          "text": "Send him a goat.",
+          "next": "gt_goat_sent",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_goo_prank"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_goat_sent"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_goat_sent"
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "goattown_revenge_2",
+          "text": "That's mean.",
+          "next": "gt_sticky"
+        },
+        {
+          "id": "goattown_revenge_3",
+          "text": "Make peace instead?",
+          "next": "gt_peace"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "gt_goat_sent": {
+      "text": "Ha! Take Barbara, Gerald's cousin. She ate a wagon wheel once. Push her through the vault door and walk away casual. Like you're walking here.",
+      "options": [
+        {
+          "id": "goattown_goat_sent_1",
+          "text": "I'm walking here!"
+        },
+        {
+          "id": "goattown_goat_sent_2",
+          "text": "Poor Barbara.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "gt_peace": {
+      "text": "Peace with Sticky? Ehh. Maybe. If he signs a proper treaty, on paper, with witnesses. I'll write it up if you carry it. He has to stop gluing things first.",
+      "options": [
+        {
+          "id": "goattown_peace_1",
+          "text": "Write the treaty.",
+          "next": "gt_treaty_write",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_goo_prank"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_sweettreaty_draft"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_sweettreaty_draft"
+            }
+          ]
+        },
+        {
+          "id": "goattown_peace_2",
+          "text": "Sounds hard.",
+          "next": "gt_sticky"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "gt_treaty_write": {
+      "text": "The Treaty of Goat and Goo! One: no gluing goats. Two: no goats in vaults. Three: everybody gets five cheese, not six, six is a waste. Take it to Sticky.",
+      "options": [
+        {
+          "id": "goattown_treaty_write_1",
+          "text": "I'll deliver it."
+        },
+        {
+          "id": "goattown_treaty_write_2",
+          "text": "Five cheese, huh.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "gt_glued": {
+      "text": "{name}! Somebody GLUED Gerald to my fence! He's stuck, he's yelling, and the glue smells like sugar. Sugar, Jimmy! Who in this city would do that?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jgt_glue_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "goattown_glued_1",
+          "text": "Sticky Jimmy did it.",
+          "next": "gt_glued_snitch",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_goat_snitch"
+            }
+          ]
+        },
+        {
+          "id": "goattown_glued_2",
+          "text": "No idea.",
+          "next": "gt_glued_noidea"
+        },
+        {
+          "id": "goattown_glued_3",
+          "text": "...It was me.",
+          "next": "gt_glued_confess",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -3
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "gt_glued_snitch": {
+      "text": "I KNEW it. Sugar glue is his whole thing. Okay. Okay okay okay. Two can play at this game, Jimmy.",
+      "options": [
+        {
+          "id": "goattown_glued_snitch_1",
+          "text": "Count me in.",
+          "next": "gt_revenge"
+        },
+        {
+          "id": "goattown_glued_snitch_2",
+          "text": "Calm down.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "gt_glued_noidea": {
+      "text": "Well, thanks for helping me pry him off anyway. Take this soap. Gerald needs a bath again, and so does everybody who stood near him.",
+      "options": [
+        {
+          "id": "goattown_glued_noidea_1",
+          "text": "Thanks.",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-soap",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_glued_noidea_2",
+          "text": "Phew. Goat smell.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "gt_glued_confess": {
+      "text": "You?! Jimmy, why? ...Sticky put you up to it, didn't he. Ehh, I can't stay mad. Gerald kind of likes the fence now. Just don't do it again.",
+      "options": [
+        {
+          "id": "goattown_glued_confess_1",
+          "text": "Sorry, Jimmy.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_glued_confess_2",
+          "text": "No promises.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "gt_milk_offer": {
+      "text": "Sticky wants ALL my goat milk? For his cheese money? Hmm. I always wanted to be a milk man. But it's Sticky. What do you think, {name}?",
+      "options": [
+        {
+          "id": "goattown_milk_offer_1",
+          "text": "Sign the deal.",
+          "next": "gt_milk_signed",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_milk_signed"
+            }
+          ]
+        },
+        {
+          "id": "goattown_milk_offer_2",
+          "text": "It's a scam. Don't.",
+          "next": "gt_milk_warned",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_milk_warned"
+            }
+          ]
+        },
+        {
+          "id": "goattown_milk_offer_3",
+          "text": "Water it down first.",
+          "next": "gt_milk_watered",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_milk_watered"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "gt_milk_signed": {
+      "text": "I'm a milk man! A real one! I'll get Gerald and Barbara on the job. Well, you milk them, I'll hold the hat. Tell Sticky the first crate is a week away.",
+      "options": [
+        {
+          "id": "goattown_milk_signed_1",
+          "text": "A week away. Sure.",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goattown_milk_signed_2",
+          "text": "I'll hold the hat.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "gt_milk_warned": {
+      "text": "You're right. He'd have me in his cheese vault by Friday. Thanks for the tip, Jimmy. Here, some cheese I made by accident. It was supposed to be milk.",
+      "options": [
+        {
+          "id": "goattown_milk_warned_1",
+          "text": "Accidental cheese!",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cheese",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "goattown_milk_warned_2",
+          "text": "Stay safe, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "gt_milk_watered": {
+      "text": "Ohhh, sneaky! Half milk, half lake water, full price. He'll never taste it. He eats goo, Jimmy. GOO. You're a menace. I love it.",
+      "options": [
+        {
+          "id": "goattown_milk_watered_1",
+          "text": "Our secret.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "goattown_milk_watered_2",
+          "text": "Add a fish too.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "gt_mimic": {
+      "text": "My mimic? Oh boy. I befriended it, adopted it, and now it eats everything in the house. My meat, my bones, my sofa. It looked at Gerald yesterday, Jimmy.",
+      "options": [
+        {
+          "id": "goattown_mimic_1",
+          "text": "I'll find it a home.",
+          "next": "gt_mimic_home",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_mimic_ask"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_mimic_ask"
+            }
+          ]
+        },
+        {
+          "id": "goattown_mimic_2",
+          "text": "How'd you get a mimic?",
+          "next": "gt_mimic_story"
+        },
+        {
+          "id": "goattown_mimic_3",
+          "text": "Back.",
+          "next": "gt_news2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "gt_mimic_story": {
+      "text": "I opened a chest! It opened back! Almost ate me. I felt bad for the guy, so I fed it meat. Then bones, mimics love bones. Then it moved in. Classic love story.",
+      "options": [
+        {
+          "id": "goattown_mimic_story_1",
+          "text": "Bones?",
+          "next": "gt_mimic"
+        },
+        {
+          "id": "goattown_mimic_story_2",
+          "text": "Romantic.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "gt_mimic_home": {
+      "text": "You would? Who'd want a chest that eats people? ...Wait. Somebody with stuff to guard. Somebody with a vault, Jimmy. Ask around, would ya?",
+      "options": [
+        {
+          "id": "goattown_mimic_home_1",
+          "text": "A vault, huh...",
+          "next": "gt_sticky"
+        },
+        {
+          "id": "goattown_mimic_home_2",
+          "text": "On it.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "gt_mimic_deal": {
+      "text": "Sticky wants my mimic for his cheese vault?! HA! It's packed and waiting by the door. It ate the packing crate. How do we send it off, Jimmy?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jgt_mimic_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "goattown_mimic_deal_1",
+          "text": "With a bow on top.",
+          "next": "gt_mimic_bow",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_mimic_moved"
+            }
+          ]
+        },
+        {
+          "id": "goattown_mimic_deal_2",
+          "text": "Tell it: vault cheese.",
+          "next": "gt_mimic_hungry",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_mimic_hungry"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "gt_mimic_bow": {
+      "text": "A bow! Classy. Bye bye, buddy. Eat lots of thieves. Hey, it left a cherry chair it couldn't fit in its mouth. Take it, Jimmy.",
+      "options": [
+        {
+          "id": "goattown_mimic_bow_1",
+          "text": "Thanks, Jimmy!",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cherrywoodenchair",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "goattown_mimic_bow_2",
+          "text": "Bye, mimic.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "gt_mimic_hungry": {
+      "text": "Ohhh. You told a mimic the vault is full of cheese. It wiggled, Jimmy. The happy hungry wiggle. Sticky's gonna have a very empty vault.",
+      "options": [
+        {
+          "id": "goattown_mimic_hungry_1",
+          "text": "Heh heh.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_mimic_hungry_2",
+          "text": "Was that too far?",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "gt_treaty_signed": {
+      "text": "Sticky signed the treaty! In glue! It's stuck to my hand now, but it's peace, Jimmy. Real peace. I'm doing a butter sculpture to celebrate.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jgt_treaty_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "goattown_treaty_signed_1",
+          "text": "Congrats, Jimmy!",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-butter",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "goattown_treaty_signed_2",
+          "text": "In glue?",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "gt_treaty_torn": {
+      "text": "Sticky tore up my treaty! Then he glued it back together wrong. Now article one says no goats in glue. Which, okay, fair. But it's the principle, Jimmy.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jgt_torn_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "goattown_treaty_torn_1",
+          "text": "Sorry, Jimmy.",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goattown_treaty_torn_2",
+          "text": "Revenge?",
+          "next": "gt_revenge"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "gt_gossip": {
+      "text": "Grove Jimmy owes the Sticky mob a whole lotta cheese. Brickton Jimmy still yells I'm walking here at carts. And Slums Jimmy thinks the ducks are spying.",
+      "options": [
+        {
+          "id": "goattown_gossip_1",
+          "text": "More!",
+          "next": "gt_gossip2"
+        },
+        {
+          "id": "goattown_gossip_2",
+          "text": "Kobold gossip?",
+          "next": "gt_carl"
+        },
+        {
+          "id": "goattown_gossip_3",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "gt_gossip2": {
+      "text": "Moonbay Jimmy is hooked on Carl's kobold gambling. Dwarven Jimmy just yells Echoes of Fate. Darkvale Jimmy has a demon in his cellar. Normal week.",
+      "options": [
+        {
+          "id": "goattown_gossip2_1",
+          "text": "Even more!",
+          "next": "gt_gossip3"
+        },
+        {
+          "id": "goattown_gossip2_2",
+          "text": "Seen anything weird?",
+          "next": "gt_townstone"
+        },
+        {
+          "id": "goattown_gossip2_3",
+          "text": "Back.",
+          "next": "gt_gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "gt_gossip3": {
+      "text": "Between us, {name}? Royal Jimmy got egged. By a Jimmy in yellow who talks like ehhh. Now the Paladins are after him. You didn't hear it from me.",
+      "options": [
+        {
+          "id": "goattown_gossip3_1",
+          "text": "Lips sealed.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_gossip3_2",
+          "text": "Got any secrets?",
+          "next": "gt_secret_space",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
+        },
+        {
+          "id": "goattown_gossip3_3",
+          "text": "Sticky egged Royal?!",
+          "next": "gt_sticky"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "gt_carl": {
+      "text": "Carl the kobold! Runs kobold gambling right here in Goat Town. Nicest threads in the district. He counts Jimmies too, but stops at five. Smart kobold.",
+      "options": [
+        {
+          "id": "goattown_carl_1",
+          "text": "Count the Jimmies?",
+          "next": "gt_census_intro"
+        },
+        {
+          "id": "goattown_carl_2",
+          "text": "Back.",
+          "next": "gt_gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "gt_townstone": {
+      "text": "I had a few dwarven ales, used my townstone, and ended up SOMEWHERE ELSE. A town that doesn't exist! Nobody there was a Jimmy, Jimmy. Not one.",
+      "options": [
+        {
+          "id": "goattown_townstone_1",
+          "text": "You were drunk.",
+          "next": "gt_gossip"
+        },
+        {
+          "id": "goattown_townstone_2",
+          "text": "Nobody? Scary.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "gt_secret_space": {
+      "text": "Real secret? I play Space Jimmy on loop. Speed is the best meme! And a library ghost cursed me: pearls in a week or no more moonwalk. That was a month ago.",
+      "options": [
+        {
+          "id": "goattown_secret_space_1",
+          "text": "Can you still moonwalk?",
+          "next": "gt_secret_moon"
+        },
+        {
+          "id": "goattown_secret_space_2",
+          "text": "Still a week away?",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "gt_secret_moon": {
+      "text": "Watch. ...Okay, that was walking backwards, but with feeling. Here, my old sun umbrella. The sun is a giant dragon. Protect that complexion, Jimmy.",
+      "options": [
+        {
+          "id": "goattown_secret_moon_1",
+          "text": "Thanks, Jimmy!",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-darkvaleumbrella",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_secret_moon_2",
+          "text": "Nice moves.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "gt_census_intro": {
+      "text": "The Great Jimmy Census! I'm counting every Jimmy in the city. I got to five and stopped. More than five is a waste. Which five did you meet, {name}?",
+      "options": [
+        {
+          "id": "goattown_census_intro_1",
+          "text": "Let me tell you.",
+          "next": "gt_census_hub"
+        },
+        {
+          "id": "goattown_census_intro_2",
+          "text": "Why count at all?",
+          "next": "gt_census_why"
+        },
+        {
+          "id": "goattown_census_intro_3",
+          "text": "Later.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "gt_census_why": {
+      "text": "The Paladins asked for a headcount and I panicked and said yes. There's a Jimmy in every district. Probably two. Some of them are rats.",
+      "options": [
+        {
+          "id": "goattown_census_why_1",
+          "text": "I'll help.",
+          "next": "gt_census_hub"
+        },
+        {
+          "id": "goattown_census_why_2",
+          "text": "Good luck.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "gt_census_hub": {
+      "text": "Census time! Tell me which five Jimmies you met. Just five! I only got five lines on the form. Each new crowd of five gets a prize from my drawer.",
+      "options": [
+        {
+          "id": "goattown_census_hub_1",
+          "text": "I met a crowd.",
+          "next": "gt_census_a"
+        },
+        {
+          "id": "goattown_census_hub_2",
+          "text": "Who else is there?",
+          "next": "gt_gossip"
+        },
+        {
+          "id": "goattown_census_hub_3",
+          "text": "Never mind.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "gt_census_a": {
+      "text": "Okay, read me the names. Slowly. I'm writing with a pencil Gerald chewed.",
+      "options": [
+        {
+          "id": "goattown_census_a_1",
+          "text": "Brickton, Slums, Royal...",
+          "next": "gt_census_done",
+          "once": true,
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jimmy_met_brickton"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_slums"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_royal"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_grove"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_moonbay"
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_census_a_2",
+          "text": "Darkvale, Dwarven...",
+          "next": "gt_census_done",
+          "once": true,
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jimmy_met_darkvale"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_magicschool"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_dwarven"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_southshire"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_sticky"
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_census_a_3",
+          "text": "Other Jimmies...",
+          "next": "gt_census_b"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "gt_census_b": {
+      "text": "Other Jimmies? Okay, okay. Pencil's ready. Hit me.",
+      "options": [
+        {
+          "id": "goattown_census_b_1",
+          "text": "Brickton, Darkvale...",
+          "next": "gt_census_done",
+          "once": true,
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jimmy_met_brickton"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_darkvale"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_slums"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_sticky"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_royal"
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-numberGoatTownPink7",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "goattown_census_b_2",
+          "text": "Grove, Moonbay...",
+          "next": "gt_census_done",
+          "once": true,
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jimmy_met_grove"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_moonbay"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_southshire"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_dwarven"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_magicschool"
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cherrywoodendiningtable",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_census_b_3",
+          "text": "More than five!",
+          "next": "gt_census_c"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "gt_census_c": {
+      "text": "More than five? Jimmy. Jimmy, Jimmy, Jimmy. Are you SURE? Think very carefully before you say a number bigger than five.",
+      "options": [
+        {
+          "id": "goattown_census_c_1",
+          "text": "Six. I met six.",
+          "next": "gt_census_waste",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jimmy_met_brickton"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_slums"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_royal"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_grove"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_moonbay"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_sticky"
+            }
+          ]
+        },
+        {
+          "id": "goattown_census_c_2",
+          "text": "All ten of them.",
+          "next": "gt_census_all",
+          "once": true,
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jimmy_met_brickton"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_slums"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_royal"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_darkvale"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_magicschool"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_dwarven"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_grove"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_moonbay"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_southshire"
+            },
+            {
+              "type": "flag",
+              "flag": "jimmy_met_sticky"
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-burgergoattown",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "goattown_census_c_3",
+          "text": "Never mind.",
+          "next": "gt_census_hub"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "gt_census_done": {
+      "text": "Five Jimmies! Written down! Five lines, five names, perfect. Here, your prize from the drawer. Don't tell the Paladins it's taxable.",
+      "options": [
+        {
+          "id": "goattown_census_done_1",
+          "text": "Thanks, Jimmy!",
+          "next": "gt_census_hub"
+        },
+        {
+          "id": "goattown_census_done_2",
+          "text": "Five's the best.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "gt_census_waste": {
+      "text": "SIX?! That's a waste! What am I supposed to do with a sixth Jimmy? Now I need a bigger form, a bigger pencil, and a bigger box fort.",
+      "options": [
+        {
+          "id": "goattown_census_waste_1",
+          "text": "Sorry, Jimmy.",
+          "next": "gt_census_hub",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "goattown_census_waste_2",
+          "text": "I'm walking here!",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "gt_census_all": {
+      "text": "ALL TEN?! That's twice five! Double waste! ...But also kind of amazing. Here. Goat Town burgers. For the Jimmy who wasted the most.",
+      "options": [
+        {
+          "id": "goattown_census_all_1",
+          "text": "Thanks, Jimmy!",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goattown_census_all_2",
+          "text": "Jimmies everywhere.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    }
+  }
+}

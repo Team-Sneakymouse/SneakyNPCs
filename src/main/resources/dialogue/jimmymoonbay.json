@@ -1,0 +1,1605 @@
+{
+  "npc": "JimmyMoonbay",
+  "label": "Talk",
+  "hint": "Talk shells, moons and fish with Jimmy",
+  "voice": {
+    "sound": "minecraft:block.note_block.harp",
+    "pitch": 1.2,
+    "variance": 0.15,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "jimmy_met_moonbay"
+        }
+      ]
+    },
+    {
+      "node": "m_fish_day",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_fish_judge"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_fish_done"
+        }
+      ]
+    },
+    {
+      "node": "m_spy_report",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_spy_s"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_spy_end"
+        }
+      ]
+    },
+    {
+      "node": "m_river_news",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_river_claim"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_river_m"
+        }
+      ]
+    },
+    {
+      "node": "m_peace_end",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_peace_s"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_peace_end"
+        }
+      ]
+    },
+    {
+      "node": "greet"
+    }
+  ],
+  "nodes": {
+    "first": {
+      "text": "Ahoy Jimmy! Welcome to Moonbay, relaxation capital of Moonwell Pass! You ever fish before? Everybody fishes here. Even the fish fish.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jimmy_met_moonbay"
+        }
+      ],
+      "options": [
+        {
+          "id": "moonbay_first_1",
+          "text": "I'm {name}, not Jimmy.",
+          "next": "first_name"
+        },
+        {
+          "id": "moonbay_first_2",
+          "text": "I fish a little.",
+          "next": "first_fish"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "first_name": {
+      "text": "Sure thing, Jimmy. Stay in Moonbay long enough and everybody's a Jimmy. Here, a welcome shell. Hold it to your ear and you can hear me.",
+      "options": [
+        {
+          "id": "moonbay_first_name_1",
+          "text": "Thanks, Jimmy!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_first_name_2",
+          "text": "Hear you?",
+          "next": "first_shell"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "first_shell": {
+      "text": "Kidding! You hear the sea. Or Southshire Jimmy whining, if the wind blows wrong. It usually blows wrong.",
+      "options": [
+        {
+          "id": "moonbay_first_shell_1",
+          "text": "Ha. Okay.",
+          "next": "greet"
+        },
+        {
+          "id": "moonbay_first_shell_2",
+          "text": "Who's Southshire Jimmy?",
+          "next": "south_hub"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "first_fish": {
+      "text": "A little! That's how it starts. First a little, then you're out at dawn yelling at a moonray. Just don't fish in Southshire. Their fish taste like dirt.",
+      "options": [
+        {
+          "id": "moonbay_first_fish_1",
+          "text": "Why dirt?",
+          "next": "who_started"
+        },
+        {
+          "id": "moonbay_first_fish_2",
+          "text": "Noted.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "greet": {
+      "text": "Ahoy {name}! Sun's out, tide's in, and nobody's walking on my deck. What can old Jimmy do for ya?",
+      "options": [
+        {
+          "id": "moonbay_greet_1",
+          "text": "Let's chat.",
+          "next": "chat_hub"
+        },
+        {
+          "id": "moonbay_greet_2",
+          "text": "About Southshire...",
+          "next": "south_hub"
+        },
+        {
+          "id": "moonbay_greet_3",
+          "text": "See ya, Jimmy."
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "chat_hub": {
+      "text": "Pull up a crate. I got fish tales, moon facts and dock gossip. Pick your poison. Not literally, that's the pufferfish.",
+      "options": [
+        {
+          "id": "moonbay_chat_hub_1",
+          "text": "Fish tales.",
+          "next": "fish_hub"
+        },
+        {
+          "id": "moonbay_chat_hub_2",
+          "text": "The moon.",
+          "next": "moon"
+        },
+        {
+          "id": "moonbay_chat_hub_3",
+          "text": "Gossip!",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "fish_hub": {
+      "text": "Moonbay's got the best fish in the city. Moonrays, glimmerscales, starfall salmon. Southshire's got a river with three tired carp in it.",
+      "options": [
+        {
+          "id": "moonbay_fish_hub_1",
+          "text": "Tell me a fish tale.",
+          "next": "tale1"
+        },
+        {
+          "id": "moonbay_fish_hub_2",
+          "text": "What's a moonray?",
+          "next": "moonray"
+        },
+        {
+          "id": "moonbay_fish_hub_3",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "tale1": {
+      "text": "One time I hooked a stormsnapper so big it dragged me clear to the Grove. Grove Jimmy charged me a toll. In cheese.",
+      "options": [
+        {
+          "id": "moonbay_tale1_1",
+          "text": "Then what?",
+          "next": "tale2"
+        },
+        {
+          "id": "moonbay_tale1_2",
+          "text": "Sure, Jimmy.",
+          "next": "fish_hub"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "tale2": {
+      "text": "Then the snapper zapped me, the cheese melted, and I made the best grilled cheese of my life. Lost the fish. Best day ever.",
+      "options": [
+        {
+          "id": "moonbay_tale2_1",
+          "text": "Any leftovers?",
+          "next": "fish_hub",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-sushiset",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_tale2_2",
+          "text": "Great story.",
+          "next": "fish_hub"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "moonray": {
+      "text": "A moonray only bites under a full moon. So I'm bottling moonlight to fish 'em at noon. Science, Jimmy!",
+      "options": [
+        {
+          "id": "moonbay_moonray_1",
+          "text": "How's that going?",
+          "next": "bottle"
+        },
+        {
+          "id": "moonbay_moonray_2",
+          "text": "Sounds fishy.",
+          "next": "fish_hub"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "bottle": {
+      "text": "Ninety-nine empty bottles, zero moonlight. But one bottle glowed once. Might've been a firefly. Might've been destiny.",
+      "options": [
+        {
+          "id": "moonbay_bottle_1",
+          "text": "Destiny.",
+          "next": "fish_hub",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_bottle_2",
+          "text": "Firefly.",
+          "next": "fish_hub"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "moon": {
+      "text": "Jimmy, the moon is the best thing in the sky. It's round, it's bright, and it never once asked me to help it move a couch.",
+      "options": [
+        {
+          "id": "moonbay_moon_1",
+          "text": "Why the moon?",
+          "next": "moon2"
+        },
+        {
+          "id": "moonbay_moon_2",
+          "text": "Tell me a secret.",
+          "next": "conspiracy",
+          "if": [
+            {
+              "type": "rep",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "id": "moonbay_moon_3",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "moon2": {
+      "text": "The moon pulls the tide, the tide brings the fish, the fish bring me joy. So the moon brings me joy. That's the red string talking.",
+      "options": [
+        {
+          "id": "moonbay_moon2_1",
+          "text": "Red string?",
+          "next": "conspiracy"
+        },
+        {
+          "id": "moonbay_moon2_2",
+          "text": "Makes sense.",
+          "next": "chat_hub"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "conspiracy": {
+      "text": "My board, Jimmy! Red pins, red string. Everything connects. The shadow following me, the missing shells, the dirt fish. It all leads to Southshire.",
+      "options": [
+        {
+          "id": "moonbay_conspiracy_1",
+          "text": "Show me the board.",
+          "next": "board"
+        },
+        {
+          "id": "moonbay_conspiracy_2",
+          "text": "You need sleep.",
+          "next": "sleep"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "board": {
+      "text": "See? Shadow, here. Southshire, here. A goat, here, I don't know why the goat's here. Five pins, Jimmy. More than five is a waste.",
+      "options": [
+        {
+          "id": "moonbay_board_1",
+          "text": "What do you need?",
+          "next": "spy_ask"
+        },
+        {
+          "id": "moonbay_board_2",
+          "text": "Can I have a pin?",
+          "next": "conspiracy",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-reddart",
+              "amount": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_board_3",
+          "text": "Back.",
+          "next": "chat_hub"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "sleep": {
+      "text": "Sleep is when the shadows get you. I nap with one eye open. Both eyes, really. It's not great napping.",
+      "options": [
+        {
+          "id": "moonbay_sleep_1",
+          "text": "Poor Jimmy.",
+          "next": "chat_hub",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_sleep_2",
+          "text": "Shadows?",
+          "next": "board"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "spy_ask": {
+      "text": "I need eyes in Southshire. Go see that Jimmy. Snoop. Find out what he's hiding in that house and report back to me.",
+      "options": [
+        {
+          "id": "moonbay_spy_ask_1",
+          "text": "I'll spy for you.",
+          "next": "spy_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_spy_job"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_spy_job"
+            }
+          ]
+        },
+        {
+          "id": "moonbay_spy_ask_2",
+          "text": "Not my business.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "spy_yes": {
+      "text": "Good Jimmy. Act natural. Say you love dirt. Southshire folk light right up when you love dirt.",
+      "options": [
+        {
+          "id": "moonbay_spy_yes_1",
+          "text": "On it."
+        },
+        {
+          "id": "moonbay_spy_yes_2",
+          "text": "I love dirt.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "gossip": {
+      "text": "Oh, I hear it all down at the docks. Which Jimmy you want the dirt on? Not Southshire dirt. Regular dirt.",
+      "options": [
+        {
+          "id": "moonbay_gossip_1",
+          "text": "Grove Jimmy.",
+          "next": "g_grove"
+        },
+        {
+          "id": "moonbay_gossip_2",
+          "text": "Sticky Jimmy.",
+          "next": "g_sticky"
+        },
+        {
+          "id": "moonbay_gossip_3",
+          "text": "The other Jimmys.",
+          "next": "g_more"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "g_grove": {
+      "text": "Grove Jimmy runs a top ten fish list. Moonbay fish on it? Not one. He's out hunting a kraken in a lake. A lake, Jimmy! Krakens live in BAYS.",
+      "options": [
+        {
+          "id": "moonbay_g_grove_1",
+          "text": "Birds are real, right?",
+          "next": "g_birds"
+        },
+        {
+          "id": "moonbay_g_grove_2",
+          "text": "Rude list.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "g_birds": {
+      "text": "Brickton Jimmy says birds are fake. Grove Jimmy says real. A gull stole my sandwich, so they're real enough to arrest.",
+      "options": [
+        {
+          "id": "moonbay_g_birds_1",
+          "text": "Ha!",
+          "next": "gossip"
+        },
+        {
+          "id": "moonbay_g_birds_2",
+          "text": "Back.",
+          "next": "chat_hub"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "g_sticky": {
+      "text": "Sticky Jimmy wants to steal the ocean. THE OCEAN, Jimmy. Where's he gonna put it? I sleep on the beach now. Guarding.",
+      "options": [
+        {
+          "id": "moonbay_g_sticky_1",
+          "text": "Want help guarding?",
+          "next": "pirate"
+        },
+        {
+          "id": "moonbay_g_sticky_2",
+          "text": "Back.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "g_more": {
+      "text": "Goat Town Jimmy's addicted to space. Darkvale Jimmy bought a dungeon by accident. Royal Jimmy's starting a revolution. It's a week away, apparently.",
+      "options": [
+        {
+          "id": "moonbay_g_more_1",
+          "text": "How many Jimmys are there?",
+          "next": "g_count"
+        },
+        {
+          "id": "moonbay_g_more_2",
+          "text": "Kobold gambling?",
+          "next": "g_carl"
+        },
+        {
+          "id": "moonbay_g_more_3",
+          "text": "Back.",
+          "next": "chat_hub"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "g_count": {
+      "text": "Brickton Jimmy's learning to count so he can find out. Got to five and said more than five is a waste. Smart Jimmy.",
+      "options": [
+        {
+          "id": "moonbay_g_count_1",
+          "text": "Very smart.",
+          "next": "chat_hub"
+        },
+        {
+          "id": "moonbay_g_count_2",
+          "text": "Wait, which Jimmy?",
+          "next": "g_more"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "g_carl": {
+      "text": "Carl runs kobold gambling out of his tailor shop in Goat Town. I'm one rock away from an Omegastone. I can feel it, Jimmy.",
+      "options": [
+        {
+          "id": "moonbay_g_carl_1",
+          "text": "Spare me a rock?",
+          "next": "gossip",
+          "if": [
+            {
+              "type": "rep",
+              "min": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-koboldrock",
+              "amount": 3
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_g_carl_2",
+          "text": "That's how they get you.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "pirate": {
+      "text": "Guarding? Jimmy, I'm gonna be PIRATE KING. Ale, black powder, a big hat. Then nobody steals my ocean. Want to be first mate?",
+      "options": [
+        {
+          "id": "moonbay_pirate_1",
+          "text": "Aye aye!",
+          "next": "pirate_yes"
+        },
+        {
+          "id": "moonbay_pirate_2",
+          "text": "I'm walking here!",
+          "next": "walking"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "pirate_yes": {
+      "text": "Har har! First mate {name}! Your first duty: sell sea shells by the sea shore at my sea store. I sell, you shore.",
+      "options": [
+        {
+          "id": "moonbay_pirate_yes_1",
+          "text": "I shore will.",
+          "next": "shells"
+        },
+        {
+          "id": "moonbay_pirate_yes_2",
+          "text": "Need I say more?",
+          "next": "shells"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "shells": {
+      "text": "Here's your starter stock. If Southshire Jimmy says they're just rocks with dreams, you tell him dreams are worth a lot of money.",
+      "options": [
+        {
+          "id": "moonbay_shells_1",
+          "text": "Thanks, Captain!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 10
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_shells_2",
+          "text": "Rocks with dreams?",
+          "next": "who_started"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "walking": {
+      "text": "Whoa, sorry, Jimmy, you're walking here! Southshire Jimmy says that too. Stole it from me. Everything he says, he stole from me.",
+      "options": [
+        {
+          "id": "moonbay_walking_1",
+          "text": "Everything?",
+          "next": "south_hub"
+        },
+        {
+          "id": "moonbay_walking_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "south_hub": {
+      "text": "Southshire? Ugh. Fields. Sheep. A river he thinks is a lake. And that Jimmy, walking around like he owns the place.",
+      "options": [
+        {
+          "id": "moonbay_south_hub_1",
+          "text": "Why the feud?",
+          "next": "feud_why"
+        },
+        {
+          "id": "moonbay_south_hub_2",
+          "text": "Any news for him?",
+          "next": "m_feud"
+        },
+        {
+          "id": "moonbay_south_hub_3",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "feud_why": {
+      "text": "He says Southshire has the best fish. FISH, Jimmy. From a RIVER. I've got a whole bay. With a moon on top.",
+      "options": [
+        {
+          "id": "moonbay_feud_why_1",
+          "text": "So prove it.",
+          "next": "fish_dare_offer"
+        },
+        {
+          "id": "moonbay_feud_why_2",
+          "text": "Who started it?",
+          "next": "who_started"
+        },
+        {
+          "id": "moonbay_feud_why_3",
+          "text": "You know a lot about it.",
+          "next": "m_origin",
+          "if": [
+            {
+              "type": "rep",
+              "min": 4
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "who_started": {
+      "text": "He did. Five years ago. Or a week ago. Time's weird by the sea. He said my shells were just rocks with dreams. ROCKS, Jimmy.",
+      "options": [
+        {
+          "id": "moonbay_who_started_1",
+          "text": "Harsh.",
+          "next": "south_hub"
+        },
+        {
+          "id": "moonbay_who_started_2",
+          "text": "Kinda funny.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "fish_dare_offer": {
+      "text": "Prove it? A FISH-OFF! Pools on my plot, best catch wins, and you judge. Tell that dirt farmer Moonbay takes no excuses!",
+      "options": [
+        {
+          "id": "moonbay_fish_dare_offer_1",
+          "text": "I'll deliver it.",
+          "next": "fish_dare_sent",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_fish_dare"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_dare"
+            }
+          ]
+        },
+        {
+          "id": "moonbay_fish_dare_offer_2",
+          "text": "Maybe later.",
+          "next": "south_hub"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "fish_dare_sent": {
+      "text": "Ha! Go tell him. And if he cries, bring me a bottle of it. I'll pin it on the board next to the goat.",
+      "options": [
+        {
+          "id": "moonbay_fish_dare_sent_1",
+          "text": "On my way."
+        },
+        {
+          "id": "moonbay_fish_dare_sent_2",
+          "text": "Why the goat?",
+          "next": "board"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "m_feud": {
+      "text": "What's the word from dirt country, Jimmy? Speak freely. The shells are listening, but they're on my side.",
+      "options": [
+        {
+          "id": "moonbay_m_feud_1",
+          "text": "I know his secret.",
+          "next": "m_secret_s",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_secret_s"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_secret_end"
+            }
+          ]
+        },
+        {
+          "id": "moonbay_m_feud_2",
+          "text": "About the fish-off...",
+          "next": "m_fish_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_done"
+            }
+          ]
+        },
+        {
+          "id": "moonbay_m_feud_3",
+          "text": "Nothing yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "m_secret_s": {
+      "text": "His SECRET? Out with it, Jimmy! Does he dye his sheep? Does he eat soup with a fork? I need to know!",
+      "options": [
+        {
+          "id": "moonbay_m_secret_s_1",
+          "text": "He sleeps on a Moonbay couch.",
+          "next": "m_blab",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_secret_blab"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_secret_end"
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "moonbay_m_secret_s_2",
+          "text": "He kinda misses you.",
+          "next": "m_peace",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_peace"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_secret_end"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "m_blab": {
+      "text": "A MOONBAY COUCH?! I knew it! He loves it here! I'm painting it on a sign by the docks. Here, Jimmy, burgers on me.",
+      "options": [
+        {
+          "id": "moonbay_m_blab_1",
+          "text": "Thanks!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-burgermoonbay",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_m_blab_2",
+          "text": "Poor guy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "m_peace": {
+      "text": "Misses me? ...Huh. Well. I miss the blue flowers sometimes. Take him this chair. Tell him it fell off a boat. Don't make it weird.",
+      "options": [
+        {
+          "id": "moonbay_m_peace_1",
+          "text": "I'll take it.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-moonbaychair",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_m_peace_2",
+          "text": "Aw, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "m_origin": {
+      "text": "...Can you keep a secret, {name}? I'm from Southshire. Born there. Retired here. I miss those blue flowers every single day.",
+      "options": [
+        {
+          "id": "moonbay_m_origin_1",
+          "text": "Your secret's safe.",
+          "next": "m_origin2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_secret_m"
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "moonbay_m_origin_2",
+          "text": "He'll LOVE this.",
+          "next": "m_origin_threat",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_secret_m"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "m_origin2": {
+      "text": "Thanks, Jimmy. I kept one chair from the old house. Every time I sit in it I smell sheep. Take it. I'm a Moonbay man now.",
+      "options": [
+        {
+          "id": "moonbay_m_origin2_1",
+          "text": "I'll keep it safe.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-southshirechair",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_m_origin2_2",
+          "text": "Keep it, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "m_origin_threat": {
+      "text": "Don't you DARE, Jimmy! ...You wouldn't. Would you? I'll give you skipstones to forget. The good ones.",
+      "options": [
+        {
+          "id": "moonbay_m_origin_threat_1",
+          "text": "Deal.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_m_origin_threat_2",
+          "text": "No promises.",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -3
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "m_fish_day": {
+      "text": "Big day, Jimmy! Pools are full, fish are nervous, and Southshire Jimmy's here pretending he isn't. You're the judge. Who caught the best fish?",
+      "options": [
+        {
+          "id": "moonbay_m_fish_day_1",
+          "text": "Moonbay wins!",
+          "next": "m_fish_mwin",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_mwin"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_done"
+            }
+          ]
+        },
+        {
+          "id": "moonbay_m_fish_day_2",
+          "text": "Southshire wins.",
+          "next": "m_fish_swin",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_swin"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_done"
+            }
+          ]
+        },
+        {
+          "id": "moonbay_m_fish_day_3",
+          "text": "It's a tie.",
+          "next": "m_fish_tie",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_tie"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_fish_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "m_fish_mwin": {
+      "text": "MOONBAY! The bay is the best! The moon is the best! I'm the best! Take this, judge. You've earned it.",
+      "options": [
+        {
+          "id": "moonbay_m_fish_mwin_1",
+          "text": "Thanks!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-moonbaywoodenlamp",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_m_fish_mwin_2",
+          "text": "Calm down, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "m_fish_swin": {
+      "text": "Southshire?! His fish was a stormsnapper in a wig! I demand a recount! ...Fine. I'll be on my deck. Crying. Relaxingly.",
+      "options": [
+        {
+          "id": "moonbay_m_fish_swin_1",
+          "text": "Sorry, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_m_fish_swin_2",
+          "text": "Rules are rules.",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -3
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "m_fish_tie": {
+      "text": "A tie? Nobody wins? Everybody wins? I hate it. I love it. Here, mojito leaves. Split them with him. Don't split them.",
+      "options": [
+        {
+          "id": "moonbay_m_fish_tie_1",
+          "text": "Thanks!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_m_fish_tie_2",
+          "text": "Very mature.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "m_fish_after": {
+      "text": "The fish-off is history, Jimmy. Carved on a plank on my deck. Some say rigged. I say the plank doesn't lie.",
+      "options": [
+        {
+          "id": "moonbay_m_fish_after_1",
+          "text": "Rematch?",
+          "next": "m_rematch",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 25
+            }
+          ],
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_m_fish_after_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "m_rematch": {
+      "text": "A rematch? Oh, there'll be a rematch. Bigger pools. Five of 'em. It's a week away. It's always a week away.",
+      "options": [
+        {
+          "id": "moonbay_m_rematch_1",
+          "text": "Can't wait.",
+          "next": "greet"
+        },
+        {
+          "id": "moonbay_m_rematch_2",
+          "text": "A week, huh.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "m_spy_report": {
+      "text": "Psst. Jimmy. Over here, behind the barrel. What did you find in Southshire?",
+      "options": [
+        {
+          "id": "moonbay_m_spy_report_1",
+          "text": "Toy trains. And wizards.",
+          "next": "m_spy_real",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_spy_real"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_spy_end"
+            }
+          ]
+        },
+        {
+          "id": "moonbay_m_spy_report_2",
+          "text": "The shadow's his wizard.",
+          "next": "m_spy_fake",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_spy_fake"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_spy_end"
+            }
+          ]
+        },
+        {
+          "id": "moonbay_m_spy_report_3",
+          "text": "Nothing yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "m_spy_real": {
+      "text": "TRAINS?! WIZARDS?! It all connects! The wizards cast the shadow, the train carries it here! You're a genius. Take these pins.",
+      "options": [
+        {
+          "id": "moonbay_m_spy_real_1",
+          "text": "Thanks, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-reddart",
+              "amount": 10
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_m_spy_real_2",
+          "text": "Uh, sure.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "m_spy_fake": {
+      "text": "A Southshire wizard made my shadow?! I KNEW it! I'm buying forty lamps. Fifty. More than five is a waste, but this is war.",
+      "options": [
+        {
+          "id": "moonbay_m_spy_fake_1",
+          "text": "Spare a lamp?",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-moonbaywoodenbiglamp",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_m_spy_fake_2",
+          "text": "(Feel a bit guilty.)",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "m_river_news": {
+      "text": "Jimmy, the gulls say Southshire wants to NAME the river. That river ends in MY bay! What should we call it instead?",
+      "options": [
+        {
+          "id": "moonbay_m_river_news_1",
+          "text": "Moonbay River.",
+          "next": "m_river_moon",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_river_moon"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_river_m"
+            }
+          ]
+        },
+        {
+          "id": "moonbay_m_river_news_2",
+          "text": "Jimmy River.",
+          "next": "m_river_jimmy",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_river_jimmy"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_river_m"
+            }
+          ]
+        },
+        {
+          "id": "moonbay_m_river_news_3",
+          "text": "The {name} River.",
+          "next": "m_river_me",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_river_me"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_river_m"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "m_river_moon": {
+      "text": "Moonbay River. Perfect. Go tell him. Tell him slowly, so it sinks in like a wet sock.",
+      "options": [
+        {
+          "id": "moonbay_m_river_moon_1",
+          "text": "Will do."
+        },
+        {
+          "id": "moonbay_m_river_moon_2",
+          "text": "You two are a lot.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "m_river_jimmy": {
+      "text": "Jimmy River... every Jimmy gets a river. Even him. Even me. That's beautiful. Go tell him before I change my mind.",
+      "options": [
+        {
+          "id": "moonbay_m_river_jimmy_1",
+          "text": "On my way."
+        },
+        {
+          "id": "moonbay_m_river_jimmy_2",
+          "text": "You're a softie.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "m_river_me": {
+      "text": "Named after you? Bold. I respect bold. Fine, but I'm putting a little moon on the sign.",
+      "options": [
+        {
+          "id": "moonbay_m_river_me_1",
+          "text": "Deal."
+        },
+        {
+          "id": "moonbay_m_river_me_2",
+          "text": "A big moon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "m_peace_end": {
+      "text": "A chair fell off a sheep onto my deck last night. ...Ha. That old dirt farmer. Maybe Southshire isn't all dirt. Some of it's flowers.",
+      "options": [
+        {
+          "id": "moonbay_m_peace_end_1",
+          "text": "Peace at last?",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_peace_end"
+            },
+            {
+              "type": "item",
+              "item": "item-moonbaywoodensofamiddle",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbay_m_peace_end_2",
+          "text": "Don't go soft now.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_peace_end"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    }
+  }
+}

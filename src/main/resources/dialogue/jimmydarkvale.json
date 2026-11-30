@@ -1,0 +1,1610 @@
+{
+  "npc": "JimmyDarkvale",
+  "label": "Talk",
+  "hint": "Mind the crater edge and say hi to Jimmy",
+  "voice": {
+    "sound": "minecraft:block.note_block.bass",
+    "pitch": 1.3,
+    "variance": 0.12,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "jimmy_met_darkvale"
+        }
+      ]
+    },
+    {
+      "node": "scroll_payday",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_scroll_pranked"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_scroll_paid"
+        }
+      ]
+    },
+    {
+      "node": "book_tamed_end",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_book_tamed"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_book_end"
+        }
+      ]
+    },
+    {
+      "node": "book_kept_end",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_book_kept"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_book_end"
+        }
+      ]
+    },
+    {
+      "node": "crater_win",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_crater_fooled"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_crater_end"
+        }
+      ]
+    },
+    {
+      "node": "crater_betrayed",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_crater_snitch"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_crater_end"
+        }
+      ]
+    },
+    {
+      "node": "crater_ratted",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_crater_mswin"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_crater_end"
+        }
+      ]
+    },
+    {
+      "node": "burger_laugh",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_burger_hexed"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_burger_end"
+        }
+      ]
+    },
+    {
+      "node": "greet"
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Hey! I'm walkin' here! ...Oh, sorry Jimmy, reflex. Welcome to Darkvale. Well, the hole where it was. The gods still demand a blood tribute for entering. Bat blood preferred.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jimmy_met_darkvale"
+        }
+      ],
+      "options": [
+        {
+          "id": "darkvale_fm_notjimmy",
+          "text": "I'm {name}, not Jimmy.",
+          "next": "notjimmy"
+        },
+        {
+          "id": "darkvale_fm_tribute",
+          "text": "Do I really pay in blood?",
+          "next": "tribute"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "notjimmy": {
+      "text": "Sure you are, Jimmy. Everybody's a Jimmy down here. The crater doesn't judge. Okay, it judges a little. It's a big judgy hole.",
+      "options": [
+        {
+          "id": "darkvale_nj_fine",
+          "text": "Fine. Hi, Jim.",
+          "next": "greet"
+        },
+        {
+          "id": "darkvale_nj_crater",
+          "text": "What happened here?",
+          "next": "crater"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "tribute": {
+      "text": "Technically yes. Legally it's a suggestion. I'll waive it, you got a trustworthy neck. Here's a starter kit for the dark side. Don't ask whose it is.",
+      "options": [
+        {
+          "id": "darkvale_tr_take",
+          "text": "Thanks... I think?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-blood",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "darkvale_tr_no",
+          "text": "Keep your blood, Jim.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "greet": {
+      "text": "Oh hey, {name}! Welcome back to the crater. Mind the edge, it's real dark and real down. What do you need?",
+      "options": [
+        {
+          "id": "darkvale_gr_work",
+          "text": "Got work for you.",
+          "next": "@hub"
+        },
+        {
+          "id": "darkvale_gr_chat",
+          "text": "Let's chat.",
+          "next": "chat"
+        },
+        {
+          "id": "darkvale_gr_rivals",
+          "text": "About the Magic School...",
+          "next": "rivals"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "chat": {
+      "text": "Pull up a rock. Everything's a rock now. Blackstone, basalt, a little obsidian if you're fancy. What's on your mind, Jim?",
+      "options": [
+        {
+          "id": "darkvale_ch_crater",
+          "text": "What happened to Darkvale?",
+          "next": "crater"
+        },
+        {
+          "id": "darkvale_ch_gossip",
+          "text": "Heard any gossip?",
+          "next": "gossip"
+        },
+        {
+          "id": "darkvale_ch_projects",
+          "text": "What are you working on?",
+          "next": "projects"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "crater": {
+      "text": "One day, gothic paradise. Next day, big black teardrop in the ground. Some say ritual, some say meteor. I say it'll be fixed in a week. It's always a week away.",
+      "options": [
+        {
+          "id": "darkvale_cr_who",
+          "text": "Who did it?",
+          "next": "crater_who"
+        },
+        {
+          "id": "darkvale_cr_where",
+          "text": "Where did it all go?",
+          "next": "crater_where"
+        },
+        {
+          "id": "darkvale_cr_back",
+          "text": "Rough. Anyway...",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "crater_who": {
+      "text": "The floating nerds say it was us. We say it was them. The devil says she was out that day. Honestly? Coulda been five Jimmies sneezing at once.",
+      "options": [
+        {
+          "id": "darkvale_cw_five",
+          "text": "Why five Jimmies?",
+          "next": "five_jimmies"
+        },
+        {
+          "id": "darkvale_cw_back",
+          "text": "Something else.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "five_jimmies": {
+      "text": "Five's the number, Jim. More than five is a waste. Four is a rounding error. Six is just five with an attitude. Seven Jimmies went in my cellar once. Five came out.",
+      "options": [
+        {
+          "id": "darkvale_fj_cellar",
+          "text": "Why not seven?",
+          "next": "cellar"
+        },
+        {
+          "id": "darkvale_fj_ok",
+          "text": "Makes sense.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "crater_where": {
+      "text": "The cathedral, the demon church, the clothing store, the maid cafe... gone. I hear old Darkvale lives in its own little world now, all by itself, being moody.",
+      "options": [
+        {
+          "id": "darkvale_cwh_sad",
+          "text": "That's kinda sad.",
+          "next": "crater_sad"
+        },
+        {
+          "id": "darkvale_cwh_back",
+          "text": "Moody. Like you.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "crater_sad": {
+      "text": "Nah, dark folk love a fresh start. It's like moving, but the house leaves you. Here, I dug an umbrella outta the rubble. Keeps the ash off.",
+      "options": [
+        {
+          "id": "darkvale_cs_take",
+          "text": "Thanks, Jim.",
+          "next": "chat",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-darkvaleumbrella",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "darkvale_cs_keep",
+          "text": "You keep it.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "gossip": {
+      "text": "Oh, I hear stuff. Sound bounces real weird in a crater. Last week I heard a goat sneeze in Goat Town. Which Jimmy you want dirt on?",
+      "options": [
+        {
+          "id": "darkvale_gs_brick",
+          "text": "The Brickton Jimmy.",
+          "next": "g_brick"
+        },
+        {
+          "id": "darkvale_gs_grove",
+          "text": "The Grove Jimmy.",
+          "next": "g_grove"
+        },
+        {
+          "id": "darkvale_gs_more",
+          "text": "Somebody else.",
+          "next": "gossip2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "g_brick": {
+      "text": "Brickton Jimmy wants to meet the God of Bricks. Buddy, I've met a god. She doesn't wanna meet anybody. Also he's still paying rats to leave.",
+      "options": [
+        {
+          "id": "darkvale_gb_back",
+          "text": "Who else?",
+          "next": "gossip"
+        },
+        {
+          "id": "darkvale_gb_done",
+          "text": "Ha. That's enough.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "g_grove": {
+      "text": "Grove Jimmy's trying to prove birds are real. They're real, Jim. The bats told me. Bats and birds got a whole beef going. Don't get me started.",
+      "options": [
+        {
+          "id": "darkvale_gg_back",
+          "text": "Who else?",
+          "next": "gossip"
+        },
+        {
+          "id": "darkvale_gg_done",
+          "text": "Ha. That's enough.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "gossip2": {
+      "text": "Slums Jimmy wants protection from the dark. I AM the dark, Jimmy. I offered. He ran. And Dwarven Jimmy can't see in the dark. Dwarves! In caves!",
+      "options": [
+        {
+          "id": "darkvale_g2_more",
+          "text": "Anyone else?",
+          "next": "gossip3"
+        },
+        {
+          "id": "darkvale_g2_back",
+          "text": "Poor guys.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "gossip3": {
+      "text": "Goat Town Jimmy wants to visit tomorrow. I been to tomorrow. Same crater, more ash. And Royal Jimmy got ghosted. Real ghosted. By a real ghost.",
+      "options": [
+        {
+          "id": "darkvale_g3_ghost",
+          "text": "Speaking of ghosts...",
+          "next": "ghost"
+        },
+        {
+          "id": "darkvale_g3_back",
+          "text": "Wild. Back up.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "ghost": {
+      "text": "Aww geeze, Jim, don't. Someone's been walking on my ceiling. Footprints. Upside down. I bought soap and worms. Worms for the ghost. Ghosts love worms, right?",
+      "options": [
+        {
+          "id": "darkvale_gh_noworms",
+          "text": "Ghosts don't eat worms.",
+          "next": "ghost2"
+        },
+        {
+          "id": "darkvale_gh_work",
+          "text": "Nope. Nope. Nope.",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "ghost2": {
+      "text": "Then who ate the worms, Jimmy? WHO ATE THE WORMS? ...Don't look up. I mean it. Everybody who looks up gets real quiet after.",
+      "options": [
+        {
+          "id": "darkvale_gh2_look",
+          "text": "Look up anyway.",
+          "next": "ghost_seen",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 25
+            }
+          ]
+        },
+        {
+          "id": "darkvale_gh2_dont",
+          "text": "I won't look up.",
+          "next": "chat"
+        },
+        {
+          "id": "darkvale_gh2_run",
+          "text": "I'm leaving now."
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "ghost_seen": {
+      "text": "You look up. A tiny ghost waves at you, holding a bar of soap. It drops a little pile of something on your head and phases out through the roof.",
+      "options": [
+        {
+          "id": "darkvale_gs_ashes",
+          "text": "Is this... ghost dust?",
+          "next": "chat",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-ashes",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "darkvale_gs_scream",
+          "text": "AAAAAA!",
+          "next": "chat"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "projects": {
+      "text": "Oh man, where do I start? Garlic bread, a horror novel, a dungeon I bought by accident, and my horse is missing. Busy month.",
+      "options": [
+        {
+          "id": "darkvale_pj_garlic",
+          "text": "Garlic bread?",
+          "next": "garlic"
+        },
+        {
+          "id": "darkvale_pj_novel",
+          "text": "A horror novel?",
+          "next": "novel"
+        },
+        {
+          "id": "darkvale_pj_more",
+          "text": "Go on...",
+          "next": "projects2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "projects2": {
+      "text": "The dungeon's doing great. The horse is not. And I gotta keep the devil happy, or she smites, and I ain't looking to get smited.",
+      "options": [
+        {
+          "id": "darkvale_p2_dungeon",
+          "text": "Tell me about the dungeon.",
+          "next": "dungeon"
+        },
+        {
+          "id": "darkvale_p2_horse",
+          "text": "Your horse is missing?",
+          "next": "horse"
+        },
+        {
+          "id": "darkvale_p2_devil",
+          "text": "The devil's a she?",
+          "next": "devil"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "garlic": {
+      "text": "Bread, cheese, butter and fire. It's for a certain kinda customer. The pale kind. The bitey kind. They hate it. That's the marketing.",
+      "options": [
+        {
+          "id": "darkvale_gl_genius",
+          "text": "That's genius.",
+          "next": "projects"
+        },
+        {
+          "id": "darkvale_gl_slice",
+          "text": "Sell me on it.",
+          "next": "projects2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "novel": {
+      "text": "It's about a rabbit that eats the bone off your flesh. Not the flesh off your bone. The BONE. Off. You see why it's scary.",
+      "options": [
+        {
+          "id": "darkvale_nv_read",
+          "text": "Read me a bit.",
+          "next": "novel_read"
+        },
+        {
+          "id": "darkvale_nv_backwards",
+          "text": "That's backwards, Jim.",
+          "next": "novel2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "novel_read": {
+      "text": "'The rabbit hopped. Then it hopped again. Five hops. On the sixth hop... nothing. Because more than five is a waste.' Chills, right?",
+      "options": [
+        {
+          "id": "darkvale_nr_chills",
+          "text": "Actual chills.",
+          "next": "projects",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_nr_meh",
+          "text": "Needs work.",
+          "next": "projects"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "novel2": {
+      "text": "My cursed book said that too. It also said I spell rabbit with three Bs. It's a liar. It's two Bs and a silent Q.",
+      "options": [
+        {
+          "id": "darkvale_nv2_book",
+          "text": "A cursed book?",
+          "next": "book_lore"
+        },
+        {
+          "id": "darkvale_nv2_back",
+          "text": "Sure, Jim.",
+          "next": "projects"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "book_lore": {
+      "text": "Found it in the rubble. Write in it, it writes back. Mostly insults. Last night it wrote 'nice handwriting, said nobody.' I cried a little.",
+      "options": [
+        {
+          "id": "darkvale_bl_help",
+          "text": "Want me to deal with it?",
+          "next": "book_start",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_book_carry"
+            }
+          ]
+        },
+        {
+          "id": "darkvale_bl_back",
+          "text": "Books are mean.",
+          "next": "projects"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "dungeon": {
+      "text": "Bought a plot off some other Jimmy and surprise, dungeon in the basement! Empty, though. Half-assed. Now it's so popular I wanna franchise it in Goat Town.",
+      "options": [
+        {
+          "id": "darkvale_dg_franchise",
+          "text": "Goat dungeons. Sure.",
+          "next": "projects"
+        },
+        {
+          "id": "darkvale_dg_cellar",
+          "text": "What's in the cellar?",
+          "next": "cellar"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "horse": {
+      "text": "Forgot where I parked him. His name's Jimmy. Every night I go out with apples and yell 'Here Jimmy! C'mere boy!' and forty Jimmies show up. None are horses.",
+      "options": [
+        {
+          "id": "darkvale_hs_help",
+          "text": "I'll keep an eye out.",
+          "next": "horse2"
+        },
+        {
+          "id": "darkvale_hs_lol",
+          "text": "Forty? That's a waste.",
+          "next": "five_jimmies"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "horse2": {
+      "text": "You're a pal. Here, take some apples from the prickly bushes. If you see a horse that looks guilty, wave one around. He can't resist.",
+      "options": [
+        {
+          "id": "darkvale_hs2_take",
+          "text": "Got it. Guilty horse.",
+          "next": "projects",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-devilishapple",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "darkvale_hs2_back",
+          "text": "I'll manage.",
+          "next": "projects"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "devil": {
+      "text": "Real nice lady. Just hungry. Her pet demons need meat and blood, and I need to not get smited. So I feed 'em. It's like a pet sitter, with more screaming.",
+      "options": [
+        {
+          "id": "darkvale_dv_pray",
+          "text": "Can I pray with you?",
+          "next": "devil_pray"
+        },
+        {
+          "id": "darkvale_dv_back",
+          "text": "Glad you're not smited.",
+          "next": "projects"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "devil_pray": {
+      "text": "Kneel facing the crater. Hum low. Now say something nice about her. Not her hair, she's touchy. ...Ooh, the ground got warm. She likes you.",
+      "options": [
+        {
+          "id": "darkvale_dp_warm",
+          "text": "Is that... lava?",
+          "next": "projects",
+          "once": true,
+          "if": [
+            {
+              "type": "rep",
+              "min": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-moltenflow",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "darkvale_dp_nice",
+          "text": "Uh. Nice horns?",
+          "next": "projects"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "cellar": {
+      "text": "There's a demon down there wants to rip my face off. I duct taped the door. Then I bolted the tape. Then I taped the bolts. I sleep great now. Ish.",
+      "options": [
+        {
+          "id": "darkvale_cl_see",
+          "text": "Can I meet him?",
+          "next": "cellar_deep",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "id": "darkvale_cl_night",
+          "text": "Sleep well, Jim.",
+          "next": "projects"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "cellar_deep": {
+      "text": "You're a real friend, {name}. Okay. Down we go. This is Gary. Gary hates small talk. Say something big.",
+      "options": [
+        {
+          "id": "darkvale_cd_big",
+          "text": "THE VOID IS HUNGRY.",
+          "next": "gary_big"
+        },
+        {
+          "id": "darkvale_cd_small",
+          "text": "Hi, Gary.",
+          "next": "gary_small"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "gary_small": {
+      "text": "Gary growled. That's a bad growl. RUN, JIMMY! ...Okay, we're out. I'm re-taping the door. Never say hi to Gary.",
+      "options": [
+        {
+          "id": "darkvale_gsm_sorry",
+          "text": "Noted. Sorry.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "gary_big": {
+      "text": "Gary... purred? Gary LIKES you. Now he's coughing something up. A soulstone! Gary says keep it, it's an old one. He's been saving it.",
+      "options": [
+        {
+          "id": "darkvale_gbg_take",
+          "text": "Thanks, Gary.",
+          "next": "gary_secret",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-soulstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_gbg_listen",
+          "text": "What else, Gary?",
+          "next": "gary_secret"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "gary_secret": {
+      "text": "Gary whispers he didn't make the crater either. He says it was the fifth spell. He says the floating school knows the rest. Gary talks a lot for a demon.",
+      "options": [
+        {
+          "id": "darkvale_gsc_fifth",
+          "text": "The fifth spell?",
+          "next": "fifth_spell"
+        },
+        {
+          "id": "darkvale_gsc_bye",
+          "text": "Bye, Gary.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "fifth_spell": {
+      "text": "Every wizard knows four spells. The fifth one ends things. More than five's a waste, so five is the big one. Somebody cast it. Boom. Crater.",
+      "options": [
+        {
+          "id": "darkvale_fs_who",
+          "text": "Who cast it, Jim?",
+          "next": "fifth_who",
+          "if": [
+            {
+              "type": "rep",
+              "min": 10
+            }
+          ]
+        },
+        {
+          "id": "darkvale_fs_back",
+          "text": "Spooky. Let's go up.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "fifth_who": {
+      "text": "Between you, me and Gary? It was me AND the school Jimmy. Same night. He cast it up, I cast it down. We met in the middle. Don't tell him. Here.",
+      "options": [
+        {
+          "id": "darkvale_fw_lotus",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-blackLotus",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_fw_wow",
+          "text": "You BOTH did it?!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "rivals": {
+      "text": "Those wand-wavers float over the city like they're better than us. They're not. They're just higher up. Big difference.",
+      "options": [
+        {
+          "id": "darkvale_rv_scroll",
+          "text": "He wants a necro scroll.",
+          "next": "scroll_ask",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_asked"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_scroll_dv"
+            }
+          ]
+        },
+        {
+          "id": "darkvale_rv_crater",
+          "text": "Nice ritual circle.",
+          "next": "crater_spy",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_hired"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_crater_dv"
+            }
+          ]
+        },
+        {
+          "id": "darkvale_rv_jobs",
+          "text": "Got a job against them?",
+          "next": "rivals_jobs"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "rivals_jobs": {
+      "text": "Do I ever. Nothing illegal. Nothing the paladins can prove. What're you thinking, Jim?",
+      "options": [
+        {
+          "id": "darkvale_rj_book",
+          "text": "Need anything carried?",
+          "next": "book_start",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_book_carry"
+            }
+          ]
+        },
+        {
+          "id": "darkvale_rj_burger",
+          "text": "He wants your burgers.",
+          "next": "burger",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_ask"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_burger_dv"
+            }
+          ]
+        },
+        {
+          "id": "darkvale_rj_why",
+          "text": "Why the feud, anyway?",
+          "next": "feud_history"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "feud_history": {
+      "text": "He said dark magic is just regular magic with bad lighting. I said his magic is homework with sparkles. It escalated. Then the crater happened. Then it really escalated.",
+      "options": [
+        {
+          "id": "darkvale_fh_who",
+          "text": "Who made the crater?",
+          "next": "crater_who"
+        },
+        {
+          "id": "darkvale_fh_back",
+          "text": "Classic Jimmies.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "scroll_ask": {
+      "text": "A necro scroll? For the nerd? He wants to cheat his exam with MY dead guys? The dead have a union, Jim. They charge by the hour.",
+      "options": [
+        {
+          "id": "darkvale_sa_please",
+          "text": "Please? For me?",
+          "next": "scroll_honest"
+        },
+        {
+          "id": "darkvale_sa_prank",
+          "text": "What if we prank him?",
+          "next": "scroll_counter"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "scroll_honest": {
+      "text": "Fine. Dead guys gotta stay employed. Here's a real scroll. Tell him the ghosts want a good review. And no flash photography.",
+      "options": [
+        {
+          "id": "darkvale_sh_go",
+          "text": "I'll take it to him.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_real"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_dv"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "scroll_counter": {
+      "text": "Ooh, I like you. I got a cursed scroll. Reads fine, but every dead guy it calls is a mime. Silent references. He'll fail so quietly.",
+      "options": [
+        {
+          "id": "darkvale_sc_deal",
+          "text": "Deal. Hand it over.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_fake"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_dv"
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_sc_no",
+          "text": "No, the real one.",
+          "next": "scroll_honest"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "scroll_payday": {
+      "text": "JIMMY! Heard the nerd got a B-minus in interpretive dance! A mime did his whole exam! Best day since the crater. Real scrolls for a real friend.",
+      "options": [
+        {
+          "id": "darkvale_sp_take",
+          "text": "Pleasure doing crimes.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_paid"
+            },
+            {
+              "type": "item",
+              "item": "item-scrollofnecromancy",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-soulstone",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "darkvale_sp_back",
+          "text": "Glad you liked it.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_scroll_paid"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "book_start": {
+      "text": "Take my cursed book up to the floating nerd. He knows spelling. Ask him to teach it some manners. And don't let it read your diary. Trust me.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jfeud_book_carry"
+        }
+      ],
+      "once": true,
+      "options": [
+        {
+          "id": "darkvale_bs_go",
+          "text": "On my way.",
+          "next": "greet"
+        },
+        {
+          "id": "darkvale_bs_q",
+          "text": "Diary is safe. Bye.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "book_tamed_end": {
+      "text": "My book came back NICE, Jim. It wrote 'you are doing your best.' I HATE it. ...It's kinda sweet, though. It also spat these out. Holy stuff. Burns my fingers.",
+      "options": [
+        {
+          "id": "darkvale_bte_take",
+          "text": "I'll take those.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_book_end"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_bte_back",
+          "text": "Enjoy the compliments.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_book_end"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "book_kept_end": {
+      "text": "The nerd KEPT my book? ...Wait, it's back. Flew home on its own. It says his essay was garbage. And it says YOU let him keep it, Jim.",
+      "options": [
+        {
+          "id": "darkvale_bke_sorry",
+          "text": "Sorry, Jim.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_book_end"
+            },
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_bke_shrug",
+          "text": "It wanted to stay.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_book_end"
+            },
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "crater_spy": {
+      "text": "Thanks! Hand-drawn in bat blood. ...Hey, why you asking about my circle, Jim? You smell like chalk. Chalk and fear. Like the floating school.",
+      "options": [
+        {
+          "id": "darkvale_csp_sight",
+          "text": "Just sightseeing.",
+          "next": "crater_sight"
+        },
+        {
+          "id": "darkvale_csp_confess",
+          "text": "The school hired me.",
+          "next": "crater_confess"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "crater_sight": {
+      "text": "Oh, a fan! Here, look at my notes. Big ritual, night the crater happened. 'Summon dark. Do NOT add a fifth candle.' I added a fifth candle. Anyway, cool, right?",
+      "options": [
+        {
+          "id": "darkvale_csi_copy",
+          "text": "So cool. Can I copy?",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_proof"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_dv"
+            }
+          ]
+        },
+        {
+          "id": "darkvale_csi_back",
+          "text": "Very cool. Bye.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_proof"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_dv"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "crater_confess": {
+      "text": "Honesty! In Darkvale! Okay. Counter-offer: I forge notes that blame HIM. His handwriting, his doodles. You hand 'em in, I pay double.",
+      "options": [
+        {
+          "id": "darkvale_ccf_deal",
+          "text": "Deal. Forge away.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_fake"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_dv"
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_ccf_real",
+          "text": "No, the real notes.",
+          "next": "crater_sight"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "crater_win": {
+      "text": "{name}! The nerd wrote a paper confessing to the crater! In his OWN words! He thinks he did it! Here, double pay, like I promised.",
+      "options": [
+        {
+          "id": "darkvale_cwn_take",
+          "text": "Told you I'm good.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_end"
+            },
+            {
+              "type": "item",
+              "item": "item-redgem",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-blood",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "darkvale_cwn_guilt",
+          "text": "I feel kinda bad.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_end"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "crater_betrayed": {
+      "text": "The nerd came down here waving my forged notes. Said YOU told him. I trusted you, Jim. Gary trusted you. Gary doesn't trust ANYBODY.",
+      "options": [
+        {
+          "id": "darkvale_cbt_sorry",
+          "text": "Sorry, Jim.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_end"
+            },
+            {
+              "type": "rep",
+              "amount": -5
+            }
+          ]
+        },
+        {
+          "id": "darkvale_cbt_worth",
+          "text": "Worth it.",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_end"
+            },
+            {
+              "type": "rep",
+              "amount": -5
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "crater_ratted": {
+      "text": "Somebody gave the nerds my ritual notes. Spelling mistakes and all. The paladins came by asking about candles. ...Was it you? Never mind. Gary says it was you.",
+      "options": [
+        {
+          "id": "darkvale_crt_deny",
+          "text": "Wasn't me!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_end"
+            },
+            {
+              "type": "rep",
+              "amount": -3
+            }
+          ]
+        },
+        {
+          "id": "darkvale_crt_admit",
+          "text": "It was me. Sorry.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_crater_end"
+            },
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "burger": {
+      "text": "The burger joint's in the crater, Jim. But I got the demon oven. I can make it normal... or spicy. And by spicy I mean cursed.",
+      "options": [
+        {
+          "id": "darkvale_bg_normal",
+          "text": "Normal, please.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_real"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_dv"
+            }
+          ]
+        },
+        {
+          "id": "darkvale_bg_spicy",
+          "text": "Make it spicy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_hex"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_dv"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "burger_laugh": {
+      "text": "Heard the nerd's talking backwards! .gnizama s'tahT HA! Here, have a couple I didn't curse. Probably didn't curse.",
+      "options": [
+        {
+          "id": "darkvale_bl_take",
+          "text": "Probably? Thanks.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_end"
+            },
+            {
+              "type": "item",
+              "item": "item-burgerdarkvale",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "darkvale_bl_no",
+          "text": "I'm not hungry.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_burger_end"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    }
+  }
+}

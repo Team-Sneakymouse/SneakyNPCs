@@ -1,0 +1,1500 @@
+{
+  "npc": "JimmyDwarven",
+  "label": "Talk",
+  "hint": "Share an ale with the miner Jimmy",
+  "voice": {
+    "sound": "minecraft:block.note_block.banjo",
+    "pitch": 0.8,
+    "variance": 0.15,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "jimmy_met_dwarven"
+        }
+      ]
+    },
+    {
+      "node": "war",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_treaty_war"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_treaty_dw_done"
+        }
+      ]
+    },
+    {
+      "node": "peace",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_treaty_peace"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_treaty_dw_done"
+        }
+      ]
+    },
+    {
+      "node": "contest_swap",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_brew_swapped"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_brew_done"
+        }
+      ]
+    },
+    {
+      "node": "contest_fair",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_brew_fair"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_brew_done"
+        }
+      ]
+    },
+    {
+      "node": "greet"
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Hoy, Jimmy! A fresh face in the Dwarven District! You been to the mine yet? Every Jimmy visits the mine first. Pickaxes are in the barrel, help yourself.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jimmy_met_dwarven"
+        }
+      ],
+      "options": [
+        {
+          "id": "dwarven_fm_name",
+          "text": "I'm {name}, actually.",
+          "next": "fm_name"
+        },
+        {
+          "id": "dwarven_fm_mine",
+          "text": "What's in the mine?",
+          "next": "mine"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_name": {
+      "text": "{name}? Grand. I'll call you Jimmy anyway. Everyone's Jimmy. Saves time. Here, have a welcome rock. Lick it later, not now. Now is rude.",
+      "options": [
+        {
+          "id": "dwarven_fmn_rock",
+          "text": "Thanks... a rock?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-stone",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_fmn_no",
+          "text": "Keep your rock.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "Rock and stone, {name}! Well, mostly rock. What'll it be? Ale, gossip, or a long story about ore? The ore one is very long.",
+      "options": [
+        {
+          "id": "dwarven_gr_chat",
+          "text": "Let's chat.",
+          "next": "topics"
+        },
+        {
+          "id": "dwarven_gr_drink",
+          "text": "Pour me an ale.",
+          "next": "drink"
+        },
+        {
+          "id": "dwarven_gr_wares",
+          "text": "Show me your wares.",
+          "next": "@hub"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "topics": {
+      "text": "Ask away, Jimmy. Me mouth's open and me mug's empty, which is a dangerous combination.",
+      "options": [
+        {
+          "id": "dwarven_tp_mine",
+          "text": "Tell me about the mine.",
+          "next": "mine"
+        },
+        {
+          "id": "dwarven_tp_gossip",
+          "text": "Heard any gossip?",
+          "next": "gossip"
+        },
+        {
+          "id": "dwarven_tp_grove",
+          "text": "And the Grove Jimmy?",
+          "next": "dw_grove"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "mine": {
+      "text": "The mine's the heart of the mountain. Stone, ore, gold, and one door nobody opens. Me pet boulder lives down there too.",
+      "options": [
+        {
+          "id": "dwarven_mn_door",
+          "text": "A door nobody opens?",
+          "next": "vault"
+        },
+        {
+          "id": "dwarven_mn_boulder",
+          "text": "A pet boulder?",
+          "next": "boulder"
+        },
+        {
+          "id": "dwarven_mn_forge",
+          "text": "What about the Forge?",
+          "next": "forge"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "vault": {
+      "text": "The Forbidden Vault. Found it behind a wall I was licking. Could be gold. Could be artifacts. Could be another Jimmy.",
+      "options": [
+        {
+          "id": "dwarven_vt_open",
+          "text": "Let's open it.",
+          "next": "vault_open",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "id": "dwarven_vt_how",
+          "text": "How do we get in?",
+          "next": "vault_tools"
+        },
+        {
+          "id": "dwarven_vt_back",
+          "text": "Sounds dangerous.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "vault_tools": {
+      "text": "Skeleton key, crowbar, dynamite. In that order. The last Jimmy did it backwards. We don't talk about that Jimmy.",
+      "options": [
+        {
+          "id": "dwarven_vtt_who",
+          "text": "Which Jimmy?",
+          "next": "vault_jimmy"
+        },
+        {
+          "id": "dwarven_vtt_back",
+          "text": "Noted.",
+          "next": "mine"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "vault_jimmy": {
+      "text": "Jimmy Number Five. Brave lad. Now he's Jimmy Numbers Five Through Nine. Little bits, very spread out. He still waves sometimes.",
+      "options": [
+        {
+          "id": "dwarven_vj_back",
+          "text": "That's horrible.",
+          "next": "mine"
+        },
+        {
+          "id": "dwarven_vj_wave",
+          "text": "I'll wave back.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "vault_open": {
+      "text": "You've earned me trust, Jimmy. Key... crowbar... BOOM. Dust everywhere. And inside: gold bars, and one dusty painting.",
+      "options": [
+        {
+          "id": "dwarven_vo_gold",
+          "text": "I'll take a gold bar.",
+          "next": "vault_painting",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-goldbar",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "dwarven_vo_paint",
+          "text": "What painting?",
+          "next": "vault_painting"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "vault_painting": {
+      "text": "It's... Echoes of Fate. Of course it is. It's always Echoes of Fate. It follows me, Jimmy. Through walls. Through vaults.",
+      "options": [
+        {
+          "id": "dwarven_vp_echo",
+          "text": "Echoes of Fate?",
+          "next": "echoes"
+        },
+        {
+          "id": "dwarven_vp_back",
+          "text": "Close the vault.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "echoes": {
+      "text": "ECHOES OF FATE, JIMMY! I'm cornering the market! I have eleven! I NEED TWELVE! More than five is a waste, but for Echoes, five is a START.",
+      "options": [
+        {
+          "id": "dwarven_ec_calm",
+          "text": "Breathe, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_ec_bye",
+          "text": "I should go."
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "boulder": {
+      "text": "His name is Gerald. Picked him out of five hundred rocks. Good boy. Never runs off. Never moves at all, really.",
+      "options": [
+        {
+          "id": "dwarven_bd_pet",
+          "text": "Can I pet Gerald?",
+          "next": "boulder_pet"
+        },
+        {
+          "id": "dwarven_bd_back",
+          "text": "Lovely rock.",
+          "next": "mine"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "boulder_pet": {
+      "text": "Gently! He likes it behind the moss. ...Aww, he liked that. Here, take one of his cousins. Very loyal. Barely eats.",
+      "options": [
+        {
+          "id": "dwarven_bp_cousin",
+          "text": "I'll treasure him.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-mossystone",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "dwarven_bp_cat",
+          "text": "I'm more a cat person.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "forge": {
+      "text": "The forges must never cool, Jimmy. Not once in five hundred years. Well, once. A Jimmy sneezed. Long story.",
+      "options": [
+        {
+          "id": "dwarven_fg_feed",
+          "text": "Can I help feed it?",
+          "next": "forge_feed"
+        },
+        {
+          "id": "dwarven_fg_sneeze",
+          "text": "Tell me the long story.",
+          "next": "sneeze"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "forge_feed": {
+      "text": "Ore in, fire out. Here, a fistful of ore. Toss it in, or keep it. I won't tell the forge. It gets jealous.",
+      "options": [
+        {
+          "id": "dwarven_ff_take",
+          "text": "Thanks, Jimmy.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-ore",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "dwarven_ff_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "sneeze": {
+      "text": "Jimmy sneezed into the forge. Out came a sword shaped like a sneeze. The Paladins took it away. Government cover-up, if you ask me.",
+      "options": [
+        {
+          "id": "dwarven_sn_cover",
+          "text": "A cover-up?",
+          "next": "coverup"
+        },
+        {
+          "id": "dwarven_sn_back",
+          "text": "Bless you, I guess.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "coverup": {
+      "text": "Hush! The mountain is hollow, Jimmy. There's a whole realm at the center. I called the Paladins. They gave me a flare and told me to stop calling.",
+      "options": [
+        {
+          "id": "dwarven_cu_rune",
+          "text": "How do we get there?",
+          "next": "rune"
+        },
+        {
+          "id": "dwarven_cu_flare",
+          "text": "Can I have the flare?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-emergencyflare",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_cu_back",
+          "text": "You need a nap.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "rune": {
+      "text": "A dwarven rune! A townstone and a whole lot of mana. Draw it, step through, boom, the heart of the realm. Opening day is a week away.",
+      "options": [
+        {
+          "id": "dwarven_rn_week",
+          "text": "A week away? Again?",
+          "next": "week"
+        },
+        {
+          "id": "dwarven_rn_back",
+          "text": "Good luck with that.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "week": {
+      "text": "It's always a week away, Jimmy. That's how you know it's coming. Royal Jimmy's stairway to the sun? Also a week away. Me move to Brickton? A week away.",
+      "options": [
+        {
+          "id": "dwarven_wk_move",
+          "text": "You're moving?",
+          "next": "gossip_me"
+        },
+        {
+          "id": "dwarven_wk_back",
+          "text": "Makes sense.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "drink": {
+      "text": "Ahh, a drinker! Dwarven Ale, brewed in the mountain, aged in a boot. Or we do it the old way, licking rocks.",
+      "options": [
+        {
+          "id": "dwarven_dk_ale",
+          "text": "One ale, please.",
+          "next": "drink_ale"
+        },
+        {
+          "id": "dwarven_dk_rock",
+          "text": "Licking rocks?",
+          "next": "rocks"
+        },
+        {
+          "id": "dwarven_dk_tea",
+          "text": "Got any tea?",
+          "next": "drink_tea"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "drink_ale": {
+      "text": "Here's to you, Jimmy! Down in one! ...Good. Five's the limit, mind. More than five is a waste. Of a liver.",
+      "options": [
+        {
+          "id": "dwarven_da_road",
+          "text": "One for the road?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-dwarvenale",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_da_food",
+          "text": "Got any food?",
+          "next": "burger"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "burger": {
+      "text": "Mining makes a Jimmy hungry. Dwarven burger: beef, cheese, and a pinch of gravel for crunch. Get some iron in you.",
+      "options": [
+        {
+          "id": "dwarven_bg_take",
+          "text": "Gravel? ...Thanks.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-burgerdwarven",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_bg_no",
+          "text": "I'll pass.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "rocks": {
+      "text": "Before ale, dwarves got drunk licking alestone. Lick, wait, see colours. Like ale, but crunchier. Go on, try one!",
+      "options": [
+        {
+          "id": "dwarven_rk_lick",
+          "text": "Fine, I'll lick it.",
+          "next": "rocks_lick",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-alestone",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "dwarven_rk_no",
+          "text": "That's disgusting.",
+          "next": "drink"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "rocks_lick": {
+      "text": "Hoy Boy! Look at your face! You're seeing it, aren't you? The colours! The Jimmies! So many Jimmies! Sit down before you see the Grove Jimmy.",
+      "options": [
+        {
+          "id": "dwarven_rl_five",
+          "text": "There's five of you.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_rl_stop",
+          "text": "Make it stop.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "drink_tea": {
+      "text": "TEA? Leaf water? In me District? You've been talking to that Grove Jimmy, haven't you. I can smell the chamomile on you.",
+      "options": [
+        {
+          "id": "dwarven_dt_yes",
+          "text": "Maybe a little.",
+          "next": "dw_grove"
+        },
+        {
+          "id": "dwarven_dt_joke",
+          "text": "Joke! Ale, please.",
+          "next": "drink_ale"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "gossip": {
+      "text": "Gossip, eh? There's more Jimmies than ore in this town. Pick a direction and I'll tell you what's wrong with it.",
+      "options": [
+        {
+          "id": "dwarven_gs_city",
+          "text": "The city districts.",
+          "next": "gossip_city"
+        },
+        {
+          "id": "dwarven_gs_far",
+          "text": "The far districts.",
+          "next": "gossip_far"
+        },
+        {
+          "id": "dwarven_gs_me",
+          "text": "What about you?",
+          "next": "gossip_me"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "gossip_city": {
+      "text": "Brickton Jimmy says birds aren't real. Royal Jimmy fights his orb daily. Slums Jimmy lost his emotional support rock. I'm babysitting it.",
+      "options": [
+        {
+          "id": "dwarven_gc_more",
+          "text": "Who else?",
+          "next": "gossip_city2"
+        },
+        {
+          "id": "dwarven_gc_back",
+          "text": "Poor rock.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "gossip_city2": {
+      "text": "Sticky Jimmy wants to scam Mr Chapeau. Magic School Jimmy forgot how chairs work. Southshire Jimmy yells I'M WALKING HERE at Gerald, me boulder.",
+      "options": [
+        {
+          "id": "dwarven_gc2_walk",
+          "text": "Gerald's not even moving.",
+          "next": "gossip",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_gc2_back",
+          "text": "Wild.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "gossip_far": {
+      "text": "Darkvale Jimmy bought a dungeon by accident. Goat Town Jimmy adopted a mimic. And one Jimmy shouts ME JIMMY, NO ASK QUESTIONS. Definitely a kobold.",
+      "options": [
+        {
+          "id": "dwarven_gf_back",
+          "text": "And you're normal?",
+          "next": "gossip_me"
+        },
+        {
+          "id": "dwarven_gf_more",
+          "text": "Back to the gossip.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "gossip_me": {
+      "text": "Me? Perfectly normal. I lick rocks, I hoard paintings, and I'm moving to Brickton. A condo! Moving up! Just need boxes for me rocks and fish.",
+      "options": [
+        {
+          "id": "dwarven_gm_grove",
+          "text": "Why not the Grove?",
+          "next": "doors"
+        },
+        {
+          "id": "dwarven_gm_back",
+          "text": "Good for you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "doors": {
+      "text": "The Grove has those weird doors. I pushed one for an hour. The Grove Jimmy just watched. Now I practise on ten doors at home.",
+      "options": [
+        {
+          "id": "dwarven_dr_pull",
+          "text": "Did you try pulling?",
+          "next": "doors_pull"
+        },
+        {
+          "id": "dwarven_dr_hate",
+          "text": "Is that why you hate him?",
+          "next": "dw_grove"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "doors_pull": {
+      "text": "...Pulling. PULLING? Five hundred years of dwarven craft and nobody ever said PULL. I need an ale. I need five ales.",
+      "options": [
+        {
+          "id": "dwarven_dp_ale",
+          "text": "I'll pour.",
+          "next": "drink"
+        },
+        {
+          "id": "dwarven_dp_back",
+          "text": "Sorry, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "dw_grove": {
+      "text": "The Grove Jimmy. Hugs trees, drinks hot leaf water, sings to squids. He called me ale 'a cry for help'. A CRY FOR HELP, Jimmy.",
+      "options": [
+        {
+          "id": "dwarven_dg_tree",
+          "text": "Leave his tree alone!",
+          "next": "dw_tree",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_tree_sent"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_tree_saved"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_tree_felled"
+            }
+          ]
+        },
+        {
+          "id": "dwarven_dg_treaty",
+          "text": "He sent you a treaty.",
+          "next": "dw_treaty",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_draft"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_treaty_signed"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_treaty_forged"
+            }
+          ]
+        },
+        {
+          "id": "dwarven_dg_why",
+          "text": "Why the feud?",
+          "next": "feud"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "feud": {
+      "text": "The Stump War. He planted a tree in me mine shaft. I cut it down. He planted five more. More than five is a waste, so I stopped counting.",
+      "options": [
+        {
+          "id": "dwarven_fd_drink",
+          "text": "Settle it with ale!",
+          "next": "challenge",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_brew_challenge"
+            }
+          ]
+        },
+        {
+          "id": "dwarven_fd_tale",
+          "text": "How did it start?",
+          "next": "feud_tale"
+        },
+        {
+          "id": "dwarven_fd_back",
+          "text": "Petty.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "feud_tale": {
+      "text": "Five years ago, I brought him a mug of ale. He poured it on a fern. The fern GREW. Ten feet. We have never forgiven the fern.",
+      "options": [
+        {
+          "id": "dwarven_ft_fern",
+          "text": "Where's the fern now?",
+          "next": "fern"
+        },
+        {
+          "id": "dwarven_ft_back",
+          "text": "Ridiculous.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "fern": {
+      "text": "Behind the Lumberyard, drunk every night. Sings dwarf songs. He's a better drinker than the Grove Jimmy, I'll say that.",
+      "options": [
+        {
+          "id": "dwarven_fn_meet",
+          "text": "Can I meet the fern?",
+          "next": "fern_secret",
+          "if": [
+            {
+              "type": "rep",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "id": "dwarven_fn_back",
+          "text": "Good for the fern.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "fern_secret": {
+      "text": "Shh. Pour a drop at his roots and he drops seeds. Dwarven-grown seeds, Jimmy. Don't tell the Grove Jimmy. He thinks the fern is his son.",
+      "options": [
+        {
+          "id": "dwarven_fs_seeds",
+          "text": "Our secret.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-seeds",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_fs_back",
+          "text": "That's beautiful.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "challenge": {
+      "text": "A drinking contest! Tell the leaf-licker: five pints at the Forge, his tea against me ale. First Jimmy to fall over loses. Six pints? Six is a waste.",
+      "options": [
+        {
+          "id": "dwarven_ch_go",
+          "text": "I'll tell him.",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_challenge"
+            }
+          ]
+        },
+        {
+          "id": "dwarven_ch_ten",
+          "text": "Make it ten pints!",
+          "next": "challenge_ten"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "challenge_ten": {
+      "text": "Ten? Are you mad? More than five is a waste, Jimmy. Everyone knows that. Five pints. Now go tell him before I sober up.",
+      "options": [
+        {
+          "id": "dwarven_ct_go",
+          "text": "Fine. Five.",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_challenge"
+            }
+          ]
+        },
+        {
+          "id": "dwarven_ct_back",
+          "text": "Let me think.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "dw_tree": {
+      "text": "Old Mossbeard? Biggest oak in the Grove. Finest timber in five districts. Me axe is already sharp, Jimmy. Chairs for everyone.",
+      "options": [
+        {
+          "id": "dwarven_tr_stop",
+          "text": "It's sacred. Please stop.",
+          "next": "tree_talk"
+        },
+        {
+          "id": "dwarven_tr_help",
+          "text": "Need a hand chopping?",
+          "next": "tree_chop"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "tree_talk": {
+      "text": "Sacred? It's WOOD, Jimmy. Wood goes in fires and chairs. Give me one good reason it's worth more standing up.",
+      "options": [
+        {
+          "id": "dwarven_tt_bees",
+          "text": "Bees. Honey. Mead.",
+          "next": "tree_saved"
+        },
+        {
+          "id": "dwarven_tt_rokesh",
+          "text": "Rokesh lives in it.",
+          "next": "tree_rokesh"
+        },
+        {
+          "id": "dwarven_tt_give",
+          "text": "Fine, chop it.",
+          "next": "tree_chop"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "tree_rokesh": {
+      "text": "Rokesh? The tree spirit? Rubbish. ...Unless he's real. Is he real? He'd hold a grudge, wouldn't he. Dwarves respect a grudge.",
+      "options": [
+        {
+          "id": "dwarven_trk_yes",
+          "text": "He's real. And angry.",
+          "next": "tree_saved"
+        },
+        {
+          "id": "dwarven_trk_no",
+          "text": "Nah, chop it.",
+          "next": "tree_chop"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "tree_saved": {
+      "text": "Honey mead? Grudges? Fine! Axe down. But tell the leaf-licker he owes me. And if I hear a tree whispering, I'm blaming you, {name}.",
+      "options": [
+        {
+          "id": "dwarven_ts_ok",
+          "text": "Thank you, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_tree_saved"
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "tree_chop": {
+      "text": "A Jimmy after me own heart! TIMBER! ...There. Old Mossbeard's a stump. Already made a chair out of him. Fastest chair I ever built.",
+      "options": [
+        {
+          "id": "dwarven_tc_chair",
+          "text": "I'll take the chair.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_tree_felled"
+            },
+            {
+              "type": "item",
+              "item": "item-dwarvenchair",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "dwarven_tc_guilt",
+          "text": "What have I done?",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_tree_felled"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "dw_treaty": {
+      "text": "A treaty from the leaf-licker? Five clauses. No axes near old trees, tea at every feast, PULL signs on doors... and clause five is blank.",
+      "options": [
+        {
+          "id": "dwarven_ty_sign",
+          "text": "Sign it, Jimmy.",
+          "next": "treaty_sign"
+        },
+        {
+          "id": "dwarven_ty_forge",
+          "text": "I'll fill in clause five.",
+          "next": "treaty_forge"
+        },
+        {
+          "id": "dwarven_ty_wait",
+          "text": "Think it over.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "treaty_sign": {
+      "text": "Fine. Peace. Signed with me best rune. Take it back to him before I sober up and change me mind. Go!",
+      "options": [
+        {
+          "id": "dwarven_tsg_go",
+          "text": "On my way.",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_signed"
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "treaty_forge": {
+      "text": "Clause five: 'All Grove trees are firewood on Tuesdays.' HA! He'll never read the small print. Lovely handwriting, Jimmy.",
+      "options": [
+        {
+          "id": "dwarven_tf_ore",
+          "text": "Pleasure doing crimes.",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_forged"
+            },
+            {
+              "type": "item",
+              "item": "item-goldOre",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "dwarven_tf_go",
+          "text": "I'll deliver it.",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_forged"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "contest_fair": {
+      "text": "The leaf-licker came! Five rounds, his tea against me ale. Round four he fell into a bush and started photosynthesising. I WIN!",
+      "options": [
+        {
+          "id": "dwarven_cf_prize",
+          "text": "Winner buys!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_done"
+            },
+            {
+              "type": "item",
+              "item": "item-dwarvenale",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_cf_ok",
+          "text": "Is he okay?",
+          "next": "contest_bush",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "contest_bush": {
+      "text": "He's fine. Bees tucked him in. I carried him home. Fair contest, fair loser. I might even like him. Don't you dare tell him.",
+      "options": [
+        {
+          "id": "dwarven_cb_back",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "contest_swap": {
+      "text": "Round three, me ale tasted like FLOWERS. Woke up in a minecart in Moonbay. Somebody swapped me ale for tea. Was it YOU?",
+      "options": [
+        {
+          "id": "dwarven_cs_yes",
+          "text": "Yes. Sorry, Jimmy.",
+          "next": "contest_confess",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_done"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_confessed"
+            },
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ]
+        },
+        {
+          "id": "dwarven_cs_kobold",
+          "text": "Must've been a kobold.",
+          "next": "contest_blame",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_done"
+            }
+          ]
+        },
+        {
+          "id": "dwarven_cs_bees",
+          "text": "It was the bees.",
+          "next": "contest_bees",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 35
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "contest_confess": {
+      "text": "Honest, at least. A dwarf respects honesty. Still mad. I'm telling the whole District the Grove Jimmy is a tea cheat.",
+      "options": [
+        {
+          "id": "dwarven_cc_back",
+          "text": "Fair.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "contest_blame": {
+      "text": "A kobold! I KNEW it! Sneaky little rock-eaters. I'm putting up bounty posters all over town. You're a good Jimmy, {name}.",
+      "options": [
+        {
+          "id": "dwarven_cbl_back",
+          "text": "Glad to help.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "contest_bees": {
+      "text": "The bees... of course. The Grove Jimmy's bees. It's always bees. Smartest thing anyone's said to me all week.",
+      "options": [
+        {
+          "id": "dwarven_cbe_back",
+          "text": "Bees, man.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "war": {
+      "text": "WAR with the Grove! He read clause five! Grand! Me axe is sharp, me ale is cold. War starts next week. It's always a week away.",
+      "options": [
+        {
+          "id": "dwarven_wr_axe",
+          "text": "I want an axe too.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_dw_done"
+            },
+            {
+              "type": "item",
+              "item": "item-executionaxe",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_wr_glory",
+          "text": "Glorious.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_dw_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "peace": {
+      "text": "Peace with the leaf-licker! He brought tea, I brought ale. We mixed them. We call it Aletea. Tastes awful. Best night of me life.",
+      "options": [
+        {
+          "id": "dwarven_pc_table",
+          "text": "A table for the feast?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_dw_done"
+            },
+            {
+              "type": "item",
+              "item": "item-dwarvendiningtable",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "dwarven_pc_mix",
+          "text": "Aletea? Really?",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_dw_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    }
+  }
+}

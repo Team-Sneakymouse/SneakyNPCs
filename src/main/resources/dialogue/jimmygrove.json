@@ -1,0 +1,1601 @@
+{
+  "npc": "JimmyGrove",
+  "label": "Talk",
+  "hint": "Sip tea with the Grove Jimmy",
+  "voice": {
+    "sound": "minecraft:block.note_block.flute",
+    "pitch": 1.1,
+    "variance": 0.15,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "jimmy_met_grove"
+        }
+      ]
+    },
+    {
+      "node": "tree_felled_ret",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_tree_felled"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_tree_grove_done"
+        }
+      ]
+    },
+    {
+      "node": "tree_saved_ret",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_tree_saved"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_tree_grove_done"
+        }
+      ]
+    },
+    {
+      "node": "treaty_forged_ret",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_treaty_forged"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_treaty_done"
+        }
+      ]
+    },
+    {
+      "node": "treaty_signed_ret",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_treaty_signed"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_treaty_done"
+        }
+      ]
+    },
+    {
+      "node": "brew_snitch",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_brew_confessed"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_brew_grove_done"
+        }
+      ]
+    },
+    {
+      "node": "brew_won",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_brew_swapped"
+        },
+        {
+          "type": "flag",
+          "flag": "jfeud_brew_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_brew_grove_done"
+        }
+      ]
+    },
+    {
+      "node": "brew_lost",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_brew_fair"
+        },
+        {
+          "type": "flag",
+          "flag": "jfeud_brew_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_brew_grove_done"
+        }
+      ]
+    },
+    {
+      "node": "brew_accept",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "jfeud_brew_challenge"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_brew_fair"
+        },
+        {
+          "type": "noflag",
+          "flag": "jfeud_brew_swapped"
+        }
+      ]
+    },
+    {
+      "node": "greet"
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Oh! Hey, Jimmy! Welcome to the Grove! It's customary for newcomers to hand out grapes. They grow all over. Did you bring any grapes?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "jimmy_met_grove"
+        }
+      ],
+      "options": [
+        {
+          "id": "grove_fm_none",
+          "text": "I have no grapes.",
+          "next": "fm_grapes"
+        },
+        {
+          "id": "grove_fm_name",
+          "text": "I'm {name}, not Jimmy.",
+          "next": "fm_grapes"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_grapes": {
+      "text": "That's fine. That's SO fine. Around here everyone's Jimmy, the trees prefer it. And I'll give YOU grapes. That's how customs start.",
+      "options": [
+        {
+          "id": "grove_fg_take",
+          "text": "Thanks, Jimmy!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-grapes",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grove_fg_no",
+          "text": "I hate grapes.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "Peace and petals, {name}! The trees are whispering today. Mostly about you. Nothing bad. Mostly.",
+      "options": [
+        {
+          "id": "grove_gr_chat",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "grove_gr_tea",
+          "text": "Got any tea?",
+          "next": "tea"
+        },
+        {
+          "id": "grove_gr_wares",
+          "text": "Show me your wares.",
+          "next": "@hub"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "topics": {
+      "text": "Sit, sit. Mind the mushrooms, they're sleeping. What's on your mind, Jimmy?",
+      "options": [
+        {
+          "id": "grove_tp_grove",
+          "text": "Tell me about the Grove.",
+          "next": "grove_about"
+        },
+        {
+          "id": "grove_tp_gossip",
+          "text": "Heard any gossip?",
+          "next": "gossip"
+        },
+        {
+          "id": "grove_tp_dwarf",
+          "text": "And the dwarf Jimmy?",
+          "next": "dwarf"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "tea": {
+      "text": "Herbal tea! Mint, chamomile, and a leaf I found that made me see sounds. Healthier than ale. Everything is healthier than ale.",
+      "options": [
+        {
+          "id": "grove_te_drink",
+          "text": "Pour me a cup.",
+          "next": "tea_drink"
+        },
+        {
+          "id": "grove_te_ale",
+          "text": "I'd rather have ale.",
+          "next": "tea_ale"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "tea_drink": {
+      "text": "Sip slow. Feel the roots in your toes? That's the tea. Or a root. We have a lot of roots. Take some mint for later.",
+      "options": [
+        {
+          "id": "grove_td_mint",
+          "text": "Mmm. Thank you.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grove_td_lawn",
+          "text": "Tastes like a lawn.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "tea_ale": {
+      "text": "Ale. That's dwarf talk. That's the axe-and-mug Jimmy talking through you. Did he send you? Blink twice if he's watching.",
+      "options": [
+        {
+          "id": "grove_ta_dwarf",
+          "text": "Tell me about him.",
+          "next": "dwarf"
+        },
+        {
+          "id": "grove_ta_joke",
+          "text": "Kidding. Tea, please.",
+          "next": "tea_drink"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "grove_about": {
+      "text": "The Grove is alive, Jimmy. The great tree, the lake, the squids that smell like squids. What do you want to know?",
+      "options": [
+        {
+          "id": "grove_ga_tree",
+          "text": "The great tree.",
+          "next": "great_tree"
+        },
+        {
+          "id": "grove_ga_lake",
+          "text": "The lake.",
+          "next": "lake"
+        },
+        {
+          "id": "grove_ga_squid",
+          "text": "Why do the squids smell?",
+          "next": "squids"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "great_tree": {
+      "text": "The World Tree. Roots older than the city. One day we Jimmies will plant the seed of Rokesh and regrow the great tree spirit!",
+      "options": [
+        {
+          "id": "grove_gt_rokesh",
+          "text": "Who's Rokesh?",
+          "next": "rokesh"
+        },
+        {
+          "id": "grove_gt_safe",
+          "text": "Is the tree safe?",
+          "next": "foreclosure"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "rokesh": {
+      "text": "Rokesh is the great tree spirit. He's sleeping. In a seed. In my pocket, maybe. I check every morning. Want to join us?",
+      "options": [
+        {
+          "id": "grove_rk_join",
+          "text": "Sign me up.",
+          "next": "rokesh_join"
+        },
+        {
+          "id": "grove_rk_cult",
+          "text": "Is this a cult?",
+          "next": "rokesh_cult"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "rokesh_cult": {
+      "text": "A cult? No! It's a gathering of like-minded Jimmies who chant at a tree at dawn. In robes. With a secret handshake. Totally different.",
+      "options": [
+        {
+          "id": "grove_rc_join",
+          "text": "Okay, I'm in.",
+          "next": "rokesh_join"
+        },
+        {
+          "id": "grove_rc_no",
+          "text": "Hard pass.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "rokesh_join": {
+      "text": "Welcome, little sapling! Hand these out, they hold the wisdom of Rokesh. My mixtape list is on the back. Very important.",
+      "options": [
+        {
+          "id": "grove_rj_take",
+          "text": "I'll spread the word.",
+          "next": "rokesh_chant",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "grove_rj_chant",
+          "text": "Teach me the chant.",
+          "next": "rokesh_chant"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "rokesh_chant": {
+      "text": "Hands up, like branches. Now say it five times: Ro-kesh. Ro-kesh. Never six! More than five is a waste of breath, and Rokesh hears waste.",
+      "options": [
+        {
+          "id": "grove_rch_feel",
+          "text": "I feel something...",
+          "next": "rokesh_secret",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "id": "grove_rch_six",
+          "text": "Ro-kesh. Ro-kesh. Ro...",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "grove_rch_back",
+          "text": "Very spiritual.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "rokesh_secret": {
+      "text": "You feel him too? Then you're ready. The seed isn't in my pocket. It's under Old Mossbeard, the oldest oak. Take this bloom from his branches.",
+      "options": [
+        {
+          "id": "grove_rs_bloom",
+          "text": "I'll guard it.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-manaBloom",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grove_rs_back",
+          "text": "I won't tell.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "foreclosure": {
+      "text": "Safe? The bank is foreclosing on the World Tree! We owe a billion pennies. I've got ten percent. Ten percent of a billion is... lots?",
+      "options": [
+        {
+          "id": "grove_fc_pennies",
+          "text": "I'll find some pennies.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grove_fc_back",
+          "text": "Good luck.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "lake": {
+      "text": "At night the lake sings. And a man stands in the middle of it. Just standing. Staring. I throw rocks at him. He never moves.",
+      "options": [
+        {
+          "id": "grove_lk_man",
+          "text": "Who is he?",
+          "next": "lake_man"
+        },
+        {
+          "id": "grove_lk_kraken",
+          "text": "What else lives there?",
+          "next": "kraken"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "lake_man": {
+      "text": "Nobody knows. Maybe a Jimmy. Maybe a stump in a hat. Here, have some skipping stones. If he blinks, you win.",
+      "options": [
+        {
+          "id": "grove_lm_stones",
+          "text": "I'll take a few throws.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "grove_lm_leave",
+          "text": "Leave him be.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "kraken": {
+      "text": "The Kraken! Hardest fish in Moonwell Pass. You're not a real Grove Jimmy until you catch one. And somewhere out there is the White Whale...",
+      "options": [
+        {
+          "id": "grove_kr_whale",
+          "text": "The White Whale?",
+          "next": "whale"
+        },
+        {
+          "id": "grove_kr_back",
+          "text": "I'll stick to land.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "whale": {
+      "text": "A shiny kraken, the biggest ever. It might not even be real. But if it is, I want it. I've waited five years. Next week I'll catch it.",
+      "options": [
+        {
+          "id": "grove_wh_week",
+          "text": "Next week, huh?",
+          "next": "week"
+        },
+        {
+          "id": "grove_wh_back",
+          "text": "Good luck.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "week": {
+      "text": "Everything good is a week away, Jimmy. The White Whale. The rain. The Dwarven Jimmy moving to Brickton. The Grove is patient.",
+      "options": [
+        {
+          "id": "grove_wk_dwarf",
+          "text": "He's moving?",
+          "next": "dwarf"
+        },
+        {
+          "id": "grove_wk_back",
+          "text": "Very zen.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "squids": {
+      "text": "Some Jimmies blame the sewage plant. But it's the SQUIDS that smell, Jimmy. Think about it. That's science. I also grew coconuts here.",
+      "options": [
+        {
+          "id": "grove_sq_coco",
+          "text": "Coconuts? Here?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "grove_sq_no",
+          "text": "That's not science.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "gossip": {
+      "text": "Oh, I hear things. The trees talk, the bees talk, the Jimmies talk most of all. Tried counting the Jimmies once. Stopped at five.",
+      "options": [
+        {
+          "id": "grove_gs_brick",
+          "text": "The Brickton Jimmy?",
+          "next": "gossip_brickton"
+        },
+        {
+          "id": "grove_gs_others",
+          "text": "The other Jimmies.",
+          "next": "gossip_others"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "gossip_brickton": {
+      "text": "He says birds aren't real! Can you believe that? I've been leaving seeds out to prove him wrong. Five birds came. FIVE.",
+      "options": [
+        {
+          "id": "grove_gb_seeds",
+          "text": "Need more seeds?",
+          "next": "birds"
+        },
+        {
+          "id": "grove_gb_proof",
+          "text": "Five's enough proof.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "birds": {
+      "text": "Spread these around and count the birds. If you hit six, don't bother. More than five is a waste. But it's PROOF, Jimmy.",
+      "options": [
+        {
+          "id": "grove_bd_take",
+          "text": "I'll feed the birds.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-seeds",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grove_bd_back",
+          "text": "Birds are fake.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "gossip_others": {
+      "text": "Darkvale Jimmy prays to the devil. Royal Jimmy got ghosted. Goat Town Jimmy is sick of goats. And Southshire Jimmy yells at carts.",
+      "options": [
+        {
+          "id": "grove_go_walk",
+          "text": "Yells what at carts?",
+          "next": "walking"
+        },
+        {
+          "id": "grove_go_more",
+          "text": "Keep going.",
+          "next": "gossip_others2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "walking": {
+      "text": "'I'M WALKING HERE!' At carts, at horses, once at a very slow snail. The snail won. Moonbay Jimmy races snails now.",
+      "options": [
+        {
+          "id": "grove_wl_back",
+          "text": "Of course he does.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "gossip_others2": {
+      "text": "Slums Jimmy wants to be King of Dirt. Sticky Jimmy wants to steal the ocean. Magic School Jimmy teaches four letters at a time: Y, M, C, A.",
+      "options": [
+        {
+          "id": "grove_go2_more",
+          "text": "More gossip.",
+          "next": "gossip"
+        },
+        {
+          "id": "grove_go2_back",
+          "text": "Busy city.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "dwarf": {
+      "text": "The Dwarven Jimmy. Axe in one hand, mug in the other. He chops trees for CHAIRS, Jimmy. He licks rocks for fun.",
+      "options": [
+        {
+          "id": "grove_dw_tree",
+          "text": "Is a tree in danger?",
+          "next": "tree_quest",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "jfeud_tree_sent"
+            }
+          ]
+        },
+        {
+          "id": "grove_dw_treaty",
+          "text": "Could you make peace?",
+          "next": "treaty",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_tree_grove_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_treaty_draft"
+            }
+          ]
+        },
+        {
+          "id": "grove_dw_why",
+          "text": "Why the feud?",
+          "next": "feud"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "feud": {
+      "text": "He dug his mine under my mushroom ring. I planted a tree in his mine shaft. He cut it. I planted five more. It escalated.",
+      "options": [
+        {
+          "id": "grove_fd_tree",
+          "text": "About Old Mossbeard...",
+          "next": "tree_waiting",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "jfeud_tree_sent"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_tree_saved"
+            },
+            {
+              "type": "noflag",
+              "flag": "jfeud_tree_felled"
+            }
+          ]
+        },
+        {
+          "id": "grove_fd_tale",
+          "text": "How did it start?",
+          "next": "feud_tale"
+        },
+        {
+          "id": "grove_fd_back",
+          "text": "Petty.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "feud_tale": {
+      "text": "A fern. I poured his ale on it to save him from himself. The fern grew ten feet and now drinks every night. That's on HIM.",
+      "options": [
+        {
+          "id": "grove_ft_fern",
+          "text": "The fern drinks?",
+          "next": "fern"
+        },
+        {
+          "id": "grove_ft_back",
+          "text": "Ridiculous.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "fern": {
+      "text": "Behind the Lumberyard. He sings dwarf songs now. Badly. I visit with tea, trying to win him back. He's my son, Jimmy.",
+      "options": [
+        {
+          "id": "grove_fn_hug",
+          "text": "Hug the fern.",
+          "next": "fern_hug",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 40
+            }
+          ]
+        },
+        {
+          "id": "grove_fn_back",
+          "text": "I'm sorry for your loss.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "fern_hug": {
+      "text": "You hugged him! He never lets anyone hug him! Look, he dropped a leaf. It's shaped like a five. That's a sign, Jimmy. Of what? Five.",
+      "options": [
+        {
+          "id": "grove_fh_leaf",
+          "text": "I'll keep it.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-numberGroveGreen5",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "tree_quest": {
+      "text": "Old Mossbeard, the oldest oak! I saw the dwarf eyeing him with his axe, measuring him for chairs. Will you stop him, Jimmy?",
+      "options": [
+        {
+          "id": "grove_tq_yes",
+          "text": "I'll stop him.",
+          "next": "tree_sent",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_tree_sent"
+            }
+          ]
+        },
+        {
+          "id": "grove_tq_no",
+          "text": "Not my business.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "tree_sent": {
+      "text": "Bless your roots! Find him in the Dwarven District. Be gentle. He's dense, like granite. But granite can be reasoned with. I think.",
+      "options": [
+        {
+          "id": "grove_ts_go",
+          "text": "On my way."
+        },
+        {
+          "id": "grove_ts_tips",
+          "text": "Any tips?",
+          "next": "tree_tips"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "tree_tips": {
+      "text": "He loves honey mead, and bees live in Old Mossbeard. No tree, no bees, no mead. And he's scared of tree spirits. Mention Rokesh.",
+      "options": [
+        {
+          "id": "grove_tt_go",
+          "text": "Got it."
+        },
+        {
+          "id": "grove_tt_back",
+          "text": "Anything else?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "tree_waiting": {
+      "text": "Did you talk to him yet? Old Mossbeard is shivering. Trees can shiver, Jimmy. It's in the leaves.",
+      "options": [
+        {
+          "id": "grove_tw_go",
+          "text": "Going now."
+        },
+        {
+          "id": "grove_tw_tips",
+          "text": "Remind me the tips.",
+          "next": "tree_tips"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "tree_saved_ret": {
+      "text": "You did it! The dwarf put his axe down! Old Mossbeard hummed all night, and the bees made honey just to say thanks.",
+      "options": [
+        {
+          "id": "grove_tsr_honey",
+          "text": "Bee thanks accepted.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_tree_grove_done"
+            },
+            {
+              "type": "item",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "grove_tsr_soft",
+          "text": "Maybe peace is possible.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_tree_grove_done"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "tree_felled_ret": {
+      "text": "Old Mossbeard... is a STUMP. A chair. The bees saw someone helping that dwarf. Jimmy, look me in the eyes. Was it you?",
+      "options": [
+        {
+          "id": "grove_tfr_lie",
+          "text": "I tried to stop him!",
+          "next": "tree_lie",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_tree_grove_done"
+            },
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "id": "grove_tfr_truth",
+          "text": "Yes. It was me.",
+          "next": "tree_truth",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_tree_grove_done"
+            },
+            {
+              "type": "rep",
+              "amount": -5
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "tree_lie": {
+      "text": "You tried? ...Okay. Then the bees are lying. Bees do lie, sometimes. Will you at least help me replant?",
+      "options": [
+        {
+          "id": "grove_tl_yes",
+          "text": "Of course.",
+          "next": "replant"
+        },
+        {
+          "id": "grove_tl_no",
+          "text": "I'm busy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "tree_truth": {
+      "text": "...Thank you for the honesty. It stings like a splinter. But stumps grow back, Jimmy. Help me replant, and we start over.",
+      "options": [
+        {
+          "id": "grove_ttr_yes",
+          "text": "Let's replant.",
+          "next": "replant",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "grove_ttr_no",
+          "text": "Wood is wood.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "replant": {
+      "text": "Seeds in the stump, tea on the roots, and a song. Five verses, no more. Take these petals for the planting.",
+      "options": [
+        {
+          "id": "grove_rp_petal",
+          "text": "For Old Mossbeard.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-earthPetal",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "grove_rp_sing",
+          "text": "I'll just sing.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "brew_accept": {
+      "text": "A drinking contest? Tea against ale? Five rounds? Oh, he's ON. Herbal tea is endurance, Jimmy. Ale is just loud water.",
+      "options": [
+        {
+          "id": "grove_ba_fair",
+          "text": "Fair contest, then.",
+          "next": "brew_fair",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_fair"
+            }
+          ]
+        },
+        {
+          "id": "grove_ba_cheat",
+          "text": "Want me to help you cheat?",
+          "next": "brew_cheat"
+        },
+        {
+          "id": "grove_ba_later",
+          "text": "Think it over.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "brew_cheat": {
+      "text": "Cheat? Well... if somebody swapped his ale for my chamomile, he'd nap by round three. I'm not saying do it. I'm saying here's chamomile.",
+      "options": [
+        {
+          "id": "grove_bc_swap",
+          "text": "Consider it swapped.",
+          "next": "brew_swapped",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_swapped"
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "grove_bc_fair",
+          "text": "No. Play fair.",
+          "next": "brew_fair",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_fair"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "brew_fair": {
+      "text": "Fair it is. Tell him I'll be at the Forge. He should bring a bucket. For himself. Then come and tell me who won.",
+      "options": [
+        {
+          "id": "grove_bf_go",
+          "text": "Good luck, Jimmy."
+        },
+        {
+          "id": "grove_bf_back",
+          "text": "One more thing...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "brew_swapped": {
+      "text": "I didn't see anything. The trees didn't see anything. Go on, Jimmy, before the bees start talking. Bees always talk.",
+      "options": [
+        {
+          "id": "grove_bs_go",
+          "text": "Not a word."
+        },
+        {
+          "id": "grove_bs_back",
+          "text": "About something else...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "brew_snitch": {
+      "text": "He knows about the swap. He told the whole District I'm a tea cheat. They throw acorns at me. You told him, didn't you?",
+      "options": [
+        {
+          "id": "grove_bsn_honest",
+          "text": "Honesty is a virtue.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_grove_done"
+            },
+            {
+              "type": "rep",
+              "amount": -3
+            }
+          ]
+        },
+        {
+          "id": "grove_bsn_forced",
+          "text": "He forced it out of me!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_grove_done"
+            },
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "brew_won": {
+      "text": "He fell asleep in a minecart! I WON! First Grove Jimmy ever to outdrink a dwarf. History is written by the sober. Have a victory stew!",
+      "options": [
+        {
+          "id": "grove_bw_stew",
+          "text": "Victory stew!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_grove_done"
+            },
+            {
+              "type": "item",
+              "item": "item-grovestew",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "grove_bw_guilt",
+          "text": "We cheated, though.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_grove_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "brew_lost": {
+      "text": "I lost. Round four. I woke up in a bush with bees tucking me in. The dwarf carried me home, though. Strange dwarf.",
+      "options": [
+        {
+          "id": "grove_bl_respect",
+          "text": "He respects you now.",
+          "next": "brew_respect",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_grove_done"
+            }
+          ]
+        },
+        {
+          "id": "grove_bl_next",
+          "text": "Better luck next time.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_brew_grove_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "brew_respect": {
+      "text": "Respects me? Hm. He did leave a mug on my doorstep. Full of ale. I watered my fern with it. Old habits. Here, my good honey jar.",
+      "options": [
+        {
+          "id": "grove_br_honey",
+          "text": "Thanks, Jimmy.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "treaty": {
+      "text": "Peace? A treaty. Five clauses, no more. More than five is a waste. I'll write it, you carry it to him. Will you do it, {name}?",
+      "options": [
+        {
+          "id": "grove_ty_yes",
+          "text": "I'll carry it.",
+          "next": "treaty_clauses",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_draft"
+            }
+          ]
+        },
+        {
+          "id": "grove_ty_no",
+          "text": "He'll never sign.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "treaty_clauses": {
+      "text": "No axes near old trees. Tea at every dwarf feast, ale at every Grove one. PULL signs on Grove doors. Clause five I leave blank, as trust.",
+      "options": [
+        {
+          "id": "grove_tc_go",
+          "text": "Blank. Got it."
+        },
+        {
+          "id": "grove_tc_trust",
+          "text": "You trust a dwarf?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "treaty_signed_ret": {
+      "text": "He SIGNED it? With a rune? Oh, Jimmy. Peace in the Grove. Old Mossbeard's stump is crying sap. Happy sap.",
+      "options": [
+        {
+          "id": "grove_tsg_prize",
+          "text": "Is there a peace prize?",
+          "next": "peace_party",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_done"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_peace"
+            },
+            {
+              "type": "item",
+              "item": "item-thornchair",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "grove_tsg_peace",
+          "text": "Peace at last.",
+          "next": "peace_party",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_done"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_peace"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "peace_party": {
+      "text": "We'll have a feast. Tea and ale, together. He wants to call it Aletea. It's awful. I'm going to drink so much of it.",
+      "options": [
+        {
+          "id": "grove_pp_back",
+          "text": "Cheers to that.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "treaty_forged_ret": {
+      "text": "Clause five: 'All Grove trees are firewood on Tuesdays.' TUESDAYS, Jimmy! Who wrote this?!",
+      "options": [
+        {
+          "id": "grove_tfg_dwarf",
+          "text": "The dwarf did it!",
+          "next": "war",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_done"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_war"
+            }
+          ]
+        },
+        {
+          "id": "grove_tfg_me",
+          "text": "I did. Sorry.",
+          "next": "war",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_done"
+            },
+            {
+              "type": "flag",
+              "flag": "jfeud_treaty_war"
+            },
+            {
+              "type": "rep",
+              "amount": -5
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "war": {
+      "text": "Then it's WAR. A tree war! I'll plant a forest in his mine, Jimmy. Starting next week. It's always next week.",
+      "options": [
+        {
+          "id": "grove_wr_worms",
+          "text": "Need war worms?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-worms",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "grove_wr_back",
+          "text": "Peace was nice.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    }
+  }
+}

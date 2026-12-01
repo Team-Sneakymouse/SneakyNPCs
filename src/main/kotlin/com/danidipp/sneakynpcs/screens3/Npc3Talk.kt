@@ -283,6 +283,7 @@ internal class Npc3Talk(
     private fun visible(n: DialogueNode): List<DialogueOption> =
         n.options.filter { !(it.once && DialogueMemory.pickedOnce(player, npc.id, it.id)) && passes(it.conditions) }
             .take(Dialogue.MAX_OPTIONS)
+            .map { it.copy(text = fill(it.text)) }
             .ifEmpty { listOf(DialogueOption("_farewell", "Farewell.", null, false, emptyList(), emptyList())) }
 
     private fun reputation() = plugin.persistenceManager.dataCache[player.uniqueId]?.getReputation(npc.id) ?: 0.0

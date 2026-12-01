@@ -330,8 +330,13 @@ internal class Npc3Talk(
         plugin.inventoryTransactionLogger.log(player = player, removedItems = emptyList(), addedItems = listOf(template.clone().apply { amount = a.amount }))
     }
 
-    /** {name} is the character's name; PlaceholderAPI placeholders are filled in. */
-    private fun fill(text: String) = fillPapi(text.replace("{name}", PlainTextComponentSerializer.plainText().serialize(player.displayName())))
+    /** {name} is the character's name from SneakyCharacterManager; PlaceholderAPI placeholders are filled in. */
+    private fun fill(text: String) = fillPapi(text.replace("{name}", characterName()))
+
+    /** The worn character's name (SneakyCharacterManager), or the display name when it isn't there. */
+    private fun characterName(): String =
+        placeholder("%sneakycharacters_character_name_noformat%")?.takeIf { it.isNotBlank() }
+            ?: PlainTextComponentSerializer.plainText().serialize(player.displayName())
 
     private fun fillPapi(text: String) =
         if (text.contains('%') && Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) PlaceholderAPI.setPlaceholders(player, text) else text

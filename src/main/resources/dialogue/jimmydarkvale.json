@@ -112,7 +112,22 @@
       ]
     },
     {
-      "node": "greet"
+      "node": "greet",
+      "also": [
+        "dvx_op_music",
+        "dvx_op_fog",
+        "dvx_op_breath",
+        "dvx_op_tomb",
+        "dvx_op_deep",
+        "dvx_op_bats",
+        "dvx_op_msband",
+        "dvx_op_ash",
+        "dvx_op_festival",
+        "dvx_op_play",
+        "dvx_op_demon",
+        "dvx_op_evil",
+        "dvx_op_mood"
+      ]
     }
   ],
   "nodes": {
@@ -213,7 +228,14 @@
       "editor": {
         "x": 40,
         "y": 2040
-      }
+      },
+      "alt": [
+        "Oh hey, {name}! Watch your step, the crater's got no railings. Railings are for cowards. What do you need?",
+        "{name}! Back in the hole, huh? It's a nice hole. Dark, deep, mostly legal. What's up?",
+        "Hey Jim! I mean {name}. Everybody's Jim to me. Sit on a rock. What do you need?",
+        "Look who climbed down! Hi {name}. Gary says hi too. He's growling, but it's a friendly growl. Mostly.",
+        "{name}! Perfect timing. The devil's out, the bats are napping and I'm bored. What do you need?"
+      ]
     },
     "chat": {
       "text": "Pull up a rock. Everything's a rock now. Blackstone, basalt, a little obsidian if you're fancy. What's on your mind, Jim?",
@@ -237,7 +259,12 @@
       "editor": {
         "x": 410,
         "y": 540
-      }
+      },
+      "alt": [
+        "Grab a rock, Jim. Basalt's comfy if you don't move. What's on your mind?",
+        "Chat? Sure. Nobody talks to me down here except Gary and the echo. The echo agrees with everything. What's up?",
+        "Talk to me, Jim. I got all day. Days are long in a crater. The sun only visits at noon."
+      ]
     },
     "crater": {
       "text": "One day, gothic paradise. Next day, big black teardrop in the ground. Some say ritual, some say meteor. I say it'll be fixed in a week. It's always a week away.",
@@ -444,6 +471,11 @@
           "id": "darkvale_g3_back",
           "text": "Wild. Back up.",
           "next": "chat"
+        },
+        {
+          "id": "dvx_h_board",
+          "text": "Got any jobs?",
+          "next": "dvx_board"
         }
       ],
       "editor": {
@@ -496,7 +528,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 290
+        "y": 540
       }
     },
     "ghost_seen": {
@@ -523,7 +555,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 540
+        "y": 1290
       }
     },
     "projects": {
@@ -586,6 +618,11 @@
           "id": "darkvale_gl_slice",
           "text": "Sell me on it.",
           "next": "projects2"
+        },
+        {
+          "id": "dvx_h_bats",
+          "text": "What about the bats?",
+          "next": "dvx_bats"
         }
       ],
       "editor": {
@@ -605,6 +642,11 @@
           "id": "darkvale_nv_backwards",
           "text": "That's backwards, Jim.",
           "next": "novel2"
+        },
+        {
+          "id": "dvx_h_paint",
+          "text": "Need cover art?",
+          "next": "dvx_paint"
         }
       ],
       "editor": {
@@ -635,7 +677,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 790
+        "y": 1040
       }
     },
     "novel2": {
@@ -654,7 +696,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1040
+        "y": 1290
       }
     },
     "book_lore": {
@@ -675,11 +717,16 @@
           "id": "darkvale_bl_back",
           "text": "Books are mean.",
           "next": "projects"
+        },
+        {
+          "id": "dvx_h_burn",
+          "text": "Any other books?",
+          "next": "dvx_burnbook"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 540
+        "y": 1290
       }
     },
     "dungeon": {
@@ -694,11 +741,16 @@
           "id": "darkvale_dg_cellar",
           "text": "What's in the cellar?",
           "next": "cellar"
+        },
+        {
+          "id": "dvx_h_franchise",
+          "text": "Franchise it?",
+          "next": "dvx_franchise"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 1290
+        "y": 1790
       }
     },
     "horse": {
@@ -717,7 +769,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1540
+        "y": 2040
       }
     },
     "horse2": {
@@ -748,7 +800,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 790
+        "y": 2290
       }
     },
     "devil": {
@@ -763,11 +815,16 @@
           "id": "darkvale_dv_back",
           "text": "Glad you're not smited.",
           "next": "projects"
+        },
+        {
+          "id": "dvx_h_praise",
+          "text": "More worship?",
+          "next": "dvx_praise"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 1790
+        "y": 2290
       }
     },
     "devil_pray": {
@@ -804,7 +861,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1040
+        "y": 2540
       }
     },
     "cellar": {
@@ -825,6 +882,11 @@
           "id": "darkvale_cl_night",
           "text": "Sleep well, Jim.",
           "next": "projects"
+        },
+        {
+          "id": "dvx_h_arson",
+          "text": "Why not move out?",
+          "next": "dvx_arson"
         }
       ],
       "editor": {
@@ -1604,6 +1666,1702 @@
       "editor": {
         "x": 40,
         "y": 1790
+      }
+    },
+    "dvx_op_music": {
+      "text": "{name}! Big news. I'm opening a music store. The crater's got amazing acoustics. You scream, it screams back. Five times.",
+      "options": [
+        {
+          "id": "dvx_om_store",
+          "text": "A music store?",
+          "next": "dvx_mixtape"
+        },
+        {
+          "id": "dvx_om_hi",
+          "text": "Hi to you too.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "dvx_op_fog": {
+      "text": "Have you seen a rat? Carrying a wallet? And an orb? The fog took all three. I think they eloped.",
+      "options": [
+        {
+          "id": "dvx_of_tell",
+          "text": "Tell me everything.",
+          "next": "dvx_fog"
+        },
+        {
+          "id": "dvx_of_no",
+          "text": "Haven't seen 'em.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "dvx_op_breath": {
+      "text": "Shh. Listen. ...You hear that breathing? Under the floor? That's not Gary. Gary breathes in fives.",
+      "options": [
+        {
+          "id": "dvx_ob_what",
+          "text": "What is it then?",
+          "next": "dvx_arson"
+        },
+        {
+          "id": "dvx_ob_no",
+          "text": "I hear nothing.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "dvx_op_tomb": {
+      "text": "Fun fact, Jim: my basement has a basement. In that one there's a tomb. In the tomb, a lich. Real estate down here is wild.",
+      "options": [
+        {
+          "id": "dvx_ot_lich",
+          "text": "A lich?!",
+          "next": "dvx_tomb"
+        },
+        {
+          "id": "dvx_ot_hi",
+          "text": "Nope. Hi.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "dvx_op_deep": {
+      "text": "Only the watcher in the sky sees my pain, Jim. ...Also I stubbed my toe. Mostly the toe.",
+      "options": [
+        {
+          "id": "dvx_od_what",
+          "text": "What's wrong?",
+          "next": "dvx_deep"
+        },
+        {
+          "id": "dvx_od_walk",
+          "text": "Walk it off.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "dvx_op_bats": {
+      "text": "A bat bit me again. Third time today. It's not their fault, Jim. They're just hungry. Nobody feeds the bats.",
+      "options": [
+        {
+          "id": "dvx_oba_feed",
+          "text": "So feed the bats.",
+          "next": "dvx_bats"
+        },
+        {
+          "id": "dvx_oba_shot",
+          "text": "Get a tetanus shot.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "dvx_op_msband": {
+      "text": "Heard the floating nerd started a BAND. The Fifth Spell. Wants me to sell his tape. It ends things, Jim. Mostly ears.",
+      "options": [
+        {
+          "id": "dvx_omb_stock",
+          "text": "Will you stock it?",
+          "next": "dvx_ms_band"
+        },
+        {
+          "id": "dvx_omb_back",
+          "text": "Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "dvx_op_ash": {
+      "text": "Ash in my coffee. Ash in my socks. Ash in my ash. Living in a crater is ninety percent sweeping, Jim.",
+      "options": [
+        {
+          "id": "dvx_oa_help",
+          "text": "Need a hand?",
+          "next": "dvx_board"
+        },
+        {
+          "id": "dvx_oa_cozy",
+          "text": "Sounds cozy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "dvx_op_festival": {
+      "text": "Festival this week, Jim! Big bonfire. We burn the other dragons' colours. Very wholesome. Very metal.",
+      "options": [
+        {
+          "id": "dvx_ofe_in",
+          "text": "Tell me more.",
+          "next": "dvx_festival"
+        },
+        {
+          "id": "dvx_ofe_pass",
+          "text": "Pass.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "dvx_op_play": {
+      "text": "Jim! Ask not what the devil can do for you. Ask what you can do for the devil. ...Wanna be in a play?",
+      "options": [
+        {
+          "id": "dvx_op_play_yes",
+          "text": "What kind of play?",
+          "next": "dvx_sacrifice"
+        },
+        {
+          "id": "dvx_op_play_no",
+          "text": "Not today.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "dvx_op_demon": {
+      "text": "Good news: I'm eating for two now. Bad news: the other one's a demon. It's growing inside me, Jim. I'm so proud.",
+      "options": [
+        {
+          "id": "dvx_ode_what",
+          "text": "You're WHAT?",
+          "next": "dvx_innerdemon"
+        },
+        {
+          "id": "dvx_ode_congrats",
+          "text": "Congratulations?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "dvx_op_evil": {
+      "text": "You ever taste corporate evil, Jim? Evil in a can? Gross. I only eat local evil now. Farm to cauldron.",
+      "options": [
+        {
+          "id": "dvx_oe_local",
+          "text": "Local evil?",
+          "next": "dvx_evil"
+        },
+        {
+          "id": "dvx_oe_hi",
+          "text": "Hello to you too.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "dvx_op_mood": {
+      "text": "I'm in a GREAT mood. The devil smiled at me. Or she was chewing. Hard to tell with all the teeth.",
+      "options": [
+        {
+          "id": "dvx_omo_work",
+          "text": "Got work going?",
+          "next": "dvx_board"
+        },
+        {
+          "id": "dvx_omo_good",
+          "text": "Good for you, Jim.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "dvx_board": {
+      "text": "Jobs? Oh, I got a list. I nailed it to a bat. The bat flew off, but I remember most of it.",
+      "options": [
+        {
+          "id": "dvx_bd_dark",
+          "text": "The dark stuff.",
+          "next": "dvx_board2"
+        },
+        {
+          "id": "dvx_bd_house",
+          "text": "House trouble?",
+          "next": "dvx_board3"
+        },
+        {
+          "id": "dvx_bd_music",
+          "text": "Music store stuff.",
+          "next": "dvx_mixtape"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "dvx_board2": {
+      "text": "Dark stuff, my favourite. Souls for the devil, blood gems for blood magic, or a sacrifice. A volunteer one. For a play.",
+      "options": [
+        {
+          "id": "dvx_bd2_souls",
+          "text": "The souls.",
+          "next": "dvx_souls"
+        },
+        {
+          "id": "dvx_bd2_gems",
+          "text": "Blood gems.",
+          "next": "dvx_bloodgem"
+        },
+        {
+          "id": "dvx_bd2_sac",
+          "text": "A sacrifice?",
+          "next": "dvx_sacrifice"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "dvx_board3": {
+      "text": "My house is a disaster, Jim. Tomb in the basement, half my stuff lost in the fog. And we need monster bait.",
+      "options": [
+        {
+          "id": "dvx_bd3_tomb",
+          "text": "The tomb.",
+          "next": "dvx_tomb"
+        },
+        {
+          "id": "dvx_bd3_fog",
+          "text": "The fog.",
+          "next": "dvx_fog"
+        },
+        {
+          "id": "dvx_bd3_bait",
+          "text": "Monster bait?",
+          "next": "dvx_bait"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "dvx_mixtape": {
+      "text": "Darkvale's first music store! I need tapes. Live and Learn. Welcome to the Jungle. Boys Are Back in Town. I pay in, like, quest rewards.",
+      "options": [
+        {
+          "id": "dvx_mx_take",
+          "text": "I'll find tapes.",
+          "next": "dvx_mixtape_take"
+        },
+        {
+          "id": "dvx_mx_top",
+          "text": "Which songs sell?",
+          "next": "dvx_mixtape_top"
+        },
+        {
+          "id": "dvx_mx_hit",
+          "text": "How's the store?",
+          "next": "dvx_mixtape_hit",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "darkvale_q_tapes_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "dvx_mixtape_take": {
+      "text": "Yes! You got great taste, Jim, I can tell. You have the ears of a bat. Not literally. That'd be weird.",
+      "options": [
+        {
+          "id": "dvx_mxt_blank",
+          "text": "Need blank tapes too?",
+          "next": "dvx_mixtape_blank"
+        },
+        {
+          "id": "dvx_mxt_back",
+          "text": "Back to it.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_tapes_taken"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 3040
+      }
+    },
+    "dvx_mixtape_top": {
+      "text": "Eye of the Tiger. The Final Countdown. Guile's Theme. Halo. Bring me the top ten in town and I'm a mogul, Jim.",
+      "options": [
+        {
+          "id": "dvx_mxp_pirate",
+          "text": "Isn't copying piracy?",
+          "next": "dvx_mixtape_pirate"
+        },
+        {
+          "id": "dvx_mxp_blank",
+          "text": "Need blank tapes?",
+          "next": "dvx_mixtape_blank"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 3290
+      }
+    },
+    "dvx_mixtape_pirate": {
+      "text": "Piracy is boats, Jim. This is necromancy. I bring dead songs back to life. Totally different crime.",
+      "options": [
+        {
+          "id": "dvx_mxpi_fair",
+          "text": "Fair enough.",
+          "next": "dvx_mixtape"
+        },
+        {
+          "id": "dvx_mxpi_back",
+          "text": "Back to it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 3790
+      }
+    },
+    "dvx_mixtape_blank": {
+      "text": "Six blank tapes, so I can copy the hits. I'll pay. I mean. Sorta. I'll pay in exposure. Exposure to the crater.",
+      "options": [
+        {
+          "id": "dvx_mxb_real",
+          "text": "Pay me in real stuff.",
+          "next": "dvx_mixtape_haggle"
+        },
+        {
+          "id": "dvx_mxb_fine",
+          "text": "Exposure's fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 3540
+      }
+    },
+    "dvx_mixtape_haggle": {
+      "text": "Real stuff? Ugh, fine. When the store's a hit you get a cut. In holy writ. I took it off a paladin. ...Allegedly.",
+      "options": [
+        {
+          "id": "dvx_mxh_deal",
+          "text": "Deal.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 790
+      }
+    },
+    "dvx_mixtape_hit": {
+      "text": "It's a HIT, Jim! Folks line up at the edge and I lower the tapes on a rope. You earned a cut, like I promised.",
+      "options": [
+        {
+          "id": "dvx_mxhit_cut",
+          "text": "Hand over my cut.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "dvx_mxhit_best",
+          "text": "What sells worst?",
+          "next": "dvx_ms_band"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 3540
+      }
+    },
+    "dvx_ms_band": {
+      "text": "The nerd wants me to stock his band's tape. The Fifth Spell. I listened once. My ears filed a complaint with the paladins.",
+      "options": [
+        {
+          "id": "dvx_msb_stock",
+          "text": "Stock it anyway.",
+          "next": "dvx_ms_band_yes"
+        },
+        {
+          "id": "dvx_msb_burn",
+          "text": "Burn it.",
+          "next": "dvx_ms_band_no"
+        },
+        {
+          "id": "dvx_msb_joined",
+          "text": "I joined his band.",
+          "next": "dvx_ms_band_traitor",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "magicschool_q_band_joined"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 4040
+      }
+    },
+    "dvx_ms_band_yes": {
+      "text": "Fine. Bottom shelf. Behind the garlic bread. If anybody buys it, I'll admit he's a musician. Nobody will.",
+      "options": [
+        {
+          "id": "dvx_msby_ok",
+          "text": "Generous of you.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_band_stocked"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1040
+      }
+    },
+    "dvx_ms_band_no": {
+      "text": "Ha! Into the demon oven. Gary heard it from the cellar and calmed right down. Turns out it's a lullaby for demons.",
+      "options": [
+        {
+          "id": "dvx_msbn_ok",
+          "text": "Poor nerd.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1290
+      }
+    },
+    "dvx_ms_band_traitor": {
+      "text": "You joined the NERD'S BAND? ...What do you play? ...Triangle? Okay. That's metal, actually. Respect.",
+      "options": [
+        {
+          "id": "dvx_msbt_ding",
+          "text": "Ding.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1540
+      }
+    },
+    "dvx_festival": {
+      "text": "Big bonfire! We toss in flower crowns. Earth, ice, arcane, fire, light. Fifty of each. Watch the other colours burn! You metal enough?",
+      "options": [
+        {
+          "id": "dvx_fe_yes",
+          "text": "I'm metal.",
+          "next": "dvx_festival_yes"
+        },
+        {
+          "id": "dvx_fe_wear",
+          "text": "What do YOU wear?",
+          "next": "dvx_crown"
+        },
+        {
+          "id": "dvx_fe_no",
+          "text": "Burning gods? No.",
+          "next": "dvx_festival_no"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "dvx_festival_yes": {
+      "text": "METAL! Bring every crown you can carry. Here, fire petals to get it going. Don't tell the fire dragon.",
+      "options": [
+        {
+          "id": "dvx_fey_petals",
+          "text": "Rock on.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-firePetal",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "dvx_fey_back",
+          "text": "Back to it.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_festival_taken"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "dvx_festival_no": {
+      "text": "Aww, you're no fun. It's not burning gods. It's burning their merch. Gods don't care about merch. Probably.",
+      "options": [
+        {
+          "id": "dvx_fen_wear",
+          "text": "What will you wear?",
+          "next": "dvx_crown"
+        },
+        {
+          "id": "dvx_fen_back",
+          "text": "Anyway.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "dvx_crown": {
+      "text": "Me? A black flower crown. Something that matches my dark aura vibe. Everybody shows up in pink. I show up in grief.",
+      "options": [
+        {
+          "id": "dvx_cr_yes",
+          "text": "I'll get you one.",
+          "next": "dvx_crown_yes"
+        },
+        {
+          "id": "dvx_cr_beige",
+          "text": "Your aura is beige.",
+          "next": "dvx_crown_beige"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "dvx_crown_yes": {
+      "text": "You're a real one, Jim. Black petals only. If a petal's even a bit purple, the devil laughs at me. She has a big laugh.",
+      "options": [
+        {
+          "id": "dvx_cry_ok",
+          "text": "Black only. Got it.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_crown_taken"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "dvx_crown_beige": {
+      "text": "BEIGE?! Take that back. My aura is the colour of a bat's insides. ...Okay, it's a little beige. Don't tell anyone.",
+      "options": [
+        {
+          "id": "dvx_crb_fix",
+          "text": "I'll fix it. Crown.",
+          "next": "dvx_crown_yes"
+        },
+        {
+          "id": "dvx_crb_back",
+          "text": "Your secret's safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "dvx_burnbook": {
+      "text": "Found a paladin book. Pure propaganda. 'Be nice. Pay taxes.' It won't burn, Jim. I need a TON of fuel. And a lava eel.",
+      "options": [
+        {
+          "id": "dvx_bb_take",
+          "text": "I'll bring fuel.",
+          "next": "dvx_burnbook_take"
+        },
+        {
+          "id": "dvx_bb_read",
+          "text": "What's it say?",
+          "next": "dvx_burnbook_read"
+        },
+        {
+          "id": "dvx_bb_no",
+          "text": "Book burning? Yikes.",
+          "next": "dvx_burnbook_no"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "dvx_burnbook_take": {
+      "text": "Ninety-nine spruce. Ninety-nine fire petals. Twice. One lava eel, for spite. We'll roast it till it's a pamphlet.",
+      "options": [
+        {
+          "id": "dvx_bbt_ok",
+          "text": "Spite eel. Got it.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_burnbook_taken"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 3790
+      }
+    },
+    "dvx_burnbook_read": {
+      "text": "Chapter one: 'Darkvale is a phase.' Chapter two: 'Have you tried going outside?' Chapter three is the Grand Paladin, winking.",
+      "options": [
+        {
+          "id": "dvx_bbr_burn",
+          "text": "Burn it. Now.",
+          "next": "dvx_burnbook_take"
+        },
+        {
+          "id": "dvx_bbr_back",
+          "text": "Rude book.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 4040
+      }
+    },
+    "dvx_burnbook_no": {
+      "text": "It's not a book, it's a pamphlet with ambition. Fine. I'll use it as a doorstop. For the cellar. Gary can read it.",
+      "options": [
+        {
+          "id": "dvx_bbn_ok",
+          "text": "Good for Gary.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 4290
+      }
+    },
+    "dvx_arson": {
+      "text": "Something's breathing down there and it ain't Gary. I'm not finding out. I'm burning the house down. Help a Jimmy do an arson?",
+      "options": [
+        {
+          "id": "dvx_ar_check",
+          "text": "Did you check first?",
+          "next": "dvx_arson_check"
+        },
+        {
+          "id": "dvx_ar_yes",
+          "text": "I'll bring torches.",
+          "next": "dvx_arson_yes"
+        },
+        {
+          "id": "dvx_ar_crime",
+          "text": "That's a crime, Jim.",
+          "next": "dvx_arson_crime"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "dvx_arson_check": {
+      "text": "Check? CHECK? That's how they get you. You check, it's a lich. You burn, it's a memory. I wanted to redecorate anyway.",
+      "options": [
+        {
+          "id": "dvx_arc_lich",
+          "text": "Wait, a lich?",
+          "next": "dvx_tomb"
+        },
+        {
+          "id": "dvx_arc_fine",
+          "text": "Fine. Torches.",
+          "next": "dvx_arson_yes"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "dvx_arson_yes": {
+      "text": "Ninety-nine torches, ninety-nine oil, two molotovs. Don't worry, I'll move Gary first. Gary's fireproof. Gary's everything-proof.",
+      "options": [
+        {
+          "id": "dvx_ary_ok",
+          "text": "Bring marshmallows.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_arson_taken"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "dvx_arson_crime": {
+      "text": "In Darkvale it's called urban renewal. Ask anyone. The crater was urban renewal. ...Okay, bad example.",
+      "options": [
+        {
+          "id": "dvx_arcr_yes",
+          "text": "Fine, I'll help.",
+          "next": "dvx_arson_yes"
+        },
+        {
+          "id": "dvx_arcr_no",
+          "text": "Count me out.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "dvx_tomb": {
+      "text": "Tomb in my basement, lich inside. Wanna help me open it? It'll go fine. We just need crowbars and grease. Butter counts.",
+      "options": [
+        {
+          "id": "dvx_tb_open",
+          "text": "Let's open it!",
+          "next": "dvx_tomb_open"
+        },
+        {
+          "id": "dvx_tb_wrong",
+          "text": "What could go wrong?",
+          "next": "dvx_tomb_wrong"
+        },
+        {
+          "id": "dvx_tb_shut",
+          "text": "Leave it shut.",
+          "next": "dvx_tomb_shut"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2290
+      }
+    },
+    "dvx_tomb_wrong": {
+      "text": "Nothing! Liches love visitors. Probably. Never met one. That's why I'm excited. Also why my will's on the fridge.",
+      "options": [
+        {
+          "id": "dvx_tbw_open",
+          "text": "Okay. Crowbar time.",
+          "next": "dvx_tomb_open"
+        },
+        {
+          "id": "dvx_tbw_out",
+          "text": "I'm out.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2040
+      }
+    },
+    "dvx_tomb_open": {
+      "text": "Crowbar in, butter on... CREEEAK. The lich sits up. His name's Kevin. He's been in there since before the crater. He asks what year it is.",
+      "options": [
+        {
+          "id": "dvx_tbo_truth",
+          "text": "Tell him the truth.",
+          "next": "dvx_tomb_kevin"
+        },
+        {
+          "id": "dvx_tbo_close",
+          "text": "Close it! Close it!",
+          "next": "dvx_tomb_shut"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_tomb_open"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1790
+      }
+    },
+    "dvx_tomb_kevin": {
+      "text": "Kevin cried. Then he asked about the fifth spell. Then he gave you a key and went back to sleep. Liches are just sad old men, Jim.",
+      "options": [
+        {
+          "id": "dvx_tbk_key",
+          "text": "Take Kevin's key.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skeletonkey",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dvx_tbk_night",
+          "text": "Goodnight, Kevin.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 290
+      }
+    },
+    "dvx_tomb_shut": {
+      "text": "Smart. I'll put a rug over it. A nice rug. Kevin deserves a nice rug. ...I named him already. Don't judge me.",
+      "options": [
+        {
+          "id": "dvx_tbs_ok",
+          "text": "Nice rug, Kevin.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2290
+      }
+    },
+    "dvx_fog": {
+      "text": "Fog rolled in, and poof! My wallet, my favourite orb, my pet rat. The orb's a Brickton Dynamics. The rat's a Jimmy. Both priceless.",
+      "options": [
+        {
+          "id": "dvx_fg_look",
+          "text": "I'll look around.",
+          "next": "dvx_fog_look"
+        },
+        {
+          "id": "dvx_fg_wallet",
+          "text": "What's in the wallet?",
+          "next": "dvx_fog_wallet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2540
+      }
+    },
+    "dvx_fog_wallet": {
+      "text": "A paystub, forty-four gold, a pile of silver, eleven pennies. And a picture of Gary. At the beach. He hated the beach.",
+      "options": [
+        {
+          "id": "dvx_fgw_find",
+          "text": "I'll find it.",
+          "next": "dvx_fog_look"
+        },
+        {
+          "id": "dvx_fgw_back",
+          "text": "Cute. Anyway.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2790
+      }
+    },
+    "dvx_fog_look": {
+      "text": "It's somewhere in the city, Jim. That narrows it down to the city. If you find the rat first, he answers to Jimmy. Or cheese.",
+      "options": [
+        {
+          "id": "dvx_fgl_adv",
+          "text": "Any advance?",
+          "next": "dvx_fog_pay",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "dvx_fgl_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_fog_taken"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2540
+      }
+    },
+    "dvx_fog_pay": {
+      "text": "Here, crafting notes. Very valuable. Half of them say 'find my rat'. The other half say 'please'.",
+      "options": [
+        {
+          "id": "dvx_fgp_ok",
+          "text": "I'll find him.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 540
+      }
+    },
+    "dvx_bait": {
+      "text": "We're going monster hunting and need bait. A person. Paladins frown on that. So we build a FAKE Jimmy. Meat, blood, bones, leather.",
+      "options": [
+        {
+          "id": "dvx_ba_build",
+          "text": "I'll build a fake Jim.",
+          "next": "dvx_bait_build"
+        },
+        {
+          "id": "dvx_ba_you",
+          "text": "Why not use you?",
+          "next": "dvx_bait_you"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2790
+      }
+    },
+    "dvx_bait_build": {
+      "text": "Meat for the body, bones for the frame, leather for the jacket, blood for the personality. Most convincing Jimmy yet.",
+      "options": [
+        {
+          "id": "dvx_bab_ok",
+          "text": "He'll be perfect.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_bait_taken"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 3040
+      }
+    },
+    "dvx_bait_you": {
+      "text": "Me? I'm too stringy. Monsters want a juicy Jimmy. Brickton Jimmy, maybe. All those bricks make him crunchy.",
+      "options": [
+        {
+          "id": "dvx_bay_build",
+          "text": "Fake Jim it is.",
+          "next": "dvx_bait_build"
+        },
+        {
+          "id": "dvx_bay_back",
+          "text": "Poor Brickton.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 3290
+      }
+    },
+    "dvx_souls": {
+      "text": "I wanna help the devil collect souls. But the Grand Paladin keeps resurrecting folks! Souls bounce back like rubber. So: experiment.",
+      "options": [
+        {
+          "id": "dvx_so_sci",
+          "text": "What experiment?",
+          "next": "dvx_souls_sci"
+        },
+        {
+          "id": "dvx_so_no",
+          "text": "Stealing souls? No.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "dvx_souls_sci": {
+      "text": "Dead rat in the circle. Soulstone on top. Magic words. Rat comes back as a slightly worse rat. That's rodent science, Jim.",
+      "options": [
+        {
+          "id": "dvx_sos_help",
+          "text": "I'll get stones.",
+          "next": "greet"
+        },
+        {
+          "id": "dvx_sos_gems",
+          "text": "Any other magic?",
+          "next": "dvx_bloodgem"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_souls_taken"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "dvx_bloodgem": {
+      "text": "Blood gems! Red gem, little blood, little chanting. Then I can do advanced blood magic. Like opening jars. I can never open jars.",
+      "options": [
+        {
+          "id": "dvx_bg_yes",
+          "text": "I'll find red gems.",
+          "next": "dvx_bloodgem_yes"
+        },
+        {
+          "id": "dvx_bg_jar",
+          "text": "Blood magic for jars?",
+          "next": "dvx_bloodgem_jar"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "dvx_bloodgem_yes": {
+      "text": "Five red gems, five blood each. Bring those and I'll open every jar in Darkvale. Pickles for everybody.",
+      "options": [
+        {
+          "id": "dvx_bgy_ok",
+          "text": "Pickles for all.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_gems_taken"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 540
+      }
+    },
+    "dvx_bloodgem_jar": {
+      "text": "It's a stubborn jar, Jim. Pickles. Stuck since before the crater. The pickles have evolved. They whisper.",
+      "options": [
+        {
+          "id": "dvx_bgj_yes",
+          "text": "Gems it is.",
+          "next": "dvx_bloodgem_yes"
+        },
+        {
+          "id": "dvx_bgj_back",
+          "text": "Leave the pickles.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 790
+      }
+    },
+    "dvx_sacrifice": {
+      "text": "It's a play! Legally. I just need a volunteer sacrifice. For realism. Plus three bear traps. Also for realism.",
+      "options": [
+        {
+          "id": "dvx_sa_vol",
+          "text": "I volunteer!",
+          "next": "dvx_sac_volunteer"
+        },
+        {
+          "id": "dvx_sa_play",
+          "text": "What's the play?",
+          "next": "dvx_sac_play"
+        },
+        {
+          "id": "dvx_sa_traps",
+          "text": "Bear traps, Jim?",
+          "next": "dvx_sac_traps"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2040
+      }
+    },
+    "dvx_sac_play": {
+      "text": "It's called 'The Devil Gets a Snack'. Five acts. The fifth act ends things. Mostly the audience's patience.",
+      "options": [
+        {
+          "id": "dvx_sap_vol",
+          "text": "Cast me!",
+          "next": "dvx_sac_volunteer"
+        },
+        {
+          "id": "dvx_sap_back",
+          "text": "I'll pass.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1290
+      }
+    },
+    "dvx_sac_traps": {
+      "text": "Stage props! Real ones. Method acting, Jim. The devil can tell when you fake it. She's a harsh critic.",
+      "options": [
+        {
+          "id": "dvx_sat_vol",
+          "text": "Fine, I volunteer.",
+          "next": "dvx_sac_volunteer"
+        },
+        {
+          "id": "dvx_sat_back",
+          "text": "Nope.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1540
+      }
+    },
+    "dvx_sac_volunteer": {
+      "text": "A VOLUNTEER! The devil will love you. You lie on the slab and she eats... the cake on your chest. It's a cake play. Here's a prop.",
+      "options": [
+        {
+          "id": "dvx_sav_prop",
+          "text": "Take the prop.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-beartrap",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dvx_sav_leg",
+          "text": "Break a leg!",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_play_cast"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1040
+      }
+    },
+    "dvx_franchise": {
+      "text": "Everyone wants to see my dungeon! So I'm opening one in Goat Town. Electric chair, execution axe, stocks, a cage. Starter kit.",
+      "options": [
+        {
+          "id": "dvx_fr_goat",
+          "text": "Goat Town? Really?",
+          "next": "dvx_franchise_goat"
+        },
+        {
+          "id": "dvx_fr_yes",
+          "text": "I'll shop for you.",
+          "next": "dvx_franchise_yes"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "dvx_franchise_goat": {
+      "text": "Goats love dungeons. Natural climbers. And Goat Town Jimmy keeps saying he'll visit tomorrow. Now he'll have a cell waiting.",
+      "options": [
+        {
+          "id": "dvx_frg_yes",
+          "text": "I'll shop for you.",
+          "next": "dvx_franchise_yes"
+        },
+        {
+          "id": "dvx_frg_back",
+          "text": "Poor goats.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "dvx_franchise_yes": {
+      "text": "Ten balls and chains too. Dungeons need ambience. Rattling is ambience. You're a real dungeon investor, Jim.",
+      "options": [
+        {
+          "id": "dvx_fry_ok",
+          "text": "Rattle on.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_franchise_taken"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "dvx_deep": {
+      "text": "I need things that bloom in the darkest abyss. Paintings of them. To match my mood. My mood is a cave with no exit.",
+      "options": [
+        {
+          "id": "dvx_dp_yes",
+          "text": "I'll find paintings.",
+          "next": "dvx_deep_yes"
+        },
+        {
+          "id": "dvx_dp_hug",
+          "text": "Want a hug?",
+          "next": "dvx_deep_hug"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "dvx_deep_hug": {
+      "text": "...Fine. One hug. ...Okay, that was nice. Don't tell the devil. She thinks I'm tough. I am tough, Jim. Just tough sad.",
+      "options": [
+        {
+          "id": "dvx_dph_ok",
+          "text": "Tough sad. Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "dvx_deep_yes": {
+      "text": "Dark blooms, Jim. Big brushstrokes. Lots of black. Like my heart. And my fingernails. I painted them myself.",
+      "options": [
+        {
+          "id": "dvx_dpy_ok",
+          "text": "Very goth.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_deep_taken"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
+      }
+    },
+    "dvx_paint": {
+      "text": "Paintings? I want scary ones. To scare the nerd. Blood, dragon bones, a three-headed dog. And rare dark magic ones for me.",
+      "options": [
+        {
+          "id": "dvx_pt_scare",
+          "text": "Scare him how?",
+          "next": "dvx_paint_scare"
+        },
+        {
+          "id": "dvx_pt_rare",
+          "text": "Rare ones?",
+          "next": "dvx_paint_rare"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "dvx_paint_scare": {
+      "text": "I hang 'em outside his window. He floats past, sees a three-headed dog, drops his wand. Instant fail. Art is powerful.",
+      "options": [
+        {
+          "id": "dvx_pts_ok",
+          "text": "Diabolical.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_paint_taken"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "dvx_paint_rare": {
+      "text": "Greetings, adventurer. I seek the rarest paintings of dark magic. ...Sorry, that's my fancy voice. Bring 'em, you get five stars.",
+      "options": [
+        {
+          "id": "dvx_ptr_ok",
+          "text": "Five stars? Deal.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "dvx_bats": {
+      "text": "Bats bite folks 'cause they're hungry. Feed 'em right and they're sweethearts. Blood, cherries, grapes, honey, bananas.",
+      "options": [
+        {
+          "id": "dvx_bt_yes",
+          "text": "I'll feed the bats.",
+          "next": "dvx_bats_yes"
+        },
+        {
+          "id": "dvx_bt_banana",
+          "text": "Bats eat bananas?",
+          "next": "dvx_bats_banana"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "dvx_bats_banana": {
+      "text": "Fruit bats, Jim. Vampire bats get the blood, fruit bats get the fruit. Everyone eats. That's Darkvale values.",
+      "options": [
+        {
+          "id": "dvx_btb_yes",
+          "text": "I'll feed them.",
+          "next": "dvx_bats_yes"
+        },
+        {
+          "id": "dvx_btb_back",
+          "text": "Wholesome.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "dvx_bats_yes": {
+      "text": "You're a hero to bats. One already likes you. It's on your head. Don't move. ...It left you something. Honey. Probably.",
+      "options": [
+        {
+          "id": "dvx_bty_honey",
+          "text": "Thanks, bat.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-honey",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "dvx_bty_off",
+          "text": "Get it off!",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_bats_taken"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "dvx_evil": {
+      "text": "Locally sourced evil, Jim. Deadscale fish from right here. Soulstones. Blood. No preservatives. Except blood. Blood's a preservative.",
+      "options": [
+        {
+          "id": "dvx_ev_yes",
+          "text": "I'll go fishing.",
+          "next": "dvx_evil_yes"
+        },
+        {
+          "id": "dvx_ev_corp",
+          "text": "Corporate evil?",
+          "next": "dvx_evil_corp"
+        }
+      ],
+      "editor": {
+        "x": 12250,
+        "y": 40
+      }
+    },
+    "dvx_evil_corp": {
+      "text": "Sold topside. 'Evil Lite.' Half the evil, all the guilt. It's a scam. Real evil is handmade.",
+      "options": [
+        {
+          "id": "dvx_evc_yes",
+          "text": "Local it is.",
+          "next": "dvx_evil_yes"
+        },
+        {
+          "id": "dvx_evc_back",
+          "text": "Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12620,
+        "y": 40
+      }
+    },
+    "dvx_evil_yes": {
+      "text": "Twenty-five deadscales. Fresh. If it isn't trying to bite you, it isn't evil enough.",
+      "options": [
+        {
+          "id": "dvx_evy_ok",
+          "text": "Biting fish. Sure.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_evil_taken"
+        }
+      ],
+      "editor": {
+        "x": 12990,
+        "y": 40
+      }
+    },
+    "dvx_innerdemon": {
+      "text": "One day I'll mutate into a terrible abomination! So I'm feeding the little guy now. Bones, wine, burgers. Raise him strong.",
+      "options": [
+        {
+          "id": "dvx_id_doc",
+          "text": "Seen a doctor?",
+          "next": "dvx_innerdemon_doc"
+        },
+        {
+          "id": "dvx_id_name",
+          "text": "Named it yet?",
+          "next": "dvx_innerdemon_name"
+        },
+        {
+          "id": "dvx_id_feed",
+          "text": "I'll bring snacks.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "darkvale_q_demon_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 13360,
+        "y": 40
+      }
+    },
+    "dvx_innerdemon_doc": {
+      "text": "The doctor ran. That's a good sign, right? Means he's strong. Gary's gonna be an uncle.",
+      "options": [
+        {
+          "id": "dvx_idd_ok",
+          "text": "Uncle Gary.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13730,
+        "y": 40
+      }
+    },
+    "dvx_innerdemon_name": {
+      "text": "Little Jimmy. What else? He kicks at night. Likes Darkvale burgers and spite. Just like his dad.",
+      "options": [
+        {
+          "id": "dvx_idn_ok",
+          "text": "Adorable. Horrifying.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 14100,
+        "y": 40
+      }
+    },
+    "dvx_praise": {
+      "text": "She doesn't get enough worship, Jim. Soulstones and sixes. Lots of sixes. Six is just five showing off, and she loves a show-off.",
+      "options": [
+        {
+          "id": "dvx_pr_six",
+          "text": "Where are sixes?",
+          "next": "dvx_praise_six"
+        },
+        {
+          "id": "dvx_pr_listen",
+          "text": "Is she listening?",
+          "next": "dvx_praise_listen"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "dvx_praise_six": {
+      "text": "Brickton numbers. The red sixes. Brickton Jimmy hoards 'em for his brick god. Swipe three. His god won't notice. It's a brick.",
+      "options": [
+        {
+          "id": "dvx_prs_ok",
+          "text": "Three red sixes.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_praise_taken"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "dvx_praise_listen": {
+      "text": "Always. Hi! Love the horns! ...She says thanks. She says you have a nice neck. Take it as a compliment. Probably.",
+      "options": [
+        {
+          "id": "dvx_prl_ok",
+          "text": "Thanks, I guess?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
       }
     }
   }

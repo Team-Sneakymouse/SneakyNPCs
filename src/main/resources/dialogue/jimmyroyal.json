@@ -128,7 +128,35 @@
       ]
     },
     {
-      "node": "greet"
+      "node": "x_check",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "royal_q_jobs"
+        },
+        {
+          "type": "chance",
+          "percent": 35
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_salad",
+        "op_tunnel",
+        "op_brick",
+        "op_sun",
+        "op_dust",
+        "op_revolt",
+        "op_deeds",
+        "op_pool",
+        "op_seven",
+        "op_bottle",
+        "op_color",
+        "op_heart",
+        "op_kraken"
+      ]
     }
   ],
   "nodes": {
@@ -290,8 +318,15 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2040
-      }
+        "y": 2290
+      },
+      "alt": [
+        "Ah, {name}. You again. Wipe your feet, these cobbles were imported. Speak.",
+        "Peasant {name}! You may approach. Not that close. That's fine. Speak.",
+        "{name}. I was just practising my wave. Royals wave from the wrist. What is it?",
+        "Ah, the commoner returns. Do you have papers today, {name}? Never mind. Speak.",
+        "Oh, {name}. My valet is on break, so you'll have to do. What do you want?"
+      ]
     },
     "news": {
       "text": "A dreadful week. My orb subscription won't cancel, my pickaxe broke, and my wine party is short on cheese. You're not invited, by the way.",
@@ -314,8 +349,12 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3290
-      }
+        "y": 4040
+      },
+      "alt": [
+        "Dreadful week. Orb won't cancel, pickaxe broke, cheese is short. The suffering.",
+        "News? My life is a tragedy in five acts. Brickton would say five is the limit."
+      ]
     },
     "orb": {
       "text": "Brickton Dynamics. The man won't let me cancel. So I shall egg his house. Thirteen eggs, a baker's dozen. Royals don't do things by halves. If anyone asks, the thrower was the Slums Jimmy.",
@@ -347,7 +386,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 790
+        "y": 1540
       }
     },
     "pickaxe": {
@@ -366,7 +405,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1040
+        "y": 1790
       }
     },
     "pickaxe_pay": {
@@ -380,7 +419,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 290
+        "y": 540
       }
     },
     "news2": {
@@ -404,7 +443,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 2040
       }
     },
     "salad": {
@@ -420,11 +459,16 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "text": "Got any errands?",
+          "next": "x_jobs",
+          "id": "royalx_salad_got_any_errands"
         }
       ],
       "editor": {
         "x": 1150,
-        "y": 540
+        "y": 790
       }
     },
     "replyall": {
@@ -434,11 +478,16 @@
           "id": "royal_replyall_glad_it_helped_someone",
           "text": "Glad it helped someone.",
           "next": "greet"
+        },
+        {
+          "text": "Got any errands?",
+          "next": "x_jobs",
+          "id": "royalx_replyall_got_any_errands"
         }
       ],
       "editor": {
         "x": 1150,
-        "y": 790
+        "y": 1040
       }
     },
     "news3": {
@@ -457,7 +506,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1040
+        "y": 1290
       }
     },
     "nugget": {
@@ -494,7 +543,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 40
+        "y": 290
       }
     },
     "wingman": {
@@ -504,11 +553,16 @@
           "id": "royal_wingman_hallelujah",
           "text": "Hallelujah.",
           "next": "greet"
+        },
+        {
+          "text": "Got any errands?",
+          "next": "x_jobs",
+          "id": "royalx_wingman_got_any_errands"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 290
+        "y": 540
       }
     },
     "jimmies": {
@@ -532,8 +586,12 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3540
-      }
+        "y": 4290
+      },
+      "alt": [
+        "The imposters? The brick oaf, the muk urchin, or the district rabble. Choose.",
+        "Ah, the knockoffs. A sad subject. Which counterfeit shall we discuss?"
+      ]
     },
     "brick": {
       "text": "He walks into people on purpose and shouts 'I'm walking here!' Sir, we are ALL walking here. Some of us with dignity and a cane.",
@@ -551,7 +609,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1540
+        "y": 2290
       }
     },
     "slums": {
@@ -581,7 +639,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1790
+        "y": 2540
       }
     },
     "muk_defense": {
@@ -601,7 +659,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1790
+        "y": 2040
       }
     },
     "jimothy": {
@@ -638,7 +696,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1540
+        "y": 1790
       }
     },
     "decree_offer": {
@@ -674,7 +732,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1290
+        "y": 1540
       }
     },
     "decree_go": {
@@ -687,7 +745,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 540
+        "y": 790
       }
     },
     "decree_never": {
@@ -701,7 +759,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 790
+        "y": 1040
       }
     },
     "others": {
@@ -720,7 +778,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2040
+        "y": 2790
       }
     },
     "likes": {
@@ -739,7 +797,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2040
+        "y": 2290
       }
     },
     "volcano": {
@@ -760,11 +818,16 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "text": "Any errands for me?",
+          "next": "x_jobs",
+          "id": "royalx_volcano_any_errands_for_me"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 1040
+        "y": 1290
       }
     },
     "horsewars": {
@@ -789,7 +852,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 2540
       }
     },
     "paintings": {
@@ -822,7 +885,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1290
+        "y": 1540
       }
     },
     "horse_secret": {
@@ -848,7 +911,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 40
+        "y": 790
       }
     },
     "stache_eye": {
@@ -1366,6 +1429,1659 @@
       "editor": {
         "x": 410,
         "y": 3040
+      }
+    },
+    "x_jobs": {
+      "text": "Work? For me? How flattering. I have errands of state, errands of taste, and errands of the heart.",
+      "options": [
+        {
+          "text": "Errands of state.",
+          "next": "x_jobs2",
+          "id": "royalx_jobs_errands_of_state"
+        },
+        {
+          "text": "Errands of taste.",
+          "next": "x_jobs3",
+          "id": "royalx_jobs_errands_of_taste"
+        },
+        {
+          "text": "Of the heart?",
+          "next": "x_jobs4",
+          "id": "royalx_jobs_of_the_heart"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "x_jobs2": {
+      "text": "State matters. My orb is the wrong model, my wallet is lost, and I'm rallying the district. Synergy.",
+      "options": [
+        {
+          "text": "Your orb?",
+          "next": "q_orb",
+          "id": "royalx_jobs2_your_orb"
+        },
+        {
+          "text": "Your wallet?",
+          "next": "q_wallet",
+          "id": "royalx_jobs2_your_wallet"
+        },
+        {
+          "text": "A rally?",
+          "next": "q_rally",
+          "id": "royalx_jobs2_a_rally"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "x_jobs3": {
+      "text": "Taste. A fancy steak, a grander mustache, and paintings so expensive the peasants weep.",
+      "options": [
+        {
+          "text": "A fancy steak?",
+          "next": "q_steak",
+          "id": "royalx_jobs3_a_fancy_steak"
+        },
+        {
+          "text": "A new mustache?",
+          "next": "q_stache",
+          "id": "royalx_jobs3_a_new_mustache"
+        },
+        {
+          "text": "Expensive paintings?",
+          "next": "q_rich",
+          "id": "royalx_jobs3_expensive_paintings"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "x_jobs4": {
+      "text": "The heart. I wish to adopt a kraken, and someone ghosted me over a fish. A Royal has feelings, peasant.",
+      "options": [
+        {
+          "text": "A kraken?!",
+          "next": "q_kraken",
+          "id": "royalx_jobs4_a_kraken"
+        },
+        {
+          "text": "Ghosted?",
+          "next": "q_ghost",
+          "id": "royalx_jobs4_ghosted"
+        },
+        {
+          "text": "Anything else?",
+          "next": "q_coin",
+          "id": "royalx_jobs4_anything_else"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "q_orb": {
+      "text": "I need a Brickton Dynamics Orb. The 67 model, attuned to old Brickton. The last one was the wrong one. I demand a refund.",
+      "options": [
+        {
+          "text": "I'll find a 67.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_orb_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_orb_taken"
+            }
+          ],
+          "id": "royalx_q_orb_i_ll_find_a_67"
+        },
+        {
+          "text": "Why old Brickton?",
+          "next": "q_orb_why",
+          "id": "royalx_q_orb_why_old_brickton"
+        },
+        {
+          "text": "You hate their orbs.",
+          "next": "orb",
+          "id": "royalx_q_orb_you_hate_their_orbs"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "q_orb_why": {
+      "text": "Old Brickton had charm. Fewer rats. Only four fives on every house. Now it's fives everywhere. Vulgar.",
+      "options": [
+        {
+          "text": "I'll find a 67.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_orb_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_orb_taken"
+            }
+          ],
+          "id": "royalx_q_orb_why_i_ll_find_a_67"
+        },
+        {
+          "text": "Tell Brickton that.",
+          "next": "brick",
+          "id": "royalx_q_orb_why_tell_brickton_that"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "q_orb_done": {
+      "text": "The 67! Look at the glow. Old Brickton, humming inside. I can almost hear a rat. ...Marvellous. Here, peasant.",
+      "options": [
+        {
+          "text": "A pleasure.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_orb_done"
+            }
+          ],
+          "id": "royalx_q_orb_done_a_pleasure"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "q_wallet": {
+      "text": "Lost my wallet! All my important papers! Without them I'm just... a man. A man named Jimmy. HORROR.",
+      "options": [
+        {
+          "text": "Where did you lose it?",
+          "next": "q_wallet_dmz",
+          "id": "royalx_q_wallet_where_did_you_lose_it"
+        },
+        {
+          "text": "Brickton lost his too.",
+          "next": "q_wallet_brick",
+          "id": "royalx_q_wallet_brickton_lost_his_too"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "q_wallet_dmz": {
+      "text": "The DMZ, I suspect. Fetch my papers: paystub, playing card, necromancy scroll. Don't ask about the scroll.",
+      "options": [
+        {
+          "text": "I'll fetch them.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_wallet_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_wallet_taken"
+            }
+          ],
+          "id": "royalx_q_wallet_dmz_i_ll_fetch_them"
+        },
+        {
+          "text": "The necromancy scroll?",
+          "next": "q_wallet_scroll",
+          "id": "royalx_q_wallet_dmz_the_necromancy_scroll"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "q_wallet_scroll": {
+      "text": "I SAID don't ask. ...It's for my grandfather. Hero of the Horse Wars. I'd like a word with him.",
+      "options": [
+        {
+          "text": "The Horse Wars?",
+          "next": "horsewars",
+          "id": "royalx_q_wallet_scroll_the_horse_wars"
+        },
+        {
+          "text": "I'll fetch your papers.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_wallet_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_wallet_taken"
+            }
+          ],
+          "id": "royalx_q_wallet_scroll_i_ll_fetch_your_papers"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "q_wallet_brick": {
+      "text": "The oaf lost his too? Ha! Someone's running a wallet ring. Probably the urchin. He's got pockets like a sinkhole.",
+      "options": [
+        {
+          "text": "I'll find yours.",
+          "next": "q_wallet_dmz",
+          "id": "royalx_q_wallet_brick_i_ll_find_yours"
+        },
+        {
+          "text": "Talk about the urchin.",
+          "next": "slums",
+          "id": "royalx_q_wallet_brick_talk_about_the_urchin"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "q_rally": {
+      "text": "We need SYNERGY, peasant! I'm hosting a rally. I need a tune to pump the crowd before my speech.",
+      "options": [
+        {
+          "text": "What's the speech?",
+          "next": "q_rally_speech",
+          "id": "royalx_q_rally_what_s_the_speech"
+        },
+        {
+          "text": "I know a tune.",
+          "next": "q_rally_tune",
+          "id": "royalx_q_rally_i_know_a_tune"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "q_rally_speech": {
+      "text": "'Jimmies of Royal. You are the real Jimmies. All others are knockoffs.' Then I bow. Then applause.",
+      "options": [
+        {
+          "text": "Moving.",
+          "next": "q_rally_tune",
+          "id": "royalx_q_rally_speech_moving"
+        },
+        {
+          "text": "That's the whole speech?",
+          "next": "q_rally_tune",
+          "id": "royalx_q_rally_speech_that_s_the_whole_speec"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "q_rally_tune": {
+      "text": "YMCA. The arms, peasant. Everyone does the arms. Bring me that tape and Royal will move as one.",
+      "options": [
+        {
+          "text": "I'll find the tape.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_rally_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_rally_taken"
+            }
+          ],
+          "id": "royalx_q_rally_tune_i_ll_find_the_tape"
+        },
+        {
+          "text": "Not my scene.",
+          "next": "greet",
+          "id": "royalx_q_rally_tune_not_my_scene"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "q_steak": {
+      "text": "No Jimmy here has eaten a FINE meal. Muk pie, soggy bread. I shall cook a steak. Wine, butter, meat, truffles.",
+      "options": [
+        {
+          "text": "I'll gather it all.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_steak_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_steak_taken"
+            }
+          ],
+          "id": "royalx_q_steak_i_ll_gather_it_all"
+        },
+        {
+          "text": "You can't cook.",
+          "next": "q_steak_cook",
+          "id": "royalx_q_steak_you_can_t_cook"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "q_steak_cook": {
+      "text": "...The nugget incident was a learning experience. This time I have a cookbook. With PICTURES.",
+      "options": [
+        {
+          "text": "I'll gather it all.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_steak_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_steak_taken"
+            }
+          ],
+          "id": "royalx_q_steak_cook_i_ll_gather_it_all"
+        },
+        {
+          "text": "The nugget?",
+          "next": "nugget",
+          "id": "royalx_q_steak_cook_the_nugget"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "q_steak_done": {
+      "text": "Truffles, butter, wine, meat! I seared it. It's black. Is it meant to be black? ...Delicious. You did well.",
+      "options": [
+        {
+          "text": "Bon appetit.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_steak_done"
+            }
+          ],
+          "id": "royalx_q_steak_done_bon_appetit"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "q_stache": {
+      "text": "My mustache isn't up to snuff for a Royal. I need a NEW one. Glue and straw. A grand, sweeping one.",
+      "options": [
+        {
+          "text": "Straw? Really?",
+          "next": "q_stache_straw",
+          "id": "royalx_q_stache_straw_really"
+        },
+        {
+          "text": "I'll make one.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_stache_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_stache_taken"
+            }
+          ],
+          "id": "royalx_q_stache_i_ll_make_one"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "q_stache_straw": {
+      "text": "Straw is rustic chic, peasant. Everyone in Southshire wears it. On their faces. Probably.",
+      "options": [
+        {
+          "text": "I'll make one.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_stache_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_stache_taken"
+            }
+          ],
+          "id": "royalx_q_stache_straw_i_ll_make_one"
+        },
+        {
+          "text": "Slums wants one too.",
+          "next": "q_stache_slums",
+          "id": "royalx_q_stache_straw_slums_wants_one_too"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "q_stache_slums": {
+      "text": "The urchin wants MY look? Of course he does. Imitation is flattery. Disgusting, smelly flattery.",
+      "options": [
+        {
+          "text": "I'll make you one.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_stache_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_stache_taken"
+            }
+          ],
+          "id": "royalx_q_stache_slums_i_ll_make_you_one"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "royalx_q_stache_slums_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "q_stache_done": {
+      "text": "Glue... straw... and... MAGNIFICENT. A Royal lip, restored. I look like my portrait. The lost one. Take this.",
+      "options": [
+        {
+          "text": "Very dashing.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_stache_done"
+            }
+          ],
+          "id": "royalx_q_stache_done_very_dashing"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "q_rich": {
+      "text": "One must maintain appearances. Bring me five of the most expensive paintings in Royal. Do it right away.",
+      "options": [
+        {
+          "text": "Right away.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_rich_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_rich_taken"
+            }
+          ],
+          "id": "royalx_q_rich_right_away"
+        },
+        {
+          "text": "For a shrine?",
+          "next": "q_rich_shrine",
+          "id": "royalx_q_rich_for_a_shrine"
+        },
+        {
+          "text": "Why five?",
+          "next": "q_rich_five",
+          "id": "royalx_q_rich_why_five"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "q_rich_shrine": {
+      "text": "A shrine to the six Dragon Aspects, yes. Next to the paintings that say 'money'. Piety AND wealth.",
+      "options": [
+        {
+          "text": "I'll find paintings.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_rich_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_rich_taken"
+            }
+          ],
+          "id": "royalx_q_rich_shrine_i_ll_find_paintings"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "royalx_q_rich_shrine_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "q_rich_five": {
+      "text": "Six looked showy. Brickton insists more than five is a waste. The oaf is wrong about everything else.",
+      "options": [
+        {
+          "text": "Five it is.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_rich_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_rich_taken"
+            }
+          ],
+          "id": "royalx_q_rich_five_five_it_is"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2040
+      }
+    },
+    "q_kraken": {
+      "text": "I shall adopt a baby kraken and raise it to adulthood. Then take revenge on the pirates who sank my family's fleet.",
+      "options": [
+        {
+          "text": "Revenge?",
+          "next": "q_kraken2",
+          "id": "royalx_q_kraken_revenge"
+        },
+        {
+          "text": "What do krakens eat?",
+          "next": "q_kraken_eat",
+          "id": "royalx_q_kraken_what_do_krakens_eat"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "q_kraken2": {
+      "text": "My great-uncle's yacht. Pirates. Now I want a kraken. Is that so much to ask? Fetch me a baby, peasant.",
+      "options": [
+        {
+          "text": "I'll fish one up.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_kraken_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_kraken_taken"
+            }
+          ],
+          "id": "royalx_q_kraken2_i_ll_fish_one_up"
+        },
+        {
+          "text": "This seems unwise.",
+          "next": "greet",
+          "id": "royalx_q_kraken2_this_seems_unwise"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2290
+      }
+    },
+    "q_kraken_eat": {
+      "text": "Bananas, cherries, meat. Muk pie, oddly. The only creature that likes it. Besides the urchin.",
+      "options": [
+        {
+          "text": "I'll fish one up.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_kraken_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_kraken_taken"
+            }
+          ],
+          "id": "royalx_q_kraken_eat_i_ll_fish_one_up"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "royalx_q_kraken_eat_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2540
+      }
+    },
+    "q_ghost": {
+      "text": "I was to meet a fishmonger here to buy a catfish. A big one. He ghosted me, peasant. Me! You fish, perchance?",
+      "options": [
+        {
+          "text": "I'll catch one.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_ghost_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_ghost_taken"
+            }
+          ],
+          "id": "royalx_q_ghost_i_ll_catch_one"
+        },
+        {
+          "text": "Maybe he got lost.",
+          "next": "q_ghost2",
+          "id": "royalx_q_ghost_maybe_he_got_lost"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "q_ghost2": {
+      "text": "Lost? In ROYAL? The streets are labelled in gold leaf. No. He saw my face and fled. It happens to the beautiful.",
+      "options": [
+        {
+          "text": "I'll catch one.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_ghost_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_ghost_taken"
+            }
+          ],
+          "id": "royalx_q_ghost2_i_ll_catch_one"
+        },
+        {
+          "text": "Must be hard.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "id": "royalx_q_ghost2_must_be_hard"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2790
+      }
+    },
+    "q_coin": {
+      "text": "I found a cursed coin on my walk. I'll decurse it with holy scrolls, blood and a soulstone, then bank it.",
+      "options": [
+        {
+          "text": "Blood?!",
+          "next": "q_coin2",
+          "id": "royalx_q_coin_blood"
+        },
+        {
+          "text": "I'll gather those.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_coin_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_coin_taken"
+            }
+          ],
+          "id": "royalx_q_coin_i_ll_gather_those"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "q_coin2": {
+      "text": "Holy things need blood. Everyone knows that. Don't worry, it's not mine. I have it delivered.",
+      "options": [
+        {
+          "text": "I'll gather those.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_coin_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_coin_taken"
+            }
+          ],
+          "id": "royalx_q_coin2_i_ll_gather_those"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "royalx_q_coin2_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 3040
+      }
+    },
+    "q_coin_done": {
+      "text": "Scrolls, blood, soulstone. I chanted. The coin glowed. And then... it was chocolate. All along. Have it.",
+      "options": [
+        {
+          "text": "Thanks...?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-chocolategoldencoin",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_coin_done"
+            }
+          ],
+          "id": "royalx_q_coin_done_thanks"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "q_seven": {
+      "text": "Everyone says seven is lucky. Bring me seven lucky sevens and I shall be the luckiest Jimmy in the city.",
+      "options": [
+        {
+          "text": "I'll find sevens.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_seven_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_seven_taken"
+            }
+          ],
+          "id": "royalx_q_seven_i_ll_find_sevens"
+        },
+        {
+          "text": "Brickton hates sevens.",
+          "next": "q_seven2",
+          "id": "royalx_q_seven_brickton_hates_sevens"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "q_seven2": {
+      "text": "Brickton hates anything past five. Which is why I want forty-nine. Seven sevens. Just to watch him twitch.",
+      "options": [
+        {
+          "text": "Petty. I'm in.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "royal_q_seven_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "royal_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_seven_taken"
+            }
+          ],
+          "id": "royalx_q_seven2_petty_i_m_in"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "royalx_q_seven2_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "q_seven_done": {
+      "text": "Seven sevens! I feel luckier already. I just found a coin. No, it's a button. Still! Take your winnings.",
+      "options": [
+        {
+          "text": "Feeling lucky.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_seven_done"
+            }
+          ],
+          "id": "royalx_q_seven_done_feeling_lucky"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "x_check": {
+      "text": "Ah, {name}. Report, peasant. My errands. Are they done, or merely a week away?",
+      "alt": [
+        "{name}! Have my errands been run? Do not dawdle with the answer.",
+        "Report, {name}. The Royal ledger awaits updates on my errands."
+      ],
+      "options": [
+        {
+          "text": "Your 67 orb.",
+          "next": "q_orb_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "royal_q_orb_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "royal_q_orb_done"
+            }
+          ],
+          "id": "royalx_check_your_67_orb"
+        },
+        {
+          "text": "Your steak supplies.",
+          "next": "q_steak_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "royal_q_steak_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "royal_q_steak_done"
+            }
+          ],
+          "id": "royalx_check_your_steak_supplies"
+        },
+        {
+          "text": "Other errands...",
+          "next": "x_check2",
+          "id": "royalx_check_other_errands"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "x_check2": {
+      "text": "Continue.",
+      "options": [
+        {
+          "text": "Your new mustache.",
+          "next": "q_stache_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "royal_q_stache_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "royal_q_stache_done"
+            }
+          ],
+          "id": "royalx_check2_your_new_mustache"
+        },
+        {
+          "text": "Your cursed coin stuff.",
+          "next": "q_coin_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "royal_q_coin_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "royal_q_coin_done"
+            }
+          ],
+          "id": "royalx_check2_your_cursed_coin_stuff"
+        },
+        {
+          "text": "More...",
+          "next": "x_check3",
+          "id": "royalx_check2_more"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "x_check3": {
+      "text": "Go on. I've nowhere to be. That's a lie, I'm very busy.",
+      "options": [
+        {
+          "text": "Your seven sevens.",
+          "next": "q_seven_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "royal_q_seven_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "royal_q_seven_done"
+            }
+          ],
+          "id": "royalx_check3_your_seven_sevens"
+        },
+        {
+          "text": "Still working.",
+          "next": "greet",
+          "id": "royalx_check3_still_working"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "op_salad": {
+      "text": "Peasant. Someone left a LETTUCE on my doorstep. Two, actually. Just sitting there. Being green AT me.",
+      "options": [
+        {
+          "text": "Who would do that?",
+          "next": "op_salad2",
+          "id": "royalx_op_salad_who_would_do_that"
+        },
+        {
+          "text": "It's just lettuce.",
+          "next": "salad",
+          "id": "royalx_op_salad_it_s_just_lettuce"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_salad2": {
+      "text": "The oaf and the urchin. Working TOGETHER. Against me. It's the first time they've agreed on anything.",
+      "options": [
+        {
+          "text": "Want revenge?",
+          "next": "decree_offer",
+          "id": "royalx_op_salad2_want_revenge"
+        },
+        {
+          "text": "Kinda sweet, really.",
+          "next": "greet",
+          "id": "royalx_op_salad2_kinda_sweet_really"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_tunnel": {
+      "text": "My vault guard heard scratching under the bank. Rats, he says. Rats don't hum, peasant. This one hums.",
+      "options": [
+        {
+          "text": "Hums what?",
+          "next": "op_tunnel2",
+          "id": "royalx_op_tunnel_hums_what"
+        },
+        {
+          "text": "Probably rats.",
+          "next": "greet",
+          "id": "royalx_op_tunnel_probably_rats"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_tunnel2": {
+      "text": "Something about muk being life. Out of tune. If that urchin pops up in my vault, I'm having him gilded.",
+      "options": [
+        {
+          "text": "Gilded?",
+          "next": "op_tunnel3",
+          "id": "royalx_op_tunnel2_gilded"
+        },
+        {
+          "text": "Talk about Slums.",
+          "next": "slums",
+          "id": "royalx_op_tunnel2_talk_about_slums"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_tunnel3": {
+      "text": "Covered in gold leaf and put on a plinth. He'd be the nicest thing in the Slums. Generous of me, really.",
+      "options": [
+        {
+          "text": "Very generous.",
+          "next": "greet",
+          "id": "royalx_op_tunnel3_very_generous"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_brick": {
+      "text": "The brick oaf walked into my valet and shouted 'I'm walking here.' My valet was CARRYING me, peasant.",
+      "options": [
+        {
+          "text": "He carries you?",
+          "next": "op_brick2",
+          "id": "royalx_op_brick_he_carries_you"
+        },
+        {
+          "text": "Classic Brickton.",
+          "next": "brick",
+          "id": "royalx_op_brick_classic_brickton"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_brick2": {
+      "text": "Over puddles. And cobbles. And sometimes stairs. Royals don't do stairs. Unless it's a stairway to the sun.",
+      "options": [
+        {
+          "text": "Stairway to the sun?",
+          "next": "op_sun",
+          "id": "royalx_op_brick2_stairway_to_the_sun"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "royalx_op_brick2_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_sun": {
+      "text": "I saw a painting: stairs, all the way to the sun. We could climb up and say hello to the Grand Paladin.",
+      "options": [
+        {
+          "text": "That's a long climb.",
+          "next": "op_sun2",
+          "id": "royalx_op_sun_that_s_a_long_climb"
+        },
+        {
+          "text": "Got any errands?",
+          "next": "x_jobs",
+          "id": "royalx_op_sun_got_any_errands"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_sun2": {
+      "text": "My valet will carry me. You'll climb behind. Bring sunscreen. And the painting. I lost the painting.",
+      "options": [
+        {
+          "text": "Of course you did.",
+          "next": "greet",
+          "id": "royalx_op_sun2_of_course_you_did"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_dust": {
+      "text": "I'm hosting a soiree. My guests seek the wisdom of the dragons. Via dragon dust. Ninety-nine pinches.",
+      "options": [
+        {
+          "text": "Is that legal?",
+          "next": "op_dust2",
+          "id": "royalx_op_dust_is_that_legal"
+        },
+        {
+          "text": "Got errands for me?",
+          "next": "x_jobs",
+          "id": "royalx_op_dust_got_errands_for_me"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_dust2": {
+      "text": "Legal? It's ROYAL. It's not a crime when the Duke does it. That's what the Duke tells me.",
+      "options": [
+        {
+          "text": "Sure, Jimmy.",
+          "next": "greet",
+          "id": "royalx_op_dust2_sure_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "op_revolt": {
+      "text": "Hon hon hon, peasant. Do you ever think these Royals need... a lesson? With guillotines? Oui oui?",
+      "options": [
+        {
+          "text": "You ARE a Royal.",
+          "next": "op_revolt2",
+          "id": "royalx_op_revolt_you_are_a_royal"
+        },
+        {
+          "text": "Viva la revolution!",
+          "next": "op_revolt3",
+          "id": "royalx_op_revolt_viva_la_revolution"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "op_revolt2": {
+      "text": "...Hm. Yes. Good point. Forget the guillotines. I was just trying on an accent. Very fashionable.",
+      "options": [
+        {
+          "text": "Sure you were.",
+          "next": "greet",
+          "id": "royalx_op_revolt2_sure_you_were"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "op_revolt3": {
+      "text": "SHH! Not so loud! The guards! ...They're on break. Viva la, peasant. Viva la quietly.",
+      "options": [
+        {
+          "text": "Viva la quietly.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "id": "royalx_op_revolt3_viva_la_quietly"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "op_deeds": {
+      "text": "Did you know deeds once cost a TENTH of today's price? I'm buying them all. In ten years, I flip them.",
+      "options": [
+        {
+          "text": "Brickton lost his deed.",
+          "next": "op_deeds2",
+          "id": "royalx_op_deeds_brickton_lost_his_deed"
+        },
+        {
+          "text": "That's predatory.",
+          "next": "op_deeds3",
+          "id": "royalx_op_deeds_that_s_predatory"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "op_deeds2": {
+      "text": "Did he? How tragic. If it turns up, send it my way. For safekeeping. In my vault. Forever.",
+      "options": [
+        {
+          "text": "I'll warn him.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ],
+          "id": "royalx_op_deeds2_i_ll_warn_him"
+        },
+        {
+          "text": "Got errands?",
+          "next": "x_jobs",
+          "id": "royalx_op_deeds2_got_errands"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "op_deeds3": {
+      "text": "Predatory is such an ugly word. I prefer 'visionary'. With a mustache. A visionary with a mustache.",
+      "options": [
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "royalx_op_deeds3_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "op_pool": {
+      "text": "Royal needs a pool. The biggest in the kingdom. Bigger than the urchin's bathtub. He has a bathtub, I assume.",
+      "options": [
+        {
+          "text": "Brickton wants one too.",
+          "next": "op_pool2",
+          "id": "royalx_op_pool_brickton_wants_one_too"
+        },
+        {
+          "text": "Got errands?",
+          "next": "x_jobs",
+          "id": "royalx_op_pool_got_errands"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "op_pool2": {
+      "text": "The oaf? He'll build it out of bricks. A brick pool. No water, just bricks. I've seen his work.",
+      "options": [
+        {
+          "text": "Talk about Brickton.",
+          "next": "brick",
+          "id": "royalx_op_pool2_talk_about_brickton"
+        },
+        {
+          "text": "Ha.",
+          "next": "greet",
+          "id": "royalx_op_pool2_ha"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "op_seven": {
+      "text": "Peasant! Is seven lucky? Everyone says seven is lucky. I need luck. My portfolio is a week away from ruin.",
+      "options": [
+        {
+          "text": "I can find sevens.",
+          "next": "q_seven",
+          "id": "royalx_op_seven_i_can_find_sevens"
+        },
+        {
+          "text": "Always a week away.",
+          "next": "pickaxe_pay",
+          "id": "royalx_op_seven_always_a_week_away"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "op_bottle": {
+      "text": "I intend to catch lightning in a bottle. Many bottles, in case the lightning is large. Ninety-nine at least.",
+      "options": [
+        {
+          "text": "That's a metaphor.",
+          "next": "op_bottle2",
+          "id": "royalx_op_bottle_that_s_a_metaphor"
+        },
+        {
+          "text": "Got errands?",
+          "next": "x_jobs",
+          "id": "royalx_op_bottle_got_errands"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "op_bottle2": {
+      "text": "A metaphor? Then I shall catch a METAPHOR in a bottle. Even rarer. Even more valuable.",
+      "options": [
+        {
+          "text": "Good luck, Jimmy.",
+          "next": "greet",
+          "id": "royalx_op_bottle2_good_luck_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
+      }
+    },
+    "op_color": {
+      "text": "A science lady told me there are colours we can't SEE. I shall mix spray paint until I invent one. Royal Purple Two.",
+      "options": [
+        {
+          "text": "Isn't purple a colour?",
+          "next": "op_color2",
+          "id": "royalx_op_color_isn_t_purple_a_colour"
+        },
+        {
+          "text": "Got errands?",
+          "next": "x_jobs",
+          "id": "royalx_op_color_got_errands"
+        }
+      ],
+      "editor": {
+        "x": 12250,
+        "y": 40
+      }
+    },
+    "op_color2": {
+      "text": "Purple is for commoners now. The Grove Jimmy wears it. I need a colour so exclusive nobody can see it.",
+      "options": [
+        {
+          "text": "Very exclusive.",
+          "next": "greet",
+          "id": "royalx_op_color2_very_exclusive"
+        }
+      ],
+      "editor": {
+        "x": 12620,
+        "y": 40
+      }
+    },
+    "op_heart": {
+      "text": "Peasant. Have you ever been... ghosted? Waited by the fountain, alone, holding a single nugget?",
+      "options": [
+        {
+          "text": "Who ghosted you?",
+          "next": "q_ghost",
+          "id": "royalx_op_heart_who_ghosted_you"
+        },
+        {
+          "text": "The nugget dinner?",
+          "next": "nugget",
+          "id": "royalx_op_heart_the_nugget_dinner"
+        }
+      ],
+      "editor": {
+        "x": 12990,
+        "y": 40
+      }
+    },
+    "op_kraken": {
+      "text": "I've decided to adopt. A kraken. Don't make that face. It's very fashionable in Moon Bay.",
+      "options": [
+        {
+          "text": "Tell me more.",
+          "next": "q_kraken",
+          "id": "royalx_op_kraken_tell_me_more"
+        },
+        {
+          "text": "Absolutely not.",
+          "next": "greet",
+          "id": "royalx_op_kraken_absolutely_not"
+        }
+      ],
+      "editor": {
+        "x": 13360,
+        "y": 40
       }
     }
   }

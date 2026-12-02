@@ -73,7 +73,63 @@
       ]
     },
     {
-      "node": "gt_greet"
+      "node": "gt_lawn_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_lawn_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_lawn_done"
+        }
+      ]
+    },
+    {
+      "node": "gt_wine_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_wine_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_wine_done"
+        }
+      ]
+    },
+    {
+      "node": "gt_bill",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_debt_gt"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_bill_seen"
+        }
+      ]
+    },
+    {
+      "node": "gt_greet",
+      "also": [
+        "gt_op_lawn",
+        "gt_op_dig",
+        "gt_op_wine",
+        "gt_op_fort",
+        "gt_op_anniv",
+        "gt_op_hottub",
+        "gt_op_goatrage",
+        "gt_op_dating",
+        "gt_op_soup",
+        "gt_op_time",
+        "gt_op_kraken",
+        "gt_op_hater",
+        "gt_op_furniture",
+        "gt_op_love",
+        "gt_op_space"
+      ]
     }
   ],
   "nodes": {
@@ -198,8 +254,15 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1290
-      }
+        "y": 2040
+      },
+      "alt": [
+        "Hey Hey Hey! {name}! Good to see ya. Gerald says hi. Well, he said baa. Same thing. What's going on?",
+        "{name}! You came back! I wrote you in the census book twice by accident. What's up?",
+        "Oh, hi {name}. Mind the goat. No, the other goat. Okay, too late. What can I do for ya?",
+        "Welcome back to Goat Town! The Light gives us strength, the Light gives... ehh. Hi. What's new?",
+        "Hey Hey Hey! Five greetings for you: hi, hello, hey, howdy, yo. More than five's a waste. What's up?"
+      ]
     },
     "gt_news": {
       "text": "Oh, plenty! My goats, my taxes, my mimic, that goo-brained Sticky Jimmy. Where do I even start?",
@@ -240,8 +303,12 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2040
-      }
+        "y": 2290
+      },
+      "alt": [
+        "News? Oh boy. Goats, taxes, a mimic, and that goo-brained Sticky Jimmy. Pick one, any one.",
+        "Plenty going on, {name}! Goats doing goat stuff, Sticky doing sticky stuff. Where do I start?"
+      ]
     },
     "gt_news2": {
       "text": "Other stuff! I got a mimic problem, I got a Sticky problem, and I got the juiciest gossip in Goat Town. Carl tells me everything.",
@@ -264,7 +331,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1540
+        "y": 1290
       }
     },
     "gt_goats": {
@@ -288,7 +355,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 1790
       }
     },
     "gt_gerald": {
@@ -307,7 +374,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1540
+        "y": 1790
       }
     },
     "gt_gerald_sticky": {
@@ -332,7 +399,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 290
+        "y": 1040
       }
     },
     "gt_taxes": {
@@ -351,7 +418,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1790
+        "y": 2040
       }
     },
     "gt_taxes_help": {
@@ -382,7 +449,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 540
+        "y": 1290
       }
     },
     "gt_taxes_pay": {
@@ -401,7 +468,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 790
+        "y": 1540
       }
     },
     "gt_numbers": {
@@ -457,7 +524,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 40
+        "y": 540
       }
     },
     "gt_cherry": {
@@ -476,7 +543,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 40
+        "y": 290
       }
     },
     "gt_sticky": {
@@ -499,8 +566,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 540
+        "x": 410,
+        "y": 2040
       }
     },
     "gt_sticky_scams": {
@@ -518,8 +585,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 40
+        "x": 780,
+        "y": 790
       }
     },
     "gt_sticky_paid": {
@@ -537,8 +604,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 40
+        "x": 1150,
+        "y": 290
       }
     },
     "gt_feud_origin": {
@@ -556,8 +623,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 290
+        "x": 780,
+        "y": 1040
       }
     },
     "gt_revenge": {
@@ -654,7 +721,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 790
+        "y": 540
       }
     },
     "gt_treaty_write": {
@@ -672,7 +739,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 540
+        "y": 40
       }
     },
     "gt_glued": {
@@ -837,7 +904,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1040
+        "y": 1540
       }
     },
     "gt_milk_signed": {
@@ -856,7 +923,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 790
+        "y": 1040
       }
     },
     "gt_milk_warned": {
@@ -887,7 +954,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1040
+        "y": 1290
       }
     },
     "gt_milk_watered": {
@@ -912,7 +979,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1290
+        "y": 1540
       }
     },
     "gt_mimic": {
@@ -948,7 +1015,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2040
+        "y": 540
       }
     },
     "gt_mimic_story": {
@@ -967,7 +1034,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1290
+        "y": 290
       }
     },
     "gt_mimic_home": {
@@ -986,7 +1053,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1040
+        "y": 40
       }
     },
     "gt_mimic_deal": {
@@ -1165,8 +1232,11 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
-      }
+        "y": 790
+      },
+      "alt": [
+        "Gossip! Grove Jimmy owes the Sticky boys cheese. Brickton Jimmy yells at carts. Slums Jimmy fears ducks."
+      ]
     },
     "gt_gossip2": {
       "text": "Moonbay Jimmy is hooked on Carl's kobold gambling. Dwarven Jimmy just yells Echoes of Fate. Darkvale Jimmy has a demon in his cellar. Normal week.",
@@ -1189,7 +1259,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1540
+        "y": 540
       }
     },
     "gt_gossip3": {
@@ -1225,7 +1295,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 290
+        "y": 40
       }
     },
     "gt_carl": {
@@ -1244,7 +1314,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1790
+        "y": 790
       }
     },
     "gt_townstone": {
@@ -1263,7 +1333,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 540
+        "y": 290
       }
     },
     "gt_secret_space": {
@@ -1282,7 +1352,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 290
+        "y": 40
       }
     },
     "gt_secret_moon": {
@@ -1333,7 +1403,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2290
+        "y": 2540
       }
     },
     "gt_census_why": {
@@ -1352,7 +1422,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2040
+        "y": 2290
       }
     },
     "gt_census_hub": {
@@ -1376,7 +1446,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1790
+        "y": 2040
       }
     },
     "gt_census_a": {
@@ -1460,7 +1530,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2540
+        "y": 2290
       }
     },
     "gt_census_b": {
@@ -1544,7 +1614,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2290
+        "y": 2040
       }
     },
     "gt_census_c": {
@@ -1667,7 +1737,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2040
+        "y": 1790
       }
     },
     "gt_census_waste": {
@@ -1712,6 +1782,1471 @@
       "editor": {
         "x": 2260,
         "y": 790
+      }
+    },
+    "gt_op_lawn": {
+      "text": "{name}! Look at my lawn. It's yellow, Jimmy. YELLOW. Pink numbers on a yellow lawn? I look like a fruit salad.",
+      "options": [
+        {
+          "id": "goatx_op_lawn_1",
+          "text": "How do we fix it?",
+          "next": "gt_lawn"
+        },
+        {
+          "id": "goatx_op_lawn_2",
+          "text": "Hi, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "gt_op_dig": {
+      "text": "Guess who walked by at midnight with a shovel and a sack of dirt? Sticky Jimmy. Whistling. Nobody whistles at midnight.",
+      "options": [
+        {
+          "id": "goatx_op_dig_1",
+          "text": "Buried what?",
+          "next": "gt_sticky_dig"
+        },
+        {
+          "id": "goatx_op_dig_2",
+          "text": "Not my business.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "gt_op_wine": {
+      "text": "Hey Hey! Don't smell my foot. I'm washing my good foot for wine. Vineyard style, Jimmy. Stomp stomp.",
+      "options": [
+        {
+          "id": "goatx_op_wine_1",
+          "text": "Foot wine?",
+          "next": "gt_wine"
+        },
+        {
+          "id": "goatx_op_wine_2",
+          "text": "Hi, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "gt_op_fort": {
+      "text": "Sleepover at my place! All the Jimmies! We're building the biggest box fort Goat Town ever saw. You in, {name}?",
+      "options": [
+        {
+          "id": "goatx_op_fort_1",
+          "text": "Tell me more.",
+          "next": "gt_fort"
+        },
+        {
+          "id": "goatx_op_fort_2",
+          "text": "Maybe. What's new?",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "gt_op_anniv": {
+      "text": "Oh no oh no. What day is it? Don't answer! It's my anniversary with Jimmy, isn't it. I forgot. AGAIN.",
+      "options": [
+        {
+          "id": "goatx_op_anniv_1",
+          "text": "Want help?",
+          "next": "gt_anniv"
+        },
+        {
+          "id": "goatx_op_anniv_2",
+          "text": "You're doomed.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "gt_op_hottub": {
+      "text": "Picture it, {name}. Me. A hot tub. Bubbles. Eels. Gerald in a tiny towel. Living the dream.",
+      "options": [
+        {
+          "id": "goatx_op_hottub_1",
+          "text": "Eels?",
+          "next": "gt_hottub"
+        },
+        {
+          "id": "goatx_op_hottub_2",
+          "text": "Sure, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "gt_op_goatrage": {
+      "text": "THAT IS IT. I AM DONE WITH THESE GOATS. ...Gerald looked at me. With the eyes. I'm better now. Mostly.",
+      "options": [
+        {
+          "id": "goatx_op_goatrage_1",
+          "text": "What happened?",
+          "next": "gt_wormhole"
+        },
+        {
+          "id": "goatx_op_goatrage_2",
+          "text": "Breathe, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "gt_op_dating": {
+      "text": "Quick question. Ma says marriage is a ball and chain. So if I get a ball and chain, I'm basically married? Right?",
+      "options": [
+        {
+          "id": "goatx_op_dating_1",
+          "text": "Uh... let's talk.",
+          "next": "gt_dating"
+        },
+        {
+          "id": "goatx_op_dating_2",
+          "text": "Sure, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "gt_op_soup": {
+      "text": "Oh ho! Smell that? TASTY MUSHROOM SOUP. Minus the tasty mushrooms. So it's hot water. Hot, sad water.",
+      "options": [
+        {
+          "id": "goatx_op_soup_1",
+          "text": "Need mushrooms?",
+          "next": "gt_soup"
+        },
+        {
+          "id": "goatx_op_soup_2",
+          "text": "Smells great.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "gt_op_time": {
+      "text": "Jimmy, I cracked it. Time travel. With MUSIC! Songs about dates take you to those dates. Science!",
+      "options": [
+        {
+          "id": "goatx_op_time_1",
+          "text": "How does that work?",
+          "next": "gt_time"
+        },
+        {
+          "id": "goatx_op_time_2",
+          "text": "Sure it does.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "gt_op_kraken": {
+      "text": "My fish needs a babysitter. I'm thinking a baby kraken. It's got baby right there in the name, {name}.",
+      "options": [
+        {
+          "id": "goatx_op_kraken_1",
+          "text": "A kraken?!",
+          "next": "gt_kraken"
+        },
+        {
+          "id": "goatx_op_kraken_2",
+          "text": "Hi, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "gt_op_hater": {
+      "text": "I'm in a hating mood today. I hate the sun. I hate Tuesdays. And I hate paintings people like.",
+      "options": [
+        {
+          "id": "goatx_op_hater_1",
+          "text": "Paintings?",
+          "next": "gt_hater"
+        },
+        {
+          "id": "goatx_op_hater_2",
+          "text": "It's not Tuesday.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "gt_op_furniture": {
+      "text": "Hey Hey Hey! I'm building a chair. Got a chair-shaped pile of wood and zero screws. It's a modern chair.",
+      "options": [
+        {
+          "id": "goatx_op_furniture_1",
+          "text": "Need parts?",
+          "next": "gt_furniture"
+        },
+        {
+          "id": "goatx_op_furniture_2",
+          "text": "Very modern.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "gt_op_love": {
+      "text": "Sticky Jimmy bought ninety-nine sprinkles and a jar of glue. Either he's in love or he's building a bomb. Could be both.",
+      "options": [
+        {
+          "id": "goatx_op_love_1",
+          "text": "In love? Sticky?",
+          "next": "gt_sticky_love"
+        },
+        {
+          "id": "goatx_op_love_2",
+          "text": "A bomb?!",
+          "next": "gt_sticky_bomb"
+        },
+        {
+          "id": "goatx_op_love_3",
+          "text": "Hi, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "gt_op_space": {
+      "text": "*hums Space Jimmy* ...Oh! Didn't see you. Been playing it on loop since breakfast. Speed is the best meme!",
+      "options": [
+        {
+          "id": "goatx_op_space_1",
+          "text": "Still cursed?",
+          "next": "gt_secret_space"
+        },
+        {
+          "id": "goatx_op_space_2",
+          "text": "Hi, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "gt_sticky_dig": {
+      "text": "A whole sack of dirt, out back of his place. Then he told the Paladins he was busy working. Working on WHAT, Jimmy?",
+      "options": [
+        {
+          "id": "goatx_sticky_dig_1",
+          "text": "Probably cheese.",
+          "next": "gt_sticky"
+        },
+        {
+          "id": "goatx_sticky_dig_2",
+          "text": "I'll keep an eye out.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "gt_sticky_love": {
+      "text": "Love! I saw him practise a bow in a puddle. He looked at my lawn for a long time. I think he likes my numbers.",
+      "options": [
+        {
+          "id": "goatx_sticky_love_1",
+          "text": "Or he likes you.",
+          "next": "gt_sticky_love2"
+        },
+        {
+          "id": "goatx_sticky_love_2",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "gt_sticky_love2": {
+      "text": "Me?! Jimmy. JIMMY. He glued my goat! ...Okay, he did use the nice glue. Stop smiling. Go away. No, stay.",
+      "options": [
+        {
+          "id": "goatx_sticky_love2_1",
+          "text": "Ha!",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goatx_sticky_love2_2",
+          "text": "Make peace?",
+          "next": "gt_peace"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "gt_sticky_bomb": {
+      "text": "A bomb! He yelled about it in the street. Then he saw me and said it was a cheese bomb. For a party. Whose party?",
+      "options": [
+        {
+          "id": "goatx_sticky_bomb_1",
+          "text": "No idea.",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goatx_sticky_bomb_2",
+          "text": "Sticky's a menace.",
+          "next": "gt_sticky"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "gt_lawn": {
+      "text": "Muk! Muk makes the grass glow green, Jimmy. All those chemicals. My neighbour's lawn is green. I can't let him win twice.",
+      "options": [
+        {
+          "id": "goatx_lawn_1",
+          "text": "I'll get you muk.",
+          "next": "gt_lawn_take"
+        },
+        {
+          "id": "goatx_lawn_2",
+          "text": "Is muk safe?",
+          "next": "gt_lawn_safe"
+        },
+        {
+          "id": "goatx_lawn_3",
+          "text": "Leave it yellow.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "gt_lawn_safe": {
+      "text": "Safe? It glows, Jimmy. Glowing things are healthy. Like the sun. ...No wait, the sun's a dragon. Bad example.",
+      "options": [
+        {
+          "id": "goatx_lawn_safe_1",
+          "text": "I'll get muk.",
+          "next": "gt_lawn_take"
+        },
+        {
+          "id": "goatx_lawn_safe_2",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "gt_lawn_take": {
+      "text": "Five big buckets! Pour it on, walk away fast, don't breathe. When it glows, I'll pay you in holy papers.",
+      "options": [
+        {
+          "id": "goatx_lawn_take_1",
+          "text": "Holy papers?",
+          "next": "gt_lawn_papers"
+        },
+        {
+          "id": "goatx_lawn_take_2",
+          "text": "On it.",
+          "next": "gt_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_lawn_taken"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "gt_lawn_papers": {
+      "text": "The Paladins left a stack when they audited me. Very holy. I tried to pay them back with their own papers. Didn't work.",
+      "options": [
+        {
+          "id": "goatx_lawn_papers_1",
+          "text": "Ha. Deal.",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goatx_lawn_papers_2",
+          "text": "Back to goats.",
+          "next": "gt_goats"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "gt_lawn_after": {
+      "text": "{name}! The lawn GLOWS! At night too! My neighbour moved his numbers inside. VICTORY. Here, those holy papers I promised.",
+      "options": [
+        {
+          "id": "goatx_lawn_after_1",
+          "text": "Thanks, Jimmy!",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goatx_lawn_after_2",
+          "text": "It glows at night?",
+          "next": "gt_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_lawn_done"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "gt_wine": {
+      "text": "Back in the Vineyard we made wine with our feet. I need a mountain of grapes and some soap. For the foot.",
+      "options": [
+        {
+          "id": "goatx_wine_1",
+          "text": "I'll bring grapes.",
+          "next": "gt_wine_take"
+        },
+        {
+          "id": "goatx_wine_2",
+          "text": "Which foot?",
+          "next": "gt_wine_foot"
+        },
+        {
+          "id": "goatx_wine_3",
+          "text": "Gross. Pass.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "gt_wine_foot": {
+      "text": "The good foot! The left one has seen things. Gerald licked it once and walked backwards for a day.",
+      "options": [
+        {
+          "id": "goatx_wine_foot_1",
+          "text": "I'll bring grapes.",
+          "next": "gt_wine_take"
+        },
+        {
+          "id": "goatx_wine_foot_2",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
+      }
+    },
+    "gt_wine_take": {
+      "text": "Grapes and soap! Lots of both. When it's done, you get the first glass. Don't ask about the colour.",
+      "options": [
+        {
+          "id": "goatx_wine_take_1",
+          "text": "Can't wait.",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goatx_wine_take_2",
+          "text": "Can Sticky have some?",
+          "next": "gt_wine_sticky"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_wine_taken"
+        }
+      ],
+      "editor": {
+        "x": 12250,
+        "y": 40
+      }
+    },
+    "gt_wine_sticky": {
+      "text": "Sticky? HA! I'll sell him a bottle from the left foot batch. Full price. He eats goo, he won't notice.",
+      "options": [
+        {
+          "id": "goatx_wine_sticky_1",
+          "text": "You menace.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goatx_wine_sticky_2",
+          "text": "That's mean.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 12620,
+        "y": 40
+      }
+    },
+    "gt_wine_after": {
+      "text": "The wine's done! It's... brown. Tastes like grapes and foot and a little like Gerald. Want a sip, {name}?",
+      "options": [
+        {
+          "id": "goatx_wine_after_1",
+          "text": "Just a sip.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goatx_wine_after_2",
+          "text": "I'm good, thanks.",
+          "next": "gt_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_wine_done"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "gt_fort": {
+      "text": "Bring your own boxes, that's the rule. I'm thinking ninety-nine. Towers, tunnels, a drawbridge. A goat-proof moat.",
+      "options": [
+        {
+          "id": "goatx_fort_1",
+          "text": "I'm in!",
+          "next": "gt_fort_in"
+        },
+        {
+          "id": "goatx_fort_2",
+          "text": "Who's coming?",
+          "next": "gt_fort_count"
+        },
+        {
+          "id": "goatx_fort_3",
+          "text": "Too old for forts.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 12990,
+        "y": 40
+      }
+    },
+    "gt_fort_count": {
+      "text": "Five Jimmies. Obviously. Sticky's not invited. ...Okay he's invited, but his boxes have to be goo-free.",
+      "options": [
+        {
+          "id": "goatx_fort_count_1",
+          "text": "I'm in!",
+          "next": "gt_fort_in"
+        },
+        {
+          "id": "goatx_fort_count_2",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 13360,
+        "y": 40
+      }
+    },
+    "gt_fort_in": {
+      "text": "YES! Bring boxes. I'll do the snacks. The snacks are milk. Here, a little something to get you excited.",
+      "options": [
+        {
+          "id": "goatx_fort_in_1",
+          "text": "Thanks, Jimmy!",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goatx_fort_in_2",
+          "text": "Milk again?",
+          "next": "gt_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_fort_taken"
+        }
+      ],
+      "editor": {
+        "x": 13730,
+        "y": 40
+      }
+    },
+    "gt_anniv": {
+      "text": "First time we went muking together, Jimmy and me. I need gifts! Chocolate, cupcakes, a pearl, and a whole lot of muk.",
+      "options": [
+        {
+          "id": "goatx_anniv_1",
+          "text": "Which Jimmy?",
+          "next": "gt_anniv_who"
+        },
+        {
+          "id": "goatx_anniv_2",
+          "text": "I'll help shop.",
+          "next": "gt_anniv_help"
+        },
+        {
+          "id": "goatx_anniv_3",
+          "text": "Muk is romantic?",
+          "next": "gt_anniv_muk"
+        }
+      ],
+      "editor": {
+        "x": 14100,
+        "y": 40
+      }
+    },
+    "gt_anniv_who": {
+      "text": "Jimmy! You know. The one with the... face. Don't make me say more, I'll get it wrong and it'll get back to them.",
+      "options": [
+        {
+          "id": "goatx_anniv_who_1",
+          "text": "I'll help shop.",
+          "next": "gt_anniv_help"
+        },
+        {
+          "id": "goatx_anniv_who_2",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 14470,
+        "y": 40
+      }
+    },
+    "gt_anniv_muk": {
+      "text": "Muk is where love grows, {name}. Warm, squishy, a little toxic. Like a good relationship.",
+      "options": [
+        {
+          "id": "goatx_anniv_muk_1",
+          "text": "I'll help shop.",
+          "next": "gt_anniv_help"
+        },
+        {
+          "id": "goatx_anniv_muk_2",
+          "text": "Sure, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 14840,
+        "y": 40
+      }
+    },
+    "gt_anniv_help": {
+      "text": "Lifesaver! Take this cake I baked for a party I also forgot. Use it as a decoy. If Jimmy asks, it was always the plan.",
+      "options": [
+        {
+          "id": "goatx_anniv_help_1",
+          "text": "Decoy cake!",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cake",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goatx_anniv_help_2",
+          "text": "Good luck.",
+          "next": "gt_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_anniv_taken"
+        }
+      ],
+      "editor": {
+        "x": 15210,
+        "y": 40
+      }
+    },
+    "gt_hottub": {
+      "text": "Hot tubs cost a fortune. But Darkvale eels are hot, right? Toss a few in a big pool and BOOM. Free hot tub.",
+      "options": [
+        {
+          "id": "goatx_hottub_1",
+          "text": "Eels bite.",
+          "next": "gt_hottub_bite"
+        },
+        {
+          "id": "goatx_hottub_2",
+          "text": "I'll fish some.",
+          "next": "gt_hottub_take"
+        },
+        {
+          "id": "goatx_hottub_3",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 15580,
+        "y": 40
+      }
+    },
+    "gt_hottub_bite": {
+      "text": "Only a little! It's like a massage, but angry. Gerald tried it already. Gerald is fine. Gerald is very warm.",
+      "options": [
+        {
+          "id": "goatx_hottub_bite_1",
+          "text": "I'll fish some.",
+          "next": "gt_hottub_take"
+        },
+        {
+          "id": "goatx_hottub_bite_2",
+          "text": "Poor Gerald.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 15950,
+        "y": 40
+      }
+    },
+    "gt_hottub_take": {
+      "text": "Lava eels, a pile of them, and a pool. You get first dip. Here, the build plans. I can't read them anyway.",
+      "options": [
+        {
+          "id": "goatx_hottub_take_1",
+          "text": "Thanks, Jimmy!",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "goatx_hottub_take_2",
+          "text": "First dip. Deal.",
+          "next": "gt_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_hottub_taken"
+        }
+      ],
+      "editor": {
+        "x": 16320,
+        "y": 40
+      }
+    },
+    "gt_wormhole": {
+      "text": "I got a plan. A wormhole spell that only takes goats. Milk, manabloom, worms, omega stones and duct tape.",
+      "options": [
+        {
+          "id": "goatx_wormhole_1",
+          "text": "Duct tape?",
+          "next": "gt_wormhole_tape"
+        },
+        {
+          "id": "goatx_wormhole_2",
+          "text": "What about Gerald?",
+          "next": "gt_wormhole_gerald"
+        },
+        {
+          "id": "goatx_wormhole_3",
+          "text": "That's a lot.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 16690,
+        "y": 40
+      }
+    },
+    "gt_wormhole_tape": {
+      "text": "Duct tape holds the wormhole shut, Jimmy. Basic magic. You didn't go to school? Me neither. I read it on a fence.",
+      "options": [
+        {
+          "id": "goatx_wormhole_tape_1",
+          "text": "I'll help.",
+          "next": "gt_wormhole_take"
+        },
+        {
+          "id": "goatx_wormhole_tape_2",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 17060,
+        "y": 40
+      }
+    },
+    "gt_wormhole_gerald": {
+      "text": "...Gerald stays. Gerald's family. Barbara stays too. And the little one. Okay, it's for goats I don't know.",
+      "options": [
+        {
+          "id": "goatx_wormhole_gerald_1",
+          "text": "So, no goats.",
+          "next": "gt_wormhole_soft"
+        },
+        {
+          "id": "goatx_wormhole_gerald_2",
+          "text": "I'll help.",
+          "next": "gt_wormhole_take"
+        }
+      ],
+      "editor": {
+        "x": 17430,
+        "y": 40
+      }
+    },
+    "gt_wormhole_soft": {
+      "text": "...Yeah. I can't do it, Jimmy. I love em. I hate em. Both. Forget I said anything.",
+      "options": [
+        {
+          "id": "goatx_wormhole_soft_1",
+          "text": "Goat life.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goatx_wormhole_soft_2",
+          "text": "Tell me about goats.",
+          "next": "gt_goats"
+        }
+      ],
+      "editor": {
+        "x": 17800,
+        "y": 40
+      }
+    },
+    "gt_wormhole_take": {
+      "text": "Bring the stuff, I'll draw the circle. If it works, fewer goats. If it fails, MORE goats. Science!",
+      "options": [
+        {
+          "id": "goatx_wormhole_take_1",
+          "text": "Science!",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goatx_wormhole_take_2",
+          "text": "More goats?!",
+          "next": "gt_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_wormhole_taken"
+        }
+      ],
+      "editor": {
+        "x": 18170,
+        "y": 40
+      }
+    },
+    "gt_dating": {
+      "text": "Ma and Pa said marriage is like a ball and chain tied to your leg. So I'll try the chain first. See if I like it.",
+      "options": [
+        {
+          "id": "goatx_dating_1",
+          "text": "That's a joke, Jimmy.",
+          "next": "gt_dating_joke"
+        },
+        {
+          "id": "goatx_dating_2",
+          "text": "I'll find one.",
+          "next": "gt_dating_take"
+        },
+        {
+          "id": "goatx_dating_3",
+          "text": "Marry who?",
+          "next": "gt_dating_who"
+        }
+      ],
+      "editor": {
+        "x": 18540,
+        "y": 40
+      }
+    },
+    "gt_dating_joke": {
+      "text": "A joke? Ma doesn't joke. Ma once glared at a goat until it said sorry. No, I'm doing this properly. Five chains.",
+      "options": [
+        {
+          "id": "goatx_dating_joke_1",
+          "text": "I'll find them.",
+          "next": "gt_dating_take"
+        },
+        {
+          "id": "goatx_dating_joke_2",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 18910,
+        "y": 40
+      }
+    },
+    "gt_dating_who": {
+      "text": "Haven't picked yet. Maybe Jimmy. Maybe the other Jimmy. Not Sticky. Unless he stops gluing stuff. He won't.",
+      "options": [
+        {
+          "id": "goatx_dating_who_1",
+          "text": "I'll find chains.",
+          "next": "gt_dating_take"
+        },
+        {
+          "id": "goatx_dating_who_2",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 19280,
+        "y": 40
+      }
+    },
+    "gt_dating_take": {
+      "text": "Five balls and chains! If I can drag them around all week, I'm ready for love. If not, bachelor goat man forever.",
+      "options": [
+        {
+          "id": "goatx_dating_take_1",
+          "text": "Romantic.",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goatx_dating_take_2",
+          "text": "Good luck.",
+          "next": "gt_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_dating_taken"
+        }
+      ],
+      "editor": {
+        "x": 19650,
+        "y": 40
+      }
+    },
+    "gt_soup": {
+      "text": "The tastiest mushrooms in the city. Truffles! Gerald can sniff em out, but then he eats em. I need a better nose.",
+      "options": [
+        {
+          "id": "goatx_soup_1",
+          "text": "I'll find truffles.",
+          "next": "gt_soup_take"
+        },
+        {
+          "id": "goatx_soup_2",
+          "text": "Use Barbara?",
+          "next": "gt_soup_barb"
+        },
+        {
+          "id": "goatx_soup_3",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 20020,
+        "y": 40
+      }
+    },
+    "gt_soup_barb": {
+      "text": "Barbara eats the basket. Then the shovel. Then my hat. No, I need a person. With a nose and self control.",
+      "options": [
+        {
+          "id": "goatx_soup_barb_1",
+          "text": "I'll do it.",
+          "next": "gt_soup_take"
+        },
+        {
+          "id": "goatx_soup_barb_2",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 20390,
+        "y": 40
+      }
+    },
+    "gt_soup_take": {
+      "text": "Bring truffles and you get the first bowl. Big bowl. Five spoons. Five is the best number of spoons.",
+      "options": [
+        {
+          "id": "goatx_soup_take_1",
+          "text": "On it.",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goatx_soup_take_2",
+          "text": "Five spoons?",
+          "next": "gt_numbers"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_soup_taken"
+        }
+      ],
+      "editor": {
+        "x": 20760,
+        "y": 40
+      }
+    },
+    "gt_time": {
+      "text": "I'll play the September mixtape and visit my birthday. Free cake twice! Maybe three times if I loop it.",
+      "options": [
+        {
+          "id": "goatx_time_1",
+          "text": "That's not how it works.",
+          "next": "gt_time_no"
+        },
+        {
+          "id": "goatx_time_2",
+          "text": "I'll find the tape.",
+          "next": "gt_time_take"
+        },
+        {
+          "id": "goatx_time_3",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 21130,
+        "y": 40
+      }
+    },
+    "gt_time_no": {
+      "text": "How do YOU know? Have you tried? No. Scientists laughed at my money tree too. ...Okay, that one didn't work.",
+      "options": [
+        {
+          "id": "goatx_time_no_1",
+          "text": "I'll find the tape.",
+          "next": "gt_time_take"
+        },
+        {
+          "id": "goatx_time_no_2",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 21500,
+        "y": 40
+      }
+    },
+    "gt_time_take": {
+      "text": "The September tape! If I vanish, I'm at my birthday. If I come back older, don't mention it. Tell Gerald I love him.",
+      "options": [
+        {
+          "id": "goatx_time_take_1",
+          "text": "See you yesterday.",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goatx_time_take_2",
+          "text": "Bye, Jimmy.",
+          "next": "gt_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_time_taken"
+        }
+      ],
+      "editor": {
+        "x": 21870,
+        "y": 40
+      }
+    },
+    "gt_kraken": {
+      "text": "My fish gets lonely when I'm out. A baby kraken could babysit! Baby's in the name. It's qualified.",
+      "options": [
+        {
+          "id": "goatx_kraken_1",
+          "text": "Krakens eat fish.",
+          "next": "gt_kraken_eat"
+        },
+        {
+          "id": "goatx_kraken_2",
+          "text": "I'll fish one up.",
+          "next": "gt_kraken_take"
+        },
+        {
+          "id": "goatx_kraken_3",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 22240,
+        "y": 40
+      }
+    },
+    "gt_kraken_eat": {
+      "text": "Baby ones don't! They eat... baby food. Mush. Probably. If the fish gets eaten, at least he wasn't lonely.",
+      "options": [
+        {
+          "id": "goatx_kraken_eat_1",
+          "text": "I'll fish one up.",
+          "next": "gt_kraken_take"
+        },
+        {
+          "id": "goatx_kraken_eat_2",
+          "text": "Yikes.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 22610,
+        "y": 40
+      }
+    },
+    "gt_kraken_take": {
+      "text": "A real baby kraken! It gets a little bed in the bathtub. Gerald has to bathe somewhere else. Gerald will be thrilled.",
+      "options": [
+        {
+          "id": "goatx_kraken_take_1",
+          "text": "Ha.",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goatx_kraken_take_2",
+          "text": "Poor Gerald.",
+          "next": "gt_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_kraken_taken"
+        }
+      ],
+      "editor": {
+        "x": 22980,
+        "y": 40
+      }
+    },
+    "gt_hater": {
+      "text": "I wanna burn paintings. The ones people REALLY love. Rustle everybody's Jimmies. I'm a hater, {name}. Today.",
+      "options": [
+        {
+          "id": "goatx_hater_1",
+          "text": "Which ones?",
+          "next": "gt_hater_which"
+        },
+        {
+          "id": "goatx_hater_2",
+          "text": "That's mean.",
+          "next": "gt_hater_mean"
+        },
+        {
+          "id": "goatx_hater_3",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 23350,
+        "y": 40
+      }
+    },
+    "gt_hater_which": {
+      "text": "The pretty Light ones. The swirly Arcane ones. Anything in a fancy frame. If it makes you go ooh, I hate it.",
+      "options": [
+        {
+          "id": "goatx_hater_which_1",
+          "text": "You're no hater.",
+          "next": "gt_hater_mean"
+        },
+        {
+          "id": "goatx_hater_which_2",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 23720,
+        "y": 40
+      }
+    },
+    "gt_hater_mean": {
+      "text": "...Yeah. I'd just hang them up and stare at them. Honestly? I think they're neat. Don't tell anybody.",
+      "options": [
+        {
+          "id": "goatx_hater_mean_1",
+          "text": "Your secret's safe.",
+          "next": "gt_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goatx_hater_mean_2",
+          "text": "Hater.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 24090,
+        "y": 40
+      }
+    },
+    "gt_furniture": {
+      "text": "It came with no screws, no bolts, no wrench. Just a drawing of a happy man. I am not that man, Jimmy.",
+      "options": [
+        {
+          "id": "goatx_furniture_1",
+          "text": "I'll get parts.",
+          "next": "gt_furn_take"
+        },
+        {
+          "id": "goatx_furniture_2",
+          "text": "Did Sticky sell it?",
+          "next": "gt_furn_sticky"
+        },
+        {
+          "id": "goatx_furniture_3",
+          "text": "Back.",
+          "next": "gt_greet"
+        }
+      ],
+      "editor": {
+        "x": 24460,
+        "y": 40
+      }
+    },
+    "gt_furn_sticky": {
+      "text": "...Oh no. It was cheap. It was squishy. There's goo in the cushions. Sticky, you rat! Er. You goo-rat!",
+      "options": [
+        {
+          "id": "goatx_furn_sticky_1",
+          "text": "I'll get parts.",
+          "next": "gt_furn_take"
+        },
+        {
+          "id": "goatx_furn_sticky_2",
+          "text": "Classic Sticky.",
+          "next": "gt_sticky"
+        }
+      ],
+      "editor": {
+        "x": 24830,
+        "y": 40
+      }
+    },
+    "gt_furn_take": {
+      "text": "Screws, bolts, a wrench. Here, my old wrench. It's bent. Trade it for a straight one. Or keep it. It's a good bent.",
+      "options": [
+        {
+          "id": "goatx_furn_take_1",
+          "text": "A good bent.",
+          "next": "gt_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-wrench",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goatx_furn_take_2",
+          "text": "Thanks.",
+          "next": "gt_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_furniture_taken"
+        }
+      ],
+      "editor": {
+        "x": 25200,
+        "y": 40
+      }
+    },
+    "gt_bill": {
+      "text": "I got a BILL from the Sticky boss! Ninety-nine gold bars! For a loan I never took! I paid it in milk. Was that right?",
+      "options": [
+        {
+          "id": "goatx_bill_1",
+          "text": "Perfect.",
+          "next": "gt_greet"
+        },
+        {
+          "id": "goatx_bill_2",
+          "text": "Sticky's scamming you.",
+          "next": "gt_sticky"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_bill_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
       }
     }
   }

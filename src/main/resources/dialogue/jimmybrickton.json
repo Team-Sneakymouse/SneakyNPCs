@@ -94,7 +94,35 @@
       ]
     },
     {
-      "node": "greet"
+      "node": "x_check",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_jobs"
+        },
+        {
+          "type": "chance",
+          "percent": 35
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_lunch",
+        "op_rats",
+        "op_deed",
+        "op_fish",
+        "op_slums",
+        "op_royal",
+        "op_air",
+        "op_oil",
+        "op_eat",
+        "op_music",
+        "op_six",
+        "op_owe",
+        "op_dad"
+      ]
     }
   ],
   "nodes": {
@@ -211,8 +239,15 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1540
-      }
+        "y": 1790
+      },
+      "alt": [
+        "Ey, {name}! Watch it, I'm walkin' here. ...Oh, it's you. Fine. Whaddya need?",
+        "{name}! My favourite non-brick. Talk fast, I got a five o'clock at five.",
+        "Look who it is! Still no brick? Kiddin'. Mostly. Whaddya want?",
+        "Ey ey ey, {name}! Brickton's finest walker, after me. What's the word?",
+        "Oh, {name}. I was just countin' to five. Ya made me lose my place. Whaddya need?"
+      ]
     },
     "news": {
       "text": "What's new? Rats. Always rats. Also somebody swiped my wallet again. Third time this month. Brickton, baby!",
@@ -235,8 +270,12 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2290
-      }
+        "y": 3040
+      },
+      "alt": [
+        "News? Rats again. And my wallet walked off again. Brickton, baby!",
+        "What's new? Same as old. Rats, bricks, a missing wallet. Classic Tuesday."
+      ]
     },
     "rats": {
       "text": "Rats are outta control. I says to myself, how many could there even be? Like five? Jimmy. There's like five MILLION. One looked me in the eye and ate my lunch.",
@@ -254,7 +293,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 290
+        "y": 1290
       }
     },
     "rats_hunt": {
@@ -281,7 +320,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 290
+        "y": 790
       }
     },
     "rats_defend": {
@@ -300,7 +339,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 540
+        "y": 1040
       }
     },
     "wallet": {
@@ -319,7 +358,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 540
+        "y": 1540
       }
     },
     "wallet_lend": {
@@ -356,7 +395,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 790
+        "y": 1290
       }
     },
     "news2": {
@@ -380,7 +419,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 790
+        "y": 1790
       }
     },
     "fives": {
@@ -399,7 +438,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1040
+        "y": 1540
       }
     },
     "five_lore": {
@@ -577,7 +616,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1290
+        "y": 1790
       }
     },
     "plans_loan": {
@@ -663,7 +702,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1540
+        "y": 2040
       }
     },
     "g_stache": {
@@ -750,8 +789,12 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2540
-      }
+        "y": 3290
+      },
+      "alt": [
+        "Jimmies? Pal, every district's got one and every one's a disappointment. Pick one.",
+        "Ah, the Jimmies. Like rats, but with opinions. Who ya wanna hear about?"
+      ]
     },
     "slums_rant": {
       "text": "Slums Jimmy! Guy eats muk pie. On PURPOSE. Says it's nutritious. Throws pocket sand at ya and calls it self-defense. His shack's made of trash and hope.",
@@ -775,7 +818,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1040
+        "y": 2040
       }
     },
     "taunt_offer": {
@@ -821,7 +864,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1790
+        "y": 2290
       }
     },
     "taunt_go": {
@@ -830,6 +873,11 @@
         {
           "id": "brickton_taunt_go_on_my_way",
           "text": "On my way."
+        },
+        {
+          "text": "Got other work?",
+          "next": "x_jobs",
+          "id": "brickx_taunt_go_got_other_work"
         }
       ],
       "editor": {
@@ -916,7 +964,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 2290
       }
     },
     "birds": {
@@ -941,7 +989,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2040
+        "y": 2540
       }
     },
     "birds_they": {
@@ -987,7 +1035,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 2790
       }
     },
     "dwarven": {
@@ -1031,7 +1079,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 790
+        "y": 1040
       }
     },
     "mlm": {
@@ -1052,11 +1100,16 @@
           "id": "brickton_mlm_sounds_rough",
           "text": "Sounds rough.",
           "next": "greet"
+        },
+        {
+          "text": "MLM work for me?",
+          "next": "x_jobs",
+          "id": "brickx_mlm_mlm_work_for_me"
         }
       ],
       "editor": {
         "x": 2260,
-        "y": 540
+        "y": 1290
       }
     },
     "reply_back": {
@@ -1422,6 +1475,1916 @@
       "editor": {
         "x": 40,
         "y": 1290
+      }
+    },
+    "x_jobs": {
+      "text": "Work? Brickton's got nothin' BUT work. Lunch, fish, oil, debts. Pick somethin' before I change my mind.",
+      "options": [
+        {
+          "text": "Lunch run?",
+          "next": "q_lunch",
+          "id": "brickx_jobs_lunch_run"
+        },
+        {
+          "text": "Fishing work?",
+          "next": "q_fish",
+          "id": "brickx_jobs_fishing_work"
+        },
+        {
+          "text": "What else?",
+          "next": "x_jobs2",
+          "id": "brickx_jobs_what_else"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "x_jobs2": {
+      "text": "What else? I got an oil business startin', walks with no music, and a deed that ain't where I left it.",
+      "options": [
+        {
+          "text": "Oil business?",
+          "next": "q_oil",
+          "id": "brickx_jobs2_oil_business"
+        },
+        {
+          "text": "Your walks?",
+          "next": "q_mix",
+          "id": "brickx_jobs2_your_walks"
+        },
+        {
+          "text": "Keep going.",
+          "next": "x_jobs3",
+          "id": "brickx_jobs2_keep_going"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "x_jobs3": {
+      "text": "Last ones. My dad needs art, and I, uh, might owe a guy some bricks. Hypothetically.",
+      "options": [
+        {
+          "text": "Your dad?",
+          "next": "q_dad",
+          "id": "brickx_jobs3_your_dad"
+        },
+        {
+          "text": "You owe bricks?",
+          "next": "q_owe",
+          "id": "brickx_jobs3_you_owe_bricks"
+        },
+        {
+          "text": "The deed?",
+          "next": "q_deed",
+          "id": "brickx_jobs3_the_deed"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "q_lunch": {
+      "text": "Pizza shop round the corner. One boxed pizza, one cola. Bring 'em and there's ten holy writs in it for ya.",
+      "options": [
+        {
+          "text": "On my way.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_lunch_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_lunch_taken"
+            }
+          ],
+          "id": "brickx_q_lunch_on_my_way"
+        },
+        {
+          "text": "What kinda pizza?",
+          "next": "q_lunch_kind",
+          "id": "brickx_q_lunch_what_kinda_pizza"
+        },
+        {
+          "text": "Make it fifteen.",
+          "next": "q_lunch_haggle",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_lunch_taken"
+            }
+          ],
+          "id": "brickx_q_lunch_make_it_fifteen"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "q_lunch_kind": {
+      "text": "Pizza kind. With cheese. In a BOX. The box keeps the rats out. Rats can't do boxes. Yet.",
+      "options": [
+        {
+          "text": "Yet?",
+          "next": "op_rats",
+          "id": "brickx_q_lunch_kind_yet"
+        },
+        {
+          "text": "Got it. Pizza, box.",
+          "next": "q_lunch",
+          "id": "brickx_q_lunch_kind_got_it_pizza_box"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "q_lunch_haggle": {
+      "text": "Fifteen?! For a PIZZA? ...Ten, plus my undyin' respect. Respect's worth five. That's fifteen. Brickton math.",
+      "options": [
+        {
+          "text": "Deal.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_lunch_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_lunch_taken"
+            }
+          ],
+          "id": "brickx_q_lunch_haggle_deal"
+        },
+        {
+          "text": "Forget it.",
+          "next": "greet",
+          "id": "brickx_q_lunch_haggle_forget_it"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "q_lunch_done": {
+      "text": "Is that... pizza? In a box? With a COLA? {name}, you saved my life. My stomach was eatin' my other stomach.",
+      "options": [
+        {
+          "text": "Enjoy, Jimmy.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 10
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_lunch_done"
+            }
+          ],
+          "id": "brickx_q_lunch_done_enjoy_jimmy"
+        },
+        {
+          "text": "I ate a slice.",
+          "next": "q_lunch_slice",
+          "id": "brickx_q_lunch_done_i_ate_a_slice"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "q_lunch_slice": {
+      "text": "Ya ATE a SLICE? I count my slices, pal. ...Eh. Toll for walkin' here. Here's your writs. Minus one.",
+      "options": [
+        {
+          "text": "Fair.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 9
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_lunch_done"
+            }
+          ],
+          "id": "brickx_q_lunch_slice_fair"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "q_species": {
+      "text": "I'M DONE, {name}. Done with every rat in Brickton. I want 'em GONE. Every last one. Ya hear me?",
+      "options": [
+        {
+          "text": "Every last one.",
+          "next": "q_species_traps",
+          "id": "brickx_q_species_every_last_one"
+        },
+        {
+          "text": "That's genocide, Jimmy.",
+          "next": "q_species_no",
+          "id": "brickx_q_species_that_s_genocide_jimmy"
+        },
+        {
+          "text": "How many is that?",
+          "next": "q_species_count",
+          "id": "brickx_q_species_how_many_is_that"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "q_species_count": {
+      "text": "How many? I says to myself, five. Maybe five. Then I counted. I ran outta fives, Jimmy. I ran outta FIVES.",
+      "options": [
+        {
+          "text": "I'll start hunting.",
+          "next": "q_species_traps",
+          "id": "brickx_q_species_count_i_ll_start_hunting"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "brickx_q_species_count_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 540
+      }
+    },
+    "q_species_traps": {
+      "text": "Traps first. Cheese, boxes, duct tape, tin cans, glue. Rat goes in the box, tape goes on the box, box goes in the river.",
+      "options": [
+        {
+          "text": "I'll build some.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_rats_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_rats_taken"
+            }
+          ],
+          "id": "brickx_q_species_traps_i_ll_build_some"
+        },
+        {
+          "text": "The river? Really?",
+          "next": "q_species_river",
+          "id": "brickx_q_species_traps_the_river_really"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "q_species_river": {
+      "text": "The river's where Southshire Jimmy found them teeth. Coincidence? I don't believe in coincidence. Or birds.",
+      "options": [
+        {
+          "text": "Fine. I'll build traps.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_rats_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_rats_taken"
+            }
+          ],
+          "id": "brickx_q_species_river_fine_i_ll_build_traps"
+        },
+        {
+          "text": "Birds again...",
+          "next": "birds",
+          "id": "brickx_q_species_river_birds_again"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "q_species_no": {
+      "text": "Genocide? They got a UNION, pal. They're organizin'. It's them or us. ...Okay. Maybe just most of 'em.",
+      "options": [
+        {
+          "text": "Most of them, then.",
+          "next": "q_species_traps",
+          "id": "brickx_q_species_no_most_of_them_then"
+        },
+        {
+          "text": "Leave the rats alone.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ],
+          "id": "brickx_q_species_no_leave_the_rats_alone"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 290
+      }
+    },
+    "q_rats_done": {
+      "text": "Ya did it? Traps full? I ain't heard a squeak all day. That's either victory or a really quiet ambush.",
+      "options": [
+        {
+          "text": "Victory.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_rats_done"
+            }
+          ],
+          "id": "brickx_q_rats_done_victory"
+        },
+        {
+          "text": "Ambush. Run.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_rats_done"
+            }
+          ],
+          "id": "brickx_q_rats_done_ambush_run"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "q_deed": {
+      "text": "My deed's gone, Jimmy. The deed to my HOUSE. Them things cost a fortune. If somebody finds it, they live there now!",
+      "options": [
+        {
+          "text": "Where'd you see it last?",
+          "next": "q_deed_where",
+          "id": "brickx_q_deed_where_d_you_see_it_las"
+        },
+        {
+          "text": "I'll find you one.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_deed_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_deed_taken"
+            }
+          ],
+          "id": "brickx_q_deed_i_ll_find_you_one"
+        },
+        {
+          "text": "Just buy another.",
+          "next": "q_deed_buy",
+          "id": "brickx_q_deed_just_buy_another"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2040
+      }
+    },
+    "q_deed_where": {
+      "text": "Last? In my wallet. Which got stolen. Third time this month. So it's wherever my wallet is. Probably the Slums.",
+      "options": [
+        {
+          "text": "I'll look around.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_deed_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_deed_taken"
+            }
+          ],
+          "id": "brickx_q_deed_where_i_ll_look_around"
+        },
+        {
+          "text": "You blame Slums a lot.",
+          "next": "slums_rant",
+          "id": "brickx_q_deed_where_you_blame_slums_a_lot"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1290
+      }
+    },
+    "q_deed_buy": {
+      "text": "BUY another? With what, my good looks? Royal Jimmy hoards deeds to flip 'em. Guy's a deed dragon.",
+      "options": [
+        {
+          "text": "I'll find yours.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_deed_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_deed_taken"
+            }
+          ],
+          "id": "brickx_q_deed_buy_i_ll_find_yours"
+        },
+        {
+          "text": "A deed dragon?",
+          "next": "op_royal",
+          "id": "brickx_q_deed_buy_a_deed_dragon"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1540
+      }
+    },
+    "q_deed_done": {
+      "text": "My DEED! Brickton deed, my name, my house! ...Actually this says Jimmy. Close enough. Everything says Jimmy.",
+      "options": [
+        {
+          "text": "Welcome home.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_deed_done"
+            }
+          ],
+          "id": "brickx_q_deed_done_welcome_home"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "q_fish": {
+      "text": "Wanna know Brickton? Know its fish. Silverfin, cobblefish, pearlscale trout, bandit fish. One of each. Prove you're a real Jimmy.",
+      "options": [
+        {
+          "text": "I'll go fishing.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_fish_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_fish_taken"
+            }
+          ],
+          "id": "brickx_q_fish_i_ll_go_fishing"
+        },
+        {
+          "text": "Bandit fish?",
+          "next": "q_fish_bandit",
+          "id": "brickx_q_fish_bandit_fish"
+        },
+        {
+          "text": "What about shinies?",
+          "next": "q_fish_shiny",
+          "id": "brickx_q_fish_what_about_shinies"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "q_fish_bandit": {
+      "text": "Bandit fish. Steals your bait, steals your hook. Once stole my wallet. I think. Wallet's been gone a lot.",
+      "options": [
+        {
+          "text": "I'll catch one.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_fish_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_fish_taken"
+            }
+          ],
+          "id": "brickx_q_fish_bandit_i_ll_catch_one"
+        },
+        {
+          "text": "Back to the fish.",
+          "next": "q_fish",
+          "id": "brickx_q_fish_bandit_back_to_the_fish"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "q_fish_shiny": {
+      "text": "Shinies? Ha! You ain't a real Brickton fisher till ya got a shiny of every one. Then, and ONLY then, ya get my respect.",
+      "options": [
+        {
+          "text": "Challenge accepted.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_shiny_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_shiny_taken"
+            }
+          ],
+          "id": "brickx_q_fish_shiny_challenge_accepted"
+        },
+        {
+          "text": "What about brickjaws?",
+          "next": "q_fish_jaw",
+          "id": "brickx_q_fish_shiny_what_about_brickjaws"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "q_fish_jaw": {
+      "text": "Brickjaws! Natural bricks with fins. I want a full set for my coffee table. A nice spread. Classy.",
+      "options": [
+        {
+          "text": "A fish coffee table?",
+          "next": "q_fish_table",
+          "id": "brickx_q_fish_jaw_a_fish_coffee_table"
+        },
+        {
+          "text": "Back to the fish.",
+          "next": "q_fish",
+          "id": "brickx_q_fish_jaw_back_to_the_fish"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "q_fish_table": {
+      "text": "Fish on the table, brick in the fish, table made of brick. It's bricks all the way down, Jimmy. That's Brickton.",
+      "options": [
+        {
+          "text": "Deep stuff.",
+          "next": "greet",
+          "id": "brickx_q_fish_table_deep_stuff"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 290
+      }
+    },
+    "q_fish_done": {
+      "text": "Silverfin, cobble, pearlscale, bandit. All four. Smells like Brickton Harbor in here. Beautiful. You're a real Jimmy.",
+      "options": [
+        {
+          "text": "Told ya.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_fish_done"
+            }
+          ],
+          "id": "brickx_q_fish_done_told_ya"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "q_airport": {
+      "text": "Need snacks for the trip. Fried cutlets, sprinkles, soda pop, a trifle. And a flare to call my airship. No flare, no ride.",
+      "options": [
+        {
+          "text": "I'll get your snacks.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_air_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_air_taken"
+            }
+          ],
+          "id": "brickx_q_airport_i_ll_get_your_snacks"
+        },
+        {
+          "text": "Why the Keeps?",
+          "next": "q_air_keeps",
+          "id": "brickx_q_airport_why_the_keeps"
+        },
+        {
+          "text": "Sprinkles on what?",
+          "next": "q_air_sprinkles",
+          "id": "brickx_q_airport_sprinkles_on_what"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "q_air_keeps": {
+      "text": "Somebody's gotta guard 'em. Old Dwarven Keeps, Jimmy. Pools, chairs, solid stone. I miss it every day.",
+      "options": [
+        {
+          "text": "Homesick, huh?",
+          "next": "homesick",
+          "id": "brickx_q_air_keeps_homesick_huh"
+        },
+        {
+          "text": "Okay, snacks.",
+          "next": "q_airport",
+          "id": "brickx_q_air_keeps_okay_snacks"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "q_air_sprinkles": {
+      "text": "On the trifle. On the cutlets. On the soda. Sprinkles go on everything, pal. This is a vacation.",
+      "options": [
+        {
+          "text": "I'll get your snacks.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_air_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_air_taken"
+            }
+          ],
+          "id": "brickx_q_air_sprinkles_i_ll_get_your_snacks"
+        },
+        {
+          "text": "You said guard duty.",
+          "next": "q_air_keeps",
+          "id": "brickx_q_air_sprinkles_you_said_guard_duty"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "q_oil": {
+      "text": "Them automobiles need oil changes. I need oil and tin cans. Lots. Like, ninety-nine lots. Ya in?",
+      "options": [
+        {
+          "text": "I'm in.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_oil_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_oil_taken"
+            }
+          ],
+          "id": "brickx_q_oil_i_m_in"
+        },
+        {
+          "text": "What's my cut?",
+          "next": "q_oil_cut",
+          "id": "brickx_q_oil_what_s_my_cut"
+        },
+        {
+          "text": "Cars are a fad.",
+          "next": "q_oil_fad",
+          "id": "brickx_q_oil_cars_are_a_fad"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "q_oil_cut": {
+      "text": "Your cut? Crafting notes, and free oil changes for life. Your life. Or the car's. Whichever goes first.",
+      "options": [
+        {
+          "text": "Deal.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_oil_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_oil_taken"
+            }
+          ],
+          "id": "brickx_q_oil_cut_deal"
+        },
+        {
+          "text": "Pass.",
+          "next": "greet",
+          "id": "brickx_q_oil_cut_pass"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 540
+      }
+    },
+    "q_oil_fad": {
+      "text": "A FAD? Pal, the horse was a fad. Ask Royal Jimmy, he says there was a whole war about it. Never happened, though.",
+      "options": [
+        {
+          "text": "Fine, I'm in.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_oil_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_oil_taken"
+            }
+          ],
+          "id": "brickx_q_oil_fad_fine_i_m_in"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "brickx_q_oil_fad_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 790
+      }
+    },
+    "q_mix": {
+      "text": "A walk needs a beat, Jimmy. I need classics. Boys Are Back in Town. Danger Zone. Somethin' dwarven for jump trainin'.",
+      "options": [
+        {
+          "text": "I'll hunt them down.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_mix_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_mix_taken"
+            }
+          ],
+          "id": "brickx_q_mix_i_ll_hunt_them_down"
+        },
+        {
+          "text": "Jump training?",
+          "next": "q_mix_jump",
+          "id": "brickx_q_mix_jump_training"
+        },
+        {
+          "text": "Other Jimmies' music?",
+          "next": "q_mix_others",
+          "id": "brickx_q_mix_other_jimmies_music"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "q_mix_jump": {
+      "text": "Jump trainin'. Ya jump. Then ya jump again. Power Rush on the tape and I'm hoppin' clean over rats.",
+      "options": [
+        {
+          "text": "I'll find Power Rush.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_mix_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_mix_taken"
+            }
+          ],
+          "id": "brickx_q_mijump_i_ll_find_power_rush"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "q_mix",
+          "id": "brickx_q_mijump_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1040
+      }
+    },
+    "q_mix_others": {
+      "text": "Weak. Royal Jimmy plays harps. Slums Jimmy plays a tin can with a rat in it. That ain't music, that's a hostage.",
+      "options": [
+        {
+          "text": "Ha. Classics, then.",
+          "next": "q_mix",
+          "id": "brickx_q_miothers_ha_classics_then"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1290
+      }
+    },
+    "q_mix_done": {
+      "text": "Ya FOUND 'em? Danger Zone! Oh, my walks are gonna be so DANGEROUS. Ya got great taste, Jimmy. Here.",
+      "options": [
+        {
+          "text": "Walk proud, Jimmy.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_mix_done"
+            }
+          ],
+          "id": "brickx_q_midone_walk_proud_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "q_owe": {
+      "text": "Okay. Real talk. I owe a Jimmy hundreds of bricks. End of the month, or he tells the paladins. I'm beggin' ya.",
+      "options": [
+        {
+          "text": "Which Jimmy?",
+          "next": "q_owe_who",
+          "id": "brickx_q_owe_which_jimmy"
+        },
+        {
+          "text": "I'll help.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_owe_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_owe_taken"
+            }
+          ],
+          "id": "brickx_q_owe_i_ll_help"
+        },
+        {
+          "text": "Royal owes YOU bricks.",
+          "next": "q_owe_irony",
+          "id": "brickx_q_owe_royal_owes_you_bricks"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1790
+      }
+    },
+    "q_owe_who": {
+      "text": "Which Jimmy? ...A Jimmy. Big Jimmy. Paladin cousin. Don't look at me like that. Everybody's got a cousin.",
+      "options": [
+        {
+          "text": "I'll help.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_owe_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_owe_taken"
+            }
+          ],
+          "id": "brickx_q_owe_who_i_ll_help"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "brickx_q_owe_who_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 790
+      }
+    },
+    "q_owe_irony": {
+      "text": "Yeah, and I see the irony, alright? I ain't blind. I'm just broke. Broke AND ironic. Worst combo.",
+      "options": [
+        {
+          "text": "I'll help anyway.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_owe_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_owe_taken"
+            }
+          ],
+          "id": "brickx_q_owe_irony_i_ll_help_anyway"
+        },
+        {
+          "text": "Go collect from Royal.",
+          "next": "royal_mess",
+          "id": "brickx_q_owe_irony_go_collect_from_royal"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1040
+      }
+    },
+    "q_owe_done": {
+      "text": "Bricks delivered? Paladins called off? {name}, I owe ya. In bricks. ...Kiddin'! Take this. It ain't a brick.",
+      "options": [
+        {
+          "text": "Phew.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_owe_done"
+            }
+          ],
+          "id": "brickx_q_owe_done_phew"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "q_dad": {
+      "text": "Dad got a loft, bare walls. He needs fire paintings to show the God of Bricks some pride. And I need him to love me.",
+      "options": [
+        {
+          "text": "I'll find paintings.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_dad_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_dad_taken"
+            }
+          ],
+          "id": "brickx_q_dad_i_ll_find_paintings"
+        },
+        {
+          "text": "Your dad doesn't?",
+          "next": "q_dad_love",
+          "id": "brickx_q_dad_your_dad_doesn_t"
+        },
+        {
+          "text": "The mattress loan dad?",
+          "next": "plans_loan",
+          "id": "brickx_q_dad_the_mattress_loan_dad"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1540
+      }
+    },
+    "q_dad_love": {
+      "text": "He loves me. He loves bricks more. Fair, honestly. A brick never borrowed a million gold for mattresses.",
+      "options": [
+        {
+          "text": "I'll find paintings.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_dad_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_dad_taken"
+            }
+          ],
+          "id": "brickx_q_dad_love_i_ll_find_paintings"
+        },
+        {
+          "text": "Chin up, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "id": "brickx_q_dad_love_chin_up_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 540
+      }
+    },
+    "q_contest": {
+      "text": "Brickton burger-eatin' contest. Champ eats five. More than five is a waste. I need burgers to practice. Lots.",
+      "options": [
+        {
+          "text": "I'll bring burgers.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_eat_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_eat_taken"
+            }
+          ],
+          "id": "brickx_q_contest_i_ll_bring_burgers"
+        },
+        {
+          "text": "Try other districts?",
+          "next": "q_contest_taste",
+          "id": "brickx_q_contest_try_other_districts"
+        },
+        {
+          "text": "Five's not much.",
+          "next": "q_contest_five",
+          "id": "brickx_q_contest_five_s_not_much"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "q_contest_taste": {
+      "text": "A taste test! Every district's burger. Grove, Darkvale, Southshire, Moon Bay. And milk. I ain't a heathen.",
+      "options": [
+        {
+          "text": "Who wins?",
+          "next": "q_contest_win",
+          "id": "brickx_q_contest_taste_who_wins"
+        },
+        {
+          "text": "I'll bring burgers.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "brick_q_eat_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "brick_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_eat_taken"
+            }
+          ],
+          "id": "brickx_q_contest_taste_i_ll_bring_burgers"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "q_contest_win": {
+      "text": "Brickton wins. Obviously. But I gotta eat the others to say so with authority. Science, Jimmy.",
+      "options": [
+        {
+          "text": "Science.",
+          "next": "greet",
+          "id": "brickx_q_contest_win_science"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "q_contest_five": {
+      "text": "Five BIG ones, pal. Brick-sized. Last champ ate six and got disqualified. For wastin'.",
+      "options": [
+        {
+          "text": "Ha. Burgers it is.",
+          "next": "q_contest",
+          "id": "brickx_q_contest_five_ha_burgers_it_is"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "x_check": {
+      "text": "Ey, {name}! How're them jobs comin'? And don't tell me 'a week away'. That's Royal talk.",
+      "alt": [
+        "{name}! Ya been workin' or walkin'? Both's fine. Talk to me.",
+        "There's my Jimmy! Tell me some jobs got done. Lie if ya have to."
+      ],
+      "options": [
+        {
+          "text": "Got your lunch.",
+          "next": "q_lunch_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "brick_q_lunch_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "brick_q_lunch_done"
+            }
+          ],
+          "id": "brickx_check_got_your_lunch"
+        },
+        {
+          "text": "Got your fish.",
+          "next": "q_fish_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "brick_q_fish_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "brick_q_fish_done"
+            }
+          ],
+          "id": "brickx_check_got_your_fish"
+        },
+        {
+          "text": "Other jobs...",
+          "next": "x_check2",
+          "id": "brickx_check_other_jobs"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "x_check2": {
+      "text": "Go on, go on. What else ya got for me?",
+      "options": [
+        {
+          "text": "Rats are handled.",
+          "next": "q_rats_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "brick_q_rats_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "brick_q_rats_done"
+            }
+          ],
+          "id": "brickx_check2_rats_are_handled"
+        },
+        {
+          "text": "Found your deed.",
+          "next": "q_deed_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "brick_q_deed_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "brick_q_deed_done"
+            }
+          ],
+          "id": "brickx_check2_found_your_deed"
+        },
+        {
+          "text": "More...",
+          "next": "x_check3",
+          "id": "brickx_check2_more"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "x_check3": {
+      "text": "Keep 'em comin'. I'm a busy Jimmy.",
+      "options": [
+        {
+          "text": "Your tapes.",
+          "next": "q_mix_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "brick_q_mix_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "brick_q_mix_done"
+            }
+          ],
+          "id": "brickx_check3_your_tapes"
+        },
+        {
+          "text": "Your brick debt.",
+          "next": "q_owe_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "brick_q_owe_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "brick_q_owe_done"
+            }
+          ],
+          "id": "brickx_check3_your_brick_debt"
+        },
+        {
+          "text": "Still working.",
+          "next": "greet",
+          "id": "brickx_check3_still_working"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "op_lunch": {
+      "text": "Ey! {name}! I walked all the way here and forgot my lunch. On the counter. Next to the brick. I'm STARVIN'.",
+      "options": [
+        {
+          "text": "Want me to grab some?",
+          "next": "q_lunch",
+          "id": "brickx_op_lunch_want_me_to_grab_some"
+        },
+        {
+          "text": "Got any other work?",
+          "next": "x_jobs",
+          "id": "brickx_op_lunch_got_any_other_work"
+        },
+        {
+          "text": "Not my problem.",
+          "next": "greet",
+          "id": "brickx_op_lunch_not_my_problem"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_rats": {
+      "text": "Saw a rat carryin' a smaller rat. Like a backpack. They're organizin', Jimmy. They got a UNION now.",
+      "options": [
+        {
+          "text": "Let's wipe them out.",
+          "next": "q_species",
+          "id": "brickx_op_rats_let_s_wipe_them_out"
+        },
+        {
+          "text": "Good for them.",
+          "next": "rats_defend",
+          "id": "brickx_op_rats_good_for_them"
+        },
+        {
+          "text": "Anyway...",
+          "next": "greet",
+          "id": "brickx_op_rats_anyway"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "op_deed": {
+      "text": "Don't panic. I ain't panickin'. YOU'RE panickin'. ...I lost the deed to my house, Jimmy.",
+      "options": [
+        {
+          "text": "Whoa. What happened?",
+          "next": "q_deed",
+          "id": "brickx_op_deed_whoa_what_happened"
+        },
+        {
+          "text": "Calm down, Jimmy.",
+          "next": "greet",
+          "id": "brickx_op_deed_calm_down_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_fish": {
+      "text": "Smell that? Fish. Up at five catchin' Brickton naturals. Five's the time. Ya fish, pal?",
+      "options": [
+        {
+          "text": "I fish.",
+          "next": "q_fish",
+          "id": "brickx_op_fish_i_fish"
+        },
+        {
+          "text": "Not really.",
+          "next": "greet",
+          "id": "brickx_op_fish_not_really"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "op_slums": {
+      "text": "Slums Jimmy's diggin' a tunnel. I hear it under my condo at night. Scrape scrape scrape. He thinks I don't know.",
+      "options": [
+        {
+          "text": "Under YOUR condo?",
+          "next": "op_slums2",
+          "id": "brickx_op_slums_under_your_condo"
+        },
+        {
+          "text": "Got any jobs?",
+          "next": "x_jobs",
+          "id": "brickx_op_slums_got_any_jobs"
+        },
+        {
+          "text": "Back to business.",
+          "next": "greet",
+          "id": "brickx_op_slums_back_to_business"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "op_slums2": {
+      "text": "Says he's headed for Royal's bank vault. Muk Boy can't dig straight. He'll pop up in my bathtub. Again.",
+      "options": [
+        {
+          "text": "Again?!",
+          "next": "op_slums3",
+          "id": "brickx_op_slums2_again"
+        },
+        {
+          "text": "Ha. Anyway...",
+          "next": "greet",
+          "id": "brickx_op_slums2_ha_anyway"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "op_slums3": {
+      "text": "Last time he came up through my floor yellin' JIMMY. I hit him with a brick. He said thanks. Weird guy.",
+      "options": [
+        {
+          "text": "Tell me about him.",
+          "next": "slums_rant",
+          "id": "brickx_op_slums3_tell_me_about_him"
+        },
+        {
+          "text": "Weird guy.",
+          "next": "greet",
+          "id": "brickx_op_slums3_weird_guy"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "op_royal": {
+      "text": "Royal Jimmy rented the VOLCANO for a party. I wasn't invited. I wouldn'ta gone. But I wasn't INVITED, Jimmy.",
+      "options": [
+        {
+          "text": "Wanna crash it?",
+          "next": "op_royal2",
+          "id": "brickx_op_royal_wanna_crash_it"
+        },
+        {
+          "text": "He's afraid of salad.",
+          "next": "op_royal3",
+          "id": "brickx_op_royal_he_s_afraid_of_salad"
+        },
+        {
+          "text": "His loss.",
+          "next": "greet",
+          "id": "brickx_op_royal_his_loss"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 790
+      }
+    },
+    "op_royal2": {
+      "text": "Crash it? With a brick? ...Tempting. Mister Mustache cries when his canapes get dusty. I'll think about it.",
+      "options": [
+        {
+          "text": "Let's talk Royal.",
+          "next": "royal_rant",
+          "id": "brickx_op_royal2_let_s_talk_royal"
+        },
+        {
+          "text": "Think hard.",
+          "next": "greet",
+          "id": "brickx_op_royal2_think_hard"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 290
+      }
+    },
+    "op_royal3": {
+      "text": "SALAD?! Grown man, scared of lettuce? Ha! I'm puttin' a leaf on his doorstep. Just one. Psychological warfare.",
+      "options": [
+        {
+          "text": "Ruthless.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "id": "brickx_op_royal3_ruthless"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 540
+      }
+    },
+    "op_air": {
+      "text": "Packin' my bags! Airship's takin' me back to guard the Dwarven Keeps for a few months. Ya gonna miss me?",
+      "options": [
+        {
+          "text": "Need anything?",
+          "next": "q_airport",
+          "id": "brickx_op_air_need_anything"
+        },
+        {
+          "text": "Who'll guard Brickton?",
+          "next": "op_air2",
+          "id": "brickx_op_air_who_ll_guard_brickton"
+        },
+        {
+          "text": "Not really.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ],
+          "id": "brickx_op_air_not_really"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "op_air2": {
+      "text": "Brickton guards itself. Every Jimmy's got a brick. That's a militia, pal. A brick militia.",
+      "options": [
+        {
+          "text": "Need snacks for the trip?",
+          "next": "q_airport",
+          "id": "brickx_op_air2_need_snacks_for_the_tr"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "brickx_op_air2_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "op_oil": {
+      "text": "Them new automobiles go VROOM and then go nothin'. Know why? No oil. Know who's gonna sell oil? This Jimmy.",
+      "options": [
+        {
+          "text": "Tell me more.",
+          "next": "q_oil",
+          "id": "brickx_op_oil_tell_me_more"
+        },
+        {
+          "text": "Good luck.",
+          "next": "greet",
+          "id": "brickx_op_oil_good_luck"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "op_eat": {
+      "text": "Don't talk to me, I'm in trainin'. Burger-eatin' contest. I'm up to four. Need five. Five's the max.",
+      "options": [
+        {
+          "text": "Need burgers?",
+          "next": "q_contest",
+          "id": "brickx_op_eat_need_burgers"
+        },
+        {
+          "text": "Go get 'em, champ.",
+          "next": "greet",
+          "id": "brickx_op_eat_go_get_em_champ"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "op_music": {
+      "text": "My walks got STALE, Jimmy. Stale walks. No beat, no swagger. I'm just a guy movin' his legs.",
+      "options": [
+        {
+          "text": "Need music?",
+          "next": "q_mix",
+          "id": "brickx_op_music_need_music"
+        },
+        {
+          "text": "Walk to your heartbeat.",
+          "next": "op_music2",
+          "id": "brickx_op_music_walk_to_your_heartbeat"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "op_music2": {
+      "text": "My heartbeat? It goes thump-thump-brick. ...That's a pretty good beat, actually. Still want tapes though.",
+      "options": [
+        {
+          "text": "I'll find tapes.",
+          "next": "q_mix",
+          "id": "brickx_op_music2_i_ll_find_tapes"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "brickx_op_music2_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "op_six": {
+      "text": "I'm in a MOOD. Somebody counted to six on my street. Out loud. In front of kids, Jimmy. KIDS.",
+      "options": [
+        {
+          "text": "Who would do that?",
+          "next": "op_six2",
+          "id": "brickx_op_six_who_would_do_that"
+        },
+        {
+          "text": "Six is just a number.",
+          "next": "op_six3",
+          "id": "brickx_op_six_six_is_just_a_number"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "op_six2": {
+      "text": "Probably a Royal. They count past five for FUN. Sick people. Anyway, ya need somethin'?",
+      "options": [
+        {
+          "text": "Got any work?",
+          "next": "x_jobs",
+          "id": "brickx_op_six2_got_any_work"
+        },
+        {
+          "text": "Just saying hi.",
+          "next": "greet",
+          "id": "brickx_op_six2_just_saying_hi"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
+      }
+    },
+    "op_six3": {
+      "text": "Just a number?! So's a brick through your window, pal. ...Kiddin'. Mostly. Don't say it again.",
+      "options": [
+        {
+          "text": "Sorry, Jimmy.",
+          "next": "greet",
+          "id": "brickx_op_six3_sorry_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 12250,
+        "y": 40
+      }
+    },
+    "op_owe": {
+      "text": "{name}. Pal. Buddy. Hypothetically. If a Jimmy owed hundreds of bricks... how fast can a Jimmy run?",
+      "options": [
+        {
+          "text": "What did you do?",
+          "next": "q_owe",
+          "id": "brickx_op_owe_what_did_you_do"
+        },
+        {
+          "text": "Not fast enough.",
+          "next": "greet",
+          "id": "brickx_op_owe_not_fast_enough"
+        }
+      ],
+      "editor": {
+        "x": 12620,
+        "y": 40
+      }
+    },
+    "op_dad": {
+      "text": "My DAD moved to Brickton! Big loft, bare walls. A man's walls gotta show pride to the God of Bricks, ya know?",
+      "options": [
+        {
+          "text": "Need help?",
+          "next": "q_dad",
+          "id": "brickx_op_dad_need_help"
+        },
+        {
+          "text": "Tell me about the god.",
+          "next": "brick_god",
+          "id": "brickx_op_dad_tell_me_about_the_god"
+        }
+      ],
+      "editor": {
+        "x": 12990,
+        "y": 40
       }
     }
   }

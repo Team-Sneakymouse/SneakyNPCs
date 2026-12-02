@@ -73,7 +73,48 @@
       ]
     },
     {
-      "node": "greet"
+      "node": "mx_snailback",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_snail_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_snail_done"
+        }
+      ]
+    },
+    {
+      "node": "mx_bdayback",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_bday_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_bday_done"
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "mx_opgravy",
+        "mx_opmonkey",
+        "mx_opbday",
+        "mx_opcrush",
+        "mx_opcasino",
+        "mx_ophole",
+        "mx_opshark",
+        "mx_optooth",
+        "mx_opmood",
+        "mx_opmagic",
+        "mx_opscoot",
+        "mx_opfuture",
+        "mx_oplock"
+      ]
     }
   ],
   "nodes": {
@@ -198,8 +239,15 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1290
-      }
+        "y": 1790
+      },
+      "alt": [
+        "Ahoy {name}! Tide's high, spirits higher. Nobody's on my deck. What'll it be?",
+        "{name}! Back in Moonbay! Smell that? Salt and success. What can old Jimmy do?",
+        "There's my favourite Jimmy. Well, {name}. You know what I mean. What's up?",
+        "Ahoy! Caught three fish and a boot today. The boot was the best one. What's new?",
+        "{name}, my friend! The moon's still up there. I checked. What'll it be?"
+      ]
     },
     "chat_hub": {
       "text": "Pull up a crate. I got fish tales, moon facts and dock gossip. Pick your poison. Not literally, that's the pufferfish.",
@@ -222,8 +270,13 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2540
-      }
+        "y": 3040
+      },
+      "alt": [
+        "Sit, sit. Fish tales, moon facts or dock gossip? All fresh. Mostly.",
+        "Chat time! I got fish, I got moon, I got dirt. Not Southshire dirt. Gossip dirt.",
+        "Pull up a crate, Jimmy. Fish, moon or gossip? The puffer's off limits."
+      ]
     },
     "fish_hub": {
       "text": "Moonbay's got the best fish in the city. Moonrays, glimmerscales, starfall salmon. Southshire's got a river with three tired carp in it.",
@@ -463,6 +516,11 @@
           "id": "moonbay_sleep_2",
           "text": "Shadows?",
           "next": "board"
+        },
+        {
+          "id": "moonbx_sleep_help",
+          "text": "Need a hand, Jimmy?",
+          "next": "mx_jobs"
         }
       ],
       "editor": {
@@ -711,7 +769,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 290
+        "y": 540
       }
     },
     "shells": {
@@ -738,11 +796,16 @@
           "id": "moonbay_shells_2",
           "text": "Rocks with dreams?",
           "next": "who_started"
+        },
+        {
+          "id": "moonbx_shells_more",
+          "text": "Any more work, Cap?",
+          "next": "mx_jobs"
         }
       ],
       "editor": {
         "x": 2260,
-        "y": 290
+        "y": 1040
       }
     },
     "walking": {
@@ -761,7 +824,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 540
+        "y": 790
       }
     },
     "south_hub": {
@@ -785,8 +848,12 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2790
-      }
+        "y": 3290
+      },
+      "alt": [
+        "Southshire. Sheep, fields, and a Jimmy who calls a river a lake. What about him?",
+        "Him? Mister Walking Here? What's dirt country done now?"
+      ]
     },
     "feud_why": {
       "text": "He says Southshire has the best fish. FISH, Jimmy. From a RIVER. I've got a whole bay. With a moon on top.",
@@ -1599,6 +1666,1453 @@
       "editor": {
         "x": 40,
         "y": 1040
+      }
+    },
+    "mx_opgravy": {
+      "text": "Jimmy! I won a lifetime supply of gravy! Problem is, I got nowhere to put it. The gravy boat docks Tuesday.",
+      "options": [
+        {
+          "id": "moonbx_opgravy_1",
+          "text": "Congrats? I guess?",
+          "next": "greet"
+        },
+        {
+          "id": "moonbx_opgravy_2",
+          "text": "Where will it go?",
+          "next": "mx_gravy"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "mx_opmonkey": {
+      "text": "Monkeys again, Jimmy. Came down the mountain, stole my hat, wore it better than me. I'm building a trap.",
+      "options": [
+        {
+          "id": "moonbx_opmonkey_1",
+          "text": "What kind of trap?",
+          "next": "mx_monkey"
+        },
+        {
+          "id": "moonbx_opmonkey_2",
+          "text": "Morning, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "mx_opbday": {
+      "text": "Jimmy, what day is it? ...Oh no. My birthday was last week. I missed it. Nobody told me. I didn't tell me.",
+      "options": [
+        {
+          "id": "moonbx_opbday_1",
+          "text": "Throw a party!",
+          "next": "mx_bday"
+        },
+        {
+          "id": "moonbx_opbday_2",
+          "text": "Happy late birthday.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "mx_opcrush": {
+      "text": "Shh, act casual. Don't look! ...Okay, look. See them by the docks? Most beautiful thing in Moonbay.",
+      "options": [
+        {
+          "id": "moonbx_opcrush_1",
+          "text": "Who is it?",
+          "next": "mx_crush"
+        },
+        {
+          "id": "moonbx_opcrush_2",
+          "text": "That's a gull, Jimmy.",
+          "next": "mx_crush"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "mx_opcasino": {
+      "text": "Gulls say Southshire Jimmy's opening a CASINO. In a field. The sheep are dealing, Jimmy. Sheep can't shuffle!",
+      "options": [
+        {
+          "id": "moonbx_opcasino_1",
+          "text": "Can sheep shuffle?",
+          "next": "south_hub"
+        },
+        {
+          "id": "moonbx_opcasino_2",
+          "text": "Sounds kinda fun.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "mx_ophole": {
+      "text": "Southshire Jimmy's feeding WORMS to the black hole the Grand Paladin guards. If reality ends, I blame dirt country.",
+      "options": [
+        {
+          "id": "moonbx_ophole_1",
+          "text": "He's doing what?!",
+          "next": "mx_hole"
+        },
+        {
+          "id": "moonbx_ophole_2",
+          "text": "Classic Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "mx_hole": {
+      "text": "Ten jars of worms. Ninety-nine a jar. He thinks a black hole is just a big fish. ...If it works, I want in. Think of the bait.",
+      "options": [
+        {
+          "id": "moonbx_hole_1",
+          "text": "You two are trouble.",
+          "next": "greet"
+        },
+        {
+          "id": "moonbx_hole_2",
+          "text": "About Southshire...",
+          "next": "south_hub"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "mx_opshark": {
+      "text": "Sharks in the lake, Jimmy. I saw a fin. Might've been a guy swimming in a hat. Either way, I'm brewing repellent.",
+      "options": [
+        {
+          "id": "moonbx_opshark_1",
+          "text": "What's in it?",
+          "next": "mx_shark"
+        },
+        {
+          "id": "moonbx_opshark_2",
+          "text": "A guy in a hat?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "mx_optooth": {
+      "text": "Mmph. Ah mished my dentisht. Gonna do it myshelf. How hard can it be? Pliersh and wine, Jimmy.",
+      "options": [
+        {
+          "id": "moonbx_optooth_1",
+          "text": "Please don't.",
+          "next": "mx_dentist"
+        },
+        {
+          "id": "moonbx_optooth_2",
+          "text": "Good luck!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "mx_opmood": {
+      "text": "Moon's a thin little slice tonight. Like a fingernail. I feel thin too, Jimmy. Emotionally. Hold my shell.",
+      "options": [
+        {
+          "id": "moonbx_opmood_1",
+          "text": "You okay, Jimmy?",
+          "next": "moon"
+        },
+        {
+          "id": "moonbx_opmood_2",
+          "text": "(Hold the shell.)",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "mx_opmagic": {
+      "text": "Hellllo Jimmy! Pick a card, any card. ...I don't have cards. But I'm a magician now. I need a big scary box.",
+      "options": [
+        {
+          "id": "moonbx_opmagic_1",
+          "text": "A scary box?",
+          "next": "mx_magic"
+        },
+        {
+          "id": "moonbx_opmagic_2",
+          "text": "Ta-da?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "mx_opscoot": {
+      "text": "Were you ever a scoot, Jimmy? Camping, knots, badges? I never got to be one. Ten badges. I'd die happy.",
+      "options": [
+        {
+          "id": "moonbx_opscoot_1",
+          "text": "Tell me about it.",
+          "next": "mx_scoot"
+        },
+        {
+          "id": "moonbx_opscoot_2",
+          "text": "Never was.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "mx_opfuture": {
+      "text": "Jimmy! JIMMY! I can see the FUTURE! I just need a painting and a song to announce it. A countdown song!",
+      "options": [
+        {
+          "id": "moonbx_opfuture_1",
+          "text": "What's the plan?",
+          "next": "mx_future"
+        },
+        {
+          "id": "moonbx_opfuture_2",
+          "text": "Calm down, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "mx_oplock": {
+      "text": "Funny story. I locked myself out. Five locks, Jimmy. All locked. I'm sleeping on the deck again.",
+      "options": [
+        {
+          "id": "moonbx_oplock_1",
+          "text": "Five locks?",
+          "next": "mx_lock"
+        },
+        {
+          "id": "moonbx_oplock_2",
+          "text": "Got any work?",
+          "next": "mx_jobs"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "mx_jobs": {
+      "text": "Work? Oh, I got work. Odd jobs, party jobs, and jobs I can't explain. Pick a pile, first mate.",
+      "options": [
+        {
+          "id": "moonbx_jobs_1",
+          "text": "Odd jobs.",
+          "next": "mx_jobsodd"
+        },
+        {
+          "id": "moonbx_jobs_2",
+          "text": "Party jobs.",
+          "next": "mx_jobsparty"
+        },
+        {
+          "id": "moonbx_jobs_3",
+          "text": "Strange ones.",
+          "next": "mx_jobsweird"
+        }
+      ],
+      "alt": [
+        "Ahoy, a helper! Jimmy's got piles of jobs. Smelly, fun, or weird. Which pile?",
+        "Need work? The gulls won't help me, so you're hired. Pick a pile, Jimmy.",
+        "Jobs! I write them on shells. Lost most of the shells. What kind you want?"
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "mx_jobsodd": {
+      "text": "Odd jobs. A racing snail, shark repellent, and a guy who locked himself out. The guy is me.",
+      "options": [
+        {
+          "id": "moonbx_jobsodd_1",
+          "text": "Racing snail?",
+          "next": "mx_snail"
+        },
+        {
+          "id": "moonbx_jobsodd_2",
+          "text": "Shark repellent.",
+          "next": "mx_shark"
+        },
+        {
+          "id": "moonbx_jobsodd_3",
+          "text": "Locked out?",
+          "next": "mx_lock"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "mx_jobsparty": {
+      "text": "Party jobs! My lost birthday, a gravy situation, and a cookout on my new deck.",
+      "options": [
+        {
+          "id": "moonbx_jobsparty_1",
+          "text": "Your birthday.",
+          "next": "mx_bday"
+        },
+        {
+          "id": "moonbx_jobsparty_2",
+          "text": "Gravy situation?",
+          "next": "mx_gravy"
+        },
+        {
+          "id": "moonbx_jobsparty_3",
+          "text": "The cookout.",
+          "next": "mx_grill"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "mx_jobsweird": {
+      "text": "Strange ones. A magic act, a plan for the future, and a tooth. Don't ask about the tooth. Okay, ask.",
+      "options": [
+        {
+          "id": "moonbx_jobsweird_1",
+          "text": "Magic act?",
+          "next": "mx_magic"
+        },
+        {
+          "id": "moonbx_jobsweird_2",
+          "text": "The future.",
+          "next": "mx_future"
+        },
+        {
+          "id": "moonbx_jobsweird_3",
+          "text": "The tooth.",
+          "next": "mx_dentist"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "mx_snail": {
+      "text": "Bug race with the other Jimmys! I need a racing snail. Doesn't have to be fast. Just has to look fast. Stripes.",
+      "options": [
+        {
+          "id": "moonbx_snail_1",
+          "text": "I'll find one.",
+          "next": "mx_snailtake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_snail_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_snail_2",
+          "text": "Can I make one?",
+          "next": "mx_snailmake"
+        },
+        {
+          "id": "moonbx_snail_3",
+          "text": "Snails are slow.",
+          "next": "mx_snailslow"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "mx_snailmake": {
+      "text": "Make one? A shell, a dead rat, five glues... Jimmy, that's not a snail, that's a crime. A fast crime, though. Do it.",
+      "options": [
+        {
+          "id": "moonbx_snailmake_1",
+          "text": "On it.",
+          "next": "mx_snailtake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_snail_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_snailmake_2",
+          "text": "Back.",
+          "next": "mx_jobs"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "mx_snailslow": {
+      "text": "Slow? Grove Jimmy's beetle napped mid-race and still came third. It's about heart, Jimmy. Snail heart.",
+      "options": [
+        {
+          "id": "moonbx_snailslow_1",
+          "text": "Fine, I'll look.",
+          "next": "mx_snailtake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_snail_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_snailslow_2",
+          "text": "Back.",
+          "next": "mx_jobs"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 540
+      }
+    },
+    "mx_snailtake": {
+      "text": "Good Jimmy! Name it something fast. Not Jimmy. Brickton Jimmy named his Jimmy and lost track of it.",
+      "options": [
+        {
+          "id": "moonbx_snailtake_1",
+          "text": "Lightning Shell!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbx_snailtake_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "mx_snailback": {
+      "text": "Jimmy! The race was yesterday. My snail came fifth. More than five is a waste, so fifth is basically first!",
+      "options": [
+        {
+          "id": "moonbx_snailback_1",
+          "text": "Congrats, Jimmy!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_snail_done"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "moonbx_snailback_2",
+          "text": "Fifth of how many?",
+          "next": "mx_snailfifth",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_snail_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "mx_snailfifth": {
+      "text": "Fifth of five, Jimmy. Don't ruin it. The snail's very proud. It's wearing the ribbon. Well, it's under the ribbon.",
+      "options": [
+        {
+          "id": "moonbx_snailfifth_1",
+          "text": "Proud snail.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "mx_bday": {
+      "text": "A party! But I'm new-ish in town. I only know you and the gulls. Gulls don't bring presents. They take sandwiches.",
+      "options": [
+        {
+          "id": "moonbx_bday_1",
+          "text": "I'll get a cake.",
+          "next": "mx_bdaycake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_bday_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_bday_2",
+          "text": "Invite Southshire!",
+          "next": "mx_bdaysouth"
+        },
+        {
+          "id": "moonbx_bday_3",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "mx_bdaysouth": {
+      "text": "Invite HIM? To MY party? ...He'd bring a sheep. He always brings a sheep. Fine. One sheep. Tell no one I said yes.",
+      "options": [
+        {
+          "id": "moonbx_bdaysouth_1",
+          "text": "I'll tell him.",
+          "next": "mx_bdaycake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_bday_taken"
+            },
+            {
+              "type": "flag",
+              "flag": "moonbay_q_bday_south"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_bdaysouth_2",
+          "text": "Back.",
+          "next": "mx_bday"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2040
+      }
+    },
+    "mx_bdaycake": {
+      "text": "A cake with a moon on it! Oh, wait, I found a cake in my boat already. Not sure whose. Guest eats first, Jimmy.",
+      "options": [
+        {
+          "id": "moonbx_bdaycake_1",
+          "text": "Thanks, Jimmy!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbx_bdaycake_2",
+          "text": "Happy birthday!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1790
+      }
+    },
+    "mx_bdayback": {
+      "text": "Jimmy! The party! Twelve guests! Okay, three. You, a gull, and a sheep. Best birthday I ever forgot.",
+      "options": [
+        {
+          "id": "moonbx_bdayback_1",
+          "text": "Happy birthday!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_bday_done"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "moonbx_bdayback_2",
+          "text": "Did Southshire come?",
+          "next": "mx_bdaysheep",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_bday_south"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_bday_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "mx_bdaysheep": {
+      "text": "He came! He stood by the door all night. Said he was walking here. Left the sheep. I named it Jimmy.",
+      "options": [
+        {
+          "id": "moonbx_bdaysheep_1",
+          "text": "Aw, Jimmy.",
+          "next": "greet"
+        },
+        {
+          "id": "moonbx_bdaysheep_2",
+          "text": "About Southshire...",
+          "next": "south_hub"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "mx_gravy": {
+      "text": "Five inflatable pools. Brown, light brown, dark brown, mushroom, and mystery. The gravy boat's a week away. Always.",
+      "options": [
+        {
+          "id": "moonbx_gravy_1",
+          "text": "I'll find pools.",
+          "next": "mx_gravytake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_gravy_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_gravy_2",
+          "text": "Swim in it?",
+          "next": "mx_gravyswim"
+        },
+        {
+          "id": "moonbx_gravy_3",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "mx_gravyswim": {
+      "text": "Swim in gravy? Jimmy. JIMMY. ...Gravy spa. Southshire's got twenty pools of WATER. Water! Amateur.",
+      "options": [
+        {
+          "id": "moonbx_gravyswim_1",
+          "text": "Gravy spa!",
+          "next": "mx_gravytake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_gravy_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_gravyswim_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2540
+      }
+    },
+    "mx_gravytake": {
+      "text": "Good Jimmy. When the boat shows, you get first dip. Bring a biscuit. Bring two. Gravy's a two-biscuit job.",
+      "options": [
+        {
+          "id": "moonbx_gravytake_1",
+          "text": "Deal.",
+          "next": "greet"
+        },
+        {
+          "id": "moonbx_gravytake_2",
+          "text": "A week away, huh?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2290
+      }
+    },
+    "mx_grill": {
+      "text": "Deck's done, grill's hot! Cookout's bring your own meat, so chop chop. And torches. Lots. Fire likes friends.",
+      "options": [
+        {
+          "id": "moonbx_grill_1",
+          "text": "I'll bring meat.",
+          "next": "mx_grilltake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_grill_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_grill_2",
+          "text": "Who built the deck?",
+          "next": "mx_deck"
+        },
+        {
+          "id": "moonbx_grill_3",
+          "text": "Back.",
+          "next": "mx_jobs"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "mx_deck": {
+      "text": "Me! Birch planks, screws, bolts. Mostly bolts. Some screws went in sideways. It creaks like a sea shanty.",
+      "options": [
+        {
+          "id": "moonbx_deck_1",
+          "text": "Sounds solid.",
+          "next": "mx_grill"
+        },
+        {
+          "id": "moonbx_deck_2",
+          "text": "Back.",
+          "next": "mx_jobs"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 3040
+      }
+    },
+    "mx_grilltake": {
+      "text": "Ha! First burger's yours. Here, my grill notes. Secret recipe: more butter. That's the whole recipe.",
+      "options": [
+        {
+          "id": "moonbx_grilltake_1",
+          "text": "Thanks, chef!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 3
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbx_grilltake_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2790
+      }
+    },
+    "mx_shark": {
+      "text": "Homebrew repellent. Fifty meat, twenty-five blood. Sharks smell it and go elsewhere. Like Southshire.",
+      "options": [
+        {
+          "id": "moonbx_shark_1",
+          "text": "Sharks hate meat?",
+          "next": "mx_shark2"
+        },
+        {
+          "id": "moonbx_shark_2",
+          "text": "I'll gather it.",
+          "next": "mx_sharktake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_shark_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_shark_3",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "mx_shark2": {
+      "text": "Hate it? They LOVE it. That's the trick. I throw it far away and they go THERE. Science, Jimmy.",
+      "options": [
+        {
+          "id": "moonbx_shark2_1",
+          "text": "Genius.",
+          "next": "mx_sharktake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_shark_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_shark2_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 790
+      }
+    },
+    "mx_sharktake": {
+      "text": "Good Jimmy. Don't swim with pockets full of meat. I learned that one the hard way. Twice.",
+      "options": [
+        {
+          "id": "moonbx_sharktake_1",
+          "text": "Noted.",
+          "next": "greet"
+        },
+        {
+          "id": "moonbx_sharktake_2",
+          "text": "Back to jobs.",
+          "next": "mx_jobs"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1040
+      }
+    },
+    "mx_lock": {
+      "text": "Five locks. One door. I locked them all at once for safety. From the outside. Safety worked too well, Jimmy.",
+      "options": [
+        {
+          "id": "moonbx_lock_1",
+          "text": "I'll get keys.",
+          "next": "mx_locktake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_lock_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_lock_2",
+          "text": "Why five?",
+          "next": "mx_lockwhy"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "mx_lockwhy": {
+      "text": "Four for the shadow, one for Southshire Jimmy. More than five is a waste. Turns out five's a waste too.",
+      "options": [
+        {
+          "id": "moonbx_lockwhy_1",
+          "text": "I'll get keys.",
+          "next": "mx_locktake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_lock_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_lockwhy_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1540
+      }
+    },
+    "mx_locktake": {
+      "text": "Five skeleton keys. Don't laugh. The other Jimmys laughed. Grove Jimmy charged me to laugh.",
+      "options": [
+        {
+          "id": "moonbx_locktake_1",
+          "text": "No laughing.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "moonbx_locktake_2",
+          "text": "Heh.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1290
+      }
+    },
+    "mx_dentist": {
+      "text": "Some equipment, five bolts and fifty wines. Forty-nine for courage, one to rinse. I tested it on a fish. Fish is fine.",
+      "options": [
+        {
+          "id": "moonbx_dentist_1",
+          "text": "See a real dentist!",
+          "next": "mx_dentist2"
+        },
+        {
+          "id": "moonbx_dentist_2",
+          "text": "I'll fetch it.",
+          "next": "mx_dentisttake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_dentist_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_dentist_3",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2040
+      }
+    },
+    "mx_dentist2": {
+      "text": "A real dentist charges. I charge nothing. I'm my own best customer. ...My only customer.",
+      "options": [
+        {
+          "id": "moonbx_dentist2_1",
+          "text": "Fine, I'll help.",
+          "next": "mx_dentisttake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_dentist_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_dentist2_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 4290
+      }
+    },
+    "mx_dentisttake": {
+      "text": "You're a pal. If you hear screaming from my deck, that's just singing. Loud, wet singing.",
+      "options": [
+        {
+          "id": "moonbx_dentisttake_1",
+          "text": "Sure, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 4540
+      }
+    },
+    "mx_magic": {
+      "text": "A big scary box. Spikes inside, fake ones please. I step in, shut the lid, and POOF. I'm in the box. That's the trick.",
+      "options": [
+        {
+          "id": "moonbx_magic_1",
+          "text": "That's not a trick.",
+          "next": "mx_magic2"
+        },
+        {
+          "id": "moonbx_magic_2",
+          "text": "I'll find one.",
+          "next": "mx_magictake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_magic_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "mx_magic2": {
+      "text": "It's a trick if nobody opens the box. Southshire's wizards do real magic. I do theater. Theater's harder.",
+      "options": [
+        {
+          "id": "moonbx_magic2_1",
+          "text": "Okay, I'll help.",
+          "next": "mx_magictake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_magic_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_magic2_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 3290
+      }
+    },
+    "mx_magictake": {
+      "text": "My lovely assistant! First show's a week away. You hold the lid. If I don't come out, take my shells.",
+      "options": [
+        {
+          "id": "moonbx_magictake_1",
+          "text": "Deal.",
+          "next": "greet"
+        },
+        {
+          "id": "moonbx_magictake_2",
+          "text": "Break a leg.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 3540
+      }
+    },
+    "mx_future": {
+      "text": "The plan: every Jimmy gets a buddy Jimmy. No Jimmy alone. I need a light painting and the Final Countdown tape.",
+      "options": [
+        {
+          "id": "moonbx_future_1",
+          "text": "That's beautiful.",
+          "next": "mx_futuretake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_future_taken"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "moonbx_future_2",
+          "text": "Every Jimmy?",
+          "next": "mx_future2"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "mx_future2": {
+      "text": "Every Jimmy. Even Brickton Jimmy, who can't count his buddies. Even Southshire Jimmy. ...I'd buddy him. Shh.",
+      "options": [
+        {
+          "id": "moonbx_future2_1",
+          "text": "Your secret's safe.",
+          "next": "mx_futuretake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_future_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_future2_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 4040
+      }
+    },
+    "mx_futuretake": {
+      "text": "Find me that tape. Dun da-da daaa! ...That's the song, Jimmy. You'll know it when you hear it.",
+      "options": [
+        {
+          "id": "moonbx_futuretake_1",
+          "text": "Dun da-da daaa!",
+          "next": "greet"
+        },
+        {
+          "id": "moonbx_futuretake_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 3790
+      }
+    },
+    "mx_monkey": {
+      "text": "A hundred bananas and one golden banana for bait. Monkeys see gold, monkeys lose their minds. Like Carl's kobolds.",
+      "options": [
+        {
+          "id": "moonbx_monkey_1",
+          "text": "I'll get bananas.",
+          "next": "mx_monkeytake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_monkey_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_monkey_2",
+          "text": "Golden banana?",
+          "next": "mx_monkey2"
+        },
+        {
+          "id": "moonbx_monkey_3",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "mx_monkey2": {
+      "text": "Shiny, heavy, can't eat it. Perfect bait. I tried it on a gull. The gull filed a complaint.",
+      "options": [
+        {
+          "id": "moonbx_monkey2_1",
+          "text": "I'll get bananas.",
+          "next": "mx_monkeytake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_monkey_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_monkey2_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "mx_monkeytake": {
+      "text": "Good Jimmy. If a monkey's wearing my hat, get the hat first. Here, bananas for the road. Practice bait.",
+      "options": [
+        {
+          "id": "moonbx_monkeytake_1",
+          "text": "Thanks!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-banana",
+              "amount": 3
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbx_monkeytake_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "mx_crush": {
+      "text": "It's the lady who runs the bait shop. Or the moon. Can't decide, Jimmy. Both out of my league. One's in space.",
+      "options": [
+        {
+          "id": "moonbx_crush_1",
+          "text": "Chocolate and flowers.",
+          "next": "mx_crushplan",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_crush_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_crush_2",
+          "text": "Ask the moon out.",
+          "next": "mx_crushmoon"
+        },
+        {
+          "id": "moonbx_crush_3",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "mx_crushmoon": {
+      "text": "The moon said nothing. That's not a no, Jimmy. That's playing hard to get. For a billion years.",
+      "options": [
+        {
+          "id": "moonbx_crushmoon_1",
+          "text": "Try the bait shop.",
+          "next": "mx_crushplan",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_crush_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_crushmoon_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "mx_crushplan": {
+      "text": "Classic. Chocolate, mana blooms, black lotus. Here, practice giving me chocolate. ...No, you keep it. I'm nervous.",
+      "options": [
+        {
+          "id": "moonbx_crushplan_1",
+          "text": "Thanks, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-chocolate",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbx_crushplan_2",
+          "text": "Good luck!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "mx_scoot": {
+      "text": "The city ran a scoots program once. Camping, hunting, knots. Ten badges, all lost to time and couches.",
+      "options": [
+        {
+          "id": "moonbx_scoot_1",
+          "text": "I'll hunt them.",
+          "next": "mx_scoottake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_scoot_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_scoot_2",
+          "text": "Why so badly?",
+          "next": "mx_scoot2"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "mx_scoot2": {
+      "text": "My mee maw said I'd never be a scoot. Said I'd get lost in a tent. I DID get lost in a tent. A Jimmy can dream.",
+      "options": [
+        {
+          "id": "moonbx_scoot2_1",
+          "text": "I'll hunt them.",
+          "next": "mx_scoottake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "moonbay_q_scoot_taken"
+            }
+          ]
+        },
+        {
+          "id": "moonbx_scoot2_2",
+          "text": "Aw.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "mx_scoottake": {
+      "text": "Scoot's honor! That's a thing, right? Here, read up. Holy writ. It's scoot rules. Probably.",
+      "options": [
+        {
+          "id": "moonbx_scoottake_1",
+          "text": "Scoot's honor!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "moonbx_scoottake_2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
       }
     }
   }

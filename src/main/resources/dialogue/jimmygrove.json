@@ -137,7 +137,23 @@
       ]
     },
     {
-      "node": "greet"
+      "node": "greet",
+      "also": [
+        "grvx_op_sing",
+        "grvx_op_golem",
+        "grvx_op_rain",
+        "grvx_op_mafia",
+        "grvx_op_eggs",
+        "grvx_op_duck",
+        "grvx_op_bath",
+        "grvx_op_food",
+        "grvx_op_stars",
+        "grvx_op_abc",
+        "grvx_op_soap",
+        "grvx_op_top10",
+        "grvx_op_trees",
+        "grvx_op_hug"
+      ]
     }
   ],
   "nodes": {
@@ -225,7 +241,14 @@
       "editor": {
         "x": 40,
         "y": 2290
-      }
+      },
+      "alt": [
+        "Peace and petals, {name}! The mushrooms woke up just to say hello. Then went back to sleep. What brings you?",
+        "{name}! The bees told me you were coming. Bees know everything. What's on your mind?",
+        "Oh, {name}! I was just talking to a fern about you. Good things. Mostly. What can I do for you?",
+        "Welcome back, {name}. Breathe in. Smell that? That's nature. Or the squids. What do you need?",
+        "Hey, Jimmy! I mean {name}! The trees call everyone Jimmy. It's catching. What brings you to the Grove?"
+      ]
     },
     "topics": {
       "text": "Sit, sit. Mind the mushrooms, they're sleeping. What's on your mind, Jimmy?",
@@ -249,7 +272,11 @@
       "editor": {
         "x": 410,
         "y": 2040
-      }
+      },
+      "alt": [
+        "Sit with me, {name}. The moss is soft and the gossip is softer. Ask away.",
+        "Talk? Oh, I love talking. The trees don't talk back much. Well, they do, but slowly."
+      ]
     },
     "tea": {
       "text": "Herbal tea! Mint, chamomile, and a leaf I found that made me see sounds. Healthier than ale. Everything is healthier than ale.",
@@ -268,7 +295,10 @@
       "editor": {
         "x": 410,
         "y": 2290
-      }
+      },
+      "alt": [
+        "Tea time! Mint, chamomile, or the leaf that makes you hear colours. Healthier than ale. Everything is."
+      ]
     },
     "tea_drink": {
       "text": "Sip slow. Feel the roots in your toes? That's the tea. Or a root. We have a lot of roots. Take some mint for later.",
@@ -620,6 +650,11 @@
           "id": "grove_wk_back",
           "text": "Very zen.",
           "next": "greet"
+        },
+        {
+          "id": "grvx_wk_jobs",
+          "text": "Got any work for me?",
+          "next": "grvx_jobs"
         }
       ],
       "editor": {
@@ -666,6 +701,11 @@
           "id": "grove_gs_others",
           "text": "The other Jimmies.",
           "next": "gossip_others"
+        },
+        {
+          "id": "grvx_gs_jobs",
+          "text": "Need a hand with anything?",
+          "next": "grvx_jobs"
         }
       ],
       "editor": {
@@ -1595,6 +1635,1475 @@
       "editor": {
         "x": 410,
         "y": 790
+      }
+    },
+    "grvx_op_sing": {
+      "text": "Did you hear it last night? Singing from the lake. Lovely voice. Terrible lyrics. Mostly about you, {name}. I need earplugs.",
+      "options": [
+        {
+          "id": "grvx_ops_ears",
+          "text": "Earplugs?",
+          "next": "grvx_sing"
+        },
+        {
+          "id": "grvx_ops_who",
+          "text": "Who's singing?",
+          "next": "grvx_sing_who"
+        },
+        {
+          "id": "grvx_ops_back",
+          "text": "Sounds romantic.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 40
+      }
+    },
+    "grvx_op_golem": {
+      "text": "I'm building stone golems, Jimmy! To guard the Grove. They need ancient stone. Mossy. Old. Wise. Like me, but rockier.",
+      "options": [
+        {
+          "id": "grvx_opg_how",
+          "text": "Stone golems?",
+          "next": "grvx_golem"
+        },
+        {
+          "id": "grvx_opg_back",
+          "text": "What could go wrong?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 290
+      }
+    },
+    "grvx_op_rain": {
+      "text": "Look at that sky. Not one cloud. The ferns are thirsty, Jimmy. If we blast the right song, the gods will make it rain. That's science.",
+      "options": [
+        {
+          "id": "grvx_opr_song",
+          "text": "Which song?",
+          "next": "grvx_rain"
+        },
+        {
+          "id": "grvx_opr_dance",
+          "text": "Can we dance in it?",
+          "next": "grvx_dance"
+        },
+        {
+          "id": "grvx_opr_back",
+          "text": "That's not science.",
+          "next": "squids"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 540
+      }
+    },
+    "grvx_op_mafia": {
+      "text": "Shh! Is anyone behind you? A little hat? Smells of cheddar? Jimmy, I owe the Grove gang cheese. A LOT of cheese.",
+      "options": [
+        {
+          "id": "grvx_opm_how",
+          "text": "How much cheese?",
+          "next": "grvx_mafia"
+        },
+        {
+          "id": "grvx_opm_back",
+          "text": "Nobody's behind me.",
+          "next": "grvx_mafia_relief"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 790
+      }
+    },
+    "grvx_op_eggs": {
+      "text": "Somebody egged my house, Jimmy. And bricked it. Egg, brick, egg, brick. A very dwarven rhythm. I have suspicions.",
+      "options": [
+        {
+          "id": "grvx_ope_me",
+          "text": "That was me. Sorry.",
+          "next": "grvx_eggs_me",
+          "once": true,
+          "if": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_rival_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_eggs_confessed"
+            }
+          ]
+        },
+        {
+          "id": "grvx_ope_dwarf",
+          "text": "You think it's the dwarf?",
+          "next": "grvx_eggs"
+        },
+        {
+          "id": "grvx_ope_back",
+          "text": "Rough day, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 1040
+      }
+    },
+    "grvx_op_duck": {
+      "text": "A talking duck came by. Said it's rabbit season. Then another duck said duck season. Then they fought. I'm becoming a trapper.",
+      "options": [
+        {
+          "id": "grvx_opd_trap",
+          "text": "A trapper? You?",
+          "next": "grvx_trap"
+        },
+        {
+          "id": "grvx_opd_ducks",
+          "text": "Talking ducks?",
+          "next": "grvx_trap_duck"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 1290
+      }
+    },
+    "grvx_op_bath": {
+      "text": "Jimmy, look at my skin. Dull. A Jimmy told me a bath full of pennies gives you a bronze glow. Which Jimmy? A Jimmy.",
+      "options": [
+        {
+          "id": "grvx_opb_bath",
+          "text": "A penny bath?",
+          "next": "grvx_bath"
+        },
+        {
+          "id": "grvx_opb_back",
+          "text": "Your skin's fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 1540
+      }
+    },
+    "grvx_op_food": {
+      "text": "I'm eating healthy now, Jimmy. Fridge full of bananas, honey, eggs and grapes. I look at them every night. Then I order pizza.",
+      "options": [
+        {
+          "id": "grvx_opf_help",
+          "text": "Need more healthy food?",
+          "next": "grvx_food"
+        },
+        {
+          "id": "grvx_opf_pizza",
+          "text": "What kind of pizza?",
+          "next": "grvx_food_pizza"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 1790
+      }
+    },
+    "grvx_op_stars": {
+      "text": "Tonight me and a Jimmy are watching the stars. Music, swams, a blanket. The stars are a week away from perfect. Close enough.",
+      "options": [
+        {
+          "id": "grvx_opst_music",
+          "text": "What's the music?",
+          "next": "grvx_stars"
+        },
+        {
+          "id": "grvx_opst_week",
+          "text": "A week away?",
+          "next": "week"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 2040
+      }
+    },
+    "grvx_op_abc": {
+      "text": "I'm teaching the alphabet at the Magic School! Four letters at a time. Any more and heads pop. Today was A, B, C, and... Q?",
+      "options": [
+        {
+          "id": "grvx_opa_q",
+          "text": "Why Q?",
+          "next": "grvx_abc"
+        },
+        {
+          "id": "grvx_opa_back",
+          "text": "Very educational.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 2290
+      }
+    },
+    "grvx_op_soap": {
+      "text": "Jimmy, there are SOAP BUBBLES on my lake. Hundreds. The squids are squeaky clean. And they STILL smell. Somebody is 'purifying' it.",
+      "options": [
+        {
+          "id": "grvx_opso_who",
+          "text": "Who would do that?",
+          "next": "grvx_soap"
+        },
+        {
+          "id": "grvx_opso_squid",
+          "text": "Why do they still smell?",
+          "next": "squids"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 2540
+      }
+    },
+    "grvx_op_top10": {
+      "text": "Welcome back to Top Ten Numbers! This week: the ten rarest things you can fish up in the Grove. Number ten: a boot.",
+      "options": [
+        {
+          "id": "grvx_opt_more",
+          "text": "Number nine?",
+          "next": "grvx_top10"
+        },
+        {
+          "id": "grvx_opt_back",
+          "text": "Not today, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 2790
+      }
+    },
+    "grvx_op_trees": {
+      "text": "Shh. The trees are whispering again. They want paintings, Jimmy. Of themselves. Trees are VERY vain.",
+      "options": [
+        {
+          "id": "grvx_optr_paint",
+          "text": "Paintings of trees?",
+          "next": "grvx_paint"
+        },
+        {
+          "id": "grvx_optr_listen",
+          "text": "What else do they say?",
+          "next": "grvx_trees_say"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 40
+      }
+    },
+    "grvx_op_hug": {
+      "text": "I hugged every tree in the Grove today. Two hugged back. One of them was the dwarf, leaning on a tree. Awkward for everyone.",
+      "options": [
+        {
+          "id": "grvx_oph_dwarf",
+          "text": "The dwarf was here?",
+          "next": "grvx_hug_dwarf"
+        },
+        {
+          "id": "grvx_oph_back",
+          "text": "Sounds lovely.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 290
+      }
+    },
+    "grvx_jobs": {
+      "text": "Help? Oh, Jimmy, the Grove always needs help. The trees, the lake, and me. Mostly me. What sort of help?",
+      "options": [
+        {
+          "id": "grvx_jb_nature",
+          "text": "Nature stuff.",
+          "next": "grvx_jobs_nature"
+        },
+        {
+          "id": "grvx_jb_lake",
+          "text": "Lake stuff.",
+          "next": "grvx_jobs_lake"
+        },
+        {
+          "id": "grvx_jb_jimmy",
+          "text": "You stuff.",
+          "next": "grvx_jobs_me"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 540
+      }
+    },
+    "grvx_jobs_nature": {
+      "text": "The Grove needs stone golems, rain, and paintings for the vain trees. All very spiritual. Pick a path, little sapling.",
+      "options": [
+        {
+          "id": "grvx_jn_golem",
+          "text": "The golems.",
+          "next": "grvx_golem"
+        },
+        {
+          "id": "grvx_jn_rain",
+          "text": "The rain.",
+          "next": "grvx_rain"
+        },
+        {
+          "id": "grvx_jn_paint",
+          "text": "The paintings.",
+          "next": "grvx_paint"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 790
+      }
+    },
+    "grvx_jobs_lake": {
+      "text": "The lake sings, the squids smell, and the fish are ranked. Earplugs, a soap mystery, or the Top Ten list?",
+      "options": [
+        {
+          "id": "grvx_jl_sing",
+          "text": "The earplugs.",
+          "next": "grvx_sing"
+        },
+        {
+          "id": "grvx_jl_soap",
+          "text": "The soap mystery.",
+          "next": "grvx_soap"
+        },
+        {
+          "id": "grvx_jl_top",
+          "text": "The Top Ten.",
+          "next": "grvx_top10"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 1040
+      }
+    },
+    "grvx_jobs_me": {
+      "text": "Me? Well. There's a cheese debt, a penny bath, and some rabbits I'm pretending to hunt. Don't judge.",
+      "options": [
+        {
+          "id": "grvx_jm_mafia",
+          "text": "The cheese debt.",
+          "next": "grvx_mafia"
+        },
+        {
+          "id": "grvx_jm_bath",
+          "text": "The penny bath.",
+          "next": "grvx_bath"
+        },
+        {
+          "id": "grvx_jm_trap",
+          "text": "The rabbits.",
+          "next": "grvx_trap"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 1290
+      }
+    },
+    "grvx_sing": {
+      "text": "Goo, Jimmy. Ninety-nine globs. Squish it in your ears and you can't hear a thing. Or think. Or remember your name. Very restful.",
+      "options": [
+        {
+          "id": "grvx_sg_take",
+          "text": "I'll get the goo.",
+          "next": "grvx_sing_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_sing_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_sg_who",
+          "text": "Who's singing, though?",
+          "next": "grvx_sing_who"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 1540
+      }
+    },
+    "grvx_sing_who": {
+      "text": "I think it's the man standing in the lake. He doesn't move his lips. He doesn't move anything. But the song comes from him.",
+      "options": [
+        {
+          "id": "grvx_sgw_man",
+          "text": "The man in the lake?",
+          "next": "lake_man"
+        },
+        {
+          "id": "grvx_sgw_ears",
+          "text": "Earplugs, then.",
+          "next": "grvx_sing"
+        },
+        {
+          "id": "grvx_sgw_dwarf",
+          "text": "Could be the drunk fern.",
+          "next": "fern"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 1790
+      }
+    },
+    "grvx_sing_take": {
+      "text": "Bless your roots. Here, some notes I wrote down from the song. If you hum it backwards it's a recipe for muffins.",
+      "options": [
+        {
+          "id": "grvx_sgt_notes",
+          "text": "I'll take the notes.",
+          "next": "grvx_sing_notes",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "grvx_sgt_back",
+          "text": "Keep your muffins.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 2040
+      }
+    },
+    "grvx_sing_notes": {
+      "text": "Careful. Don't hum it forwards. Last time I hummed it forwards the squids all stood up. Squids can't stand, Jimmy.",
+      "options": [
+        {
+          "id": "grvx_sgn_back",
+          "text": "Backwards only.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 2290
+      }
+    },
+    "grvx_golem": {
+      "text": "Mossy cobblestone. Ninety-nine blocks. Moss means old, and old means wise. A wise golem won't step on the mushrooms.",
+      "options": [
+        {
+          "id": "grvx_gl_take",
+          "text": "I'll find mossy stone.",
+          "next": "grvx_golem_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_golem_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_gl_gerald",
+          "text": "The dwarf has a pet rock.",
+          "next": "grvx_golem_gerald"
+        },
+        {
+          "id": "grvx_gl_guard",
+          "text": "Guard against what?",
+          "next": "grvx_golem_guard"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 2540
+      }
+    },
+    "grvx_golem_gerald": {
+      "text": "Gerald? Oh, Gerald is PERFECT. Ancient. Mossy. Silent. But the dwarf would never part with him. He reads Gerald bedtime stories.",
+      "options": [
+        {
+          "id": "grvx_glg_take",
+          "text": "I'll find other stone.",
+          "next": "grvx_golem_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_golem_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_glg_back",
+          "text": "Leave Gerald alone.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 2790
+      }
+    },
+    "grvx_golem_guard": {
+      "text": "Axes, Jimmy. Dwarven axes. And the bank. And whatever's in the lake. Mostly axes.",
+      "options": [
+        {
+          "id": "grvx_glgu_take",
+          "text": "I'll get the stone.",
+          "next": "grvx_golem_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_golem_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_glgu_dwarf",
+          "text": "The dwarf again?",
+          "next": "dwarf"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 40
+      }
+    },
+    "grvx_golem_take": {
+      "text": "Wonderful! Once they're built, I'll teach them the chant. Five times, never six. Take these writs, the golems will need scripture.",
+      "options": [
+        {
+          "id": "grvx_glt_writs",
+          "text": "For the golems.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grvx_glt_back",
+          "text": "Golems can read?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 290
+      }
+    },
+    "grvx_rain": {
+      "text": "Here Comes the Rain. Obviously. The gods have to take the hint. Find me the mixtape and I'll blast it from the top of the World Tree.",
+      "options": [
+        {
+          "id": "grvx_rn_take",
+          "text": "I'll find the tape.",
+          "next": "grvx_rain_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_rain_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_rn_gods",
+          "text": "Do the gods take hints?",
+          "next": "grvx_rain_gods"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 540
+      }
+    },
+    "grvx_rain_gods": {
+      "text": "Last time I played a song about the sun, it was sunny for a week. Coincidence? Yes. But a GOOD one.",
+      "options": [
+        {
+          "id": "grvx_rng_take",
+          "text": "Fine. I'll find it.",
+          "next": "grvx_rain_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_rain_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_rng_back",
+          "text": "Can't argue with that.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 790
+      }
+    },
+    "grvx_rain_take": {
+      "text": "When it rains, I'm dancing in it. I'll need dance songs too. Raining men, dancing queens. All the classics.",
+      "options": [
+        {
+          "id": "grvx_rnt_dance",
+          "text": "Dancing in the rain?",
+          "next": "grvx_dance"
+        },
+        {
+          "id": "grvx_rnt_back",
+          "text": "One tape at a time.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 1040
+      }
+    },
+    "grvx_dance": {
+      "text": "Dancing in the rain! It worked last time, but I had no music. Just me and the thunder. What do you mean that's not safe?",
+      "options": [
+        {
+          "id": "grvx_dn_take",
+          "text": "I'll find dance tapes.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_dance_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_dn_safe",
+          "text": "Lightning, Jimmy.",
+          "next": "grvx_dance_safe"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 1290
+      }
+    },
+    "grvx_dance_safe": {
+      "text": "Lightning just means the gods are taking photos, Jimmy. I always pose. I have the best hair in the Grove. It's all frizz now.",
+      "options": [
+        {
+          "id": "grvx_dns_back",
+          "text": "Truly the best hair.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 1540
+      }
+    },
+    "grvx_mafia": {
+      "text": "Five times ninety-nine wheels of cheese and a hundred-thousand silver note. By next week, or I'm donuts, Jimmy. DONUTS.",
+      "options": [
+        {
+          "id": "grvx_mf_take",
+          "text": "I'll get the cheese.",
+          "next": "grvx_mafia_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_mafia_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_mf_why",
+          "text": "How did you owe cheese?",
+          "next": "grvx_mafia_why"
+        },
+        {
+          "id": "grvx_mf_no",
+          "text": "That's your problem.",
+          "next": "grvx_mafia_no"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 1790
+      }
+    },
+    "grvx_mafia_relief": {
+      "text": "Oh good. Good good good. The trees said a man in a little hat was asking about me. The trees gossip. Terribly.",
+      "options": [
+        {
+          "id": "grvx_mr_why",
+          "text": "Why's he asking?",
+          "next": "grvx_mafia"
+        },
+        {
+          "id": "grvx_mr_back",
+          "text": "I'll keep an eye out.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 2040
+      }
+    },
+    "grvx_mafia_why": {
+      "text": "I bet them a fondue I could catch the White Whale. They said a week. I said a week. It's always a week, Jimmy. Then it wasn't.",
+      "options": [
+        {
+          "id": "grvx_mfw_take",
+          "text": "I'll help you pay.",
+          "next": "grvx_mafia_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_mafia_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_mfw_whale",
+          "text": "The White Whale?",
+          "next": "whale"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 2290
+      }
+    },
+    "grvx_mafia_no": {
+      "text": "My problem? If I'm donuts, who'll hug the trees? Who'll sing to the squids? The DWARF? He'd sing them drinking songs.",
+      "options": [
+        {
+          "id": "grvx_mfn_take",
+          "text": "Fine. I'll help.",
+          "next": "grvx_mafia_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_mafia_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_mfn_back",
+          "text": "The squids would love it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 2540
+      }
+    },
+    "grvx_mafia_take": {
+      "text": "You're a true friend. If a man with a little hat asks, I moved to Moonbay. Here, my notes on the gang. Burn them after reading.",
+      "options": [
+        {
+          "id": "grvx_mft_notes",
+          "text": "I'll burn them.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grvx_mft_back",
+          "text": "Don't want them.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 2790
+      }
+    },
+    "grvx_eggs": {
+      "text": "Who else has a rhythm like that? And there was ale on my doorstep. A whole mug. I watered the fern with it. He's thriving.",
+      "options": [
+        {
+          "id": "grvx_eg_feud",
+          "text": "Is this the feud again?",
+          "next": "feud"
+        },
+        {
+          "id": "grvx_eg_back",
+          "text": "Let it go.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 40
+      }
+    },
+    "grvx_eggs_me": {
+      "text": "...You? With the eggs? Oh, Jimmy. The dwarf put you up to it, didn't he? I can smell the ale on your intentions.",
+      "options": [
+        {
+          "id": "grvx_egm_yes",
+          "text": "He paid in rocks.",
+          "next": "grvx_eggs_rocks"
+        },
+        {
+          "id": "grvx_egm_sorry",
+          "text": "I'll clean it up.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 290
+      }
+    },
+    "grvx_eggs_rocks": {
+      "text": "Rocks. He paid you in ROCKS. That's like being paid in dirt with ambition. Next time, ask for a fern.",
+      "options": [
+        {
+          "id": "grvx_egr_back",
+          "text": "Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 540
+      }
+    },
+    "grvx_trap": {
+      "text": "Ten bear traps. For rabbits. Very small bears, rabbits. I've never trapped anything, Jimmy. I cried when I stepped on an ant.",
+      "options": [
+        {
+          "id": "grvx_tp_take",
+          "text": "I'll get you traps.",
+          "next": "grvx_trap_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_trap_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_tp_ant",
+          "text": "You cried over an ant?",
+          "next": "grvx_trap_ant"
+        },
+        {
+          "id": "grvx_tp_no",
+          "text": "Leave the rabbits be.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 790
+      }
+    },
+    "grvx_trap_duck": {
+      "text": "A tall one and a short one with a lisp. The tall one kept saying 'rabbit season'. Then a little man with a shotgun came by. Odd day.",
+      "options": [
+        {
+          "id": "grvx_tpd_trap",
+          "text": "So you're trapping?",
+          "next": "grvx_trap"
+        },
+        {
+          "id": "grvx_tpd_back",
+          "text": "Very odd day.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 1040
+      }
+    },
+    "grvx_trap_ant": {
+      "text": "His name was Antony. I held a funeral. Five mourners, no more. The dwarf came and ate the cake. I think he was sad too.",
+      "options": [
+        {
+          "id": "grvx_tpa_back",
+          "text": "RIP Antony.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 1290
+      }
+    },
+    "grvx_trap_take": {
+      "text": "If I catch a rabbit I'll let it go. Then catch it again. Then let it go. That's called hunting, right?",
+      "options": [
+        {
+          "id": "grvx_tpt_back",
+          "text": "That's... close enough.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 1540
+      }
+    },
+    "grvx_bath": {
+      "text": "A whole tub of pennies, Jimmy. Hundreds. Thousands! Soak for an hour and you come out bronzed. And slightly richer. And green.",
+      "options": [
+        {
+          "id": "grvx_bt_take",
+          "text": "I'll find pennies.",
+          "next": "grvx_bath_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_bath_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_bt_tree",
+          "text": "What about the World Tree?",
+          "next": "foreclosure"
+        },
+        {
+          "id": "grvx_bt_green",
+          "text": "Green?",
+          "next": "grvx_bath_green"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 1790
+      }
+    },
+    "grvx_bath_green": {
+      "text": "Copper goes green, Jimmy. Then I'll match the Grove. Then the trees will think I'm one of them. Then I'll finally hear what they REALLY say.",
+      "options": [
+        {
+          "id": "grvx_btg_take",
+          "text": "Pennies coming up.",
+          "next": "grvx_bath_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_bath_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_btg_back",
+          "text": "That's a plan.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 2040
+      }
+    },
+    "grvx_bath_take": {
+      "text": "You're a gem. A shiny copper gem. Here, the first few pennies. Lucky ones. One of them has a face on it. Not the king's. Mine.",
+      "options": [
+        {
+          "id": "grvx_btt_coin",
+          "text": "Your face?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "money-penny",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "grvx_btt_back",
+          "text": "Keep them.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 2290
+      }
+    },
+    "grvx_food": {
+      "text": "Bananas, honey, goat milk, eggs, fifty grapes. For the fridge. I won't eat them. But the fridge will look SO healthy.",
+      "options": [
+        {
+          "id": "grvx_fd_take",
+          "text": "I'll stock your fridge.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_food_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_fd_eat",
+          "text": "You should eat them.",
+          "next": "grvx_food_eat"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 2540
+      }
+    },
+    "grvx_food_eat": {
+      "text": "Eat them? Jimmy, the bananas have names now. Barry, Bertie and Brenda. I can't eat Brenda.",
+      "options": [
+        {
+          "id": "grvx_fde_pizza",
+          "text": "So, pizza again?",
+          "next": "grvx_food_pizza"
+        },
+        {
+          "id": "grvx_fde_back",
+          "text": "Poor Brenda.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 2790
+      }
+    },
+    "grvx_food_pizza": {
+      "text": "Mushroom. But not OUR mushrooms. The sleeping ones would never forgive me. Brickton mushrooms. They're used to it.",
+      "options": [
+        {
+          "id": "grvx_fdp_back",
+          "text": "Very ethical.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 40
+      }
+    },
+    "grvx_stars": {
+      "text": "Run With Us, Dream On, and Everybody Wants to Rule the World. The perfect stargazing set. Find the tapes and you can come too.",
+      "options": [
+        {
+          "id": "grvx_st_take",
+          "text": "I'll find the tapes.",
+          "next": "grvx_stars_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_stars_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_st_who",
+          "text": "Which Jimmy is coming?",
+          "next": "grvx_stars_who"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 290
+      }
+    },
+    "grvx_stars_who": {
+      "text": "...Promise not to tell? The dwarf. He says it's to 'keep an eye on me'. He brings ale, I bring tea. We don't talk. It's nice.",
+      "options": [
+        {
+          "id": "grvx_stw_secret",
+          "text": "Your secret's safe.",
+          "next": "grvx_stars_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_stars_secret"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grvx_stw_tell",
+          "text": "I'm telling everyone.",
+          "next": "grvx_stars_tell"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 540
+      }
+    },
+    "grvx_stars_tell": {
+      "text": "You wouldn't. The dwarf would deny it. Then he'd egg my house. Then I'd plant a tree in his mine. Then we'd be back to square one.",
+      "options": [
+        {
+          "id": "grvx_stt_back",
+          "text": "Fine, I won't.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 790
+      }
+    },
+    "grvx_stars_take": {
+      "text": "Bring a blanket. And don't count the stars. More than five is a waste. Just look at five really hard.",
+      "options": [
+        {
+          "id": "grvx_stk_back",
+          "text": "Five stars. Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 1040
+      }
+    },
+    "grvx_abc": {
+      "text": "Q is a very important letter, Jimmy. It's in squid. Next week: D, E, F and Y. I need YMCA tapes. Lots. Educational.",
+      "options": [
+        {
+          "id": "grvx_ab_take",
+          "text": "I'll find the tapes.",
+          "next": "grvx_abc_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_abc_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_ab_order",
+          "text": "Shouldn't D come next?",
+          "next": "grvx_abc_order"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 1290
+      }
+    },
+    "grvx_abc_order": {
+      "text": "Next? Says who? The trees don't do letters in order. They do them in vibes. Y is a very strong vibe.",
+      "options": [
+        {
+          "id": "grvx_abo_take",
+          "text": "Fine. YMCA tapes.",
+          "next": "grvx_abc_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_abc_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_abo_back",
+          "text": "Can't argue with vibes.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 1540
+      }
+    },
+    "grvx_abc_take": {
+      "text": "Wonderful. Here, take a lesson for yourself. Pure knowledge. It smells a bit of chamomile. Knowledge usually does.",
+      "options": [
+        {
+          "id": "grvx_abt_exp",
+          "text": "I'll learn.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grvx_abt_back",
+          "text": "I know my letters.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 1790
+      }
+    },
+    "grvx_soap": {
+      "text": "The bubbles smell like soap and ale. One bubble had a beard. Jimmy, the dwarf is turning my lake into 'holy water'. With SOAP.",
+      "options": [
+        {
+          "id": "grvx_sp_me",
+          "text": "That was me. Sorry.",
+          "next": "grvx_soap_me",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_holy_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_sp_clean",
+          "text": "Want help cleaning it?",
+          "next": "grvx_clean"
+        },
+        {
+          "id": "grvx_sp_back",
+          "text": "Holy squids, though.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 2040
+      }
+    },
+    "grvx_soap_me": {
+      "text": "YOU soaped my lake? ...Well. The squids do look happier. Still smelly. But happier. I forgive you. The squids haven't decided.",
+      "options": [
+        {
+          "id": "grvx_spm_back",
+          "text": "Sorry, squids.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 2290
+      }
+    },
+    "grvx_clean": {
+      "text": "Catch the smelliest squids. Ten small, three big, and one HUGE. I'll give them a proper bath. With tea. Not soap.",
+      "options": [
+        {
+          "id": "grvx_cl_take",
+          "text": "I'll catch them.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_clean_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_cl_smell",
+          "text": "Is it really the squids?",
+          "next": "squids"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 2540
+      }
+    },
+    "grvx_top10": {
+      "text": "Number nine: also a boot. Number eight: a shell that whispers. Number five: a catfish who knows your name. Number one... is a secret.",
+      "options": [
+        {
+          "id": "grvx_tt_one",
+          "text": "What's number one?",
+          "next": "grvx_top10_one"
+        },
+        {
+          "id": "grvx_tt_take",
+          "text": "I'll fish up the list.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_top10_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 2790
+      }
+    },
+    "grvx_top10_one": {
+      "text": "Number one is the White Whale. But that's cheating, so it's actually number zero. Number one is a really good stick.",
+      "options": [
+        {
+          "id": "grvx_tto_whale",
+          "text": "The White Whale?",
+          "next": "whale"
+        },
+        {
+          "id": "grvx_tto_back",
+          "text": "Love a good stick.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4880,
+        "y": 40
+      }
+    },
+    "grvx_paint": {
+      "text": "Earth paintings. Three of them, showing the bond between Jimmies and nature. The trees want to hang them. On themselves. Like jewellery.",
+      "options": [
+        {
+          "id": "grvx_pt_take",
+          "text": "I'll find paintings.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "grove_q_paint_taken"
+            }
+          ]
+        },
+        {
+          "id": "grvx_pt_dwarf",
+          "text": "The dwarf hoards paintings.",
+          "next": "grvx_paint_dwarf"
+        }
+      ],
+      "editor": {
+        "x": 4880,
+        "y": 290
+      }
+    },
+    "grvx_paint_dwarf": {
+      "text": "Only Echoes of Fate. He has eleven. He offered me one for a tree. I said no. The painting looked relieved.",
+      "options": [
+        {
+          "id": "grvx_ptd_back",
+          "text": "Even paintings fear him.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4880,
+        "y": 540
+      }
+    },
+    "grvx_trees_say": {
+      "text": "Old Mossbeard says the dwarf is lonely. The birch says the squids are fine. The willow just says 'Jimmy' over and over. Very annoying.",
+      "options": [
+        {
+          "id": "grvx_ts_mossbeard",
+          "text": "Old Mossbeard?",
+          "next": "great_tree"
+        },
+        {
+          "id": "grvx_ts_back",
+          "text": "Trees are weird.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4880,
+        "y": 790
+      }
+    },
+    "grvx_hug_dwarf": {
+      "text": "He said he was 'checking the timber'. With his eyes closed. And his arms around it. I didn't say anything. Neither did the tree.",
+      "options": [
+        {
+          "id": "grvx_hd_dwarf",
+          "text": "Tell me about the dwarf.",
+          "next": "dwarf"
+        },
+        {
+          "id": "grvx_hd_back",
+          "text": "Growth.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4880,
+        "y": 1040
       }
     }
   }

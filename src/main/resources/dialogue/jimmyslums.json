@@ -107,7 +107,34 @@
       ]
     },
     {
-      "node": "greet"
+      "node": "x_check",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "slums_q_jobs"
+        },
+        {
+          "type": "chance",
+          "percent": 35
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_ducks",
+        "op_brick",
+        "op_royal",
+        "op_dark",
+        "op_bread",
+        "op_whisper",
+        "op_young",
+        "op_life",
+        "op_gold",
+        "op_time",
+        "op_inf",
+        "op_tower"
+      ]
     }
   ],
   "nodes": {
@@ -370,8 +397,15 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1790
-      }
+        "y": 2040
+      },
+      "alt": [
+        "Jimmy! I mean {name}! Mind the muk. Mind the other muk too. Whatcha need?",
+        "Oh, it's you, {name}. Thought you were a duck. Ya never know. What's up?",
+        "{name}! Welcome back to the finest muk in the city. Smell that? That's home.",
+        "Shh. Walls are listenin'. ...Okay, they stopped. Hey {name}, whatcha need?",
+        "{name}! I just found a bolt in the muk. Today's a good day. Whatcha need?"
+      ]
     },
     "life": {
       "text": "Life's great! Ducks are spyin' on me, the walls whisper at night, and I owe a witch money. Normal Slums stuff.",
@@ -394,8 +428,12 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2540
-      }
+        "y": 3290
+      },
+      "alt": [
+        "Life? Ducks watchin', walls whisperin', witch waitin'. Pretty normal week.",
+        "Great! I only got three debts and two curses. Personal best, Jimmy."
+      ]
     },
     "ducks": {
       "text": "They watch me through my window, Jimmy. Little beady eyes. Every night. I'm leavin' bread by the water as a peace treaty. Help me out? Unless... you're a duck. Quack once if you're a duck.",
@@ -427,7 +465,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1040
+        "y": 1790
       }
     },
     "witch": {
@@ -446,7 +484,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 2040
       }
     },
     "goblins": {
@@ -456,11 +494,16 @@
           "id": "slums_goblins_back_up_a_bit",
           "text": "Back up a bit.",
           "next": "greet"
+        },
+        {
+          "text": "Got other work?",
+          "next": "x_jobs",
+          "id": "slumsx_goblins_got_other_work"
         }
       ],
       "editor": {
         "x": 1150,
-        "y": 790
+        "y": 1540
       }
     },
     "life2": {
@@ -484,7 +527,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1540
+        "y": 2290
       }
     },
     "rock": {
@@ -503,7 +546,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1040
+        "y": 1790
       }
     },
     "rock_found": {
@@ -540,7 +583,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 40
+        "y": 290
       }
     },
     "orb": {
@@ -550,11 +593,16 @@
           "id": "slums_orb_gross_back_up",
           "text": "Gross. Back up.",
           "next": "greet"
+        },
+        {
+          "text": "Any jobs going?",
+          "next": "x_jobs",
+          "id": "slumsx_orb_any_jobs_going"
         }
       ],
       "editor": {
         "x": 1150,
-        "y": 1290
+        "y": 2040
       }
     },
     "mlm": {
@@ -579,7 +627,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1540
+        "y": 2290
       }
     },
     "mlm_signup": {
@@ -606,7 +654,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 290
+        "y": 540
       }
     },
     "jimmies": {
@@ -630,8 +678,12 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2790
-      }
+        "y": 3540
+      },
+      "alt": [
+        "Jimmies? Brick with legs, mustache with a guy attached, and the rest. Pick one.",
+        "Ugh. Jimmies. Every district's got one and none of 'em eat muk. Who ya want?"
+      ]
     },
     "brick_beef": {
       "text": "He walks into ya, then yells at YOU for walkin'. 'I'm walkin' here!' Pal, we're ALL walkin' here! Built his whole house outta bricks. I'm the wolf in this story.",
@@ -649,7 +701,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1790
+        "y": 2540
       }
     },
     "tunnel": {
@@ -674,7 +726,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1790
+        "y": 2540
       }
     },
     "tunnel2": {
@@ -690,11 +742,16 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "text": "The walls whisper?",
+          "next": "q_whisper",
+          "id": "slumsx_tunnel2_the_walls_whisper"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 540
+        "y": 790
       }
     },
     "royal": {
@@ -713,7 +770,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2040
+        "y": 2790
       }
     },
     "stache_offer": {
@@ -749,7 +806,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2040
+        "y": 2790
       }
     },
     "stache_go": {
@@ -762,7 +819,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 790
+        "y": 1040
       }
     },
     "ratstache": {
@@ -776,7 +833,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1040
+        "y": 1290
       }
     },
     "rest": {
@@ -795,7 +852,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2290
+        "y": 3040
       }
     },
     "ghost": {
@@ -820,7 +877,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 3040
       }
     },
     "ghost_punch": {
@@ -851,7 +908,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1290
+        "y": 1540
       }
     },
     "rest2": {
@@ -870,7 +927,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2540
+        "y": 3290
       }
     },
     "five": {
@@ -895,7 +952,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1540
+        "y": 1790
       }
     },
     "king": {
@@ -920,7 +977,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 40
+        "y": 1040
       }
     },
     "king_royal": {
@@ -942,11 +999,16 @@
               "flag": "jfeud_jimothy"
             }
           ]
+        },
+        {
+          "text": "Got any jobs?",
+          "next": "x_jobs",
+          "id": "slumsx_king_royal_got_any_jobs"
         }
       ],
       "editor": {
         "x": 2260,
-        "y": 40
+        "y": 2540
       }
     },
     "taunt_in": {
@@ -1343,6 +1405,1736 @@
       "editor": {
         "x": 40,
         "y": 1540
+      }
+    },
+    "x_jobs": {
+      "text": "Work? Sure! I got honest work, mostly honest work, and work I'll deny if a paladin asks. Pick.",
+      "options": [
+        {
+          "text": "Honest work.",
+          "next": "x_jobs2",
+          "id": "slumsx_jobs_honest_work"
+        },
+        {
+          "text": "Mostly honest.",
+          "next": "x_jobs3",
+          "id": "slumsx_jobs_mostly_honest"
+        },
+        {
+          "text": "Deniable work.",
+          "next": "x_jobs4",
+          "id": "slumsx_jobs_deniable_work"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "x_jobs2": {
+      "text": "Honest work. I need a roommate, a bowl for soup, and I'm sellin' bread to Brickton. The concept of it.",
+      "options": [
+        {
+          "text": "A roommate?",
+          "next": "q_room",
+          "id": "slumsx_jobs2_a_roommate"
+        },
+        {
+          "text": "Soup?",
+          "next": "q_soup",
+          "id": "slumsx_jobs2_soup"
+        },
+        {
+          "text": "The concept of bread?",
+          "next": "q_bread",
+          "id": "slumsx_jobs2_the_concept_of_bread"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "x_jobs3": {
+      "text": "Mostly honest. A pig, a rumor, and a REALLY long stick. Don't ask about the stick. Okay, ask.",
+      "options": [
+        {
+          "text": "A pig?",
+          "next": "q_pig",
+          "id": "slumsx_jobs3_a_pig"
+        },
+        {
+          "text": "A rumor?",
+          "next": "q_rumor",
+          "id": "slumsx_jobs3_a_rumor"
+        },
+        {
+          "text": "The stick.",
+          "next": "q_stick",
+          "id": "slumsx_jobs3_the_stick"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "x_jobs4": {
+      "text": "Deniable. I got jury duty to dodge, a graveyard to rob, and a casino to get lucky in. Tonight.",
+      "options": [
+        {
+          "text": "Jury duty?",
+          "next": "q_jury",
+          "id": "slumsx_jobs4_jury_duty"
+        },
+        {
+          "text": "Rob a graveyard?!",
+          "next": "q_grave",
+          "id": "slumsx_jobs4_rob_a_graveyard"
+        },
+        {
+          "text": "Get rich at the casino?",
+          "next": "q_rich",
+          "id": "slumsx_jobs4_get_rich_at_the_casino"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "q_bread": {
+      "text": "Big meetin' downtown. I'm pitchin' bread: plants plus goo, baked into loaves. Plant meat, Jimmy. Nobody's thought of it.",
+      "options": [
+        {
+          "text": "Bread exists, Jimmy.",
+          "next": "q_bread_exists",
+          "id": "slumsx_q_bread_bread_exists_jimmy"
+        },
+        {
+          "text": "I'll get you goo.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_bread_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_bread_taken"
+            }
+          ],
+          "id": "slumsx_q_bread_i_ll_get_you_goo"
+        },
+        {
+          "text": "Why goo?",
+          "next": "q_bread_goo",
+          "id": "slumsx_q_bread_why_goo"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "q_bread_exists": {
+      "text": "Bread EXISTS? Since when? ...Okay but does MUK bread exist? Didn't think so. Still revolutionary.",
+      "options": [
+        {
+          "text": "Fine. Goo and loaves.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_bread_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_bread_taken"
+            }
+          ],
+          "id": "slumsx_q_bread_exists_fine_goo_and_loaves"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "slumsx_q_bread_exists_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "q_bread_goo": {
+      "text": "Goo holds it together. Like mortar for food. Don't tell Brickton Jimmy I said mortar. He gets excited.",
+      "options": [
+        {
+          "text": "I'll get you goo.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_bread_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_bread_taken"
+            }
+          ],
+          "id": "slumsx_q_bread_goo_i_ll_get_you_goo"
+        },
+        {
+          "text": "Tell me about him.",
+          "next": "brick_beef",
+          "id": "slumsx_q_bread_goo_tell_me_about_him"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "q_room": {
+      "text": "Ya can live anywhere in the Slums! Except Slum Tower. Search the trash cans for blocks, build a shack next to mine. Roomies!",
+      "options": [
+        {
+          "text": "I'll build a shack.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_room_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_room_taken"
+            }
+          ],
+          "id": "slumsx_q_room_i_ll_build_a_shack"
+        },
+        {
+          "text": "What's wrong with the Tower?",
+          "next": "gross",
+          "id": "slumsx_q_room_what_s_wrong_with_the_"
+        },
+        {
+          "text": "Are you lonely, Jimmy?",
+          "next": "q_room_lonely",
+          "id": "slumsx_q_room_are_you_lonely_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "q_room_lonely": {
+      "text": "Lonely? Me? I got ducks, a rock, and the voices in the walls. ...Okay, a little. A real neighbour'd be nice.",
+      "options": [
+        {
+          "text": "I'll be your neighbour.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_room_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_room_taken"
+            }
+          ],
+          "id": "slumsx_q_room_lonely_i_ll_be_your_neighbour"
+        },
+        {
+          "text": "Chin up, Jimmy.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "id": "slumsx_q_room_lonely_chin_up_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "q_room_done": {
+      "text": "Ya built it? Right next to mine? We can yell at each other through the walls! Here, housewarmin' gift.",
+      "options": [
+        {
+          "text": "Thanks, roomie.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_room_done"
+            }
+          ],
+          "id": "slumsx_q_room_done_thanks_roomie"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "q_soup": {
+      "text": "I invented infinite soup! A bowl and a sad story. Ya cry in the bowl, ya drink the bowl, ya cry again. Never ends!",
+      "options": [
+        {
+          "text": "That's horrible.",
+          "next": "q_soup_sad",
+          "id": "slumsx_q_soup_that_s_horrible"
+        },
+        {
+          "text": "I'll find a bowl.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_soup_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_soup_taken"
+            }
+          ],
+          "id": "slumsx_q_soup_i_ll_find_a_bowl"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "q_soup_sad": {
+      "text": "Horrible? It's NUTRITIOUS. Salty, too. Want me to tell ya a sad story? My pet pig. Last weekend. I got hungry.",
+      "options": [
+        {
+          "text": "Oh no.",
+          "next": "q_pig",
+          "id": "slumsx_q_soup_sad_oh_no"
+        },
+        {
+          "text": "Just get a bowl.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_soup_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_soup_taken"
+            }
+          ],
+          "id": "slumsx_q_soup_sad_just_get_a_bowl"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "q_soup_done": {
+      "text": "A fresh bowl! Okay. Gimme a sad story. ...Your face? No, that's mean. Ha! Got me. I'm cryin'. Soup's on.",
+      "options": [
+        {
+          "text": "Enjoy, Jimmy.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_soup_done"
+            }
+          ],
+          "id": "slumsx_q_soup_done_enjoy_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "q_pig": {
+      "text": "Holdin' a vigil for my pig. Torches all over the Slums. Then I want a NEW pig. A smart one. Wine and chess smart.",
+      "options": [
+        {
+          "text": "I'll bring torches.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_pig_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_pig_taken"
+            }
+          ],
+          "id": "slumsx_q_pig_i_ll_bring_torches"
+        },
+        {
+          "text": "A chess pig?",
+          "next": "q_pig_smart",
+          "id": "slumsx_q_pig_a_chess_pig"
+        },
+        {
+          "text": "You ate your pig.",
+          "next": "q_pig_ate",
+          "id": "slumsx_q_pig_you_ate_your_pig"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "q_pig_smart": {
+      "text": "Educated pig, Jimmy. Truffles, wine, chess pieces. Lure him in with culture. We'll do wine lunches.",
+      "options": [
+        {
+          "text": "I'll find bait.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_pig_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_pig_taken"
+            }
+          ],
+          "id": "slumsx_q_pig_smart_i_ll_find_bait"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "q_pig",
+          "id": "slumsx_q_pig_smart_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "q_pig_ate": {
+      "text": "I was HUNGRY, Jimmy. It was a dark time. The vigil is for him, and for me. Mostly him. A little me.",
+      "options": [
+        {
+          "text": "I'll bring torches.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_pig_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_pig_taken"
+            }
+          ],
+          "id": "slumsx_q_pig_ate_i_ll_bring_torches"
+        },
+        {
+          "text": "Rest in bacon.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ],
+          "id": "slumsx_q_pig_ate_rest_in_bacon"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "q_rumor": {
+      "text": "I wanna start a rumor that Jimmy always smells like burnt muk. Cook me a pile of burnt muk. Totally legal.",
+      "options": [
+        {
+          "text": "Which Jimmy?",
+          "next": "q_rumor_who",
+          "id": "slumsx_q_rumor_which_jimmy"
+        },
+        {
+          "text": "I'll cook some.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_rumor_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_rumor_taken"
+            }
+          ],
+          "id": "slumsx_q_rumor_i_ll_cook_some"
+        },
+        {
+          "text": "That sounds illegal.",
+          "next": "burnt",
+          "id": "slumsx_q_rumor_that_sounds_illegal"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "q_rumor_who": {
+      "text": "Jimmy! ...Ya know. Jimmy. Him. With the face. Doesn't matter, everyone'll know who I mean.",
+      "options": [
+        {
+          "text": "Will they, though?",
+          "next": "q_rumor_who2",
+          "id": "slumsx_q_rumor_who_will_they_though"
+        },
+        {
+          "text": "I'll cook some.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_rumor_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_rumor_taken"
+            }
+          ],
+          "id": "slumsx_q_rumor_who_i_ll_cook_some"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "q_rumor_who2": {
+      "text": "Course they will. What could go wrong? It's not like we ALL got the same name or somethin'.",
+      "options": [
+        {
+          "text": "...Sure, Jimmy.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_rumor_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_rumor_taken"
+            }
+          ],
+          "id": "slumsx_q_rumor_who2_sure_jimmy"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "slumsx_q_rumor_who2_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "q_rumor_end": {
+      "text": "Uh. Jimmy. The rumor worked. Too good. Everyone thinks I stink! Forgot we got the same name. I need petals and soap.",
+      "options": [
+        {
+          "text": "Saw that coming.",
+          "next": "q_rumor_end2",
+          "id": "slumsx_q_rumor_end_saw_that_coming"
+        },
+        {
+          "text": "I'll get soap.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_rumor_done"
+            }
+          ],
+          "id": "slumsx_q_rumor_end_i_ll_get_soap"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "q_rumor_end2": {
+      "text": "Ya SAW it comin' and didn't SAY nothin'? ...Respect. That's Slums. Here, take this and get me soap.",
+      "options": [
+        {
+          "text": "Deal.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_rumor_done"
+            }
+          ],
+          "id": "slumsx_rumor_end_soap2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "q_stick": {
+      "text": "A really long stick! Magic wands, tape and glue, end to end. Nobody'll ever out-stick me again.",
+      "options": [
+        {
+          "text": "Who out-stuck you?",
+          "next": "q_stick_who",
+          "id": "slumsx_q_stick_who_out_stuck_you"
+        },
+        {
+          "text": "I'll find wands.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_stick_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_stick_taken"
+            }
+          ],
+          "id": "slumsx_q_stick_i_ll_find_wands"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "q_stick_who": {
+      "text": "Magic School Jimmy. Waved his wand at me. Little wand. I'll show him a BIG wand. Taped. Bendy. Majestic.",
+      "options": [
+        {
+          "text": "I'll find wands.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_stick_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_stick_taken"
+            }
+          ],
+          "id": "slumsx_q_stick_who_i_ll_find_wands"
+        },
+        {
+          "text": "This is about ego.",
+          "next": "greet",
+          "id": "slumsx_q_stick_who_this_is_about_ego"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "q_stick_done": {
+      "text": "Look at it! Five wands long! ...Six? More than five's a waste, but I'll allow it. It's SO long. Here.",
+      "options": [
+        {
+          "text": "Majestic.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_stick_done"
+            }
+          ],
+          "id": "slumsx_q_stick_done_majestic"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "q_jury": {
+      "text": "Got jury duty. Plan: a stuffed Jimmy. My clothes, straw, two spruce sticks. Sits in my seat. Nobody'll know.",
+      "options": [
+        {
+          "text": "I'll get straw.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_jury_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_jury_taken"
+            }
+          ],
+          "id": "slumsx_q_jury_i_ll_get_straw"
+        },
+        {
+          "text": "That's a crime.",
+          "next": "q_jury_crime",
+          "id": "slumsx_q_jury_that_s_a_crime"
+        },
+        {
+          "text": "Who's on trial?",
+          "next": "q_jury_who",
+          "id": "slumsx_q_jury_who_s_on_trial"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "q_jury_crime": {
+      "text": "Is it? The straw Jimmy didn't do nothin'. He's innocent! You'd convict a scarecrow? Cold, Jimmy.",
+      "options": [
+        {
+          "text": "Okay, straw.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_jury_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_jury_taken"
+            }
+          ],
+          "id": "slumsx_q_jury_crime_okay_straw"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "slumsx_q_jury_crime_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2040
+      }
+    },
+    "q_jury_who": {
+      "text": "Some guy named Jimmy. Somethin' about pocket sand. ...Hey, wait. Never mind. I REALLY need that straw.",
+      "options": [
+        {
+          "text": "Uh huh. Straw it is.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_jury_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_jury_taken"
+            }
+          ],
+          "id": "slumsx_q_jury_who_uh_huh_straw_it_is"
+        },
+        {
+          "text": "Was it you?",
+          "next": "sand_throw",
+          "id": "slumsx_q_jury_who_was_it_you"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2290
+      }
+    },
+    "q_jury_done": {
+      "text": "Straw Jimmy's in my seat. Judge said he looked more reliable than me. Case dismissed! Here's your cut.",
+      "options": [
+        {
+          "text": "Justice.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_jury_done"
+            }
+          ],
+          "id": "slumsx_q_jury_done_justice"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "q_grave": {
+      "text": "Ya can pickpocket zombies, Jimmy! Bring me necromancy scrolls and goo. Once I can raise 'em, I rob 'em again.",
+      "options": [
+        {
+          "text": "That's genius.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_grave_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_grave_taken"
+            }
+          ],
+          "id": "slumsx_q_grave_that_s_genius"
+        },
+        {
+          "text": "That's ghoulish.",
+          "next": "q_grave_no",
+          "id": "slumsx_q_grave_that_s_ghoulish"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "q_grave_no": {
+      "text": "Ghoulish? The dead don't need pocket money. And if they do, I'll raise 'em and ask. Polite AND profitable.",
+      "options": [
+        {
+          "text": "Fine. Scrolls and goo.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_grave_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_grave_taken"
+            }
+          ],
+          "id": "slumsx_q_grave_no_fine_scrolls_and_goo"
+        },
+        {
+          "text": "Leave the dead alone.",
+          "next": "greet",
+          "id": "slumsx_q_grave_no_leave_the_dead_alone"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2540
+      }
+    },
+    "q_rich": {
+      "text": "Today's my lucky day, Jimmy! I feel it in my muk. Bring me casino chests and I'm rich by sunrise.",
+      "options": [
+        {
+          "text": "I'll get some chests.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_rich_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_rich_taken"
+            }
+          ],
+          "id": "slumsx_q_rich_i_ll_get_some_chests"
+        },
+        {
+          "text": "Remember the witch?",
+          "next": "witch",
+          "id": "slumsx_q_rich_remember_the_witch"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "q_rich_done": {
+      "text": "Ten casino chests! Openin'... muk. Muk. A bolt. MUK. ...Well, I'm rich in muk. Here, ya earned a voucher.",
+      "options": [
+        {
+          "text": "Better luck next time.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_rich_done"
+            }
+          ],
+          "id": "slumsx_q_rich_done_better_luck_next_time"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "q_whisper": {
+      "text": "Every night, whisperin' behind my walls. Pranks or ghosts? I need music to drown 'em out. A jukebox, some tapes.",
+      "options": [
+        {
+          "text": "I'll get you music.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_whisper_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_whisper_taken"
+            }
+          ],
+          "id": "slumsx_q_whisper_i_ll_get_you_music"
+        },
+        {
+          "text": "It's the tunnel.",
+          "next": "q_whisper_tunnel",
+          "id": "slumsx_q_whisper_it_s_the_tunnel"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "q_whisper_tunnel": {
+      "text": "The tunnel? ...My tunnel? Whisperin'? Oh no. It's Brickton Jimmy. He's IN the tunnel. Listenin'.",
+      "options": [
+        {
+          "text": "Probably.",
+          "next": "tunnel",
+          "id": "slumsx_q_whisper_tunnel_probably"
+        },
+        {
+          "text": "Music, then.",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "slums_q_whisper_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jobs"
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_whisper_taken"
+            }
+          ],
+          "id": "slumsx_q_whisper_tunnel_music_then"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "q_inf": {
+      "text": "Me and Jimmy argued ya can't measure infinity. I can. I just need eights. Eight eights from eight districts. Sideways.",
+      "options": [
+        {
+          "text": "Sideways?",
+          "next": "q_inf2",
+          "id": "slumsx_q_inf_sideways"
+        },
+        {
+          "text": "More than five's a waste.",
+          "next": "five",
+          "id": "slumsx_q_inf_more_than_five_s_a_was"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "q_inf2": {
+      "text": "Turn an eight sideways, it's infinity. Eight of 'em, that's eight infinities. Measured! Math, Jimmy.",
+      "options": [
+        {
+          "text": "Flawless.",
+          "next": "greet",
+          "id": "slumsx_q_inf2_flawless"
+        },
+        {
+          "text": "That's not how math works.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ],
+          "id": "slumsx_q_inf2_that_s_not_how_math_wo"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "x_check": {
+      "text": "Jimmy! How's them jobs? Don't say it out loud. Write it in the muk. ...Okay, say it. Quietly.",
+      "alt": [
+        "Psst. {name}. Any news on them jobs? The ducks wanna know too.",
+        "There ya are! Didja do the thing? The jobs thing? Any of 'em?"
+      ],
+      "options": [
+        {
+          "text": "Built my shack.",
+          "next": "q_room_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "slums_q_room_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "slums_q_room_done"
+            }
+          ],
+          "id": "slumsx_check_built_my_shack"
+        },
+        {
+          "text": "Got your bowl.",
+          "next": "q_soup_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "slums_q_soup_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "slums_q_soup_done"
+            }
+          ],
+          "id": "slumsx_check_got_your_bowl"
+        },
+        {
+          "text": "Other jobs...",
+          "next": "x_check2",
+          "id": "slumsx_check_other_jobs"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "x_check2": {
+      "text": "Go on. What else?",
+      "options": [
+        {
+          "text": "Your rumor spread.",
+          "next": "q_rumor_end",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "slums_q_rumor_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "slums_q_rumor_done"
+            }
+          ],
+          "id": "slumsx_check2_your_rumor_spread"
+        },
+        {
+          "text": "Straw's delivered.",
+          "next": "q_jury_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "slums_q_jury_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "slums_q_jury_done"
+            }
+          ],
+          "id": "slumsx_check2_straw_s_delivered"
+        },
+        {
+          "text": "More...",
+          "next": "x_check3",
+          "id": "slumsx_check2_more"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "x_check3": {
+      "text": "Keep goin', I'm listenin'. So's the wall.",
+      "options": [
+        {
+          "text": "Your wands.",
+          "next": "q_stick_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "slums_q_stick_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "slums_q_stick_done"
+            }
+          ],
+          "id": "slumsx_check3_your_wands"
+        },
+        {
+          "text": "Your casino chests.",
+          "next": "q_rich_done",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "slums_q_rich_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "slums_q_rich_done"
+            }
+          ],
+          "id": "slumsx_check3_your_casino_chests"
+        },
+        {
+          "text": "Still working.",
+          "next": "greet",
+          "id": "slumsx_check3_still_working"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "op_ducks": {
+      "text": "Don't move. Duck at your six. ...It's gone. They're gettin' bolder, Jimmy. One waved at me.",
+      "options": [
+        {
+          "text": "Ducks don't wave.",
+          "next": "ducks",
+          "id": "slumsx_op_ducks_ducks_don_t_wave"
+        },
+        {
+          "text": "Got any work?",
+          "next": "x_jobs",
+          "id": "slumsx_op_ducks_got_any_work"
+        },
+        {
+          "text": "Waved back?",
+          "next": "op_ducks2",
+          "id": "slumsx_op_ducks_waved_back"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_ducks2": {
+      "text": "Course I waved back! I ain't RUDE. Now it thinks we're friends. It's gonna want bread. They always want bread.",
+      "options": [
+        {
+          "text": "Tell me about the ducks.",
+          "next": "ducks",
+          "id": "slumsx_op_ducks2_tell_me_about_the_duck"
+        },
+        {
+          "text": "Anyway...",
+          "next": "greet",
+          "id": "slumsx_op_ducks2_anyway"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_brick": {
+      "text": "Brickton Jimmy walked into me today and yelled 'I'M WALKIN' HERE!' I was standin' still. In my OWN shack.",
+      "options": [
+        {
+          "text": "In your shack?",
+          "next": "op_brick2",
+          "id": "slumsx_op_brick_in_your_shack"
+        },
+        {
+          "text": "Classic Brickton.",
+          "next": "brick_beef",
+          "id": "slumsx_op_brick_classic_brickton"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_brick2": {
+      "text": "Came up through my floor! Said he was checkin' for a tunnel. A TUNNEL. Can you imagine. ...Don't look at me.",
+      "options": [
+        {
+          "text": "Is there a tunnel?",
+          "next": "tunnel",
+          "id": "slumsx_op_brick2_is_there_a_tunnel"
+        },
+        {
+          "text": "Not looking.",
+          "next": "greet",
+          "id": "slumsx_op_brick2_not_looking"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_royal": {
+      "text": "Royal Jimmy's scared of SALAD. Heard it from his valet. I'm gonna leave a lettuce on his step. Psychological, Jimmy.",
+      "options": [
+        {
+          "text": "Brickton had that idea.",
+          "next": "op_royal2",
+          "id": "slumsx_op_royal_brickton_had_that_idea"
+        },
+        {
+          "text": "Got dirt on him?",
+          "next": "king_royal",
+          "id": "slumsx_op_royal_got_dirt_on_him"
+        },
+        {
+          "text": "Ruthless.",
+          "next": "greet",
+          "id": "slumsx_op_royal_ruthless"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_royal2": {
+      "text": "Brickton stole my lettuce idea?! That brick-brained... ugh. Fine. TWO lettuces. Double the fear.",
+      "options": [
+        {
+          "text": "Teamwork.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "id": "slumsx_op_royal2_teamwork"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_dark": {
+      "text": "Is it just me or is it night half the day? It's dark, Jimmy. Things got eyes in the trees. I need lights.",
+      "options": [
+        {
+          "text": "Eyes in the trees?",
+          "next": "op_dark2",
+          "id": "slumsx_op_dark_eyes_in_the_trees"
+        },
+        {
+          "text": "Got any work?",
+          "next": "x_jobs",
+          "id": "slumsx_op_dark_got_any_work"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_dark2": {
+      "text": "Walkin' home, eyes. In the trees. Blinkin'. I need torches, lamps, petals, anything that glows. Bad.",
+      "options": [
+        {
+          "text": "I'll bring torches.",
+          "next": "q_pig",
+          "id": "slumsx_op_dark2_i_ll_bring_torches"
+        },
+        {
+          "text": "Probably owls.",
+          "next": "op_dark3",
+          "id": "slumsx_op_dark2_probably_owls"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_dark3": {
+      "text": "OWLS?! Ducks AND owls? The birds are teamin' up, Jimmy. Brickton Jimmy says birds ain't real. I wish.",
+      "options": [
+        {
+          "text": "Brickton's nuts.",
+          "next": "brick_beef",
+          "id": "slumsx_op_dark3_brickton_s_nuts"
+        },
+        {
+          "text": "Stay safe, Jimmy.",
+          "next": "greet",
+          "id": "slumsx_op_dark3_stay_safe_jimmy"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_bread": {
+      "text": "Got a big business meetin' in Brickton tomorrow! I'm wearin' my good rag. The one with fewer holes.",
+      "options": [
+        {
+          "text": "What's the pitch?",
+          "next": "q_bread",
+          "id": "slumsx_op_bread_what_s_the_pitch"
+        },
+        {
+          "text": "Good luck.",
+          "next": "greet",
+          "id": "slumsx_op_bread_good_luck"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_whisper": {
+      "text": "Didn't sleep. The walls were whisperin' again. Somethin' about 'more than five.' Creepy, right?",
+      "options": [
+        {
+          "text": "Sounds like Brickton.",
+          "next": "q_whisper_tunnel",
+          "id": "slumsx_op_whisper_sounds_like_brickton"
+        },
+        {
+          "text": "Need help?",
+          "next": "q_whisper",
+          "id": "slumsx_op_whisper_need_help"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "op_young": {
+      "text": "Ya ever miss bein' young, Jimmy? Runnin' the streets of Vineyard, high on swams? Them were the days.",
+      "options": [
+        {
+          "text": "High on what?",
+          "next": "op_young2",
+          "id": "slumsx_op_young_high_on_what"
+        },
+        {
+          "text": "You're not that old.",
+          "next": "op_young3",
+          "id": "slumsx_op_young_you_re_not_that_old"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "op_young2": {
+      "text": "SwammieX. Legal, I think. Five of them and you feel twenty. Ten and you feel like a swan. Don't do ten.",
+      "options": [
+        {
+          "text": "Noted.",
+          "next": "greet",
+          "id": "slumsx_op_young2_noted"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "op_young3": {
+      "text": "In Slums years I'm a hundred. Muk ages ya. Also preserves ya. Muk's complicated, Jimmy.",
+      "options": [
+        {
+          "text": "Tell me about muk.",
+          "next": "muk",
+          "id": "slumsx_op_young3_tell_me_about_muk"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "slumsx_op_young3_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "op_life": {
+      "text": "Been thinkin', Jimmy. I still can't afford to move outta the Slums. Time to get my life together.",
+      "options": [
+        {
+          "text": "Good for you!",
+          "next": "op_life2",
+          "id": "slumsx_op_life_good_for_you"
+        },
+        {
+          "text": "How?",
+          "next": "op_life2",
+          "id": "slumsx_op_life_how"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "op_life2": {
+      "text": "Right after one last weekend of dwarven ale. To celebrate gettin' my life together. Ya gotta celebrate first.",
+      "options": [
+        {
+          "text": "Solid plan.",
+          "next": "greet",
+          "id": "slumsx_op_life2_solid_plan"
+        },
+        {
+          "text": "Got any jobs?",
+          "next": "x_jobs",
+          "id": "slumsx_op_life2_got_any_jobs"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "op_gold": {
+      "text": "Ya been diggin' muk? Find any GOLD muk? Top tier stuff. Shines like a royal's teeth. I'd make it worth your while.",
+      "options": [
+        {
+          "text": "Gold muk?",
+          "next": "op_gold2",
+          "id": "slumsx_op_gold_gold_muk"
+        },
+        {
+          "text": "Got other work?",
+          "next": "x_jobs",
+          "id": "slumsx_op_gold_got_other_work"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "op_gold2": {
+      "text": "Golden muk, Jimmy. Rare. Dig enough plain muk and one day, shiny. Like life. Mostly plain. Then shiny.",
+      "options": [
+        {
+          "text": "Deep, Jimmy.",
+          "next": "greet",
+          "id": "slumsx_op_gold2_deep_jimmy"
+        },
+        {
+          "text": "Tell me about muk.",
+          "next": "muk",
+          "id": "slumsx_op_gold2_tell_me_about_muk"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "op_time": {
+      "text": "I'm gonna outrun TIME, Jimmy. Big mana pool, a hundred haste spells, zoom. I'll be here yesterday.",
+      "options": [
+        {
+          "text": "That's not possible.",
+          "next": "op_time2",
+          "id": "slumsx_op_time_that_s_not_possible"
+        },
+        {
+          "text": "See you yesterday.",
+          "next": "greet",
+          "id": "slumsx_op_time_see_you_yesterday"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "op_time2": {
+      "text": "Said the guy livin' in the present. Boring. Bring me mint leaves and mana potions someday. Or yesterday.",
+      "options": [
+        {
+          "text": "Got any other work?",
+          "next": "x_jobs",
+          "id": "slumsx_op_time2_got_any_other_work"
+        },
+        {
+          "text": "Back up a bit.",
+          "next": "greet",
+          "id": "slumsx_op_time2_back_up_a_bit"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "op_inf": {
+      "text": "Quick question. Is infinity more than five? 'Cause Brickton Jimmy says more than five is a waste.",
+      "options": [
+        {
+          "text": "Infinity's a lot.",
+          "next": "q_inf",
+          "id": "slumsx_op_inf_infinity_s_a_lot"
+        },
+        {
+          "text": "Ignore Brickton.",
+          "next": "brick_beef",
+          "id": "slumsx_op_inf_ignore_brickton"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "op_tower": {
+      "text": "Somebody moved into Slum Tower. Lights on all night. We don't go in Slum Tower, Jimmy. We just don't.",
+      "options": [
+        {
+          "text": "Why not?",
+          "next": "gross",
+          "id": "slumsx_op_tower_why_not"
+        },
+        {
+          "text": "Want a neighbour instead?",
+          "next": "q_room",
+          "id": "slumsx_op_tower_want_a_neighbour_inste"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
       }
     }
   }

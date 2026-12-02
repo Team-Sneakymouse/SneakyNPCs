@@ -112,7 +112,50 @@
       ]
     },
     {
-      "node": "st_greet"
+      "node": "st_bury_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_bury_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "sticky_q_bury_done"
+        }
+      ]
+    },
+    {
+      "node": "st_love_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_love_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "sticky_q_love_done"
+        }
+      ]
+    },
+    {
+      "node": "st_greet",
+      "also": [
+        "st_op_dirt",
+        "st_op_love",
+        "st_op_chickens",
+        "st_op_economy",
+        "st_op_debt",
+        "st_op_alibi",
+        "st_op_ma",
+        "st_op_lamps",
+        "st_op_bomb",
+        "st_op_radiant",
+        "st_op_den",
+        "st_op_soup",
+        "st_op_lawn",
+        "st_op_wine",
+        "st_op_mood"
+      ]
     }
   ],
   "nodes": {
@@ -231,8 +274,15 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2040
-      }
+        "y": 2540
+      },
+      "alt": [
+        "Ehhh, {name}! Look who it is. Work, gossip, or you just here to get stuck? Everybody gets stuck eventually.",
+        "Ehh, my favourite Jimmy. Don't tell the other Jimmies. What can I do ya for?",
+        "{name}! Careful where you step, fresh goo. What brings ya to Sticky?",
+        "Ehhh, there's my guy. The boss was asking about you. Good things. Mostly. What's up?",
+        "Ehh, {name}. You look like a guy who needs work, gossip, or cheese. Maybe all three."
+      ]
     },
     "st_work": {
       "text": "Work. Ehh, I got a few jobs. Nothing too illegal. The boss has problems, and a guy like you can make problems go away. No questions asked.",
@@ -265,8 +315,12 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1290
-      }
+        "y": 1540
+      },
+      "alt": [
+        "Work, ehh? The boss got problems, and you got hands. Nothing too illegal. Mostly paperwork. Sticky paperwork.",
+        "Jobs? Sure. Nothing you gotta tell your ma about. No questions asked, Jimmy."
+      ]
     },
     "st_cut": {
       "text": "A cut, Jimmy! Everybody gets a cut. Usually in cheese. In Sticky, cheese is money. You wanna make some cheese, you work with the boys.",
@@ -289,7 +343,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 1790
       }
     },
     "st_cheese": {
@@ -343,7 +397,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3040
+        "y": 2540
       }
     },
     "st_rats": {
@@ -387,7 +441,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1040
+        "y": 790
       }
     },
     "st_blue": {
@@ -679,7 +733,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1040
+        "y": 1290
       }
     },
     "st_job_goats": {
@@ -727,7 +781,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 790
+        "y": 1040
       }
     },
     "st_glue_go": {
@@ -812,7 +866,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1040
+        "y": 1290
       }
     },
     "st_milk_go": {
@@ -903,7 +957,7 @@
         }
       ],
       "editor": {
-        "x": 1150,
+        "x": 410,
         "y": 1290
       }
     },
@@ -922,8 +976,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 2540
+        "x": 780,
+        "y": 790
       }
     },
     "st_tacky": {
@@ -947,7 +1001,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 1150,
         "y": 790
       }
     },
@@ -966,8 +1020,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 2790
+        "x": 780,
+        "y": 1040
       }
     },
     "st_peace": {
@@ -1300,7 +1354,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 790
+        "y": 1540
       }
     },
     "st_mimic_arrived": {
@@ -1448,8 +1502,11 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1540
-      }
+        "y": 1790
+      },
+      "alt": [
+        "Gossip costs. For you, free. Grove Jimmy owes the boys cheese and pays in flower crowns. Flower crowns ain't cheese."
+      ]
     },
     "st_grove": {
       "text": "Borrowed cheese to open a flower shop, now business is slow. Ehh, everybody's business is slow till the boys visit. Then it picks right up.",
@@ -1467,7 +1524,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1790
+        "y": 2290
       }
     },
     "st_gossip2": {
@@ -1491,7 +1548,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1540
+        "y": 2040
       }
     },
     "st_burger": {
@@ -1561,7 +1618,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3290
+        "y": 2790
       }
     },
     "st_kobold": {
@@ -1592,7 +1649,1492 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3540
+        "y": 3040
+      }
+    },
+    "st_op_dirt": {
+      "text": "Ehh, {name}. Quick. You got dirt? A lot of dirt? Don't ask why. Paladins are doing rounds and I got a thing out back.",
+      "options": [
+        {
+          "id": "stickyx_op_dirt_1",
+          "text": "A thing?",
+          "next": "st_bury"
+        },
+        {
+          "id": "stickyx_op_dirt_2",
+          "text": "Not today.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "st_op_love": {
+      "text": "Ehhh... you ever been in love, Jimmy? Don't laugh. Your boy fell hard. I'm writing a letter. With sprinkles.",
+      "options": [
+        {
+          "id": "stickyx_op_love_1",
+          "text": "Tell me everything.",
+          "next": "st_love"
+        },
+        {
+          "id": "stickyx_op_love_2",
+          "text": "Hi, Jimmy.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "st_op_chickens": {
+      "text": "Bok. Bok bok. ...Ehh, sorry. Been training chickens all morning. Attack chickens. You pick up the language.",
+      "options": [
+        {
+          "id": "stickyx_op_chickens_1",
+          "text": "Attack chickens?",
+          "next": "st_chickens"
+        },
+        {
+          "id": "stickyx_op_chickens_2",
+          "text": "Bok.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "st_op_economy": {
+      "text": "Jimmy. JIMMY. I figured out how to break the whole economy. All it takes is goo. A LOT of goo.",
+      "options": [
+        {
+          "id": "stickyx_op_economy_1",
+          "text": "I'm listening.",
+          "next": "st_economy"
+        },
+        {
+          "id": "stickyx_op_economy_2",
+          "text": "Sure, Jimmy.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "st_op_debt": {
+      "text": "Ehh, {name}. Funny thing. You owe the boss money. ...What, you don't remember the loan? Nobody does.",
+      "options": [
+        {
+          "id": "stickyx_op_debt_1",
+          "text": "What loan?!",
+          "next": "st_debt"
+        },
+        {
+          "id": "stickyx_op_debt_2",
+          "text": "Not funny.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "st_op_alibi": {
+      "text": "If anybody asks, I was with you last night. Playing chess. All night. You lost. Badly. Got it?",
+      "options": [
+        {
+          "id": "stickyx_op_alibi_1",
+          "text": "Where were you?",
+          "next": "st_alibi"
+        },
+        {
+          "id": "stickyx_op_alibi_2",
+          "text": "Got it.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "st_op_ma": {
+      "text": "My ma's been to Fairy Mountain, ya know. Real place. She tells me about it every Sunday. I wanna get her something.",
+      "options": [
+        {
+          "id": "stickyx_op_ma_1",
+          "text": "Like what?",
+          "next": "st_fairy"
+        },
+        {
+          "id": "stickyx_op_ma_2",
+          "text": "Hi, Jimmy.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "st_op_lamps": {
+      "text": "Sure is dark around town, ain't it? You know what I see in the dark? Opportunity. Lamps, Jimmy.",
+      "options": [
+        {
+          "id": "stickyx_op_lamps_1",
+          "text": "Lamps?",
+          "next": "st_lamps"
+        },
+        {
+          "id": "stickyx_op_lamps_2",
+          "text": "I see nothing.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "st_op_bomb": {
+      "text": "JIMMY! I AM MAKING A... ehh. Sorry. Indoor voice. I'm making a thing. It goes boom. Wanna help?",
+      "options": [
+        {
+          "id": "stickyx_op_bomb_1",
+          "text": "It goes boom?",
+          "next": "st_bomb"
+        },
+        {
+          "id": "stickyx_op_bomb_2",
+          "text": "Absolutely not.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "st_op_radiant": {
+      "text": "Psst. {name}. Ever hear of the Radiant Vault? Paladin safe, full of who-knows-what. Me and the boys wanna know more.",
+      "options": [
+        {
+          "id": "stickyx_op_radiant_1",
+          "text": "Tell me more.",
+          "next": "st_radiant"
+        },
+        {
+          "id": "stickyx_op_radiant_2",
+          "text": "Never heard of it.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "st_op_den": {
+      "text": "Ehh, my cousin just moved in. Setting up his... den. Downstairs. He needs cages. For the den.",
+      "options": [
+        {
+          "id": "stickyx_op_den_1",
+          "text": "Cages?",
+          "next": "st_den"
+        },
+        {
+          "id": "stickyx_op_den_2",
+          "text": "I didn't hear that.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "st_op_soup": {
+      "text": "I could really go for cheese soup. With a side of cheese. You wouldn't have any, would ya?",
+      "options": [
+        {
+          "id": "stickyx_op_soup_1",
+          "text": "Let's talk soup.",
+          "next": "st_soup"
+        },
+        {
+          "id": "stickyx_op_soup_2",
+          "text": "Sorry, no.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "st_op_lawn": {
+      "text": "Goat boy's pouring muk on his lawn. His LAWN, Jimmy. It glows at night. I can see it from my vault.",
+      "options": [
+        {
+          "id": "stickyx_op_lawn_1",
+          "text": "Glowing lawn?",
+          "next": "st_gt_lawn"
+        },
+        {
+          "id": "stickyx_op_lawn_2",
+          "text": "Good for him.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "st_op_wine": {
+      "text": "Word is goat boy's making wine with his FEET. And he wants to sell me a bottle. I ain't drinking foot.",
+      "options": [
+        {
+          "id": "stickyx_op_wine_1",
+          "text": "Which foot?",
+          "next": "st_gt_wine"
+        },
+        {
+          "id": "stickyx_op_wine_2",
+          "text": "Hi, Jimmy.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "st_op_mood": {
+      "text": "Ehh. Bad day. A rat ate my chess knight. Wait, no, that was the goat. Both. It's always both with me.",
+      "options": [
+        {
+          "id": "stickyx_op_mood_1",
+          "text": "Rats again?",
+          "next": "st_rats"
+        },
+        {
+          "id": "stickyx_op_mood_2",
+          "text": "Goat boy again?",
+          "next": "st_gtjimmy"
+        },
+        {
+          "id": "stickyx_op_mood_3",
+          "text": "Rough.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "st_bury": {
+      "text": "Five big piles of dirt. Something's gotta go in the ground before the Paladins come round. Quick, Jimmy.",
+      "options": [
+        {
+          "id": "stickyx_bury_1",
+          "text": "What's in the hole?",
+          "next": "st_bury_what"
+        },
+        {
+          "id": "stickyx_bury_2",
+          "text": "I'll get dirt.",
+          "next": "st_bury_take"
+        },
+        {
+          "id": "stickyx_bury_3",
+          "text": "Not my business.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "st_bury_what": {
+      "text": "Cheese. Old cheese. Very old. It's... moving a little. Don't look at me like that. Cheese ages, Jimmy.",
+      "options": [
+        {
+          "id": "stickyx_bury_what_1",
+          "text": "Moving?!",
+          "next": "st_bury_moving"
+        },
+        {
+          "id": "stickyx_bury_what_2",
+          "text": "I'll get dirt.",
+          "next": "st_bury_take"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "st_bury_moving": {
+      "text": "Ehh, probably the blue one's cousin. Boss says bury it deep. I don't argue with the boss. Or the cheese.",
+      "options": [
+        {
+          "id": "stickyx_bury_moving_1",
+          "text": "I'll get dirt.",
+          "next": "st_bury_take"
+        },
+        {
+          "id": "stickyx_bury_moving_2",
+          "text": "Nope.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "st_bury_take": {
+      "text": "Attaboy. Shovel's out back. You never saw this. Here's something for your silence. Tastes like nothing.",
+      "options": [
+        {
+          "id": "stickyx_bury_take_1",
+          "text": "Lips sealed.",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "stickyx_bury_take_2",
+          "text": "What silence?",
+          "next": "st_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_bury_taken"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "st_bury_after": {
+      "text": "Ehh. About that hole out back. It's empty now. The cheese... left. Walked off. Headed for Goat Town.",
+      "options": [
+        {
+          "id": "stickyx_bury_after_1",
+          "text": "That's on you.",
+          "next": "st_greet"
+        },
+        {
+          "id": "stickyx_bury_after_2",
+          "text": "Warn goat boy?",
+          "next": "st_gtjimmy"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_bury_done"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "st_love": {
+      "text": "Real love, Jimmy! Gonna write a letter. Glitter, sprinkles, glue, the works. Cute, right? Tell me it's cute.",
+      "options": [
+        {
+          "id": "stickyx_love_1",
+          "text": "Who is it?",
+          "next": "st_love_who"
+        },
+        {
+          "id": "stickyx_love_2",
+          "text": "It's cute.",
+          "next": "st_love_take"
+        },
+        {
+          "id": "stickyx_love_3",
+          "text": "Sprinkles AND glue?",
+          "next": "st_love_glue"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "st_love_who": {
+      "text": "Ehh. A Jimmy. Never mind which. ...Okay, it ain't goat boy. Stop looking at me like that. It ain't.",
+      "options": [
+        {
+          "id": "stickyx_love_who_1",
+          "text": "It's goat boy.",
+          "next": "st_love_gt"
+        },
+        {
+          "id": "stickyx_love_who_2",
+          "text": "Help with the letter.",
+          "next": "st_love_take"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "st_love_gt": {
+      "text": "It AIN'T! He smells like goat! He forgets prayers! He's... got real nice pink numbers. ...Get outta here.",
+      "options": [
+        {
+          "id": "stickyx_love_gt_1",
+          "text": "Ha!",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "stickyx_love_gt_2",
+          "text": "Help with the letter.",
+          "next": "st_love_take"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "st_love_glue": {
+      "text": "Glue makes the sprinkles stay. Sprinkles make it sweet. Sweet makes the heart go ehhh. Science.",
+      "options": [
+        {
+          "id": "stickyx_love_glue_1",
+          "text": "Help with the letter.",
+          "next": "st_love_take"
+        },
+        {
+          "id": "stickyx_love_glue_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "st_love_take": {
+      "text": "An empty book, sprinkles, glue. You're a pal. Here, chocolate. Practice gifts. Ate the first batch outta nerves.",
+      "options": [
+        {
+          "id": "stickyx_love_take_1",
+          "text": "Aww.",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-chocolate",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "stickyx_love_take_2",
+          "text": "Good luck.",
+          "next": "st_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_love_taken"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "st_love_after": {
+      "text": "The letter went out. Sprinkles everywhere. They wrote back, Jimmy! It says 'who is this'. That's a start!",
+      "options": [
+        {
+          "id": "stickyx_love_after_1",
+          "text": "Progress!",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "stickyx_love_after_2",
+          "text": "Did you sign it?",
+          "next": "st_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_love_done"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "st_chickens": {
+      "text": "Best security in the city: attack chickens. Peck peck, bye bye thief. I need eggs. A couple dozen.",
+      "options": [
+        {
+          "id": "stickyx_chickens_1",
+          "text": "Chickens? Really?",
+          "next": "st_chickens_real"
+        },
+        {
+          "id": "stickyx_chickens_2",
+          "text": "I'll get eggs.",
+          "next": "st_chickens_take"
+        },
+        {
+          "id": "stickyx_chickens_3",
+          "text": "Royal Jimmy...",
+          "next": "st_egg"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "st_chickens_real": {
+      "text": "You ever been chased by a chicken, Jimmy? I have. Grown men cry. Royal Jimmy cried. ...Forget that part.",
+      "options": [
+        {
+          "id": "stickyx_chickens_real_1",
+          "text": "I'll get eggs.",
+          "next": "st_chickens_take"
+        },
+        {
+          "id": "stickyx_chickens_real_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
+      }
+    },
+    "st_chickens_take": {
+      "text": "Eggs in, chickens out. Good ones guard the vault. Bad ones we use for other things. Breakfast. Just breakfast.",
+      "options": [
+        {
+          "id": "stickyx_chickens_take_1",
+          "text": "Just breakfast.",
+          "next": "st_greet"
+        },
+        {
+          "id": "stickyx_chickens_take_2",
+          "text": "Sure, Jimmy.",
+          "next": "st_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_chickens_taken"
+        }
+      ],
+      "editor": {
+        "x": 12250,
+        "y": 40
+      }
+    },
+    "st_economy": {
+      "text": "Ten crates of goo. We flood the market, goo becomes money, money becomes goo. We're rich. Everybody's sticky.",
+      "options": [
+        {
+          "id": "stickyx_economy_1",
+          "text": "How does that work?",
+          "next": "st_economy_how"
+        },
+        {
+          "id": "stickyx_economy_2",
+          "text": "I'm in.",
+          "next": "st_economy_take"
+        },
+        {
+          "id": "stickyx_economy_3",
+          "text": "That's insane.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 12620,
+        "y": 40
+      }
+    },
+    "st_economy_how": {
+      "text": "Step one: goo. Step two: lots of goo. Step three... ehh, the boss knows step three. Step four: rich.",
+      "options": [
+        {
+          "id": "stickyx_economy_how_1",
+          "text": "I'm in.",
+          "next": "st_economy_take"
+        },
+        {
+          "id": "stickyx_economy_how_2",
+          "text": "Step three?",
+          "next": "st_boss"
+        }
+      ],
+      "editor": {
+        "x": 12990,
+        "y": 40
+      }
+    },
+    "st_economy_take": {
+      "text": "Partners! Bring the goo, I handle the economics. Here's your copy of the plan. It's sticky. All paper here is.",
+      "options": [
+        {
+          "id": "stickyx_economy_take_1",
+          "text": "Sticky notes!",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "stickyx_economy_take_2",
+          "text": "Partners.",
+          "next": "st_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_economy_taken"
+        }
+      ],
+      "editor": {
+        "x": 13360,
+        "y": 40
+      }
+    },
+    "st_debt": {
+      "text": "Boss says you borrowed gold bars. Ninety-nine. You don't remember? Tough luck, Jimmy. Pay or else.",
+      "options": [
+        {
+          "id": "stickyx_debt_1",
+          "text": "I never took a loan!",
+          "next": "st_debt_deny"
+        },
+        {
+          "id": "stickyx_debt_2",
+          "text": "Or else what?",
+          "next": "st_debt_else"
+        },
+        {
+          "id": "stickyx_debt_3",
+          "text": "I'll pay.",
+          "next": "st_debt_pay"
+        }
+      ],
+      "editor": {
+        "x": 13730,
+        "y": 40
+      }
+    },
+    "st_debt_deny": {
+      "text": "Everybody says that. It's in the book, in glue. Can't argue with glue. ...Ehh, okay, I mighta wrote the wrong name.",
+      "options": [
+        {
+          "id": "stickyx_debt_deny_1",
+          "text": "Whose name?",
+          "next": "st_debt_name"
+        },
+        {
+          "id": "stickyx_debt_deny_2",
+          "text": "Fix it!",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 14100,
+        "y": 40
+      }
+    },
+    "st_debt_name": {
+      "text": "Says Jimmy. That narrows it down to everybody. Tell ya what. Goat boy looks like a guy who owes money.",
+      "options": [
+        {
+          "id": "stickyx_debt_name_1",
+          "text": "Bill goat boy.",
+          "next": "st_debt_gt",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "sticky_q_debt_gt"
+            }
+          ]
+        },
+        {
+          "id": "stickyx_debt_name_2",
+          "text": "Leave him out.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 14470,
+        "y": 40
+      }
+    },
+    "st_debt_gt": {
+      "text": "Now you're thinking like a Sticky boy. I'll send him a bill. He'll pay in milk, but milk is cheese, cheese is money.",
+      "options": [
+        {
+          "id": "stickyx_debt_gt_1",
+          "text": "Heh.",
+          "next": "st_greet"
+        },
+        {
+          "id": "stickyx_debt_gt_2",
+          "text": "That's cruel.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 14840,
+        "y": 40
+      }
+    },
+    "st_debt_else": {
+      "text": "Or else the boys come round and sit on your furniture. All of it. With goo on their pants. Forever.",
+      "options": [
+        {
+          "id": "stickyx_debt_else_1",
+          "text": "I'll pay.",
+          "next": "st_debt_pay"
+        },
+        {
+          "id": "stickyx_debt_else_2",
+          "text": "Never mind.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 15210,
+        "y": 40
+      }
+    },
+    "st_debt_pay": {
+      "text": "Ehh, really? Nobody says that. ...The boss likes guts. Consider it paid. Don't tell nobody I said so.",
+      "options": [
+        {
+          "id": "stickyx_debt_pay_1",
+          "text": "Thanks, Jimmy.",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_debt_paid"
+            }
+          ]
+        },
+        {
+          "id": "stickyx_debt_pay_2",
+          "text": "Phew.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 15580,
+        "y": 40
+      }
+    },
+    "st_alibi": {
+      "text": "Some people wanna know where I been. I need a story. A paper story. GPO paperwork that says I was busy working.",
+      "options": [
+        {
+          "id": "stickyx_alibi_1",
+          "text": "Where WERE you?",
+          "next": "st_alibi_where"
+        },
+        {
+          "id": "stickyx_alibi_2",
+          "text": "I'll get papers.",
+          "next": "st_alibi_take"
+        },
+        {
+          "id": "stickyx_alibi_3",
+          "text": "Not lying for you.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 15950,
+        "y": 40
+      }
+    },
+    "st_alibi_where": {
+      "text": "Busy. Working. ...See? Even I almost believe it. That's why I need the papers. Papers make it true.",
+      "options": [
+        {
+          "id": "stickyx_alibi_where_1",
+          "text": "I'll get papers.",
+          "next": "st_alibi_take"
+        },
+        {
+          "id": "stickyx_alibi_where_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 16320,
+        "y": 40
+      }
+    },
+    "st_alibi_take": {
+      "text": "Ninety-nine holy papers! Stamped, signed, smelling like Paladin. Here's a few blanks. Practise my signature.",
+      "options": [
+        {
+          "id": "stickyx_alibi_take_1",
+          "text": "Busy working.",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "stickyx_alibi_take_2",
+          "text": "No promises.",
+          "next": "st_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_alibi_taken"
+        }
+      ],
+      "editor": {
+        "x": 16690,
+        "y": 40
+      }
+    },
+    "st_fairy": {
+      "text": "I want a painting of a fairy and one of a mountain. So Ma can remember the good times at Fairy Mountain.",
+      "options": [
+        {
+          "id": "stickyx_fairy_1",
+          "text": "That's sweet.",
+          "next": "st_fairy_sweet"
+        },
+        {
+          "id": "stickyx_fairy_2",
+          "text": "Fairy Mountain?",
+          "next": "st_fairy_what"
+        },
+        {
+          "id": "stickyx_fairy_3",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 17060,
+        "y": 40
+      }
+    },
+    "st_fairy_what": {
+      "text": "Up past where the maps stop. Fairies, mountains, both at once. Ma says the fairies stole her purse. Good times.",
+      "options": [
+        {
+          "id": "stickyx_fairy_what_1",
+          "text": "I'll find paintings.",
+          "next": "st_fairy_sweet"
+        },
+        {
+          "id": "stickyx_fairy_what_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 17430,
+        "y": 40
+      }
+    },
+    "st_fairy_sweet": {
+      "text": "Sweet? Ehh. Don't spread that. A guy's gotta love his ma. Find the paintings and the boys owe you one.",
+      "options": [
+        {
+          "id": "stickyx_fairy_sweet_1",
+          "text": "For your ma.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "stickyx_fairy_sweet_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_fairy_taken"
+        }
+      ],
+      "editor": {
+        "x": 17800,
+        "y": 40
+      }
+    },
+    "st_lamps": {
+      "text": "A lamp store! Every district's big lamp, one store. Moonbay, Cherry, Dwarven, Sticky. Dark city, bright profits.",
+      "options": [
+        {
+          "id": "stickyx_lamps_1",
+          "text": "Partners?",
+          "next": "st_lamps_take"
+        },
+        {
+          "id": "stickyx_lamps_2",
+          "text": "Why lamps?",
+          "next": "st_lamps_why"
+        },
+        {
+          "id": "stickyx_lamps_3",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 18170,
+        "y": 40
+      }
+    },
+    "st_lamps_why": {
+      "text": "People pay to see. People pay MORE to not get robbed in the dark. Lamp store sells both. Ehh? Ehhh?",
+      "options": [
+        {
+          "id": "stickyx_lamps_why_1",
+          "text": "Partners.",
+          "next": "st_lamps_take"
+        },
+        {
+          "id": "stickyx_lamps_why_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 18540,
+        "y": 40
+      }
+    },
+    "st_lamps_take": {
+      "text": "Partners! Find me a big lamp from every district. Here, a Sticky one as a sample. Show people. Make em want it.",
+      "options": [
+        {
+          "id": "stickyx_lamps_take_1",
+          "text": "Shiny.",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-stickywoodenbiglamp",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "stickyx_lamps_take_2",
+          "text": "Deal.",
+          "next": "st_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_lamps_taken"
+        }
+      ],
+      "editor": {
+        "x": 18910,
+        "y": 40
+      }
+    },
+    "st_bomb": {
+      "text": "WHAT'S IT FOR? YOU DON'T NEED TO KNOW. Oil, goo, petals, bolts, flasks. HA! Talking to me put you on a GPO list!",
+      "options": [
+        {
+          "id": "stickyx_bomb_1",
+          "text": "A GPO list?!",
+          "next": "st_bomb_list"
+        },
+        {
+          "id": "stickyx_bomb_2",
+          "text": "I'm out.",
+          "next": "st_bomb_out"
+        },
+        {
+          "id": "stickyx_bomb_3",
+          "text": "...Count me in.",
+          "next": "st_bomb_in"
+        }
+      ],
+      "editor": {
+        "x": 19280,
+        "y": 40
+      }
+    },
+    "st_bomb_list": {
+      "text": "The long one. Don't worry, everybody's on it. Goat boy's on it for lawn numbers without a permit.",
+      "options": [
+        {
+          "id": "stickyx_bomb_list_1",
+          "text": "...Count me in.",
+          "next": "st_bomb_in"
+        },
+        {
+          "id": "stickyx_bomb_list_2",
+          "text": "I'm out.",
+          "next": "st_bomb_out"
+        }
+      ],
+      "editor": {
+        "x": 19650,
+        "y": 40
+      }
+    },
+    "st_bomb_out": {
+      "text": "Smart. Ehh, it was a cheese bomb anyway. For a party. Boom, cheese everywhere. Nobody gets hurt. Mostly the ceiling.",
+      "options": [
+        {
+          "id": "stickyx_bomb_out_1",
+          "text": "A cheese bomb?",
+          "next": "st_greet"
+        },
+        {
+          "id": "stickyx_bomb_out_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 20020,
+        "y": 40
+      }
+    },
+    "st_bomb_in": {
+      "text": "HA! Knew it. Okay, it's a cheese bomb. For goat boy's surprise party. Confetti, but cheddar. Don't spoil it.",
+      "options": [
+        {
+          "id": "stickyx_bomb_in_1",
+          "text": "Cheddar confetti!",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "stickyx_bomb_in_2",
+          "text": "For goat boy?",
+          "next": "st_gt_sweet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_bomb_taken"
+        }
+      ],
+      "editor": {
+        "x": 20390,
+        "y": 40
+      }
+    },
+    "st_radiant": {
+      "text": "Nobody knows what's inside the Radiant Vault. But some old Light paintings show the way, they say.",
+      "options": [
+        {
+          "id": "stickyx_radiant_1",
+          "text": "We rob Paladins?",
+          "next": "st_radiant_rob"
+        },
+        {
+          "id": "stickyx_radiant_2",
+          "text": "Which paintings?",
+          "next": "st_radiant_paint"
+        },
+        {
+          "id": "stickyx_radiant_3",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 20760,
+        "y": 40
+      }
+    },
+    "st_radiant_paint": {
+      "text": "The glowy Light ones. Twelve, fifteen, seventeen. Don't ask how I know the numbers. A guy hears things.",
+      "options": [
+        {
+          "id": "stickyx_radiant_paint_1",
+          "text": "We rob Paladins?",
+          "next": "st_radiant_rob"
+        },
+        {
+          "id": "stickyx_radiant_paint_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 21130,
+        "y": 40
+      }
+    },
+    "st_radiant_rob": {
+      "text": "Rob? Jimmy. We LOOK. We LEARN. Then... ehh, then we see. Find the paintings and you get a cut.",
+      "options": [
+        {
+          "id": "stickyx_radiant_rob_1",
+          "text": "A cut. Nice.",
+          "next": "st_greet"
+        },
+        {
+          "id": "stickyx_radiant_rob_2",
+          "text": "Count me out.",
+          "next": "st_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_radiant_taken"
+        }
+      ],
+      "editor": {
+        "x": 21500,
+        "y": 40
+      }
+    },
+    "st_den": {
+      "text": "Cages, balls and chains, an electric chair. For the den. For the... ambiance. My cousin likes it cozy.",
+      "options": [
+        {
+          "id": "stickyx_den_1",
+          "text": "That's a dungeon.",
+          "next": "st_den_dungeon"
+        },
+        {
+          "id": "stickyx_den_2",
+          "text": "Cozy?",
+          "next": "st_den_dungeon"
+        },
+        {
+          "id": "stickyx_den_3",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 21870,
+        "y": 40
+      }
+    },
+    "st_den_dungeon": {
+      "text": "It's a DEN. Dungeon, den, same letters. Mostly. He likes it cozy. Cozy with chains. Help him out?",
+      "options": [
+        {
+          "id": "stickyx_den_dungeon_1",
+          "text": "I'll find stuff.",
+          "next": "st_den_take"
+        },
+        {
+          "id": "stickyx_den_dungeon_2",
+          "text": "Nope.",
+          "next": "st_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 22240,
+        "y": 40
+      }
+    },
+    "st_den_take": {
+      "text": "Attaboy. You want a guy with a dungeon owing you, Jimmy. Den. I mean den. You know what I mean.",
+      "options": [
+        {
+          "id": "stickyx_den_take_1",
+          "text": "Den. Right.",
+          "next": "st_greet"
+        },
+        {
+          "id": "stickyx_den_take_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_den_taken"
+        }
+      ],
+      "editor": {
+        "x": 22610,
+        "y": 40
+      }
+    },
+    "st_soup": {
+      "text": "Cheese soup with a side of cheese. That's living, Jimmy. Two bowls and five wheels. Got any?",
+      "options": [
+        {
+          "id": "stickyx_soup_1",
+          "text": "Fresh out.",
+          "next": "st_soup_out"
+        },
+        {
+          "id": "stickyx_soup_2",
+          "text": "I'll make some.",
+          "next": "st_soup_take"
+        },
+        {
+          "id": "stickyx_soup_3",
+          "text": "Not a veggie burger?",
+          "next": "st_soup_veggie"
+        }
+      ],
+      "editor": {
+        "x": 22980,
+        "y": 40
+      }
+    },
+    "st_soup_veggie": {
+      "text": "Ehh. My husband says I gotta eat healthy. So I'm trying Grove veggie burgers. With goat milk. Don't tell goat boy.",
+      "options": [
+        {
+          "id": "stickyx_soup_veggie_1",
+          "text": "Healthy Jimmy!",
+          "next": "st_soup_veggie2"
+        },
+        {
+          "id": "stickyx_soup_veggie_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 23350,
+        "y": 40
+      }
+    },
+    "st_soup_veggie2": {
+      "text": "Healthy Jimmy. Gross. I eat the burger, then cheese soup to recover. Balance. Here, I bought a spare.",
+      "options": [
+        {
+          "id": "stickyx_soup_veggie2_1",
+          "text": "Thanks, Jimmy.",
+          "next": "st_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-burgergrove",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "stickyx_soup_veggie2_2",
+          "text": "Balance.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 23720,
+        "y": 40
+      }
+    },
+    "st_soup_out": {
+      "text": "Fresh out? In the cheese district? Jimmy, that's the saddest thing I heard all week.",
+      "options": [
+        {
+          "id": "stickyx_soup_out_1",
+          "text": "Sorry.",
+          "next": "st_greet"
+        },
+        {
+          "id": "stickyx_soup_out_2",
+          "text": "I'll make some.",
+          "next": "st_soup_take"
+        }
+      ],
+      "editor": {
+        "x": 24090,
+        "y": 40
+      }
+    },
+    "st_soup_take": {
+      "text": "You're a saint. Bring it hot. Bring extra cheese. The cheese on top of the cheese is where the love is.",
+      "options": [
+        {
+          "id": "stickyx_soup_take_1",
+          "text": "Cheese on cheese.",
+          "next": "st_greet"
+        },
+        {
+          "id": "stickyx_soup_take_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_soup_taken"
+        }
+      ],
+      "editor": {
+        "x": 24460,
+        "y": 40
+      }
+    },
+    "st_gt_lawn": {
+      "text": "Glows green. My cheese can see it. It's keeping the cheese up at night, Jimmy. Cheese needs its sleep.",
+      "options": [
+        {
+          "id": "stickyx_gt_lawn_1",
+          "text": "Cheese can't see.",
+          "next": "st_gt_lawn2"
+        },
+        {
+          "id": "stickyx_gt_lawn_2",
+          "text": "Back.",
+          "next": "st_greet"
+        }
+      ],
+      "editor": {
+        "x": 24830,
+        "y": 40
+      }
+    },
+    "st_gt_lawn2": {
+      "text": "That's what you think. The blue one sees everything. Anyway. If that lawn grows a goat, I'm calling the Paladins.",
+      "options": [
+        {
+          "id": "stickyx_gt_lawn2_1",
+          "text": "Ha.",
+          "next": "st_greet"
+        },
+        {
+          "id": "stickyx_gt_lawn2_2",
+          "text": "Make peace?",
+          "next": "st_peace"
+        }
+      ],
+      "editor": {
+        "x": 25200,
+        "y": 40
+      }
+    },
+    "st_gt_wine": {
+      "text": "His good foot, he says. The other foot ain't allowed near food. I respect a guy with foot rules. Still ain't drinking it.",
+      "options": [
+        {
+          "id": "stickyx_gt_wine_1",
+          "text": "Fair.",
+          "next": "st_greet"
+        },
+        {
+          "id": "stickyx_gt_wine_2",
+          "text": "He's kinda sweet.",
+          "next": "st_gt_sweet"
+        }
+      ],
+      "editor": {
+        "x": 25570,
+        "y": 40
       }
     }
   }

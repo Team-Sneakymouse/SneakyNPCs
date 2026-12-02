@@ -99,7 +99,49 @@
       ]
     },
     {
-      "node": "s_greet"
+      "node": "sx_bday",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_bday_south"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_bday_seen"
+        }
+      ]
+    },
+    {
+      "node": "sx_casinoback",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "southshire_q_casino_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_casino_done"
+        }
+      ]
+    },
+    {
+      "node": "s_greet",
+      "also": [
+        "sx_opbomb",
+        "sx_ophole",
+        "sx_opcasino",
+        "sx_opice",
+        "sx_opteeth",
+        "sx_opworkout",
+        "sx_opgravy",
+        "sx_opcrush",
+        "sx_opdentist",
+        "sx_oproad",
+        "sx_opmana",
+        "sx_opsheep",
+        "sx_opjoy",
+        "sx_oproom"
+      ]
     }
   ],
   "nodes": {
@@ -205,8 +247,15 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1790
-      }
+        "y": 2290
+      },
+      "alt": [
+        "Yo {name}! How is hanging! Sheep are fluffy, river's wet, life's good. What's up?",
+        "{name}! I'm walking here! ...Still standing, actually. Practising. What's up?",
+        "Hey Jimmy. Smell those blue flowers? That's the smell of the best town. What's up?",
+        "Yo! Just counted the sheep. Got to five, then stopped. More's a waste. What's up?",
+        "{name}, my Jimmy! Standing around town is hard work. Keep me company. What's up?"
+      ]
     },
     "s_chat": {
       "text": "Chat? I got wizard news, mixtapes, and the best soup opinions in the city. Pick one, Jimmy.",
@@ -230,7 +279,12 @@
       "editor": {
         "x": 410,
         "y": 3290
-      }
+      },
+      "alt": [
+        "Wizard news, mixtapes or soup opinions? I got strong ones on all three.",
+        "Chat, sure. Wizards, tapes or soup? Soup's the deep one, fair warning.",
+        "Pick a topic, Jimmy. Wizards, music or soup. Not Moonbay. Moonbay's not a topic."
+      ]
     },
     "s_wizards": {
       "text": "Me and the wizard boys meet at my place. We talk about the new spells and how much we hate them. Then card night. Then more hating.",
@@ -426,6 +480,11 @@
           "id": "southshire_s_tape_fav_2",
           "text": "Spying, you mean?",
           "next": "s_petty"
+        },
+        {
+          "id": "southx_tapefav_tapes",
+          "text": "Need any tapes?",
+          "next": "sx_jobsmusic"
         }
       ],
       "editor": {
@@ -445,6 +504,11 @@
           "id": "southshire_s_walking_2",
           "text": "Back.",
           "next": "s_greet"
+        },
+        {
+          "id": "southx_walking_work",
+          "text": "Got any work?",
+          "next": "sx_jobs"
         }
       ],
       "editor": {
@@ -520,7 +584,11 @@
       "editor": {
         "x": 410,
         "y": 3540
-      }
+      },
+      "alt": [
+        "Moonbay. Salty air, salty Jimmy. What's he done now?",
+        "Ugh, Moonbay. A puddle with a moon on top. What about him?"
+      ]
     },
     "s_feud_why": {
       "text": "He says Moonbay has the best fish. So I'm buying naming rights to the South Shire River. A named river beats a nameless bay.",
@@ -868,7 +936,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2290
+        "y": 2790
       }
     },
     "s_secret_confess": {
@@ -1616,6 +1684,1305 @@
       "editor": {
         "x": 40,
         "y": 1040
+      }
+    },
+    "sx_opbomb": {
+      "text": "Some criminal blew up my wall with dynamite, Jimmy. Now I got a draft and a great view of the sheep.",
+      "options": [
+        {
+          "id": "southx_opbomb_1",
+          "text": "You okay?",
+          "next": "s_greet"
+        },
+        {
+          "id": "southx_opbomb_2",
+          "text": "Gonna fix it?",
+          "next": "sx_bomb"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "sx_ophole": {
+      "text": "Question, Jimmy. Do black holes eat worms? The Grand Paladin's guarding one. It looks hungry. I'm a feeder.",
+      "options": [
+        {
+          "id": "southx_ophole_1",
+          "text": "Please don't feed it.",
+          "next": "sx_hole"
+        },
+        {
+          "id": "southx_ophole_2",
+          "text": "Worms, probably.",
+          "next": "sx_hole"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "sx_opcasino": {
+      "text": "Yo Jimmy! How is hanging! I'm opening a casino. Right here. Cards, ale, a big neon sheep. Carl's gonna be so jealous.",
+      "options": [
+        {
+          "id": "southx_opcasino_1",
+          "text": "Tell me more.",
+          "next": "sx_casino"
+        },
+        {
+          "id": "southx_opcasino_2",
+          "text": "In Southshire?",
+          "next": "sx_casino"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "sx_opice": {
+      "text": "Look at that water, Jimmy. Blue, sparkly, cold. I'm getting into the Ice Dragon. Real into it. Chilly faith.",
+      "options": [
+        {
+          "id": "southx_opice_1",
+          "text": "The Ice Aspect?",
+          "next": "sx_ice"
+        },
+        {
+          "id": "southx_opice_2",
+          "text": "Stay warm, Jimmy.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "sx_opteeth": {
+      "text": "Found a pile of teeth down by the river. Not mine. I checked. Gonna make a necklace. Very metal, Jimmy.",
+      "options": [
+        {
+          "id": "southx_opteeth_1",
+          "text": "Whose teeth?",
+          "next": "sx_teeth"
+        },
+        {
+          "id": "southx_opteeth_2",
+          "text": "Gross. Cool.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "sx_opworkout": {
+      "text": "Jimmy, I put on weight. Too much soup. Turns out soup is a food AND a drink AND a belly. I'm starting a workout.",
+      "options": [
+        {
+          "id": "southx_opworkout_1",
+          "text": "Need some music?",
+          "next": "sx_workout"
+        },
+        {
+          "id": "southx_opworkout_2",
+          "text": "You look fine.",
+          "next": "sx_workout2"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "sx_opgravy": {
+      "text": "Moonbay Jimmy won a LIFETIME of gravy. He's keeping it in pools. My pools are WATER, Jimmy. Like a civilized man.",
+      "options": [
+        {
+          "id": "southx_opgravy_1",
+          "text": "Jealous?",
+          "next": "sx_ggravy"
+        },
+        {
+          "id": "southx_opgravy_2",
+          "text": "About Moonbay...",
+          "next": "s_feud"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "sx_ggravy": {
+      "text": "Jealous? Of gravy pools? ...A little. Imagine dunking a whole burger. Don't tell him. Tell him it smells.",
+      "options": [
+        {
+          "id": "southx_ggravy_1",
+          "text": "I'll tell him.",
+          "next": "s_greet"
+        },
+        {
+          "id": "southx_ggravy_2",
+          "text": "Your secret's safe.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "sx_opcrush": {
+      "text": "Moonbay Jimmy's got a CRUSH. Writes poems to the moon and the bait lady. Same poem. He just swaps the name.",
+      "options": [
+        {
+          "id": "southx_opcrush_1",
+          "text": "That's sweet.",
+          "next": "s_greet"
+        },
+        {
+          "id": "southx_opcrush_2",
+          "text": "You read his poems?",
+          "next": "sx_gpoems"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "sx_gpoems": {
+      "text": "I read them through the fence. For research. They're... good, Jimmy. Real good. I hate that they're good.",
+      "options": [
+        {
+          "id": "southx_gpoems_1",
+          "text": "You care about him.",
+          "next": "s_feud"
+        },
+        {
+          "id": "southx_gpoems_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "sx_opdentist": {
+      "text": "You hear screaming from the bay last night? Moonbay Jimmy's pulling his own tooth. With wine. I sent a get-well sheep.",
+      "options": [
+        {
+          "id": "southx_opdentist_1",
+          "text": "A get-well sheep?",
+          "next": "sx_gsheep"
+        },
+        {
+          "id": "southx_opdentist_2",
+          "text": "About Moonbay...",
+          "next": "s_feud"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "sx_gsheep": {
+      "text": "A sheep is the perfect gift. Soft, warm, and it doesn't care about your teeth. He'll name it Jimmy. They all do.",
+      "options": [
+        {
+          "id": "southx_gsheep_1",
+          "text": "Thoughtful.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "southx_gsheep_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "sx_oproad": {
+      "text": "I need five paintings and I won't explain why. Do this and I'll consider letting you do other stuff for me. Deal?",
+      "options": [
+        {
+          "id": "southx_oproad_1",
+          "text": "Why paintings?",
+          "next": "sx_road"
+        },
+        {
+          "id": "southx_oproad_2",
+          "text": "No deal.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "sx_opmana": {
+      "text": "Party Wednesday, Jimmy! Fifty mana potions. If the party isn't glowing by midnight, it isn't a party.",
+      "options": [
+        {
+          "id": "southx_opmana_1",
+          "text": "Glowing?",
+          "next": "sx_mana"
+        },
+        {
+          "id": "southx_opmana_2",
+          "text": "Have fun.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "sx_opsheep": {
+      "text": "A sheep looked at me funny today. Like it knew something. It's a sheep, Jimmy. What does it know?",
+      "options": [
+        {
+          "id": "southx_opsheep_1",
+          "text": "Everything.",
+          "next": "s_greet"
+        },
+        {
+          "id": "southx_opsheep_2",
+          "text": "Ask it.",
+          "next": "sx_sheepask"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "sx_sheepask": {
+      "text": "I asked. It said baa. Then it walked away. Walking there, Jimmy. Even the sheep get it.",
+      "options": [
+        {
+          "id": "southx_sheepask_1",
+          "text": "Wise sheep.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "sx_opjoy": {
+      "text": "Me and the boys are cruising the Brickton superhighway tonight. Windows down, music up. We need bangers, Jimmy.",
+      "options": [
+        {
+          "id": "southx_opjoy_1",
+          "text": "What bangers?",
+          "next": "sx_joy"
+        },
+        {
+          "id": "southx_opjoy_2",
+          "text": "Drive safe.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "sx_oproom": {
+      "text": "Renting out my spare room, Jimmy. Easy money. Just need some furniture with real Southshire vibe. Know a guy?",
+      "options": [
+        {
+          "id": "southx_oproom_1",
+          "text": "Tell me more.",
+          "next": "sx_room"
+        },
+        {
+          "id": "southx_oproom_2",
+          "text": "Got any work?",
+          "next": "sx_jobs"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "sx_jobs": {
+      "text": "Work? I stand around for a living, Jimmy, but sure. Wizard stuff, house stuff, or music stuff?",
+      "options": [
+        {
+          "id": "southx_jobs_1",
+          "text": "Wizard stuff.",
+          "next": "sx_jobswiz"
+        },
+        {
+          "id": "southx_jobs_2",
+          "text": "House stuff.",
+          "next": "sx_jobshouse"
+        },
+        {
+          "id": "southx_jobs_3",
+          "text": "Music stuff.",
+          "next": "sx_jobsmusic"
+        }
+      ],
+      "alt": [
+        "Yo, a helper! I got jobs. Wizard, house or music. Pick one, Jimmy.",
+        "Work, huh? Standing's my job. Yours can be anything else. Which pile?",
+        "Jobs! Wizard jobs pay in glow, house jobs pay in couch, music jobs pay in vibes."
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "sx_jobswiz": {
+      "text": "Wizard stuff. The Ice Dragon, a hungry black hole, and a mana party. All very legal. Mostly.",
+      "options": [
+        {
+          "id": "southx_jobswiz_1",
+          "text": "The Ice Dragon.",
+          "next": "sx_ice"
+        },
+        {
+          "id": "southx_jobswiz_2",
+          "text": "The black hole.",
+          "next": "sx_hole"
+        },
+        {
+          "id": "southx_jobswiz_3",
+          "text": "Mana party.",
+          "next": "sx_mana"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "sx_jobshouse": {
+      "text": "House stuff. A hole in my wall, a room to rent, and a casino. The casino's also in my house. Big house.",
+      "options": [
+        {
+          "id": "southx_jobshouse_1",
+          "text": "The wall.",
+          "next": "sx_bomb"
+        },
+        {
+          "id": "southx_jobshouse_2",
+          "text": "The room.",
+          "next": "sx_room"
+        },
+        {
+          "id": "southx_jobshouse_3",
+          "text": "The casino.",
+          "next": "sx_casino"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "sx_jobsmusic": {
+      "text": "Music stuff. Road trip tapes, workout tapes, and blank tapes. Blanks are a secret. Shh.",
+      "options": [
+        {
+          "id": "southx_jobsmusic_1",
+          "text": "Road trip tapes.",
+          "next": "sx_joy"
+        },
+        {
+          "id": "southx_jobsmusic_2",
+          "text": "Workout tapes.",
+          "next": "sx_workout"
+        },
+        {
+          "id": "southx_jobsmusic_3",
+          "text": "Blank tapes?",
+          "next": "sx_blanks"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "sx_ice": {
+      "text": "The Ice Aspect, Jimmy! Cold, calm, never sweats. Got a scroll about it? Pictures preferred. I mostly look at pictures.",
+      "options": [
+        {
+          "id": "southx_ice_1",
+          "text": "I'll find a scroll.",
+          "next": "sx_icetake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_ice_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_ice_2",
+          "text": "Why ice?",
+          "next": "sx_ice2"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "sx_ice2": {
+      "text": "Ice is just water that's chill about it. Like me. Moonbay's water is never chill. It keeps waving at you.",
+      "options": [
+        {
+          "id": "southx_ice2_1",
+          "text": "I'll find a scroll.",
+          "next": "sx_icetake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_ice_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_ice2_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "sx_icetake": {
+      "text": "Bless you, Jimmy. Chilly blessings. Here, holy writ. I read it every day. The pictures, anyway.",
+      "options": [
+        {
+          "id": "southx_icetake_1",
+          "text": "Stay chill.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southx_icetake_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "sx_teeth": {
+      "text": "No clue whose. Fish? Shark? A Jimmy who lost a fight? I need fifty spell thread to string them up.",
+      "options": [
+        {
+          "id": "southx_teeth_1",
+          "text": "I'll get thread.",
+          "next": "sx_teethtake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_teeth_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_teeth_2",
+          "text": "Shark teeth?",
+          "next": "sx_teeth2"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "sx_teeth2": {
+      "text": "Moonbay Jimmy keeps yelling about sharks. Maybe these are his sharks. Ha! I'll wear his sharks round my neck.",
+      "options": [
+        {
+          "id": "southx_teeth2_1",
+          "text": "I'll get thread.",
+          "next": "sx_teethtake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_teeth_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_teeth2_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "sx_teethtake": {
+      "text": "Metal! Here, I found this shard with the teeth. Glows a little. Hums a little. Probably fine.",
+      "options": [
+        {
+          "id": "southx_teethtake_1",
+          "text": "Probably fine.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southx_teethtake_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "sx_hole": {
+      "text": "Ten jars of worms, ninety-nine a jar. Black holes eat everything, so they eat worms. Wizard logic, Jimmy.",
+      "options": [
+        {
+          "id": "southx_hole_1",
+          "text": "Seems dangerous.",
+          "next": "sx_hole2"
+        },
+        {
+          "id": "southx_hole_2",
+          "text": "I'll dig worms.",
+          "next": "sx_holetake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_hole_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "sx_hole2": {
+      "text": "Dangerous? It's a snack. If reality ends, it ends full. That's kindness. The Paladin will thank me. Eventually.",
+      "options": [
+        {
+          "id": "southx_hole2_1",
+          "text": "Fine. Worms.",
+          "next": "sx_holetake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_hole_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_hole2_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "sx_holetake": {
+      "text": "My worm guy! Don't tell the Paladins. They're touchy about the black hole. And about worms.",
+      "options": [
+        {
+          "id": "southx_holetake_1",
+          "text": "My lips are sealed.",
+          "next": "s_greet"
+        },
+        {
+          "id": "southx_holetake_2",
+          "text": "Back to jobs.",
+          "next": "sx_jobs"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "sx_mana": {
+      "text": "Fifty small mana potions. We drink, we glow, we hear colours. Last time Dwarven Jimmy heard blue. Loudly.",
+      "options": [
+        {
+          "id": "southx_mana_1",
+          "text": "I'll bring potions.",
+          "next": "sx_manatake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_mana_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_mana_2",
+          "text": "Sounds risky.",
+          "next": "sx_mana2"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "sx_mana2": {
+      "text": "Risky? It's Wednesday. Nothing happens on Wednesday, so we make something happen. Usually a goat.",
+      "options": [
+        {
+          "id": "southx_mana2_1",
+          "text": "Count me in.",
+          "next": "sx_manatake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_mana_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_mana2_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "sx_manatake": {
+      "text": "Bring potions, bring snacks, don't bring Moonbay Jimmy. He cries when he glows. Happy crying. Still.",
+      "options": [
+        {
+          "id": "southx_manatake_1",
+          "text": "Got it.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "sx_bomb": {
+      "text": "Fixing walls costs a fortune. Paintings cost less. Two big ones and nobody sees the hole. Except the sheep.",
+      "options": [
+        {
+          "id": "southx_bomb_1",
+          "text": "Who bombed you?",
+          "next": "sx_bomb2"
+        },
+        {
+          "id": "southx_bomb_2",
+          "text": "I'll find paintings.",
+          "next": "sx_bombtake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_bomb_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "sx_bomb2": {
+      "text": "Some criminal. Or a wizard spell gone wide. Or Moonbay Jimmy. Nah, not him. He's scared of sparks.",
+      "options": [
+        {
+          "id": "southx_bomb2_1",
+          "text": "I'll find paintings.",
+          "next": "sx_bombtake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_bomb_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_bomb2_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "sx_bombtake": {
+      "text": "Water paintings, Jimmy. Calm ones. Here, crafting notes. I drew up a frame. Then I sat on it.",
+      "options": [
+        {
+          "id": "southx_bombtake_1",
+          "text": "Thanks, Jimmy.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 4
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southx_bombtake_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "sx_room": {
+      "text": "Spare room, rent it out, easy money. But it's gotta feel Southshire. Blue, comfy, smells a bit like sheep.",
+      "options": [
+        {
+          "id": "southx_room_1",
+          "text": "I'll find furniture.",
+          "next": "sx_roomtake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_room_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_room_2",
+          "text": "Who'd rent it?",
+          "next": "sx_room2"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
+      }
+    },
+    "sx_room2": {
+      "text": "Wizards. A guy who lost his house. Maybe Moonbay Jimmy, if the gravy floods his place. I'd charge him double.",
+      "options": [
+        {
+          "id": "southx_room2_1",
+          "text": "I'll find furniture.",
+          "next": "sx_roomtake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_room_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_room2_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2290
+      }
+    },
+    "sx_roomtake": {
+      "text": "You're a real Jimmy. First week's free for you. Second week, also free. I'm bad at renting.",
+      "options": [
+        {
+          "id": "southx_roomtake_1",
+          "text": "Thanks, landlord.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2040
+      }
+    },
+    "sx_casino": {
+      "text": "Card tables, so I need decks. Lots of loose cards. And ale. Dwarven ale, the good stuff. Barrels of it.",
+      "options": [
+        {
+          "id": "southx_casino_1",
+          "text": "I'll get supplies.",
+          "next": "sx_casinotake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_casino_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_casino_2",
+          "text": "Carl's jealous?",
+          "next": "sx_casino2"
+        },
+        {
+          "id": "southx_casino_3",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2790
+      }
+    },
+    "sx_casino2": {
+      "text": "Carl runs kobold gambling in Goat Town. People bet ROCKS, Jimmy. I'll have real cards. Mostly real.",
+      "options": [
+        {
+          "id": "southx_casino2_1",
+          "text": "I'll get supplies.",
+          "next": "sx_casinotake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_casino_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_casino2_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2790
+      }
+    },
+    "sx_casinotake": {
+      "text": "A partner! Here's a voucher. First spin's on the house. The house is me. I'm the house, Jimmy.",
+      "options": [
+        {
+          "id": "southx_casinotake_1",
+          "text": "House always wins.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southx_casinotake_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2540
+      }
+    },
+    "sx_casinoback": {
+      "text": "Casino update! I opened. A sheep ate the cards. The ale's fine, though. I'm calling it a bar now.",
+      "options": [
+        {
+          "id": "southx_casinoback_1",
+          "text": "To the bar!",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_casino_done"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "southx_casinoback_2",
+          "text": "Poor sheep.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_casino_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "sx_joy": {
+      "text": "Don't Stop Believing, Fortunate Son, Boys Are Back in Town, Danger Zone. Four tapes. Max volume, Jimmy.",
+      "options": [
+        {
+          "id": "southx_joy_1",
+          "text": "I'll find the tapes.",
+          "next": "sx_joytake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_joy_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_joy_2",
+          "text": "Is that legal?",
+          "next": "sx_joy2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "sx_joy2": {
+      "text": "The superhighway's in Brickton. Brickton Jimmy says laws are fake. Like birds. So yes. Legal.",
+      "options": [
+        {
+          "id": "southx_joy2_1",
+          "text": "I'll find the tapes.",
+          "next": "sx_joytake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_joy_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_joy2_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "sx_joytake": {
+      "text": "Ride with us! Shotgun's taken by a wizard, but the trunk's real comfy. Bring a pillow.",
+      "options": [
+        {
+          "id": "southx_joytake_1",
+          "text": "Road trip!",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "sx_workout": {
+      "text": "Eye of the Tiger. Rock You Like a Hurricane. Power Rush. Something to make me jog. Or walk. Walk here.",
+      "options": [
+        {
+          "id": "southx_workout_1",
+          "text": "I'll find tapes.",
+          "next": "sx_workouttake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_workout_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_workout_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "sx_workout2": {
+      "text": "Aw. You're sweet. But my couch has a Jimmy-shaped dent now. Two dents. One for each mood.",
+      "options": [
+        {
+          "id": "southx_workout2_1",
+          "text": "I'll find you tapes.",
+          "next": "sx_workouttake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_workout_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_workout2_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "sx_workouttake": {
+      "text": "Coach Jimmy! Here, a little pick-me-up. Drink it before the jog. Or instead of the jog.",
+      "options": [
+        {
+          "id": "southx_workouttake_1",
+          "text": "Thanks, Jimmy!",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "southx_workouttake_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "sx_road": {
+      "text": "Why paintings? Can't say. Five of them. Big ones. In a row. Across a road. ...I said too much.",
+      "options": [
+        {
+          "id": "southx_road_1",
+          "text": "A road block?!",
+          "next": "sx_road2"
+        },
+        {
+          "id": "southx_road_2",
+          "text": "I'll find them.",
+          "next": "sx_roadtake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_road_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "sx_road2": {
+      "text": "Not a road block. An art walk. That nobody can walk past. Because of the art. It's ART, Jimmy.",
+      "options": [
+        {
+          "id": "southx_road2_1",
+          "text": "Sure it is.",
+          "next": "sx_roadtake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_road_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_road2_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "sx_roadtake": {
+      "text": "Good. Now forget this conversation. If anyone asks, you were looking at sheep.",
+      "options": [
+        {
+          "id": "southx_roadtake_1",
+          "text": "What conversation?",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
+      }
+    },
+    "sx_blanks": {
+      "text": "I love the tapes you bring, but I keep wearing them out. Five blanks and I copy them. Don't tell the Paladins.",
+      "options": [
+        {
+          "id": "southx_blanks_1",
+          "text": "Isn't that illegal?",
+          "next": "sx_blanks2"
+        },
+        {
+          "id": "southx_blanks_2",
+          "text": "I'll get blanks.",
+          "next": "sx_blankstake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_blanks_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "sx_blanks2": {
+      "text": "Illegal is a strong word. Paladins use strong words. I use soft words. Like borrowing. Forever.",
+      "options": [
+        {
+          "id": "southx_blanks2_1",
+          "text": "I'll get blanks.",
+          "next": "sx_blankstake",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_blanks_taken"
+            }
+          ]
+        },
+        {
+          "id": "southx_blanks2_2",
+          "text": "Back.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "sx_blankstake": {
+      "text": "Ha! Yeah, this guy gets it! First copy's yours. It's mostly me humming over Runaway.",
+      "options": [
+        {
+          "id": "southx_blankstake_1",
+          "text": "Can't wait.",
+          "next": "s_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "sx_bday": {
+      "text": "Moonbay Jimmy invited me to his BIRTHDAY? Through you? ...I'm bringing a sheep. For emotional support.",
+      "options": [
+        {
+          "id": "southx_bday_1",
+          "text": "He'll love that.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_bday_seen"
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "southx_bday_2",
+          "text": "Bring two sheep.",
+          "next": "s_greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "southshire_q_bday_seen"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
       }
     }
   }

@@ -73,7 +73,23 @@
       ]
     },
     {
-      "node": "greet"
+      "node": "greet",
+      "also": [
+        "dwx_op_doll",
+        "dwx_op_mold",
+        "dwx_op_kobold",
+        "dwx_op_shift",
+        "dwx_op_zombie",
+        "dwx_op_grove",
+        "dwx_op_runes",
+        "dwx_op_insure",
+        "dwx_op_weak",
+        "dwx_op_letter",
+        "dwx_op_lake",
+        "dwx_op_hunt",
+        "dwx_op_echoes",
+        "dwx_op_shop"
+      ]
     }
   ],
   "nodes": {
@@ -155,7 +171,14 @@
       "editor": {
         "x": 40,
         "y": 1290
-      }
+      },
+      "alt": [
+        "Hoy, {name}! Ale's cold, forge is hot, Gerald's still not moving. All's right with the mountain. What'll it be?",
+        "{name}! You're back! I licked a new rock in your honour. Tasted like copper. And regret. What do you need?",
+        "Rock and stone, {name}! Don't tell the Grove Jimmy I said this, but you're me favourite Jimmy. Today.",
+        "Ah, {name}. Pull up a barrel. Not that one, that's Gerald. What'll it be? Ale, gossip, or ore?",
+        "Hoy Boy! It's {name}! Five pints in and I'd still know that face. Well, four faces. What do you need?"
+      ]
     },
     "topics": {
       "text": "Ask away, Jimmy. Me mouth's open and me mug's empty, which is a dangerous combination.",
@@ -179,7 +202,11 @@
       "editor": {
         "x": 410,
         "y": 1540
-      }
+      },
+      "alt": [
+        "Ask away, {name}. Me beard knows everything. Me brain knows less.",
+        "Questions? Grand. I've got answers. Some of them are even true."
+      ]
     },
     "mine": {
       "text": "The mine's the heart of the mountain. Stone, ore, gold, and one door nobody opens. Me pet boulder lives down there too.",
@@ -533,6 +560,11 @@
           "id": "dwarven_wk_back",
           "text": "Makes sense.",
           "next": "greet"
+        },
+        {
+          "id": "dwx_wk_jobs",
+          "text": "Got any work for me?",
+          "next": "dwx_jobs"
         }
       ],
       "editor": {
@@ -562,7 +594,10 @@
       "editor": {
         "x": 410,
         "y": 1790
-      }
+      },
+      "alt": [
+        "Thirsty, Jimmy? Dwarven Ale, aged in a boot. Or we lick rocks, like the old days."
+      ]
     },
     "drink_ale": {
       "text": "Here's to you, Jimmy! Down in one! ...Good. Five's the limit, mind. More than five is a waste. Of a liver.",
@@ -788,6 +823,11 @@
           "id": "dwarven_gm_back",
           "text": "Good for you.",
           "next": "greet"
+        },
+        {
+          "id": "dwx_gm_jobs",
+          "text": "Need a hand with anything?",
+          "next": "dwx_jobs"
         }
       ],
       "editor": {
@@ -1494,6 +1534,1641 @@
       "editor": {
         "x": 40,
         "y": 540
+      }
+    },
+    "dwx_op_doll": {
+      "text": "Jimmy. The doll is back. I threw it in the forge last night. This morning it was on me pillow. Smiling. It has me beard, Jimmy.",
+      "options": [
+        {
+          "id": "dwx_opd_what",
+          "text": "A haunted doll?",
+          "next": "dwx_doll"
+        },
+        {
+          "id": "dwx_opd_done",
+          "text": "It's done. KABOOM.",
+          "next": "dwx_doll_done",
+          "once": true,
+          "if": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_doll_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_doll_done"
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwx_opd_back",
+          "text": "Sounds cursed. Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 40
+      }
+    },
+    "dwx_op_mold": {
+      "text": "Quick question, Jimmy. Does this look normal? On me back. The big green husk. It's warm. It hums sometimes.",
+      "options": [
+        {
+          "id": "dwx_opm_mold",
+          "text": "That's... mold, Jimmy.",
+          "next": "dwx_mold"
+        },
+        {
+          "id": "dwx_opm_fine",
+          "text": "Looks perfectly fine!",
+          "next": "dwx_mold_fine"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 290
+      }
+    },
+    "dwx_op_kobold": {
+      "text": "ME JIMMY! ...Ahem. Hoy, I mean. Rock and stone. I am a normal dwarf. Very tall. You give Jimmy pretty painting?",
+      "options": [
+        {
+          "id": "dwx_opk_kob",
+          "text": "Are you a kobold?",
+          "next": "dwx_kobold"
+        },
+        {
+          "id": "dwx_opk_sure",
+          "text": "Sure, normal dwarf.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 540
+      }
+    },
+    "dwx_op_shift": {
+      "text": "Double shift at the mine, Jimmy. Me eyes are open but me brain went home hours ago. You know where to get that Swammie X stuff?",
+      "options": [
+        {
+          "id": "dwx_ops_what",
+          "text": "Swammie X?",
+          "next": "dwx_swammie"
+        },
+        {
+          "id": "dwx_ops_nap",
+          "text": "Have you tried a nap?",
+          "next": "dwx_swammie_nap"
+        },
+        {
+          "id": "dwx_ops_back",
+          "text": "Can't help you there.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 790
+      }
+    },
+    "dwx_op_zombie": {
+      "text": "Did you hear that? That groan? Was it a zombie? Don't laugh. Dwarves fear nothing. Except zombies. And Tuesdays.",
+      "options": [
+        {
+          "id": "dwx_opz_scared",
+          "text": "You're scared of zombies?",
+          "next": "dwx_courage"
+        },
+        {
+          "id": "dwx_opz_me",
+          "text": "That was my stomach.",
+          "next": "burger"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 1040
+      }
+    },
+    "dwx_op_grove": {
+      "text": "You smell that? Chamomile. The leaf-licker walked past me door this morning. Humming. Some jerk has it coming. Not saying who.",
+      "options": [
+        {
+          "id": "dwx_opg_who",
+          "text": "Who has it coming?",
+          "next": "dwx_rival"
+        },
+        {
+          "id": "dwx_opg_grove",
+          "text": "Tell me about him.",
+          "next": "dw_grove"
+        },
+        {
+          "id": "dwx_opg_back",
+          "text": "Let it go, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 1290
+      }
+    },
+    "dwx_op_runes": {
+      "text": "Look, Jimmy! A runestone fragment from the living mountain. Ancient dwarven script. I can read three letters. Two of them are smudges.",
+      "options": [
+        {
+          "id": "dwx_opr_read",
+          "text": "What does it say?",
+          "next": "dwx_runes"
+        },
+        {
+          "id": "dwx_opr_back",
+          "text": "Fascinating. Truly.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 1540
+      }
+    },
+    "dwx_op_insure": {
+      "text": "Jimmy, what happens if a monster eats me house? Nobody's thought about it! Ever since the war I can't sleep. I need monster insurance.",
+      "options": [
+        {
+          "id": "dwx_opi_how",
+          "text": "Monster insurance?",
+          "next": "dwx_insure"
+        },
+        {
+          "id": "dwx_opi_back",
+          "text": "Monsters don't eat houses.",
+          "next": "dwx_insure_eat"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 1790
+      }
+    },
+    "dwx_op_weak": {
+      "text": "Look at these dwarves, Jimmy. Soft! Peace made them soft. One of them said please to a rock. PLEASE. To a ROCK.",
+      "options": [
+        {
+          "id": "dwx_opw_train",
+          "text": "Whip them into shape!",
+          "next": "dwx_train"
+        },
+        {
+          "id": "dwx_opw_nice",
+          "text": "Manners are nice.",
+          "next": "dwx_train_nice"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 2040
+      }
+    },
+    "dwx_op_letter": {
+      "text": "Jimmy! You're an upstanding citizen, right? Pays taxes, helps old Jimmies across the road? Perfect. I need a reference letter. For me.",
+      "options": [
+        {
+          "id": "dwx_opl_why",
+          "text": "What's it for?",
+          "next": "dwx_letter"
+        },
+        {
+          "id": "dwx_opl_no",
+          "text": "I barely know you.",
+          "next": "dwx_letter_no"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 2290
+      }
+    },
+    "dwx_op_lake": {
+      "text": "I've had an idea, Jimmy. The Grove lake. Pour in enough soap and it's all holy water. Unlimited! The leaf-licker will hate it. Bonus.",
+      "options": [
+        {
+          "id": "dwx_opla_how",
+          "text": "How does that work?",
+          "next": "dwx_holy"
+        },
+        {
+          "id": "dwx_opla_squid",
+          "text": "What about the squids?",
+          "next": "dwx_holy_squid"
+        },
+        {
+          "id": "dwx_opla_back",
+          "text": "That's not how it works.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 2540
+      }
+    },
+    "dwx_op_hunt": {
+      "text": "The hunt is on, Jimmy! Traps set, axe sharp, beard braided for speed. I'm after the biggest game in Moonwell Pass. Just need bait.",
+      "options": [
+        {
+          "id": "dwx_oph_what",
+          "text": "What are you hunting?",
+          "next": "dwx_hunt"
+        },
+        {
+          "id": "dwx_oph_back",
+          "text": "Happy hunting.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2660,
+        "y": 2790
+      }
+    },
+    "dwx_op_echoes": {
+      "text": "Echoes... of... Fate. Sorry. Didn't sleep. Twelve. I need twelve. Do you hear the painting too? It hums in the key of fate.",
+      "options": [
+        {
+          "id": "dwx_ope_calm",
+          "text": "Breathe, Jimmy.",
+          "next": "greet"
+        },
+        {
+          "id": "dwx_ope_what",
+          "text": "Echoes of Fate?",
+          "next": "echoes"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 40
+      }
+    },
+    "dwx_op_shop": {
+      "text": "Business is booming, Jimmy! Kobolds buy rocks by the bucket. They eat them. I don't ask. But me shelves are empty.",
+      "options": [
+        {
+          "id": "dwx_opsh_help",
+          "text": "Need fresh stock?",
+          "next": "dwx_rocks"
+        },
+        {
+          "id": "dwx_opsh_eat",
+          "text": "They EAT them?",
+          "next": "dwx_rocks_eat"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 290
+      }
+    },
+    "dwx_jobs": {
+      "text": "Work? For me? A Jimmy who WANTS work! Rare as gold in a gravy boat. Pick your poison: mountain work, odd jobs, or the other kind.",
+      "options": [
+        {
+          "id": "dwx_jb_mtn",
+          "text": "Mountain work.",
+          "next": "dwx_jobs_mtn"
+        },
+        {
+          "id": "dwx_jb_odd",
+          "text": "Odd jobs.",
+          "next": "dwx_jobs_odd"
+        },
+        {
+          "id": "dwx_jb_shady",
+          "text": "The other kind.",
+          "next": "dwx_jobs_shady"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 540
+      }
+    },
+    "dwx_jobs_mtn": {
+      "text": "Mountain work. Honest sweat. There's runes to read, kobolds to feed, and a holy lake to make. Well, steal.",
+      "options": [
+        {
+          "id": "dwx_jm_runes",
+          "text": "The runes.",
+          "next": "dwx_runes"
+        },
+        {
+          "id": "dwx_jm_rocks",
+          "text": "The kobolds.",
+          "next": "dwx_rocks"
+        },
+        {
+          "id": "dwx_jm_holy",
+          "text": "The holy lake.",
+          "next": "dwx_holy"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 790
+      }
+    },
+    "dwx_jobs_odd": {
+      "text": "Odd jobs. Me favourite kind. A doll to blow up, a speech to write, and me courage to brew. In a flask.",
+      "options": [
+        {
+          "id": "dwx_jo_doll",
+          "text": "The doll.",
+          "next": "dwx_doll"
+        },
+        {
+          "id": "dwx_jo_train",
+          "text": "The speech.",
+          "next": "dwx_train"
+        },
+        {
+          "id": "dwx_jo_courage",
+          "text": "The courage.",
+          "next": "dwx_courage"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 1040
+      }
+    },
+    "dwx_jobs_shady": {
+      "text": "Keep your voice down. Some Swammie X for a long shift, a letter that says I'm a good Jimmy, and a little revenge. Pick one.",
+      "options": [
+        {
+          "id": "dwx_js_swam",
+          "text": "The Swammie X.",
+          "next": "dwx_swammie"
+        },
+        {
+          "id": "dwx_js_letter",
+          "text": "The letter.",
+          "next": "dwx_letter"
+        },
+        {
+          "id": "dwx_js_rival",
+          "text": "The revenge.",
+          "next": "dwx_rival"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 1290
+      }
+    },
+    "dwx_doll": {
+      "text": "A friend gave me a little Jimmy doll with me face. Every time I bin it, it's back on me pillow. Oil and dynamite, Jimmy. Lots of both.",
+      "options": [
+        {
+          "id": "dwx_dl_take",
+          "text": "I'll get the dynamite.",
+          "next": "dwx_doll_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_doll_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_dl_who",
+          "text": "Which friend?",
+          "next": "dwx_doll_who"
+        },
+        {
+          "id": "dwx_dl_talk",
+          "text": "Have you tried talking?",
+          "next": "dwx_doll_talk"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 1540
+      }
+    },
+    "dwx_doll_who": {
+      "text": "A Jimmy in a green robe. Smelled of chamomile. Said it was a peace offering. ...Oh. OH. That LEAF-LICKER!",
+      "options": [
+        {
+          "id": "dwx_dlw_gift",
+          "text": "Maybe it's a real gift.",
+          "next": "dwx_doll_talk"
+        },
+        {
+          "id": "dwx_dlw_boom",
+          "text": "Blow it up anyway.",
+          "next": "dwx_doll_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_doll_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 1790
+      }
+    },
+    "dwx_doll_talk": {
+      "text": "Talk to it? ...Fine. 'Hello, doll.' ...It winked. Jimmy, it WINKED. That's it. Twenty-five barrels of oil and five sticks of dynamite.",
+      "options": [
+        {
+          "id": "dwx_dlt_take",
+          "text": "On it.",
+          "next": "dwx_doll_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_doll_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_dlt_no",
+          "text": "Leave me out of it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 2040
+      }
+    },
+    "dwx_doll_take": {
+      "text": "Good Jimmy. Oil, dynamite, one very big hole. If the doll follows you home, don't make eye contact. It feeds on that.",
+      "options": [
+        {
+          "id": "dwx_dlk_dyn",
+          "text": "Any dynamite tips?",
+          "next": "dwx_doll_dyn"
+        },
+        {
+          "id": "dwx_dlk_back",
+          "text": "Back to business.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 2290
+      }
+    },
+    "dwx_doll_done": {
+      "text": "KABOOM! Bits of doll all over the District! ...Jimmy. One of the bits is still smiling. Never mind. You did good. Don't pick up the bits.",
+      "options": [
+        {
+          "id": "dwx_dld_back",
+          "text": "Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 2540
+      }
+    },
+    "dwx_doll_dyn": {
+      "text": "Light it, throw it, run. In that order. Jimmy Number Five did it backwards. We don't talk about Jimmy Number Five.",
+      "options": [
+        {
+          "id": "dwx_dly_five",
+          "text": "Jimmy Number Five?",
+          "next": "vault_jimmy"
+        },
+        {
+          "id": "dwx_dly_back",
+          "text": "Light, throw, run.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3030,
+        "y": 2790
+      }
+    },
+    "dwx_mold": {
+      "text": "Mold? It's a FRIEND. Probably. I'm polling Jimmies for second opinions. Yay if it's fine, nay if it's not. Very scientific. Want to vote?",
+      "options": [
+        {
+          "id": "dwx_ml_yay",
+          "text": "Yay. It's fine.",
+          "next": "dwx_mold_yay",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_mold_yay"
+            }
+          ]
+        },
+        {
+          "id": "dwx_ml_nay",
+          "text": "Nay. See a healer.",
+          "next": "dwx_mold_nay",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_mold_nay"
+            }
+          ]
+        },
+        {
+          "id": "dwx_ml_ballots",
+          "text": "Want me to poll others?",
+          "next": "dwx_mold_poll"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 40
+      }
+    },
+    "dwx_mold_fine": {
+      "text": "See? Fine! The Grove Jimmy said it was 'a living ecosystem'. He tried to water it. I'm keeping it. Named it Gerald Two.",
+      "options": [
+        {
+          "id": "dwx_mf_gerald",
+          "text": "Gerald Two?",
+          "next": "boulder"
+        },
+        {
+          "id": "dwx_mf_back",
+          "text": "Lovely.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 290
+      }
+    },
+    "dwx_mold_yay": {
+      "text": "A yay! That's three yays and one nay. The nay was me mum. She doesn't count. She thinks ale is a vegetable.",
+      "options": [
+        {
+          "id": "dwx_my_back",
+          "text": "Science wins.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 540
+      }
+    },
+    "dwx_mold_nay": {
+      "text": "Nay?! That's three nays and one yay. The yay was the husk. It voted for itself. Is that allowed? Feels allowed.",
+      "options": [
+        {
+          "id": "dwx_mn_healer",
+          "text": "Go see a healer.",
+          "next": "dwx_mold_poll"
+        },
+        {
+          "id": "dwx_mn_back",
+          "text": "Democracy is hard.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 790
+      }
+    },
+    "dwx_mold_poll": {
+      "text": "Take these ballots round town. Ten yays, ten nays. Bring me the results and I'll publish. Pseudo science, Jimmy. The best kind.",
+      "options": [
+        {
+          "id": "dwx_mp_take",
+          "text": "Hand me the ballots.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_mold_taken"
+            },
+            {
+              "type": "item",
+              "item": "item-voteyay",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-votenay",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "dwx_mp_no",
+          "text": "I'll pass.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 1040
+      }
+    },
+    "dwx_kobold": {
+      "text": "KOBOLD? Me? Ha. Ha ha. Look at me beard! ...It's glued on. All dwarves glue them. Painting now? Pretty one. Earth ones. Many.",
+      "options": [
+        {
+          "id": "dwx_kb_rock",
+          "text": "Want a rock instead?",
+          "next": "dwx_kobold_rock"
+        },
+        {
+          "id": "dwx_kb_tell",
+          "text": "I'm telling Jimmy.",
+          "next": "dwx_kobold_tell"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 1290
+      }
+    },
+    "dwx_kobold_rock": {
+      "text": "ROCK! ...I mean. Hm. A rock. How dwarven. *crunch* Delicious. I mean, structurally sound. You are good Jimmy. No tell?",
+      "options": [
+        {
+          "id": "dwx_kr_secret",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 1540
+      }
+    },
+    "dwx_kobold_tell": {
+      "text": "No tell! Me just here for paintings. Real Jimmy is down mine, napping. Back soon. Me go now. ROCK AND STONE.",
+      "options": [
+        {
+          "id": "dwx_kt_back",
+          "text": "...Bye, Jimmy?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 1790
+      }
+    },
+    "dwx_swammie": {
+      "text": "The new fancy stuff. Keeps a dwarf mining for three days straight. Me cousin tried it and dug clean through to Moonbay. Twenty-five should do.",
+      "options": [
+        {
+          "id": "dwx_sw_take",
+          "text": "I know a guy.",
+          "next": "dwx_swammie_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_swammie_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_sw_legal",
+          "text": "Is that even legal?",
+          "next": "dwx_swammie_legal"
+        },
+        {
+          "id": "dwx_sw_no",
+          "text": "Not my kind of job.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 2040
+      }
+    },
+    "dwx_swammie_legal": {
+      "text": "Legal? Jimmy, it's a mineral. Probably. The Paladins have bigger fish to fry. Like the sneeze sword. Don't mention the sneeze sword.",
+      "options": [
+        {
+          "id": "dwx_swl_take",
+          "text": "Fine. I'll find some.",
+          "next": "dwx_swammie_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_swammie_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_swl_sneeze",
+          "text": "The sneeze sword?",
+          "next": "sneeze"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 2290
+      }
+    },
+    "dwx_swammie_nap": {
+      "text": "A nap? In the middle of a shift? Gerald naps. Gerald hasn't moved in ten years. Look where it got him. Nowhere.",
+      "options": [
+        {
+          "id": "dwx_swn_swam",
+          "text": "Fine. Swammie X it is.",
+          "next": "dwx_swammie"
+        },
+        {
+          "id": "dwx_swn_back",
+          "text": "Gerald seems happy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 2540
+      }
+    },
+    "dwx_swammie_take": {
+      "text": "You're a good Jimmy. A shady Jimmy, but good. Don't tell the Grove Jimmy. He'll say it's 'a cry for help'. Again.",
+      "options": [
+        {
+          "id": "dwx_swt_back",
+          "text": "Our secret.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3400,
+        "y": 2790
+      }
+    },
+    "dwx_courage": {
+      "text": "Shh! Yes. Zombies. A wizard says he can distill courage into a flask. He just needs a song that oozes courage. Know any tunes?",
+      "options": [
+        {
+          "id": "dwx_cg_rangers",
+          "text": "Something with rangers?",
+          "next": "dwx_courage_song"
+        },
+        {
+          "id": "dwx_cg_hum",
+          "text": "I'll hum you one.",
+          "next": "dwx_courage_hum"
+        },
+        {
+          "id": "dwx_cg_brave",
+          "text": "Just be brave.",
+          "next": "dwx_courage_brave"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 40
+      }
+    },
+    "dwx_courage_song": {
+      "text": "Power Rangers! Five coloured Jimmies kicking monsters! Five, Jimmy. The perfect number. Find the tape and some flasks. Here, start with these.",
+      "options": [
+        {
+          "id": "dwx_cgs_take",
+          "text": "I'll find the tape.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_courage_taken"
+            },
+            {
+              "type": "item",
+              "item": "item-flask",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "dwx_cgs_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 290
+      }
+    },
+    "dwx_courage_hum": {
+      "text": "...That's a lullaby. I'm asleep. Wait, no. That was beautiful. I feel braver. And sleepier. A sleepy brave dwarf. Still need the tape, though.",
+      "options": [
+        {
+          "id": "dwx_cgh_tape",
+          "text": "Which tape?",
+          "next": "dwx_courage_song"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 540
+      }
+    },
+    "dwx_courage_brave": {
+      "text": "Just be brave? You don't understand, Jimmy. They MOAN. And they never knock. Rude. Brave is for dwarves with a flask.",
+      "options": [
+        {
+          "id": "dwx_cgb_tape",
+          "text": "Fine, what song?",
+          "next": "dwx_courage_song"
+        },
+        {
+          "id": "dwx_cgb_back",
+          "text": "Good luck, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 790
+      }
+    },
+    "dwx_rival": {
+      "text": "You don't need the details, Jimmy. No heat on you. Just bring me twelve eggs and twelve bricks. I'll do the rest. Hypothetically.",
+      "options": [
+        {
+          "id": "dwx_rv_take",
+          "text": "Eggs and bricks. Got it.",
+          "next": "dwx_rival_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_rival_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_rv_grove",
+          "text": "This is about Grove Jimmy.",
+          "next": "dwx_rival_grove"
+        },
+        {
+          "id": "dwx_rv_no",
+          "text": "Leave him alone.",
+          "next": "dwx_rival_no"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 1040
+      }
+    },
+    "dwx_rival_grove": {
+      "text": "WHO SAID GROVE JIMMY? Nobody said that. I said 'some jerk'. Some jerk with a fern. And a tea problem. Eggs, Jimmy. Bricks.",
+      "options": [
+        {
+          "id": "dwx_rvg_take",
+          "text": "Fine. Eggs and bricks.",
+          "next": "dwx_rival_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_rival_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_rvg_no",
+          "text": "No. Be the bigger dwarf.",
+          "next": "dwx_rival_no"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 1290
+      }
+    },
+    "dwx_rival_no": {
+      "text": "The bigger dwarf? I'm four foot two. ...Fine. FINE. I'll throw ale at his house instead. Ale's practically a hug.",
+      "options": [
+        {
+          "id": "dwx_rvn_back",
+          "text": "That's growth.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 1540
+      }
+    },
+    "dwx_rival_take": {
+      "text": "Egg, brick, egg, brick. A classic dwarven rhythm. Takes years to master. If anyone asks, I was licking rocks all night.",
+      "options": [
+        {
+          "id": "dwx_rvt_back",
+          "text": "Alibi noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 1790
+      }
+    },
+    "dwx_runes": {
+      "text": "The runecarp! Fish that swim past the runestones and learn the letters. Catch the whole set and they spell out the message. Five fish. Never six.",
+      "options": [
+        {
+          "id": "dwx_rn_take",
+          "text": "I'll go fishing.",
+          "next": "dwx_runes_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_runes_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_rn_guess",
+          "text": "What do you think it says?",
+          "next": "dwx_runes_guess"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 2040
+      }
+    },
+    "dwx_runes_guess": {
+      "text": "Treasure. A curse. A recipe for ale older than the mountain. Or a warning. The last fragment just said 'DO NOT'. Do not WHAT, Jimmy?",
+      "options": [
+        {
+          "id": "dwx_rng_take",
+          "text": "Let's find out.",
+          "next": "dwx_runes_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_runes_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_rng_door",
+          "text": "Do not... push?",
+          "next": "dwx_runes_push"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 2290
+      }
+    },
+    "dwx_runes_take": {
+      "text": "Bring me the runecarp and I'll read every scale. And take this shard. Found it with the fragment. It glows when you lie.",
+      "options": [
+        {
+          "id": "dwx_rnt_shard",
+          "text": "I'll take the shard.",
+          "next": "dwx_runes_shard",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwx_rnt_back",
+          "text": "Keep it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 2540
+      }
+    },
+    "dwx_runes_shard": {
+      "text": "It's glowing. Why is it glowing, Jimmy? ...Never mind. I don't want to know what you're thinking. Off you go.",
+      "options": [
+        {
+          "id": "dwx_rns_back",
+          "text": "It's nothing!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3770,
+        "y": 2790
+      }
+    },
+    "dwx_runes_push": {
+      "text": "Do not... PUSH. Oh no. Oh no no no. Five hundred years of dwarves pushing doors. The ancestors KNEW. They tried to warn us.",
+      "options": [
+        {
+          "id": "dwx_rnp_pull",
+          "text": "They said PULL.",
+          "next": "doors_pull"
+        },
+        {
+          "id": "dwx_rnp_back",
+          "text": "History is cruel.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 40
+      }
+    },
+    "dwx_insure": {
+      "text": "Only proper company is Sticky Insurance. They want fifty holy writs and a book to write the policy in. Covers dragons, ghosts and Grove Jimmy.",
+      "options": [
+        {
+          "id": "dwx_in_take",
+          "text": "I'll get the writs.",
+          "next": "dwx_insure_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_insure_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_in_sticky",
+          "text": "Sticky? That's a scam.",
+          "next": "dwx_insure_scam"
+        },
+        {
+          "id": "dwx_in_grove",
+          "text": "Grove Jimmy is a monster?",
+          "next": "dwx_insure_grove"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 290
+      }
+    },
+    "dwx_insure_eat": {
+      "text": "Don't eat houses? A dragon ate the Lumberyard once. Spat out the sawdust. Said it was too dry. I'm not risking it, Jimmy.",
+      "options": [
+        {
+          "id": "dwx_ie_ins",
+          "text": "Fine. What policy?",
+          "next": "dwx_insure"
+        },
+        {
+          "id": "dwx_ie_back",
+          "text": "Fair point.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 540
+      }
+    },
+    "dwx_insure_scam": {
+      "text": "A scam? A man in a nice hat said it wasn't. He had a clipboard, Jimmy. Nobody lies holding a clipboard.",
+      "options": [
+        {
+          "id": "dwx_is_take",
+          "text": "Fine. I'll get the writs.",
+          "next": "dwx_insure_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_insure_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_is_back",
+          "text": "Everyone lies with those.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 790
+      }
+    },
+    "dwx_insure_grove": {
+      "text": "He planted five trees in me mine. Trees are just slow monsters. If a tree eats me house, I want to be COVERED.",
+      "options": [
+        {
+          "id": "dwx_ig_take",
+          "text": "I'll get you covered.",
+          "next": "dwx_insure_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_insure_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 1040
+      }
+    },
+    "dwx_insure_take": {
+      "text": "Grand! Once the policy's signed, I'm buying a dragon. Then I'll set it on me own house. Free money. Foolproof.",
+      "options": [
+        {
+          "id": "dwx_it_writs",
+          "text": "Clever, Jimmy.",
+          "next": "greet"
+        },
+        {
+          "id": "dwx_it_fraud",
+          "text": "That's insurance fraud.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 1290
+      }
+    },
+    "dwx_train": {
+      "text": "Training's tomorrow. I need a song for me big speech. Something with heroes. Assembling. Avenging. Know a mixtape like that?",
+      "options": [
+        {
+          "id": "dwx_tr_take",
+          "text": "I'll find the tape.",
+          "next": "dwx_train_speech",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_train_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_tr_speech",
+          "text": "Practise the speech on me.",
+          "next": "dwx_train_speech"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 1540
+      }
+    },
+    "dwx_train_nice": {
+      "text": "Manners? Manners don't dig tunnels, Jimmy. Manners don't fight trolls. Manners say please to ROCKS.",
+      "options": [
+        {
+          "id": "dwx_tn_train",
+          "text": "Fine. Train them.",
+          "next": "dwx_train"
+        },
+        {
+          "id": "dwx_tn_back",
+          "text": "Rocks deserve respect.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 1790
+      }
+    },
+    "dwx_train_speech": {
+      "text": "Ahem. 'Dwarves! The mountain does not say please! The forge does not say thank you! Today we... ' What comes next, Jimmy?",
+      "options": [
+        {
+          "id": "dwx_ts_ale",
+          "text": "'...drink five ales!'",
+          "next": "dwx_train_cheer",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwx_ts_hug",
+          "text": "'...hug a tree!'",
+          "next": "dwx_train_boo"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 2040
+      }
+    },
+    "dwx_train_cheer": {
+      "text": "FIVE ALES! Not six! More than five is a waste! ...Jimmy, I've got goosebumps. Me beard's got goosebumps. They'll follow me anywhere.",
+      "options": [
+        {
+          "id": "dwx_tc_back",
+          "text": "Rock and stone!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 2290
+      }
+    },
+    "dwx_train_boo": {
+      "text": "Hug a TREE? You've been at the chamomile. That's a Grove speech, that is. I'll stick to the ale bit.",
+      "options": [
+        {
+          "id": "dwx_tb_back",
+          "text": "Worth a try.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 2540
+      }
+    },
+    "dwx_letter": {
+      "text": "New boss wants proof I'm upstanding. Pays taxes, helps Jimmies. Problem is, I'm not. So I need ninety-nine holy writs. And your signature.",
+      "options": [
+        {
+          "id": "dwx_lt_sign",
+          "text": "I'll write you one.",
+          "next": "dwx_letter_write"
+        },
+        {
+          "id": "dwx_lt_boss",
+          "text": "Who's the new boss?",
+          "next": "dwx_letter_boss"
+        }
+      ],
+      "editor": {
+        "x": 4140,
+        "y": 2790
+      }
+    },
+    "dwx_letter_no": {
+      "text": "You barely know me? Perfect! That's how all the best references work. Less to lie about.",
+      "options": [
+        {
+          "id": "dwx_ln_ok",
+          "text": "Fine. What's it for?",
+          "next": "dwx_letter"
+        },
+        {
+          "id": "dwx_ln_back",
+          "text": "Still no.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 40
+      }
+    },
+    "dwx_letter_boss": {
+      "text": "MLM. Rocks Incorporated. You sell rocks to five Jimmies, they each sell rocks to five Jimmies. Never six. I'll be rich by next week.",
+      "options": [
+        {
+          "id": "dwx_lb_write",
+          "text": "I'll write the letter.",
+          "next": "dwx_letter_write"
+        },
+        {
+          "id": "dwx_lb_scam",
+          "text": "That's a pyramid scheme.",
+          "next": "dwx_letter_scam"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 290
+      }
+    },
+    "dwx_letter_scam": {
+      "text": "A pyramid? No, Jimmy. Pyramids are pointy. This is more of a mountain. Dwarves LOVE mountains.",
+      "options": [
+        {
+          "id": "dwx_ls_write",
+          "text": "Fine, I'll sign.",
+          "next": "dwx_letter_write"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 540
+      }
+    },
+    "dwx_letter_write": {
+      "text": "'To whom it may concern. Jimmy is upstanding. Jimmy licks only the finest rocks.' Sign there. Grand! Take these writs for the trouble.",
+      "options": [
+        {
+          "id": "dwx_lw_writs",
+          "text": "Pleasure.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_letter_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwx_lw_back",
+          "text": "Keep the writs.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 790
+      }
+    },
+    "dwx_holy": {
+      "text": "Soap is clean. Holy water is clean. So clean water is holy! Ninety-nine bars times five. The lake bubbles, and boom: holy. It's science.",
+      "options": [
+        {
+          "id": "dwx_hw_take",
+          "text": "I'll get the soap.",
+          "next": "dwx_holy_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_holy_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_hw_science",
+          "text": "That's not science.",
+          "next": "dwx_holy_science"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 1040
+      }
+    },
+    "dwx_holy_squid": {
+      "text": "The squids? They'll be holy squids. Blessed. The smell might even go away. The leaf-licker says it's the squids that smell. I say it's him.",
+      "options": [
+        {
+          "id": "dwx_hs_take",
+          "text": "I'll get the soap.",
+          "next": "dwx_holy_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_holy_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_hs_back",
+          "text": "Leave the squids alone.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 1290
+      }
+    },
+    "dwx_holy_science": {
+      "text": "Not science? The Grove Jimmy says squids smell because they're squids. THAT'S his science. Mine has soap.",
+      "options": [
+        {
+          "id": "dwx_hsc_take",
+          "text": "Fair. Soap it is.",
+          "next": "dwx_holy_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_holy_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 1540
+      }
+    },
+    "dwx_holy_take": {
+      "text": "Grand! Dump it at night. If the man in the middle of the lake asks, you're a Paladin. Holy business. He won't argue. He never moves.",
+      "options": [
+        {
+          "id": "dwx_ht_back",
+          "text": "Holy business.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 1790
+      }
+    },
+    "dwx_hunt": {
+      "text": "The Kraken. On LAND. Lure it out of the lake with honey, meat and grapes, then BONK. The Grove Jimmy fishes for it like a coward.",
+      "options": [
+        {
+          "id": "dwx_hu_take",
+          "text": "I'll bring the bait.",
+          "next": "dwx_hunt_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_hunt_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_hu_eat",
+          "text": "Do krakens eat grapes?",
+          "next": "dwx_hunt_grapes"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 2040
+      }
+    },
+    "dwx_hunt_grapes": {
+      "text": "Everyone eats grapes, Jimmy. The Grove's full of them. Free bait. Stealing his grapes to catch his kraken. That's poetry.",
+      "options": [
+        {
+          "id": "dwx_hg_take",
+          "text": "Bait coming up.",
+          "next": "dwx_hunt_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_hunt_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_hg_back",
+          "text": "That's petty.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 2290
+      }
+    },
+    "dwx_hunt_take": {
+      "text": "Honey, meat, grapes, and five bales of straw for the trap. When I catch it, I'm mounting it over the bar. It'll look GRAND.",
+      "options": [
+        {
+          "id": "dwx_hut_back",
+          "text": "Good hunting.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 2540
+      }
+    },
+    "dwx_rocks": {
+      "text": "Alestone, cherryrock, eggstone, moltenflow. Twenty-five of each. Kobolds pay in shinies. Mostly bottle caps. Still counts.",
+      "options": [
+        {
+          "id": "dwx_rk_take",
+          "text": "I'll hit the mountain.",
+          "next": "dwx_rocks_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_rocks_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_rk_eat",
+          "text": "They EAT the rocks?",
+          "next": "dwx_rocks_eat"
+        }
+      ],
+      "editor": {
+        "x": 4510,
+        "y": 2790
+      }
+    },
+    "dwx_rocks_eat": {
+      "text": "Every one. Crunch crunch. One kobold ate Gerald's cousin. I had to have a talk with him. He apologised. Then ate another one.",
+      "options": [
+        {
+          "id": "dwx_rke_take",
+          "text": "Fine. I'll restock you.",
+          "next": "dwx_rocks_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dwarven_q_rocks_taken"
+            }
+          ]
+        },
+        {
+          "id": "dwx_rke_gerald",
+          "text": "Is Gerald safe?",
+          "next": "boulder"
+        }
+      ],
+      "editor": {
+        "x": 4880,
+        "y": 40
+      }
+    },
+    "dwx_rocks_take": {
+      "text": "Good Jimmy. Here, a sample. Cherryrock. Tastes like cherries. Don't ask how I know. Don't tell the kobolds I share.",
+      "options": [
+        {
+          "id": "dwx_rkt_take",
+          "text": "Cherryrock? Thanks.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cherryrock",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "dwx_rkt_back",
+          "text": "I'm good.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4880,
+        "y": 290
       }
     }
   }

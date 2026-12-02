@@ -112,7 +112,22 @@
       ]
     },
     {
-      "node": "greet"
+      "node": "greet",
+      "also": [
+        "msx_op_exam",
+        "msx_op_band",
+        "msx_op_shroom",
+        "msx_op_nerd",
+        "msx_op_dv",
+        "msx_op_wind",
+        "msx_op_major",
+        "msx_op_orb",
+        "msx_op_fail",
+        "msx_op_break",
+        "msx_op_book",
+        "msx_op_coffee",
+        "msx_op_mom"
+      ]
     }
   ],
   "nodes": {
@@ -254,7 +269,14 @@
       "editor": {
         "x": 40,
         "y": 2040
-      }
+      },
+      "alt": [
+        "Hey {name}! Don't mind me, I'm skipping. Skipping class, not skipping. I don't skip. What's up?",
+        "{name}! Thank the dragons. Save me from studying. What do you need?",
+        "Oh hey, {name}. Mind the edge, it's a long way down. Down to Darkvale. Everything's down from here.",
+        "Salutations! Ugh, sorry, habit. Hey {name}. What's going on?",
+        "{name}! Quick, act like you're my tutor. My professor's floating by. ...Okay, he's gone. What's up?"
+      ]
     },
     "chat": {
       "text": "Sure! I'm procrastinating professionally now. It's my minor. What do you wanna talk about?",
@@ -278,7 +300,12 @@
       "editor": {
         "x": 410,
         "y": 1540
-      }
+      },
+      "alt": [
+        "Chatting counts as studying if we talk about magic. Or near magic. What's up?",
+        "Yes! A break! My eleventh today. What do you wanna talk about?",
+        "Talk to me, Jimmy. My brain is full of dragon dates and I need to let some out."
+      ]
     },
     "school": {
       "text": "Great! I changed majors again. From Keep Synergy to Numbers That Are a Waste. It's mostly about six. Six through infinity, really.",
@@ -316,6 +343,11 @@
           "id": "magicschool_sx_back",
           "text": "Big Dice. Sure.",
           "next": "school"
+        },
+        {
+          "id": "msx_h_major",
+          "text": "Changed majors again?",
+          "next": "msx_major"
         }
       ],
       "editor": {
@@ -385,6 +417,11 @@
           "id": "magicschool_cl_cram",
           "text": "Need help cramming?",
           "next": "cram"
+        },
+        {
+          "id": "msx_h_cert",
+          "text": "What's the final?",
+          "next": "msx_cert"
         }
       ],
       "editor": {
@@ -426,7 +463,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 290
+        "y": 540
       }
     },
     "fish": {
@@ -440,7 +477,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 290
+        "y": 790
       }
     },
     "cram": {
@@ -467,11 +504,16 @@
           "id": "magicschool_cr_no",
           "text": "Study on your own.",
           "next": "school"
+        },
+        {
+          "id": "msx_h_extra",
+          "text": "What about extra credit?",
+          "next": "msx_extra"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 540
+        "y": 790
       }
     },
     "campus": {
@@ -509,7 +551,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 790
+        "y": 1290
       }
     },
     "grass": {
@@ -519,11 +561,16 @@
           "id": "magicschool_gr2_back",
           "text": "Mom's kinda right.",
           "next": "campus"
+        },
+        {
+          "id": "msx_h_mom",
+          "text": "What does Mom say?",
+          "next": "msx_mom"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 1040
+        "y": 1540
       }
     },
     "keg": {
@@ -538,11 +585,16 @@
           "id": "magicschool_kg_back",
           "text": "Sounds like a lot.",
           "next": "campus"
+        },
+        {
+          "id": "msx_h_band",
+          "text": "Who's playing?",
+          "next": "msx_band"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 1290
+        "y": 1790
       }
     },
     "gossip": {
@@ -581,6 +633,11 @@
           "id": "magicschool_gd_back",
           "text": "Who else?",
           "next": "gossip"
+        },
+        {
+          "id": "msx_h_dv",
+          "text": "Anything new on him?",
+          "next": "msx_dv_rumor"
         }
       ],
       "editor": {
@@ -604,7 +661,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1540
+        "y": 2040
       }
     },
     "g_royal": {
@@ -661,7 +718,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1790
+        "y": 2540
       }
     },
     "week": {
@@ -671,11 +728,16 @@
           "id": "magicschool_wk_back",
           "text": "Deep, Jimmy.",
           "next": "chat"
+        },
+        {
+          "id": "msx_h_board",
+          "text": "Need help with it?",
+          "next": "msx_board"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 540
+        "y": 2540
       }
     },
     "students": {
@@ -690,11 +752,16 @@
           "id": "magicschool_st_back",
           "text": "Diverse campus.",
           "next": "chat"
+        },
+        {
+          "id": "msx_h_shroom",
+          "text": "Who feeds the giant?",
+          "next": "msx_shroom"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 790
+        "y": 2790
       }
     },
     "magic": {
@@ -789,11 +856,16 @@
           "id": "magicschool_dr_back",
           "text": "History is wild.",
           "next": "chat"
+        },
+        {
+          "id": "msx_h_break",
+          "text": "Any other legends?",
+          "next": "msx_break"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 2040
+        "y": 2790
       }
     },
     "mojache": {
@@ -818,7 +890,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1040
+        "y": 3040
       }
     },
     "realspell": {
@@ -862,7 +934,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2290
+        "y": 3040
       }
     },
     "library": {
@@ -883,11 +955,16 @@
           "id": "magicschool_lb_back",
           "text": "Maybe later.",
           "next": "chat"
+        },
+        {
+          "id": "msx_h_nerd",
+          "text": "Studying anything?",
+          "next": "msx_nerd"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 1290
+        "y": 3540
       }
     },
     "restricted": {
@@ -906,7 +983,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 40
+        "y": 2540
       }
     },
     "restricted2": {
@@ -942,7 +1019,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 40
+        "y": 1040
       }
     },
     "rivals": {
@@ -1537,6 +1614,983 @@
       "editor": {
         "x": 40,
         "y": 1790
+      }
+    },
+    "msx_op_exam": {
+      "text": "Pop quiz, {name}! What's the fifth spell? ...Wrong! Nobody knows! That's the trick. I wrote the quiz. I'm basically faculty.",
+      "options": [
+        {
+          "id": "msx_oe_help",
+          "text": "Need study help?",
+          "next": "msx_board"
+        },
+        {
+          "id": "msx_oe_hi",
+          "text": "Hi, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "msx_op_band": {
+      "text": "Yo {name}! I started a band! We're called The Fifth Spell. We end things. Mostly songs, early.",
+      "options": [
+        {
+          "id": "msx_ob_tell",
+          "text": "Tell me about it.",
+          "next": "msx_band"
+        },
+        {
+          "id": "msx_ob_hi",
+          "text": "Rock on. Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "msx_op_shroom": {
+      "text": "I'm SO hungry. Mushroom sandwich hungry. Teacher says no eating in class unless I bring enough for everyone.",
+      "options": [
+        {
+          "id": "msx_os_help",
+          "text": "How many is that?",
+          "next": "msx_shroom"
+        },
+        {
+          "id": "msx_os_hi",
+          "text": "Eat a worm.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "msx_op_nerd": {
+      "text": "Salutations! I require discourse regarding deific iconography! ...Sorry. My roommate cursed me with a thesaurus.",
+      "options": [
+        {
+          "id": "msx_on_what",
+          "text": "Uh. What do you need?",
+          "next": "msx_nerd"
+        },
+        {
+          "id": "msx_on_hi",
+          "text": "Bless you?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "msx_op_dv": {
+      "text": "Did you hear? Darkvale Jimmy wants to burn down his OWN house. Something's breathing in his basement. Probably his ego.",
+      "options": [
+        {
+          "id": "msx_od_true",
+          "text": "Is that true?",
+          "next": "msx_dv_rumor"
+        },
+        {
+          "id": "msx_od_nice",
+          "text": "Be nice.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "msx_op_wind": {
+      "text": "Ugh, it's windy up here. My homework blew off the island. Somewhere a goat is reading my dragon essay.",
+      "options": [
+        {
+          "id": "msx_ow_excuse",
+          "text": "Need an excuse?",
+          "next": "fish"
+        },
+        {
+          "id": "msx_ow_hi",
+          "text": "Sorry, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "msx_op_major": {
+      "text": "Big news! I changed majors again. Now it's Applied Napping. Wait, no. Apples. Applied Apples. I need apples.",
+      "options": [
+        {
+          "id": "msx_om_apples",
+          "text": "Applied Apples?",
+          "next": "msx_major"
+        },
+        {
+          "id": "msx_om_hi",
+          "text": "Of course you did.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "msx_op_orb": {
+      "text": "My orb is STILL locked. It just shows a picture of a worm. I think it's mocking me. Or it's hungry.",
+      "options": [
+        {
+          "id": "msx_oo_pw",
+          "text": "Still no password?",
+          "next": "password"
+        },
+        {
+          "id": "msx_oo_hi",
+          "text": "Feed it a worm.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "msx_op_fail": {
+      "text": "Don't panic. I'm not panicking. I'm FAILING art history, but I'm not panicking. ...I'm panicking.",
+      "options": [
+        {
+          "id": "msx_of_what",
+          "text": "What happened?",
+          "next": "msx_fail"
+        },
+        {
+          "id": "msx_of_hi",
+          "text": "Breathe, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "msx_op_break": {
+      "text": "A BREAKTHROUGH! I found data on the legendary Rulers of Ruin! This is the start of my dissertation! Or a nap.",
+      "options": [
+        {
+          "id": "msx_obr_who",
+          "text": "Rulers of Ruin?",
+          "next": "msx_break"
+        },
+        {
+          "id": "msx_obr_hi",
+          "text": "Take the nap.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "msx_op_book": {
+      "text": "A book just flew past the window. Third one today. The library's migrating south for the winter.",
+      "options": [
+        {
+          "id": "msx_obk_lib",
+          "text": "Show me the library.",
+          "next": "library"
+        },
+        {
+          "id": "msx_obk_hi",
+          "text": "Normal campus stuff.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "msx_op_coffee": {
+      "text": "I've had nine coffees, {name}. Five's the limit. More than five's a waste. I'm vibrating at a frequency only dragons hear.",
+      "options": [
+        {
+          "id": "msx_oc_hw",
+          "text": "Got homework?",
+          "next": "msx_board"
+        },
+        {
+          "id": "msx_oc_hi",
+          "text": "Slow down.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "msx_op_mom": {
+      "text": "My mom's calling my orb again. Ignore it. If it rings five times it explodes. ...That's four.",
+      "options": [
+        {
+          "id": "msx_omm_pick",
+          "text": "Pick it up!",
+          "next": "msx_mom"
+        },
+        {
+          "id": "msx_omm_hi",
+          "text": "Let it explode.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "msx_board": {
+      "text": "Help? I have a whole syllabus of favors. Food, music and passing. Mostly passing.",
+      "options": [
+        {
+          "id": "msx_bd_food",
+          "text": "Food stuff.",
+          "next": "msx_shroom"
+        },
+        {
+          "id": "msx_bd_music",
+          "text": "Music stuff.",
+          "next": "msx_band"
+        },
+        {
+          "id": "msx_bd_pass",
+          "text": "Passing stuff.",
+          "next": "msx_board2"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "msx_board2": {
+      "text": "Passing. Right. My art teacher wants a bribe, my thesis needs scrolls, and my professor wants a charcuterie board.",
+      "options": [
+        {
+          "id": "msx_bd2_fail",
+          "text": "The bribe.",
+          "next": "msx_fail"
+        },
+        {
+          "id": "msx_bd2_nerd",
+          "text": "The thesis.",
+          "next": "msx_nerd"
+        },
+        {
+          "id": "msx_bd2_extra",
+          "text": "Charcuterie?",
+          "next": "msx_extra"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "msx_nerd": {
+      "text": "My thesis! A historical analysis of deific manifestations through artistic mediums. I require ten arcane scrolls. Please sift.",
+      "options": [
+        {
+          "id": "msx_nd_plain",
+          "text": "Use normal words.",
+          "next": "msx_nerd_plain"
+        },
+        {
+          "id": "msx_nd_take",
+          "text": "I'll sift papers.",
+          "next": "msx_nerd_take"
+        },
+        {
+          "id": "msx_nd_who",
+          "text": "Who talks like that?",
+          "next": "msx_nerd_who"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2790
+      }
+    },
+    "msx_nerd_plain": {
+      "text": "Dragon pictures. On paper. I need ten. ...Wow, that felt good. Normal words are so short.",
+      "options": [
+        {
+          "id": "msx_ndp_take",
+          "text": "I'll get ten.",
+          "next": "msx_nerd_take"
+        },
+        {
+          "id": "msx_ndp_back",
+          "text": "Much better.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "msx_nerd_who": {
+      "text": "Professors! They all talk like a dictionary fell on them. I'm practicing. Nobody gets tenure with small words.",
+      "options": [
+        {
+          "id": "msx_ndw_plain",
+          "text": "Try small words.",
+          "next": "msx_nerd_plain"
+        },
+        {
+          "id": "msx_ndw_back",
+          "text": "Good luck.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "msx_nerd_take": {
+      "text": "Excellent, colleague! Ten arcane scrolls. Here, a token of academic gratitude. A skill shard. I found it under my desk.",
+      "options": [
+        {
+          "id": "msx_ndt_shard",
+          "text": "Thank you, colleague.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "msx_ndt_back",
+          "text": "Back to it.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_nerd_taken"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "msx_shroom": {
+      "text": "Mushroom sandwiches! Meat, truffles, bread. Enough for everyone. Everyone includes the giant. The giant eats forty.",
+      "options": [
+        {
+          "id": "msx_sh_count",
+          "text": "How many is everyone?",
+          "next": "msx_shroom_count"
+        },
+        {
+          "id": "msx_sh_take",
+          "text": "I'll gather truffles.",
+          "next": "msx_shroom_take"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "msx_shroom_count": {
+      "text": "Thirty students, one giant, one gnome, and a ghost who doesn't eat but likes to be included. So, ninety-nine meat. Roughly.",
+      "options": [
+        {
+          "id": "msx_shc_take",
+          "text": "I'll get it.",
+          "next": "msx_shroom_take"
+        },
+        {
+          "id": "msx_shc_back",
+          "text": "That's a lot.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "msx_shroom_take": {
+      "text": "You're the best! Thirty truffles, thirty bread. Here, starter truffles. Sniff one. That's the smell of lunch period.",
+      "options": [
+        {
+          "id": "msx_sht_sniff",
+          "text": "Sniff the truffle.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-truffle",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "msx_sht_back",
+          "text": "Back to it.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_shroom_taken"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "msx_band": {
+      "text": "My band! I've got a radio, blank tapes and a dream. I need speakers, a jukebox and an instrument. A rad fish. A tuna, ideally.",
+      "options": [
+        {
+          "id": "msx_bn_name",
+          "text": "Band name?",
+          "next": "msx_band_name"
+        },
+        {
+          "id": "msx_bn_join",
+          "text": "I'll join!",
+          "next": "msx_band_join"
+        },
+        {
+          "id": "msx_bn_fish",
+          "text": "A fish?",
+          "next": "msx_band_fish"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "msx_band_name": {
+      "text": "The Fifth Spell! 'Cause we end things. Darkvale Jimmy won't stock our tape in his music store. Jealous. His store smells like bats.",
+      "options": [
+        {
+          "id": "msx_bnn_dv",
+          "text": "What did he say?",
+          "next": "msx_band_dv"
+        },
+        {
+          "id": "msx_bnn_join",
+          "text": "I'll join anyway.",
+          "next": "msx_band_join"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "msx_band_dv": {
+      "text": "He said our tape is a lullaby for demons. That's a REVIEW, Jimmy. A good one. Demons have great taste.",
+      "options": [
+        {
+          "id": "msx_bnd_ok",
+          "text": "Total rave review.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "msx_band_join": {
+      "text": "A new member! You're on triangle. Most important instrument. Here, a radio to practice with. Not near the library.",
+      "options": [
+        {
+          "id": "msx_bnj_radio",
+          "text": "Ding!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "msx_bnj_tri",
+          "text": "Triangle? Really?",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_band_joined"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "msx_band_fish": {
+      "text": "A tuna is the best instrument. You slap it. It goes 'bwomp'. Nobody else has a fish section. That's our sound.",
+      "options": [
+        {
+          "id": "msx_bnf_join",
+          "text": "Sign me up.",
+          "next": "msx_band_join"
+        },
+        {
+          "id": "msx_bnf_back",
+          "text": "Bwomp.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "msx_extra": {
+      "text": "Extra credit! An apple won't cut it anymore. I need a whole charcuterie board. Apples, cheese, wine, meat. Acacia for the board.",
+      "options": [
+        {
+          "id": "msx_ex_wine",
+          "text": "Wine for a teacher?",
+          "next": "msx_extra_wine"
+        },
+        {
+          "id": "msx_ex_take",
+          "text": "I'll build the board.",
+          "next": "msx_extra_take"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "msx_extra_wine": {
+      "text": "It's for the potions professor. Wine is a potion. Technically. Everything's a potion if you're brave enough.",
+      "options": [
+        {
+          "id": "msx_exw_take",
+          "text": "Fair. I'll do it.",
+          "next": "msx_extra_take"
+        },
+        {
+          "id": "msx_exw_back",
+          "text": "Bold strategy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "msx_extra_take": {
+      "text": "Fifty cheeses, Jimmy. Fifty. My professor is a cheese guy. Here, have a taste. Quality control.",
+      "options": [
+        {
+          "id": "msx_ext_cheese",
+          "text": "Taste the cheese.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cheese",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "msx_ext_back",
+          "text": "Back to it.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_extra_taken"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "msx_break": {
+      "text": "The Rulers of Ruin! Ancient chaos lords! Their pictures are scattered in paintings all over the city. I need them for my data set.",
+      "options": [
+        {
+          "id": "msx_br_who",
+          "text": "Who were they?",
+          "next": "msx_break_who"
+        },
+        {
+          "id": "msx_br_take",
+          "text": "I'll find them.",
+          "next": "msx_break_take"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "msx_break_who": {
+      "text": "Nobody knows! That's what makes it a dissertation. One painting's a Darkvale devil. One's pure arcane. One might be a very angry horse.",
+      "options": [
+        {
+          "id": "msx_brw_take",
+          "text": "I'll find them.",
+          "next": "msx_break_take"
+        },
+        {
+          "id": "msx_brw_back",
+          "text": "Spooky horse.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "msx_break_take": {
+      "text": "Quickly, Jimmy! History waits for no one. Except me. History's been waiting on my essay for a week.",
+      "options": [
+        {
+          "id": "msx_brt_adv",
+          "text": "Pay me in advance?",
+          "next": "msx_break_paid",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "msx_brt_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_break_taken"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "msx_break_paid": {
+      "text": "Fine! An experience potion. I brewed it in a lab. Or a sink. It was dark. Drink it fast.",
+      "options": [
+        {
+          "id": "msx_brp_ok",
+          "text": "Cheers.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "msx_fail": {
+      "text": "My art teacher flunks anyone without a big enough gift. I need expensive paintings. Fire, earth, water, Darkvale, all of them.",
+      "options": [
+        {
+          "id": "msx_fl_bribe",
+          "text": "That's bribery.",
+          "next": "msx_fail_bribe"
+        },
+        {
+          "id": "msx_fl_study",
+          "text": "Just study?",
+          "next": "msx_fail_study"
+        },
+        {
+          "id": "msx_fl_take",
+          "text": "I'll find paintings.",
+          "next": "msx_fail_take"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "msx_fail_bribe": {
+      "text": "It's not bribery, it's patronage of the arts. Rich people do it all the time. They just call it a gala.",
+      "options": [
+        {
+          "id": "msx_flb_take",
+          "text": "Fine. Paintings.",
+          "next": "msx_fail_take"
+        },
+        {
+          "id": "msx_flb_back",
+          "text": "Sure it is.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "msx_fail_study": {
+      "text": "STUDY? Art history? It's history. It already happened. Why would I learn something that's already done?",
+      "options": [
+        {
+          "id": "msx_fls_ok",
+          "text": "Flawless logic.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 290
+      }
+    },
+    "msx_fail_take": {
+      "text": "You're saving my grades! If I pass, I'll paint you. 'Jimmy, Standing.' It's you. Standing.",
+      "options": [
+        {
+          "id": "msx_flt_ok",
+          "text": "Can I sit instead?",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_fail_taken"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 540
+      }
+    },
+    "msx_major": {
+      "text": "Applied Apples is very competitive. I need twenty-five devilish apples for the teachers. The Darkvale kind. Prickly.",
+      "options": [
+        {
+          "id": "msx_mj_dv",
+          "text": "From Darkvale?",
+          "next": "msx_major_dv"
+        },
+        {
+          "id": "msx_mj_nums",
+          "text": "What about Numbers?",
+          "next": "msx_major_nums"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "msx_major_dv": {
+      "text": "Only Darkvale grows them. In thorny bushes. Darkvale Jimmy says reaching in builds character. I have enough character.",
+      "options": [
+        {
+          "id": "msx_mjd_ok",
+          "text": "I'll reach in.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "magicschool_q_apples_taken"
+            }
+          ]
+        },
+        {
+          "id": "msx_mjd_back",
+          "text": "Gloves help.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "msx_major_nums": {
+      "text": "Numbers That Are a Waste? Finished it. There's only one: six. Short major. My whole thesis was 'more than five'.",
+      "options": [
+        {
+          "id": "msx_mjn_ok",
+          "text": "Congrats, graduate.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "msx_mom": {
+      "text": "Hi Mom! ...Yes, I touched grass. ...Store grass counts, Mom! ...She wants to talk to you.",
+      "options": [
+        {
+          "id": "msx_mm_hello",
+          "text": "Hello, Mrs. Jimmy.",
+          "next": "msx_mom2"
+        },
+        {
+          "id": "msx_mm_hang",
+          "text": "Hang up!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "msx_mom2": {
+      "text": "She says thanks for being my friend. She says I need a haircut. She says don't go to Darkvale, it's a hole. She's not wrong.",
+      "options": [
+        {
+          "id": "msx_mm2_ok",
+          "text": "Bye, Mrs. Jimmy!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "msx_dv_rumor": {
+      "text": "True! He's buying torches and oil and molotovs. And he found a lich in his basement and named it Kevin. Who names a lich?",
+      "options": [
+        {
+          "id": "msx_dr_kevin",
+          "text": "Kevin's sweet, actually.",
+          "next": "msx_dv_kevin",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "darkvale_q_tomb_open"
+            }
+          ]
+        },
+        {
+          "id": "msx_dr_store",
+          "text": "And his music store?",
+          "next": "msx_band_dv"
+        },
+        {
+          "id": "msx_dr_back",
+          "text": "Classic Darkvale.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "msx_dv_kevin": {
+      "text": "You MET Kevin? Did he mention the fifth spell? Liches always know. ...He said 'ask the school Jimmy'? Huh. Weird. Anyway!",
+      "options": [
+        {
+          "id": "msx_dk_ok",
+          "text": "Very weird, Jimmy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "msx_cert": {
+      "text": "My final presentation! I have to show I've mastered every spell. I need twenty-five spell card packs. And a smoke machine. For drama.",
+      "options": [
+        {
+          "id": "msx_ce_learn",
+          "text": "Just learn magic?",
+          "next": "msx_cert_learn"
+        },
+        {
+          "id": "msx_ce_ok",
+          "text": "Cards. Got it.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "magicschool_q_cert_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "msx_cert_learn": {
+      "text": "Learn? Jimmy. That's what the certificate is FOR. Proof I learned. If I already learned, why would I need proof?",
+      "options": [
+        {
+          "id": "msx_cel_ok",
+          "text": "I... can't argue.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
       }
     }
   }

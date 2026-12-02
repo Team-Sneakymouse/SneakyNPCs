@@ -256,7 +256,7 @@ function newFile() {
 const graph = $("#graph"), world = $("#world"), edges = $("#edges");
 function applyView() { world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`; }
 function reachable() {
-  const seen = new Set(), stack = (doc.entries || []).map(e => e.node);
+  const seen = new Set(), stack = (doc.entries || []).flatMap(entryPool);
   while (stack.length) {
     const id = stack.pop();
     if (seen.has(id) || !doc.nodes[id]) continue;
@@ -272,18 +272,18 @@ function renderGraph() {
   edges.replaceChildren();
   if (!doc) return;
   const reach = reachable();
-  const entryIds = new Set((doc.entries || []).map(e => e.node));
+  const entryIds = new Set((doc.entries || []).flatMap(entryPool));
   for (const [id, n] of Object.entries(doc.nodes)) {
     const opts = n.options || [];
     const el = h("div", { class: `node${id === selected ? " sel" : ""}${reach.has(id) ? "" : " unreachable"}`, "data-id": id, style: `left:${n.editor.x}px;top:${n.editor.y}px` },
       h("div", { class: "head" },
         h("span", { class: "id" }, id),
-        entryIds.has(id) && h("span", { class: "badge entry" }, `entry ${[...doc.entries].findIndex(e => e.node === id) + 1}`),
+        entryIds.has(id) && h("span", { class: "badge entry" }, `entry ${[...doc.entries].findIndex(e => entryPool(e).includes(id)) + 1}`),
         n.once && h("span", { class: "badge once" }, "once"),
         hasGift(n.do) && h("span", { class: "badge gift" }, "gives"),
         opts.length > 3 && h("span", { class: "badge warn" }, `${opts.length} options`),
         !reach.has(id) && h("span", { class: "badge warn" }, "unreachable")),
-      h("div", { class: "body" }, n.text || "(no text)"),
+      h("div", { class: "body" }, n.text || "(no text)", n.alt?.length ? h("i", { class: "hint" }, ` (+${n.alt.length} other ways)`) : null),
       h("div", { class: "opts" },
         opts.map((o, i) => h("div", { class: `opt${i >= 3 ? " hidden3" : ""}`, "data-opt": i },
           h("span", { class: "n" }, i + 1),
@@ -417,7 +417,7 @@ function fit() {
 function autoLayout() {
   edit(() => {
     const depth = {}, order = [];
-    const queue = (doc.entries || []).map(e => [e.node, 0]);
+    const queue = (doc.entries || []).flatMap(entryPool).map(n => [n, 0]);
     while (queue.length) {
       const [id, dpt] = queue.shift();
       if (!doc.nodes[id] || depth[id] !== undefined) continue;
@@ -449,6 +449,9 @@ function select(id) { if (selected === id) return; selected = id; renderGraph();
 
 // ------------------------------------------------------------------ inspector
 function field(label, input, hint) { return h("div", { class: "row" }, h("label", {}, label), input, hint && h("span", { class: "hint" }, hint)); }
+/** every node an entry can open with: node + also (one is picked at random) */
+function entryPool(e) { return [e.node, ...(e.also || [])]; }
+function pickText(n) { const t = [n.text || "", ...(n.alt || [])]; return t[Math.floor(Math.random() * t.length)]; }
 function txt(value, oninput, attrs = {}) { return h("input", { type: "text", value: value ?? "", ...attrs, oninput: e => oninput(e.target.value) }); }
 function num(value, oninput, attrs = {}) { return h("input", { type: "number", value: value ?? "", ...attrs, oninput: e => oninput(e.target.value === "" ? undefined : +e.target.value) }); }
 function chk(value, onchange, label) { return h("label", {}, h("input", { type: "checkbox", checked: !!value, onchange: e => onchange(e.target.checked) }), " ", label); }
@@ -518,11 +521,14 @@ function renderInspector() {
     h("div", { class: "row" }, h("label", {}, "Volume"), num(voice.volume ?? 0.5, T(v => voice.volume = v), { step: 0.05, min: 0, max: 2 }),
       h("label", { style: "min-width:0" }, "blip every"), num(voice.every ?? 2, T(v => voice.every = v), { min: 1, max: 8 }), h("span", { class: "hint" }, "letters")),
     h("h2", {}, "Entries", h("span", { class: "grow" }), h("button", { class: "small", onclick: () => edit(() => (doc.entries ||= []).push({ node: selected || Object.keys(doc.nodes)[0] })) }, "+ entry")),
-    h("p", { class: "hint" }, "The talk starts at the first entry whose conditions pass (e.g. a first meeting, then the usual greeting)."),
+    h("p", { class: "hint" }, "The talk starts at the first entry whose conditions pass (e.g. a first meeting, then the usual greeting). Give an entry more openers and one is picked at random each time (never the same twice in a row)."),
     (doc.entries || []).map((en, i) => h("div", { class: "card" },
       h("div", { class: "row" }, h("b", {}, `${i + 1}.`), nodeSelect(en.node, v => edit(() => en.node = v), { specials: false }),
         h("button", { class: "small", disabled: i === 0, onclick: () => edit(() => doc.entries.splice(i - 1, 0, doc.entries.splice(i, 1)[0])) }, "↑"),
         h("button", { class: "small danger", onclick: () => edit(() => doc.entries.splice(i, 1)) }, "✕")),
+      (en.also || []).map((a, k) => h("div", { class: "row" }, h("span", { class: "hint" }, "or"), nodeSelect(a, v => edit(() => en.also[k] = v), { specials: false }),
+        h("button", { class: "small danger", onclick: () => edit(() => { en.also.splice(k, 1); if (!en.also.length) delete en.also; }) }, "✕"))),
+      h("div", { class: "row" }, h("button", { class: "small", onclick: () => edit(() => (en.also ||= []).push(Object.keys(doc.nodes)[0])) }, "+ random opener")),
       listEditor("only if", en.if, COND_TYPES, l => en.if = l, condFields)))));
   if (!selected || !doc.nodes[selected]) { box.append(h("p", { class: "hint" }, "Select a node in the tree.")); return; }
   // --- node
@@ -538,6 +544,14 @@ function renderInspector() {
   ta.addEventListener("input", () => editTyping(() => { n.text = ta.value; }));
   ta.addEventListener("input", () => setTimeout(() => { const p = wrapPages(cleanText(fillName(n.text || ""))); $("#pageInfo").textContent = pageInfo(p); }, 0));
   box.append(ta, h("div", { class: "hint", id: "pageInfo" }, pageInfo(pages)));
+  (n.alt || []).forEach((t, k) => {
+    const a = h("textarea", { rows: 3, placeholder: "Another way to say it" }, t);
+    a.addEventListener("input", () => editTyping(() => { n.alt[k] = a.value; }));
+    box.append(h("div", { class: "row" }, h("span", { class: "hint" }, `or (${k + 2})`), h("span", { class: "grow" }),
+      h("button", { class: "small danger", onclick: () => edit(() => { n.alt.splice(k, 1); if (!n.alt.length) delete n.alt; }) }, "✕")), a);
+  });
+  box.append(h("div", { class: "row" }, h("button", { class: "small", onclick: () => edit(() => (n.alt ||= []).push("")) }, "+ other way to say it"),
+    h("span", { class: "hint" }, "each visit picks one of these at random")));
   box.append(h("div", { class: "row" }, chk(n.once, v => edit(() => n.once = v), "run this node's actions only the first time a character hears it")));
   box.append(listEditor("when shown, do", n.do, ACT_TYPES, l => n.do = l, actFields));
   // --- options
@@ -574,7 +588,7 @@ function renameNode(old, id) {
     for (const [k, v] of Object.entries(doc.nodes)) rebuilt[k === old ? id : k] = v;
     doc.nodes = rebuilt;
     for (const n of Object.values(doc.nodes)) for (const o of n.options || []) if (o.next === old) o.next = id;
-    for (const e of doc.entries || []) if (e.node === old) e.node = id;
+    for (const e of doc.entries || []) { if (e.node === old) e.node = id; if (e.also) e.also = e.also.map(a => a === old ? id : a); }
     selected = id;
   });
 }
@@ -585,6 +599,7 @@ function deleteNode(id) {
     delete doc.nodes[id];
     refs.forEach(o => delete o.next);
     doc.entries = (doc.entries || []).filter(e => e.node !== id);
+    for (const e of doc.entries) if (e.also) e.also = e.also.filter(a => a !== id);
     selected = null;
   });
 }
@@ -595,7 +610,7 @@ function problems() {
   if (!doc) return out;
   const reach = reachable();
   if (!(doc.entries || []).length) out.push(["warn", "No entry: the talk starts at the first node."]);
-  for (const e of doc.entries || []) if (!doc.nodes[e.node]) out.push(["warn", `Entry points at missing node “${e.node}”.`]);
+  for (const e of doc.entries || []) for (const n of entryPool(e)) if (!doc.nodes[n]) out.push(["warn", `Entry points at missing node “${n}”.`]);
   const onceIds = new Map();
   for (const [id, n] of Object.entries(doc.nodes)) {
     if (!reach.has(id)) out.push(["info", `“${id}” can't be reached from an entry.`]);
@@ -772,7 +787,7 @@ function enterNode(id, animate) {
     if (!n.once || !memory.heard.has(id)) { runActions(n.do); if (n.once) memory.heard.add(id); }
     if (selected !== id) { selected = id; renderGraph(); renderInspector(); }
   }
-  pv = { node: id, pages: wrapPages(cleanText(fillName(n.text || ""))), page: 0, shown: 0, state: "typing", options: visibleOptions(n), wait: 2, letters: 0 };
+  pv = { node: id, pages: wrapPages(cleanText(fillName(testing ? pickText(n) : n.text || ""))), page: 0, shown: 0, state: "typing", options: visibleOptions(n), wait: 2, letters: 0 };
   if (!animate) finishPage(); else startTimer();
   drawScreen();
 }
@@ -880,7 +895,8 @@ $("#testBtn").onclick = () => {
   testing = true; $("#pvMode").textContent = "playtest";
   const entry = (doc.entries || []).find(e => doc.nodes[e.node] && passes(e.if));
   if (!entry) return endTalk("No entry passes for this character.");
-  log(""); enterNode(entry.node, true);
+  const pool = entryPool(entry).filter(n => doc.nodes[n]);
+  log(""); enterNode(pool[Math.floor(Math.random() * pool.length)], true);
 };
 $("#resetMem").onclick = () => { memory = { flags: new Set(), once: new Set(), heard: new Set() }; log("Memory cleared."); };
 $("#pvName").oninput = () => { refreshPreview(); renderStatus(); };

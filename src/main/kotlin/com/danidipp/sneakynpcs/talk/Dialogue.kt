@@ -28,7 +28,10 @@ data class Dialogue(
     val warnings: List<String>,
 ) {
     data class Voice(val sound: String, val pitch: Float, val variance: Float, val volume: Float, val every: Int)
-    data class Entry(val node: String, val conditions: List<Condition>)
+    /** [node] plus [also]: one of them is picked at random each time this entry starts the talk */
+    data class Entry(val node: String, val conditions: List<Condition>, val also: List<String> = emptyList()) {
+        val pool get() = listOf(node) + also
+    }
 
     companion object {
         const val MAX_OPTIONS = 3
@@ -70,16 +73,17 @@ data class Dialogue(
                         actions = actions(opt.arr("do")),
                     )
                 }
-                nodes[id] = DialogueNode(id, clean(n.str("text") ?: ""), options, actions(n.arr("do")), n.bool("once"))
+                val alt = n.arr("alt").mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString?.let(::clean) }
+                nodes[id] = DialogueNode(id, clean(n.str("text") ?: ""), options, actions(n.arr("do")), n.bool("once"), alt)
             }
             val entries = root.arr("entries").map { e ->
                 val o = e.asJsonObject
-                Entry(o.str("node") ?: "", conditions(o.arr("if")))
+                Entry(o.str("node") ?: "", conditions(o.arr("if")), o.arr("also").mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString })
             }.ifEmpty { listOfNotNull(root.str("start")?.let { Entry(it, emptyList()) }) }
                 .ifEmpty { listOfNotNull(nodes.keys.firstOrNull()?.let { Entry(it, emptyList()) }) }
 
             // checks: links to missing nodes, too many options, repeated once ids
-            entries.filter { it.node !in nodes }.forEach { warnings += "entry points at missing node '${it.node}'" }
+            entries.flatMap { it.pool }.filter { it !in nodes }.forEach { warnings += "entry points at missing node '$it'" }
             val onceIds = HashSet<String>()
             for (node in nodes.values) {
                 if (node.options.size > MAX_OPTIONS) warnings += "node '${node.id}' has ${node.options.size} options; at most $MAX_OPTIONS show at once"
@@ -147,7 +151,11 @@ data class DialogueNode(
     /** run when the node is shown; only the first time per character when [once] */
     val actions: List<Action>,
     val once: Boolean,
-)
+    /** other ways to say [text]; each visit picks one of text + alt at random */
+    val alt: List<String> = emptyList(),
+) {
+    val texts get() = listOf(text) + alt
+}
 
 /** [once]: picked once per character, then it's gone for them (for options that give things). */
 data class DialogueOption(

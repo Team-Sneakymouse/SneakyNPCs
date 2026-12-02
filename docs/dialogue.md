@@ -54,7 +54,11 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 }
 ```
 
-- **entries**: the conversation starts at the first entry whose `if` passes.
+- **entries**: the conversation starts at the first entry whose `if` passes. An entry with `"also": ["node2", "node3"]`
+  picks one of `node` + `also` at random each time (never the same one twice in a row for a player), so an NPC can open
+  with a different topic each visit.
+- **alt** on a node: other ways to say its `text` (`"alt": ["...", "..."]`); each visit picks one at random. Good for
+  the hub line you hear every time.
 - **text**: `{name}` is the character's name (SneakyCharacterManager's `%sneakycharacters_character_name_noformat%`, falling back to the display name); PlaceholderAPI placeholders work; a newline starts a new line. Ten lines
   fit on a page (the first six beside the portrait).
 - **options**: up to three show. An answer is skipped when its `if` fails or it is `once` and this character already

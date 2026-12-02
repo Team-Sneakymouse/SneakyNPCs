@@ -79,7 +79,7 @@ internal class Npc3Talk(
 
     fun open(): Boolean {
         val entry = dialogue.entries.firstOrNull { it.node in dialogue.nodes && passes(it.conditions) } ?: return false
-        enter(entry.node, first = true)
+        enter(pickOpener(entry), first = true)
         return true
     }
 
@@ -91,11 +91,28 @@ internal class Npc3Talk(
             if (next.once) DialogueMemory.markHeard(player, npc.id, next.id)
         }
         options = visible(next)
-        pages = wrap(fill(next.text)).ifEmpty { listOf(listOf("")) }
+        pages = wrap(fill(pickText(next))).ifEmpty { listOf(listOf("")) }
         pageIndex = 0
         startPage()
         if (first) openWindow() else redraw()
         if (task == null) task = Bukkit.getScheduler().runTaskTimer(plugin, Runnable { tick() }, 1L, 1L)
+    }
+
+    /** a random node from the entry's pool, not the one this character got last time (when there's a choice) */
+    private fun pickOpener(entry: Dialogue.Entry): String {
+        val pool = entry.pool.filter { it in dialogue.nodes }
+        val key = "${player.uniqueId}/${npc.id}"
+        val pick = pool.filter { pool.size < 2 || it != lastOpener[key] }.random()
+        lastOpener[key] = pick
+        return pick
+    }
+
+    private fun pickText(n: DialogueNode): String {
+        if (n.alt.isEmpty()) return n.text
+        val key = "${player.uniqueId}/${npc.id}/${n.id}"
+        val pick = n.texts.indices.filter { it != lastText[key] }.random()
+        lastText[key] = pick
+        return n.texts[pick]
     }
 
     private fun startPage() {
@@ -348,6 +365,9 @@ internal class Npc3Talk(
     }
 
     companion object Listener : org.bukkit.event.Listener {
+        /** last opener / alt text shown per player and NPC, so the same one doesn't come twice in a row (not saved) */
+        private val lastOpener = java.util.concurrent.ConcurrentHashMap<String, String>()
+        private val lastText = java.util.concurrent.ConcurrentHashMap<String, Int>()
         const val TALK_TOP = ''
         /** E205 while typing, E206-E208 with 1-3 answers */
         const val TALK_BOTTOM = ''

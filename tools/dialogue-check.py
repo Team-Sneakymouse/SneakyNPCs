@@ -66,9 +66,10 @@ def check(path, seen_once):
     entries = d.get("entries", [])
     if not entries:
         errs.append("no entries")
-    for e in entries:
-        if e.get("node") not in nodes:
-            errs.append(f"entry -> missing node {e.get('node')}")
+    pool = [n for e in entries for n in [e.get("node")] + list(e.get("also", []))]
+    for n in pool:
+        if n not in nodes:
+            errs.append(f"entry -> missing node {n}")
     def acts(where, lst):
         for a in lst or []:
             if a.get("type") not in ACT:
@@ -82,12 +83,16 @@ def check(path, seen_once):
     for e in entries:
         conds("entry", e.get("if"))
     for nid, n in nodes.items():
-        text = clean(n.get("text", ""))
-        if any(ord(c) > 126 for c in text):
-            warns.append(f"{nid}: non-ASCII characters show as '?'")
-        p = pages(text.replace("{name}", "Bartholomew"))
-        if len(p) > 1:
-            warns.append(f"{nid}: speech runs to {len(p)} pages")
+        for k, raw in enumerate([n.get("text", "")] + list(n.get("alt", []))):
+            text = clean(raw)
+            tag = nid if k == 0 else f"{nid} alt {k}"
+            if not text.strip():
+                errs.append(f"{tag}: empty speech")
+            if any(ord(c) > 126 for c in text):
+                warns.append(f"{tag}: non-ASCII characters show as '?'")
+            p = pages(text.replace("{name}", "Bartholomew"))
+            if len(p) > 1:
+                warns.append(f"{tag}: speech runs to {len(p)} pages")
         acts(nid, n.get("do"))
         opts = n.get("options", [])
         if len(opts) > 3:
@@ -115,7 +120,7 @@ def check(path, seen_once):
             if any(a.get("type") in ("item", "command") for a in o.get("do", [])) and not o.get("once"):
                 warns.append(f"{where}: gives an item but isn't once-only (repeatable reward)")
     # reachability
-    seen, stack = set(), [e.get("node") for e in entries]
+    seen, stack = set(), list(pool)
     while stack:
         i = stack.pop()
         if i in seen or i not in nodes:

@@ -82,6 +82,11 @@
         {
           "type": "noflag",
           "flag": "goattown_q_lawn_done"
+        },
+        {
+          "type": "has",
+          "item": "item-muk",
+          "amount": 5
         }
       ]
     },
@@ -95,6 +100,16 @@
         {
           "type": "noflag",
           "flag": "goattown_q_wine_done"
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 5
         }
       ]
     },
@@ -108,6 +123,203 @@
         {
           "type": "noflag",
           "flag": "goattown_q_bill_seen"
+        }
+      ]
+    },
+    {
+      "node": "goattown_fort_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_fort_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_fort_done"
+        },
+        {
+          "type": "has",
+          "item": "item-box",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "goattown_anniv_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_anniv_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_anniv_done"
+        },
+        {
+          "type": "has",
+          "item": "item-chocolate",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-chocolatecupcake",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-muk",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "goattown_hottub_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_hottub_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_hottub_done"
+        },
+        {
+          "type": "has",
+          "item": "item-moltenflow",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-pool",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "goattown_kraken_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_kraken_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_kraken_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "goattown_soup_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_soup_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_soup_done"
+        },
+        {
+          "type": "has",
+          "item": "item-truffle",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-bowl",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "goattown_time_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_time_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_time_done"
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "goattown_wormhole_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_wormhole_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_wormhole_done"
+        },
+        {
+          "type": "has",
+          "item": "item-ducttape",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-sciencegear",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "goattown_dating_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_dating_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_dating_done"
+        },
+        {
+          "type": "has",
+          "item": "item-ballandchain",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "goattown_furniture_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "goattown_q_furniture_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "goattown_q_furniture_done"
+        },
+        {
+          "type": "has",
+          "item": "item-screw",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-bolt",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-wrench",
+          "amount": 1
         }
       ]
     },
@@ -218,7 +430,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -387,7 +600,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -651,7 +865,8 @@
             },
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         },
@@ -844,7 +1059,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -967,7 +1183,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         },
@@ -1134,7 +1351,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -1272,7 +1490,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -1750,7 +1969,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": -1
+              "amount": -1,
+              "once": true
             }
           ]
         },
@@ -2089,7 +2309,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -2128,7 +2349,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -2256,7 +2478,7 @@
       }
     },
     "gt_lawn_after": {
-      "text": "{name}! The lawn GLOWS! At night too! My neighbour moved his numbers inside. VICTORY. Here, those holy papers I promised.",
+      "text": "{name}! Muk! Five buckets! I poured it all and the lawn GLOWS! At night too! VICTORY. Here, holy papers.",
       "options": [
         {
           "id": "goatx_lawn_after_1",
@@ -2265,6 +2487,11 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-muk",
+              "amount": 5
+            },
+            {
               "type": "item",
               "item": "item-holyWrit",
               "amount": 5
@@ -2272,6 +2499,17 @@
             {
               "type": "rep",
               "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_lawn_done"
+            }
+          ],
+          "if": [
+            {
+              "type": "has",
+              "item": "item-muk",
+              "amount": 5
             }
           ]
         },
@@ -2279,12 +2517,6 @@
           "id": "goatx_lawn_after_2",
           "text": "It glows at night?",
           "next": "gt_greet"
-        }
-      ],
-      "do": [
-        {
-          "type": "flag",
-          "flag": "goattown_q_lawn_done"
         }
       ],
       "editor": {
@@ -2370,7 +2602,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -2386,7 +2619,7 @@
       }
     },
     "gt_wine_after": {
-      "text": "The wine's done! It's... brown. Tastes like grapes and foot and a little like Gerald. Want a sip, {name}?",
+      "text": "{name}! Grapes and soap! The wine's done! It's... brown. Tastes like grapes and foot and a little like Gerald. Sip?",
       "options": [
         {
           "id": "goatx_wine_after_1",
@@ -2394,21 +2627,70 @@
           "next": "gt_greet",
           "do": [
             {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 5
+            },
+            {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_wine_done"
+            }
+          ],
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 5
             }
           ]
         },
         {
           "id": "goatx_wine_after_2",
           "text": "I'm good, thanks.",
-          "next": "gt_greet"
-        }
-      ],
-      "do": [
-        {
-          "type": "flag",
-          "flag": "goattown_q_wine_done"
+          "next": "gt_greet",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 5
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_wine_done"
+            }
+          ]
         }
       ],
       "editor": {
@@ -2741,7 +3023,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -3133,7 +3416,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -3248,6 +3532,651 @@
         "x": 40,
         "y": 1790
       }
+    },
+    "goattown_fort_tdone": {
+      "text": "Ninety-nine would've been better, but ten is a very nice start. Milk's on me, {name}.",
+      "options": [
+        {
+          "id": "goattown_q_fort_tdone_paid",
+          "text": "Milk again.",
+          "next": "gt_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-box",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-box",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_fort_done"
+            }
+          ]
+        }
+      ]
+    },
+    "goattown_fort_tin": {
+      "text": "BOXES! Ten of them! Towers, tunnels, a drawbridge! Gerald, we have a fort!",
+      "options": [
+        {
+          "id": "goattown_q_fort_tin_give",
+          "text": "Ten boxes.",
+          "next": "goattown_fort_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-box",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "goattown_q_fort_tin_later",
+          "text": "Not yet.",
+          "next": "gt_greet"
+        }
+      ]
+    },
+    "goattown_anniv_tdone": {
+      "text": "Perfect. Warm, squishy, a little toxic. Like a good relationship. Here, {name}, you earned it.",
+      "options": [
+        {
+          "id": "goattown_q_anniv_tdone_paid",
+          "text": "Happy anniversary.",
+          "next": "gt_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolate",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-chocolatecupcake",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-muk",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-chocolate",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-chocolatecupcake",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-muk",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_anniv_done"
+            }
+          ]
+        }
+      ]
+    },
+    "goattown_anniv_tin": {
+      "text": "Chocolate, cupcakes AND muk! No pearl? Muk is basically a pearl. Jimmy will cry.",
+      "options": [
+        {
+          "id": "goattown_q_anniv_tin_give",
+          "text": "Gifts for Jimmy.",
+          "next": "goattown_anniv_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolate",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-chocolatecupcake",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-muk",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "goattown_q_anniv_tin_later",
+          "text": "Not yet.",
+          "next": "gt_greet"
+        }
+      ]
+    },
+    "goattown_hottub_tdone": {
+      "text": "Toasty! Slightly angry, like a massage. You get first dip, {name}. Here, for the wait.",
+      "options": [
+        {
+          "id": "goattown_q_hottub_tdone_paid",
+          "text": "First dip.",
+          "next": "gt_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-moltenflow",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-pool",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-moltenflow",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-pool",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_hottub_done"
+            }
+          ]
+        }
+      ]
+    },
+    "goattown_hottub_tin": {
+      "text": "A pool and molten flow! Not eels, but hot is hot. Gerald is already testing it.",
+      "options": [
+        {
+          "id": "goattown_q_hottub_tin_give",
+          "text": "Hot tub kit.",
+          "next": "goattown_hottub_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-moltenflow",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-pool",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_q_hottub_tin_later",
+          "text": "Not yet.",
+          "next": "gt_greet"
+        }
+      ]
+    },
+    "goattown_kraken_tdone": {
+      "text": "It's a kraken in spirit. The fish is thrilled. Gerald is bathing in the lake. Here, {name}.",
+      "options": [
+        {
+          "id": "goattown_q_kraken_tdone_paid",
+          "text": "Poor Gerald.",
+          "next": "gt_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_kraken_done"
+            }
+          ]
+        }
+      ]
+    },
+    "goattown_kraken_tin": {
+      "text": "Shells! Is the baby kraken inside? ...No? Fine, it can borrow one.",
+      "options": [
+        {
+          "id": "goattown_q_kraken_tin_give",
+          "text": "Kraken shells.",
+          "next": "goattown_kraken_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "goattown_q_kraken_tin_later",
+          "text": "Not yet.",
+          "next": "gt_greet"
+        }
+      ]
+    },
+    "goattown_soup_tdone": {
+      "text": "Best soup in the city. Five spoons, one big bowl. Here, {name}, the first bowl is yours.",
+      "options": [
+        {
+          "id": "goattown_q_soup_tdone_paid",
+          "text": "Five spoons.",
+          "next": "gt_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-truffle",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-bowl",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-truffle",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-bowl",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_soup_done"
+            }
+          ]
+        }
+      ]
+    },
+    "goattown_soup_tin": {
+      "text": "TRUFFLES! And a bowl! Gerald, back off! I said back OFF!",
+      "options": [
+        {
+          "id": "goattown_q_soup_tin_give",
+          "text": "Soup supplies.",
+          "next": "goattown_soup_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-truffle",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-bowl",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_q_soup_tin_later",
+          "text": "Not yet.",
+          "next": "gt_greet"
+        }
+      ]
+    },
+    "goattown_time_tdone": {
+      "text": "I went to my birthday and came back. Only a bit older. Tell Gerald I love him. Here, {name}.",
+      "options": [
+        {
+          "id": "goattown_q_time_tdone_paid",
+          "text": "Happy birthday.",
+          "next": "gt_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_time_done"
+            }
+          ]
+        }
+      ]
+    },
+    "goattown_time_tin": {
+      "text": "A radio! Is the September tape inside? Close enough. I can already feel my birthday.",
+      "options": [
+        {
+          "id": "goattown_q_time_tin_give",
+          "text": "Play it.",
+          "next": "goattown_time_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_q_time_tin_later",
+          "text": "Not yet.",
+          "next": "gt_greet"
+        }
+      ]
+    },
+    "goattown_wormhole_tdone": {
+      "text": "It works! Fewer goats. Then MORE goats. Science! Take this, {name}.",
+      "options": [
+        {
+          "id": "goattown_q_wormhole_tdone_paid",
+          "text": "More goats...",
+          "next": "gt_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-sciencegear",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-ducttape",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-sciencegear",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_wormhole_done"
+            }
+          ]
+        }
+      ]
+    },
+    "goattown_wormhole_tin": {
+      "text": "Duct tape and a science gear! I can draw the circle now. Fewer goats! Probably.",
+      "options": [
+        {
+          "id": "goattown_q_wormhole_tin_give",
+          "text": "Wormhole parts.",
+          "next": "goattown_wormhole_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-sciencegear",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_q_wormhole_tin_later",
+          "text": "Not yet.",
+          "next": "gt_greet"
+        }
+      ]
+    },
+    "goattown_dating_tdone": {
+      "text": "I dragged them all week. Ready for love! Nobody noticed. Here, {name}, a little thanks.",
+      "options": [
+        {
+          "id": "goattown_q_dating_tdone_paid",
+          "text": "Romantic.",
+          "next": "gt_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ballandchain",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-ballandchain",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_dating_done"
+            }
+          ]
+        }
+      ]
+    },
+    "goattown_dating_tin": {
+      "text": "Five balls and chains! I'm ready for love. Or at least for dragging.",
+      "options": [
+        {
+          "id": "goattown_q_dating_tin_give",
+          "text": "Chains for love.",
+          "next": "goattown_dating_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ballandchain",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "goattown_q_dating_tin_later",
+          "text": "Not yet.",
+          "next": "gt_greet"
+        }
+      ]
+    },
+    "goattown_furniture_tdone": {
+      "text": "It stands! A little crooked. A good crooked. Take this, {name}, you earned it.",
+      "options": [
+        {
+          "id": "goattown_q_furniture_tdone_paid",
+          "text": "Good crooked.",
+          "next": "gt_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-screw",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-bolt",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-wrench",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-screw",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-bolt",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-wrench",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "goattown_q_furniture_done"
+            }
+          ]
+        }
+      ]
+    },
+    "goattown_furniture_tin": {
+      "text": "Screws, bolts and a wrench! The happy man in the drawing is me now.",
+      "options": [
+        {
+          "id": "goattown_q_furniture_tin_give",
+          "text": "Fix the couch.",
+          "next": "goattown_furniture_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-screw",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-bolt",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-wrench",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "goattown_q_furniture_tin_later",
+          "text": "Not yet.",
+          "next": "gt_greet"
+        }
+      ]
     }
   }
 }

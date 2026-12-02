@@ -112,6 +112,409 @@
       ]
     },
     {
+      "node": "darkvale_tapes_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_tapes_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_tapes_done"
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "darkvale_festival_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_festival_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_festival_done"
+        },
+        {
+          "type": "has",
+          "item": "item-firePetal",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-icePetal",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-lightPetal",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "darkvale_crown_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_crown_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_crown_done"
+        },
+        {
+          "type": "has",
+          "item": "item-blackLotus",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "darkvale_burnbook_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_burnbook_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_burnbook_done"
+        },
+        {
+          "type": "has",
+          "item": "item-firePetal",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-moltenflow",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "darkvale_arson_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_arson_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_arson_done"
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-molotov",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "darkvale_fog_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_fog_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_fog_done"
+        },
+        {
+          "type": "has",
+          "item": "item-rat",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-bricktonDynamicsOrb",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "darkvale_bait_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_bait_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_bait_done"
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-leather",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "darkvale_souls_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_souls_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_souls_done"
+        },
+        {
+          "type": "has",
+          "item": "item-rat",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-soulstone",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "darkvale_gems_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_gems_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_gems_done"
+        },
+        {
+          "type": "has",
+          "item": "item-redgem",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-blood",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "darkvale_franchise_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_franchise_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_franchise_done"
+        },
+        {
+          "type": "has",
+          "item": "item-electricchair",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-executionaxe",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-ballandchain",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "darkvale_deep_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_deep_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_deep_done"
+        },
+        {
+          "type": "has",
+          "item": "item-manaBloom",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-spraycanblue",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "darkvale_paint_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_paint_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_paint_done"
+        },
+        {
+          "type": "has",
+          "item": "item-blood",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-spraycanred",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "darkvale_bats_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_bats_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_bats_done"
+        },
+        {
+          "type": "has",
+          "item": "item-cherry",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "darkvale_evil_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_evil_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_evil_done"
+        },
+        {
+          "type": "has",
+          "item": "item-blood",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-soulstone",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "darkvale_demon_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_demon_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_demon_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-burgerdarkvale",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "darkvale_praise_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "darkvale_q_praise_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "darkvale_q_praise_done"
+        },
+        {
+          "type": "has",
+          "item": "item-numberBricktonRed6",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-soulstone",
+          "amount": 2
+        }
+      ]
+    },
+    {
       "node": "greet",
       "also": [
         "dvx_op_music",
@@ -1203,7 +1606,8 @@
             },
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         },
@@ -1446,7 +1850,8 @@
             },
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         },
@@ -1617,7 +2022,8 @@
             },
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -2008,6 +2414,11 @@
             {
               "type": "flag",
               "flag": "darkvale_q_tapes_taken"
+            },
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 3
             }
           ]
         }
@@ -2123,9 +2534,25 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 3
+            },
+            {
               "type": "item",
               "item": "item-holyWrit",
               "amount": 5
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_tapes_done"
+            }
+          ],
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 3
             }
           ]
         },
@@ -3363,6 +3790,1273 @@
         "x": 2260,
         "y": 2540
       }
+    },
+    "darkvale_tapes_tin": {
+      "text": "Is that a radio? Three of 'em? Tapes need players, Jim. I'll take those, thanks.",
+      "options": [
+        {
+          "id": "darkvale_q_tapes_tin_give",
+          "text": "Radios, for tapes.",
+          "next": "dvx_mixtape_hit",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_tapes_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_festival_tdone": {
+      "text": "METAL! Ten of each, close enough. Maths isn't metal. Here's your cut, {name}.",
+      "options": [
+        {
+          "id": "darkvale_q_festival_tdone_paid",
+          "text": "Rock on.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-firePetal",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-icePetal",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-lightPetal",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-firePetal",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-icePetal",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-lightPetal",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_festival_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_festival_tin": {
+      "text": "Petals! Fire, ice, light. That's not fifty each, Jim, but the bonfire's not picky.",
+      "options": [
+        {
+          "id": "darkvale_q_festival_tin_give",
+          "text": "Here, petals.",
+          "next": "darkvale_festival_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-firePetal",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-icePetal",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-lightPetal",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_festival_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_crown_tdone": {
+      "text": "It matches my aura! I'm crying, but in a cool way. Take this, {name}.",
+      "options": [
+        {
+          "id": "darkvale_q_crown_tdone_paid",
+          "text": "Anytime, Jim.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-blackLotus",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-blackLotus",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_crown_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_crown_tin": {
+      "text": "Black petals?! Let me see. Not purple? Hold it to the light. ...Okay, it's black.",
+      "options": [
+        {
+          "id": "darkvale_q_crown_tin_give",
+          "text": "All black.",
+          "next": "darkvale_crown_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-blackLotus",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_crown_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_burnbook_tdone": {
+      "text": "It burned! The paladin pamphlet's ash. Ash with a smug little smile. Your pay, {name}.",
+      "options": [
+        {
+          "id": "darkvale_q_burnbook_tdone_paid",
+          "text": "Smells like justice.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-firePetal",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-moltenflow",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-firePetal",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-moltenflow",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_burnbook_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_burnbook_tin": {
+      "text": "Fuel and a molten thing! No eel, but the book won't know the difference.",
+      "options": [
+        {
+          "id": "darkvale_q_burnbook_tin_give",
+          "text": "Burn it.",
+          "next": "darkvale_burnbook_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-firePetal",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-moltenflow",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_burnbook_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_arson_tdone": {
+      "text": "Whoosh! Gary's fine. The house is a memory now. Here, for the memories.",
+      "options": [
+        {
+          "id": "darkvale_q_arson_tdone_paid",
+          "text": "Urban renewal.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-molotov",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-molotov",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_arson_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_arson_tin": {
+      "text": "Torches, oil, molotovs! More than five's a waste, but arson loves a waste.",
+      "options": [
+        {
+          "id": "darkvale_q_arson_tin_give",
+          "text": "Light it up.",
+          "next": "darkvale_arson_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-molotov",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_arson_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_fog_tdone": {
+      "text": "The rat answers to Jimmy again. Wallet's still gone. Fine. Here, {name}, you earned it.",
+      "options": [
+        {
+          "id": "darkvale_q_fog_tdone_paid",
+          "text": "Don't lose him.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-rat",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-bricktonDynamicsOrb",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-rat",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-bricktonDynamicsOrb",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_fog_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_fog_tin": {
+      "text": "My rat! My orb! Did you check the rat for my wallet? Never mind. Both are back!",
+      "options": [
+        {
+          "id": "darkvale_q_fog_tin_give",
+          "text": "Found 'em.",
+          "next": "darkvale_fog_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-rat",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-bricktonDynamicsOrb",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_fog_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_bait_tdone": {
+      "text": "Meet Fake Jimmy! He's already got better hair than me. Here's your pay, {name}.",
+      "options": [
+        {
+          "id": "darkvale_q_bait_tdone_paid",
+          "text": "Hi, Fake Jimmy.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-leather",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-leather",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_bait_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_bait_tin": {
+      "text": "Meat, bones, leather. No blood, so he'll be a pale Jimmy. Spooky. I'll take it.",
+      "options": [
+        {
+          "id": "darkvale_q_bait_tin_give",
+          "text": "Build him.",
+          "next": "darkvale_bait_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-leather",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_bait_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_souls_tdone": {
+      "text": "It worked! Slightly worse rat, as promised. He bit me. Great sign. Take this, {name}.",
+      "options": [
+        {
+          "id": "darkvale_q_souls_tdone_paid",
+          "text": "Sorry, rat.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-rat",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-soulstone",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-rat",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-soulstone",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_souls_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_souls_tin": {
+      "text": "A rat and a soulstone. Science is about to be so rude to this rat.",
+      "options": [
+        {
+          "id": "darkvale_q_souls_tin_give",
+          "text": "For science.",
+          "next": "darkvale_souls_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-rat",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-soulstone",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_souls_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_gems_tdone": {
+      "text": "Pop! Pickles everywhere. They whisper thanks. I'll pass on the pickles. Take this, {name}.",
+      "options": [
+        {
+          "id": "darkvale_q_gems_tdone_paid",
+          "text": "Pickle power.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-redgem",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-redgem",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-blood",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 4
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_gems_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_gems_tin": {
+      "text": "Five red gems and five blood! Jars of Darkvale, tremble.",
+      "options": [
+        {
+          "id": "darkvale_q_gems_tin_give",
+          "text": "Open the jars.",
+          "next": "darkvale_gems_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-redgem",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_gems_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_franchise_tdone": {
+      "text": "I'll ship it to Goat Town right now. Goats can climb out, but it's the thought. Your cut.",
+      "options": [
+        {
+          "id": "darkvale_q_franchise_tdone_paid",
+          "text": "Franchise away.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-electricchair",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-executionaxe",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-ballandchain",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-electricchair",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-executionaxe",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-ballandchain",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_franchise_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_franchise_tin": {
+      "text": "Chair, axe, ten balls and chains! Goat Town dungeon starter kit. Rattling is ambience!",
+      "options": [
+        {
+          "id": "darkvale_q_franchise_tin_give",
+          "text": "Ship it.",
+          "next": "darkvale_franchise_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-electricchair",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-executionaxe",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-ballandchain",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_franchise_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_deep_tdone": {
+      "text": "Dark! Big brushstrokes, lots of black. It's perfect. Blue was a mistake. Here, {name}.",
+      "options": [
+        {
+          "id": "darkvale_q_deep_tdone_paid",
+          "text": "Art is pain.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-manaBloom",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-spraycanblue",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-manaBloom",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-spraycanblue",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_deep_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_deep_tin": {
+      "text": "Blooms and spray paint! Paintings are hard. Spray cans are the shortcut. I like it.",
+      "options": [
+        {
+          "id": "darkvale_q_deep_tin_give",
+          "text": "Paint it black.",
+          "next": "darkvale_deep_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-manaBloom",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-spraycanblue",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_deep_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_paint_tdone": {
+      "text": "Look at that! A three-headed dog! It's mostly a scribble. Terrifying. Take your pay, {name}.",
+      "options": [
+        {
+          "id": "darkvale_q_paint_tdone_paid",
+          "text": "Boo.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-spraycanred",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-blood",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-spraycanred",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_paint_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_paint_tin": {
+      "text": "Blood, bones, red paint. Scary art kit! The nerd will drop his wand twice.",
+      "options": [
+        {
+          "id": "darkvale_q_paint_tin_give",
+          "text": "Scare the nerd.",
+          "next": "darkvale_paint_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-spraycanred",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_paint_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_bats_tdone": {
+      "text": "They're sweethearts now! Mostly. One bit me, but lovingly. Here's your cut, {name}.",
+      "options": [
+        {
+          "id": "darkvale_q_bats_tdone_paid",
+          "text": "Good bats.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cherry",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-cherry",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_bats_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_bats_tin": {
+      "text": "Cherries, grapes, honey! The bats are doing little happy flaps already.",
+      "options": [
+        {
+          "id": "darkvale_q_bats_tin_give",
+          "text": "Feed the bats.",
+          "next": "darkvale_bats_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cherry",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_bats_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_evil_tdone": {
+      "text": "Locally sourced evil! Zero preservatives. Except blood. You know. Here's yours, {name}.",
+      "options": [
+        {
+          "id": "darkvale_q_evil_tdone_paid",
+          "text": "Evil Lite, no.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-soulstone",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-blood",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-soulstone",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 4
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_evil_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_evil_tin": {
+      "text": "No deadscales? Blood, soulstones and bones. Fine, it's evil. Handmade enough.",
+      "options": [
+        {
+          "id": "darkvale_q_evil_tin_give",
+          "text": "Handmade evil.",
+          "next": "darkvale_evil_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-soulstone",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_evil_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_demon_tdone": {
+      "text": "He ate it all. Ate the plate too. Raise him strong, Jim. Here, for the diaper fund.",
+      "options": [
+        {
+          "id": "darkvale_q_demon_tdone_paid",
+          "text": "Good demon.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-burgerdarkvale",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-burgerdarkvale",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_demon_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_demon_tin": {
+      "text": "Bones, wine, burgers! The little guy's kicking. He's thanking you. I think. Hard to tell.",
+      "options": [
+        {
+          "id": "darkvale_q_demon_tin_give",
+          "text": "Feed the demon.",
+          "next": "darkvale_demon_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-burgerdarkvale",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_demon_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "darkvale_praise_tdone": {
+      "text": "She loves a show-off! The devil's laughing. It's a big laugh. Your cut, {name}.",
+      "options": [
+        {
+          "id": "darkvale_q_praise_tdone_paid",
+          "text": "Praise be.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-numberBricktonRed6",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-soulstone",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-numberBricktonRed6",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-soulstone",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 4
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "darkvale_q_praise_done"
+            }
+          ]
+        }
+      ]
+    },
+    "darkvale_praise_tin": {
+      "text": "Three red sixes and soulstones! Brickton Jimmy's god won't notice. It's a brick.",
+      "options": [
+        {
+          "id": "darkvale_q_praise_tin_give",
+          "text": "Praise her.",
+          "next": "darkvale_praise_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-numberBricktonRed6",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-soulstone",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "darkvale_q_praise_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
     }
   }
 }

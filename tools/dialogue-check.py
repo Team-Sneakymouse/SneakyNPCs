@@ -3,7 +3,9 @@
     python tools/dialogue-check.py src/main/resources/dialogue/jimmy*.json [--layout]
 
 Errors: bad JSON, links to missing nodes, more than 3 answers, repeated once ids (in a file or across the files given),
-item ids not in tools/dialogue-editor/known-items.txt, answers or speech that don't fit, unreachable nodes, non-ASCII.
+item ids not in tools/dialogue-editor/known-items.txt, answers or speech that don't fit, unreachable nodes, non-ASCII,
+answers that take items without checking for them (has), repeatable +rep (rep farming), and quests (a flag ending in
+_taken) that nothing ever reads, so they can't be turned in.
 --layout rewrites each node's editor x/y as a left-to-right tree (what the editor's Auto layout does).
 """
 import json
@@ -17,8 +19,8 @@ for line in (ROOT / "src/main/resources/npc3_font.txt").read_text(encoding="utf-
     if p and p[0].isdigit():
         W[int(p[0])] = int(p[1])
 KNOWN = {l.strip() for l in (ROOT / "tools/dialogue-editor/known-items.txt").read_text().splitlines() if l.strip() and not l.startswith("#")}
-COND = {"flag", "noflag", "rep", "permission", "tag", "chance"}
-ACT = {"item", "rep", "flag", "unflag", "command", "sound"}
+COND = {"flag", "noflag", "rep", "permission", "tag", "chance", "has"}
+ACT = {"item", "take", "rep", "flag", "unflag", "command", "sound"}
 
 
 def width(t):
@@ -74,12 +76,14 @@ def check(path, seen_once):
         for a in lst or []:
             if a.get("type") not in ACT:
                 errs.append(f"{where}: unknown action {a.get('type')}")
-            if a.get("type") == "item" and a.get("item") not in KNOWN:
+            if a.get("type") in ("item", "take") and a.get("item") not in KNOWN:
                 errs.append(f"{where}: unknown item {a.get('item')}")
     def conds(where, lst):
         for c in lst or []:
             if c.get("type") not in COND:
                 errs.append(f"{where}: unknown condition {c.get('type')}")
+            if c.get("type") == "has" and c.get("item") not in KNOWN:
+                errs.append(f"{where}: unknown item {c.get('item')}")
     for e in entries:
         conds("entry", e.get("if"))
     for nid, n in nodes.items():
@@ -94,6 +98,10 @@ def check(path, seen_once):
             if len(p) > 1:
                 warns.append(f"{tag}: speech runs to {len(p)} pages")
         acts(nid, n.get("do"))
+        if any(a.get("type") == "take" for a in n.get("do", [])):
+            errs.append(f"{nid}: take on a node (put it on the answer, next to a has check)")
+        if not n.get("once") and any(a.get("type") == "rep" and (a.get("amount") or 0) > 0 and not a.get("once") for a in n.get("do", [])):
+            errs.append(f"{nid}: +rep every time the node is shown (make the node once-only)")
         opts = n.get("options", [])
         if len(opts) > 3:
             errs.append(f"{nid}: {len(opts)} answers (max 3)")
@@ -117,8 +125,41 @@ def check(path, seen_once):
                 seen_once[oid] = path
             conds(where, o.get("if"))
             acts(where, o.get("do"))
-            if any(a.get("type") in ("item", "command") for a in o.get("do", [])) and not o.get("once"):
+            has = {}
+            for c in o.get("if", []) or []:
+                if c.get("type") == "has":
+                    has[c.get("item")] = has.get(c.get("item"), 0) + (c.get("amount") or 1)
+            takes = {}
+            for a in o.get("do", []) or []:
+                if a.get("type") == "take":
+                    takes[a.get("item")] = takes.get(a.get("item"), 0) + (a.get("amount") or 1)
+            for item, amount in takes.items():
+                if has.get(item, 0) < amount:
+                    errs.append(f"{where}: takes {amount}x {item} but only checks for {has.get(item, 0)} (add a has condition)")
+            for a in o.get("do", []) or []:
+                f = a.get("flag") or ""
+                if a.get("type") == "flag" and "_q_" in f and f.endswith("_done") and not takes:
+                    errs.append(f"{where}: completes quest {f[:-5]} without taking anything (add has + take)")
+            if not o.get("once") and any(a.get("type") == "rep" and (a.get("amount") or 0) > 0 and not a.get("once") for a in o.get("do", [])):
+                errs.append(f"{where}: +rep on a repeatable answer (rep farming; make the answer or the rep action once-only)")
+            if any(a.get("type") in ("item", "command") and not a.get("once") for a in o.get("do", [])) and not o.get("once"):
                 warns.append(f"{where}: gives an item but isn't once-only (repeatable reward)")
+    # quests: every <x>_taken flag set somewhere must be read by a condition (the turn-in)
+    flags_set, flags_read = set(), set()
+    def scan(lst, into):
+        for x in lst or []:
+            if x.get("type") in ("flag",) and x.get("flag"):
+                into.add(x["flag"])
+    for e in entries:
+        scan(e.get("if"), flags_read)
+    for n in nodes.values():
+        scan(n.get("do"), flags_set)
+        for o in n.get("options", []):
+            scan(o.get("do"), flags_set)
+            scan(o.get("if"), flags_read)
+    for f in sorted(flags_set):
+        if f.endswith("_taken") and f not in flags_read:
+            errs.append(f"quest flag {f} is never checked: the quest can't be turned in")
     # reachability
     seen, stack = set(), list(pool)
     while stack:

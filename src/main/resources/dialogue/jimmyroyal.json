@@ -128,6 +128,241 @@
       ]
     },
     {
+      "node": "royal_orb_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "royal_q_orb_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "royal_q_orb_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bricktonDynamicsOrb2",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "royal_steak_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "royal_q_steak_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "royal_q_steak_done"
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-truffle",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "royal_stache_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "royal_q_stache_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "royal_q_stache_done"
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-straw",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "royal_coin_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "royal_q_coin_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "royal_q_coin_done"
+        },
+        {
+          "type": "has",
+          "item": "item-holyWrit",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-blood",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-soulstone",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "royal_seven_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "royal_q_seven_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "royal_q_seven_done"
+        },
+        {
+          "type": "has",
+          "item": "item-numberBricktonRed7",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-numberGoatTownPink7",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-numberStickyYellow7",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "royal_wallet_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "royal_q_wallet_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "royal_q_wallet_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bountystub",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-playingcard",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-scrollofnecromancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "royal_rally_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "royal_q_rally_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "royal_q_rally_done"
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "royal_rich_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "royal_q_rich_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "royal_q_rich_done"
+        },
+        {
+          "type": "has",
+          "item": "item-goldbar",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "royal_kraken_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "royal_q_kraken_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "royal_q_kraken_done"
+        },
+        {
+          "type": "has",
+          "item": "item-egg",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-cage",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "royal_ghost_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "royal_q_ghost_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "royal_q_ghost_done"
+        },
+        {
+          "type": "has",
+          "item": "item-sushiset",
+          "amount": 2
+        }
+      ]
+    },
+    {
       "node": "x_check",
       "if": [
         {
@@ -200,7 +435,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -249,7 +485,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -456,7 +693,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -689,7 +927,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 4
+              "amount": 4,
+              "once": true
             }
           ]
         }
@@ -815,7 +1054,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -1221,7 +1461,8 @@
             },
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -1408,7 +1649,8 @@
             },
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -1609,6 +1851,11 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-bricktonDynamicsOrb2",
+              "amount": 1
+            },
+            {
               "type": "item",
               "item": "item-skillshard",
               "amount": 1
@@ -1622,7 +1869,14 @@
               "flag": "royal_q_orb_done"
             }
           ],
-          "id": "royalx_q_orb_done_a_pleasure"
+          "id": "royalx_q_orb_done_a_pleasure",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bricktonDynamicsOrb2",
+              "amount": 1
+            }
+          ]
         }
       ],
       "editor": {
@@ -1877,13 +2131,28 @@
       }
     },
     "q_steak_done": {
-      "text": "Truffles, butter, wine, meat! I seared it. It's black. Is it meant to be black? ...Delicious. You did well.",
+      "text": "Truffles, wine, meat! I seared it in the wine. It's black. Is it meant to be black? ...Delicious. You did well.",
       "options": [
         {
           "text": "Bon appetit.",
           "next": "greet",
           "once": true,
           "do": [
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-truffle",
+              "amount": 1
+            },
             {
               "type": "item",
               "item": "item-craftingnote",
@@ -1898,7 +2167,24 @@
               "flag": "royal_q_steak_done"
             }
           ],
-          "id": "royalx_q_steak_done_bon_appetit"
+          "id": "royalx_q_steak_done_bon_appetit",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-truffle",
+              "amount": 1
+            }
+          ]
         }
       ],
       "editor": {
@@ -2017,6 +2303,16 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-straw",
+              "amount": 3
+            },
+            {
               "type": "item",
               "item": "item-holyWrit",
               "amount": 5
@@ -2030,7 +2326,19 @@
               "flag": "royal_q_stache_done"
             }
           ],
-          "id": "royalx_q_stache_done_very_dashing"
+          "id": "royalx_q_stache_done_very_dashing",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 3
+            }
+          ]
         }
       ],
       "editor": {
@@ -2290,7 +2598,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ],
           "id": "royalx_q_ghost2_must_be_hard"
@@ -2370,13 +2679,28 @@
       }
     },
     "q_coin_done": {
-      "text": "Scrolls, blood, soulstone. I chanted. The coin glowed. And then... it was chocolate. All along. Have it.",
+      "text": "Writs, blood, soulstone. I chanted. The coin glowed. And then... it was chocolate. All along. Have it.",
       "options": [
         {
           "text": "Thanks...?",
           "next": "greet",
           "once": true,
           "do": [
+            {
+              "type": "take",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-blood",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-soulstone",
+              "amount": 1
+            },
             {
               "type": "item",
               "item": "item-chocolategoldencoin",
@@ -2391,7 +2715,24 @@
               "flag": "royal_q_coin_done"
             }
           ],
-          "id": "royalx_q_coin_done_thanks"
+          "id": "royalx_q_coin_done_thanks",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-soulstone",
+              "amount": 1
+            }
+          ]
         }
       ],
       "editor": {
@@ -2476,6 +2817,21 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-numberBricktonRed7",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-numberGoatTownPink7",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-numberStickyYellow7",
+              "amount": 2
+            },
+            {
               "type": "item",
               "item": "item-gamblingvoucher",
               "amount": 1
@@ -2489,7 +2845,24 @@
               "flag": "royal_q_seven_done"
             }
           ],
-          "id": "royalx_q_seven_done_feeling_lucky"
+          "id": "royalx_q_seven_done_feeling_lucky",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-numberBricktonRed7",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-numberGoatTownPink7",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-numberStickyYellow7",
+              "amount": 2
+            }
+          ]
         }
       ],
       "editor": {
@@ -2515,6 +2888,11 @@
             {
               "type": "noflag",
               "flag": "royal_q_orb_done"
+            },
+            {
+              "type": "has",
+              "item": "item-bricktonDynamicsOrb2",
+              "amount": 1
             }
           ],
           "id": "royalx_check_your_67_orb"
@@ -2530,6 +2908,21 @@
             {
               "type": "noflag",
               "flag": "royal_q_steak_done"
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-truffle",
+              "amount": 1
             }
           ],
           "id": "royalx_check_your_steak_supplies"
@@ -2559,6 +2952,16 @@
             {
               "type": "noflag",
               "flag": "royal_q_stache_done"
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 3
             }
           ],
           "id": "royalx_check2_your_new_mustache"
@@ -2574,6 +2977,21 @@
             {
               "type": "noflag",
               "flag": "royal_q_coin_done"
+            },
+            {
+              "type": "has",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-soulstone",
+              "amount": 1
             }
           ],
           "id": "royalx_check2_your_cursed_coin_stuff"
@@ -2603,6 +3021,21 @@
             {
               "type": "noflag",
               "flag": "royal_q_seven_done"
+            },
+            {
+              "type": "has",
+              "item": "item-numberBricktonRed7",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-numberGoatTownPink7",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-numberStickyYellow7",
+              "amount": 2
             }
           ],
           "id": "royalx_check3_your_seven_sevens"
@@ -2854,7 +3287,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ],
           "id": "royalx_op_revolt3_viva_la_quietly"
@@ -3083,6 +3517,511 @@
         "x": 13360,
         "y": 40
       }
+    },
+    "royal_orb_tin": {
+      "text": "Is that a Brickton Dynamics Orb? Hand it over, peasant. Carefully.",
+      "options": [
+        {
+          "id": "royal_q_orb_tin_give",
+          "text": "The 67, my lord.",
+          "next": "q_orb_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bricktonDynamicsOrb2",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "royal_q_orb_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "royal_steak_tin": {
+      "text": "Meat, wine, and a truffle! The makings of a fine meal, peasant.",
+      "options": [
+        {
+          "id": "royal_q_steak_tin_give",
+          "text": "For your steak.",
+          "next": "q_steak_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-truffle",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "royal_q_steak_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "royal_stache_tin": {
+      "text": "Glue and straw! At last, my lip shall be restored.",
+      "options": [
+        {
+          "id": "royal_q_stache_tin_give",
+          "text": "Mustache materials.",
+          "next": "q_stache_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "royal_q_stache_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "royal_coin_tin": {
+      "text": "Holy writs, blood, a soulstone. The decursing may commence.",
+      "options": [
+        {
+          "id": "royal_q_coin_tin_give",
+          "text": "Decursing kit.",
+          "next": "q_coin_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-soulstone",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "royal_q_coin_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "royal_seven_tin": {
+      "text": "Sevens! Count them. Seven sevens, from three districts!",
+      "options": [
+        {
+          "id": "royal_q_seven_tin_give",
+          "text": "Seven sevens, as decreed.",
+          "next": "q_seven_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-numberBricktonRed7",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-numberGoatTownPink7",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-numberStickyYellow7",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "royal_q_seven_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "royal_wallet_tdone": {
+      "text": "Papers restored! I am a man named Jimmy once more, with credentials. Now leave, I must speak to my grandfather. Take this.",
+      "options": [
+        {
+          "id": "royal_q_wallet_tdone_paid",
+          "text": "Give him my regards.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bountystub",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-scrollofnecromancy",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bountystub",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-playingcard",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-scrollofnecromancy",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_wallet_done"
+            }
+          ]
+        }
+      ]
+    },
+    "royal_wallet_tin": {
+      "text": "My papers! Paystub, card, and... the scroll. I shall not ask how you got it.",
+      "options": [
+        {
+          "id": "royal_q_wallet_tin_give",
+          "text": "Your papers.",
+          "next": "royal_wallet_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bountystub",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-scrollofnecromancy",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "royal_q_wallet_tin_later",
+          "text": "Not all of them yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "royal_rally_tdone": {
+      "text": "The crowd did the arms. Every one of them. Even the guard, and he's made of marble. Take this.",
+      "options": [
+        {
+          "id": "royal_q_rally_tdone_paid",
+          "text": "Y. M. C. A.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_rally_done"
+            }
+          ]
+        }
+      ]
+    },
+    "royal_rally_tin": {
+      "text": "Radios! Is the YMCA tape on one of them? The arms await.",
+      "options": [
+        {
+          "id": "royal_q_rally_tin_give",
+          "text": "Your rally tunes.",
+          "next": "royal_rally_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "royal_q_rally_tin_later",
+          "text": "Not yet, my lord.",
+          "next": "greet"
+        }
+      ]
+    },
+    "royal_rich_tdone": {
+      "text": "Five gold bars, painted by my staff. Nobody can tell they were not masterpieces. Appearances maintained! Take this.",
+      "options": [
+        {
+          "id": "royal_q_rich_tdone_paid",
+          "text": "Most discreet.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldbar",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-goldbar",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_rich_done"
+            }
+          ]
+        }
+      ]
+    },
+    "royal_rich_tin": {
+      "text": "Gold bars? I asked for paintings. ...Well, I can have them painted. Five, no more.",
+      "options": [
+        {
+          "id": "royal_q_rich_tin_give",
+          "text": "Five bars of gold.",
+          "next": "royal_rich_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldbar",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "royal_q_rich_tin_later",
+          "text": "I'll find more.",
+          "next": "greet"
+        }
+      ]
+    },
+    "royal_kraken_tdone": {
+      "text": "It hatched! It looks at me with such hatred. Adorable! Revenge shall be MINE. Take this.",
+      "options": [
+        {
+          "id": "royal_q_kraken_tdone_paid",
+          "text": "Raise it well.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cage",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-egg",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-cage",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_kraken_done"
+            }
+          ]
+        }
+      ]
+    },
+    "royal_kraken_tin": {
+      "text": "An egg, a cage, and meat. Is that a baby kraken in the making?",
+      "options": [
+        {
+          "id": "royal_q_kraken_tin_give",
+          "text": "Kraken starter kit.",
+          "next": "royal_kraken_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cage",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "royal_q_kraken_tin_later",
+          "text": "The kraken waits.",
+          "next": "greet"
+        }
+      ]
+    },
+    "royal_ghost_tdone": {
+      "text": "Catfish, sliced and rolled. Fine, the fishmonger is forgiven. Barely. Take your reward.",
+      "options": [
+        {
+          "id": "royal_q_ghost_tdone_paid",
+          "text": "Bon appetit.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sushiset",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-sushiset",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "royal_q_ghost_done"
+            }
+          ]
+        }
+      ]
+    },
+    "royal_ghost_tin": {
+      "text": "A fish dish? I wanted a catfish, peasant, not sushi. ...Still, I am peckish.",
+      "options": [
+        {
+          "id": "royal_q_ghost_tin_give",
+          "text": "Fish, as requested.",
+          "next": "royal_ghost_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sushiset",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "royal_q_ghost_tin_later",
+          "text": "No fish yet.",
+          "next": "greet"
+        }
+      ]
     }
   }
 }

@@ -107,6 +107,216 @@
       ]
     },
     {
+      "node": "slums_room_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "slums_q_room_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "slums_q_room_done"
+        },
+        {
+          "type": "has",
+          "item": "item-brick",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "node": "slums_soup_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "slums_q_soup_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "slums_q_soup_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bowl",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "slums_rumor_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "slums_q_rumor_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "slums_q_rumor_done"
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "slums_stick_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "slums_q_stick_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "slums_q_stick_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wand",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-ducttape",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "slums_jury_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "slums_q_jury_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "slums_q_jury_done"
+        },
+        {
+          "type": "has",
+          "item": "item-straw",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "slums_rich_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "slums_q_rich_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "slums_q_rich_done"
+        },
+        {
+          "type": "has",
+          "item": "item-casinochest",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "slums_bread_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "slums_q_bread_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "slums_q_bread_done"
+        },
+        {
+          "type": "has",
+          "item": "item-goo",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-seeds",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "slums_grave_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "slums_q_grave_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "slums_q_grave_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scrollofnecromancy",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-goo",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "slums_pig_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "slums_q_pig_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "slums_q_pig_done"
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 8
+        },
+        {
+          "type": "has",
+          "item": "item-truffle",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "slums_whisper_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "slums_q_whisper_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "slums_q_whisper_done"
+        },
+        {
+          "type": "has",
+          "item": "item-jukebox",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 1
+        }
+      ]
+    },
+    {
       "node": "x_check",
       "if": [
         {
@@ -289,7 +499,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         },
@@ -339,7 +550,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -576,7 +788,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 4
+              "amount": 4,
+              "once": true
             }
           ]
         }
@@ -739,7 +952,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         },
@@ -970,7 +1184,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         }
@@ -1083,7 +1298,8 @@
             },
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         },
@@ -1397,7 +1613,8 @@
             },
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         }
@@ -1678,7 +1895,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ],
           "id": "slumsx_q_room_lonely_chin_up_jimmy"
@@ -1690,13 +1908,18 @@
       }
     },
     "q_room_done": {
-      "text": "Ya built it? Right next to mine? We can yell at each other through the walls! Here, housewarmin' gift.",
+      "text": "Bricks for a shack? Right next to mine? We can yell at each other through the walls! Here, housewarmin' gift.",
       "options": [
         {
           "text": "Thanks, roomie.",
           "next": "greet",
           "once": true,
           "do": [
+            {
+              "type": "take",
+              "item": "item-brick",
+              "amount": 8
+            },
             {
               "type": "item",
               "item": "item-holyWrit",
@@ -1711,7 +1934,14 @@
               "flag": "slums_q_room_done"
             }
           ],
-          "id": "slumsx_q_room_done_thanks_roomie"
+          "id": "slumsx_q_room_done_thanks_roomie",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-brick",
+              "amount": 8
+            }
+          ]
         }
       ],
       "editor": {
@@ -1796,6 +2026,11 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-bowl",
+              "amount": 1
+            },
+            {
               "type": "item",
               "item": "item-EXP",
               "amount": 1
@@ -1809,7 +2044,14 @@
               "flag": "slums_q_soup_done"
             }
           ],
-          "id": "slumsx_q_soup_done_enjoy_jimmy"
+          "id": "slumsx_q_soup_done_enjoy_jimmy",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bowl",
+              "amount": 1
+            }
+          ]
         }
       ],
       "editor": {
@@ -2051,6 +2293,11 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 2
+            },
+            {
               "type": "item",
               "item": "item-gamblingvoucher",
               "amount": 1
@@ -2060,7 +2307,14 @@
               "flag": "slums_q_rumor_done"
             }
           ],
-          "id": "slumsx_q_rumor_end_i_ll_get_soap"
+          "id": "slumsx_q_rumor_end_i_ll_get_soap",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
+            }
+          ]
         }
       ],
       "editor": {
@@ -2069,13 +2323,18 @@
       }
     },
     "q_rumor_end2": {
-      "text": "Ya SAW it comin' and didn't SAY nothin'? ...Respect. That's Slums. Here, take this and get me soap.",
+      "text": "Ya SAW it comin' and didn't SAY nothin'? ...Respect. That's Slums. Gimme the soap, here, take this.",
       "options": [
         {
           "text": "Deal.",
           "next": "greet",
           "once": true,
           "do": [
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 2
+            },
             {
               "type": "item",
               "item": "item-gamblingvoucher",
@@ -2090,7 +2349,14 @@
               "flag": "slums_q_rumor_done"
             }
           ],
-          "id": "slumsx_rumor_end_soap2"
+          "id": "slumsx_rumor_end_soap2",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
+            }
+          ]
         }
       ],
       "editor": {
@@ -2175,6 +2441,21 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-wand",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-ducttape",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 1
+            },
+            {
               "type": "item",
               "item": "item-skillshard",
               "amount": 1
@@ -2188,7 +2469,24 @@
               "flag": "slums_q_stick_done"
             }
           ],
-          "id": "slumsx_q_stick_done_majestic"
+          "id": "slumsx_q_stick_done_majestic",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wand",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ]
         }
       ],
       "editor": {
@@ -2312,6 +2610,11 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-straw",
+              "amount": 5
+            },
+            {
               "type": "item",
               "item": "item-craftingnote",
               "amount": 2
@@ -2325,7 +2628,14 @@
               "flag": "slums_q_jury_done"
             }
           ],
-          "id": "slumsx_q_jury_done_justice"
+          "id": "slumsx_q_jury_done_justice",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 5
+            }
+          ]
         }
       ],
       "editor": {
@@ -2444,6 +2754,11 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-casinochest",
+              "amount": 10
+            },
+            {
               "type": "item",
               "item": "item-gamblingvoucher",
               "amount": 1
@@ -2457,7 +2772,14 @@
               "flag": "slums_q_rich_done"
             }
           ],
-          "id": "slumsx_q_rich_done_better_luck_next_time"
+          "id": "slumsx_q_rich_done_better_luck_next_time",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-casinochest",
+              "amount": 10
+            }
+          ]
         }
       ],
       "editor": {
@@ -2595,6 +2917,11 @@
             {
               "type": "noflag",
               "flag": "slums_q_room_done"
+            },
+            {
+              "type": "has",
+              "item": "item-brick",
+              "amount": 8
             }
           ],
           "id": "slumsx_check_built_my_shack"
@@ -2610,6 +2937,11 @@
             {
               "type": "noflag",
               "flag": "slums_q_soup_done"
+            },
+            {
+              "type": "has",
+              "item": "item-bowl",
+              "amount": 1
             }
           ],
           "id": "slumsx_check_got_your_bowl"
@@ -2639,6 +2971,11 @@
             {
               "type": "noflag",
               "flag": "slums_q_rumor_done"
+            },
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
             }
           ],
           "id": "slumsx_check2_your_rumor_spread"
@@ -2654,6 +2991,11 @@
             {
               "type": "noflag",
               "flag": "slums_q_jury_done"
+            },
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 5
             }
           ],
           "id": "slumsx_check2_straw_s_delivered"
@@ -2683,6 +3025,21 @@
             {
               "type": "noflag",
               "flag": "slums_q_stick_done"
+            },
+            {
+              "type": "has",
+              "item": "item-wand",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
             }
           ],
           "id": "slumsx_check3_your_wands"
@@ -2698,6 +3055,11 @@
             {
               "type": "noflag",
               "flag": "slums_q_rich_done"
+            },
+            {
+              "type": "has",
+              "item": "item-casinochest",
+              "amount": 10
             }
           ],
           "id": "slumsx_check3_your_casino_chests"
@@ -2827,7 +3189,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ],
           "id": "slumsx_op_royal2_teamwork"
@@ -3136,6 +3499,448 @@
         "x": 11880,
         "y": 40
       }
+    },
+    "slums_room_tin": {
+      "text": "Is that bricks, {name}? For the shack? Right next to mine?",
+      "options": [
+        {
+          "id": "slums_q_room_tin_give",
+          "text": "Here, build with these.",
+          "next": "q_room_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-brick",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "slums_q_room_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "slums_soup_tin": {
+      "text": "A bowl! A real one! Ya gonna hand it over or just taunt me?",
+      "options": [
+        {
+          "id": "slums_q_soup_tin_give",
+          "text": "One bowl, fresh.",
+          "next": "q_soup_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bowl",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "slums_q_soup_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "slums_rumor_tin": {
+      "text": "Is that soap? Jimmy, ya read my mind. Don't tell nobody.",
+      "options": [
+        {
+          "id": "slums_q_rumor_tin_give",
+          "text": "Got your soap.",
+          "next": "q_rumor_end",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "slums_q_rumor_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "slums_stick_tin": {
+      "text": "Wands! Tape! Glue! Is that my long stick in kit form?",
+      "options": [
+        {
+          "id": "slums_q_stick_tin_give",
+          "text": "Stick kit, all yours.",
+          "next": "q_stick_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wand",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "slums_q_stick_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "slums_jury_tin": {
+      "text": "Straw! Fresh straw! The stuffed Jimmy lives!",
+      "options": [
+        {
+          "id": "slums_q_jury_tin_give",
+          "text": "Straw for your twin.",
+          "next": "q_jury_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "slums_q_jury_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "slums_rich_tin": {
+      "text": "Is that TEN casino chests? Jimmy, I can smell the luck.",
+      "options": [
+        {
+          "id": "slums_q_rich_tin_give",
+          "text": "Ten chests, don't spend 'em all.",
+          "next": "q_rich_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-casinochest",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "slums_q_rich_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "slums_bread_tdone": {
+      "text": "Muk bread! I baked a loaf. It wiggles. Here, ya earned this.",
+      "options": [
+        {
+          "id": "slums_q_bread_tdone_paid",
+          "text": "Don't eat it yet.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goo",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-seeds",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-goo",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-seeds",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_bread_done"
+            }
+          ]
+        }
+      ]
+    },
+    "slums_bread_tin": {
+      "text": "Goo AND plants! Is that muk bread in the makin'?",
+      "options": [
+        {
+          "id": "slums_q_bread_tin_give",
+          "text": "Goo and seeds.",
+          "next": "slums_bread_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goo",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-seeds",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "slums_q_bread_tin_later",
+          "text": "Still gatherin'.",
+          "next": "greet"
+        }
+      ]
+    },
+    "slums_grave_tdone": {
+      "text": "Zombie up! Hey, he's got a coin. Fair's fair, here's your cut.",
+      "options": [
+        {
+          "id": "slums_q_grave_tdone_paid",
+          "text": "Pickpocket away.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scrollofnecromancy",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-goo",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scrollofnecromancy",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-goo",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_grave_done"
+            }
+          ]
+        }
+      ]
+    },
+    "slums_grave_tin": {
+      "text": "A scroll and goo! I'm raisin' zombies tonight.",
+      "options": [
+        {
+          "id": "slums_q_grave_tin_give",
+          "text": "Scroll and goo.",
+          "next": "slums_grave_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scrollofnecromancy",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-goo",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "slums_q_grave_tin_later",
+          "text": "No scroll yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "slums_pig_tdone": {
+      "text": "The vigil is lit. I cried a little. Pig number two'll come for the truffle. Here.",
+      "options": [
+        {
+          "id": "slums_q_pig_tdone_paid",
+          "text": "Rest in bacon.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 8
+            },
+            {
+              "type": "has",
+              "item": "item-truffle",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 8
+            },
+            {
+              "type": "take",
+              "item": "item-truffle",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_pig_done"
+            }
+          ]
+        }
+      ]
+    },
+    "slums_pig_tin": {
+      "text": "Torches! All over the Slums! And a truffle for the smart pig!",
+      "options": [
+        {
+          "id": "slums_q_pig_tin_give",
+          "text": "Torches and truffle.",
+          "next": "slums_pig_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 8
+            },
+            {
+              "type": "has",
+              "item": "item-truffle",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "slums_q_pig_tin_later",
+          "text": "Need more torches.",
+          "next": "greet"
+        }
+      ]
+    },
+    "slums_whisper_tdone": {
+      "text": "Cranked it up. Can't hear nothin' but music. ...Okay, a little whisperin'. Take this.",
+      "options": [
+        {
+          "id": "slums_q_whisper_tdone_paid",
+          "text": "Keep it down.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-jukebox",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-jukebox",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "slums_q_whisper_done"
+            }
+          ]
+        }
+      ]
+    },
+    "slums_whisper_tin": {
+      "text": "A jukebox AND a radio? Walls won't stand a chance.",
+      "options": [
+        {
+          "id": "slums_q_whisper_tin_give",
+          "text": "Music for the walls.",
+          "next": "slums_whisper_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-jukebox",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "slums_q_whisper_tin_later",
+          "text": "Still lookin'.",
+          "next": "greet"
+        }
+      ]
     }
   }
 }

@@ -82,6 +82,16 @@
         {
           "type": "noflag",
           "flag": "moonbay_q_snail_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 3
         }
       ]
     },
@@ -95,6 +105,246 @@
         {
           "type": "noflag",
           "flag": "moonbay_q_bday_done"
+        },
+        {
+          "type": "has",
+          "item": "item-cake",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "moonbay_crush_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_crush_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_crush_done"
+        },
+        {
+          "type": "has",
+          "item": "item-chocolate",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-manaBloom",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-blackLotus",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "moonbay_dentist_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_dentist_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_dentist_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-bolt",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-wrench",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "moonbay_future_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_future_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_future_done"
+        },
+        {
+          "type": "has",
+          "item": "item-lightPetal",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "moonbay_gravy_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_gravy_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_gravy_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pool",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "moonbay_grill_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_grill_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_grill_done"
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 8
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "node": "moonbay_shark_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_shark_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_shark_done"
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-blood",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "moonbay_lock_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_lock_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_lock_done"
+        },
+        {
+          "type": "has",
+          "item": "item-skeletonkey",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "moonbay_magic_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_magic_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_magic_done"
+        },
+        {
+          "type": "has",
+          "item": "item-box",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-ironmaiden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "moonbay_monkey_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_monkey_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_monkey_done"
+        },
+        {
+          "type": "has",
+          "item": "item-banana",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-goldenbanana",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "moonbay_scoot_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "moonbay_q_scoot_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "moonbay_q_scoot_done"
+        },
+        {
+          "type": "has",
+          "item": "item-badge1",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-badge2",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-badge3",
+          "amount": 3
         }
       ]
     },
@@ -1018,7 +1268,8 @@
             },
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         },
@@ -1037,7 +1288,8 @@
             },
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -1115,7 +1367,8 @@
             },
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         },
@@ -2160,7 +2413,7 @@
       }
     },
     "mx_snailback": {
-      "text": "Jimmy! The race was yesterday. My snail came fifth. More than five is a waste, so fifth is basically first!",
+      "text": "Jimmy! You brought snail parts! Shell, glue, a dream. The race was yesterday. My snail came fifth. More than five is a waste, so fifth is basically first!",
       "options": [
         {
           "id": "moonbx_snailback_1",
@@ -2168,12 +2421,35 @@
           "next": "greet",
           "do": [
             {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 3
+            },
+            {
               "type": "flag",
               "flag": "moonbay_q_snail_done"
             },
             {
               "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ],
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
               "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 3
             }
           ]
         },
@@ -2183,8 +2459,30 @@
           "next": "mx_snailfifth",
           "do": [
             {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 3
+            },
+            {
               "type": "flag",
               "flag": "moonbay_q_snail_done"
+            }
+          ],
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 3
             }
           ]
         }
@@ -2299,7 +2597,7 @@
       }
     },
     "mx_bdayback": {
-      "text": "Jimmy! The party! Twelve guests! Okay, three. You, a gull, and a sheep. Best birthday I ever forgot.",
+      "text": "Jimmy! The cake! And the party! Twelve guests! Okay, three. You, a gull, and a sheep. Best birthday I ever forgot.",
       "options": [
         {
           "id": "moonbx_bdayback_1",
@@ -2307,11 +2605,24 @@
           "next": "greet",
           "do": [
             {
+              "type": "take",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
               "type": "flag",
               "flag": "moonbay_q_bday_done"
             },
             {
               "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ],
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cake",
               "amount": 1
             }
           ]
@@ -2324,9 +2635,19 @@
             {
               "type": "flag",
               "flag": "moonbay_q_bday_south"
+            },
+            {
+              "type": "has",
+              "item": "item-cake",
+              "amount": 1
             }
           ],
           "do": [
+            {
+              "type": "take",
+              "item": "item-cake",
+              "amount": 1
+            },
             {
               "type": "flag",
               "flag": "moonbay_q_bday_done"
@@ -2642,7 +2963,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -2809,7 +3131,8 @@
             },
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -3078,7 +3401,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -3114,6 +3438,771 @@
         "x": 11510,
         "y": 40
       }
+    },
+    "moonbay_crush_tdone": {
+      "text": "Perfect. I'll hand them over. Then run. Possibly into the sea. It's a whole plan.",
+      "options": [
+        {
+          "id": "moonbay_q_crush_tdone_paid",
+          "text": "Go get her, Jimmy.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolate",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-manaBloom",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-blackLotus",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-chocolate",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-manaBloom",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-blackLotus",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "moonbay_q_crush_done"
+            }
+          ]
+        }
+      ]
+    },
+    "moonbay_crush_tin": {
+      "text": "{name}! Chocolate, blooms, lotus! For the bait shop lady? Or the moon? I'll know when I'm there.",
+      "options": [
+        {
+          "id": "moonbay_q_crush_tin_give",
+          "text": "Here, the goods.",
+          "next": "moonbay_crush_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolate",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-manaBloom",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-blackLotus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "moonbay_q_crush_tin_later",
+          "text": "Still picking.",
+          "next": "greet"
+        }
+      ]
+    },
+    "moonbay_dentist_tdone": {
+      "text": "Open wide, Jimmy. Not you. The fish. Again. It liked it. Probably.",
+      "options": [
+        {
+          "id": "moonbay_q_dentist_tdone_paid",
+          "text": "Good luck, doc.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-bolt",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-wrench",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-bolt",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-wrench",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "moonbay_q_dentist_done"
+            }
+          ]
+        }
+      ]
+    },
+    "moonbay_dentist_tin": {
+      "text": "Wine! Bolts! A wrench! Jimmy, that's a dentist. I only found ten wines, so ten's courage enough.",
+      "options": [
+        {
+          "id": "moonbay_q_dentist_tin_give",
+          "text": "Dentist kit.",
+          "next": "moonbay_dentist_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-bolt",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-wrench",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "moonbay_q_dentist_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "moonbay_future_tdone": {
+      "text": "Dun da-da daaa! No tape, but the radio hums it. Every Jimmy gets a buddy. You first.",
+      "options": [
+        {
+          "id": "moonbay_q_future_tdone_paid",
+          "text": "Buddy Jimmy!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-lightPetal",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-lightPetal",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "moonbay_q_future_done"
+            }
+          ]
+        }
+      ]
+    },
+    "moonbay_future_tin": {
+      "text": "Light petals and a radio! Jimmy, that's a light painting and a tape player. Close enough to the future.",
+      "options": [
+        {
+          "id": "moonbay_q_future_tin_give",
+          "text": "For the future!",
+          "next": "moonbay_future_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-lightPetal",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "moonbay_q_future_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "moonbay_gravy_tdone": {
+      "text": "Look at them, all in a row! You get first dip. Bring a biscuit. Bring two.",
+      "options": [
+        {
+          "id": "moonbay_q_gravy_tdone_paid",
+          "text": "Gravy spa!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pool",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pool",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "moonbay_q_gravy_done"
+            }
+          ]
+        }
+      ]
+    },
+    "moonbay_gravy_tin": {
+      "text": "Five pools! Brown, light brown, dark brown, mushroom, mystery! Gravy's a week away. Always. But now we're ready.",
+      "options": [
+        {
+          "id": "moonbay_q_gravy_tin_give",
+          "text": "Five pools.",
+          "next": "moonbay_gravy_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pool",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "moonbay_q_gravy_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "moonbay_grill_tdone": {
+      "text": "Sizzle sizzle! More than five torches is a waste, but eight is a party. Burger's on me.",
+      "options": [
+        {
+          "id": "moonbay_q_grill_tdone_paid",
+          "text": "Burger me.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 8
+            },
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 8
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 8
+            },
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 8
+            },
+            {
+              "type": "item",
+              "item": "item-burgermoonbay",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "moonbay_q_grill_done"
+            }
+          ]
+        }
+      ]
+    },
+    "moonbay_grill_tin": {
+      "text": "Meat! Torches! {name}, that's a cookout! Fire likes friends, and so do I.",
+      "options": [
+        {
+          "id": "moonbay_q_grill_tin_give",
+          "text": "Fire it up.",
+          "next": "moonbay_grill_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 8
+            },
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "moonbay_q_grill_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "moonbay_shark_tdone": {
+      "text": "Ten and ten, not fifty and twenty-five. A Jimmy can dream big. I'll throw it far, far away.",
+      "options": [
+        {
+          "id": "moonbay_q_shark_tdone_paid",
+          "text": "Stay safe, Jimmy.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-blood",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "moonbay_q_shark_done"
+            }
+          ]
+        }
+      ]
+    },
+    "moonbay_shark_tin": {
+      "text": "Meat and blood! I'm smelling shark repellent! Or shark invite. Same smell, honestly.",
+      "options": [
+        {
+          "id": "moonbay_q_shark_tin_give",
+          "text": "Shark bait.",
+          "next": "moonbay_shark_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "moonbay_q_shark_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "moonbay_lock_tdone": {
+      "text": "Click, click, click, click, click! I'm free! And hungry. Who wants a sandwich?",
+      "options": [
+        {
+          "id": "moonbay_q_lock_tdone_paid",
+          "text": "Door's open.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-skeletonkey",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-skeletonkey",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "moonbay_q_lock_done"
+            }
+          ]
+        }
+      ]
+    },
+    "moonbay_lock_tin": {
+      "text": "Five skeleton keys! One door! Don't laugh. Okay, laugh a little. I'd laugh too.",
+      "options": [
+        {
+          "id": "moonbay_q_lock_tin_give",
+          "text": "Five keys.",
+          "next": "moonbay_lock_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-skeletonkey",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "moonbay_q_lock_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "moonbay_magic_tdone": {
+      "text": "POOF! I'm in the box! First show's a week away. You hold the lid. Take my shells if I don't come out.",
+      "options": [
+        {
+          "id": "moonbay_q_magic_tdone_paid",
+          "text": "Break a leg.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-box",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-ironmaiden",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-box",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-ironmaiden",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "moonbay_q_magic_done"
+            }
+          ]
+        }
+      ]
+    },
+    "moonbay_magic_tin": {
+      "text": "A box and a spiky maiden! Jimmy, that's my trick! Just make sure the spikes are fake. Mostly fake.",
+      "options": [
+        {
+          "id": "moonbay_q_magic_tin_give",
+          "text": "Your stage.",
+          "next": "moonbay_magic_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-box",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-ironmaiden",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "moonbay_q_magic_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "moonbay_monkey_tdone": {
+      "text": "Ten bananas, not a hundred, but monkeys can't count. Neither can I. Hat's safe now.",
+      "options": [
+        {
+          "id": "moonbay_q_monkey_tdone_paid",
+          "text": "Go bananas.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-banana",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-goldenbanana",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-banana",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-goldenbanana",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "moonbay_q_monkey_done"
+            }
+          ]
+        }
+      ]
+    },
+    "moonbay_monkey_tin": {
+      "text": "Bananas AND a golden one! The monkeys will lose their minds! Like Carl's kobolds. Only fruitier.",
+      "options": [
+        {
+          "id": "moonbay_q_monkey_tin_give",
+          "text": "Monkey bait.",
+          "next": "moonbay_monkey_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-banana",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-goldenbanana",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "moonbay_q_monkey_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "moonbay_scoot_tdone": {
+      "text": "Camping! Hunting! Knots! I'm a scoot now! I got lost in the tent, but proudly.",
+      "options": [
+        {
+          "id": "moonbay_q_scoot_tdone_paid",
+          "text": "Scoot's honor.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-badge1",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-badge2",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-badge3",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-badge1",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-badge2",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-badge3",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 4
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "moonbay_q_scoot_done"
+            }
+          ]
+        }
+      ]
+    },
+    "moonbay_scoot_tin": {
+      "text": "Badges! Scoot badges! Nine of ten, and I'll pretend the tenth fell in a couch. Scoot's honor!",
+      "options": [
+        {
+          "id": "moonbay_q_scoot_tin_give",
+          "text": "Your badges.",
+          "next": "moonbay_scoot_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-badge1",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-badge2",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-badge3",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "moonbay_q_scoot_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
     }
   }
 }

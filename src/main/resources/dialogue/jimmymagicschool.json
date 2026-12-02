@@ -112,6 +112,172 @@
       ]
     },
     {
+      "node": "magicschool_nerd_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_nerd_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "magicschool_q_nerd_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scrollofnecromancy",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "magicschool_shroom_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_shroom_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "magicschool_q_shroom_done"
+        },
+        {
+          "type": "has",
+          "item": "item-truffle",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-bread",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "magicschool_extra_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_extra_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "magicschool_q_extra_done"
+        },
+        {
+          "type": "has",
+          "item": "item-cheese",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "magicschool_break_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_break_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "magicschool_q_break_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scryingOrb",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-emptybook",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "magicschool_fail_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_fail_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "magicschool_q_fail_done"
+        },
+        {
+          "type": "has",
+          "item": "item-goldbar",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-spraycanred",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-spraycanblue",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "magicschool_apples_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_apples_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "magicschool_q_apples_done"
+        },
+        {
+          "type": "has",
+          "item": "item-devilishapple",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "magicschool_cert_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "magicschool_q_cert_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "magicschool_q_cert_done"
+        },
+        {
+          "type": "has",
+          "item": "item-spellCardPack",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-emergencyflare",
+          "amount": 2
+        }
+      ]
+    },
+    {
       "node": "greet",
       "also": [
         "msx_op_exam",
@@ -1449,7 +1615,8 @@
             },
             {
               "type": "rep",
-              "amount": 3
+              "amount": 3,
+              "once": true
             }
           ]
         }
@@ -2592,6 +2759,546 @@
         "x": 1890,
         "y": 1290
       }
+    },
+    "magicschool_nerd_tdone": {
+      "text": "Marvellous! Footnote: 'a friend, {name}, helped.' That's the longest I've been nice in print.",
+      "options": [
+        {
+          "id": "magicschool_q_nerd_tdone_paid",
+          "text": "Cite me.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scrollofnecromancy",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scrollofnecromancy",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "magicschool_q_nerd_done"
+            }
+          ]
+        }
+      ]
+    },
+    "magicschool_nerd_tin": {
+      "text": "Scrolls! Necromancy, not arcane, but a dragon's a dragon if you squint. Hand them over, colleague.",
+      "options": [
+        {
+          "id": "magicschool_q_nerd_tin_give",
+          "text": "Here, scrolls.",
+          "next": "magicschool_nerd_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scrollofnecromancy",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "magicschool_q_nerd_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "magicschool_shroom_tdone": {
+      "text": "Sandwiches for everyone! Even the ghost gets one. It passes straight through. He's thrilled.",
+      "options": [
+        {
+          "id": "magicschool_q_shroom_tdone_paid",
+          "text": "Enjoy, everyone.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-truffle",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-truffle",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-bread",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "magicschool_q_shroom_done"
+            }
+          ]
+        }
+      ]
+    },
+    "magicschool_shroom_tin": {
+      "text": "Truffles, bread, meat! The giant is drooling already. That's not a euphemism. Hand them here!",
+      "options": [
+        {
+          "id": "magicschool_q_shroom_tin_give",
+          "text": "Lunch is served.",
+          "next": "magicschool_shroom_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-truffle",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "magicschool_q_shroom_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "magicschool_extra_tdone": {
+      "text": "He cried! Said I'm a gifted student. I'm failing, but gifted. Here, {name}, for the effort.",
+      "options": [
+        {
+          "id": "magicschool_q_extra_tdone_paid",
+          "text": "Cheers.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cheese",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-cheese",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "magicschool_q_extra_done"
+            }
+          ]
+        }
+      ]
+    },
+    "magicschool_extra_tin": {
+      "text": "Cheese, wine, meat! Acacia board's on me. The professor's a cheese guy. He'll cry.",
+      "options": [
+        {
+          "id": "magicschool_q_extra_tin_give",
+          "text": "Charcuterie time.",
+          "next": "magicschool_extra_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cheese",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "magicschool_q_extra_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "magicschool_break_tdone": {
+      "text": "Data! Eight pages, three of them horse. The committee will love it. Take this, {name}.",
+      "options": [
+        {
+          "id": "magicschool_q_break_tdone_paid",
+          "text": "Good luck.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scryingOrb",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scryingOrb",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-emptybook",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "magicschool_q_break_done"
+            }
+          ]
+        }
+      ]
+    },
+    "magicschool_break_tin": {
+      "text": "A scrying orb and an empty book! Peek at the portraits, scribble the data. Ooh, rigorous.",
+      "options": [
+        {
+          "id": "magicschool_q_break_tin_give",
+          "text": "For the dissertation.",
+          "next": "magicschool_break_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scryingOrb",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "magicschool_q_break_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "magicschool_fail_tdone": {
+      "text": "Teacher cried and passed me. The gold helped. So did the graffiti. Here, {name}, for the painting fund.",
+      "options": [
+        {
+          "id": "magicschool_q_fail_tdone_paid",
+          "text": "Stand tall.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldbar",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-spraycanred",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-spraycanblue",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-goldbar",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-spraycanred",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-spraycanblue",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "magicschool_q_fail_done"
+            }
+          ]
+        }
+      ]
+    },
+    "magicschool_fail_tin": {
+      "text": "Gold bars and spray cans! Expensive and artistic. That's two out of two. Beautiful.",
+      "options": [
+        {
+          "id": "magicschool_q_fail_tin_give",
+          "text": "Patronise the arts.",
+          "next": "magicschool_fail_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldbar",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-spraycanred",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-spraycanblue",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "magicschool_q_fail_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "magicschool_apples_tdone": {
+      "text": "Top marks in Applied Apples! A teacher bit one and yelped. That's educational. Here, take this.",
+      "options": [
+        {
+          "id": "magicschool_q_apples_tdone_paid",
+          "text": "Character built.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-devilishapple",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-devilishapple",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "magicschool_q_apples_done"
+            }
+          ]
+        }
+      ]
+    },
+    "magicschool_apples_tin": {
+      "text": "Devilish apples! Ouch, they're prickly. Ten's not twenty-five, but the teachers can share.",
+      "options": [
+        {
+          "id": "magicschool_q_apples_tin_give",
+          "text": "Prickly apples.",
+          "next": "magicschool_apples_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-devilishapple",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "magicschool_q_apples_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "magicschool_cert_tdone": {
+      "text": "Poof! Smoke, sparks, a card flew up the dean's nose. I passed! Probably. Take this.",
+      "options": [
+        {
+          "id": "magicschool_q_cert_tdone_paid",
+          "text": "Class dismissed.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-spellCardPack",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-emergencyflare",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-spellCardPack",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-emergencyflare",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "magicschool_q_cert_done"
+            }
+          ]
+        }
+      ]
+    },
+    "magicschool_cert_tin": {
+      "text": "Spell card packs and flares for smoke! My final just got dramatic. Thank you, {name}!",
+      "options": [
+        {
+          "id": "magicschool_q_cert_tin_give",
+          "text": "Here's your finale.",
+          "next": "magicschool_cert_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-spellCardPack",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-emergencyflare",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "magicschool_q_cert_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
     }
   }
 }

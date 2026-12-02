@@ -137,6 +137,270 @@
       ]
     },
     {
+      "node": "grove_sing_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_sing_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_sing_done"
+        },
+        {
+          "type": "has",
+          "item": "item-goo",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "grove_golem_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_golem_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_golem_done"
+        },
+        {
+          "type": "has",
+          "item": "item-mossystone",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "grove_rain_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_rain_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_rain_done"
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "grove_dance_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_dance_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_dance_done"
+        },
+        {
+          "type": "has",
+          "item": "item-jukebox",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "grove_mafia_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_mafia_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_mafia_done"
+        },
+        {
+          "type": "has",
+          "item": "item-cheese",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-silverNote100k",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "grove_trap_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_trap_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_trap_done"
+        },
+        {
+          "type": "has",
+          "item": "item-beartrap",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "grove_bath_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_bath_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_bath_done"
+        },
+        {
+          "type": "has",
+          "item": "money-penny",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "grove_food_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_food_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_food_done"
+        },
+        {
+          "type": "has",
+          "item": "item-banana",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "grove_stars_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_stars_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_stars_done"
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "grove_abc_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_abc_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_abc_done"
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "grove_clean_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_clean_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_clean_done"
+        },
+        {
+          "type": "has",
+          "item": "item-guano",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "grove_top10_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_top10_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_top10_done"
+        },
+        {
+          "type": "has",
+          "item": "item-tincan",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-leather",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "grove_paint_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "grove_q_paint_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "grove_q_paint_done"
+        },
+        {
+          "type": "has",
+          "item": "item-earthPetal",
+          "amount": 3
+        }
+      ]
+    },
+    {
       "node": "greet",
       "also": [
         "grvx_op_sing",
@@ -539,7 +803,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -1089,7 +1354,8 @@
             },
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -1167,7 +1433,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         },
@@ -1263,7 +1530,8 @@
             },
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         },
@@ -1278,7 +1546,8 @@
             },
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -2336,7 +2605,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -2510,7 +2780,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         }
@@ -2560,7 +2831,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -2796,7 +3068,8 @@
             },
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -3105,6 +3378,881 @@
         "x": 4880,
         "y": 1040
       }
+    },
+    "grove_sing_tdone": {
+      "text": "Mmmph. I can't hear a thing. Or think. Bliss. Here, for your trouble, {name}.",
+      "options": [
+        {
+          "id": "grove_q_sing_tdone_paid",
+          "text": "Say what?",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goo",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-goo",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_sing_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_sing_tin": {
+      "text": "Is that goo? Ten globs! Squish them in my ears and the lake can sing all it likes.",
+      "options": [
+        {
+          "id": "grove_q_sing_tin_give",
+          "text": "Here, goo. Plug up.",
+          "next": "grove_sing_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goo",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "grove_q_sing_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_golem_tdone": {
+      "text": "Wonderful! They've started chanting. Five times, never six. Take these writs, {name}.",
+      "options": [
+        {
+          "id": "grove_q_golem_tdone_paid",
+          "text": "Praise the golems.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mossystone",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-mossystone",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 4
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_golem_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_golem_tin": {
+      "text": "Mossy stone! Old, wise, and slightly damp. My golems will love it.",
+      "options": [
+        {
+          "id": "grove_q_golem_tin_give",
+          "text": "Ten mossy blocks.",
+          "next": "grove_golem_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mossystone",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "grove_q_golem_tin_later",
+          "text": "Still looking.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_rain_tdone": {
+      "text": "Blasting it from the World Tree! If it rains, the gods listen. If not, they're a week away. Here.",
+      "options": [
+        {
+          "id": "grove_q_rain_tdone_paid",
+          "text": "Hope it pours.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_rain_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_rain_tin": {
+      "text": "A mixtape! Is it Here Comes the Rain? Please say it is.",
+      "options": [
+        {
+          "id": "grove_q_rain_tin_give",
+          "text": "Cue the rain.",
+          "next": "grove_rain_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grove_q_rain_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_dance_tdone": {
+      "text": "Raining men! Dancing queens! Thunder not included. Here, a little thanks, {name}.",
+      "options": [
+        {
+          "id": "grove_q_dance_tdone_paid",
+          "text": "Careful, lightning.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-jukebox",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-jukebox",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_dance_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_dance_tin": {
+      "text": "A jukebox! Dance songs! Rain or no rain, the Grove is about to boogie.",
+      "options": [
+        {
+          "id": "grove_q_dance_tin_give",
+          "text": "Dance away.",
+          "next": "grove_dance_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-jukebox",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grove_q_dance_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_mafia_tdone": {
+      "text": "Not exactly five times ninety-nine, but they only count to ten. I'm not donuts! Here, {name}.",
+      "options": [
+        {
+          "id": "grove_q_mafia_tdone_paid",
+          "text": "Not donuts.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cheese",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-silverNote100k",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-cheese",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-silverNote100k",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-manaBloom",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_mafia_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_mafia_tin": {
+      "text": "Cheese and a hundred-thousand note! Is the little hat behind you? Quick, hand it over!",
+      "options": [
+        {
+          "id": "grove_q_mafia_tin_give",
+          "text": "Pay the gang.",
+          "next": "grove_mafia_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cheese",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-silverNote100k",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grove_q_mafia_tin_later",
+          "text": "Not yet, Jimmy.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_trap_tdone": {
+      "text": "I'll set them gently. And apologise to every rabbit. Here, take this, {name}.",
+      "options": [
+        {
+          "id": "grove_q_trap_tdone_paid",
+          "text": "Be gentle.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-beartrap",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-beartrap",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_trap_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_trap_tin": {
+      "text": "Ten bear traps! Tiny ones, I hope, for tiny bears. Called rabbits.",
+      "options": [
+        {
+          "id": "grove_q_trap_tin_give",
+          "text": "Ten traps.",
+          "next": "grove_trap_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-beartrap",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "grove_q_trap_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_bath_tdone": {
+      "text": "Splash! I'm bronze and slightly green. The trees say hello. Here's a pearl of wisdom, {name}.",
+      "options": [
+        {
+          "id": "grove_q_bath_tdone_paid",
+          "text": "Stay green.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "money-penny",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "money-penny",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_bath_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_bath_tin": {
+      "text": "Pennies! Shiny, copper, perfect! My skin is dull but my future is bronze.",
+      "options": [
+        {
+          "id": "grove_q_bath_tin_give",
+          "text": "Fill the tub.",
+          "next": "grove_bath_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "money-penny",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "grove_q_bath_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_food_tdone": {
+      "text": "Look at it glow! I won't eat any. Pizza's coming. Here's a little something, {name}.",
+      "options": [
+        {
+          "id": "grove_q_food_tdone_paid",
+          "text": "Enjoy the view.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-banana",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-banana",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-grovestew",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_food_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_food_tin": {
+      "text": "Bananas, honey and grapes! My fridge will look so healthy tonight.",
+      "options": [
+        {
+          "id": "grove_q_food_tin_give",
+          "text": "Stock the fridge.",
+          "next": "grove_food_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-banana",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "grove_q_food_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_stars_tdone": {
+      "text": "Perfect. We'll look at five stars really hard. More than five is a waste. Here, {name}.",
+      "options": [
+        {
+          "id": "grove_q_stars_tdone_paid",
+          "text": "Five stars.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-earthPetal",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_stars_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_stars_tin": {
+      "text": "Tapes! Run With Us, Dream On, and the Rule the World one! Stargazing is on.",
+      "options": [
+        {
+          "id": "grove_q_stars_tin_give",
+          "text": "Three tapes.",
+          "next": "grove_stars_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "grove_q_stars_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_abc_tdone": {
+      "text": "D, E, F and Y! Educational and danceable. Heads only popped a little. Here, {name}.",
+      "options": [
+        {
+          "id": "grove_q_abc_tdone_paid",
+          "text": "Y not.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_abc_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_abc_tin": {
+      "text": "YMCA tapes! Lots of them! The children will learn Y with a very strong vibe.",
+      "options": [
+        {
+          "id": "grove_q_abc_tin_give",
+          "text": "Five YMCA tapes.",
+          "next": "grove_abc_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "grove_q_abc_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_clean_tdone": {
+      "text": "A bath with tea, not soap! They purr now. Well, squeak. Here, {name}.",
+      "options": [
+        {
+          "id": "grove_q_clean_tdone_paid",
+          "text": "Squeaky clean.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-guano",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-guano",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_clean_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_clean_tin": {
+      "text": "Smelly guano and a squid shell! Close enough to the smelliest squids, I'll take it.",
+      "options": [
+        {
+          "id": "grove_q_clean_tin_give",
+          "text": "Squid parts.",
+          "next": "grove_clean_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-guano",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grove_q_clean_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_top10_tdone": {
+      "text": "Number nine: also a boot. Which is this one. Number one is still a secret. Here, {name}.",
+      "options": [
+        {
+          "id": "grove_q_top10_tdone_paid",
+          "text": "Tell me number one.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-leather",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-tincan",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-leather",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-manaBloom",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_top10_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_top10_tin": {
+      "text": "A boot! A whispering shell! Almost a whole Top Ten. I'm so proud of you.",
+      "options": [
+        {
+          "id": "grove_q_top10_tin_give",
+          "text": "Fished up.",
+          "next": "grove_top10_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-leather",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "grove_q_top10_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "grove_paint_tdone": {
+      "text": "They look gorgeous! Very vain, trees. I'll have to hug them extra. Here, {name}.",
+      "options": [
+        {
+          "id": "grove_q_paint_tdone_paid",
+          "text": "Hug a tree.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-earthPetal",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-earthPetal",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "grove_q_paint_done"
+            }
+          ]
+        }
+      ]
+    },
+    "grove_paint_tin": {
+      "text": "Earth petals! No paintings? The trees will wear these. Trees love jewellery.",
+      "options": [
+        {
+          "id": "grove_q_paint_tin_give",
+          "text": "For the trees.",
+          "next": "grove_paint_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-earthPetal",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "grove_q_paint_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
     }
   }
 }

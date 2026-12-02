@@ -12,6 +12,7 @@ import com.danidipp.sneakynpcs.talk.Dialogue
 import com.danidipp.sneakynpcs.talk.DialogueMemory
 import com.danidipp.sneakynpcs.talk.DialogueNode
 import com.danidipp.sneakynpcs.talk.DialogueOption
+import com.sneakyitems.util.magicitems.MagicItemBehaviorKeys
 import com.sneakyitems.util.magicitems.MagicItems
 import com.sneakyutils.signals.ChronicleEvent
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
@@ -267,6 +268,8 @@ internal class Npc3Talk(
     private fun choose(option: DialogueOption) {
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
         val from = node?.id ?: ""
+        // a turn-in: the items must still be there (they may have been dropped since the answers showed)
+        if (!passes(option.conditions.filterIsInstance<Condition.Has>()) || !canPay(option.actions)) return enter(from)
         if (option.once) DialogueMemory.markPicked(player, npc.id, option.id)
         ChronicleEvent.of("sneakynpcs.talk_choice").actor(player).targetNamed("npc:${npc.id.lowercase()}")
             .detail("node", from).detail("option", option.id).detail("once", option.once).text(option.text).fire()
@@ -311,14 +314,20 @@ internal class Npc3Talk(
             is Condition.Reputation -> reputation().let { rep -> (c.min == null || rep >= c.min) && (c.max == null || rep <= c.max) }
             is Condition.Permission -> player.hasPermission(c.permission)
             is Condition.Tag -> (placeholder("%sneakycharacters_character_hastag_${c.tag}%")?.lowercase() in setOf("true", "yes", "1")) == c.has
-            is Condition.Chance -> Random.nextDouble(100.0) < c.percent
+            is Condition.Chance -> DialogueMemory.roll(player, npc.id, c.key, java.time.LocalDate.now().toEpochDay()) { Random.nextDouble(100.0) < c.percent }
+            is Condition.Has -> carried(c.item) >= c.amount
         }
     }
 
     private fun run(actions: List<Action>) {
         for (a in actions) {
             when (a) {
+                is Action.Once -> if (!DialogueMemory.pickedOnce(player, npc.id, "do/${a.key}")) {
+                    DialogueMemory.markPicked(player, npc.id, "do/${a.key}")
+                    run(listOf(a.action))
+                }
                 is Action.GiveItem -> give(a)
+                is Action.TakeItem -> take(a)
                 is Action.Reputation -> plugin.persistenceManager.dataCache[player.uniqueId]?.addReputation(npc.id, a.amount)
                 is Action.SetFlag -> DialogueMemory.setFlag(player, a.flag, a.set)
                 is Action.Command -> {
@@ -330,6 +339,31 @@ internal class Npc3Talk(
                 is Action.Sound -> player.playSound(player.location, a.sound, SoundCategory.MASTER, a.volume, a.pitch)
             }
         }
+    }
+
+    /** How many of MagicItem [item] the player carries. */
+    private fun carried(item: String): Int =
+        player.inventory.contents.sumOf { s -> if (s != null && MagicItemBehaviorKeys.readMagicItemName(s) == item) s.amount else 0 }
+
+    /** Every take action in [actions] can be paid from what the player carries (takes of one item add up). */
+    private fun canPay(actions: List<Action>) = actions.map { if (it is Action.Once) it.action else it }.filterIsInstance<Action.TakeItem>()
+        .groupBy { it.item }.all { (item, takes) -> carried(item) >= takes.sumOf { it.amount } }
+
+    private fun take(a: Action.TakeItem) {
+        var remaining = a.amount
+        val removed = mutableListOf<ItemStack>()
+        val inv = player.inventory
+        for (slot in 0 until inv.size) {
+            if (remaining <= 0) break
+            val stack = inv.getItem(slot) ?: continue
+            if (MagicItemBehaviorKeys.readMagicItemName(stack) != a.item) continue
+            val n = minOf(stack.amount, remaining)
+            removed += stack.clone().apply { amount = n }
+            remaining -= n
+            if (stack.amount <= n) inv.setItem(slot, null) else inv.setItem(slot, stack.clone().apply { amount = stack.amount - n })
+        }
+        if (remaining > 0) plugin.logger.warning("Dialogue '${npc.id}': ${player.name} was $remaining short of ${a.item}")
+        if (removed.isNotEmpty()) plugin.inventoryTransactionLogger.log(player = player, removedItems = removed, addedItems = emptyList())
     }
 
     private fun give(a: Action.GiveItem) {

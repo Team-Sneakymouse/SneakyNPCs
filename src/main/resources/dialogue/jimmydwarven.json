@@ -73,6 +73,272 @@
       ]
     },
     {
+      "node": "dwarven_doll_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_doll_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_doll_done"
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-dynamite",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "dwarven_letter_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_letter_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_letter_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emptybook",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-craftingnote",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "dwarven_mold_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_mold_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_mold_done"
+        },
+        {
+          "type": "has",
+          "item": "item-voteyay",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-votenay",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "dwarven_swammie_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_swammie_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_swammie_done"
+        },
+        {
+          "type": "has",
+          "item": "item-swammiex",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "dwarven_courage_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_courage_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_courage_done"
+        },
+        {
+          "type": "has",
+          "item": "item-flask",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "dwarven_rival_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_rival_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_rival_done"
+        },
+        {
+          "type": "has",
+          "item": "item-egg",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-brick",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "dwarven_runes_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_runes_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_runes_done"
+        },
+        {
+          "type": "has",
+          "item": "item-mossystone",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "dwarven_insure_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_insure_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_insure_done"
+        },
+        {
+          "type": "has",
+          "item": "item-holyWrit",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-emptybook",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "dwarven_train_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_train_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_train_done"
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "dwarven_holy_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_holy_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_holy_done"
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "dwarven_hunt_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_hunt_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_hunt_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "dwarven_rocks_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_rocks_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dwarven_q_rocks_done"
+        },
+        {
+          "type": "has",
+          "item": "item-alestone",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-cherryrock",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-eggstone",
+          "amount": 5
+        }
+      ]
+    },
+    {
       "node": "greet",
       "also": [
         "dwx_op_doll",
@@ -296,7 +562,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -362,7 +629,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -690,7 +958,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -777,7 +1046,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -1154,7 +1424,8 @@
             },
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         }
@@ -1242,7 +1513,8 @@
             },
             {
               "type": "rep",
-              "amount": 2
+              "amount": 2,
+              "once": true
             }
           ]
         }
@@ -1338,7 +1610,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -1428,7 +1701,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -1448,7 +1722,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 3
+              "amount": 3,
+              "once": true
             }
           ]
         }
@@ -1553,9 +1828,29 @@
             {
               "type": "flag",
               "flag": "dwarven_q_doll_taken"
+            },
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-dynamite",
+              "amount": 5
             }
           ],
           "do": [
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-dynamite",
+              "amount": 5
+            },
             {
               "type": "flag",
               "flag": "dwarven_q_doll_done"
@@ -2137,7 +2432,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -2231,7 +2527,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -2496,7 +2793,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -2797,7 +3095,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -2921,6 +3220,16 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-emptybook",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
               "type": "flag",
               "flag": "dwarven_q_letter_done"
             },
@@ -2933,6 +3242,18 @@
               "type": "rep",
               "amount": 1
             }
+          ],
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-craftingnote",
+              "amount": 2
+            }
           ]
         },
         {
@@ -2944,7 +3265,13 @@
       "editor": {
         "x": 4510,
         "y": 790
-      }
+      },
+      "do": [
+        {
+          "type": "flag",
+          "flag": "dwarven_q_letter_taken"
+        }
+      ]
     },
     "dwx_holy": {
       "text": "Soap is clean. Holy water is clean. So clean water is holy! Ninety-nine bars times five. The lake bubbles, and boom: holy. It's science.",
@@ -3170,6 +3497,780 @@
         "x": 4880,
         "y": 290
       }
+    },
+    "dwarven_doll_tin": {
+      "text": "Oil and dynamite! Ten and five. More than five's a waste, but the doll's a special case. Hand 'em here.",
+      "options": [
+        {
+          "id": "dwarven_q_doll_tin_give",
+          "text": "Blow up the doll.",
+          "next": "dwx_op_doll",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-dynamite",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_doll_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "dwarven_letter_tin": {
+      "text": "A book and notes for the letter! Write it fancy. Me new boss loves a fancy lie.",
+      "options": [
+        {
+          "id": "dwarven_q_letter_tin_give",
+          "text": "Here, for the letter.",
+          "next": "dwx_letter_write",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-craftingnote",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_letter_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "dwarven_mold_tdone": {
+      "text": "Three yays, three nays. It's a tie! Mold stays. Probably. Science! Here, {name}.",
+      "options": [
+        {
+          "id": "dwarven_q_mold_tdone_paid",
+          "text": "Hail, mold.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-votenay",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-voteyay",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-votenay",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "dwarven_q_mold_done"
+            }
+          ]
+        }
+      ]
+    },
+    "dwarven_mold_tin": {
+      "text": "Ballots! Counted by hand, by a Jimmy, so it's science. Let's see them.",
+      "options": [
+        {
+          "id": "dwarven_q_mold_tin_give",
+          "text": "Votes are in.",
+          "next": "dwarven_mold_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-votenay",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_mold_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "dwarven_swammie_tdone": {
+      "text": "Mmm. I can hear colours! Time to dig to Moonbay. Don't tell Gerald. Take this, {name}.",
+      "options": [
+        {
+          "id": "dwarven_q_swammie_tdone_paid",
+          "text": "Dig deep.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-swammiex",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-swammiex",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "dwarven_q_swammie_done"
+            }
+          ]
+        }
+      ]
+    },
+    "dwarven_swammie_tin": {
+      "text": "Is that Swammie X? Keep it low, Jimmy. Ten's plenty. Three days of digging, here I come.",
+      "options": [
+        {
+          "id": "dwarven_q_swammie_tin_give",
+          "text": "Psst. Here.",
+          "next": "dwarven_swammie_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-swammiex",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_swammie_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "dwarven_courage_tdone": {
+      "text": "I FEEL it! Five coloured Jimmies! The zombies won't knock. They'll knock now. Here, {name}.",
+      "options": [
+        {
+          "id": "dwarven_q_courage_tdone_paid",
+          "text": "Go go.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-flask",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-flask",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "dwarven_q_courage_done"
+            }
+          ]
+        }
+      ]
+    },
+    "dwarven_courage_tin": {
+      "text": "Flasks and a radio! The tape's inside, right? Power Rangers will brew courage out of anything.",
+      "options": [
+        {
+          "id": "dwarven_q_courage_tin_give",
+          "text": "Brew courage.",
+          "next": "dwarven_courage_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-flask",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_courage_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "dwarven_rival_tdone": {
+      "text": "Nothing happened, {name}. Nobody got egged. The leaf-licker's door is just a bit sticky. Here, for nothing.",
+      "options": [
+        {
+          "id": "dwarven_q_rival_tdone_paid",
+          "text": "Hypothetically.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-brick",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-egg",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-brick",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "dwarven_q_rival_done"
+            }
+          ]
+        }
+      ]
+    },
+    "dwarven_rival_tin": {
+      "text": "Eggs and bricks. Ten each, no more questions. I'll have a, uh, hypothetical word with a fern guy.",
+      "options": [
+        {
+          "id": "dwarven_q_rival_tin_give",
+          "text": "Eggs and bricks.",
+          "next": "dwarven_rival_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-brick",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_rival_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "dwarven_runes_tdone": {
+      "text": "They spell 'DO NOT'. Again. The stones were no help, Jimmy. Here, for the effort.",
+      "options": [
+        {
+          "id": "dwarven_q_runes_tdone_paid",
+          "text": "Do not what?",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mossystone",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-mossystone",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "dwarven_q_runes_done"
+            }
+          ]
+        }
+      ]
+    },
+    "dwarven_runes_tin": {
+      "text": "Mossy stones! Not fish, but they've got runes on. Five. Never six. Good lad.",
+      "options": [
+        {
+          "id": "dwarven_q_runes_tin_give",
+          "text": "Runey stones.",
+          "next": "dwarven_runes_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mossystone",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_runes_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "dwarven_insure_tdone": {
+      "text": "I'm covered! Dragons, ghosts, Grove Jimmy. Man with the clipboard says so. Here, {name}, sleep easy.",
+      "options": [
+        {
+          "id": "dwarven_q_insure_tdone_paid",
+          "text": "Sleep tight.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-holyWrit",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-holyWrit",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-emptybook",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-goldbar",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "dwarven_q_insure_done"
+            }
+          ]
+        }
+      ]
+    },
+    "dwarven_insure_tin": {
+      "text": "Holy writs and a book! Sticky Insurance takes ten and a handshake. Probably. Hand 'em here.",
+      "options": [
+        {
+          "id": "dwarven_q_insure_tin_give",
+          "text": "Policy time.",
+          "next": "dwarven_insure_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-holyWrit",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_insure_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "dwarven_train_tdone": {
+      "text": "The dwarves cried. Then the dwarves dug. Best speech yet. Take this, {name}.",
+      "options": [
+        {
+          "id": "dwarven_q_train_tdone_paid",
+          "text": "Avenge on.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "dwarven_q_train_done"
+            }
+          ]
+        }
+      ]
+    },
+    "dwarven_train_tin": {
+      "text": "A radio? With a hero song on it? Heroes! Assembling! Avenging! Perfect for the speech.",
+      "options": [
+        {
+          "id": "dwarven_q_train_tin_give",
+          "text": "Press play.",
+          "next": "dwarven_train_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_train_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "dwarven_holy_tdone": {
+      "text": "It bubbled! Holy-ish! The squids are blessed and a bit squeaky. Here, {name}, science pays.",
+      "options": [
+        {
+          "id": "dwarven_q_holy_tdone_paid",
+          "text": "Bless the squids.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "dwarven_q_holy_done"
+            }
+          ]
+        }
+      ]
+    },
+    "dwarven_holy_tin": {
+      "text": "Soap! Ten bars, not ninety-nine, but the lake's a small lake. Tell it it's big.",
+      "options": [
+        {
+          "id": "dwarven_q_holy_tin_give",
+          "text": "Pour it in.",
+          "next": "dwarven_holy_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_holy_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "dwarven_hunt_tdone": {
+      "text": "BONK! Well, not yet. But the Kraken sniffed it. That's progress. Here, {name}, hunter's share.",
+      "options": [
+        {
+          "id": "dwarven_q_hunt_tdone_paid",
+          "text": "Happy hunting.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "dwarven_q_hunt_done"
+            }
+          ]
+        }
+      ]
+    },
+    "dwarven_hunt_tin": {
+      "text": "Honey, meat and grapes! Kraken bait! The leaf-licker's grapes? Don't answer that.",
+      "options": [
+        {
+          "id": "dwarven_q_hunt_tin_give",
+          "text": "Bait's ready.",
+          "next": "dwarven_hunt_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_hunt_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "dwarven_rocks_tdone": {
+      "text": "Shinies! Mostly bottle caps. Still counts. Here, {name}, take a cut.",
+      "options": [
+        {
+          "id": "dwarven_q_rocks_tdone_paid",
+          "text": "Crunch crunch.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-alestone",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-cherryrock",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-eggstone",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-alestone",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-cherryrock",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-eggstone",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "dwarven_q_rocks_done"
+            }
+          ]
+        }
+      ]
+    },
+    "dwarven_rocks_tin": {
+      "text": "Rocks! Alestone, cherry, egg. Kobolds eat 'em by the bucket. Five of each, no more. It's plenty.",
+      "options": [
+        {
+          "id": "dwarven_q_rocks_tin_give",
+          "text": "Kobold snacks.",
+          "next": "dwarven_rocks_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-alestone",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-cherryrock",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-eggstone",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "dwarven_q_rocks_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
     }
   }
 }

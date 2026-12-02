@@ -24,11 +24,12 @@ typing; long speech runs onto pages with "Click to continue". Esc goes back to t
 `/sneakynpcs talk <npc> [player]` opens a conversation directly; `/sneakynpcs talkreset [player] [npc]` forgets the
 current character's once-only answers and heard nodes (and, without an npc, their flags) for testing.
 
-## Who has a dialogue (2026-11-30)
+## Who has a dialogue (2026-12-02)
 
 - Carl the Kobold (small example).
 - All 11 Jimmys (102-138 nodes each, 16-21 once-only item rewards each, 12-15 random openers each and several alternate greeting lines), written from the Jimmy quest sheet. They gossip about each other, and five rivalry groups share `jfeud_*` flags for multi-step arcs across two NPCs, each with a double-cross: Brickton / Slums / Royal, Darkvale / Magic School, Dwarven / Grove, Moonbay / Southshire, Goat Town / Sticky. Every Jimmy sets `jimmy_met_<district>` the first time you talk; Goat Town Jimmy's Great Jimmy Census rewards sets of five met Jimmys ("more than five is a waste").
-- `python tools/dialogue-check.py src/main/resources/dialogue/*.json [--layout]` checks every file (links, answers, page fit, unreachable nodes, once ids across files, item ids against `tools/dialogue-editor/known-items.txt`) and can lay the trees out for the editor.
+- `python tools/dialogue-check.py src/main/resources/dialogue/*.json [--layout]` checks every file (links, answers, page fit, unreachable nodes, once ids across files, item ids against `tools/dialogue-editor/known-items.txt`, takes without has, repeatable +rep, quests that can't be turned in) and can lay the trees out for the editor.
+- The editor's playtest has a **Carrying** box (`item-goo x3, item-bowl`) for `has` checks; `take` removes from it. Actions have a **once** box.
 
 ## File format
 
@@ -67,19 +68,60 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 - **once** on an answer: once per character (keyed by its `id`, so never reuse an id or change a shipped one).
   **once** on a node: its `do` actions run only the first time a character hears it.
 - **if** conditions: `flag` / `noflag` (`flag`), `rep` (`min`, `max`, reputation with this NPC), `permission`,
-  `tag` (a `/chartag` key, `not: true` to invert), `chance` (`percent`).
-- **do** actions: `item` (`item`: MagicItem id, `amount`), `rep` (`amount`), `flag` / `unflag` (`flag`),
-  `command` (`command`, `%player%` and placeholders filled in, `console`: default true), `sound` (`sound`, `pitch`, `volume`).
+  `tag` (a `/chartag` key, `not: true` to invert), `chance` (`percent`), `has` (`item`: MagicItem id, `amount`:
+  the character carries at least that many).
+- **chance** is rolled once per character, NPC, spot (that entry or answer, and the condition's place in its list) and
+  day, then remembered, so closing and reopening the talk doesn't re-roll it. A new roll comes the next day.
+- **do** actions: `item` (`item`: MagicItem id, `amount`), `take` (`item`, `amount`: removes them; logged to CoreProtect
+  like gifts), `rep` (`amount`), `flag` / `unflag` (`flag`), `command` (`command`, `%player%` and placeholders filled
+  in, `console`: default true), `sound` (`sound`, `pitch`, `volume`).
+- **once** on an action (`{"type": "rep", "amount": 2, "once": true}`): that action runs only the first time this
+  character picks the answer (or hears the node); the answer itself stays. Keyed by the answer id and the action's
+  place in the list, so don't reorder a shipped answer's actions. Every positive `rep` is once-only, on the answer or
+  the action (the checker refuses repeatable +rep); penalties may repeat.
+- **Turn-ins**: an answer that takes items must check for them with `has` for at least the same amount (the checker
+  insists). When it's picked the plugin checks again; if the items are gone the node just reopens without the answer.
 - **voice**: blip sound, base pitch and random spread, volume, and a blip every `every` letters. **speed**: letters
   per tick (1 = 20 a second). Text pauses after `. ! ?` and `, ; :`.
 - **editor**: node positions for the editor; the plugin ignores them.
 
 The NPC's name, title and portrait come from `src/main/resources/npc3/screens.yml`, as on the hub.
 
+## Quests and turn-ins
+
+Jimmy quests set `<npc>_q_<quest>_taken` when accepted and `<npc>_q_<quest>_done` when handed in. Every quest asks for
+real items: when a character comes back **carrying** them, that Jimmy opens with a "Is that my...?" line (an entry
+gated on taken, not done and `has`), and handing them over leads to a once-only answer that takes the items, pays the
+reward and sets `_done`. Older payoffs (the Slums/Brickton/Royal check-ins, Goat Town's lawn and wine, Moonbay's snail
+and birthday, Southshire's casino, Sticky's cheese and love letter, Darkvale's tapes, Dwarven's doll) also need and
+take the items now. `python tools/dialogue-turnin.py <file> <spec.json>` adds turn-ins from a short spec (see its
+docstring); the specs used for the Jimmys are in `tools/turnin-specs/`. The checker errors on a `_taken` flag
+that nothing reads and on an answer that sets a quest `_done` without taking anything.
+
+## Which Citizens NPC opens which Jimmy (dev, 2026-12-02)
+
+No Citizens NPC opened a Jimmy's hub. Dev has 8 Citizens NPCs named Jimmy (ids 440-447, Sentinel guards, no command):
+440 stands in Brickton (5376, 58, 5038); 441, 443-447 stand together in Royal east of the townsquare (5156-5162,
+5001-5032); 442 is at 5188, 61, 5054, where Royal and Grove overlap. Bind them in game (Rob runs these):
+
+```
+/npc select 440
+/npc command add sneakynpcs opengui JimmyBrickton <p>
+/npc select 441
+/npc command add sneakynpcs opengui JimmyRoyal <p>
+/npc select 442
+/npc command add sneakynpcs opengui JimmyGrove <p>
+```
+
+443-447 are the rest of the Royal guard squad; leave them as guards (or move one to a district below and bind it).
+No Citizens NPC yet for: Darkvale, Dwarven, Goat Town, Magic School, Moonbay, Slums, Southshire, Sticky. The old
+district Jimmys listed in `knowledge/world/NPC_SKINS.md` (ids 23-73) are gone from dev since the world swap.
+
 ## Memory
 
 Kept on the player per character (`sneakynpcs:talk/<character uuid>`, see `talk/DialogueMemory.kt`): flags (shared by
-every NPC, so one NPC's talk can unlock another's), once-only answers picked and once-only nodes heard.
+every NPC, so one NPC's talk can unlock another's), once-only answers picked (and once-only actions, `do/...`),
+once-only nodes heard and today's chance rolls. Memory is per character on purpose: an alt can redo a Jimmy's quests.
 
 ## Chronicle
 

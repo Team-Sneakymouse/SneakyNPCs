@@ -3,6 +3,9 @@
 ## What it is
 Reimagined NPC menus that run beside the old `NPCGui` menus, which stay untouched until Rob swaps them. Each screen is a 6-row chest whose **title draws the whole window** as font glyphs: art, portrait and live text. **opengui3** is the current one and copies SneakyRoamin's `/roamin` technique: smooth 4x art drawn as two title glyphs (top 128 px, bottom 100 px) covering both the chest and the player inventory, with items sitting in drawn sockets. opengui2 (`screens2/`) is the earlier take; Rob called it "cheap" and it stays as it is.
 
+## Status (2026-12-02): Talk gaps fixed
+Quest turn-ins are real now: new `has` condition and `take` action (plugin, editor playtest "Carrying" box, checker), and all 123 Jimmy sheet quests ask for items and take them (a Jimmy opens with "is that my...?" when you carry them; `tools/dialogue-turnin.py` + `tools/turnin-specs/`). Positive rep is once-only everywhere (new per-action `"once": true`, so the answers stay). Chance conditions roll once per character, spot and day (`DialogueMemory.roll`). No Citizens NPC opened a Jimmy; `docs/dialogue.md` lists the bind commands for the 8 dev Citizens Jimmys (440 Brickton, 441 Royal, 442 Grove) and the 8 Jimmys with no NPC. Untested in game.
+
 ## Status (2026-11-30): Talk (dialogue trees) added
 Rob changed his mind on typewriter text and dialogue trees (2026-11-30): an NPC with `src/main/resources/dialogue/<id>.json` gets a **Talk** row first on its hub, opening a talk screen (typewriter speech with voice blips beside the portrait, 1/2/3 answer layouts, per-character once-only answers and flags, item/rep/command rewards). Trees are made in `tools/dialogue-editor/index.html` (graph + exact in-game preview + playtest). Only Carl has one so far. Everything is in `docs/dialogue.md`. Untested in game; check that the retitle typewriter doesn't flicker and that the cursor stays put.
 

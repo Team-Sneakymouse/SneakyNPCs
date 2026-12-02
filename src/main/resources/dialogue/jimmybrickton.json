@@ -94,6 +94,244 @@
       ]
     },
     {
+      "node": "brick_lunch_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_lunch_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "brick_q_lunch_done"
+        },
+        {
+          "type": "has",
+          "item": "item-boxedpizza",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-cola",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "brick_rats_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_rats_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "brick_q_rats_done"
+        },
+        {
+          "type": "has",
+          "item": "item-rat",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "brick_deed_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_deed_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "brick_q_deed_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bountystub",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "brick_fish_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_fish_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "brick_q_fish_done"
+        },
+        {
+          "type": "has",
+          "item": "item-sushiset",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "brick_mix_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_mix_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "brick_q_mix_done"
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "brick_owe_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_owe_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "brick_q_owe_done"
+        },
+        {
+          "type": "has",
+          "item": "item-brick",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "brick_air_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_air_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "brick_q_air_done"
+        },
+        {
+          "type": "has",
+          "item": "item-friedcutletset",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-sprinkles",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-emergencyflare",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "brick_dad_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_dad_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "brick_q_dad_done"
+        },
+        {
+          "type": "has",
+          "item": "item-spraycanred",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-molotov",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "brick_eat_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_eat_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "brick_q_eat_done"
+        },
+        {
+          "type": "has",
+          "item": "item-burgerbrickton",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-burgersouthshire",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-goatmilk",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "brick_oil_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_oil_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "brick_q_oil_done"
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-tincan",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "brick_shiny_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "brick_q_shiny_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "brick_q_shiny_done"
+        },
+        {
+          "type": "has",
+          "item": "item-goldbar",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-brick",
+          "amount": 4
+        }
+      ]
+    },
+    {
       "node": "x_check",
       "if": [
         {
@@ -177,7 +415,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -388,7 +627,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 3
+              "amount": 3,
+              "once": true
             }
           ]
         }
@@ -659,7 +899,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -1072,7 +1313,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -1394,7 +1636,8 @@
             },
             {
               "type": "rep",
-              "amount": 5
+              "amount": 5,
+              "once": true
             }
           ]
         }
@@ -1656,6 +1899,16 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-boxedpizza",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-cola",
+              "amount": 1
+            },
+            {
               "type": "item",
               "item": "item-holyWrit",
               "amount": 10
@@ -1669,7 +1922,19 @@
               "flag": "brick_q_lunch_done"
             }
           ],
-          "id": "brickx_q_lunch_done_enjoy_jimmy"
+          "id": "brickx_q_lunch_done_enjoy_jimmy",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-boxedpizza",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 1
+            }
+          ]
         },
         {
           "text": "I ate a slice.",
@@ -1691,6 +1956,16 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-boxedpizza",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-cola",
+              "amount": 1
+            },
+            {
               "type": "item",
               "item": "item-holyWrit",
               "amount": 9
@@ -1700,7 +1975,19 @@
               "flag": "brick_q_lunch_done"
             }
           ],
-          "id": "brickx_q_lunch_slice_fair"
+          "id": "brickx_q_lunch_slice_fair",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-boxedpizza",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 1
+            }
+          ]
         }
       ],
       "editor": {
@@ -1853,6 +2140,11 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-rat",
+              "amount": 5
+            },
+            {
               "type": "item",
               "item": "item-craftingnote",
               "amount": 3
@@ -1866,18 +2158,37 @@
               "flag": "brick_q_rats_done"
             }
           ],
-          "id": "brickx_q_rats_done_victory"
+          "id": "brickx_q_rats_done_victory",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-rat",
+              "amount": 5
+            }
+          ]
         },
         {
           "text": "Ambush. Run.",
           "next": "greet",
           "do": [
             {
+              "type": "take",
+              "item": "item-rat",
+              "amount": 5
+            },
+            {
               "type": "flag",
               "flag": "brick_q_rats_done"
             }
           ],
-          "id": "brickx_q_rats_done_ambush_run"
+          "id": "brickx_q_rats_done_ambush_run",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-rat",
+              "amount": 5
+            }
+          ]
         }
       ],
       "editor": {
@@ -1993,13 +2304,18 @@
       }
     },
     "q_deed_done": {
-      "text": "My DEED! Brickton deed, my name, my house! ...Actually this says Jimmy. Close enough. Everything says Jimmy.",
+      "text": "My DEED! ...It's a bounty stub. But it says Jimmy. Close enough. Everything says Jimmy.",
       "options": [
         {
           "text": "Welcome home.",
           "next": "greet",
           "once": true,
           "do": [
+            {
+              "type": "take",
+              "item": "item-bountystub",
+              "amount": 1
+            },
             {
               "type": "item",
               "item": "item-craftingnote",
@@ -2014,7 +2330,14 @@
               "flag": "brick_q_deed_done"
             }
           ],
-          "id": "brickx_q_deed_done_welcome_home"
+          "id": "brickx_q_deed_done_welcome_home",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bountystub",
+              "amount": 1
+            }
+          ]
         }
       ],
       "editor": {
@@ -2163,13 +2486,18 @@
       }
     },
     "q_fish_done": {
-      "text": "Silverfin, cobble, pearlscale, bandit. All four. Smells like Brickton Harbor in here. Beautiful. You're a real Jimmy.",
+      "text": "Silverfin, cobble, pearlscale, bandit. All four. Already sushi? Ya cheated. Still smells like Brickton Harbor. You're a real Jimmy.",
       "options": [
         {
           "text": "Told ya.",
           "next": "greet",
           "once": true,
           "do": [
+            {
+              "type": "take",
+              "item": "item-sushiset",
+              "amount": 4
+            },
             {
               "type": "item",
               "item": "item-skillshard",
@@ -2184,7 +2512,14 @@
               "flag": "brick_q_fish_done"
             }
           ],
-          "id": "brickx_q_fish_done_told_ya"
+          "id": "brickx_q_fish_done_told_ya",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sushiset",
+              "amount": 4
+            }
+          ]
         }
       ],
       "editor": {
@@ -2487,6 +2822,11 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 3
+            },
+            {
               "type": "item",
               "item": "item-gamblingvoucher",
               "amount": 1
@@ -2500,7 +2840,14 @@
               "flag": "brick_q_mix_done"
             }
           ],
-          "id": "brickx_q_midone_walk_proud_jimmy"
+          "id": "brickx_q_midone_walk_proud_jimmy",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 3
+            }
+          ]
         }
       ],
       "editor": {
@@ -2624,6 +2971,11 @@
           "once": true,
           "do": [
             {
+              "type": "take",
+              "item": "item-brick",
+              "amount": 10
+            },
+            {
               "type": "item",
               "item": "item-EXP",
               "amount": 1
@@ -2637,7 +2989,14 @@
               "flag": "brick_q_owe_done"
             }
           ],
-          "id": "brickx_q_owe_done_phew"
+          "id": "brickx_q_owe_done_phew",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-brick",
+              "amount": 10
+            }
+          ]
         }
       ],
       "editor": {
@@ -2713,7 +3072,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ],
           "id": "brickx_q_dad_love_chin_up_jimmy"
@@ -2843,6 +3203,16 @@
             {
               "type": "noflag",
               "flag": "brick_q_lunch_done"
+            },
+            {
+              "type": "has",
+              "item": "item-boxedpizza",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 1
             }
           ],
           "id": "brickx_check_got_your_lunch"
@@ -2858,6 +3228,11 @@
             {
               "type": "noflag",
               "flag": "brick_q_fish_done"
+            },
+            {
+              "type": "has",
+              "item": "item-sushiset",
+              "amount": 4
             }
           ],
           "id": "brickx_check_got_your_fish"
@@ -2887,6 +3262,11 @@
             {
               "type": "noflag",
               "flag": "brick_q_rats_done"
+            },
+            {
+              "type": "has",
+              "item": "item-rat",
+              "amount": 5
             }
           ],
           "id": "brickx_check2_rats_are_handled"
@@ -2902,6 +3282,11 @@
             {
               "type": "noflag",
               "flag": "brick_q_deed_done"
+            },
+            {
+              "type": "has",
+              "item": "item-bountystub",
+              "amount": 1
             }
           ],
           "id": "brickx_check2_found_your_deed"
@@ -2931,6 +3316,11 @@
             {
               "type": "noflag",
               "flag": "brick_q_mix_done"
+            },
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 3
             }
           ],
           "id": "brickx_check3_your_tapes"
@@ -2946,6 +3336,11 @@
             {
               "type": "noflag",
               "flag": "brick_q_owe_done"
+            },
+            {
+              "type": "has",
+              "item": "item-brick",
+              "amount": 10
             }
           ],
           "id": "brickx_check3_your_brick_debt"
@@ -3161,7 +3556,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ],
           "id": "brickx_op_royal3_ruthless"
@@ -3386,6 +3782,548 @@
         "x": 12990,
         "y": 40
       }
+    },
+    "brick_lunch_tin": {
+      "text": "Is that a boxed pizza? And a cola? Don't tease me, pal.",
+      "options": [
+        {
+          "id": "brick_q_lunch_tin_give",
+          "text": "Lunch is served.",
+          "next": "q_lunch_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-boxedpizza",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "brick_q_lunch_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "brick_rats_tin": {
+      "text": "Rats! In my hands! Five of 'em. I ran outta fives, remember?",
+      "options": [
+        {
+          "id": "brick_q_rats_tin_give",
+          "text": "Caught rats, as ordered.",
+          "next": "q_rats_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-rat",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "brick_q_rats_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "brick_deed_tin": {
+      "text": "Is that paper? Official lookin' paper? Gimme!",
+      "options": [
+        {
+          "id": "brick_q_deed_tin_give",
+          "text": "Is this your deed?",
+          "next": "q_deed_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bountystub",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "brick_q_deed_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "brick_fish_tin": {
+      "text": "Fish! Four kinds! Well, four somethin's. Lemme see.",
+      "options": [
+        {
+          "id": "brick_q_fish_tin_give",
+          "text": "One of each, Jimmy.",
+          "next": "q_fish_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sushiset",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "brick_q_fish_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "brick_mix_tin": {
+      "text": "Radios? Three of 'em? Is that my mixtape?",
+      "options": [
+        {
+          "id": "brick_q_mix_tin_give",
+          "text": "Your tunes, Jimmy.",
+          "next": "q_mix_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "brick_q_mix_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "brick_owe_tin": {
+      "text": "Bricks! Is that the debt money? I can't look, I'm lookin'.",
+      "options": [
+        {
+          "id": "brick_q_owe_tin_give",
+          "text": "Brick debt, paid.",
+          "next": "q_owe_done",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-brick",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "brick_q_owe_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "brick_air_tdone": {
+      "text": "Sprinkles on the cutlets! Flare in the sky! I'm outta here. Back before lunch, probably. Take this.",
+      "options": [
+        {
+          "id": "brick_q_air_tdone_paid",
+          "text": "Safe flight, Jimmy.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-friedcutletset",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-sprinkles",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-emergencyflare",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-friedcutletset",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-sprinkles",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-emergencyflare",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_air_done"
+            }
+          ]
+        }
+      ]
+    },
+    "brick_air_tin": {
+      "text": "Cutlets, sprinkles AND a flare? The airship's practically here.",
+      "options": [
+        {
+          "id": "brick_q_air_tin_give",
+          "text": "Snacks and flare.",
+          "next": "brick_air_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-friedcutletset",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-sprinkles",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-emergencyflare",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "brick_q_air_tin_later",
+          "text": "Not all of it yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "brick_dad_tdone": {
+      "text": "Dad hung 'em. The God of Bricks is thrilled, and he almost hugged me. Almost. Here.",
+      "options": [
+        {
+          "id": "brick_q_dad_tdone_paid",
+          "text": "Proud of ya.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-spraycanred",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-molotov",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-spraycanred",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-molotov",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_dad_done"
+            }
+          ]
+        }
+      ]
+    },
+    "brick_dad_tin": {
+      "text": "Paint and a molotov? Is that what ya call fire paintings?",
+      "options": [
+        {
+          "id": "brick_q_dad_tin_give",
+          "text": "Fire art supplies.",
+          "next": "brick_dad_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-spraycanred",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-molotov",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "brick_q_dad_tin_later",
+          "text": "Still shoppin'.",
+          "next": "greet"
+        }
+      ]
+    },
+    "brick_eat_tdone": {
+      "text": "Five down, no waste. Southshire burger tasted like defeat. I'm champ. Here.",
+      "options": [
+        {
+          "id": "brick_q_eat_tdone_paid",
+          "text": "Go win, champ.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-burgerbrickton",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-burgersouthshire",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-burgerbrickton",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-burgersouthshire",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-goatmilk",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_eat_done"
+            }
+          ]
+        }
+      ]
+    },
+    "brick_eat_tin": {
+      "text": "Burgers! Five Brickton ones and a rival! And milk. Ya know me.",
+      "options": [
+        {
+          "id": "brick_q_eat_tin_give",
+          "text": "Burgers and milk.",
+          "next": "brick_eat_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-burgerbrickton",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-burgersouthshire",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "brick_q_eat_tin_later",
+          "text": "Need more burgers.",
+          "next": "greet"
+        }
+      ]
+    },
+    "brick_oil_tdone": {
+      "text": "Automobiles purrin' like cats. Cats don't purr like that, but still. Here's your cut.",
+      "options": [
+        {
+          "id": "brick_q_oil_tdone_paid",
+          "text": "Free oil changes.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-tincan",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_oil_done"
+            }
+          ]
+        }
+      ]
+    },
+    "brick_oil_tin": {
+      "text": "Oil AND tin cans! Not ninety-nine, but I'll round up.",
+      "options": [
+        {
+          "id": "brick_q_oil_tin_give",
+          "text": "Oil and cans.",
+          "next": "brick_oil_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "brick_q_oil_tin_later",
+          "text": "Still collectin'.",
+          "next": "greet"
+        }
+      ]
+    },
+    "brick_shiny_tdone": {
+      "text": "Shiny as a fish. Fins are optional. Ya got my respect, which is worth five. Take this.",
+      "options": [
+        {
+          "id": "brick_q_shiny_tdone_paid",
+          "text": "Respect noted.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldbar",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-brick",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-goldbar",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-brick",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "brick_q_shiny_done"
+            }
+          ]
+        }
+      ]
+    },
+    "brick_shiny_tin": {
+      "text": "Gold bars and bricks? Shinies and brickjaws? Close enough.",
+      "options": [
+        {
+          "id": "brick_q_shiny_tin_give",
+          "text": "Shinies, Jimmy.",
+          "next": "brick_shiny_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldbar",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-brick",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "brick_q_shiny_tin_later",
+          "text": "Not shiny enough.",
+          "next": "greet"
+        }
+      ]
     }
   }
 }

@@ -121,6 +121,236 @@
         {
           "type": "noflag",
           "flag": "southshire_q_casino_done"
+        },
+        {
+          "type": "has",
+          "item": "item-deckofcards",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-dwarvenale",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "southshire_ice_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "southshire_q_ice_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_ice_done"
+        },
+        {
+          "type": "has",
+          "item": "item-icePetal",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-emptybook",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "southshire_teeth_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "southshire_q_teeth_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_teeth_done"
+        },
+        {
+          "type": "has",
+          "item": "item-spellThread",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "southshire_hole_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "southshire_q_hole_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_hole_done"
+        },
+        {
+          "type": "has",
+          "item": "item-worms",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "southshire_mana_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "southshire_q_mana_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_mana_done"
+        },
+        {
+          "type": "has",
+          "item": "item-smallManaPotion",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "southshire_bomb_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "southshire_q_bomb_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_bomb_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pool",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-ducttape",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "southshire_room_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "southshire_q_room_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_room_done"
+        },
+        {
+          "type": "has",
+          "item": "item-southshirechair",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-southshirebedsidetable",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-southshirewoodenlamp",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "southshire_joy_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "southshire_q_joy_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_joy_done"
+        },
+        {
+          "type": "has",
+          "item": "item-jukebox",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "southshire_workout_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "southshire_q_workout_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_workout_done"
+        },
+        {
+          "type": "has",
+          "item": "item-radio",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-cola",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "southshire_road_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "southshire_q_road_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_road_done"
+        },
+        {
+          "type": "has",
+          "item": "item-spraycanred",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-spraycanblue",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "southshire_blanks_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "southshire_q_blanks_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "southshire_q_blanks_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emptybook",
+          "amount": 5
         }
       ]
     },
@@ -1834,7 +2064,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -1911,7 +2142,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -2647,7 +2879,7 @@
       }
     },
     "sx_casinoback": {
-      "text": "Casino update! I opened. A sheep ate the cards. The ale's fine, though. I'm calling it a bar now.",
+      "text": "Cards and ale! Perfect. Casino update! I opened. A sheep ate the cards. The ale's fine, though. I'm calling it a bar now.",
       "options": [
         {
           "id": "southx_casinoback_1",
@@ -2655,12 +2887,35 @@
           "next": "s_greet",
           "do": [
             {
+              "type": "take",
+              "item": "item-deckofcards",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-dwarvenale",
+              "amount": 5
+            },
+            {
               "type": "flag",
               "flag": "southshire_q_casino_done"
             },
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
+            }
+          ],
+          "if": [
+            {
+              "type": "has",
+              "item": "item-deckofcards",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 5
             }
           ]
         },
@@ -2670,8 +2925,30 @@
           "next": "s_greet",
           "do": [
             {
+              "type": "take",
+              "item": "item-deckofcards",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-dwarvenale",
+              "amount": 5
+            },
+            {
               "type": "flag",
               "flag": "southshire_q_casino_done"
+            }
+          ],
+          "if": [
+            {
+              "type": "has",
+              "item": "item-deckofcards",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 5
             }
           ]
         }
@@ -2964,7 +3241,8 @@
             },
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -2984,6 +3262,726 @@
         "x": 40,
         "y": 1790
       }
+    },
+    "southshire_ice_tdone": {
+      "text": "Ahh. Cool and calm. I'll press a petal in the book. Never sweat. That's the whole Aspect.",
+      "options": [
+        {
+          "id": "southshire_q_ice_tdone_paid",
+          "text": "Stay chill.",
+          "next": "s_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icePetal",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-icePetal",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-emptybook",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "southshire_q_ice_done"
+            }
+          ]
+        }
+      ]
+    },
+    "southshire_ice_tin": {
+      "text": "Ice petals and a book! No scroll, but a cold petal is a cold petal. I read pictures anyway.",
+      "options": [
+        {
+          "id": "southshire_q_ice_tin_give",
+          "text": "Chilly stuff.",
+          "next": "southshire_ice_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icePetal",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "southshire_q_ice_tin_later",
+          "text": "Not yet.",
+          "next": "s_greet"
+        }
+      ]
+    },
+    "southshire_teeth_tdone": {
+      "text": "Necklace time! Click, clack, hum. Metal, Jimmy. Pure metal.",
+      "options": [
+        {
+          "id": "southshire_q_teeth_tdone_paid",
+          "text": "Rock on.",
+          "next": "s_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-spellThread",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-spellThread",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "southshire_q_teeth_done"
+            }
+          ]
+        }
+      ]
+    },
+    "southshire_teeth_tin": {
+      "text": "Thread and bones! Not fifty thread, but ten strings up a shark's worth. Maybe a Jimmy's worth.",
+      "options": [
+        {
+          "id": "southshire_q_teeth_tin_give",
+          "text": "Teeth kit.",
+          "next": "southshire_teeth_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-spellThread",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "southshire_q_teeth_tin_later",
+          "text": "Not yet.",
+          "next": "s_greet"
+        }
+      ]
+    },
+    "southshire_hole_tdone": {
+      "text": "Wriggle, wriggle, gone! Black hole's full and happy. Don't tell the Paladins.",
+      "options": [
+        {
+          "id": "southshire_q_hole_tdone_paid",
+          "text": "My lips are sealed.",
+          "next": "s_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-worms",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "southshire_q_hole_done"
+            }
+          ]
+        }
+      ]
+    },
+    "southshire_hole_tin": {
+      "text": "Worms! Ten jars! Well, ten worms. A jar's a lot to ask of a worm. Black hole'll be thrilled.",
+      "options": [
+        {
+          "id": "southshire_q_hole_tin_give",
+          "text": "Worm delivery.",
+          "next": "southshire_hole_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "southshire_q_hole_tin_later",
+          "text": "Not yet.",
+          "next": "s_greet"
+        }
+      ]
+    },
+    "southshire_mana_tdone": {
+      "text": "Bottoms up! I hear green! It's Wednesday, so a goat's coming. Cheers, {name}.",
+      "options": [
+        {
+          "id": "southshire_q_mana_tdone_paid",
+          "text": "Cheers!",
+          "next": "s_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-smallManaPotion",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-smallManaPotion",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "southshire_q_mana_done"
+            }
+          ]
+        }
+      ]
+    },
+    "southshire_mana_tin": {
+      "text": "Mana potions! Ten of them! We'll glow, hear colours, and nobody brings Moonbay Jimmy.",
+      "options": [
+        {
+          "id": "southshire_q_mana_tin_give",
+          "text": "Glow juice.",
+          "next": "southshire_mana_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-smallManaPotion",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "southshire_q_mana_tin_later",
+          "text": "Not yet.",
+          "next": "s_greet"
+        }
+      ]
+    },
+    "southshire_bomb_tdone": {
+      "text": "Slap, slap! Hole's gone. Nobody sees it. Except the sheep. The sheep sees everything.",
+      "options": [
+        {
+          "id": "southshire_q_bomb_tdone_paid",
+          "text": "Nice patch.",
+          "next": "s_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pool",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pool",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-ducttape",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "southshire_q_bomb_done"
+            }
+          ]
+        }
+      ]
+    },
+    "southshire_bomb_tin": {
+      "text": "Two pools and duct tape! Not paintings, but flat, wet, and hole-covering. Good enough for a wizard.",
+      "options": [
+        {
+          "id": "southshire_q_bomb_tin_give",
+          "text": "Hole cover.",
+          "next": "southshire_bomb_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pool",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "southshire_q_bomb_tin_later",
+          "text": "Not yet.",
+          "next": "s_greet"
+        }
+      ]
+    },
+    "southshire_room_tdone": {
+      "text": "It's a real room! First week's free. Second week, free. I'm still bad at renting.",
+      "options": [
+        {
+          "id": "southshire_q_room_tdone_paid",
+          "text": "Good tenant.",
+          "next": "s_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-southshirechair",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-southshirebedsidetable",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-southshirewoodenlamp",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-southshirechair",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-southshirebedsidetable",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-southshirewoodenlamp",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "southshire_q_room_done"
+            }
+          ]
+        }
+      ]
+    },
+    "southshire_room_tin": {
+      "text": "A chair, a bedside table, a lamp! Blue and comfy! Room's rentable. Smells a bit like sheep already.",
+      "options": [
+        {
+          "id": "southshire_q_room_tin_give",
+          "text": "Furnish it.",
+          "next": "southshire_room_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-southshirechair",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-southshirebedsidetable",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-southshirewoodenlamp",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "southshire_q_room_tin_later",
+          "text": "Not yet.",
+          "next": "s_greet"
+        }
+      ]
+    },
+    "southshire_joy_tdone": {
+      "text": "Don't Stop Believing, blasting! The trunk's reserved for you. Bring a pillow.",
+      "options": [
+        {
+          "id": "southshire_q_joy_tdone_paid",
+          "text": "Road trip!",
+          "next": "s_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-jukebox",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-jukebox",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "southshire_q_joy_done"
+            }
+          ]
+        }
+      ]
+    },
+    "southshire_joy_tin": {
+      "text": "A jukebox and a radio! No tapes, but loud is loud. Four songs, one speaker, max volume!",
+      "options": [
+        {
+          "id": "southshire_q_joy_tin_give",
+          "text": "Cue the music.",
+          "next": "southshire_joy_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-jukebox",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "southshire_q_joy_tin_later",
+          "text": "Not yet.",
+          "next": "s_greet"
+        }
+      ]
+    },
+    "southshire_workout_tdone": {
+      "text": "Pump it up! I'm going to walk. Fast. I'll sit down first. Coach, you're the best.",
+      "options": [
+        {
+          "id": "southshire_q_workout_tdone_paid",
+          "text": "Go, Jimmy.",
+          "next": "s_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-radio",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-cola",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "southshire_q_workout_done"
+            }
+          ]
+        }
+      ]
+    },
+    "southshire_workout_tin": {
+      "text": "A radio and cola! Eye of the Tiger, hopefully. Or the radio's own tune. I'll jog. Eventually.",
+      "options": [
+        {
+          "id": "southshire_q_workout_tin_give",
+          "text": "Workout gear.",
+          "next": "southshire_workout_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-radio",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "southshire_q_workout_tin_later",
+          "text": "Not yet.",
+          "next": "s_greet"
+        }
+      ]
+    },
+    "southshire_road_tdone": {
+      "text": "Psssht! Beautiful. Totally not a road block. If anyone asks, you were looking at sheep.",
+      "options": [
+        {
+          "id": "southshire_q_road_tdone_paid",
+          "text": "What road?",
+          "next": "s_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-spraycanred",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-spraycanblue",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-spraycanred",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-spraycanblue",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "southshire_q_road_done"
+            }
+          ]
+        }
+      ]
+    },
+    "southshire_road_tin": {
+      "text": "Spray cans! Red and blue! Big art, right across the road. Nobody pass. It's art. Forget you saw me.",
+      "options": [
+        {
+          "id": "southshire_q_road_tin_give",
+          "text": "Art supplies.",
+          "next": "southshire_road_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-spraycanred",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-spraycanblue",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "southshire_q_road_tin_later",
+          "text": "Not yet.",
+          "next": "s_greet"
+        }
+      ]
+    },
+    "southshire_blanks_tdone": {
+      "text": "Copying! Hum hum hum. Mostly Runaway again. Don't tell the Paladins. First copy's yours.",
+      "options": [
+        {
+          "id": "southshire_q_blanks_tdone_paid",
+          "text": "Our secret.",
+          "next": "s_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-emptybook",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "southshire_q_blanks_done"
+            }
+          ]
+        }
+      ]
+    },
+    "southshire_blanks_tin": {
+      "text": "Five blank books! Not tapes, but a book can hold a tape, if you hum at it. Where's my copier?",
+      "options": [
+        {
+          "id": "southshire_q_blanks_tin_give",
+          "text": "Blank books.",
+          "next": "southshire_blanks_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "southshire_q_blanks_tin_later",
+          "text": "Not yet.",
+          "next": "s_greet"
+        }
+      ]
     }
   }
 }

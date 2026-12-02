@@ -117,6 +117,7 @@ summary { cursor: pointer; color: var(--muted); }
     </div>
     <div class="row"><label>Player name</label><input type="text" id="pvName" value="Rawb" style="width:110px"><label style="min-width:0">Rep</label><input type="number" id="pvRep" value="0" style="width:60px"></div>
     <div class="row"><label><input type="checkbox" id="pvTags" checked> tags &amp; permissions pass</label> <label><input type="checkbox" id="pvSound" checked> blips</label></div>
+    <div class="row"><label title="What the playtest character carries, for 'carries item' checks and 'take item' actions: item-id x amount, comma separated">Carrying</label><input type="text" id="pvBag" placeholder="item-goo x3, item-bowl" style="flex:1"></div>
     <div id="pvLog" class="hint"></div>
     <details><summary>How the preview matches the game</summary>
       <p class="hint">It uses the real talk screen art, portraits and font widths that <span class="kbd">tools/npc3_art.py</span> writes to <span class="kbd">npc3-assets.js</span>, and wraps text, pages, pauses and picks answers the same way the plugin does (20 ticks a second; a blip every few letters; pauses after <span class="kbd">. ! ?</span> and <span class="kbd">, ; :</span>). Blips are synthesised stand-ins for the Minecraft sound. Click the preview to skip, continue or pick an answer.</p>
@@ -153,8 +154,8 @@ const history = [];
 let view = { x: 40, y: 40, z: 0.8 };
 
 const SOUNDS = ["bit", "pling", "banjo", "harp", "bell", "chime", "flute", "guitar", "xylophone", "iron_xylophone", "cow_bell", "didgeridoo", "bass", "basedrum", "snare", "hat"];
-const COND_TYPES = { flag: "has flag", noflag: "doesn't have flag", rep: "reputation", permission: "permission", tag: "character tag", chance: "chance" };
-const ACT_TYPES = { item: "give item", rep: "reputation +/-", flag: "set flag", unflag: "clear flag", command: "run command", sound: "play sound" };
+const COND_TYPES = { flag: "has flag", noflag: "doesn't have flag", rep: "reputation", permission: "permission", tag: "character tag", chance: "chance", has: "carries item" };
+const ACT_TYPES = { item: "give item", take: "take item", rep: "reputation +/-", flag: "set flag", unflag: "clear flag", command: "run command", sound: "play sound" };
 const END = "", HUB = "@hub";
 
 function blank(npc) {
@@ -471,6 +472,7 @@ function listEditor(title, list, types, setList, rowFields) {
     const row = h("div", { class: "row" },
       h("select", { onchange: e => edit(() => { list[i] = { type: e.target.value }; }) }, Object.entries(types).map(([k, v]) => h("option", { value: k, selected: item.type === k }, v))),
       rowFields(item),
+      rowFields === actFields && h("span", { title: "Only the first time this character picks the answer (or hears the node)" }, chk(item.once, v => edit(() => { if (v) item.once = true; else delete item.once; }), "once")),
       h("button", { class: "small danger", title: "Remove", onclick: () => edit(() => list.splice(i, 1)) }, "✕"));
     box.append(row);
   });
@@ -483,13 +485,14 @@ function condFields(c) {
     case "rep": return h("span", {}, num(c.min, T(v => c.min = v), { placeholder: "min" }), " – ", num(c.max, T(v => c.max = v), { placeholder: "max" }));
     case "permission": return txt(c.permission, T(v => c.permission = v), { placeholder: "permission.node", style: "width:150px" });
     case "tag": return h("span", {}, txt(c.tag, T(v => c.tag = v), { placeholder: "chartag key", style: "width:110px" }), " ", chk(c.not, v => edit(() => c.not = v), "not"));
-    case "chance": return h("span", {}, num(c.percent, T(v => c.percent = v), { placeholder: "50" }), " %");
+    case "chance": return h("span", {}, num(c.percent, T(v => c.percent = v), { placeholder: "50" }), " % (rolled once a day)");
+    case "has": return h("span", {}, txt(c.item, T(v => c.item = v), { placeholder: "MagicItem id", style: "width:140px" }), " × ", num(c.amount ?? 1, T(v => c.amount = v), { style: "width:50px" }));
   }
   return "";
 }
 function actFields(a) {
   switch (a.type) {
-    case "item": return h("span", {}, txt(a.item, T(v => a.item = v), { placeholder: "MagicItem id", style: "width:140px" }), " × ", num(a.amount ?? 1, T(v => a.amount = v), { style: "width:50px" }));
+    case "item": case "take": return h("span", {}, txt(a.item, T(v => a.item = v), { placeholder: "MagicItem id", style: "width:140px" }), " × ", num(a.amount ?? 1, T(v => a.amount = v), { style: "width:50px" }));
     case "rep": return num(a.amount, T(v => a.amount = v), { placeholder: "+5" });
     case "flag": case "unflag": return txt(a.flag, T(v => a.flag = v), { placeholder: "flag name", style: "width:130px" });
     case "command": return h("span", {}, txt(a.command, T(v => a.command = v), { placeholder: "give %player% …", style: "width:170px" }), " ", chk(a.console !== false, v => edit(() => a.console = v), "console"));
@@ -624,7 +627,9 @@ function problems() {
       if (o.once) { if (onceIds.has(o.id)) out.push(["warn", `Once-only answer id “${o.id}” is used twice; they share one memory.`]); onceIds.set(o.id, id); }
       if (!o.text) out.push(["warn", `An answer in “${id}” has no text.`]);
       for (const a of o.do || []) if (a.type === "item" && !a.item) out.push(["warn", `An answer in “${id}” gives an item with no id.`]);
-      if (hasGift(o.do) && !o.once) out.push(["info", `“${o.text || o.id}” in “${id}” gives something every time it's picked (not once-only).`]);
+      for (const a of o.do || []) if (a.type === "take" && !(o.if || []).some(c => c.type === "has" && c.item === a.item && (c.amount ?? 1) >= (a.amount ?? 1))) out.push(["warn", `“${o.text || o.id}” in “${id}” takes ${a.item} without a “carries item” check for it.`]);
+      for (const a of o.do || []) if (a.type === "rep" && (a.amount || 0) > 0 && !o.once && !a.once) out.push(["warn", `“${o.text || o.id}” in “${id}” gives +rep every time (tick “once” on the rep).`]);
+      if (hasGift((o.do || []).filter(a => !a.once)) && !o.once) out.push(["info", `“${o.text || o.id}” in “${id}” gives something every time it's picked (not once-only).`]);
     }
   }
   return out;
@@ -749,42 +754,56 @@ function drawScreen() {
 }
 
 // ------------------------------------------------------------------ preview behaviour (Npc3Talk, ported)
-let memory = { flags: new Set(), once: new Set(), heard: new Set() };
+let memory = { flags: new Set(), once: new Set(), heard: new Set(), rolls: new Map() };
+function bag() {
+  const m = new Map();
+  for (const part of ($("#pvBag").value || "").split(",")) {
+    const t = part.trim().match(/^(\S+)(?:\s*[x×*]\s*(\d+))?$/);
+    if (t) m.set(t[1], (m.get(t[1]) || 0) + (+t[2] || 1));
+  }
+  return m;
+}
+function setBag(m) { $("#pvBag").value = [...m].filter(([, n]) => n > 0).map(([k, n]) => n === 1 ? k : `${k} x${n}`).join(", "); }
 let testing = false, timer = 0;
-function passes(conds) {
-  return (conds || []).every(c => {
+function passes(conds, spot = "") {
+  return (conds || []).every((c, i) => {
     switch (c.type) {
       case "flag": return memory.flags.has((c.flag || "").toLowerCase());
       case "noflag": return !memory.flags.has((c.flag || "").toLowerCase());
       case "rep": { const r = +$("#pvRep").value || 0; return (c.min == null || r >= c.min) && (c.max == null || r <= c.max); }
       case "permission": return $("#pvTags").checked;
       case "tag": return $("#pvTags").checked !== !!c.not;
-      case "chance": return Math.random() * 100 < (c.percent ?? 50);
+      case "chance": { const k = `${spot}#${i}`; if (!memory.rolls.has(k)) memory.rolls.set(k, Math.random() * 100 < (c.percent ?? 50)); return memory.rolls.get(k); }
+      case "has": return (bag().get(c.item) || 0) >= (c.amount ?? 1);
     }
     return true;
   });
 }
 function visibleOptions(n) {
   const all = n.options || [];
-  const vis = testing ? all.filter(o => !(o.once && memory.once.has(o.id)) && passes(o.if)) : all;
+  const vis = testing ? all.filter(o => !(o.once && memory.once.has(o.id)) && passes(o.if, `opt/${pv?.node || ""}/${o.id}`)) : all;
   const shown = vis.slice(0, 3);
   return shown.length ? shown : [{ id: "_farewell", text: "Farewell." }];
 }
-function runActions(list) {
+function runActions(list, where = "") {
+  list = (list || []).filter((a, i) => { if (!a.once) return true; const k = `do/${where}#${i}`; if (memory.once.has(k)) return false; memory.once.add(k); return true; });
+  const b = bag(); let took = false;
+  for (const a of list) if (a.type === "take") { b.set(a.item, Math.max(0, (b.get(a.item) || 0) - (a.amount ?? 1))); took = true; }
+  if (took) setBag(b);
   for (const a of list || []) {
     if (a.type === "flag") memory.flags.add((a.flag || "").toLowerCase());
     if (a.type === "unflag") memory.flags.delete((a.flag || "").toLowerCase());
     if (a.type === "rep") $("#pvRep").value = (+$("#pvRep").value || 0) + (a.amount || 0);
   }
   const gifts = (list || []).filter(a => a.type !== "flag" && a.type !== "unflag" && a.type !== "rep");
-  if (gifts.length) log(gifts.map(a => a.type === "item" ? `🎁 ${a.amount || 1}× ${a.item}` : a.type === "command" ? `⌘ ${a.command}` : `♪ ${a.sound}`).join(", "));
+  if (gifts.length) log(gifts.map(a => a.type === "item" ? `🎁 ${a.amount || 1}× ${a.item}` : a.type === "take" ? `📦 handed over ${a.amount || 1}× ${a.item}` : a.type === "command" ? `⌘ ${a.command}` : `♪ ${a.sound}`).join(", "));
 }
 function log(m) { const el = $("#pvLog"); el.textContent = m; }
 function enterNode(id, animate) {
   const n = doc.nodes[id];
   if (!n) return endTalk("(missing node " + id + ")");
   if (testing) {
-    if (!n.once || !memory.heard.has(id)) { runActions(n.do); if (n.once) memory.heard.add(id); }
+    if (!n.once || !memory.heard.has(id)) { runActions(n.do, `node/${id}`); if (n.once) memory.heard.add(id); }
     if (selected !== id) { selected = id; renderGraph(); renderInspector(); }
   }
   pv = { node: id, pages: wrapPages(cleanText(fillName(testing ? pickText(n) : n.text || ""))), page: 0, shown: 0, state: "typing", options: visibleOptions(n), wait: 2, letters: 0 };
@@ -821,8 +840,10 @@ function choose(i) {
     else log(o.next === HUB ? "↩ back to the hub" : "— conversation ends —");
     return;
   }
+  const b = bag();
+  if (!(o.if || []).filter(c => c.type === "has").every(c => (b.get(c.item) || 0) >= (c.amount ?? 1))) return enterNode(pv.node, true);
   if (o.once) memory.once.add(o.id);
-  runActions(o.do);
+  runActions(o.do, `opt/${pv.node}/${o.id}`);
   if (!o.next) return endTalk("— conversation ends (window closes) —");
   if (o.next === HUB) return endTalk("↩ back to the hub");
   enterNode(o.next, true);
@@ -893,12 +914,12 @@ $("#playBtn").onclick = () => { if (!doc || !selected) return; testing = false; 
 $("#testBtn").onclick = () => {
   if (!doc) return;
   testing = true; $("#pvMode").textContent = "playtest";
-  const entry = (doc.entries || []).find(e => doc.nodes[e.node] && passes(e.if));
+  const entry = (doc.entries || []).find(e => doc.nodes[e.node] && passes(e.if, `entry/${e.node}`));
   if (!entry) return endTalk("No entry passes for this character.");
   const pool = entryPool(entry).filter(n => doc.nodes[n]);
   log(""); enterNode(pool[Math.floor(Math.random() * pool.length)], true);
 };
-$("#resetMem").onclick = () => { memory = { flags: new Set(), once: new Set(), heard: new Set() }; log("Memory cleared."); };
+$("#resetMem").onclick = () => { memory = { flags: new Set(), once: new Set(), heard: new Set(), rolls: new Map() }; log("Memory cleared (flags, once-only answers and actions, chance rolls)."); };
 $("#pvName").oninput = () => { refreshPreview(); renderStatus(); };
 function undo() { if (!history.length) return; doc = files[current].doc = JSON.parse(history.pop()); files[current].dirty = true; if (!doc.nodes[selected]) selected = null; renderAll(); }
 window.addEventListener("keydown", e => {

@@ -69,16 +69,16 @@ data class Dialogue(
                         text = clean(opt.str("text") ?: ""),
                         next = opt.str("next")?.takeIf { it.isNotBlank() },
                         once = opt.bool("once"),
-                        conditions = conditions(opt.arr("if")),
-                        actions = actions(opt.arr("do")),
+                        conditions = conditions(opt.arr("if"), "opt/$id/${opt.str("id") ?: i}"),
+                        actions = actions(opt.arr("do"), "opt/$id/${opt.str("id") ?: i}"),
                     )
                 }
                 val alt = n.arr("alt").mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString?.let(::clean) }
-                nodes[id] = DialogueNode(id, clean(n.str("text") ?: ""), options, actions(n.arr("do")), n.bool("once"), alt)
+                nodes[id] = DialogueNode(id, clean(n.str("text") ?: ""), options, actions(n.arr("do"), "node/$id"), n.bool("once"), alt)
             }
             val entries = root.arr("entries").map { e ->
                 val o = e.asJsonObject
-                Entry(o.str("node") ?: "", conditions(o.arr("if")), o.arr("also").mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString })
+                Entry(o.str("node") ?: "", conditions(o.arr("if"), "entry/${o.str("node")}"), o.arr("also").mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString })
             }.ifEmpty { listOfNotNull(root.str("start")?.let { Entry(it, emptyList()) }) }
                 .ifEmpty { listOfNotNull(nodes.keys.firstOrNull()?.let { Entry(it, emptyList()) }) }
 
@@ -104,28 +104,36 @@ data class Dialogue(
             )
         }
 
-        private fun conditions(arr: List<JsonElement>) = arr.mapNotNull { el ->
+        /** [where] names the spot (entry or answer), so a chance roll can be remembered for it */
+        private fun conditions(arr: List<JsonElement>, where: String) = arr.mapIndexedNotNull { i, el ->
             val o = el.asJsonObject
             when (o.str("type")) {
-                "flag" -> Condition.Flag(o.str("flag") ?: return@mapNotNull null, true)
-                "noflag" -> Condition.Flag(o.str("flag") ?: return@mapNotNull null, false)
+                "flag" -> Condition.Flag(o.str("flag") ?: return@mapIndexedNotNull null, true)
+                "noflag" -> Condition.Flag(o.str("flag") ?: return@mapIndexedNotNull null, false)
                 "rep" -> Condition.Reputation(o.num("min")?.toDouble(), o.num("max")?.toDouble())
-                "permission" -> Condition.Permission(o.str("permission") ?: return@mapNotNull null)
-                "tag" -> Condition.Tag(o.str("tag") ?: return@mapNotNull null, !o.bool("not"))
-                "chance" -> Condition.Chance(o.num("percent")?.toDouble() ?: 50.0)
+                "permission" -> Condition.Permission(o.str("permission") ?: return@mapIndexedNotNull null)
+                "tag" -> Condition.Tag(o.str("tag") ?: return@mapIndexedNotNull null, !o.bool("not"))
+                "chance" -> Condition.Chance(o.num("percent")?.toDouble() ?: 50.0, "$where#$i")
+                "has" -> Condition.Has(o.str("item") ?: return@mapIndexedNotNull null, o.num("amount")?.toInt()?.coerceAtLeast(1) ?: 1)
                 else -> null
             }
         }
 
-        private fun actions(arr: List<JsonElement>) = arr.mapNotNull { el ->
+        /** an action with `"once": true` is wrapped in [Action.Once], keyed by [where] and its place in the list */
+        private fun actions(arr: List<JsonElement>, where: String) = arr.mapIndexedNotNull { i, el ->
             val o = el.asJsonObject
-            when (o.str("type")) {
-                "item" -> Action.GiveItem(o.str("item") ?: return@mapNotNull null, o.num("amount")?.toInt()?.coerceAtLeast(1) ?: 1)
+            action(o)?.let { if (o.bool("once")) Action.Once("$where#$i", it) else it }
+        }
+
+        private fun action(o: JsonObject): Action? {
+            return when (o.str("type")) {
+                "item" -> Action.GiveItem(o.str("item") ?: return null, o.num("amount")?.toInt()?.coerceAtLeast(1) ?: 1)
+                "take" -> Action.TakeItem(o.str("item") ?: return null, o.num("amount")?.toInt()?.coerceAtLeast(1) ?: 1)
                 "rep" -> Action.Reputation(o.num("amount")?.toDouble() ?: 0.0)
-                "flag" -> Action.SetFlag(o.str("flag") ?: return@mapNotNull null, true)
-                "unflag" -> Action.SetFlag(o.str("flag") ?: return@mapNotNull null, false)
-                "command" -> Action.Command(o.str("command") ?: return@mapNotNull null, !o.has("console") || o.bool("console"))
-                "sound" -> Action.Sound(o.str("sound") ?: return@mapNotNull null, o.num("pitch")?.toFloat() ?: 1f, o.num("volume")?.toFloat() ?: 1f)
+                "flag" -> Action.SetFlag(o.str("flag") ?: return null, true)
+                "unflag" -> Action.SetFlag(o.str("flag") ?: return null, false)
+                "command" -> Action.Command(o.str("command") ?: return null, !o.has("console") || o.bool("console"))
+                "sound" -> Action.Sound(o.str("sound") ?: return null, o.num("pitch")?.toFloat() ?: 1f, o.num("volume")?.toFloat() ?: 1f)
                 else -> null
             }
         }
@@ -173,14 +181,21 @@ sealed interface Condition {
     data class Permission(val permission: String) : Condition
     /** a /chartag tag (%sneakycharacters_character_hastag_<key>%) */
     data class Tag(val tag: String, val has: Boolean) : Condition
-    data class Chance(val percent: Double) : Condition
+    /** rolled once per character per day for its spot ([key]), so reopening the talk doesn't re-roll it */
+    data class Chance(val percent: Double, val key: String = "") : Condition
+    /** carries at least [amount] of MagicItem [item] (a quest turn-in; pair it with [Action.TakeItem]) */
+    data class Has(val item: String, val amount: Int) : Condition
 }
 
 sealed interface Action {
     data class GiveItem(val item: String, val amount: Int) : Action
+    /** removes [amount] of MagicItem [item]; an answer with take actions only goes through if they all can be paid */
+    data class TakeItem(val item: String, val amount: Int) : Action
     data class Reputation(val amount: Double) : Action
     data class SetFlag(val flag: String, val set: Boolean) : Action
     /** %player% is the player's name; PlaceholderAPI placeholders are filled in */
     data class Command(val command: String, val console: Boolean) : Action
     data class Sound(val sound: String, val pitch: Float, val volume: Float) : Action
+    /** [action] runs only the first time this character gets here ([key]: the answer or node and the action's place) */
+    data class Once(val key: String, val action: Action) : Action
 }

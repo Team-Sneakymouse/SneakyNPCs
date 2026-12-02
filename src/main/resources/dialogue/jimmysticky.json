@@ -121,6 +121,11 @@
         {
           "type": "noflag",
           "flag": "sticky_q_bury_done"
+        },
+        {
+          "type": "has",
+          "item": "item-sand",
+          "amount": 5
         }
       ]
     },
@@ -134,6 +139,223 @@
         {
           "type": "noflag",
           "flag": "sticky_q_love_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emptybook",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-sprinkles",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "sticky_chickens_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_chickens_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "sticky_q_chickens_done"
+        },
+        {
+          "type": "has",
+          "item": "item-egg",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "sticky_economy_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_economy_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "sticky_q_economy_done"
+        },
+        {
+          "type": "has",
+          "item": "item-goo",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "sticky_alibi_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_alibi_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "sticky_q_alibi_done"
+        },
+        {
+          "type": "has",
+          "item": "item-holyWrit",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "sticky_fairy_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_fairy_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "sticky_q_fairy_done"
+        },
+        {
+          "type": "has",
+          "item": "item-arcanePetal",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-mossystone",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "sticky_lamps_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_lamps_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "sticky_q_lamps_done"
+        },
+        {
+          "type": "has",
+          "item": "item-moonbaywoodenbiglamp",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-cherrybiglamp",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-dwarvenbiglamp",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "sticky_bomb_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_bomb_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "sticky_q_bomb_done"
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-goo",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-flask",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "sticky_radiant_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_radiant_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "sticky_q_radiant_done"
+        },
+        {
+          "type": "has",
+          "item": "item-lightPetal",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-scryingOrb",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "sticky_den_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_den_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "sticky_q_den_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wallchains",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-cage",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "sticky_soup_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "sticky_q_soup_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "sticky_q_soup_done"
+        },
+        {
+          "type": "has",
+          "item": "item-cheese",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-bowl",
+          "amount": 2
         }
       ]
     },
@@ -812,7 +1034,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -916,7 +1139,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -990,7 +1214,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -1092,7 +1317,8 @@
             },
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -1440,7 +1666,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -2038,23 +2265,53 @@
       }
     },
     "st_bury_after": {
-      "text": "Ehh. About that hole out back. It's empty now. The cheese... left. Walked off. Headed for Goat Town.",
+      "text": "Ehh. Dirt for the hole out back? Sand, whatever. Buried. The cheese... left. Walked off. Headed for Goat Town.",
       "options": [
         {
           "id": "stickyx_bury_after_1",
           "text": "That's on you.",
-          "next": "st_greet"
+          "next": "st_greet",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sand",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-sand",
+              "amount": 5
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_bury_done"
+            }
+          ]
         },
         {
           "id": "stickyx_bury_after_2",
           "text": "Warn goat boy?",
-          "next": "st_gtjimmy"
-        }
-      ],
-      "do": [
-        {
-          "type": "flag",
-          "flag": "sticky_q_bury_done"
+          "next": "st_gtjimmy",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sand",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-sand",
+              "amount": 5
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_bury_done"
+            }
+          ]
         }
       ],
       "editor": {
@@ -2115,7 +2372,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -2183,7 +2441,7 @@
       }
     },
     "st_love_after": {
-      "text": "The letter went out. Sprinkles everywhere. They wrote back, Jimmy! It says 'who is this'. That's a start!",
+      "text": "Book, sprinkles, glue! The letter went out. Sprinkles everywhere. They wrote back, Jimmy! It says 'who is this'. That's a start!",
       "options": [
         {
           "id": "stickyx_love_after_1",
@@ -2191,21 +2449,90 @@
           "next": "st_greet",
           "do": [
             {
-              "type": "rep",
+              "type": "take",
+              "item": "item-emptybook",
               "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-sprinkles",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_love_done"
+            }
+          ],
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-sprinkles",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 3
             }
           ]
         },
         {
           "id": "stickyx_love_after_2",
           "text": "Did you sign it?",
-          "next": "st_greet"
-        }
-      ],
-      "do": [
-        {
-          "type": "flag",
-          "flag": "sticky_q_love_done"
+          "next": "st_greet",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybook",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-sprinkles",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-emptybook",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-sprinkles",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_love_done"
+            }
+          ]
         }
       ],
       "editor": {
@@ -2421,7 +2748,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -2634,7 +2962,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -2803,7 +3132,8 @@
           "do": [
             {
               "type": "rep",
-              "amount": 1
+              "amount": 1,
+              "once": true
             }
           ]
         },
@@ -3136,6 +3466,666 @@
         "x": 25570,
         "y": 40
       }
+    },
+    "sticky_chickens_tdone": {
+      "text": "Eggs in, chickens out. A couple dozen would be nicer, but ehh. Take this, {name}.",
+      "options": [
+        {
+          "id": "sticky_q_chickens_tdone_paid",
+          "text": "Just breakfast.",
+          "next": "st_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-egg",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_chickens_done"
+            }
+          ]
+        }
+      ]
+    },
+    "sticky_chickens_tin": {
+      "text": "Eggs! Ten of em! Chickens gonna be happy. Breakfast gonna be happy.",
+      "options": [
+        {
+          "id": "sticky_q_chickens_tin_give",
+          "text": "Ten eggs.",
+          "next": "sticky_chickens_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "sticky_q_chickens_tin_later",
+          "text": "Not yet.",
+          "next": "st_greet"
+        }
+      ]
+    },
+    "sticky_economy_tdone": {
+      "text": "We're flooding the market. Everybody's sticky. Here's your cut, partner.",
+      "options": [
+        {
+          "id": "sticky_q_economy_tdone_paid",
+          "text": "Partners.",
+          "next": "st_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goo",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-goo",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_economy_done"
+            }
+          ]
+        }
+      ]
+    },
+    "sticky_economy_tin": {
+      "text": "Goo! Ten crates, or close enough. Step one done. Step two, lots more goo.",
+      "options": [
+        {
+          "id": "sticky_q_economy_tin_give",
+          "text": "Ten goo.",
+          "next": "sticky_economy_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goo",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "sticky_q_economy_tin_later",
+          "text": "Not yet.",
+          "next": "st_greet"
+        }
+      ]
+    },
+    "sticky_alibi_tdone": {
+      "text": "Stamped, signed, busy working. See? Even I believe it. Here, {name}.",
+      "options": [
+        {
+          "id": "sticky_q_alibi_tdone_paid",
+          "text": "Busy working.",
+          "next": "st_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-holyWrit",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-holyWrit",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_alibi_done"
+            }
+          ]
+        }
+      ]
+    },
+    "sticky_alibi_tin": {
+      "text": "Holy papers! Smells like Paladin. Ten's not ninety-nine, but who counts? Not me.",
+      "options": [
+        {
+          "id": "sticky_q_alibi_tin_give",
+          "text": "Alibi papers.",
+          "next": "sticky_alibi_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-holyWrit",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "sticky_q_alibi_tin_later",
+          "text": "Not yet.",
+          "next": "st_greet"
+        }
+      ]
+    },
+    "sticky_fairy_tdone": {
+      "text": "Fairy and mountain! Ma's gonna cry, then call me a liar. Good times. Take this.",
+      "options": [
+        {
+          "id": "sticky_q_fairy_tdone_paid",
+          "text": "For your ma.",
+          "next": "st_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-arcanePetal",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-mossystone",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-arcanePetal",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-mossystone",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-chocolategoldencoin",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_fairy_done"
+            }
+          ]
+        }
+      ]
+    },
+    "sticky_fairy_tin": {
+      "text": "A fairy petal and a mountain rock. Not paintings, but Ma won't know. Ehh, she might.",
+      "options": [
+        {
+          "id": "sticky_q_fairy_tin_give",
+          "text": "For your ma.",
+          "next": "sticky_fairy_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-arcanePetal",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-mossystone",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "sticky_q_fairy_tin_later",
+          "text": "Not yet.",
+          "next": "st_greet"
+        }
+      ]
+    },
+    "sticky_lamps_tdone": {
+      "text": "Dark city, bright profits. Ehh? Ehhh? Partners, here's your slice.",
+      "options": [
+        {
+          "id": "sticky_q_lamps_tdone_paid",
+          "text": "Bright profits.",
+          "next": "st_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-moonbaywoodenbiglamp",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cherrybiglamp",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-dwarvenbiglamp",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-moonbaywoodenbiglamp",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-cherrybiglamp",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-dwarvenbiglamp",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_lamps_done"
+            }
+          ]
+        }
+      ]
+    },
+    "sticky_lamps_tin": {
+      "text": "Big lamps! Moonbay, Cherry, Dwarven. Now the store looks like a real business.",
+      "options": [
+        {
+          "id": "sticky_q_lamps_tin_give",
+          "text": "Lamps for the store.",
+          "next": "sticky_lamps_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-moonbaywoodenbiglamp",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cherrybiglamp",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-dwarvenbiglamp",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "sticky_q_lamps_tin_later",
+          "text": "Not yet.",
+          "next": "st_greet"
+        }
+      ]
+    },
+    "sticky_bomb_tdone": {
+      "text": "HA! It's a cheese bomb for goat boy. Confetti, but cheddar. Don't spoil it. Here.",
+      "options": [
+        {
+          "id": "sticky_q_bomb_tdone_paid",
+          "text": "Cheddar confetti.",
+          "next": "st_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-goo",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-flask",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-goo",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-flask",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_bomb_done"
+            }
+          ]
+        }
+      ]
+    },
+    "sticky_bomb_tin": {
+      "text": "Oil, goo, flasks. Don't tell me what it's for. I don't wanna know. I DO know. It's cheese.",
+      "options": [
+        {
+          "id": "sticky_q_bomb_tin_give",
+          "text": "Bomb supplies.",
+          "next": "sticky_bomb_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-goo",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-flask",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "sticky_q_bomb_tin_later",
+          "text": "Not yet.",
+          "next": "st_greet"
+        }
+      ]
+    },
+    "sticky_radiant_tdone": {
+      "text": "We LOOK, we LEARN, then ehh, we see. I see a cut for you. Here, {name}.",
+      "options": [
+        {
+          "id": "sticky_q_radiant_tdone_paid",
+          "text": "A cut. Nice.",
+          "next": "st_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-lightPetal",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-scryingOrb",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-lightPetal",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-scryingOrb",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-koboldgamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_radiant_done"
+            }
+          ]
+        }
+      ]
+    },
+    "sticky_radiant_tin": {
+      "text": "A Light petal and a scrying orb. Not paintings, but the vault might not mind.",
+      "options": [
+        {
+          "id": "sticky_q_radiant_tin_give",
+          "text": "For the vault.",
+          "next": "sticky_radiant_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-lightPetal",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-scryingOrb",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "sticky_q_radiant_tin_later",
+          "text": "Not yet.",
+          "next": "st_greet"
+        }
+      ]
+    },
+    "sticky_den_tdone": {
+      "text": "Den, dungeon, same letters. He loves it. A guy with a dungeon owes you now. Here.",
+      "options": [
+        {
+          "id": "sticky_q_den_tdone_paid",
+          "text": "Den. Right.",
+          "next": "st_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wallchains",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-cage",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wallchains",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-cage",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_den_done"
+            }
+          ]
+        }
+      ]
+    },
+    "sticky_den_tin": {
+      "text": "Chains and a cage. A cozy den, with chains. Attaboy, Jimmy. He'll be thrilled.",
+      "options": [
+        {
+          "id": "sticky_q_den_tin_give",
+          "text": "Fix the den.",
+          "next": "sticky_den_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wallchains",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-cage",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "sticky_q_den_tin_later",
+          "text": "Not yet.",
+          "next": "st_greet"
+        }
+      ]
+    },
+    "sticky_soup_tdone": {
+      "text": "Cheese on top of the cheese. That's where the love is. You're a saint. Take this.",
+      "options": [
+        {
+          "id": "sticky_q_soup_tdone_paid",
+          "text": "Cheese on cheese.",
+          "next": "st_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cheese",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-bowl",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-cheese",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-bowl",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-gamblingvoucher",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "sticky_q_soup_done"
+            }
+          ]
+        }
+      ]
+    },
+    "sticky_soup_tin": {
+      "text": "Cheese AND bowls! Cheese soup with a side of cheese. That's living, Jimmy.",
+      "options": [
+        {
+          "id": "sticky_q_soup_tin_give",
+          "text": "Soup and cheese.",
+          "next": "sticky_soup_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cheese",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-bowl",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "sticky_q_soup_tin_later",
+          "text": "Not yet.",
+          "next": "st_greet"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,23 @@
+[
+{"quest":"magicschool_q_nerd","items":[["item-scrollofnecromancy",5]],
+ "notice":"Scrolls! Necromancy, not arcane, but a dragon's a dragon if you squint. Hand them over, colleague.","give":"Here, scrolls.","later":"Not yet.",
+ "done":"Marvellous! Footnote: 'a friend, {name}, helped.' That's the longest I've been nice in print.","thanks":"Cite me.","reward":[["item-skillshard",1]],"rep":2},
+{"quest":"magicschool_q_shroom","items":[["item-truffle",10],["item-bread",10],["item-meat",10]],
+ "notice":"Truffles, bread, meat! The giant is drooling already. That's not a euphemism. Hand them here!","give":"Lunch is served.","later":"Not yet.",
+ "done":"Sandwiches for everyone! Even the ghost gets one. It passes straight through. He's thrilled.","thanks":"Enjoy, everyone.","reward":[["item-craftingnote",2]],"rep":2},
+{"quest":"magicschool_q_extra","items":[["item-cheese",10],["item-wine",3],["item-meat",5]],
+ "notice":"Cheese, wine, meat! Acacia board's on me. The professor's a cheese guy. He'll cry.","give":"Charcuterie time.","later":"Not yet.",
+ "done":"He cried! Said I'm a gifted student. I'm failing, but gifted. Here, {name}, for the effort.","thanks":"Cheers.","reward":[["item-skillshard",1]],"rep":2},
+{"quest":"magicschool_q_break","items":[["item-scryingOrb",1],["item-emptybook",1]],
+ "notice":"A scrying orb and an empty book! Peek at the portraits, scribble the data. Ooh, rigorous.","give":"For the dissertation.","later":"Not yet.",
+ "done":"Data! Eight pages, three of them horse. The committee will love it. Take this, {name}.","thanks":"Good luck.","reward":[["item-craftingnote",2]],"rep":2},
+{"quest":"magicschool_q_fail","items":[["item-goldbar",2],["item-spraycanred",2],["item-spraycanblue",2]],
+ "notice":"Gold bars and spray cans! Expensive and artistic. That's two out of two. Beautiful.","give":"Patronise the arts.","later":"Not yet.",
+ "done":"Teacher cried and passed me. The gold helped. So did the graffiti. Here, {name}, for the painting fund.","thanks":"Stand tall.","reward":[["item-craftingnote",2]],"rep":2},
+{"quest":"magicschool_q_apples","items":[["item-devilishapple",10]],
+ "notice":"Devilish apples! Ouch, they're prickly. Ten's not twenty-five, but the teachers can share.","give":"Prickly apples.","later":"Not yet.",
+ "done":"Top marks in Applied Apples! A teacher bit one and yelped. That's educational. Here, take this.","thanks":"Character built.","reward":[["item-skillshard",1]],"rep":2},
+{"quest":"magicschool_q_cert","items":[["item-spellCardPack",10],["item-emergencyflare",2]],
+ "notice":"Spell card packs and flares for smoke! My final just got dramatic. Thank you, {name}!","give":"Here's your finale.","later":"Not yet.",
+ "done":"Poof! Smoke, sparks, a card flew up the dean's nose. I passed! Probably. Take this.","thanks":"Class dismissed.","reward":[["item-holyWrit",3]],"rep":3}
+]

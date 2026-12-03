@@ -301,6 +301,106 @@
       ]
     },
     {
+      "node": "urtra_giftshop_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_giftshop_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_giftshop_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emptybottle",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urtra_cushion_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_cushion_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_cushion_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-white_wool",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urtra_nominee_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_nominee_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_nominee_done"
+        },
+        {
+          "type": "has",
+          "item": "item-sodapop",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtra_cookies_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_cookies_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_cookies_done"
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-goatmilk",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urtra_moley_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_moley_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_moley_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honeycomb",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-block-moss_block",
+          "amount": 3
+        }
+      ]
+    },
+    {
       "node": "sprout",
       "if": [
         {
@@ -314,6 +414,15 @@
         {
           "type": "chance",
           "percent": 30
+        }
+      ]
+    },
+    {
+      "node": "insane",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 6
         }
       ]
     },
@@ -341,7 +450,12 @@
         "op_jimmy",
         "op_xavius",
         "op_key",
-        "op_ticket"
+        "op_ticket",
+        "op_jj",
+        "op_heels",
+        "op_moley",
+        "op_cookie",
+        "op_ancient"
       ]
     }
   ],
@@ -397,6 +511,26 @@
     "urtra_q_treats": {
       "title": "Puppy Boot Camp",
       "summary": "Trandon is training his Pot Puppies for the great war and needs bones as rewards."
+    },
+    "urtra_q_giftshop": {
+      "title": "Gift Shop Stock",
+      "summary": "J.J. never opened his Tower gift shop. Trandon will sell Tower in a Bottle. He needs four empty bottles."
+    },
+    "urtra_q_cushion": {
+      "title": "Ticket Insurance",
+      "summary": "One hard hit breaks a Tambok Ticket. Trandon wants four white wool to cushion his."
+    },
+    "urtra_q_nominee": {
+      "title": "Tambok Nominee",
+      "summary": "Tambok's show wants a story with witnesses. Trandon wants three soda pops to buy some."
+    },
+    "urtra_q_cookies": {
+      "title": "Sugar Cookie Recipe",
+      "summary": "Trandon wants to bake real Barringster Elven Sugar Cookies: three grapes and a goat milk."
+    },
+    "urtra_q_moley": {
+      "title": "Mole Meets Mole",
+      "summary": "A living mole spirit roams the beach. Trandon wants honeycomb and moss to bribe it to keep away."
     }
   },
   "nodes": {
@@ -569,11 +703,14 @@
         "Ah, {name}. Anson says hi. Anson is the one licking your boot. Buy something.",
         "Welcome back, {name}. Weeks on this beach and I've only lied to eleven people. Personal record. Twelve now.",
         "Ahoy, {name}. Ignore the singed smell. Someone lit a bonfire near the stock again. What'll it be?",
-        "{name}! My favourite customer. You're my only customer today. The crab doesn't count."
+        "{name}! My favourite customer. You're my only customer today. The crab doesn't count.",
+        "{name}! Act natural. Someone asked if I founded the Barringsters. I'm Trent. You're Trent's customer. Puppy?",
+        "Pot Puppies! Click your heels seventeen times for a discount. That was a joke. No discounts. Puppy?",
+        "Ah, {name}. My mole just saluted you. That's an honour. It only salutes paladins and people with coin."
       ],
       "editor": {
         "x": 40,
-        "y": 4540
+        "y": 6040
       }
     },
     "op_sun": {
@@ -591,7 +728,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 4110,
         "y": 40
       }
     },
@@ -610,7 +747,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 4480,
         "y": 40
       }
     },
@@ -629,7 +766,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 4850,
         "y": 40
       }
     },
@@ -654,7 +791,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 5220,
         "y": 40
       }
     },
@@ -673,7 +810,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 5590,
         "y": 40
       }
     },
@@ -692,7 +829,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 5960,
         "y": 40
       }
     },
@@ -711,7 +848,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 6330,
         "y": 40
       }
     },
@@ -730,7 +867,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 6700,
         "y": 40
       }
     },
@@ -749,7 +886,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 7070,
         "y": 40
       }
     },
@@ -768,7 +905,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 7440,
         "y": 40
       }
     },
@@ -787,7 +924,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 7810,
         "y": 40
       }
     },
@@ -812,7 +949,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 8180,
         "y": 40
       }
     },
@@ -831,7 +968,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 8550,
         "y": 40
       }
     },
@@ -856,7 +993,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 5290
+        "y": 6790
       }
     },
     "shop_care": {
@@ -1007,7 +1144,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 8920,
         "y": 40
       }
     },
@@ -1038,7 +1175,7 @@
         }
       ],
       "editor": {
-        "x": 8550,
+        "x": 9290,
         "y": 40
       }
     },
@@ -1063,7 +1200,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 5040
+        "y": 6540
       }
     },
     "t_me": {
@@ -1215,11 +1352,22 @@
           "id": "urtra_rh2_back",
           "text": "Very caring.",
           "next": "topics"
+        },
+        {
+          "id": "urtra_rh2_boss",
+          "text": "Who's in charge?",
+          "next": "rhed_rick",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 3040
+        "y": 3540
       }
     },
     "rhed_where": {
@@ -1238,7 +1386,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3290
+        "y": 3790
       }
     },
     "fam_beach": {
@@ -1315,6 +1463,11 @@
           "id": "urtra_te_back",
           "text": "Back.",
           "next": "fam_kids"
+        },
+        {
+          "id": "urtra_te_more",
+          "text": "Other relatives?",
+          "next": "fam_more"
         }
       ],
       "editor": {
@@ -1348,6 +1501,11 @@
           "id": "urtra_je_back",
           "text": "Adorable.",
           "next": "fam_kids"
+        },
+        {
+          "id": "urtra_je_more",
+          "text": "Other relatives?",
+          "next": "fam_more"
         }
       ],
       "editor": {
@@ -1386,11 +1544,16 @@
           "id": "urtra_ta_back",
           "text": "Back.",
           "next": "greet"
+        },
+        {
+          "id": "urtra_ta_nom",
+          "text": "Who's your pick?",
+          "next": "tambok_nom"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 1790
+        "y": 2040
       }
     },
     "tower": {
@@ -1561,6 +1724,11 @@
           "id": "urtra_ch_back",
           "text": "Back.",
           "next": "tower"
+        },
+        {
+          "id": "urtra_ch_folk",
+          "text": "Other Tower folk?",
+          "next": "tower_folk"
         }
       ],
       "editor": {
@@ -1637,6 +1805,11 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "id": "urtra_mn_other",
+          "text": "Other moles?",
+          "next": "moley2"
         }
       ],
       "editor": {
@@ -1826,6 +1999,11 @@
           "id": "urtra_g2_back",
           "text": "Back.",
           "next": "gossip"
+        },
+        {
+          "id": "urtra_g2_tower",
+          "text": "Tower gossip?",
+          "next": "tower_folk"
         }
       ],
       "editor": {
@@ -2007,7 +2185,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2290
+        "y": 2790
       }
     },
     "dust_seen": {
@@ -2063,7 +2241,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4040
+        "y": 5290
       }
     },
     "sprout2": {
@@ -2085,7 +2263,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4540
+        "y": 5790
       }
     },
     "happy": {
@@ -2104,7 +2282,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4290
+        "y": 5790
       }
     },
     "happy2": {
@@ -2118,7 +2296,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4790
+        "y": 6290
       }
     },
     "q_soil": {
@@ -2196,7 +2374,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2540
+        "y": 3040
       }
     },
     "q_hush": {
@@ -2235,7 +2413,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2040
+        "y": 2540
       }
     },
     "q_daphne": {
@@ -2260,7 +2438,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 2040
+        "y": 3290
       }
     },
     "q_daphne_ok": {
@@ -2274,7 +2452,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 790
+        "y": 3040
       }
     },
     "q_egg": {
@@ -2299,7 +2477,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 290
+        "y": 540
       }
     },
     "q_egg_ok": {
@@ -2313,7 +2491,7 @@
       ],
       "editor": {
         "x": 3000,
-        "y": 40
+        "y": 790
       }
     },
     "q_lie": {
@@ -2415,7 +2593,7 @@
         }
       ],
       "editor": {
-        "x": 8920,
+        "x": 9660,
         "y": 40
       }
     },
@@ -2429,7 +2607,7 @@
         }
       ],
       "editor": {
-        "x": 9290,
+        "x": 10030,
         "y": 40
       }
     },
@@ -2455,7 +2633,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1540
+        "y": 1790
       }
     },
     "q_quiz_ok": {
@@ -2469,7 +2647,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1790
+        "y": 2040
       }
     },
     "q_party": {
@@ -2508,7 +2686,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 540
+        "y": 790
       }
     },
     "q_hotdog": {
@@ -2547,7 +2725,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2790
+        "y": 3290
       }
     },
     "q_mole": {
@@ -2586,7 +2764,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1290
+        "y": 1540
       }
     },
     "q_glasses": {
@@ -2610,7 +2788,7 @@
         }
       ],
       "editor": {
-        "x": 9660,
+        "x": 10400,
         "y": 40
       }
     },
@@ -2624,7 +2802,7 @@
         }
       ],
       "editor": {
-        "x": 10030,
+        "x": 10770,
         "y": 40
       }
     },
@@ -3560,6 +3738,1148 @@
       "editor": {
         "x": 40,
         "y": 3790
+      }
+    },
+    "tower_folk": {
+      "text": "The Tower had staff, you know. J.J. on the stairs with the tea. A snake lady on floor five. And a rule: click your heels seventeen times and you're back in the lobby.",
+      "options": [
+        {
+          "id": "urtra_tf_jj",
+          "text": "J.J.?",
+          "next": "jj"
+        },
+        {
+          "id": "urtra_tf_snake",
+          "text": "Snake lady?",
+          "next": "dornaboar"
+        },
+        {
+          "id": "urtra_tf_heels",
+          "text": "Seventeen clicks?",
+          "next": "heels"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "jj": {
+      "text": "J.J. carried Quintara her tea up twenty minutes of stairs. Every day. He planned a gift shop in the lobby. The gold sword on display was iron, painted gold. I respect that.",
+      "options": [
+        {
+          "id": "urtra_to_giftshop",
+          "text": "Open one here?",
+          "next": "q_giftshop",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_giftshop_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_jj_sword",
+          "text": "Painted gold?",
+          "next": "jj_sword"
+        },
+        {
+          "id": "urtra_jj_back",
+          "text": "Back.",
+          "next": "tower_folk"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
+      }
+    },
+    "jj_sword": {
+      "text": "Made by Quintara herself, said the card. I sent Rhed to steal it. He said it was cheap. I said that's what makes it a souvenir. He didn't steal it. Coward. Good coward.",
+      "options": [
+        {
+          "id": "urtra_jjs_back",
+          "text": "Back.",
+          "next": "jj"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2290
+      }
+    },
+    "dornaboar": {
+      "text": "Floor five. A snake woman who turns into whatever you think of. The sign said make it feel twice the love. I thought of a dragon. Big mistake. Big, warm mistake.",
+      "options": [
+        {
+          "id": "urtra_do_here",
+          "text": "Is she here?",
+          "next": "dornaboar2"
+        },
+        {
+          "id": "urtra_do_back",
+          "text": "Back.",
+          "next": "tower_folk"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2790
+      }
+    },
+    "dornaboar2": {
+      "text": "Somewhere. She could be anything. That umbrella. That gull. Gwyneth. Don't think of anything near me, {name}. Especially not a dragon.",
+      "options": [
+        {
+          "id": "urtra_do2_ok",
+          "text": "Too late.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2540
+      }
+    },
+    "heels": {
+      "text": "Click your heels seventeen times and you go home. It's a dance now. Click, click, click... I lose count at eleven and walk into the sea.",
+      "options": [
+        {
+          "id": "urtra_he_teach",
+          "text": "Teach me.",
+          "next": "heels2"
+        },
+        {
+          "id": "urtra_he_back",
+          "text": "Back.",
+          "next": "tower_folk"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3040
+      }
+    },
+    "heels2": {
+      "text": "Seventeen. Not sixteen, sixteen gets you a hint. Eighteen and you're in Coober's kitchen. I know from experience. Here, for trying. Don't count it.",
+      "options": [
+        {
+          "id": "urtra_he2_take",
+          "text": "Click click.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2790
+      }
+    },
+    "q_giftshop": {
+      "text": "J.J. never opened his shop. So I will! Tower in a Bottle: sand, a twig, a lie on the label. Bring me four empty bottles, {name}.",
+      "options": [
+        {
+          "id": "urtra_qgiftshop_yes",
+          "text": "I'll do it.",
+          "next": "q_giftshop_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_giftshop_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qgiftshop_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2040
+      }
+    },
+    "q_giftshop_ok": {
+      "text": "Four bottles. Authentic Tower souvenirs. Made on this beach. The Tower never touched them. Authentically.",
+      "options": [
+        {
+          "id": "urtra_qgiftshop_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1790
+      }
+    },
+    "tambok_nom": {
+      "text": "One ticket, one nominee. Anyone, alive or dead. Tambok lives where that doesn't matter, as long as there's a story about you. I've picked someone. Secretly.",
+      "options": [
+        {
+          "id": "urtra_tn_safe",
+          "text": "Is the ticket safe?",
+          "next": "q_cushion",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_cushion_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_tn_story",
+          "text": "Need a story?",
+          "next": "q_nominee",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_cushion_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urtra_q_nominee_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_tn_who",
+          "text": "Who's the pick?",
+          "next": "nom_pick"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "nom_pick": {
+      "text": "That's a secret, {name}. Twenty names and then the show reveals itself. No spoilers. Ask me again when I trust you. And when my ticket's safe.",
+      "options": [
+        {
+          "id": "urtra_np_please",
+          "text": "I helped, remember?",
+          "next": "nom_reveal",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_nominee_done"
+            },
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
+        },
+        {
+          "id": "urtra_np_back",
+          "text": "Fair.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "nom_reveal": {
+      "text": "Fine. Lean in. I nominated... Daphne. A puppy who died in a tower and might grow back in a pot. If that's not a story, nothing is. Don't tell Anson. He'll sulk.",
+      "options": [
+        {
+          "id": "urtra_nr_ok",
+          "text": "Glory to Daphne.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_nominee_known"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1540
+      }
+    },
+    "q_cushion": {
+      "text": "A Tambok Ticket breaks if anyone hits too hard near it. One crit and poof. I need a cushion. Four blocks of white wool, {name}. Fluffy armour.",
+      "options": [
+        {
+          "id": "urtra_qcushion_yes",
+          "text": "I'll do it.",
+          "next": "q_cushion_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_cushion_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qcushion_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "q_cushion_ok": {
+      "text": "Four wool. Xavius froze a man to steal one of these. I'll sleep on mine. Lightly. With one eye open.",
+      "options": [
+        {
+          "id": "urtra_qcushion_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1040
+      }
+    },
+    "q_nominee": {
+      "text": "The show wants a story. Stories need witnesses. Witnesses need soda pop. Bring me three soda pops and I'll buy a beach full of people who saw it all.",
+      "options": [
+        {
+          "id": "urtra_qnominee_yes",
+          "text": "I'll do it.",
+          "next": "q_nominee_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_nominee_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qnominee_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "q_nominee_ok": {
+      "text": "Three sodas. Witnesses are cheap here. The crab testifies for free, but nobody believes the crab.",
+      "options": [
+        {
+          "id": "urtra_qnominee_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1290
+      }
+    },
+    "fam_more": {
+      "text": "More relatives? There's always more. Leopold, whose mother likes me better. Ms. Barringster and her cookies. Janah and Quineas, born in the Tower. Pick one.",
+      "options": [
+        {
+          "id": "urtra_fm2_leo",
+          "text": "Leopold?",
+          "next": "leopold"
+        },
+        {
+          "id": "urtra_fm2_cook",
+          "text": "The cookies?",
+          "next": "cookies"
+        },
+        {
+          "id": "urtra_fm2_twins",
+          "text": "Born in the Tower?",
+          "next": "twins"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "leopold": {
+      "text": "Leopold Sunsword-Barringster. Sweet boy. Gullible. His mother smokes cigars and keeps calling him by my name. She says it's an accident. It's not.",
+      "options": [
+        {
+          "id": "urtra_le_why",
+          "text": "Why your name?",
+          "next": "leopold_secret",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
+        },
+        {
+          "id": "urtra_le_back",
+          "text": "Back.",
+          "next": "fam_more"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "leopold_secret": {
+      "text": "Because she liked me better. I sold her a puppy once. Then a cigar. Then a second puppy. Leopold thinks I'm an uncle. I'm everyone's uncle, {name}. Tell nobody.",
+      "options": [
+        {
+          "id": "urtra_ls_ok",
+          "text": "Lips sealed.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_leopold_known"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "cookies": {
+      "text": "Ms. Barringster's Elven Sugar Cookies. Oatmeal and grapes. They taste like a punishment, but you get an extra action every round. Family secret weapon.",
+      "options": [
+        {
+          "id": "urtra_to_cookies",
+          "text": "Bake some here?",
+          "next": "q_cookies",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_ck_back",
+          "text": "Back.",
+          "next": "fam_more"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "twins": {
+      "text": "Janah and Quineas were born on a floor of the Tower. I told them it was a sandcastle. They believed me for a century. Barringsters are very trusting.",
+      "options": [
+        {
+          "id": "urtra_tw_age",
+          "text": "How old are YOU?",
+          "next": "pre_magic",
+          "if": [
+            {
+              "type": "rep",
+              "min": 10
+            }
+          ]
+        },
+        {
+          "id": "urtra_tw_back",
+          "text": "Back.",
+          "next": "fam_more"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 540
+      }
+    },
+    "pre_magic": {
+      "text": "Old enough to remember when elves didn't die. When the sun was a dragon, and alive. Then he wasn't, and most of us went with him. Anyway. Puppies?",
+      "options": [
+        {
+          "id": "urtra_pm_ok",
+          "text": "I'm sorry.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_premagic"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 540
+      }
+    },
+    "q_cookies": {
+      "text": "Store cookies here are just sugar. Useless. Bring me three bunches of grapes and one goat milk, {name}. I'll bake the real thing. Probably.",
+      "options": [
+        {
+          "id": "urtra_qcookies_yes",
+          "text": "I'll do it.",
+          "next": "q_cookies_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qcookies_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 290
+      }
+    },
+    "q_cookies_ok": {
+      "text": "Grapes and milk. Phineas will hate them. Xavius will hate them. Everyone will eat them anyway. That's family.",
+      "options": [
+        {
+          "id": "urtra_qcookies_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "moley2": {
+      "text": "There's another mole on this beach, {name}. A living one. An earth spirit. Its name is... the M word. It hopped off a girl's face and looked at me like family.",
+      "options": [
+        {
+          "id": "urtra_to_moley",
+          "text": "Keep it away?",
+          "next": "q_moley",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_moley_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_m2_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "q_moley": {
+      "text": "It must never stand next to me. People will compare. Earth spirits love moss and honey. Bring me two honeycombs and three moss blocks. A bribe to stay far away.",
+      "options": [
+        {
+          "id": "urtra_qmoley_yes",
+          "text": "I'll do it.",
+          "next": "q_moley_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_moley_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qmoley_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "q_moley_ok": {
+      "text": "Two honeycombs, three moss. If it asks, I'm a stranger with a distinguished beauty mark.",
+      "options": [
+        {
+          "id": "urtra_qmoley_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "rhed_rick": {
+      "text": "Between us? Rhed's my assistant. But if we were a cartoon, he'd be the clever old one and I'd be the screaming kid. Don't tell him I said that.",
+      "options": [
+        {
+          "id": "urtra_rr_ok",
+          "text": "Secret's safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3540
+      }
+    },
+    "insane": {
+      "text": "Not now, {name}. I'm following this crab. It's wonderful. It's the closest thing to me and I'd die for it. That's what happens when I roll badly.",
+      "options": [
+        {
+          "id": "urtra_in_snap",
+          "text": "Snap out of it!",
+          "next": "insane2"
+        },
+        {
+          "id": "urtra_in_go",
+          "text": "Go with the crab."
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5540
+      }
+    },
+    "insane2": {
+      "text": "Whoa. Why am I holding a crab? You saved me. From a crab. They say I grow when someone rescues me. I feel taller. Here, have the crab's lunch.",
+      "options": [
+        {
+          "id": "urtra_in2_take",
+          "text": "You're welcome.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cheese",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6040
+      }
+    },
+    "op_jj": {
+      "text": "Someone left a cup of tea at the top of a dune. That's a J.J. move. He's the only man who ever beat the Tower by bringing it tea.",
+      "options": [
+        {
+          "id": "urtra_opjj_who",
+          "text": "Who's J.J.?",
+          "next": "jj"
+        },
+        {
+          "id": "urtra_opjj_back",
+          "text": "Polite fellow.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "op_heels": {
+      "text": "Don't mind me. Click, click, click... seventeen. Still on the beach. The heels only work in the Tower. I keep checking anyway.",
+      "options": [
+        {
+          "id": "urtra_oph_what",
+          "text": "Seventeen?",
+          "next": "heels"
+        },
+        {
+          "id": "urtra_oph_back",
+          "text": "Keep clicking.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "op_moley": {
+      "text": "A mole just walked past me. On its own. No face attached. Unnatural. Distinguished moles stay on faces, where they belong.",
+      "options": [
+        {
+          "id": "urtra_opm_what",
+          "text": "A walking mole?",
+          "next": "moley2"
+        },
+        {
+          "id": "urtra_opm_back",
+          "text": "Weird.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
+      }
+    },
+    "op_cookie": {
+      "text": "Smell that? Grapes and oatmeal. Some Barringster is baking the family cookies. The smell alone gives me an extra action. I'm using it to complain.",
+      "options": [
+        {
+          "id": "urtra_opck_what",
+          "text": "Family cookies?",
+          "next": "cookies"
+        },
+        {
+          "id": "urtra_opck_back",
+          "text": "Smells awful.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12250,
+        "y": 40
+      }
+    },
+    "op_ancient": {
+      "text": "A man told me I once punched a minotaur. I don't remember it. But it sounds like me, so now I did. That's how my memory works. Ancient. Not old.",
+      "options": [
+        {
+          "id": "urtra_opan_try",
+          "text": "You saved a whale.",
+          "next": "ancient"
+        },
+        {
+          "id": "urtra_opan_back",
+          "text": "Sure you did.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12620,
+        "y": 40
+      }
+    },
+    "ancient": {
+      "text": "Saved a whale? Yes! I remember now. Big whale. Very grateful. It still writes to me. Thank you for reminding me, {name}. I'm a hero.",
+      "options": [
+        {
+          "id": "urtra_an_ok",
+          "text": "Hero Trandon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12990,
+        "y": 40
+      }
+    },
+    "urtra_giftshop_tdone": {
+      "text": "Sand, twig, label: Genuine Tower, Do Not Shake. Sold two to a gull already. Here, your cut, {name}.",
+      "options": [
+        {
+          "id": "urtra_q_giftshop_tdone_paid",
+          "text": "Nice shop.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-emptybottle",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-chocolategoldencoin",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_giftshop_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "urtra_giftshop_tin": {
+      "text": "Empty bottles! Four of them! The Tower in a Bottle line is open for business. Are those for my shop?",
+      "options": [
+        {
+          "id": "urtra_q_giftshop_tin_give",
+          "text": "Four bottles.",
+          "next": "urtra_giftshop_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_giftshop_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "urtra_cushion_tdone": {
+      "text": "There. The ticket sleeps in a wool fort now. Xavius walked past and it didn't even flinch. Here, {name}.",
+      "options": [
+        {
+          "id": "urtra_q_cushion_tdone_paid",
+          "text": "Sleep tight, ticket.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-white_wool",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-white_wool",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-applepie",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_cushion_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "urtra_cushion_tin": {
+      "text": "Wool! Soft, fluffy, crit-proof wool! My ticket is trembling with relief. Is that for me?",
+      "options": [
+        {
+          "id": "urtra_q_cushion_tin_give",
+          "text": "Four wool.",
+          "next": "urtra_cushion_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-white_wool",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_cushion_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "urtra_nominee_tdone": {
+      "text": "Done. Three people now swear they saw it all. Saw what? They'll decide later. That's a story. Cake, {name}?",
+      "options": [
+        {
+          "id": "urtra_q_nominee_tdone_paid",
+          "text": "Thanks, Trandon.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sodapop",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-sodapop",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_nominee_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "urtra_nominee_tin": {
+      "text": "Soda pop! Three of them! I can hear the witnesses clearing their throats already. Hand them over?",
+      "options": [
+        {
+          "id": "urtra_q_nominee_tin_give",
+          "text": "Three sodas.",
+          "next": "urtra_nominee_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sodapop",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_nominee_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    },
+    "urtra_cookies_tdone": {
+      "text": "Baked. They taste awful. I already took an extra action: I complained twice. Have some store cookies, {name}.",
+      "options": [
+        {
+          "id": "urtra_q_cookies_tdone_paid",
+          "text": "Thanks, I think.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-goatmilk",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_cookies_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
+    },
+    "urtra_cookies_tin": {
+      "text": "Grapes and goat milk! The family recipe lives! Is that for the cookies?",
+      "options": [
+        {
+          "id": "urtra_q_cookies_tin_give",
+          "text": "For the cookies.",
+          "next": "urtra_cookies_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_cookies_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
+    },
+    "urtra_moley_tdone": {
+      "text": "Delivered. It took the moss, ate the honey and moved to the far end of the beach. One mole per beach. Here.",
+      "options": [
+        {
+          "id": "urtra_q_moley_tdone_paid",
+          "text": "One mole only.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-block-moss_block",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honeycomb",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-block-moss_block",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "money-silver",
+              "amount": 4
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_moley_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5540
+      }
+    },
+    "urtra_moley_tin": {
+      "text": "Honeycomb and moss! The bribe! Quick, before the walking you-know-what sees us. Is that for me?",
+      "options": [
+        {
+          "id": "urtra_q_moley_tin_give",
+          "text": "Here's the bribe.",
+          "next": "urtra_moley_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-block-moss_block",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_moley_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5040
       }
     }
   }

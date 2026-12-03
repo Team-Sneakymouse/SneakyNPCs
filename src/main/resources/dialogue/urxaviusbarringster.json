@@ -297,6 +297,231 @@
       ]
     },
     {
+      "node": "kallark_amends",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_kticket_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_kallark_told"
+        }
+      ]
+    },
+    {
+      "node": "urxav_fp9_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_fp9_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_fp9_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bagofmedals",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-sodapop",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urxav_lyn_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_lyn_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_lyn_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-icecreamsammy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urxav_kidney_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_kidney_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_kidney_done"
+        },
+        {
+          "type": "has",
+          "item": "item-friedchicken",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-mintleaf",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urxav_theme_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_theme_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_theme_done"
+        },
+        {
+          "type": "has",
+          "item": "item-boulderburger",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-goattownstew",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urxav_kticket_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_kticket_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_kticket_done"
+        },
+        {
+          "type": "has",
+          "item": "item-playingcard",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-block-ochre_froglight",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urxav_puppy_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_puppy_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_puppy_done"
+        },
+        {
+          "type": "has",
+          "item": "item-hushpuppies",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urxav_gate_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_gate_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_gate_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wallchains",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-block-chain",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "tambok_regular",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_ticket_seen"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_tambok_told"
+        },
+        {
+          "type": "chance",
+          "percent": 15
+        }
+      ]
+    },
+    {
+      "node": "op_kticket",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_ticket_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_kticket_taken"
+        },
+        {
+          "type": "chance",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "node": "op_gate",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_keys_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_gate_taken"
+        },
+        {
+          "type": "chance",
+          "percent": 25
+        }
+      ]
+    },
+    {
       "node": "greet",
       "also": [
         "op_cookie",
@@ -315,7 +540,16 @@
         "op_slowmo",
         "op_walk",
         "op_kallark",
-        "op_glory"
+        "op_glory",
+        "op_fp8",
+        "op_ytt",
+        "op_margaret",
+        "op_paradox",
+        "op_fp9",
+        "op_lyn",
+        "op_kidney",
+        "op_theme",
+        "op_puppy"
       ]
     }
   ],
@@ -420,11 +654,14 @@
         "Swim at your own risk, {name}. Talk at your own risk too. I'm very charming. What is it?",
         "{name}. Stand back, you're in my sightline. Good. Now we can talk. Glory to the Grand Paladin.",
         "Ah, {name}. Sun's out, sea's flat, Kallark's losing at frisbee. Perfect day. What do you need?",
-        "Hey, {name}. Mind the cliffs. Rocks fall. I'm not scared of rocks. I just watch them. Closely."
+        "Hey, {name}. Mind the cliffs. Rocks fall. I'm not scared of rocks. I just watch them. Closely.",
+        "Hey, {name}. I just saw your lips moving, so clearly you were talking. You weren't? Well, what do you need?",
+        "{name}! I'm training for Fighting Power 9. That's why I'm lying down. Sand-wrestling starts with resting. What's up?",
+        "FWEET! Sorry, {name}. Thought you were a tall dwarf in my shirt. Long story. What do you need?"
       ],
       "editor": {
         "x": 40,
-        "y": 4040
+        "y": 6790
       }
     },
     "topics": {
@@ -451,7 +688,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4290
+        "y": 6790
       }
     },
     "about": {
@@ -475,7 +712,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 540
+        "y": 1040
       }
     },
     "beard": {
@@ -554,6 +791,11 @@
           "id": "urxav_th_hammer",
           "text": "A hammer from the sky?",
           "next": "hammer"
+        },
+        {
+          "id": "urxav_th_stories",
+          "text": "Any war stories?",
+          "next": "stories"
         }
       ],
       "editor": {
@@ -624,7 +866,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1290
+        "y": 1540
       }
     },
     "ticket_problem": {
@@ -649,7 +891,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 40
+        "y": 790
       }
     },
     "ticket_show": {
@@ -663,7 +905,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1540
+        "y": 1790
       }
     },
     "ticket_secret": {
@@ -693,7 +935,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 40
+        "y": 1040
       }
     },
     "rescues": {
@@ -717,7 +959,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4540
+        "y": 7040
       }
     },
     "rescue_log": {
@@ -747,7 +989,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 1790
       }
     },
     "ian_no": {
@@ -815,7 +1057,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4290
+        "y": 5040
       }
     },
     "rules": {
@@ -839,7 +1081,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1540
+        "y": 2040
       }
     },
     "boulders": {
@@ -903,7 +1145,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 790
+        "y": 1290
       }
     },
     "gwyneth": {
@@ -918,6 +1160,11 @@
           "id": "urxav_gw_dave",
           "text": "Dave's asking who's next.",
           "next": "dave"
+        },
+        {
+          "id": "urxav_gw_lyn",
+          "text": "Any other dates?",
+          "next": "lyn"
         }
       ],
       "editor": {
@@ -941,7 +1188,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1790
+        "y": 2040
       }
     },
     "dave": {
@@ -955,7 +1202,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2040
+        "y": 2290
       }
     },
     "kallark": {
@@ -970,6 +1217,21 @@
           "id": "urxav_ka_rival",
           "text": "Why the rivalry?",
           "next": "kallark_rival"
+        },
+        {
+          "id": "urxav_ka_amends",
+          "text": "Make it up to him?",
+          "next": "op_kticket",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_ticket_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urxav_q_kticket_taken"
+            }
+          ]
         }
       ],
       "editor": {
@@ -988,7 +1250,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2290
+        "y": 2790
       }
     },
     "family": {
@@ -1031,7 +1293,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2540
+        "y": 3040
       }
     },
     "phin_cards": {
@@ -1045,7 +1307,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 540
+        "y": 1790
       }
     },
     "templeton": {
@@ -1059,7 +1321,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2790
+        "y": 3290
       }
     },
     "mother": {
@@ -1090,7 +1352,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3040
+        "y": 3540
       }
     },
     "trandon": {
@@ -1104,7 +1366,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 790
+        "y": 2040
       }
     },
     "big": {
@@ -1128,7 +1390,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1040
+        "y": 1540
       }
     },
     "thalassa": {
@@ -1183,7 +1445,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3290
+        "y": 3790
       }
     },
     "silver": {
@@ -1202,7 +1464,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3540
+        "y": 4040
       }
     },
     "gpo": {
@@ -1224,6 +1486,11 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "id": "urxav_gp_jobs",
+          "text": "Any work going?",
+          "next": "jobs"
         }
       ],
       "editor": {
@@ -1242,7 +1509,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3790
+        "y": 4290
       }
     },
     "war": {
@@ -1257,6 +1524,11 @@
           "id": "urxav_wa_back",
           "text": "Count me in.",
           "next": "big"
+        },
+        {
+          "id": "urxav_wa_jobs",
+          "text": "How can I help?",
+          "next": "jobs"
         }
       ],
       "editor": {
@@ -1275,7 +1547,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4040
+        "y": 4790
       }
     },
     "frost_talk": {
@@ -1453,7 +1725,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 3370,
         "y": 40
       }
     },
@@ -1484,7 +1756,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 3740,
         "y": 40
       }
     },
@@ -1498,7 +1770,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 4110,
         "y": 40
       }
     },
@@ -1517,7 +1789,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 4480,
         "y": 40
       }
     },
@@ -1548,7 +1820,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 4850,
         "y": 40
       }
     },
@@ -1562,7 +1834,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 5220,
         "y": 40
       }
     },
@@ -1581,7 +1853,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 5590,
         "y": 40
       }
     },
@@ -1612,7 +1884,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 5960,
         "y": 40
       }
     },
@@ -1626,7 +1898,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 6330,
         "y": 40
       }
     },
@@ -1645,7 +1917,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 6700,
         "y": 40
       }
     },
@@ -1676,7 +1948,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 7070,
         "y": 40
       }
     },
@@ -1690,7 +1962,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 7440,
         "y": 40
       }
     },
@@ -1709,7 +1981,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 7810,
         "y": 40
       }
     },
@@ -1740,7 +2012,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 8180,
         "y": 40
       }
     },
@@ -1754,7 +2026,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 8550,
         "y": 40
       }
     },
@@ -1773,7 +2045,7 @@
         }
       ],
       "editor": {
-        "x": 8550,
+        "x": 8920,
         "y": 40
       }
     },
@@ -1804,7 +2076,7 @@
         }
       ],
       "editor": {
-        "x": 8920,
+        "x": 9290,
         "y": 40
       }
     },
@@ -1818,7 +2090,7 @@
         }
       ],
       "editor": {
-        "x": 9290,
+        "x": 9660,
         "y": 40
       }
     },
@@ -1837,7 +2109,7 @@
         }
       ],
       "editor": {
-        "x": 9660,
+        "x": 10030,
         "y": 40
       }
     },
@@ -1868,7 +2140,7 @@
         }
       ],
       "editor": {
-        "x": 10030,
+        "x": 10400,
         "y": 40
       }
     },
@@ -1882,7 +2154,7 @@
         }
       ],
       "editor": {
-        "x": 10400,
+        "x": 10770,
         "y": 40
       }
     },
@@ -1901,7 +2173,7 @@
         }
       ],
       "editor": {
-        "x": 10770,
+        "x": 11140,
         "y": 40
       }
     },
@@ -1932,7 +2204,7 @@
         }
       ],
       "editor": {
-        "x": 11140,
+        "x": 11510,
         "y": 40
       }
     },
@@ -1946,7 +2218,7 @@
         }
       ],
       "editor": {
-        "x": 11510,
+        "x": 11880,
         "y": 40
       }
     },
@@ -1966,7 +2238,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 290
+        "y": 1040
       }
     },
     "q_gwyn": {
@@ -1997,7 +2269,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 290
+        "y": 1290
       }
     },
     "q_gwyn_ok": {
@@ -2011,7 +2283,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 40
+        "y": 290
       }
     },
     "op_yogurt": {
@@ -2029,7 +2301,7 @@
         }
       ],
       "editor": {
-        "x": 11880,
+        "x": 12250,
         "y": 40
       }
     },
@@ -2060,7 +2332,7 @@
         }
       ],
       "editor": {
-        "x": 12250,
+        "x": 12620,
         "y": 40
       }
     },
@@ -2074,7 +2346,7 @@
         }
       ],
       "editor": {
-        "x": 12620,
+        "x": 12990,
         "y": 40
       }
     },
@@ -2094,7 +2366,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1040
+        "y": 2290
       }
     },
     "q_silver": {
@@ -2125,7 +2397,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 540
+        "y": 1790
       }
     },
     "q_silver_ok": {
@@ -2139,7 +2411,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 290
+        "y": 790
       }
     },
     "op_float": {
@@ -2157,7 +2429,7 @@
         }
       ],
       "editor": {
-        "x": 12990,
+        "x": 13360,
         "y": 40
       }
     },
@@ -2188,7 +2460,7 @@
         }
       ],
       "editor": {
-        "x": 13360,
+        "x": 13730,
         "y": 40
       }
     },
@@ -2202,7 +2474,7 @@
         }
       ],
       "editor": {
-        "x": 13730,
+        "x": 14100,
         "y": 40
       }
     },
@@ -2221,7 +2493,7 @@
         }
       ],
       "editor": {
-        "x": 14100,
+        "x": 14470,
         "y": 40
       }
     },
@@ -2240,7 +2512,7 @@
         }
       ],
       "editor": {
-        "x": 14470,
+        "x": 14840,
         "y": 40
       }
     },
@@ -2259,7 +2531,7 @@
         }
       ],
       "editor": {
-        "x": 14840,
+        "x": 15210,
         "y": 40
       }
     },
@@ -2278,7 +2550,7 @@
         }
       ],
       "editor": {
-        "x": 15210,
+        "x": 15580,
         "y": 40
       }
     },
@@ -3210,6 +3482,1535 @@
         "x": 40,
         "y": 3790
       }
+    },
+    "jobs": {
+      "text": "Work? For the Order? Always. I've got a list. It's written on my arm, so it smudges. Pick one.",
+      "options": [
+        {
+          "id": "urxav_jb_fp9",
+          "text": "A tournament?",
+          "next": "op_fp9",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_fp9_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_jb_theme",
+          "text": "A dinner?",
+          "next": "op_theme",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_theme_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_jb_more",
+          "text": "More jobs?",
+          "next": "jobs2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "jobs2": {
+      "text": "Further down the arm. Near the elbow. That's where I keep the weird ones.",
+      "options": [
+        {
+          "id": "urxav_jb2_kidney",
+          "text": "Food for Phineas?",
+          "next": "op_kidney",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_kidney_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_jb2_puppy",
+          "text": "Strange squeaks?",
+          "next": "op_puppy",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_puppy_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_jb2_more",
+          "text": "Other leads?",
+          "next": "jobs3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "jobs3": {
+      "text": "Last ones, by the wrist. Some only show up once you've done my older jobs. If it's blank, you did everything. Wow.",
+      "options": [
+        {
+          "id": "urxav_jb3_lyn",
+          "text": "A gift for a lady?",
+          "next": "op_lyn",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_lyn_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_jb3_kticket",
+          "text": "Kallark's ticket?",
+          "next": "op_kticket",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_ticket_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urxav_q_kticket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_jb3_gate",
+          "text": "Gate practice?",
+          "next": "op_gate",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_keys_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urxav_q_gate_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3040
+      }
+    },
+    "stories": {
+      "text": "War stories! I have three good ones and one I don't tell. Pick a good one.",
+      "options": [
+        {
+          "id": "urxav_st_fp",
+          "text": "Fighting Power?",
+          "next": "fighting_power"
+        },
+        {
+          "id": "urxav_st_ytt",
+          "text": "The rock monkeys?",
+          "next": "ytt"
+        },
+        {
+          "id": "urxav_st_marg",
+          "text": "Margaret?",
+          "next": "margaret"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "fighting_power": {
+      "text": "Fighting Power 8. The big Azveltara tournament. I told Kuroyami I'd bring him down. Then Bei Mei X'hirt won it. I let him. Strategically.",
+      "options": [
+        {
+          "id": "urxav_fp_kuro",
+          "text": "Kuroyami?",
+          "next": "fp_kuro"
+        },
+        {
+          "id": "urxav_fp_lyn",
+          "text": "Why were you there?",
+          "next": "lyn"
+        },
+        {
+          "id": "urxav_fp_nine",
+          "text": "Rematch?",
+          "next": "op_fp9"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "fp_kuro": {
+      "text": "Kuroyami laughed at me. In a bath. He was in the bath, I was fully dressed. Somehow that made it worse. Fighting Power 9 is my revenge.",
+      "options": [
+        {
+          "id": "urxav_fpk_ok",
+          "text": "Bath revenge. Noted.",
+          "next": "stories"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "lyn": {
+      "text": "Lyn Azveltara. Master assassin, warden of the realm. My personal date. She says she isn't. That's exactly what an assassin would say.",
+      "options": [
+        {
+          "id": "urxav_ly_letters",
+          "text": "Does she write back?",
+          "next": "lyn_letters"
+        },
+        {
+          "id": "urxav_ly_gift",
+          "text": "Send her something?",
+          "next": "op_lyn"
+        },
+        {
+          "id": "urxav_ly_gwyn",
+          "text": "And Gwyneth?",
+          "next": "gwyneth"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "lyn_letters": {
+      "text": "I write every week. Nothing. Either she's very busy assassinating people, or... no. She's busy. Long distance killed me and Gwyneth once. Not again.",
+      "options": [
+        {
+          "id": "urxav_ll_ok",
+          "text": "Keep writing.",
+          "next": "stories"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "ytt": {
+      "text": "Rock monkeys in a canyon. Ytts. Hit one and it copies you. One wore my face. It looked great. It died anyway. Inspiring, really.",
+      "options": [
+        {
+          "id": "urxav_yt_more",
+          "text": "Two of you?",
+          "next": "ytt_more"
+        },
+        {
+          "id": "urxav_yt_here",
+          "text": "Any on Thalassa?",
+          "next": "ytt_here"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "ytt_more": {
+      "text": "For a moment there were two Xaviuses. Gwyneth didn't know which one to yell at. So she yelled at both. Then demoted the real one. Me.",
+      "options": [
+        {
+          "id": "urxav_ytm_ok",
+          "text": "Classic.",
+          "next": "stories"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "ytt_here": {
+      "text": "No Ytts here. But a rock by the pier looked at me funny yesterday. I hit it. It didn't turn into me. Good. Also my hand hurts.",
+      "options": [
+        {
+          "id": "urxav_yth_ok",
+          "text": "Stop hitting rocks.",
+          "next": "stories"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "margaret": {
+      "text": "Margaret O'Malley, a Silvermine prisoner. Tall. Beautiful. Bit dwarfy. I gave Margaret my uniform, for warmth, and a whole cell to themself.",
+      "options": [
+        {
+          "id": "urxav_mg_then",
+          "text": "And then?",
+          "next": "margaret_cell"
+        },
+        {
+          "id": "urxav_mg_dinner",
+          "text": "Did they like it there?",
+          "next": "op_theme"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "margaret_cell": {
+      "text": "And then I was in the cell, in my smalls, and Margaret was me. Chilly Wizzy said: He kind of looks like Xavius. Rude. Accurate.",
+      "options": [
+        {
+          "id": "urxav_mgc_ok",
+          "text": "Oh, Xavius.",
+          "next": "stories"
+        },
+        {
+          "id": "urxav_mgc_fourth",
+          "text": "You died there, right?",
+          "next": "fourth",
+          "if": [
+            {
+              "type": "rep",
+              "min": 4
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "fourth": {
+      "text": "Fourth in the squad to die. I keep a little list. Every morning I wave at the first three. Chilly Wizzy, number five, waves back. Here. For the list.",
+      "options": [
+        {
+          "id": "urxav_fo_take",
+          "text": "I'll keep it safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-block-sea_lantern",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_fourth_told"
+            }
+          ]
+        },
+        {
+          "id": "urxav_fo_back",
+          "text": "Morbid. Nice.",
+          "next": "stories"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "tambok_regular": {
+      "text": "Psst. {name}. Tambok lives in a city where it doesn't matter if you're alive or dead, as long as there's a story about you. I'm dead. I have stories. I'm a regular.",
+      "options": [
+        {
+          "id": "urxav_tr_ok",
+          "text": "VIP frog guest.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_tambok_told"
+            }
+          ]
+        },
+        {
+          "id": "urxav_tr_back",
+          "text": "Sure, Xavius.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_tambok_told"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6040
+      }
+    },
+    "kallark_amends": {
+      "text": "Kallark found the ticket in his beard. He knew it was me. He said thanks. Then he hugged me. Beard first. Annihilus licked my ear. We're... frisbee pals?",
+      "options": [
+        {
+          "id": "urxav_kam_aw",
+          "text": "That's lovely.",
+          "next": "kallark_amends2"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "kallark_amends2": {
+      "text": "Don't tell Gwyneth. Or Dave, he'll write fan fiction about it. Here, he gave me this for you. I didn't open it. I opened it.",
+      "options": [
+        {
+          "id": "urxav_kam2_take",
+          "text": "Thanks, frisbee pal.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_kallark_told"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "op_fp8": {
+      "text": "I've been thinking about Fighting Power 8 again. Don't ask. Okay, ask. Please ask.",
+      "options": [
+        {
+          "id": "urxav_ofp8_ask",
+          "text": "What happened?",
+          "next": "fighting_power"
+        },
+        {
+          "id": "urxav_ofp8_no",
+          "text": "I won't ask.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 15950,
+        "y": 40
+      }
+    },
+    "op_ytt": {
+      "text": "Quick, hit me. Not hard. I want to see if you turn into me. Old Ytt habit. No? Fine.",
+      "options": [
+        {
+          "id": "urxav_oytt_why",
+          "text": "Turn into you?",
+          "next": "ytt"
+        },
+        {
+          "id": "urxav_oytt_no",
+          "text": "I'm not hitting you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 16320,
+        "y": 40
+      }
+    },
+    "op_margaret": {
+      "text": "If a tall dwarf in a lifeguard shirt says they're me, they're not me. I'm me. Probably. Long story.",
+      "options": [
+        {
+          "id": "urxav_omg_story",
+          "text": "Tell me.",
+          "next": "margaret"
+        },
+        {
+          "id": "urxav_omg_no",
+          "text": "You seem like you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 16690,
+        "y": 40
+      }
+    },
+    "op_paradox": {
+      "text": "Phineas says I'm living in a paradox. Dead, but on a beach, tanning. What's a paradox? Two doctors?",
+      "options": [
+        {
+          "id": "urxav_opd_sort",
+          "text": "Sort of.",
+          "next": "greet"
+        },
+        {
+          "id": "urxav_opd_phin",
+          "text": "Ask Phineas.",
+          "next": "phineas"
+        }
+      ],
+      "editor": {
+        "x": 17060,
+        "y": 40
+      }
+    },
+    "op_fp9": {
+      "text": "Fighting Power 9 is happening! Here, on the beach! I'm organizing it, so I can't lose. That's the rule now.",
+      "options": [
+        {
+          "id": "urxav_opfp9_yes",
+          "text": "Need prizes?",
+          "next": "q_fp9"
+        },
+        {
+          "id": "urxav_opfp9_no",
+          "text": "You'll lose.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "q_fp9": {
+      "text": "Prizes! Two bags of medals for the winner and five soda pops for the losers. Mostly for me, statistically.",
+      "options": [
+        {
+          "id": "urxav_qfp9_take",
+          "text": "Medals and soda.",
+          "next": "q_fp9_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_fp9_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_fp9_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qfp9_busy",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "q_fp9_ok": {
+      "text": "Excellent. If Kuroyami turns up, tell him the sand is MY turf. Sand-wrestling. No baths.",
+      "options": [
+        {
+          "id": "urxav_qfp9_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "op_lyn": {
+      "text": "Do you know Lyn Azveltara? Master assassin. My personal date. She hasn't answered my letters. Shy.",
+      "options": [
+        {
+          "id": "urxav_oplyn_yes",
+          "text": "Send a gift?",
+          "next": "q_lyn"
+        },
+        {
+          "id": "urxav_oplyn_no",
+          "text": "Personal date?",
+          "next": "lyn"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "q_lyn": {
+      "text": "Three jars of honey and an ice cream sammy. Bath-house snacks. She loves a bath. Assassins are very clean.",
+      "options": [
+        {
+          "id": "urxav_qlyn_take",
+          "text": "Honey and a sammy.",
+          "next": "q_lyn_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_lyn_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_lyn_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qlyn_busy",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "q_lyn_ok": {
+      "text": "I'll leave them at her table. Not creepy. Romantic. There's a difference. It's mostly the honey.",
+      "options": [
+        {
+          "id": "urxav_qlyn_bye",
+          "text": "Sure it is.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "op_kidney": {
+      "text": "Phineas ate a clam eye again. Do we eat the eyes? No! We usually eat the kidneys. We're not savages.",
+      "options": [
+        {
+          "id": "urxav_opkidney_yes",
+          "text": "Kidneys, then?",
+          "next": "q_kidney"
+        },
+        {
+          "id": "urxav_opkidney_no",
+          "text": "Gross.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
+      }
+    },
+    "q_kidney": {
+      "text": "Three fried chicken. Kidney-shaped, roughly. And three mint leaves to wash the eye taste out of everyone's mouth.",
+      "options": [
+        {
+          "id": "urxav_qkidney_take",
+          "text": "Chicken and mint.",
+          "next": "q_kidney_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_kidney_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_kidney_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qkidney_busy",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "q_kidney_ok": {
+      "text": "Civilised elf food. If Phineas offers you an eye, say no. Firmly. He'll ask twice.",
+      "options": [
+        {
+          "id": "urxav_qkidney_bye",
+          "text": "Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "op_theme": {
+      "text": "Margaret once asked me: Do you have theme nights for dinner? We didn't. Now I want one. On the beach.",
+      "options": [
+        {
+          "id": "urxav_optheme_yes",
+          "text": "What theme?",
+          "next": "q_theme"
+        },
+        {
+          "id": "urxav_optheme_no",
+          "text": "Margaret?",
+          "next": "margaret"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "q_theme": {
+      "text": "Prison Night! Two boulder burgers and two Goat Town stews. Boulder burgers. I'll keep them where I can see them.",
+      "options": [
+        {
+          "id": "urxav_qtheme_take",
+          "text": "Burgers and stew.",
+          "next": "q_theme_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_theme_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_theme_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qtheme_busy",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "q_theme_ok": {
+      "text": "I'll bring both keys. Nobody gets locked in this time. Especially not the host.",
+      "options": [
+        {
+          "id": "urxav_qtheme_bye",
+          "text": "Smart.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "op_kticket": {
+      "text": "Kallark keeps staring at my laminated ticket. I froze him, and his ticket shattered. Maybe I owe him one.",
+      "options": [
+        {
+          "id": "urxav_opkticket_yes",
+          "text": "Make him one?",
+          "next": "q_kticket"
+        },
+        {
+          "id": "urxav_opkticket_no",
+          "text": "Let him stare.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6290
+      }
+    },
+    "q_kticket": {
+      "text": "Five playing cards to draw on and an ochre froglight. Tambok is a frog. It needs frog energy. Don't say it's from me.",
+      "options": [
+        {
+          "id": "urxav_qkticket_take",
+          "text": "Cards and froglight.",
+          "next": "q_kticket_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_kticket_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_kticket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qkticket_busy",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6290
+      }
+    },
+    "q_kticket_ok": {
+      "text": "If he asks, it fell from the sky. Like Mjollnir. Or a boulder. A nice boulder.",
+      "options": [
+        {
+          "id": "urxav_qkticket_bye",
+          "text": "Mum's the word.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "op_puppy": {
+      "text": "Something squeaks under Trandon's stall. Last time, in a burning barn, the squeaks were a toy. Toy again, probably.",
+      "options": [
+        {
+          "id": "urxav_oppuppy_yes",
+          "text": "Find out?",
+          "next": "q_puppy"
+        },
+        {
+          "id": "urxav_oppuppy_no",
+          "text": "It's puppies.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2790
+      }
+    },
+    "q_puppy": {
+      "text": "Two baskets of hush puppies and six bones. Bait. If it eats, it's a puppy. If it doesn't, it's a toy. Science.",
+      "options": [
+        {
+          "id": "urxav_qpuppy_take",
+          "text": "Hush puppies, bones.",
+          "next": "q_puppy_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_puppy_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_puppy_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qpuppy_busy",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "q_puppy_ok": {
+      "text": "Kallark found the last one. A Pot Puppy. It lives in his beard now. He's not getting this one too.",
+      "options": [
+        {
+          "id": "urxav_qpuppy_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "op_gate": {
+      "text": "Gwyneth gave me the keys once. I unlocked the gate, ran back for her, and... boulder. Next time I drill first.",
+      "options": [
+        {
+          "id": "urxav_opgate_yes",
+          "text": "A gate drill?",
+          "next": "q_gate"
+        },
+        {
+          "id": "urxav_opgate_no",
+          "text": "Don't run back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6540
+      }
+    },
+    "q_gate": {
+      "text": "Two wall chains and four chains. I'll build a practice gate by the tower. Unlock, run, don't look up. Repeat.",
+      "options": [
+        {
+          "id": "urxav_qgate_take",
+          "text": "Chains, got it.",
+          "next": "q_gate_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_gate_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_gate_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qgate_busy",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6540
+      }
+    },
+    "q_gate_ok": {
+      "text": "Ten drills a day. For the war. The Grand Paladin needs a guard who opens gates AND survives it.",
+      "options": [
+        {
+          "id": "urxav_qgate_bye",
+          "text": "Glory!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "urxav_fp9_tdone": {
+      "text": "Prize table set. I entered, I judged, I won. Nobody else signed up. Champion! Have some cake.",
+      "options": [
+        {
+          "id": "urxav_q_fp9_tdone_paid",
+          "text": "Congrats, champ.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bagofmedals",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-sodapop",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bagofmedals",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-sodapop",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_fp9_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "urxav_fp9_tin": {
+      "text": "Medals! Soda! Fighting Power 9 is officially funded! Bei Mei can watch from the sidelines.",
+      "options": [
+        {
+          "id": "urxav_q_fp9_tin_give",
+          "text": "Your prizes.",
+          "next": "urxav_fp9_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bagofmedals",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-sodapop",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_fp9_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "urxav_lyn_tdone": {
+      "text": "Left it at her table with a note. The plate came back empty with a note: Who? She's playing hard to get! Sprinkles?",
+      "options": [
+        {
+          "id": "urxav_q_lyn_tdone_paid",
+          "text": "She's... coy.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-icecreamsammy",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-icecreamsammy",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-sprinkles",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_lyn_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "urxav_lyn_tin": {
+      "text": "Honey and a sammy! Lyn's going to love this. Or her guards will. Either way, eaten.",
+      "options": [
+        {
+          "id": "urxav_q_lyn_tin_give",
+          "text": "Gift for Lyn.",
+          "next": "urxav_lyn_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-icecreamsammy",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_lyn_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    },
+    "urxav_kidney_tdone": {
+      "text": "Mmm. Crunchy. Nothing looking back at me. Phineas found an eye in it anyway. Somehow. Have some bread.",
+      "options": [
+        {
+          "id": "urxav_q_kidney_tdone_paid",
+          "text": "Bon appetit.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-friedchicken",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-friedchicken",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_kidney_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "urxav_kidney_tin": {
+      "text": "Fried chicken and mint! Proper food! Hide it from Phineas, he'll go looking for the eyes.",
+      "options": [
+        {
+          "id": "urxav_q_kidney_tin_give",
+          "text": "Chicken and mint.",
+          "next": "urxav_kidney_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-friedchicken",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_kidney_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
+    },
+    "urxav_theme_tdone": {
+      "text": "Table set. I stared down the boulder burger for an hour. Then I ate it. Victory. Have some pink goat milk.",
+      "options": [
+        {
+          "id": "urxav_q_theme_tdone_paid",
+          "text": "Very brave.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-boulderburger",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-goattownstew",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-boulderburger",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-goattownstew",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pinkgoatmilk",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_theme_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
+    },
+    "urxav_theme_tin": {
+      "text": "Burgers! Stew! Prison Night is go! Careful with those burgers. They're boulders. Small ones. Still.",
+      "options": [
+        {
+          "id": "urxav_q_theme_tin_give",
+          "text": "Prison Night food.",
+          "next": "urxav_theme_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-boulderburger",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-goattownstew",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_theme_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5040
+      }
+    },
+    "urxav_kticket_tdone": {
+      "text": "Drew a frog. Spelled Tambok wrong on purpose, they're all wrong. Hid it in his beard. Annihilus approved. A pearl.",
+      "options": [
+        {
+          "id": "urxav_q_kticket_tdone_paid",
+          "text": "Very decent.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-block-ochre_froglight",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-playingcard",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-block-ochre_froglight",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_kticket_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5540
+      }
+    },
+    "urxav_kticket_tin": {
+      "text": "Cards and a froglight! Quick, before I change my mind about being a good person.",
+      "options": [
+        {
+          "id": "urxav_q_kticket_tin_give",
+          "text": "Ticket supplies.",
+          "next": "urxav_kticket_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-block-ochre_froglight",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_kticket_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5290
+      }
+    },
+    "urxav_puppy_tdone": {
+      "text": "It ate everything. And my whistle. It's a puppy. Trandon wants me to pay for it now. Cheese, quick, before he sees.",
+      "options": [
+        {
+          "id": "urxav_q_puppy_tdone_paid",
+          "text": "Congrats, dad.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hushpuppies",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-hushpuppies",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-cheese",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_puppy_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5790
+      }
+    },
+    "urxav_puppy_tin": {
+      "text": "Hush puppies and bones! Let's settle this. Toy or puppy? Toy, probably.",
+      "options": [
+        {
+          "id": "urxav_q_puppy_tin_give",
+          "text": "Your bait.",
+          "next": "urxav_puppy_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hushpuppies",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_puppy_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5540
+      }
+    },
+    "urxav_gate_tdone": {
+      "text": "Unlocked it. Ran. Looked up. Nothing fell. Did it nine more times. I'm cured. Mostly. Have two potions.",
+      "options": [
+        {
+          "id": "urxav_q_gate_tdone_paid",
+          "text": "Gate master.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wallchains",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-block-chain",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wallchains",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-block-chain",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_gate_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6040
+      }
+    },
+    "urxav_gate_tin": {
+      "text": "Chains! My practice gate! Stand back, I'm about to unlock something heroically.",
+      "options": [
+        {
+          "id": "urxav_q_gate_tin_give",
+          "text": "Your chains.",
+          "next": "urxav_gate_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wallchains",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-block-chain",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_gate_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5790
+      }
     }
   },
   "quests": {
@@ -3264,6 +5065,34 @@
     "urxav_q_float": {
       "title": "Float Patch",
       "summary": "Xavius's beach float sprang a leak during a slow motion run. Bring two rolls of duct tape."
+    },
+    "urxav_q_fp9": {
+      "title": "Fighting Power 9",
+      "summary": "Xavius runs his own beach tournament so he can't lose. Bring two bags of medals and five soda pops."
+    },
+    "urxav_q_lyn": {
+      "title": "Gift for Lyn",
+      "summary": "Xavius says the assassin Lyn Azveltara is his date. Bring three honey and an ice cream sammy for her."
+    },
+    "urxav_q_kidney": {
+      "title": "Kidneys, Not Eyes",
+      "summary": "Phineas eats clam eyes. Xavius wants proper food: three fried chicken and three mint leaves."
+    },
+    "urxav_q_theme": {
+      "title": "Prison Theme Night",
+      "summary": "Margaret asked about theme nights. Xavius wants two boulder burgers and two Goat Town stews."
+    },
+    "urxav_q_kticket": {
+      "title": "A Ticket for Kallark",
+      "summary": "Xavius shattered Kallark's Tambok Ticket. Bring five playing cards and an ochre froglight for a new one."
+    },
+    "urxav_q_puppy": {
+      "title": "Toy or Puppy?",
+      "summary": "Something squeaks under Trandon's stall. Bring two hush puppies and six bones as bait."
+    },
+    "urxav_q_gate": {
+      "title": "Gate Drill",
+      "summary": "Xavius wants to practise opening gates without dying. Bring two wall chains and four chains."
     }
   }
 }

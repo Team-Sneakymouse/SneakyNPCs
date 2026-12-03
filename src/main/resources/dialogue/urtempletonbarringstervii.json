@@ -21,6 +21,64 @@
       ]
     },
     {
+      "node": "urtem_porcpeace_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_porcpeace_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_porcpeace_done"
+        },
+        {
+          "type": "has",
+          "item": "item-salmonsushi",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtem_sign_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_sign_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_sign_done"
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-guano",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "porc_gift",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_porcpeace_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_porcgift_heard"
+        },
+        {
+          "type": "chance",
+          "percent": 40
+        }
+      ]
+    },
+    {
       "node": "urtem_honey_tin",
       "if": [
         {
@@ -301,7 +359,11 @@
         "op_carell",
         "op_xav",
         "op_name",
-        "op_plan"
+        "op_plan",
+        "op_doubles",
+        "op_porcs",
+        "op_cookies",
+        "op_sign"
       ]
     }
   ],
@@ -361,6 +423,14 @@
     "urtem_q_refill": {
       "title": "Topping It Up",
       "summary": "The tonic bottle is lighter than it should be. Two small mana potions to top it up, quietly."
+    },
+    "urtem_q_porcpeace": {
+      "title": "Not Porc Slaughterers",
+      "summary": "Templeton never wanted to hurt porcs. Three salmon sushi as a peace offering for Bill and Steve."
+    },
+    "urtem_q_sign": {
+      "title": "A Proper Sign",
+      "summary": "Four driftwood and three gull guano for a sign that spells Temple. Ton. Barring. Ster. right."
     }
   },
   "nodes": {
@@ -524,11 +594,13 @@
         "Oh, it's you. Splendid. Phineas called me a card that doesn't exist this morning. Rude, and also impossible.",
         "Templeton Barringster the Seventh, at your service. Temple. Ton. You remember. What do you need, {name}?",
         "{name}. Have you seen a small elf in a cape far too long for him? He owes me one spoonful. Ahem. What is it?",
-        "Mind the bottle, {name}, it's the family tonic. Not mine. I'm the sane one. What can I do for you?"
+        "Mind the bottle, {name}, it's the family tonic. Not mine. I'm the sane one. What can I do for you?",
+        "{name}! Mind the twins, Anthony and Amy are napping in the sand. Invisible, but napping. What is it?",
+        "Ah, {name}. I just waved at a porc. Personal growth. Glory to the Grand Paladin. What do you need?"
       ],
       "editor": {
         "x": 40,
-        "y": 3790
+        "y": 4540
       }
     },
     "topics": {
@@ -556,7 +628,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4040
+        "y": 4540
       }
     },
     "about": {
@@ -1156,7 +1228,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4290
+        "y": 4790
       }
     },
     "phin_past": {
@@ -1199,6 +1271,11 @@
           "id": "urtem_ppo_back",
           "text": "Back.",
           "next": "greet"
+        },
+        {
+          "id": "urtem_ppo_peace",
+          "text": "Porc slaughterers?",
+          "next": "porc_peace"
         }
       ],
       "editor": {
@@ -1875,6 +1952,11 @@
           "id": "urtem_np2_back",
           "text": "Family.",
           "next": "greet"
+        },
+        {
+          "id": "urtem_np2_bann",
+          "text": "Who says Bannister?",
+          "next": "bannister"
         }
       ],
       "editor": {
@@ -1927,7 +2009,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4540
+        "y": 5040
       }
     },
     "jobs_med": {
@@ -2053,7 +2135,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4790
+        "y": 5040
       }
     },
     "jobs_me": {
@@ -2167,7 +2249,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 5290
+        "y": 5540
       }
     },
     "q_honey": {
@@ -2293,7 +2375,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4290
+        "y": 4540
       }
     },
     "q_blanket": {
@@ -2335,7 +2417,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4540
+        "y": 4790
       }
     },
     "q_cats": {
@@ -2377,7 +2459,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3540
+        "y": 4290
       }
     },
     "q_tea": {
@@ -2419,7 +2501,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3790
+        "y": 4540
       }
     },
     "q_sprites": {
@@ -2545,7 +2627,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 5040
+        "y": 5290
       }
     },
     "q_ruby": {
@@ -2713,7 +2795,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4040
+        "y": 4790
       }
     },
     "q_refill": {
@@ -2755,7 +2837,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3290
+        "y": 4040
       }
     },
     "q_ok": {
@@ -2765,6 +2847,11 @@
           "id": "urtem_qok_ok",
           "text": "Back soon.",
           "next": "greet"
+        },
+        {
+          "id": "urtem_qok_more",
+          "text": "Anything else?",
+          "next": "jobs_new"
         }
       ],
       "alt": [
@@ -2773,7 +2860,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4040
+        "y": 4290
       }
     },
     "urtem_honey_tdone": {
@@ -2815,7 +2902,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 540
+        "y": 1040
       }
     },
     "urtem_honey_tin": {
@@ -2841,7 +2928,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 290
+        "y": 1040
       }
     },
     "urtem_grapes_tdone": {
@@ -2883,7 +2970,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 790
+        "y": 1290
       }
     },
     "urtem_grapes_tin": {
@@ -2909,7 +2996,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 540
+        "y": 1290
       }
     },
     "urtem_cookies_tdone": {
@@ -2951,7 +3038,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1040
+        "y": 1540
       }
     },
     "urtem_cookies_tin": {
@@ -2977,7 +3064,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 790
+        "y": 1540
       }
     },
     "urtem_blanket_tdone": {
@@ -3019,7 +3106,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1290
+        "y": 1790
       }
     },
     "urtem_blanket_tin": {
@@ -3045,7 +3132,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1040
+        "y": 1790
       }
     },
     "urtem_cats_tdone": {
@@ -3087,7 +3174,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1540
+        "y": 2040
       }
     },
     "urtem_cats_tin": {
@@ -3113,7 +3200,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1290
+        "y": 2040
       }
     },
     "urtem_tea_tdone": {
@@ -3165,7 +3252,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1790
+        "y": 2290
       }
     },
     "urtem_tea_tin": {
@@ -3196,7 +3283,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1540
+        "y": 2290
       }
     },
     "urtem_sprites_tdone": {
@@ -3248,7 +3335,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2040
+        "y": 2540
       }
     },
     "urtem_sprites_tin": {
@@ -3279,7 +3366,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1790
+        "y": 2540
       }
     },
     "urtem_mug_tdone": {
@@ -3321,7 +3408,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2290
+        "y": 2790
       }
     },
     "urtem_mug_tin": {
@@ -3347,7 +3434,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2040
+        "y": 2790
       }
     },
     "urtem_cloth_tdone": {
@@ -3389,7 +3476,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2540
+        "y": 3040
       }
     },
     "urtem_cloth_tin": {
@@ -3415,7 +3502,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2290
+        "y": 3040
       }
     },
     "urtem_ruby_tdone": {
@@ -3457,7 +3544,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2790
+        "y": 3290
       }
     },
     "urtem_ruby_tin": {
@@ -3483,7 +3570,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2540
+        "y": 3290
       }
     },
     "urtem_badge_tdone": {
@@ -3535,7 +3622,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3040
+        "y": 3540
       }
     },
     "urtem_badge_tin": {
@@ -3566,7 +3653,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2790
+        "y": 3540
       }
     },
     "urtem_bones_tdone": {
@@ -3608,7 +3695,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3290
+        "y": 3790
       }
     },
     "urtem_bones_tin": {
@@ -3634,7 +3721,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3040
+        "y": 3790
       }
     },
     "urtem_reunion_tdone": {
@@ -3676,7 +3763,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3540
+        "y": 4040
       }
     },
     "urtem_reunion_tin": {
@@ -3702,7 +3789,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3290
+        "y": 4040
       }
     },
     "urtem_refill_tdone": {
@@ -3749,7 +3836,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3790
+        "y": 4290
       }
     },
     "urtem_refill_tin": {
@@ -3775,7 +3862,519 @@
       ],
       "editor": {
         "x": 40,
+        "y": 4290
+      }
+    },
+    "q_porcpeace_offer": {
+      "text": "Ca-Rell's porcs, Bill and Steve, flinch when I walk by. I fought their old boss. I never wanted to! Three salmon sushi, please. Porcs like fish that's already mushy.",
+      "options": [
+        {
+          "id": "urtem_qporcpeace_yes",
+          "text": "Three salmon sushi.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_porcpeace_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_porcpeace_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qporcpeace_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_porcpeace_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qporcpeace_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "q_sign_offer": {
+      "text": "Temple. Ton. Barring. Ster. Nobody gets it right. I want a sign. Four driftwood for the board and three guano for paint. Gull guano. It's the only paint on Thalassa.",
+      "options": [
+        {
+          "id": "urtem_qsign_yes",
+          "text": "Wood and guano.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_sign_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_sign_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qsign_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_sign_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qsign_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "jobs_new": {
+      "text": "Anything else? Well. Two small matters. One of the heart, and one of the spelling.",
+      "options": [
+        {
+          "id": "urtem_jn_porcs",
+          "text": "The heart one?",
+          "next": "q_porcpeace_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_porcpeace_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jn_sign",
+          "text": "The spelling one?",
+          "next": "q_sign_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_sign_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jn_back",
+          "text": "Never mind.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "porc_peace": {
+      "text": "I never wanted to hurt Porcs. They cry purple, from the eye holes. Ca-Rell's two, Bill and Steve, still flinch when I walk past. I'm the nice one!",
+      "options": [
+        {
+          "id": "urtem_pc_fix",
+          "text": "Make peace?",
+          "next": "q_porcpeace_offer"
+        },
+        {
+          "id": "urtem_pc_cry",
+          "text": "They cry purple?",
+          "next": "porc_cry"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "porc_cry": {
+      "text": "Ooze. It leaks out when they want sympathy. Ca-Rell says it's fake. Steve also says he has eleven aunts. I sent all eleven a card. Very proper.",
+      "options": [
+        {
+          "id": "urtem_pcc_back",
+          "text": "Very kind.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
         "y": 3540
+      }
+    },
+    "bannister": {
+      "text": "DeNada. Every time. 'Way to accidentally do a good job there, Bannister.' Accidentally! I meant every gust of that Wind Blast. Most of them.",
+      "options": [
+        {
+          "id": "urtem_bn_sign",
+          "text": "You need a sign.",
+          "next": "q_sign_offer"
+        },
+        {
+          "id": "urtem_bn_gold",
+          "text": "Rich AND talented?",
+          "next": "roamin",
+          "if": [
+            {
+              "type": "rep",
+              "min": 7
+            }
+          ]
+        },
+        {
+          "id": "urtem_bn_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "roamin": {
+      "text": "The gold? Before Danevur the heavens simply paid me. Five hundred gold, because a thief named Yumi was once allowed to surrender. Long story. It's why the cloak fits.",
+      "options": [
+        {
+          "id": "urtem_rm_back",
+          "text": "Lucky.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "op_doubles": {
+      "text": "Kallark and Trusty rolled dice for the frisbee. Two sixes! Oh, doubles, he goes to jail! ...Nobody laughed. It's a classic, {name}.",
+      "options": [
+        {
+          "id": "urtem_od_jail",
+          "text": "Which jail?",
+          "next": "op_doubles2"
+        },
+        {
+          "id": "urtem_od_back",
+          "text": "A classic.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "op_doubles2": {
+      "text": "I said it at Danevur when a kobold criminal rolled doubles. He did not go to jail. He went through our whole escort. Still a good line.",
+      "options": [
+        {
+          "id": "urtem_od2_back",
+          "text": "Still a good line.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "op_porcs": {
+      "text": "Bill and Steve, Ca-Rell's porcs, just waved at me. I waved back from behind a column. Wait, so now we're just porc friends? I do hope so.",
+      "options": [
+        {
+          "id": "urtem_opc_peace",
+          "text": "Make it official?",
+          "next": "q_porcpeace_offer"
+        },
+        {
+          "id": "urtem_opc_why",
+          "text": "Why behind a column?",
+          "next": "porc_peace"
+        },
+        {
+          "id": "urtem_opc_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "op_cookies": {
+      "text": "Mother's cookies arrived by post. Oatmeal and grapes. Nobody likes them, but one bite and you get an extra turn. The family eats them in battle, crying.",
+      "options": [
+        {
+          "id": "urtem_ock_try",
+          "text": "Can I try one?",
+          "next": "op_cookies2"
+        },
+        {
+          "id": "urtem_ock_back",
+          "text": "No thanks.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "op_cookies2": {
+      "text": "Brave. Here. Chew fast, before your mouth notices the grapes.",
+      "options": [
+        {
+          "id": "urtem_ock2_take",
+          "text": "...Thank you?",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scootcookie",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urtem_ock2_back",
+          "text": "On second thought.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "op_sign": {
+      "text": "Someone wrote BANNISTER in the sand by my towel. With a stick. In big letters. I know it was DeNada. In spirit. He isn't even here.",
+      "options": [
+        {
+          "id": "urtem_osg_sign",
+          "text": "Want a real sign?",
+          "next": "q_sign_offer"
+        },
+        {
+          "id": "urtem_osg_who",
+          "text": "Who's Bannister?",
+          "next": "bannister"
+        },
+        {
+          "id": "urtem_osg_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "porc_gift": {
+      "text": "{name}! Steve left a shiny pebble by my towel. Porcs give shiny things to their leader. Ca-Rell is their leader. Am I... Porbo now? Don't tell her.",
+      "options": [
+        {
+          "id": "urtem_pg_take",
+          "text": "Hail, Porbo.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_porcgift_heard"
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urtem_pg_no",
+          "text": "I won't tell.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_porcgift_heard"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urtem_porcpeace_tdone": {
+      "text": "Bill sniffed it. Steve wept purple from his eye holes. Ca-Rell says that's fake crying. I choose to believe it. Here, {name}.",
+      "options": [
+        {
+          "id": "urtem_q_porcpeace_tdone_paid",
+          "text": "Peace in our time.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-salmonsushi",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-salmonsushi",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_porcpeace_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "urtem_porcpeace_tin": {
+      "text": "Salmon sushi! Mushy enough for a porc? Squish it a bit. There. Now it's diplomacy.",
+      "options": [
+        {
+          "id": "urtem_q_porcpeace_tin_give",
+          "text": "Peace offering.",
+          "next": "urtem_porcpeace_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-salmonsushi",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_porcpeace_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "urtem_sign_tdone": {
+      "text": "TEMPLE. TON. BARRING. STER. Four parts, four planks. DeNada would still say Bannister. Let him. Here, for your trouble.",
+      "options": [
+        {
+          "id": "urtem_q_sign_tdone_paid",
+          "text": "It's perfect.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-guano",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-guano",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-vanillacupcake",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_sign_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "urtem_sign_tin": {
+      "text": "Driftwood and... yes, that's guano. Splendid. Hold your nose, {name}, we're doing calligraphy.",
+      "options": [
+        {
+          "id": "urtem_q_sign_tin_give",
+          "text": "Wood and guano.",
+          "next": "urtem_sign_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-guano",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_sign_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
       }
     }
   }

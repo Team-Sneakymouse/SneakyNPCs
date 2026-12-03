@@ -1,0 +1,24 @@
+[
+ {
+  "quest": "urtem_q_porcpeace",
+  "items": [["item-salmonsushi", 3]],
+  "notice": "Salmon sushi! Mushy enough for a porc? Squish it a bit. There. Now it's diplomacy.",
+  "give": "Peace offering.",
+  "later": "Not yet.",
+  "done": "Bill sniffed it. Steve wept purple from his eye holes. Ca-Rell says that's fake crying. I choose to believe it. Here, {name}.",
+  "thanks": "Peace in our time.",
+  "reward": [["item-pearl-raw", 2]],
+  "rep": 2
+ },
+ {
+  "quest": "urtem_q_sign",
+  "items": [["item-driftwood", 4], ["item-guano", 3]],
+  "notice": "Driftwood and... yes, that's guano. Splendid. Hold your nose, {name}, we're doing calligraphy.",
+  "give": "Wood and guano.",
+  "later": "Not yet.",
+  "done": "TEMPLE. TON. BARRING. STER. Four parts, four planks. DeNada would still say Bannister. Let him. Here, for your trouble.",
+  "thanks": "It's perfect.",
+  "reward": [["item-vanillacupcake", 2]],
+  "rep": 1
+ }
+]

@@ -326,6 +326,267 @@
       ]
     },
     {
+      "node": "urgal_s_dyn",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-dynamite",
+          "amount": 1
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_dynamite_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_dynseen"
+        }
+      ]
+    },
+    {
+      "node": "urgal_bless_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_bless_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_bless_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-light",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-orangesoda",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urgal_dynamite_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_dynamite_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_dynamite_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dynamite",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urgal_miners_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_miners_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_miners_done"
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-burgerdwarven",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urgal_corners_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_corners_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_corners_done"
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urgal_blood_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_blood_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_blood_done"
+        },
+        {
+          "type": "has",
+          "item": "item-blood",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-dark",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urgal_earplugs_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_earplugs_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_earplugs_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honeycomb",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-mintleaf",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urgal_vote_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_vote_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_vote_done"
+        },
+        {
+          "type": "has",
+          "item": "item-voteyay",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-votenay",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urgal_black_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_black_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_black_done"
+        },
+        {
+          "type": "has",
+          "item": "item-playingcard",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "money-silver",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urgal_xen_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_xen_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_xen_done"
+        },
+        {
+          "type": "has",
+          "item": "item-cheesesoup",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-bread",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urgal_diary_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_diary_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_diary_done"
+        },
+        {
+          "type": "has",
+          "item": "item-largeManaPotion",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-spellThread",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urgal_seeds_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_seeds_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_seeds_done"
+        },
+        {
+          "type": "has",
+          "item": "item-worms",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-straw",
+          "amount": 2
+        }
+      ]
+    },
+    {
       "node": "s_whisper",
       "if": [
         {
@@ -335,6 +596,32 @@
         {
           "type": "noflag",
           "flag": "urgal_whisper"
+        }
+      ]
+    },
+    {
+      "node": "urgal_news",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_met"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_r2_heard"
+        }
+      ]
+    },
+    {
+      "node": "urgal_s_hoodie",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 4
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_hoodie"
         }
       ]
     },
@@ -351,7 +638,12 @@
         "op_gwyn",
         "op_ouzo",
         "op_crimedog",
-        "op_war"
+        "op_war",
+        "urgal_op_orders",
+        "urgal_op_brows",
+        "urgal_op_insure",
+        "urgal_op_volley",
+        "urgal_op_boom"
       ]
     }
   ],
@@ -407,6 +699,50 @@
     "urgal_q_chains": {
       "title": "Honor Chains",
       "summary": "Johnny Feo's arrested again and Galen misses chaining people. Bring 5 Chains."
+    },
+    "urgal_q_bless": {
+      "title": "Blessing of Sunsword",
+      "summary": "Galen wants to bless the beach volleyball team. Bring 3 Scrolls of Light and 2 Orange Sodas."
+    },
+    "urgal_q_dynamite": {
+      "title": "Dynamite Amnesty",
+      "summary": "Someone is fishing with dynamite off Galen's pier. Bring him 3 sticks of Dynamite."
+    },
+    "urgal_q_miners": {
+      "title": "Crazed Miners",
+      "summary": "Three wild, half-naked dwarf miners need civilising. Bring 3 Soap and 3 Dwarven Burgers."
+    },
+    "urgal_q_corners": {
+      "title": "Dark Corners",
+      "summary": "Orvan Weiss and Empusa got away into the shadows. Bring 6 Torches to light the pier."
+    },
+    "urgal_q_blood": {
+      "title": "Written in Blood",
+      "summary": "Galen writes his twin a note like a Bloodline Tome page. Bring 3 Blood and 2 Scrolls of Dark."
+    },
+    "urgal_q_earplugs": {
+      "title": "Earplugs",
+      "summary": "Galen hears the Old Gods chatting nonstop. Bring 4 Honeycomb and 2 Mint Leaves for earplugs."
+    },
+    "urgal_q_vote": {
+      "title": "The Beach Vote",
+      "summary": "A fairer vote than the Old Gods' raffle: umbrellas or parasols. Bring 3 Yay and 3 Nay votes."
+    },
+    "urgal_q_black": {
+      "title": "22 Black",
+      "summary": "Galen lost a bag of gold on 22 Black. Bring 5 Playing Cards and 3 Silver Coins for a modest game."
+    },
+    "urgal_q_xen": {
+      "title": "Soup for Xenthrill",
+      "summary": "Galen revived the lawyer and now he won't leave his cabana. Bring 3 Cheese Soups and 2 Bread."
+    },
+    "urgal_q_diary": {
+      "title": "Diary Ransom",
+      "summary": "Quintara has Galen's diary. Bring 2 Large Mana Potions and 3 Spell Thread to buy it back."
+    },
+    "urgal_q_seeds": {
+      "title": "Pot Puppy Seeds",
+      "summary": "Crime Dog is nearly a year old. Bring 3 Worms and 2 Straw so Galen can plant a backup Pot Puppy."
     }
   },
   "nodes": {
@@ -530,11 +866,14 @@
         "{name}! At ease. I'm on vacation, technically. Technically I am also on a case. What is it?",
         "Sunsword at your service, {name}. Sweating, but at your service. Glory to the Grand Paladin. Speak.",
         "{name}. The sun is pink, the coat is hot, and somewhere out there a Nisovin is plotting. What brings you?",
-        "Halt! Oh, it's you, {name}. Sorry. I halt everybody. Old habit. What can the Blade of the Realm do for you?"
+        "Halt! Oh, it's you, {name}. Sorry. I halt everybody. Old habit. What can the Blade of the Realm do for you?",
+        "{name}. I've been reading my own case notes. I'm a very good detective. Allegedly. What do you need?",
+        "Blade of the Realm, reporting. Well, receiving reports. You report. Go on, {name}.",
+        "{name}! Mind the pier, it's lit now. Very bright. Very safe. What's the word?"
       ],
       "editor": {
         "x": 40,
-        "y": 4540
+        "y": 8040
       }
     },
     "op_spyglass": {
@@ -917,6 +1256,11 @@
           "id": "urgal_opw_back",
           "text": "Glory.",
           "next": "greet"
+        },
+        {
+          "id": "urgal_opw_orders",
+          "text": "Any new orders?",
+          "next": "urgal_orders"
         }
       ],
       "editor": {
@@ -945,7 +1289,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4790
+        "y": 8040
       }
     },
     "case_count": {
@@ -964,7 +1308,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 790
+        "y": 1540
       }
     },
     "case_five": {
@@ -979,11 +1323,16 @@
           "id": "urgal_c5_back",
           "text": "Brutal.",
           "next": "greet"
+        },
+        {
+          "id": "urgal_c5_orders",
+          "text": "Any new orders?",
+          "next": "urgal_orders"
         }
       ],
       "editor": {
         "x": 1150,
-        "y": 290
+        "y": 1290
       }
     },
     "case_spot": {
@@ -998,11 +1347,16 @@
           "id": "urgal_csp_back",
           "text": "Got it.",
           "next": "greet"
+        },
+        {
+          "id": "urgal_csp_orders",
+          "text": "Any new orders?",
+          "next": "urgal_orders"
         }
       ],
       "editor": {
         "x": 1150,
-        "y": 540
+        "y": 1540
       }
     },
     "case_jobs": {
@@ -1038,7 +1392,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1040
+        "y": 1790
       }
     },
     "case_jobs2": {
@@ -1080,7 +1434,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1290
+        "y": 2290
       }
     },
     "q_ashes_offer": {
@@ -1105,7 +1459,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 790
+        "y": 1790
       }
     },
     "q_ashes_take": {
@@ -1119,7 +1473,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 290
+        "y": 1540
       }
     },
     "q_specs_offer": {
@@ -1144,7 +1498,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1040
+        "y": 2040
       }
     },
     "q_specs_take": {
@@ -1158,7 +1512,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 540
+        "y": 1790
       }
     },
     "q_pearl_offer": {
@@ -1183,7 +1537,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 790
+        "y": 2040
       }
     },
     "q_pearl_take": {
@@ -1197,7 +1551,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 40
+        "y": 1290
       }
     },
     "q_mirror_offer": {
@@ -1222,7 +1576,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1040
+        "y": 2290
       }
     },
     "q_mirror_take": {
@@ -1236,7 +1590,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 290
+        "y": 1540
       }
     },
     "q_keys_offer": {
@@ -1261,7 +1615,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1290
+        "y": 2540
       }
     },
     "q_keys_take": {
@@ -1275,7 +1629,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 540
+        "y": 1790
       }
     },
     "census_ready": {
@@ -1392,6 +1746,11 @@
           "id": "urgal_ca2_back",
           "text": "Grim.",
           "next": "greet"
+        },
+        {
+          "id": "urgal_ca2_orders",
+          "text": "Any new orders?",
+          "next": "urgal_orders"
         }
       ],
       "editor": {
@@ -1432,7 +1791,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 5290
+        "y": 8540
       }
     },
     "jobs2": {
@@ -1468,7 +1827,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2540
+        "y": 3290
       }
     },
     "jobs3": {
@@ -1510,7 +1869,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 4790
+        "y": 5790
       }
     },
     "q_ale_offer": {
@@ -1535,7 +1894,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2040
+        "y": 2790
       }
     },
     "q_ale_take": {
@@ -1549,7 +1908,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 3790
+        "y": 4790
       }
     },
     "q_moose_offer": {
@@ -1574,7 +1933,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2290
+        "y": 3040
       }
     },
     "q_moose_take": {
@@ -1588,7 +1947,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 4040
+        "y": 5040
       }
     },
     "q_dog_offer": {
@@ -1613,7 +1972,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 4290
+        "y": 5290
       }
     },
     "q_dog_take": {
@@ -1627,7 +1986,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 5790
+        "y": 7040
       }
     },
     "q_forgery_offer": {
@@ -1652,7 +2011,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 4540
+        "y": 5540
       }
     },
     "q_forgery_take": {
@@ -1666,7 +2025,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 6040
+        "y": 7290
       }
     },
     "q_sister_offer": {
@@ -1691,7 +2050,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 6290
+        "y": 7540
       }
     },
     "q_sister_take": {
@@ -1701,11 +2060,16 @@
           "id": "urgal_qt_sister_back",
           "text": "Understood.",
           "next": "greet"
+        },
+        {
+          "id": "urgal_qt_sister_orders",
+          "text": "Any new orders?",
+          "next": "urgal_orders"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 3790
+        "y": 5290
       }
     },
     "q_lotus_offer": {
@@ -1730,7 +2094,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 6540
+        "y": 7790
       }
     },
     "q_lotus_take": {
@@ -1740,11 +2104,16 @@
           "id": "urgal_qt_lotus_back",
           "text": "Understood.",
           "next": "greet"
+        },
+        {
+          "id": "urgal_qt_lotus_orders",
+          "text": "Any new orders?",
+          "next": "urgal_orders"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 4040
+        "y": 5540
       }
     },
     "q_chains_offer": {
@@ -1769,7 +2138,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 6790
+        "y": 8040
       }
     },
     "q_chains_take": {
@@ -1779,11 +2148,16 @@
           "id": "urgal_qt_chains_back",
           "text": "Understood.",
           "next": "greet"
+        },
+        {
+          "id": "urgal_qt_chains_orders",
+          "text": "Any new orders?",
+          "next": "urgal_orders"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 4290
+        "y": 5790
       }
     },
     "topics": {
@@ -1807,7 +2181,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 5040
+        "y": 8290
       }
     },
     "t_past": {
@@ -1831,7 +2205,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 2040
       }
     },
     "t_past2": {
@@ -1861,7 +2235,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2040
+        "y": 3040
       }
     },
     "t_buck": {
@@ -1875,7 +2249,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1540
+        "y": 2540
       }
     },
     "t_buck2": {
@@ -1900,7 +2274,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1540
+        "y": 2790
       }
     },
     "t_buck3": {
@@ -1915,11 +2289,16 @@
           "id": "urgal_tbu3_back",
           "text": "Ha.",
           "next": "topics"
+        },
+        {
+          "id": "urgal_tbu3_mines",
+          "text": "The mines?",
+          "next": "urgal_t_mines"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 790
+        "y": 2040
       }
     },
     "t_dund": {
@@ -1933,7 +2312,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1790
+        "y": 2790
       }
     },
     "t_dund2": {
@@ -1963,7 +2342,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1790
+        "y": 3040
       }
     },
     "t_pi": {
@@ -1978,11 +2357,16 @@
           "id": "urgal_tpi_team",
           "text": "The team?",
           "next": "t_team"
+        },
+        {
+          "id": "urgal_tpi_casino",
+          "text": "The casino?",
+          "next": "urgal_t_casino"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 2040
+        "y": 3290
       }
     },
     "t_pi2": {
@@ -1996,7 +2380,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1040
+        "y": 2290
       }
     },
     "t_pi3": {
@@ -2017,11 +2401,16 @@
           "id": "urgal_tpi3_back",
           "text": "Romantic.",
           "next": "topics"
+        },
+        {
+          "id": "urgal_tpi3_diary",
+          "text": "And the diary?",
+          "next": "urgal_t_diary"
         }
       ],
       "editor": {
         "x": 2260,
-        "y": 40
+        "y": 1540
       }
     },
     "t_team": {
@@ -2040,7 +2429,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1290
+        "y": 2540
       }
     },
     "t_team2": {
@@ -2054,7 +2443,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 290
+        "y": 1790
       }
     },
     "t_crimedog": {
@@ -2079,7 +2468,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 540
+        "y": 2040
       }
     },
     "t_gp": {
@@ -2093,7 +2482,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2290
+        "y": 3540
       }
     },
     "t_gp2": {
@@ -2107,7 +2496,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1540
+        "y": 3040
       }
     },
     "t_gp3": {
@@ -2132,7 +2521,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 790
+        "y": 2790
       }
     },
     "t_sin": {
@@ -2156,6 +2545,11 @@
           "id": "urgal_tsn2_back",
           "text": "Heavy.",
           "next": "topics"
+        },
+        {
+          "id": "urgal_tsn2_vote",
+          "text": "The Old Gods vote?",
+          "next": "urgal_t_vote"
         }
       ],
       "editor": {
@@ -2182,7 +2576,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2540
+        "y": 3790
       }
     },
     "t_wife2": {
@@ -2196,7 +2590,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1790
+        "y": 3290
       }
     },
     "t_truth": {
@@ -2210,7 +2604,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 40
+        "y": 1290
       }
     },
     "t_truth2": {
@@ -2241,7 +2635,7 @@
       ],
       "editor": {
         "x": 3000,
-        "y": 40
+        "y": 290
       }
     },
     "t_truth3": {
@@ -2279,7 +2673,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1540
+        "y": 2290
       }
     },
     "t_fam": {
@@ -2303,7 +2697,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 3290
       }
     },
     "t_gwyn": {
@@ -2333,7 +2727,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2790
+        "y": 4040
       }
     },
     "t_gwyn2": {
@@ -2352,7 +2746,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2040
+        "y": 3540
       }
     },
     "t_virgo": {
@@ -2371,7 +2765,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3040
+        "y": 4290
       }
     },
     "t_virgo2": {
@@ -2381,11 +2775,16 @@
           "id": "urgal_tvi2_back",
           "text": "Fair.",
           "next": "t_fam"
+        },
+        {
+          "id": "urgal_tvi2_eye",
+          "text": "His eye?",
+          "next": "urgal_t_eye"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 2290
+        "y": 3790
       }
     },
     "t_fox": {
@@ -2404,7 +2803,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3290
+        "y": 4540
       }
     },
     "t_fox2": {
@@ -2418,7 +2817,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2540
+        "y": 4040
       }
     },
     "t_comrades": {
@@ -2442,7 +2841,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2540
+        "y": 3540
       }
     },
     "t_squad": {
@@ -2467,7 +2866,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3540
+        "y": 4790
       }
     },
     "t_lann": {
@@ -2486,7 +2885,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3790
+        "y": 5040
       }
     },
     "t_lann2": {
@@ -2500,7 +2899,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2790
+        "y": 4290
       }
     },
     "t_johnny": {
@@ -2525,7 +2924,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4040
+        "y": 5290
       }
     },
     "t_others": {
@@ -2549,7 +2948,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2790
+        "y": 3790
       }
     },
     "t_sall": {
@@ -2563,7 +2962,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4290
+        "y": 5540
       }
     },
     "t_sall2": {
@@ -2593,7 +2992,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3040
+        "y": 4540
       }
     },
     "t_forgery_game": {
@@ -2617,7 +3016,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1040
+        "y": 3290
       }
     },
     "t_forgery_right": {
@@ -2649,7 +3048,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 290
+        "y": 1790
       }
     },
     "t_forgery_prize": {
@@ -2663,7 +3062,7 @@
       ],
       "editor": {
         "x": 3000,
-        "y": 290
+        "y": 540
       }
     },
     "t_forgery_wrong": {
@@ -2682,7 +3081,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 540
+        "y": 2040
       }
     },
     "t_lawyers": {
@@ -2701,7 +3100,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4540
+        "y": 5790
       }
     },
     "t_lawyers2": {
@@ -2711,11 +3110,16 @@
           "id": "urgal_tlw2_back",
           "text": "Ha.",
           "next": "t_others"
+        },
+        {
+          "id": "urgal_tlw2_xen",
+          "text": "Xenthrill?",
+          "next": "urgal_t_xen"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 3290
+        "y": 4790
       }
     },
     "t_kall": {
@@ -2729,7 +3133,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4790
+        "y": 6040
       }
     },
     "t_kall2": {
@@ -2743,7 +3147,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3540
+        "y": 5040
       }
     },
     "t_order": {
@@ -2767,7 +3171,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1790
+        "y": 2540
       }
     },
     "t_monica": {
@@ -2789,7 +3193,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 3040
+        "y": 4040
       }
     },
     "t_monica2": {
@@ -2803,7 +3207,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 5040
+        "y": 6290
       }
     },
     "t_war": {
@@ -2822,7 +3226,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 3290
+        "y": 4290
       }
     },
     "t_war2": {
@@ -2836,7 +3240,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 5290
+        "y": 6540
       }
     },
     "t_thal": {
@@ -2855,7 +3259,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 3540
+        "y": 4540
       }
     },
     "t_thal2": {
@@ -2869,7 +3273,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 5540
+        "y": 6790
       }
     },
     "s_exp": {
@@ -2964,7 +3368,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4290
+        "y": 7290
       }
     },
     "s_whisper2": {
@@ -2978,7 +3382,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4540
+        "y": 7540
       }
     },
     "urgal_ashes_tdone": {
@@ -3913,6 +4317,2076 @@
       "editor": {
         "x": 40,
         "y": 4040
+      }
+    },
+    "urgal_bless_offer": {
+      "text": "In the Silverflats I gave a whole tavern the Blessing of the Sunsword. Nineteens count as criticals. The volleyball team wants it. Bring 3 Light Scrolls and 2 Orange Sodas.",
+      "options": [
+        {
+          "id": "urgal_qo_bless_yes",
+          "text": "I'm on it.",
+          "next": "urgal_bless_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_bless_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_bless_no",
+          "text": "Not now.",
+          "next": "urgal_orders"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "urgal_bless_take": {
+      "text": "Orange, like the Sun Keys. Tradition. A blessed serve never misses. Unless Trusty throws it. Trusty is outside the reach of blessings.",
+      "options": [
+        {
+          "id": "urgal_qt_bless_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "urgal_dynamite_offer": {
+      "text": "I blew a hole in the Murder Mines once. With dynamite. It worked. Now some fool is fishing with it off my pier. Confiscate 3 sticks. Amnesty. No questions.",
+      "options": [
+        {
+          "id": "urgal_qo_dynamite_yes",
+          "text": "I'm on it.",
+          "next": "urgal_dynamite_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_dynamite_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_dynamite_no",
+          "text": "Not now.",
+          "next": "urgal_orders"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "urgal_dynamite_take": {
+      "text": "No questions. One question. Was it Johnny? It is always Johnny.",
+      "options": [
+        {
+          "id": "urgal_qt_dynamite_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "urgal_miners_offer": {
+      "text": "Three crazed dwarf miners followed Sly out of the Murder Mines. Wild beards. No clothes. They followed him here. Civilise them: 3 Soap, 3 Dwarven Burgers.",
+      "options": [
+        {
+          "id": "urgal_qo_miners_yes",
+          "text": "I'm on it.",
+          "next": "urgal_miners_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_miners_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_miners_no",
+          "text": "Not now.",
+          "next": "urgal_orders2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "urgal_miners_take": {
+      "text": "Soap first. Then burgers. Never burgers first. They get ideas.",
+      "options": [
+        {
+          "id": "urgal_qt_miners_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "urgal_corners_offer": {
+      "text": "Orvan Weiss slipped into the shadows in the Silverflats. Empusa was never caught. The pier has dark corners. Light every one. 6 Torches.",
+      "options": [
+        {
+          "id": "urgal_qo_corners_yes",
+          "text": "I'm on it.",
+          "next": "urgal_corners_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_corners_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_corners_no",
+          "text": "Not now.",
+          "next": "urgal_orders2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "urgal_corners_take": {
+      "text": "Six torches. The pier has seven corners. The seventh I guard myself. Squinting.",
+      "options": [
+        {
+          "id": "urgal_qt_corners_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "urgal_blood_offer": {
+      "text": "Bloodline Tome pages are written in blood. I'll write Gwyneth a note that way. Dramatic. She'll have to read it. 3 Blood and 2 Dark Scrolls.",
+      "options": [
+        {
+          "id": "urgal_qo_blood_yes",
+          "text": "I'm on it.",
+          "next": "urgal_blood_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_blood_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_blood_no",
+          "text": "Not now.",
+          "next": "urgal_orders3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "urgal_blood_take": {
+      "text": "Don't ask whose blood. Not mine. I faint. A paladin who faints. Keep that out of my diary.",
+      "options": [
+        {
+          "id": "urgal_qt_blood_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "urgal_earplugs_offer": {
+      "text": "Since my Sin I hear the Old Gods. All of them. They chat. One types in capitals. I need wax earplugs: 4 Honeycomb and 2 Mint Leaves, for freshness.",
+      "options": [
+        {
+          "id": "urgal_qo_earplugs_yes",
+          "text": "I'm on it.",
+          "next": "urgal_earplugs_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_earplugs_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_earplugs_no",
+          "text": "Not now.",
+          "next": "urgal_orders3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "urgal_earplugs_take": {
+      "text": "Hurry. Someone keeps saying pog. I don't know what it means. I fear it.",
+      "options": [
+        {
+          "id": "urgal_qt_earplugs_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "urgal_vote_offer": {
+      "text": "The Old Gods once picked a Grand Paladin by raffle. The winner was away from his keyboard. I want a fair beach vote. Umbrellas or parasols. 3 Yay, 3 Nay.",
+      "options": [
+        {
+          "id": "urgal_qo_vote_yes",
+          "text": "I'm on it.",
+          "next": "urgal_vote_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_vote_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_vote_no",
+          "text": "Not now.",
+          "next": "urgal_orders4"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "urgal_vote_take": {
+      "text": "Bring both. Fair is fair. If it ties, Crime Dog decides. She bites the loser.",
+      "options": [
+        {
+          "id": "urgal_qt_vote_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "urgal_black_offer": {
+      "text": "At the Pony Casino I put a giant bag of gold on 22 Black. Bad bet. I lost the bag and nearly the moose. Teach me cards. 5 Playing Cards, 3 Silver Coins.",
+      "options": [
+        {
+          "id": "urgal_qo_black_yes",
+          "text": "I'm on it.",
+          "next": "urgal_black_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_black_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_black_no",
+          "text": "Not now.",
+          "next": "urgal_orders4"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "urgal_black_take": {
+      "text": "A modest stake. Modesty is the new Sunsword strategy. Father would hate it.",
+      "options": [
+        {
+          "id": "urgal_qt_black_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "urgal_xen_offer": {
+      "text": "I revived Xenthrill Barringster once. Folshe had killed him. He came back Reclusive. Won't leave his cabana. Guilt soup: 3 Cheese Soups and 2 Bread.",
+      "options": [
+        {
+          "id": "urgal_qo_xen_yes",
+          "text": "I'm on it.",
+          "next": "urgal_xen_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_xen_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_xen_no",
+          "text": "Not now.",
+          "next": "urgal_orders5"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "urgal_xen_take": {
+      "text": "Leave it at his door. Knock twice. Run. He bills by the knock.",
+      "options": [
+        {
+          "id": "urgal_qt_xen_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "urgal_diary_offer": {
+      "text": "Bad news. A junk seller traded my diary to Quintara for a cursed dagger. My DIARY. I'll buy it back: 2 Large Mana Potions and 3 Spell Thread.",
+      "options": [
+        {
+          "id": "urgal_qo_diary_yes",
+          "text": "I'm on it.",
+          "next": "urgal_diary_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_diary_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_diary_no",
+          "text": "Not now.",
+          "next": "urgal_orders5"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "urgal_diary_take": {
+      "text": "If you see it, don't read it. Especially page forty. Page forty is about my eyebrows.",
+      "options": [
+        {
+          "id": "urgal_qt_diary_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "urgal_seeds_offer": {
+      "text": "Pot Puppies live about a year, then go back to mulch and seeds. Crime Dog is nearly one. I'm planting a backup. 3 Worms and 2 Straw, for good soil.",
+      "options": [
+        {
+          "id": "urgal_qo_seeds_yes",
+          "text": "I'm on it.",
+          "next": "urgal_seeds_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_seeds_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_seeds_no",
+          "text": "Not now.",
+          "next": "urgal_orders5"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "urgal_seeds_take": {
+      "text": "Don't tell her. She thinks she's immortal. She also thinks she's a horse.",
+      "options": [
+        {
+          "id": "urgal_qt_seeds_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "urgal_orders": {
+      "text": "New orders, straight from the Grand Paladin. Well, from me. I wrote them. In her name. Pick one.",
+      "options": [
+        {
+          "id": "urgal_or_bless",
+          "text": "The blessing?",
+          "next": "urgal_bless_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_bless_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_or_dyn",
+          "text": "Dynamite?",
+          "next": "urgal_dynamite_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_dynamite_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_or_more",
+          "text": "More orders?",
+          "next": "urgal_orders2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 7790
+      }
+    },
+    "urgal_orders2": {
+      "text": "The Silverflats left loose ends. Literal ones. Some of them half naked.",
+      "options": [
+        {
+          "id": "urgal_or2_miners",
+          "text": "The miners?",
+          "next": "urgal_miners_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_miners_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_or2_corners",
+          "text": "Dark corners?",
+          "next": "urgal_corners_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_corners_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_or2_more",
+          "text": "Keep going.",
+          "next": "urgal_orders3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "urgal_orders3": {
+      "text": "Personal matters. Sins and sisters. Mostly sisters.",
+      "options": [
+        {
+          "id": "urgal_or3_blood",
+          "text": "A blood letter?",
+          "next": "urgal_blood_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_blood_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_or3_ear",
+          "text": "Earplugs?",
+          "next": "urgal_earplugs_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_earplugs_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_or3_more",
+          "text": "Anything else?",
+          "next": "urgal_orders4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "urgal_orders4": {
+      "text": "Civic duty. And gambling. In Than'drellfal those are the same thing.",
+      "options": [
+        {
+          "id": "urgal_or4_vote",
+          "text": "A vote?",
+          "next": "urgal_vote_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_vote_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_or4_black",
+          "text": "Cards?",
+          "next": "urgal_black_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_black_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_or4_more",
+          "text": "Last ones?",
+          "next": "urgal_orders5"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "urgal_orders5": {
+      "text": "Old debts. A lawyer, a diary and a dog. Some only once the old cases close.",
+      "options": [
+        {
+          "id": "urgal_or5_xen",
+          "text": "Xenthrill?",
+          "next": "urgal_xen_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_xen_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_or5_diary",
+          "text": "Your diary?",
+          "next": "urgal_diary_offer",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_lotus_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urgal_q_diary_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_or5_seeds",
+          "text": "Crime Dog?",
+          "next": "urgal_seeds_offer",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_dog_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urgal_q_seeds_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "urgal_news": {
+      "text": "{name}! New orders came in. I wrote them myself, at dawn, in a very hot coat. The war is close. The beach needs discipline.",
+      "options": [
+        {
+          "id": "urgal_nw_show",
+          "text": "Show me.",
+          "next": "urgal_orders"
+        },
+        {
+          "id": "urgal_nw_later",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "once": true,
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgal_r2_heard"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7540
+      }
+    },
+    "urgal_op_orders": {
+      "text": "I have a clipboard now. Orders for the whole beach. The Grand Paladin didn't ask for it. Initiative!",
+      "options": [
+        {
+          "id": "urgal_opo2_show",
+          "text": "Show me.",
+          "next": "urgal_orders"
+        },
+        {
+          "id": "urgal_opo2_back",
+          "text": "Nice clipboard.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "urgal_op_brows": {
+      "text": "A child asked if my eyebrows are real. They are. Rohbear Leomaris has bigger ones. The First of the Elves outranks me in eyebrows.",
+      "options": [
+        {
+          "id": "urgal_opb_who",
+          "text": "Rohbear?",
+          "next": "urgal_op_brows2"
+        },
+        {
+          "id": "urgal_opb_back",
+          "text": "Respect the brows.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
+      }
+    },
+    "urgal_op_brows2": {
+      "text": "First of the Elves. Sits on the Mana Arc with me. His eyebrows get their own chair.",
+      "options": [
+        {
+          "id": "urgal_opb2_back",
+          "text": "Ha.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12250,
+        "y": 40
+      }
+    },
+    "urgal_op_insure": {
+      "text": "A man on the pier tried to sell me dog insurance. Last time that happened, he stabbed me. Noted. Filed. Avoid insurance salesmen.",
+      "options": [
+        {
+          "id": "urgal_opi_dog",
+          "text": "Crime Dog?",
+          "next": "t_crimedog"
+        },
+        {
+          "id": "urgal_opi_back",
+          "text": "Smart.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12620,
+        "y": 40
+      }
+    },
+    "urgal_op_volley": {
+      "text": "The volleyball team keeps losing. I offered them the Blessing of the Sunsword. They said, the what? Rude.",
+      "options": [
+        {
+          "id": "urgal_opv_bless",
+          "text": "The blessing?",
+          "next": "urgal_bless_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_bless_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_opv_back",
+          "text": "Rude.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12990,
+        "y": 40
+      }
+    },
+    "urgal_op_boom": {
+      "text": "Something exploded off the pier this morning. Fish everywhere. Someone is fishing with dynamite. On MY beach.",
+      "options": [
+        {
+          "id": "urgal_opx_stop",
+          "text": "Want it stopped?",
+          "next": "urgal_dynamite_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_dynamite_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_opx_back",
+          "text": "Free fish!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13360,
+        "y": 40
+      }
+    },
+    "urgal_t_casino": {
+      "text": "The Pony Casino, Lotus District. They shrink racing animals to gerbil size. We bet on the tiny Tarandos. It won. It always wins.",
+      "options": [
+        {
+          "id": "urgal_tca_moose",
+          "text": "Tiny moose?",
+          "next": "urgal_t_casino2"
+        },
+        {
+          "id": "urgal_tca_bet",
+          "text": "Did you gamble?",
+          "next": "urgal_t_casino3"
+        },
+        {
+          "id": "urgal_tca_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "urgal_t_casino2": {
+      "text": "Size of a gerbil. Horns like a chandelier. My own Tarandos was furious. He hasn't looked at a gerbil since.",
+      "options": [
+        {
+          "id": "urgal_tca2_back",
+          "text": "Jealous moose.",
+          "next": "urgal_t_casino"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "urgal_t_casino3": {
+      "text": "A giant bag of gold on 22 Black. Then the boss offered our lawyer a briefcase of 100,000 gold. He said no. The one time a lawyer was useful.",
+      "options": [
+        {
+          "id": "urgal_tca3_cards",
+          "text": "Learn cards?",
+          "next": "urgal_black_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_black_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tca3_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
+      }
+    },
+    "urgal_t_mines": {
+      "text": "The Murder Mines. Dynamite through a wall, a cave-in, a treasure chest and three dwarves wearing only beards. A normal Tuesday.",
+      "options": [
+        {
+          "id": "urgal_tmi_dyn",
+          "text": "Dynamite?",
+          "next": "urgal_dynamite_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_dynamite_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tmi_dwarf",
+          "text": "The dwarves?",
+          "next": "urgal_miners_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_miners_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tmi_esc",
+          "text": "Who escaped?",
+          "next": "urgal_t_mines2"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "urgal_t_mines2": {
+      "text": "Orvan Weiss, into the shadows. And Empusa, Chimera's sister. Chimera knew he was in a story. He begged the sky. The sky chose the law.",
+      "options": [
+        {
+          "id": "urgal_tmi2_light",
+          "text": "Light the pier?",
+          "next": "urgal_corners_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_corners_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tmi2_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "urgal_t_vote": {
+      "text": "The Old Gods decide big things by raffle. For Grand Paladin the ticket drawn was someone called TaeyRurj. 0.041 percent odds. Away from his keyboard.",
+      "options": [
+        {
+          "id": "urgal_tvo_srs",
+          "text": "Seriously?",
+          "next": "urgal_t_vote2"
+        },
+        {
+          "id": "urgal_tvo_fair",
+          "text": "A fair vote?",
+          "next": "urgal_vote_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_vote_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tvo_arc",
+          "text": "Your council?",
+          "next": "urgal_s_arc",
+          "if": [
+            {
+              "type": "rep",
+              "min": 9
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 13730,
+        "y": 40
+      }
+    },
+    "urgal_t_vote2": {
+      "text": "Seriously. My sister got the job because a stranger went to fetch a snack. And I can hear them now. They're listening. Hello.",
+      "options": [
+        {
+          "id": "urgal_tvo2_ear",
+          "text": "Need earplugs?",
+          "next": "urgal_earplugs_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_earplugs_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tvo2_back",
+          "text": "Hello, gods.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 14100,
+        "y": 40
+      }
+    },
+    "urgal_t_diary": {
+      "text": "Quintara and I are... complicated. I broke up with her by messenger. Then a junk seller swapped my diary to her for a cursed dagger.",
+      "options": [
+        {
+          "id": "urgal_tdi_get",
+          "text": "Get it back?",
+          "next": "urgal_diary_offer",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_lotus_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urgal_q_diary_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tdi_kiss",
+          "text": "Her kisses?",
+          "next": "urgal_t_kiss"
+        },
+        {
+          "id": "urgal_tdi_back",
+          "text": "Oof.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "urgal_t_kiss": {
+      "text": "She sold kisses at a market stall once. One of hers saved my life. Another one charms you. I never know which I'm getting. That's the problem.",
+      "options": [
+        {
+          "id": "urgal_tki_back",
+          "text": "Romantic.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "urgal_t_xen": {
+      "text": "Xenthrill Barringster. Represents every criminal in Than'drellfal. Folshe killed him, I revived him. Now he's Reclusive and bills me.",
+      "options": [
+        {
+          "id": "urgal_txe_amends",
+          "text": "Make amends?",
+          "next": "urgal_xen_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_xen_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_txe_back",
+          "text": "Lawyers.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3540
+      }
+    },
+    "urgal_t_eye": {
+      "text": "Father's glass eye IS the Pearl of Hindsight. Only Ghana could ever use it. Yesterday I found it in a sandcastle moat. Again. It was judging me.",
+      "options": [
+        {
+          "id": "urgal_tey_keys",
+          "text": "The Sun Keys?",
+          "next": "urgal_s_dalfgan",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urgal_sunkey"
+            },
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "id": "urgal_tey_back",
+          "text": "Gross.",
+          "next": "t_fam"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3040
+      }
+    },
+    "urgal_s_arc": {
+      "text": "The Mana Arc has eight seats. Rohbear, Lyn, Quintara, me... and Nisovin. One of them. He sends a different one each meeting. Don't tell the census.",
+      "options": [
+        {
+          "id": "urgal_sar_safe",
+          "text": "Your secret's safe.",
+          "next": "topics",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-largeManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urgal_sar_back",
+          "text": "Which one?",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 14470,
+        "y": 40
+      }
+    },
+    "urgal_s_dalfgan": {
+      "text": "Eight Sun Keys open a vault in Alevasorin. Inside sits Dalfgan, a two-headed ogre, reading Boyfriend Quest. Nisovin wants the keys. Believers can't Sin, so I can't test his copies.",
+      "options": [
+        {
+          "id": "urgal_sdf_guard",
+          "text": "I'll keep quiet.",
+          "next": "t_fam",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urgal_sdf_back",
+          "text": "Boyfriend Quest?",
+          "next": "t_fam"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "urgal_s_hoodie": {
+      "text": "Don't tell anyone. There is a hoodie with my face on it. A private investigator hoodie. It would be unprofessional on a beach. Here. Hush money.",
+      "options": [
+        {
+          "id": "urgal_sho_take",
+          "text": "My lips are sealed.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-orangesoda",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urgal_sho_want",
+          "text": "I want one.",
+          "next": "greet"
+        }
+      ],
+      "once": true,
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgal_hoodie"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7790
+      }
+    },
+    "urgal_s_dyn": {
+      "text": "{name}. Is that DYNAMITE in your pocket? Don't move. Actually, do move. Towards me. Slowly. We have an amnesty.",
+      "options": [
+        {
+          "id": "urgal_sdy_hand",
+          "text": "An amnesty?",
+          "next": "urgal_dynamite_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_dynamite_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_sdy_mine",
+          "text": "It's mine!",
+          "next": "greet"
+        }
+      ],
+      "once": true,
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgal_dynseen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "urgal_bless_tdone": {
+      "text": "Blessed. The whole net glows a little. Xavius tried to bless himself back. It doesn't work like that. Here, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_bless_tdone_paid",
+          "text": "Natural nineteen.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-light",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-orangesoda",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_bless_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "urgal_bless_tin": {
+      "text": "Light scrolls and orange soda! I can feel the nineteens already. Hand them here, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_bless_tin_give",
+          "text": "Bless them.",
+          "next": "urgal_bless_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_bless_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    },
+    "urgal_dynamite_tdone": {
+      "text": "Defused. Ish. Buried far from the volleyball net. Have some smoke bombs instead. Much safer. Mostly smoke.",
+      "options": [
+        {
+          "id": "urgal_q_dynamite_tdone_paid",
+          "text": "Boom-free.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dynamite",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dynamite",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-smokebomb",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_dynamite_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "urgal_dynamite_tin": {
+      "text": "Dynamite! Three sticks. Hold them still. Very still. Don't sneeze, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_dynamite_tin_give",
+          "text": "Three sticks.",
+          "next": "urgal_dynamite_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dynamite",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_dynamite_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
+    },
+    "urgal_miners_tdone": {
+      "text": "Washed, fed and wearing togas. One wrote a poem. It's about rocks. Beautiful. Cookies for you, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_miners_tdone_paid",
+          "text": "Good dwarves.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-burgerdwarven",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-burgerdwarven",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_miners_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
+    },
+    "urgal_miners_tin": {
+      "text": "Soap and dwarven burgers! The miners are hiding behind a column. I can smell them from here. Quick.",
+      "options": [
+        {
+          "id": "urgal_q_miners_tin_give",
+          "text": "Civilise them.",
+          "next": "urgal_miners_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-burgerdwarven",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_miners_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5040
+      }
+    },
+    "urgal_corners_tdone": {
+      "text": "Every corner lit. Found a crab, two sandals and Sallazhar sketching me. No Orvan. Yet. Petals, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_corners_tdone_paid",
+          "text": "Stay bright.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-lightPetal",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_corners_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5540
+      }
+    },
+    "urgal_corners_tin": {
+      "text": "Torches! Six of them. Shadows, beware. Lann, look! Light!",
+      "options": [
+        {
+          "id": "urgal_q_corners_tin_give",
+          "text": "Six torches.",
+          "next": "urgal_corners_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_corners_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5290
+      }
+    },
+    "urgal_blood_tdone": {
+      "text": "Sent. It said: Sorry. Also, glory. She wrote back in ketchup. That's progress. A potion, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_blood_tdone_paid",
+          "text": "Very dramatic.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-scroll-dark",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-blood",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-scroll-dark",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_blood_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5790
+      }
+    },
+    "urgal_blood_tin": {
+      "text": "Blood and dark scrolls. Perfect. Gwyneth will be so moved. Or so alarmed.",
+      "options": [
+        {
+          "id": "urgal_q_blood_tin_give",
+          "text": "For the note.",
+          "next": "urgal_blood_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-scroll-dark",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_blood_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5540
+      }
+    },
+    "urgal_earplugs_tdone": {
+      "text": "Ahh. Silence. Wait. One still gets through. He says hi. Hi. Here, cookies, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_earplugs_tdone_paid",
+          "text": "Shh.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honeycomb",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-mintleaf",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-chocolatecookie",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_earplugs_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6040
+      }
+    },
+    "urgal_earplugs_tin": {
+      "text": "Honeycomb and mint! Quick, before Caprikel starts humming again.",
+      "options": [
+        {
+          "id": "urgal_q_earplugs_tin_give",
+          "text": "Earplugs, sir.",
+          "next": "urgal_earplugs_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_earplugs_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5790
+      }
+    },
+    "urgal_vote_tdone": {
+      "text": "Tie. Crime Dog bit the parasol. Umbrellas win. The Grand Paladin was not consulted. Glory anyway. Mead, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_vote_tdone_paid",
+          "text": "Democracy.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-votenay",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-voteyay",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-votenay",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_vote_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6290
+      }
+    },
+    "urgal_vote_tin": {
+      "text": "Ballots! Three yays, three nays. A perfect tie. Democracy is beautiful and useless.",
+      "options": [
+        {
+          "id": "urgal_q_vote_tin_give",
+          "text": "Count them.",
+          "next": "urgal_vote_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-votenay",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_vote_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6040
+      }
+    },
+    "urgal_black_tdone": {
+      "text": "I played. I won! Then I bet it all on 22 Black. Lost. But I am learning. Your cut, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_black_tdone_paid",
+          "text": "Not on 22.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "money-silver",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-playingcard",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "money-silver",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_black_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6540
+      }
+    },
+    "urgal_black_tin": {
+      "text": "Cards and coins! Deal me in. Not on 22. Never again on 22.",
+      "options": [
+        {
+          "id": "urgal_q_black_tin_give",
+          "text": "Deal.",
+          "next": "urgal_black_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "money-silver",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_black_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6290
+      }
+    },
+    "urgal_xen_tdone": {
+      "text": "He took it. Then slid a bill under the door for the knocks. Six gold. Worth it. A pearl for you, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_xen_tdone_paid",
+          "text": "Billable.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cheesesoup",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-cheesesoup",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-bread",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_xen_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6790
+      }
+    },
+    "urgal_xen_tin": {
+      "text": "Cheese soup and bread! To Xenthrill's cabana. Knock twice, then run. Remember.",
+      "options": [
+        {
+          "id": "urgal_q_xen_tin_give",
+          "text": "Soup's here.",
+          "next": "urgal_xen_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cheesesoup",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_xen_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6540
+      }
+    },
+    "urgal_diary_tdone": {
+      "text": "She sent it back. With notes in the margins. Cute. On every page. Every. Page. Here, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_diary_tdone_paid",
+          "text": "Cute.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-largeManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-spellThread",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-largeManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-spellThread",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_diary_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 7040
+      }
+    },
+    "urgal_diary_tin": {
+      "text": "Mana potions and spell thread! The ransom. Quintara gets paid. By messenger. Obviously.",
+      "options": [
+        {
+          "id": "urgal_q_diary_tin_give",
+          "text": "The ransom.",
+          "next": "urgal_diary_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-largeManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-spellThread",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_diary_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6790
+      }
+    },
+    "urgal_seeds_tdone": {
+      "text": "Planted. Watered. A tiny bark came out of the dirt. I cried. Not in the coat. Milk for you, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_seeds_tdone_paid",
+          "text": "Good seed.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-worms",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-straw",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pinkgoatmilk",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_seeds_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 7290
+      }
+    },
+    "urgal_seeds_tin": {
+      "text": "Worms and straw! The backup bed. Crime Dog, look away. Nothing to see here.",
+      "options": [
+        {
+          "id": "urgal_q_seeds_tin_give",
+          "text": "For the bed.",
+          "next": "urgal_seeds_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_seeds_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7040
       }
     }
   }

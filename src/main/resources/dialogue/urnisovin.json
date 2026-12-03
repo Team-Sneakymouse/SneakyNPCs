@@ -335,6 +335,228 @@
       ]
     },
     {
+      "node": "urnis_bottle_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_bottle_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_bottle_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emptybottle",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-sodapop",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urnis_title_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_title_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_title_done"
+        },
+        {
+          "type": "has",
+          "item": "item-goldbar",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-paleoaksign",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urnis_jamb_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_jamb_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_jamb_done"
+        },
+        {
+          "type": "has",
+          "item": "item-cake",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-sprinkles",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-mixtape-blank",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urnis_walrus_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_walrus_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_walrus_done"
+        },
+        {
+          "type": "has",
+          "item": "item-sushiroll",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-salmonsushi",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urnis_dice_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_dice_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_dice_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urnis_bfq_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_bfq_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_bfq_done"
+        },
+        {
+          "type": "has",
+          "item": "item-strawberrycupcake",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-chocolate",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-cherry",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urnis_color_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_color_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_color_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-green_stained_glass_pane",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-block-purple_stained_glass_pane",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-block-magenta_stained_glass_pane",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urnis_wax_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_wax_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_wax_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honeycomb",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urnis_deputy_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_deputy_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_deputy_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-chain",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-bread",
+          "amount": 2
+        }
+      ]
+    },
+    {
       "node": "mirror",
       "if": [
         {
@@ -365,6 +587,57 @@
       ]
     },
     {
+      "node": "quintara_wave",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_jamb_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_wave_seen"
+        }
+      ]
+    },
+    {
+      "node": "number14",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_deputy_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urnis_q_walrus_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urnis_q_title_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_n14_seen"
+        }
+      ]
+    },
+    {
+      "node": "illusion",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urnis_illusion_seen"
+        },
+        {
+          "type": "rep",
+          "min": 6
+        },
+        {
+          "type": "chance",
+          "percent": 15
+        }
+      ]
+    },
+    {
       "node": "greet",
       "also": [
         "op_beep",
@@ -382,7 +655,15 @@
         "op_symp",
         "op_beaver",
         "op_war",
-        "op_galen"
+        "op_galen",
+        "op_title",
+        "op_walrus",
+        "op_dice",
+        "op_jolt",
+        "op_bfq",
+        "op_hum",
+        "op_party",
+        "op_bottles"
       ]
     }
   ],
@@ -546,11 +827,14 @@
         "The legendary Nisovin is busy. The legendary Nisovin is also bored. Speak quickly, {name}.",
         "{name}! Do not be a coward. Cowards fail. What do you need from me?",
         "Pink sky, warm sand, an artifact of some importance under every footstep. Paradise. Speak, {name}.",
-        "WORMHOLE! ...Sorry. Reflex. I thought you were a dragon. What do you want, {name}?"
+        "WORMHOLE! ...Sorry. Reflex. I thought you were a dragon. What do you want, {name}?",
+        "{name}. Council Member Nisovin, title pending, will see you now. Glory-to-the-Grand-Paladin. Speak.",
+        "One. Again. Hm? Oh, {name}. I was rolling dice. Do not ask what they said. What do you want?",
+        "Have you seen Jolt? No? Nobody has. Ah well. What brings you to my patch of sand, {name}?"
       ],
       "editor": {
         "x": 40,
-        "y": 4790
+        "y": 7790
       }
     },
     "op_beep": {
@@ -585,7 +869,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 4110,
         "y": 40
       }
     },
@@ -621,7 +905,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 4480,
         "y": 40
       }
     },
@@ -657,7 +941,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 4850,
         "y": 40
       }
     },
@@ -693,7 +977,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 5220,
         "y": 40
       }
     },
@@ -729,7 +1013,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 5590,
         "y": 40
       }
     },
@@ -765,7 +1049,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 5960,
         "y": 40
       }
     },
@@ -801,7 +1085,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 6330,
         "y": 40
       }
     },
@@ -837,7 +1121,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 6700,
         "y": 40
       }
     },
@@ -873,7 +1157,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 7070,
         "y": 40
       }
     },
@@ -909,7 +1193,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 7440,
         "y": 40
       }
     },
@@ -945,7 +1229,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 7810,
         "y": 40
       }
     },
@@ -981,7 +1265,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 8180,
         "y": 40
       }
     },
@@ -1017,7 +1301,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 8550,
         "y": 40
       }
     },
@@ -1036,7 +1320,7 @@
         }
       ],
       "editor": {
-        "x": 8550,
+        "x": 8920,
         "y": 40
       }
     },
@@ -1055,7 +1339,7 @@
         }
       ],
       "editor": {
-        "x": 8920,
+        "x": 9290,
         "y": 40
       }
     },
@@ -1074,7 +1358,7 @@
         }
       ],
       "editor": {
-        "x": 9290,
+        "x": 9660,
         "y": 40
       }
     },
@@ -1131,6 +1415,11 @@
           "id": "urnis_beep_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_beep_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
@@ -1191,6 +1480,11 @@
           "id": "urnis_sunkey_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_sunkey_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
@@ -1251,11 +1545,16 @@
           "id": "urnis_gem_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_gem_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 4040
+        "y": 4290
       }
     },
     "q_eggs": {
@@ -1311,11 +1610,16 @@
           "id": "urnis_eggs_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_eggs_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 4290
+        "y": 4540
       }
     },
     "q_pearl": {
@@ -1361,7 +1665,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4540
+        "y": 4790
       }
     },
     "q_pearl_ok": {
@@ -1371,11 +1675,16 @@
           "id": "urnis_pearl_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_pearl_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 3540
+        "y": 4290
       }
     },
     "q_specs": {
@@ -1421,7 +1730,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4790
+        "y": 5040
       }
     },
     "q_specs_ok": {
@@ -1431,11 +1740,16 @@
           "id": "urnis_specs_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_specs_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 3790
+        "y": 4540
       }
     },
     "q_coat": {
@@ -1481,7 +1795,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4040
+        "y": 4790
       }
     },
     "q_coat_ok": {
@@ -1491,11 +1805,16 @@
           "id": "urnis_coat_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_coat_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 2260,
-        "y": 1790
+        "y": 3290
       }
     },
     "q_ticket": {
@@ -1541,7 +1860,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4290
+        "y": 5040
       }
     },
     "q_ticket_ok": {
@@ -1551,11 +1870,16 @@
           "id": "urnis_ticket_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_ticket_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 2260,
-        "y": 2040
+        "y": 3540
       }
     },
     "q_bios": {
@@ -1611,11 +1935,16 @@
           "id": "urnis_bios_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_bios_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 2260,
-        "y": 40
+        "y": 290
       }
     },
     "q_betty": {
@@ -1661,7 +1990,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1540
+        "y": 1790
       }
     },
     "q_betty_ok": {
@@ -1671,11 +2000,16 @@
           "id": "urnis_betty_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_betty_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 2630,
-        "y": 290
+        "y": 1040
       }
     },
     "q_raft": {
@@ -1721,7 +2055,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1290
+        "y": 1540
       }
     },
     "q_raft_ok": {
@@ -1731,11 +2065,16 @@
           "id": "urnis_raft_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_raft_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 2630,
-        "y": 40
+        "y": 790
       }
     },
     "q_show": {
@@ -1781,7 +2120,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 540
+        "y": 2540
       }
     },
     "q_show_ok": {
@@ -1791,11 +2130,16 @@
           "id": "urnis_show_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_show_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 3000,
-        "y": 40
+        "y": 2790
       }
     },
     "q_symp": {
@@ -1841,7 +2185,7 @@
       ],
       "editor": {
         "x": 3000,
-        "y": 290
+        "y": 3040
       }
     },
     "q_symp_ok": {
@@ -1851,11 +2195,16 @@
           "id": "urnis_symp_ok_back",
           "text": "On my way.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_symp_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 3370,
-        "y": 40
+        "y": 1540
       }
     },
     "q_beep_after": {
@@ -1868,7 +2217,7 @@
         }
       ],
       "editor": {
-        "x": 9660,
+        "x": 10030,
         "y": 40
       }
     },
@@ -1879,10 +2228,32 @@
           "id": "urnis_sunkey_after_back",
           "text": "Good to know.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_sunkey_after_wax",
+          "text": "The real keys?",
+          "next": "q_wax",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_wax_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_sunkey_after_waxdone",
+          "text": "How were the candles?",
+          "next": "q_wax_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_wax_done"
+            }
+          ]
         }
       ],
       "editor": {
-        "x": 10030,
+        "x": 10400,
         "y": 40
       }
     },
@@ -1896,7 +2267,7 @@
         }
       ],
       "editor": {
-        "x": 10400,
+        "x": 10770,
         "y": 40
       }
     },
@@ -1910,7 +2281,7 @@
         }
       ],
       "editor": {
-        "x": 10770,
+        "x": 11140,
         "y": 40
       }
     },
@@ -1924,7 +2295,7 @@
         }
       ],
       "editor": {
-        "x": 11140,
+        "x": 11510,
         "y": 40
       }
     },
@@ -1935,10 +2306,32 @@
           "id": "urnis_specs_after_back",
           "text": "Good to know.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_specs_after_color",
+          "text": "Want Shibanka back?",
+          "next": "q_color",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_color_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_specs_after_colordone",
+          "text": "And the new colours?",
+          "next": "q_color_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_color_done"
+            }
+          ]
         }
       ],
       "editor": {
-        "x": 11510,
+        "x": 11880,
         "y": 40
       }
     },
@@ -1952,7 +2345,7 @@
         }
       ],
       "editor": {
-        "x": 11880,
+        "x": 12250,
         "y": 40
       }
     },
@@ -1966,7 +2359,7 @@
         }
       ],
       "editor": {
-        "x": 12250,
+        "x": 12620,
         "y": 40
       }
     },
@@ -1980,7 +2373,7 @@
         }
       ],
       "editor": {
-        "x": 12620,
+        "x": 12990,
         "y": 40
       }
     },
@@ -1991,10 +2384,32 @@
           "id": "urnis_betty_after_back",
           "text": "Good to know.",
           "next": "greet"
+        },
+        {
+          "id": "urnis_betty_after_deputy",
+          "text": "Arrest anyone?",
+          "next": "q_deputy",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_deputy_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_betty_after_depdone",
+          "text": "How's the deputy job?",
+          "next": "q_deputy_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_deputy_done"
+            }
+          ]
         }
       ],
       "editor": {
-        "x": 12990,
+        "x": 13360,
         "y": 40
       }
     },
@@ -2008,7 +2423,7 @@
         }
       ],
       "editor": {
-        "x": 13360,
+        "x": 13730,
         "y": 40
       }
     },
@@ -2022,7 +2437,7 @@
         }
       ],
       "editor": {
-        "x": 13730,
+        "x": 14100,
         "y": 40
       }
     },
@@ -2036,7 +2451,7 @@
         }
       ],
       "editor": {
-        "x": 14100,
+        "x": 14470,
         "y": 40
       }
     },
@@ -2073,7 +2488,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4790
+        "y": 7290
       }
     },
     "jobs2": {
@@ -2181,7 +2596,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 5040
+        "y": 5290
       }
     },
     "jobs5": {
@@ -2217,7 +2632,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4540
+        "y": 5290
       }
     },
     "jobs6": {
@@ -2253,7 +2668,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 2290
+        "y": 3790
       }
     },
     "jobs7": {
@@ -2274,11 +2689,16 @@
           "id": "urnis_job_end",
           "text": "That's all?",
           "next": "greet"
+        },
+        {
+          "id": "urnis_job_more6",
+          "text": "More work?",
+          "next": "jobs8"
         }
       ],
       "editor": {
         "x": 2630,
-        "y": 790
+        "y": 2790
       }
     },
     "sweep": {
@@ -2312,7 +2732,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 5040
+        "y": 7540
       }
     },
     "sweep_1": {
@@ -2435,7 +2855,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 5290
+        "y": 5540
       }
     },
     "sweep_rare2": {
@@ -2462,7 +2882,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4790
+        "y": 5540
       }
     },
     "sweep_no": {
@@ -2504,7 +2924,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4540
+        "y": 7040
       }
     },
     "topics2": {
@@ -2606,6 +3026,11 @@
           "id": "urnis_abg_back",
           "text": "Beige?",
           "next": "greet"
+        },
+        {
+          "id": "urnis_abg_more",
+          "text": "Council stuff?",
+          "next": "topics3"
         }
       ],
       "editor": {
@@ -3077,7 +3502,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 540
+        "y": 790
       }
     },
     "thalassa": {
@@ -3275,7 +3700,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 790
+        "y": 1040
       }
     },
     "den": {
@@ -3313,7 +3738,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1040
+        "y": 1290
       }
     },
     "bocoe": {
@@ -3378,7 +3803,7 @@
         }
       ],
       "editor": {
-        "x": 14470,
+        "x": 14840,
         "y": 40
       }
     },
@@ -3404,7 +3829,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4290
+        "y": 6540
       }
     },
     "mirror2": {
@@ -3430,7 +3855,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4290
+        "y": 6540
       }
     },
     "census": {
@@ -3479,7 +3904,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 290
+        "y": 540
       }
     },
     "skelkey": {
@@ -3573,7 +3998,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4540
+        "y": 6790
       }
     },
     "galen_census": {
@@ -4668,6 +5093,2395 @@
         "x": 40,
         "y": 4040
       }
+    },
+    "q_bottle": {
+      "text": "Some heroes carry a Bottled Wormhole. I cast mine and it is gone. Three empty bottles and two soda pops. The fizz is a very small wormhole.",
+      "options": [
+        {
+          "id": "urnis_bottle_take",
+          "text": "Bottles and fizz.",
+          "next": "q_bottle_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bottle_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_bottle_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_bottle_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_bottle_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bottle_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_bottle_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "q_bottle_ok": {
+      "text": "Do not shake them. Or do. I would like to see what happens. From far away.",
+      "options": [
+        {
+          "id": "urnis_bottle_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_bottle_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "q_bottle_after": {
+      "text": "The bottles sit in a row. One of them hums. I have told nobody. Except you. And now Xavius, probably.",
+      "options": [
+        {
+          "id": "urnis_bottle_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 15210,
+        "y": 40
+      }
+    },
+    "q_title": {
+      "text": "The Mana Arc lists me as Council Member, title: Unknown. Unacceptable. Bring a gold bar and a pale oak sign. I will make a nameplate. With a title.",
+      "options": [
+        {
+          "id": "urnis_title_take",
+          "text": "Gold and a sign.",
+          "next": "q_title_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_title_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_title_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_title_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_title_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_title_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_title_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "q_title_ok": {
+      "text": "Excellent. I will think of a title while you walk. Something humble. Like Archmage Supreme.",
+      "options": [
+        {
+          "id": "urnis_title_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_title_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "q_title_after": {
+      "text": "The nameplate says NISOVIN, TITLE PENDING. I ran out of letters. It is fine. It is very fine.",
+      "options": [
+        {
+          "id": "urnis_title_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 15580,
+        "y": 40
+      }
+    },
+    "q_jamb": {
+      "text": "A bard's shelf holds a book called Nisovin Jamboree. There was no jamboree. I would remember. Bring a cake, four sprinkles and a blank mixtape.",
+      "options": [
+        {
+          "id": "urnis_jamb_take",
+          "text": "A party for you.",
+          "next": "q_jamb_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_jamb_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_jamb_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_jamb_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_jamb_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_jamb_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_jamb_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
+      }
+    },
+    "q_jamb_ok": {
+      "text": "Invite everyone. Except Galen. Fine, invite Galen. He finds out anyway.",
+      "options": [
+        {
+          "id": "urnis_jamb_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_jamb_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "q_jamb_after": {
+      "text": "The Jamboree was a triumph. Six guests. Three were me. Trusty caught a frisbee with the cake on it.",
+      "options": [
+        {
+          "id": "urnis_jamb_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 15950,
+        "y": 40
+      }
+    },
+    "q_walrus": {
+      "text": "In a tournament I turned Bruce Willakers into a walrus. He still won. Walruses hold grudges. Two sushi rolls, two salmon sushi, three sea weed.",
+      "options": [
+        {
+          "id": "urnis_walrus_take",
+          "text": "Walrus snacks.",
+          "next": "q_walrus_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_walrus_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_walrus_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_walrus_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_walrus_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_walrus_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_walrus_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2790
+      }
+    },
+    "q_walrus_ok": {
+      "text": "There is a walrus past the rocks. Probably not Bruce. Probably.",
+      "options": [
+        {
+          "id": "urnis_walrus_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_walrus_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "q_walrus_after": {
+      "text": "The walrus ate everything and slapped me with a flipper. Forgiveness. I am fairly sure that was forgiveness.",
+      "options": [
+        {
+          "id": "urnis_walrus_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 16320,
+        "y": 40
+      }
+    },
+    "q_dice": {
+      "text": "My dice roll ones. Fourteen ones in one evening, once. It is a lifestyle. Bring six bones. I will carve new dice. They will roll twos.",
+      "options": [
+        {
+          "id": "urnis_dice_take",
+          "text": "Six bones.",
+          "next": "q_dice_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_dice_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_dice_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_dice_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_dice_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_dice_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_dice_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "q_dice_ok": {
+      "text": "Do not tell the dice. They can hear fear.",
+      "options": [
+        {
+          "id": "urnis_dice_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_dice_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1540
+      }
+    },
+    "q_dice_after": {
+      "text": "I carved twenty dice. All of them rolled a one. I have accepted it. I am at peace. Mostly.",
+      "options": [
+        {
+          "id": "urnis_dice_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 16690,
+        "y": 40
+      }
+    },
+    "q_bfq": {
+      "text": "Dalfgan was reading Boyfriend Quest when my class burst in. A boy spoiled the ending. Two strawberry cupcakes, two chocolates, three cherries.",
+      "options": [
+        {
+          "id": "urnis_bfq_take",
+          "text": "Romance supplies.",
+          "next": "q_bfq_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bfq_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_bfq_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_bfq_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_bfq_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bfq_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_bfq_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2040
+      }
+    },
+    "q_bfq_ok": {
+      "text": "Dave wrote the book. Do not tell him I have notes. Many notes.",
+      "options": [
+        {
+          "id": "urnis_bfq_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_bfq_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1790
+      }
+    },
+    "q_bfq_after": {
+      "text": "I wrote a new ending. Everyone kisses and nobody is a Believer. Dave read it and walked into the sea.",
+      "options": [
+        {
+          "id": "urnis_bfq_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 17060,
+        "y": 40
+      }
+    },
+    "q_color": {
+      "text": "My goggles show Plaor, Dellaian, Shibanka and Green. Only Green is real. Bring two green, two purple and two magenta glass panes. I will find the rest.",
+      "options": [
+        {
+          "id": "urnis_color_take",
+          "text": "Six glass panes.",
+          "next": "q_color_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_color_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_color_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_color_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_color_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_color_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_color_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2040
+      }
+    },
+    "q_color_ok": {
+      "text": "If you see a colour that should not exist, close one eye. Not that one.",
+      "options": [
+        {
+          "id": "urnis_color_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_color_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 790
+      }
+    },
+    "q_color_after": {
+      "text": "Through the panes the sea is Dellaian. The sky is Plaor. Virgo is Shibanka. She asked me to stop staring.",
+      "options": [
+        {
+          "id": "urnis_color_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 17430,
+        "y": 40
+      }
+    },
+    "q_wax": {
+      "text": "The fake key was tang. Now: impressions of the real ones. Not for stealing. For remembering, firmly. Five honeycombs, two torches to soften the wax.",
+      "options": [
+        {
+          "id": "urnis_wax_take",
+          "text": "Wax, not theft.",
+          "next": "q_wax_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_wax_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_wax_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_wax_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_wax_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_wax_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_wax_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2290
+      }
+    },
+    "q_wax_ok": {
+      "text": "If a Sunsword asks, we are making candles. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urnis_wax_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_wax_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1040
+      }
+    },
+    "q_wax_after": {
+      "text": "Fox would not lend me her key. Gwyneth threw a wax candle at me. Lovely family.",
+      "options": [
+        {
+          "id": "urnis_wax_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 17800,
+        "y": 40
+      }
+    },
+    "q_deputy": {
+      "text": "With Big Betty I arrested the murderers of Bruce Willakers. Most of them. The Order should make me a deputy. Bring four chains and two bread. Prisoner rations.",
+      "options": [
+        {
+          "id": "urnis_deputy_take",
+          "text": "Chains and bread.",
+          "next": "q_deputy_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_deputy_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_deputy_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_deputy_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_deputy_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_deputy_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_deputy_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1290
+      }
+    },
+    "q_deputy_ok": {
+      "text": "I will arrest someone small first. A crab. Practice.",
+      "options": [
+        {
+          "id": "urnis_deputy_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_deputy_ok_more",
+          "text": "More work?",
+          "next": "jobs8"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "q_deputy_after": {
+      "text": "I arrested a crab. It escaped sideways. Ghostblade and David Tink remain at large. Also the crab.",
+      "options": [
+        {
+          "id": "urnis_deputy_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 18170,
+        "y": 40
+      }
+    },
+    "jobs8": {
+      "text": "More work? The detector beeped all night. It beeps at everything. Choose.",
+      "options": [
+        {
+          "id": "urnis_job_bottle",
+          "text": "A bottled Wormhole?",
+          "next": "q_bottle",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bottle_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_title",
+          "text": "Your title?",
+          "next": "q_title",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_title_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_more8",
+          "text": "Anything else?",
+          "next": "jobs9"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "jobs9": {
+      "text": "There is more. There is always more. I hire people. It is what I do.",
+      "options": [
+        {
+          "id": "urnis_job_jamb",
+          "text": "A jamboree?",
+          "next": "q_jamb",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_jamb_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_walrus",
+          "text": "A walrus?",
+          "next": "q_walrus",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_walrus_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_more9",
+          "text": "Anything else?",
+          "next": "jobs10"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "jobs10": {
+      "text": "Smaller jobs. Personal ones. Do not laugh.",
+      "options": [
+        {
+          "id": "urnis_job_dice",
+          "text": "Your dice?",
+          "next": "q_dice",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_dice_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_bfq",
+          "text": "Boyfriend Quest?",
+          "next": "q_bfq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bfq_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_more10",
+          "text": "Anything else?",
+          "next": "jobs11"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3040
+      }
+    },
+    "jobs11": {
+      "text": "These jobs need trust. If you finished my old jobs, you will see them. If not, you see nothing. Like Dellaian.",
+      "options": [
+        {
+          "id": "urnis_job_color",
+          "text": "Your goggles?",
+          "next": "q_color",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_specs_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_color_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_wax",
+          "text": "The Sun Keys?",
+          "next": "q_wax",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_sunkey_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_wax_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_more11",
+          "text": "Anything else?",
+          "next": "jobs12"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2290
+      }
+    },
+    "jobs12": {
+      "text": "One last thing. Truly last. Until tomorrow.",
+      "options": [
+        {
+          "id": "urnis_job_deputy",
+          "text": "A deputy badge?",
+          "next": "q_deputy",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_betty_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_deputy_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_talk",
+          "text": "Council business?",
+          "next": "topics3"
+        },
+        {
+          "id": "urnis_job_end2",
+          "text": "That's all?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2540
+      }
+    },
+    "topics3": {
+      "text": "Council business. Secret things. Mostly secret from me.",
+      "options": [
+        {
+          "id": "urnis_tp3_arc",
+          "text": "The Mana Arc.",
+          "next": "arc"
+        },
+        {
+          "id": "urnis_tp3_lotus",
+          "text": "Are you a Lotus?",
+          "next": "lotus"
+        },
+        {
+          "id": "urnis_tp3_lives",
+          "text": "Your other lives.",
+          "next": "lives"
+        }
+      ],
+      "alt": [
+        "You want the deep lore. Fine. Sit. Not there, that is a crab."
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "arc": {
+      "text": "I sit on the Mana Arc, the Elven council. Rohbear, First of the Elves. Galen, Blade of the Realm. Lyn, Warden. Quintara, Dragon Aspect. And me.",
+      "options": [
+        {
+          "id": "urnis_arc_title",
+          "text": "Your title?",
+          "next": "arc2"
+        },
+        {
+          "id": "urnis_arc_gnome",
+          "text": "You're a gnome.",
+          "next": "arc_gnome"
+        },
+        {
+          "id": "urnis_arc_back",
+          "text": "Fancy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "arc2": {
+      "text": "Council Member. Title: Unknown. It says so on the list. Galen got Blade. I got a question mark.",
+      "options": [
+        {
+          "id": "urnis_arc2_guess",
+          "text": "Title of Beeping?",
+          "next": "arc_guess",
+          "if": [
+            {
+              "type": "rep",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "id": "urnis_arc2_job",
+          "text": "Fix it, then.",
+          "next": "q_title",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_title_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_arc2_back",
+          "text": "Rough.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "arc_guess": {
+      "text": "Keeper of the Beep. Hm. Better than Unknown. Here. A council stipend. Tell no one it was a sea shell.",
+      "options": [
+        {
+          "id": "urnis_arcg_gift",
+          "text": "Glory to the Beep.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "arc_gnome": {
+      "text": "A gnome on an Elven council. Or a Keen. Keens are gnomes, only shorter. I am the shortest council member. The most legendary per inch.",
+      "options": [
+        {
+          "id": "urnis_arcg_back",
+          "text": "Per inch.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "lotus": {
+      "text": "Phineas says I am a Lotus. Quintara's family. Phineas also collects cards that do not exist, so.",
+      "options": [
+        {
+          "id": "urnis_lot_press",
+          "text": "But are you?",
+          "next": "lotus_glitch",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 25
+            }
+          ]
+        },
+        {
+          "id": "urnis_lot_quin",
+          "text": "Who's Quintara?",
+          "next": "quintara"
+        },
+        {
+          "id": "urnis_lot_back",
+          "text": "Fair point.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "lotus_glitch": {
+      "text": "I am a Gnome. I am a Seeker. I am a Lo- Glory-to-the-Grand-Paladin. Glory to the. Hm. What were we discussing? Sand?",
+      "options": [
+        {
+          "id": "urnis_lotg_back",
+          "text": "Sand. Yes.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 540
+      }
+    },
+    "quintara": {
+      "text": "Quintara Lotus. Dragon Aspect. My patron at the top of the Tower. She fertilised an egg I stole and staged a whole murder to annoy Galen. A role model.",
+      "options": [
+        {
+          "id": "urnis_quin_more",
+          "text": "A murder?",
+          "next": "quintara2"
+        },
+        {
+          "id": "urnis_quin_back",
+          "text": "Some patron.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 790
+      }
+    },
+    "quintara2": {
+      "text": "A fake one. Galen investigated for days. I was on the suspect list. As a cameo. Do not mention it near him. He still twitches.",
+      "options": [
+        {
+          "id": "urnis_quin2_back",
+          "text": "My lips are sealed.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 290
+      }
+    },
+    "lives": {
+      "text": "Rob tells me there are other Nisovins in other worlds. One experiments on living subjects. In this world. Hello.",
+      "options": [
+        {
+          "id": "urnis_liv_nuren",
+          "text": "Other worlds?",
+          "next": "nuren"
+        },
+        {
+          "id": "urnis_liv_exp",
+          "text": "Experiments?!",
+          "next": "lives_exp"
+        },
+        {
+          "id": "urnis_liv_back",
+          "text": "Please don't.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "lives_exp": {
+      "text": "Small ones. Harmless. Mostly crabs. The Grand Paladin approved them. I think. She nodded once. Or sneezed.",
+      "options": [
+        {
+          "id": "urnis_live_back",
+          "text": "Leave the crabs.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1290
+      }
+    },
+    "nuren": {
+      "text": "In another life I was the wizard of a town called Nuren. A paladin named Kormac worked for me. New Dad, they called him. He died. Very sad. Very quick.",
+      "options": [
+        {
+          "id": "urnis_nur_staff",
+          "text": "Anything else?",
+          "next": "randall"
+        },
+        {
+          "id": "urnis_nur_back",
+          "text": "Poor Kormac.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1040
+      }
+    },
+    "randall": {
+      "text": "I gave my rainbow staff to a dwarf. She wished for a lover. She got Randall, a bottle of apple juice. He is a cloud now. Cloud Dad.",
+      "options": [
+        {
+          "id": "urnis_ran_back",
+          "text": "Cloud Dad.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_ran_gift",
+          "text": "Got any juice?",
+          "next": "greet",
+          "if": [
+            {
+              "type": "rep",
+              "min": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-orangesoda",
+              "amount": 1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 540
+      }
+    },
+    "op_title": {
+      "text": "I wrote to the Mana Arc to ask my title. They replied: Dear Council Member Unknown. Rude. Accurate, but rude.",
+      "options": [
+        {
+          "id": "urnis_op_title_more",
+          "text": "Want a nameplate?",
+          "next": "q_title",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_title_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_title_done",
+          "text": "I already helped.",
+          "next": "q_title_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_title_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_title_back",
+          "text": "Bad luck.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 18540,
+        "y": 40
+      }
+    },
+    "op_walrus": {
+      "text": "A walrus stared at me from the rocks all morning. I know that stare. That is a Willakers stare.",
+      "options": [
+        {
+          "id": "urnis_op_walrus_more",
+          "text": "Why would it?",
+          "next": "q_walrus",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_walrus_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_walrus_done",
+          "text": "I already helped.",
+          "next": "q_walrus_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_walrus_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_walrus_back",
+          "text": "Stare back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 18910,
+        "y": 40
+      }
+    },
+    "op_dice": {
+      "text": "I rolled a die to choose lunch. One. I rolled again. One. I am having sea weed. Again.",
+      "options": [
+        {
+          "id": "urnis_op_dice_more",
+          "text": "New dice?",
+          "next": "q_dice",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_dice_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_dice_done",
+          "text": "I already helped.",
+          "next": "q_dice_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_dice_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_dice_back",
+          "text": "Enjoy the weed.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 19280,
+        "y": 40
+      }
+    },
+    "op_jolt": {
+      "text": "If you get lost on this beach, ask my friend Jolt. Where is Jolt? I do not know. Nobody has ever found Jolt.",
+      "options": [
+        {
+          "id": "urnis_op_jolt_who",
+          "text": "Who IS Jolt?",
+          "next": "jolt"
+        },
+        {
+          "id": "urnis_op_jolt_back",
+          "text": "Thanks, I guess.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 19650,
+        "y": 40
+      }
+    },
+    "jolt": {
+      "text": "A friend. A good one. Tall? Short? Possibly a lamp. I sent thieves to ask Jolt for directions once. They never came back. Or Jolt never came. One of those.",
+      "options": [
+        {
+          "id": "urnis_jolt_back",
+          "text": "Very helpful.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 20020,
+        "y": 40
+      }
+    },
+    "op_bfq": {
+      "text": "Dave Davidson walked past with a new Boyfriend Quest. I have opinions about the old ending. Strong ones.",
+      "options": [
+        {
+          "id": "urnis_op_bfq_more",
+          "text": "What's wrong with it?",
+          "next": "q_bfq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bfq_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_bfq_done",
+          "text": "I already helped.",
+          "next": "q_bfq_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_bfq_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_bfq_back",
+          "text": "Keep them.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 20390,
+        "y": 40
+      }
+    },
+    "op_hum": {
+      "text": "Hmmmmm-HMMMMM. Dragons sing with two sets of vocal cords. I am trying with one. The gulls are confused.",
+      "options": [
+        {
+          "id": "urnis_op_hum_dragons",
+          "text": "Dragons sing?",
+          "next": "hum"
+        },
+        {
+          "id": "urnis_op_hum_back",
+          "text": "Please stop.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 20760,
+        "y": 40
+      }
+    },
+    "hum": {
+      "text": "Creation Magic. Two voices in unison and a mountain appears. I taught it at the Guild Hall. One student tried. We do not talk about the mountain.",
+      "options": [
+        {
+          "id": "urnis_hum_back",
+          "text": "Wise.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_hum_council",
+          "text": "More secrets?",
+          "next": "topics3"
+        }
+      ],
+      "editor": {
+        "x": 21130,
+        "y": 40
+      }
+    },
+    "quintara_wave": {
+      "text": "A wave knocked me flat after the Jamboree. A pink one. Quintara sends her regards that way. ...This is fine. That is Elven. Take this, I am soggy.",
+      "options": [
+        {
+          "id": "urnis_qw_gift",
+          "text": "This is fine.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urnis_qw_back",
+          "text": "You're dripping.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urnis_wave_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7040
+      }
+    },
+    "number14": {
+      "text": "Ah, Dwarf Number Fourteen. Do not ask about the first thirteen. You have done many jobs. You have earned a number. Here.",
+      "options": [
+        {
+          "id": "urnis_n14_gift",
+          "text": "Number Fourteen!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2,
+              "once": true
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urnis_n14_why",
+          "text": "Why a dwarf?",
+          "next": "number14b"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urnis_n14_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7290
+      }
+    },
+    "number14b": {
+      "text": "Everyone I hire becomes a dwarf eventually. Paperwork. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urnis_n14b_ok",
+          "text": "Fine. Fourteen.",
+          "next": "number14"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6790
+      }
+    },
+    "illusion": {
+      "text": "Between us. My final exam was an illusion of Believers. Dalfgan, Buzz, all of it. So how do I know I am not one? Shh. Take this. Forget I asked.",
+      "options": [
+        {
+          "id": "urnis_ill_gift",
+          "text": "You're real enough.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urnis_ill_back",
+          "text": "Are you blinking?",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urnis_illusion_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7540
+      }
+    },
+    "urnis_bottle_tdone": {
+      "text": "Wormhole... in a bottle. Do not drink it. I did once. I was in Zelfatar for a week. Here.",
+      "options": [
+        {
+          "id": "urnis_q_bottle_tdone_paid",
+          "text": "No drinking.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-sodapop",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-emptybottle",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-sodapop",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_bottle_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "urnis_bottle_tin": {
+      "text": "Bottles! And fizz! Hold them still, {name}. I can hear the wormhole forming. Or the soda. Same thing.",
+      "options": [
+        {
+          "id": "urnis_q_bottle_tin_give",
+          "text": "Bottle it up.",
+          "next": "urnis_bottle_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-sodapop",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_bottle_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "urnis_title_tdone": {
+      "text": "NISOVIN, TITLE PENDING. Perfect. Glory to the council. Glory to the Grand Paladin. Take this.",
+      "options": [
+        {
+          "id": "urnis_q_title_tdone_paid",
+          "text": "Title pending.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldbar",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-paleoaksign",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-goldbar",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-paleoaksign",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_title_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "urnis_title_tin": {
+      "text": "Gold. A sign. My title approaches, {name}. I can feel it. It feels like splinters.",
+      "options": [
+        {
+          "id": "urnis_q_title_tin_give",
+          "text": "For your nameplate.",
+          "next": "urnis_title_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldbar",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-paleoaksign",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_title_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    },
+    "urnis_jamb_tdone": {
+      "text": "The Nisovin Jamboree! At last! Have some mead. I made a tape. It is me humming. For an hour.",
+      "options": [
+        {
+          "id": "urnis_q_jamb_tdone_paid",
+          "text": "Lovely tape.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-sprinkles",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-mixtape-blank",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-sprinkles",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-mixtape-blank",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_jamb_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "urnis_jamb_tin": {
+      "text": "Is that CAKE? Is that a MIXTAPE? Is this my Jamboree, {name}? Do not lie to me. I will cry.",
+      "options": [
+        {
+          "id": "urnis_q_jamb_tin_give",
+          "text": "Happy Jamboree.",
+          "next": "urnis_jamb_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-sprinkles",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-mixtape-blank",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_jamb_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
+    },
+    "urnis_walrus_tdone": {
+      "text": "I will lay it on the rocks and back away slowly. He took a pearl from me once. Take this one.",
+      "options": [
+        {
+          "id": "urnis_q_walrus_tdone_paid",
+          "text": "Sorry, Bruce.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sushiroll",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-salmonsushi",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-sushiroll",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-salmonsushi",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_walrus_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "urnis_walrus_tin": {
+      "text": "Fish! Walrus food! The rocks are watching, {name}. Hand it over before Bruce sees.",
+      "options": [
+        {
+          "id": "urnis_q_walrus_tin_give",
+          "text": "For the walrus.",
+          "next": "urnis_walrus_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sushiroll",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-salmonsushi",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_walrus_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5040
+      }
+    },
+    "urnis_dice_tdone": {
+      "text": "First die. Rolling. ...One. Of course. Here, a souvenir. It is a one. It is always a one.",
+      "options": [
+        {
+          "id": "urnis_q_dice_tdone_paid",
+          "text": "Number one!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-numberDarkvaleBlack1",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_dice_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
+    },
+    "urnis_dice_tin": {
+      "text": "Bones! Six of them! New dice, {name}. Twos. Maybe even a three. Do not jinx it.",
+      "options": [
+        {
+          "id": "urnis_q_dice_tin_give",
+          "text": "Carve away.",
+          "next": "urnis_dice_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_dice_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5290
+      }
+    },
+    "urnis_bfq_tdone": {
+      "text": "Chapter Twelve: they share a cupcake and nobody gets spoiled. Masterpiece. Here, a scroll.",
+      "options": [
+        {
+          "id": "urnis_q_bfq_tdone_paid",
+          "text": "Beautiful.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-strawberrycupcake",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-chocolate",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-cherry",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-strawberrycupcake",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-chocolate",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-cherry",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_bfq_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5540
+      }
+    },
+    "urnis_bfq_tin": {
+      "text": "Cupcakes. Cherries. Romance, {name}! Dalfgan deserves a better ending. So do I.",
+      "options": [
+        {
+          "id": "urnis_q_bfq_tin_give",
+          "text": "For the romance.",
+          "next": "urnis_bfq_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-strawberrycupcake",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-chocolate",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-cherry",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_bfq_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5540
+      }
+    },
+    "urnis_color_tdone": {
+      "text": "There. Plaor. Dellaian. I am weeping, and it is Shibanka. Take some sprinkles, they are nearly rainbow.",
+      "options": [
+        {
+          "id": "urnis_q_color_tdone_paid",
+          "text": "Pretty colours.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-green_stained_glass_pane",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-block-purple_stained_glass_pane",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-block-magenta_stained_glass_pane",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-green_stained_glass_pane",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-block-purple_stained_glass_pane",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-block-magenta_stained_glass_pane",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-sprinkles",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_color_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5790
+      }
+    },
+    "urnis_color_tin": {
+      "text": "Glass! Colours! I can almost see Shibanka in your pockets, {name}.",
+      "options": [
+        {
+          "id": "urnis_q_color_tin_give",
+          "text": "Six panes.",
+          "next": "urnis_color_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-green_stained_glass_pane",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-block-purple_stained_glass_pane",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-block-magenta_stained_glass_pane",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_color_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5790
+      }
+    },
+    "urnis_wax_tdone": {
+      "text": "Soft, warm, perfect for pressing keys into. Candles, I mean. Here, a key. A normal one.",
+      "options": [
+        {
+          "id": "urnis_q_wax_tdone_paid",
+          "text": "Candles.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honeycomb",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-treasurekey",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_wax_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6040
+      }
+    },
+    "urnis_wax_tin": {
+      "text": "Wax! Fire! For candles, {name}. Only candles. Say candles.",
+      "options": [
+        {
+          "id": "urnis_q_wax_tin_give",
+          "text": "Candles.",
+          "next": "urnis_wax_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_wax_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6040
+      }
+    },
+    "urnis_deputy_tdone": {
+      "text": "Deputy Nisovin. And you? Deputy Assistant. Here is your badge. I made two. Mine has more stars.",
+      "options": [
+        {
+          "id": "urnis_q_deputy_tdone_paid",
+          "text": "Yes, Deputy.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-chain",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-chain",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-bread",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-deputyBadge",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_deputy_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6290
+      }
+    },
+    "urnis_deputy_tin": {
+      "text": "Chains! Bread! The law arrives, {name}. In a pointy hat.",
+      "options": [
+        {
+          "id": "urnis_q_deputy_tin_give",
+          "text": "Lock them up.",
+          "next": "urnis_deputy_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-chain",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_deputy_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6290
+      }
+    },
+    "op_party": {
+      "text": "I have been thinking about parties. Mostly about how nobody has thrown one for me. In any universe.",
+      "options": [
+        {
+          "id": "urnis_op_party_more",
+          "text": "Throw your own!",
+          "next": "q_jamb",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_jamb_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_party_done",
+          "text": "I already helped.",
+          "next": "q_jamb_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_jamb_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_party_back",
+          "text": "Sad.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 21500,
+        "y": 40
+      }
+    },
+    "op_bottles": {
+      "text": "I keep finding empty bottles in the sand. Empty! Every one of them could hold a Wormhole. What a waste.",
+      "options": [
+        {
+          "id": "urnis_op_bottles_more",
+          "text": "Hold a WHAT?",
+          "next": "q_bottle",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bottle_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_bottles_done",
+          "text": "I already helped.",
+          "next": "q_bottle_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_bottle_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_bottles_back",
+          "text": "Recycle them.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 21870,
+        "y": 40
+      }
     }
   },
   "quests": {
@@ -4722,6 +7536,42 @@
     "urnis_q_symp": {
       "title": "Symposium of Me",
       "summary": "Nisovin wants a Greek symposium to debate his own Mirror Image. Bring wine and grapes."
+    },
+    "urnis_q_bottle": {
+      "title": "Bottled Wormhole",
+      "summary": "Nisovin wants a spare Wormhole, bottled, for emergencies. Bring three empty bottles and two soda pops for the fizz."
+    },
+    "urnis_q_title": {
+      "title": "What Is My Title?",
+      "summary": "Nisovin sits on the Mana Arc. His title is 'Unknown'. A gold bar and a nameplate sign might settle it."
+    },
+    "urnis_q_jamb": {
+      "title": "Nisovin Jamboree",
+      "summary": "Nader's shelf has a book called Nisovin Jamboree. Nobody threw one. Bring cake, sprinkles and a mixtape."
+    },
+    "urnis_q_walrus": {
+      "title": "Walrus Apology",
+      "summary": "Nisovin once turned the King of the Dwarves into a walrus. He still lost. He wants to feed a walrus to say sorry."
+    },
+    "urnis_q_dice": {
+      "title": "Lucky Dice",
+      "summary": "Nisovin rolls nothing but ones. He wants six bones to carve new dice that might roll higher. Might."
+    },
+    "urnis_q_bfq": {
+      "title": "Boyfriend Quest Ending",
+      "summary": "Dalfgan never got to finish Boyfriend Quest; Thomas spoiled it. Nisovin wants sweets for a happier ending."
+    },
+    "urnis_q_color": {
+      "title": "Color Blinding",
+      "summary": "Nisovin misses colours like Shibanka and Plaor. Bring green, purple and magenta glass panes to tune his goggles."
+    },
+    "urnis_q_wax": {
+      "title": "Wax Keys",
+      "summary": "Nisovin wants wax impressions of the Sun Keys. Not for stealing. Bring five honeycombs and two torches."
+    },
+    "urnis_q_deputy": {
+      "title": "Deputy Nisovin",
+      "summary": "Nisovin arrested Bruce's killers with Big Betty. Now he wants to be a real deputy. Bring chains and bread for prisoners."
     }
   }
 }

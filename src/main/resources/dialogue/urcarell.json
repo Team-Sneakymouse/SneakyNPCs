@@ -34,6 +34,19 @@
       ]
     },
     {
+      "node": "clerk_letter",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_compress_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_clerk_heard"
+        }
+      ]
+    },
+    {
       "node": "urcar_wax_tin",
       "if": [
         {
@@ -283,6 +296,70 @@
       ]
     },
     {
+      "node": "urcar_porco_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_porco_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_porco_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bagofmedals",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-cheesesoup",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urcar_goodword_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_goodword_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_goodword_done"
+        },
+        {
+          "type": "has",
+          "item": "item-chocolatecupcake",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcar_compress_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_compress_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_compress_done"
+        },
+        {
+          "type": "has",
+          "item": "item-icecreamsammy",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-goatmilk",
+          "amount": 1
+        }
+      ]
+    },
+    {
       "node": "flare_carry",
       "if": [
         {
@@ -323,7 +400,11 @@
         "op_xavius",
         "op_templeton",
         "op_icelord",
-        "op_tosser"
+        "op_tosser",
+        "op_porco",
+        "op_sleep",
+        "op_plang",
+        "op_clerk"
       ]
     }
   ],
@@ -379,6 +460,18 @@
     "urcar_q_icelord": {
       "title": "Private Ice Lord",
       "summary": "A memorial for the frost elemental she promoted. Ca-Rell wants Scrolls of Ice."
+    },
+    "urcar_q_porco": {
+      "title": "Porco's Promotion",
+      "summary": "Porco guards the Danevur porcs while Ca-Rell surfs. He wants a rank pin and porc-friendly soup."
+    },
+    "urcar_q_goodword": {
+      "title": "A Good Word",
+      "summary": "Three chocolate cupcakes for Dave to take to Gwyneth, with a good word for Ca-Rell. Impeccable."
+    },
+    "urcar_q_compress": {
+      "title": "Cold Compress",
+      "summary": "The elf Ca-Rell slapped awake now files her reports. An ice cream and goat milk apology kit."
     }
   },
   "nodes": {
@@ -495,11 +588,13 @@
         "Ah, {name}, my finest Private. Well. Top five. More than five is a waste. What do you need?",
         "Theta Squad, STRIKE! ...Sorry, reflex. Hello, {name}. The waves are good today. I punched three.",
         "{name}! I just finished a speech to the ocean. It didn't clap. Tough crowd. What's up?",
-        "Glory to the Grand Paladin! *twitch* Hi, {name}. Lovely day for a beach landing."
+        "Glory to the Grand Paladin! *twitch* Hi, {name}. Lovely day for a beach landing.",
+        "Wow, that's great. Sorry, reflex. I say it to Phineas's cards. Hello, {name}. Report!",
+        "{name}! A Whisper Snake hit me with Hydropump once. Poseidon's waves are nothing. Report, Private!"
       ],
       "editor": {
         "x": 40,
-        "y": 4290
+        "y": 5290
       }
     },
     "topics": {
@@ -526,7 +621,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4290
+        "y": 5040
       }
     },
     "topics2": {
@@ -665,6 +760,11 @@
           "id": "urcar_pb2_mirror",
           "text": "What happened to Porbo?",
           "next": "mirror"
+        },
+        {
+          "id": "urcar_pb2_job",
+          "text": "Porbo's a name?",
+          "next": "porbo_job"
         }
       ],
       "editor": {
@@ -802,7 +902,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 540
+        "y": 790
       }
     },
     "board_name": {
@@ -821,7 +921,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 290
+        "y": 790
       }
     },
     "board_hi": {
@@ -890,7 +990,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 790
+        "y": 1040
       }
     },
     "medal_kevin": {
@@ -904,7 +1004,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 540
+        "y": 1040
       }
     },
     "icelord": {
@@ -1027,7 +1127,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1040
+        "y": 1290
       }
     },
     "dave": {
@@ -1042,6 +1142,11 @@
           "id": "urcar_dv_back",
           "text": "Petty, Captain.",
           "next": "greet"
+        },
+        {
+          "id": "urcar_dv_paid",
+          "text": "Did he ever pay you?",
+          "next": "treasures"
         }
       ],
       "editor": {
@@ -1060,7 +1165,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1290
+        "y": 1540
       }
     },
     "barringsters": {
@@ -1122,7 +1227,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1790
+        "y": 2290
       }
     },
     "phineas": {
@@ -1155,7 +1260,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2040
+        "y": 2540
       }
     },
     "xavius": {
@@ -1188,7 +1293,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2290
+        "y": 2790
       }
     },
     "crowd2": {
@@ -1245,7 +1350,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2540
+        "y": 3040
       }
     },
     "crowd5": {
@@ -1259,7 +1364,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1290
+        "y": 2040
       }
     },
     "gpo": {
@@ -1311,7 +1416,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2790
+        "y": 3290
       }
     },
     "gpo_promo": {
@@ -1382,7 +1487,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3040
+        "y": 3540
       }
     },
     "thalassa": {
@@ -1415,7 +1520,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3790
+        "y": 4290
       }
     },
     "poseidon": {
@@ -1434,7 +1539,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3540
+        "y": 4040
       }
     },
     "poseidon2": {
@@ -1453,7 +1558,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1790
+        "y": 2540
       }
     },
     "porcs": {
@@ -1491,7 +1596,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3290
+        "y": 3790
       }
     },
     "porcs3": {
@@ -1510,7 +1615,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1540
+        "y": 2290
       }
     },
     "porcs4": {
@@ -1551,7 +1656,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4540
+        "y": 5290
       }
     },
     "surf2": {
@@ -1628,7 +1733,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4790
+        "y": 5540
       }
     },
     "jobs_gear": {
@@ -1758,6 +1863,11 @@
           "id": "urcar_jse_flare",
           "text": "Flare drills.",
           "next": "q_flare"
+        },
+        {
+          "id": "urcar_jse_more",
+          "text": "Other orders?",
+          "next": "jobs_new"
         }
       ],
       "editor": {
@@ -2261,7 +2371,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 7290
+        "y": 7790
       }
     },
     "q_flare_why": {
@@ -2296,7 +2406,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 7540
+        "y": 8040
       }
     },
     "q_pizza": {
@@ -2439,7 +2549,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 8290
+        "y": 8540
       }
     },
     "q_shiny_why": {
@@ -2474,7 +2584,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 8540
+        "y": 8790
       }
     },
     "q_medal": {
@@ -2528,7 +2638,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 5540
+        "y": 6040
       }
     },
     "q_medal_why": {
@@ -2563,7 +2673,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 5790
+        "y": 6290
       }
     },
     "q_pledge": {
@@ -2617,7 +2727,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 6040
+        "y": 6540
       }
     },
     "q_pledge_why": {
@@ -2652,7 +2762,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 6290
+        "y": 6790
       }
     },
     "q_credit": {
@@ -2692,7 +2802,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1540
+        "y": 2040
       }
     },
     "q_credit_ack": {
@@ -2706,7 +2816,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 790
+        "y": 1540
       }
     },
     "q_credit_why": {
@@ -2741,7 +2851,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1040
+        "y": 1790
       }
     },
     "q_goblin": {
@@ -2795,7 +2905,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 6790
+        "y": 7290
       }
     },
     "q_goblin_why": {
@@ -2830,7 +2940,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 7040
+        "y": 7540
       }
     },
     "q_icelord": {
@@ -2870,7 +2980,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 6540
+        "y": 7040
       }
     },
     "q_icelord_ack": {
@@ -2884,7 +2994,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 2540
+        "y": 3540
       }
     },
     "q_icelord_why": {
@@ -2919,7 +3029,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 2790
+        "y": 3790
       }
     },
     "kinney": {
@@ -3075,7 +3185,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4040
+        "y": 4540
       }
     },
     "rank_serg": {
@@ -3105,7 +3215,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4290
+        "y": 4790
       }
     },
     "rank_lt": {
@@ -3135,7 +3245,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4540
+        "y": 5040
       }
     },
     "brother": {
@@ -3154,7 +3264,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4790
+        "y": 5290
       }
     },
     "brother2": {
@@ -3185,7 +3295,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 2040
+        "y": 2790
       }
     },
     "love": {
@@ -3204,7 +3314,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 5040
+        "y": 5540
       }
     },
     "love2": {
@@ -3218,7 +3328,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 2290
+        "y": 3040
       }
     },
     "wipeout": {
@@ -3237,7 +3347,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4040
+        "y": 5040
       }
     },
     "wipeout2": {
@@ -3268,7 +3378,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4040
+        "y": 4790
       }
     },
     "flare_carry": {
@@ -3287,7 +3397,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3790
+        "y": 4790
       }
     },
     "flare_carry2": {
@@ -3308,7 +3418,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3790
+        "y": 4540
       }
     },
     "op_wax": {
@@ -3326,7 +3436,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 3370,
         "y": 40
       }
     },
@@ -3345,7 +3455,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 3740,
         "y": 40
       }
     },
@@ -3364,7 +3474,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 4110,
         "y": 40
       }
     },
@@ -3383,7 +3493,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 4480,
         "y": 40
       }
     },
@@ -3402,7 +3512,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 4850,
         "y": 40
       }
     },
@@ -3416,7 +3526,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 5220,
         "y": 40
       }
     },
@@ -3435,7 +3545,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 5590,
         "y": 40
       }
     },
@@ -3454,7 +3564,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 5960,
         "y": 40
       }
     },
@@ -3473,7 +3583,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 6330,
         "y": 40
       }
     },
@@ -3492,7 +3602,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 6700,
         "y": 40
       }
     },
@@ -3511,7 +3621,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 7070,
         "y": 40
       }
     },
@@ -3530,7 +3640,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 7440,
         "y": 40
       }
     },
@@ -3549,7 +3659,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 7810,
         "y": 40
       }
     },
@@ -3620,11 +3730,16 @@
           "id": "urcar_sn_ok",
           "text": "Yes, Captain.",
           "next": "greet"
+        },
+        {
+          "id": "urcar_sn_small",
+          "text": "Any small ones?",
+          "next": "secrets2"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 5290
+        "y": 5790
       }
     },
     "urcar_wax_tdone": {
@@ -3692,7 +3807,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 540
+        "y": 790
       }
     },
     "urcar_board_tdone": {
@@ -3775,7 +3890,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 790
+        "y": 1040
       }
     },
     "urcar_insignia_tdone": {
@@ -3843,7 +3958,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1040
+        "y": 1290
       }
     },
     "urcar_porcs_tdone": {
@@ -3926,7 +4041,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1290
+        "y": 1540
       }
     },
     "urcar_surge_tdone": {
@@ -3994,7 +4109,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1540
+        "y": 1790
       }
     },
     "urcar_flare_tdone": {
@@ -4062,7 +4177,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1790
+        "y": 2040
       }
     },
     "urcar_pizza_tdone": {
@@ -4145,7 +4260,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2040
+        "y": 2290
       }
     },
     "urcar_shiny_tdone": {
@@ -4213,7 +4328,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2290
+        "y": 2540
       }
     },
     "urcar_medal_tdone": {
@@ -4281,7 +4396,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2540
+        "y": 2790
       }
     },
     "urcar_pledge_tdone": {
@@ -4349,7 +4464,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2790
+        "y": 3040
       }
     },
     "urcar_credit_tdone": {
@@ -4417,7 +4532,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3040
+        "y": 3290
       }
     },
     "urcar_goblin_tdone": {
@@ -4485,7 +4600,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3290
+        "y": 3540
       }
     },
     "urcar_icelord_tdone": {
@@ -4553,7 +4668,887 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3540
+        "y": 3790
+      }
+    },
+    "q_porco_offer": {
+      "text": "A seagull brought a letter from Porco, my porc second-in-command in Danevur. Bill and Steve wrote home about the soup. Now Porco wants soup AND a rank pin. Bring a Bag of Medals and 2 Cheese Soup.",
+      "options": [
+        {
+          "id": "urcar_qporco_take",
+          "text": "I'm on it.",
+          "next": "q_porco_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_porco_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_porco_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_porco_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qporco_why",
+          "text": "Who's Porco?",
+          "next": "q_porco_why"
+        },
+        {
+          "id": "urcar_qporco_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 8290
+      }
+    },
+    "q_porco_why": {
+      "text": "I promoted him myself. Porcs had no names before me. He picked Porco. Close to Porbo, but humble. And porcs eat their own sick, so cheese soup tastes like home.",
+      "options": [
+        {
+          "id": "urcar_qporco_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_porco_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_porco_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_porco_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_porco_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qporco_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 4290
+      }
+    },
+    "q_porco_ack": {
+      "text": "One bag of medals, two cheese soup. Porco can't read, so the medals do the talking.",
+      "options": [
+        {
+          "id": "urcar_qporco_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 4040
+      }
+    },
+    "q_goodword_offer": {
+      "text": "Dave is courting Gwyneth. Dave also corrected my rank in public. But Dave has her ear. Bring 3 chocolate cupcakes. He delivers them, mentions me, says 'impeccable'. Everyone wins.",
+      "options": [
+        {
+          "id": "urcar_qgoodword_take",
+          "text": "I'm on it.",
+          "next": "q_goodword_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_goodword_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_goodword_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_goodword_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qgoodword_why",
+          "text": "Why cupcakes?",
+          "next": "q_goodword_why"
+        },
+        {
+          "id": "urcar_qgoodword_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 8540
+      }
+    },
+    "q_goodword_why": {
+      "text": "Dave writes stories and guards them like treasure. Cupcakes are the only bribe he takes. I tried praising his book once. He asked which chapter. I panicked.",
+      "options": [
+        {
+          "id": "urcar_qgoodword_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_goodword_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_goodword_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_goodword_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_goodword_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qgoodword_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 4790
+      }
+    },
+    "q_goodword_ack": {
+      "text": "Three chocolate cupcakes. If he eats one on the way, that's the delivery fee.",
+      "options": [
+        {
+          "id": "urcar_qgoodword_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 4540
+      }
+    },
+    "q_compress_offer": {
+      "text": "In Danevur I slapped a fallen elf awake. In a sensitive place. First aid! Now he's the Grand Paladin's clerk and my reports keep getting lost. Bring 2 Ice Cream Sammies and a Goat Milk.",
+      "options": [
+        {
+          "id": "urcar_qcompress_take",
+          "text": "I'm on it.",
+          "next": "q_compress_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_compress_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_compress_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_compress_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qcompress_why",
+          "text": "Why ice cream?",
+          "next": "q_compress_why"
+        },
+        {
+          "id": "urcar_qcompress_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 8790
+      }
+    },
+    "q_compress_why": {
+      "text": "Last time, Private Ice Lord cooled his injury. Ice Lord melted. Ice cream is the closest thing to a frost elemental you can buy. The milk is for his nerves.",
+      "options": [
+        {
+          "id": "urcar_qcompress_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_compress_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_compress_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_compress_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_compress_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qcompress_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 5290
+      }
+    },
+    "q_compress_ack": {
+      "text": "Two sammies, one goat milk. Hurry, they melt. Like Ice Lord.",
+      "options": [
+        {
+          "id": "urcar_qcompress_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 5040
+      }
+    },
+    "jobs_new": {
+      "text": "New orders, fresh from my tent. Three of them. Any more and I'd need a fourth page, and a fourth page is how DeNada got a whole alphabet of side plans.",
+      "options": [
+        {
+          "id": "urcar_jn_porco",
+          "text": "Porco's pin.",
+          "next": "q_porco_offer",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_porcs_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_porco_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_jn_word",
+          "text": "The good word.",
+          "next": "q_goodword_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_goodword_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_jn_comp",
+          "text": "The apology.",
+          "next": "q_compress_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_compress_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8290
+      }
+    },
+    "porbo_job": {
+      "text": "Not a name. A job title. Like Captain. The last Porbo got it from his mother, Mombo. By beating her. Porc careers are short. So now I'm Porbo. New Porbo.",
+      "options": [
+        {
+          "id": "urcar_pj_who",
+          "text": "Who runs it now?",
+          "next": "porbo_job2"
+        },
+        {
+          "id": "urcar_pj_know",
+          "text": "Do the porcs know?",
+          "next": "porbo_job3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "porbo_job2": {
+      "text": "Porco. My second-in-command. I promoted him myself. He guards Danevur and writes to me by seagull. The seagulls hate it. Porco has big feet.",
+      "options": [
+        {
+          "id": "urcar_pj2_pin",
+          "text": "Does he need anything?",
+          "next": "q_porco_offer",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_porcs_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_porco_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_pj2_back",
+          "text": "Good porc.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "porbo_job3": {
+      "text": "That their last boss beat his own mum? No. Porcs invent relatives to fit in anyway. Steve says he has eleven aunts. None of them are real. I don't correct him.",
+      "options": [
+        {
+          "id": "urcar_pj3_ok",
+          "text": "Poor Steve.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "treasures": {
+      "text": "Four Treasures! After we beat Chimera. Dave searched the kobold's trousers for them. I didn't ask. I lost two in Emerald Lake and one in this sea.",
+      "options": [
+        {
+          "id": "urcar_tr_four",
+          "text": "And the fourth?",
+          "next": "treasures2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "treasures2": {
+      "text": "Lieutenant Surf's fin. Don't tell Dave. He thinks I framed them all. I did frame one. Then I surfed into a lake with the frame.",
+      "options": [
+        {
+          "id": "urcar_tr2_ok",
+          "text": "Your secret's safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "op_porco": {
+      "text": "*SQUAWK* A seagull just dropped a letter on my head. From Porco! It says PORBO COME HOME. And a drawing of soup. He misses me. Or the soup.",
+      "options": [
+        {
+          "id": "urcar_opp_who",
+          "text": "Who's Porco?",
+          "next": "porbo_job2"
+        },
+        {
+          "id": "urcar_opp_back",
+          "text": "Cute.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "op_sleep": {
+      "text": "Mmh? I wasn't sleeping! Elves don't sleep. We meditate. Loudly. With snoring. I'm the only elf who admits it, and I didn't admit it. Report.",
+      "options": [
+        {
+          "id": "urcar_ops_snore",
+          "text": "You were snoring.",
+          "next": "op_sleep2"
+        },
+        {
+          "id": "urcar_ops_back",
+          "text": "Meditating. Sure.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "op_sleep2": {
+      "text": "Meditative snoring. An ancient elven art. Bill and Steve copied me and have been meditating since Tuesday. Porc leaders sleep for days. They're very loyal.",
+      "options": [
+        {
+          "id": "urcar_ops2_ok",
+          "text": "Let them rest.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "op_plang": {
+      "text": "Big news, {name}. I added Plan G. DeNada said we had a whole alphabet of side plans. G is: get a tan. We've never been this prepared.",
+      "options": [
+        {
+          "id": "urcar_opg_wow",
+          "text": "Wow, that's great.",
+          "next": "greet"
+        },
+        {
+          "id": "urcar_opg_h",
+          "text": "And Plan H?",
+          "next": "op_plang2"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "op_plang2": {
+      "text": "H is: hope Xavius is watching. It covers plans A through G when they go wrong. Which is always. Best plan I've ever written.",
+      "options": [
+        {
+          "id": "urcar_opg2_ok",
+          "text": "Solid.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "op_clerk": {
+      "text": "The Grand Paladin's clerk just walked past me and crossed his legs. Every time he sees me. I think he remembers Danevur. I gave him first aid!",
+      "options": [
+        {
+          "id": "urcar_opc_what",
+          "text": "What first aid?",
+          "next": "q_compress_offer"
+        },
+        {
+          "id": "urcar_opc_back",
+          "text": "Poor man.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "secrets2": {
+      "text": "Small secrets. Fine. A captain keeps those in her glove, next to the Flare. Careful, they're warm.",
+      "options": [
+        {
+          "id": "urcar_sc2_pizza",
+          "text": "Why 'Pizza Face'?",
+          "next": "pizzaface",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            },
+            {
+              "type": "chance",
+              "percent": 40
+            }
+          ]
+        },
+        {
+          "id": "urcar_sc2_twenty",
+          "text": "That roll of twenty?",
+          "next": "twenty",
+          "if": [
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "id": "urcar_sc2_none",
+          "text": "Never mind.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3290
+      }
+    },
+    "pizzaface": {
+      "text": "Nobody knows where that name came from. Including me. It was a very bad Tuesday. There was pissa. There was a bridge. That's all you get.",
+      "options": [
+        {
+          "id": "urcar_pf_slice",
+          "text": "Fair enough.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pizza",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urcar_pf_find",
+          "text": "I'll find out.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "twenty": {
+      "text": "DeNada rolled a natural twenty when he threw the Porbo mirror away. Nobody knows what it did. I think about it every night. Meditatively.",
+      "options": [
+        {
+          "id": "urcar_tw_what",
+          "text": "What do you think?",
+          "next": "twenty2"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "twenty2": {
+      "text": "Best case, the mirror landed somewhere soft. Worst case, it washes up here. Porbo, in a toga, shouting about anime girls. Keep an eye on the tide.",
+      "options": [
+        {
+          "id": "urcar_tw2_ok",
+          "text": "Eyes on the tide.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "clerk_letter": {
+      "text": "Psst, {name}. The clerk sent a note. The Grand Paladin read page two hundred of my report. The surfing part. She wrote one word. 'Nice'. I'm going to cry.",
+      "options": [
+        {
+          "id": "urcar_cl_ok",
+          "text": "Congratulations, Captain.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_clerk_heard"
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urcar_cl_nice",
+          "text": "Just 'nice'?",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_clerk_heard"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urcar_porco_tdone": {
+      "text": "Off it goes by seagull. The gull looked worried. Porco is now Corporal Porco of the Danevur Porc Guard. Here, {name}.",
+      "options": [
+        {
+          "id": "urcar_q_porco_tdone_paid",
+          "text": "Long live Porco.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bagofmedals",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cheesesoup",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bagofmedals",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-cheesesoup",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-applepie",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_porco_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urcar_porco_tin": {
+      "text": "Medals AND cheese soup? Porco will weep purple. From the eye holes. It's how porcs cry. It's fake. It's lovely.",
+      "options": [
+        {
+          "id": "urcar_q_porco_tin_give",
+          "text": "Medals and soup.",
+          "next": "urcar_porco_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bagofmedals",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-cheesesoup",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_porco_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "urcar_goodword_tdone": {
+      "text": "Dave delivered two. Gwyneth said 'Tell Ca-Rell thanks.' She said my NAME. I'm framing the air she said it in. Here.",
+      "options": [
+        {
+          "id": "urcar_q_goodword_tdone_paid",
+          "text": "Impeccable.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolatecupcake",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-chocolatecupcake",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_goodword_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urcar_goodword_tin": {
+      "text": "Chocolate cupcakes! Dave will deliver them. He'd better. I'll be watching from behind a column.",
+      "options": [
+        {
+          "id": "urcar_q_goodword_tin_give",
+          "text": "Three cupcakes.",
+          "next": "urcar_goodword_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolatecupcake",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_goodword_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "urcar_compress_tdone": {
+      "text": "He accepted! He held a sammy where Ice Lord used to. My reports are found again. All three hundred pages. Here.",
+      "options": [
+        {
+          "id": "urcar_q_compress_tdone_paid",
+          "text": "Keep it cool.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icecreamsammy",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-icecreamsammy",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-goatmilk",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_compress_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "urcar_compress_tin": {
+      "text": "Ice cream sammies! Quick, before they turn into soup. The clerk deserves cold, not soup.",
+      "options": [
+        {
+          "id": "urcar_q_compress_tin_give",
+          "text": "The apology kit.",
+          "next": "urcar_compress_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icecreamsammy",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_compress_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
       }
     }
   }

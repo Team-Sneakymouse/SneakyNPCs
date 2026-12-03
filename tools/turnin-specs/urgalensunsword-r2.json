@@ -1,0 +1,258 @@
+[
+ {
+  "quest": "urgal_q_bless",
+  "items": [
+   [
+    "item-scroll-light",
+    3
+   ],
+   [
+    "item-orangesoda",
+    2
+   ]
+  ],
+  "notice": "Light scrolls and orange soda! I can feel the nineteens already. Hand them here, {name}.",
+  "give": "Bless them.",
+  "done": "Blessed. The whole net glows a little. Xavius tried to bless himself back. It doesn't work like that. Here, {name}.",
+  "thanks": "Natural nineteen.",
+  "reward": [
+   [
+    "item-holyWrit",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgal_q_dynamite",
+  "items": [
+   [
+    "item-dynamite",
+    3
+   ]
+  ],
+  "notice": "Dynamite! Three sticks. Hold them still. Very still. Don't sneeze, {name}.",
+  "give": "Three sticks.",
+  "done": "Defused. Ish. Buried far from the volleyball net. Have some smoke bombs instead. Much safer. Mostly smoke.",
+  "thanks": "Boom-free.",
+  "reward": [
+   [
+    "item-smokebomb",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgal_q_miners",
+  "items": [
+   [
+    "item-soap",
+    3
+   ],
+   [
+    "item-burgerdwarven",
+    3
+   ]
+  ],
+  "notice": "Soap and dwarven burgers! The miners are hiding behind a column. I can smell them from here. Quick.",
+  "give": "Civilise them.",
+  "done": "Washed, fed and wearing togas. One wrote a poem. It's about rocks. Beautiful. Cookies for you, {name}.",
+  "thanks": "Good dwarves.",
+  "reward": [
+   [
+    "item-tastycookie",
+    3
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urgal_q_corners",
+  "items": [
+   [
+    "item-torch",
+    6
+   ]
+  ],
+  "notice": "Torches! Six of them. Shadows, beware. Lann, look! Light!",
+  "give": "Six torches.",
+  "done": "Every corner lit. Found a crab, two sandals and Sallazhar sketching me. No Orvan. Yet. Petals, {name}.",
+  "thanks": "Stay bright.",
+  "reward": [
+   [
+    "item-lightPetal",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgal_q_blood",
+  "items": [
+   [
+    "item-blood",
+    3
+   ],
+   [
+    "item-scroll-dark",
+    2
+   ]
+  ],
+  "notice": "Blood and dark scrolls. Perfect. Gwyneth will be so moved. Or so alarmed.",
+  "give": "For the note.",
+  "done": "Sent. It said: Sorry. Also, glory. She wrote back in ketchup. That's progress. A potion, {name}.",
+  "thanks": "Very dramatic.",
+  "reward": [
+   [
+    "item-smallManaPotion",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgal_q_earplugs",
+  "items": [
+   [
+    "item-honeycomb",
+    4
+   ],
+   [
+    "item-mintleaf",
+    2
+   ]
+  ],
+  "notice": "Honeycomb and mint! Quick, before Caprikel starts humming again.",
+  "give": "Earplugs, sir.",
+  "done": "Ahh. Silence. Wait. One still gets through. He says hi. Hi. Here, cookies, {name}.",
+  "thanks": "Shh.",
+  "reward": [
+   [
+    "item-chocolatecookie",
+    3
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgal_q_vote",
+  "items": [
+   [
+    "item-voteyay",
+    3
+   ],
+   [
+    "item-votenay",
+    3
+   ]
+  ],
+  "notice": "Ballots! Three yays, three nays. A perfect tie. Democracy is beautiful and useless.",
+  "give": "Count them.",
+  "done": "Tie. Crime Dog bit the parasol. Umbrellas win. The Grand Paladin was not consulted. Glory anyway. Mead, {name}.",
+  "thanks": "Democracy.",
+  "reward": [
+   [
+    "item-goldenmead",
+    1
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urgal_q_black",
+  "items": [
+   [
+    "item-playingcard",
+    5
+   ],
+   [
+    "money-silver",
+    3
+   ]
+  ],
+  "notice": "Cards and coins! Deal me in. Not on 22. Never again on 22.",
+  "give": "Deal.",
+  "done": "I played. I won! Then I bet it all on 22 Black. Lost. But I am learning. Your cut, {name}.",
+  "thanks": "Not on 22.",
+  "reward": [
+   [
+    "money-gold",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgal_q_xen",
+  "items": [
+   [
+    "item-cheesesoup",
+    3
+   ],
+   [
+    "item-bread",
+    2
+   ]
+  ],
+  "notice": "Cheese soup and bread! To Xenthrill's cabana. Knock twice, then run. Remember.",
+  "give": "Soup's here.",
+  "done": "He took it. Then slid a bill under the door for the knocks. Six gold. Worth it. A pearl for you, {name}.",
+  "thanks": "Billable.",
+  "reward": [
+   [
+    "item-pearl-fine",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgal_q_diary",
+  "items": [
+   [
+    "item-largeManaPotion",
+    2
+   ],
+   [
+    "item-spellThread",
+    3
+   ]
+  ],
+  "notice": "Mana potions and spell thread! The ransom. Quintara gets paid. By messenger. Obviously.",
+  "give": "The ransom.",
+  "done": "She sent it back. With notes in the margins. Cute. On every page. Every. Page. Here, {name}.",
+  "thanks": "Cute.",
+  "reward": [
+   [
+    "money-gold",
+    3
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urgal_q_seeds",
+  "items": [
+   [
+    "item-worms",
+    3
+   ],
+   [
+    "item-straw",
+    2
+   ]
+  ],
+  "notice": "Worms and straw! The backup bed. Crime Dog, look away. Nothing to see here.",
+  "give": "For the bed.",
+  "done": "Planted. Watered. A tiny bark came out of the dirt. I cried. Not in the coat. Milk for you, {name}.",
+  "thanks": "Good seed.",
+  "reward": [
+   [
+    "item-pinkgoatmilk",
+    2
+   ]
+  ],
+  "rep": 1
+ }
+]

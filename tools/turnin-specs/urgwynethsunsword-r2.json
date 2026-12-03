@@ -1,0 +1,487 @@
+[
+ {
+  "quest": "urgwy_q_nessie",
+  "items": [
+   [
+    "item-shell",
+    8
+   ],
+   [
+    "item-pearl-raw",
+    1
+   ]
+  ],
+  "notice": "Shells! And a pearl! Nessie's toll, paid in full. No kissing required.",
+  "give": "Pay the toll.",
+  "later": "Not yet.",
+  "done": "Nessie bit the pearl, counted the shells twice and waved the whole Order across. Bylaws upheld. For you, {name}.",
+  "thanks": "No kissing.",
+  "reward": [
+   [
+    "item-coconut",
+    1
+   ],
+   [
+    "money-silver",
+    3
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgwy_q_albert",
+  "items": [
+   [
+    "item-applepie",
+    2
+   ],
+   [
+    "item-seaweed",
+    6
+   ]
+  ],
+  "notice": "Pies and seaweed! The apology basket. Albert is already blowing raspberries. Friendly ones. We think.",
+  "give": "For Albert.",
+  "later": "Not yet.",
+  "done": "Albert blew a raspberry so long it echoed off the cliffs. The King says we are even. Now he wants to talk about gnomes. Here, {name}.",
+  "thanks": "Even, then.",
+  "reward": [
+   [
+    "item-pearl-raw",
+    1
+   ],
+   [
+    "item-tastycookie",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgwy_q_gnomes",
+  "items": [
+   [
+    "item-block-red_stained_glass",
+    2
+   ],
+   [
+    "item-honeycomb",
+    3
+   ]
+  ],
+  "notice": "Red glass! A fine fake gem. And honey for the King's confession. Hand it here.",
+  "give": "For the King.",
+  "later": "Not yet.",
+  "done": "Full confession. Three gnomes and a kobold, under the royal rear the whole time. Case closed. Years late. Take these, {name}.",
+  "thanks": "Case closed.",
+  "reward": [
+   [
+    "item-holyWrit",
+    2
+   ],
+   [
+    "item-scroll-light",
+    1
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urgwy_q_philhipe",
+  "items": [
+   [
+    "item-block-chain",
+    4
+   ],
+   [
+    "item-block-iron_bars",
+    2
+   ]
+  ],
+  "notice": "Chains and festive bars! A regulation cell. Philhipe will finally get his paperwork.",
+  "give": "Build the cell.",
+  "later": "Not yet.",
+  "done": "He sat in the cell, signed, and we let him out. File stamped RESOLVED. He asked if that means he is dead. We said 'legally, sort of.' Here, {name}.",
+  "thanks": "Legally, sort of.",
+  "reward": [
+   [
+    "item-holyWrit",
+    1
+   ],
+   [
+    "item-bagofmedals",
+    1
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urgwy_q_tiles",
+  "items": [
+   [
+    "item-block-sea_lantern",
+    2
+   ],
+   [
+    "item-block-yellow_stained_glass",
+    4
+   ]
+  ],
+  "notice": "Lanterns and yellow glass! Permanent tiles. Fenrus is wagging so hard he teleported.",
+  "give": "Light them up.",
+  "later": "Not yet.",
+  "done": "Four tiles, a lantern at each end. Glowing. Permanent. Our patch. Trespassers will be mildly warmed. For you, {name}.",
+  "thanks": "Mildly warmed.",
+  "reward": [
+   [
+    "item-lightPetal",
+    2
+   ],
+   [
+    "item-coconut",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgwy_q_mirror",
+  "items": [
+   [
+    "item-block-glass",
+    4
+   ],
+   [
+    "item-skipstone",
+    3
+   ]
+  ],
+  "notice": "Glass! Skipstones! Time to test the beach. Starting with Xavius. Obviously.",
+  "give": "Start testing.",
+  "later": "Not yet.",
+  "done": "Tested everyone. No Ytts. Xavius waved at his reflection first, but he always does. We threw a stone anyway. Thank you, {name}.",
+  "thanks": "Still you.",
+  "reward": [
+   [
+    "item-palabeans",
+    1
+   ],
+   [
+    "item-scroll-light",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgwy_q_annihilus",
+  "items": [
+   [
+    "item-drumstick",
+    3
+   ],
+   [
+    "item-cheese",
+    2
+   ]
+  ],
+  "notice": "Drumsticks and cheese! Annihilus is peeking out of the beard. Quick, before Fenrus sees.",
+  "give": "Feed the puppy.",
+  "later": "Not yet.",
+  "done": "Annihilus ate everything and went back to sleep in the beard. Kallark did not notice. Fenrus is sulking. Thank you, {name}.",
+  "thanks": "Good puppy.",
+  "reward": [
+   [
+    "item-tastycookie",
+    2
+   ],
+   [
+    "money-silver",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgwy_q_chilly",
+  "items": [
+   [
+    "item-scroll-ice",
+    2
+   ],
+   [
+    "item-icecreamsammy",
+    3
+   ]
+  ],
+  "notice": "Ice scrolls and sammies! The Chilly Willies Cup is on. Chilly Wizzy is already stretching.",
+  "give": "Prizes, ready.",
+  "later": "Not yet.",
+  "done": "He won. Again. Undefeated. He cried. He also lost his coat somewhere. Here, {name}, a scroll left over from the prizes.",
+  "thanks": "Undefeated.",
+  "reward": [
+   [
+    "item-scroll-ice",
+    1
+   ],
+   [
+    "item-holyWrit",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgwy_q_coat",
+  "items": [
+   [
+    "item-block-blue_wool",
+    3
+   ],
+   [
+    "item-block-light_blue_wool",
+    2
+   ]
+  ],
+  "notice": "Blue wool! Both blues. Thor is cracking his knuckles. Knitting time.",
+  "give": "Start knitting.",
+  "later": "Not yet.",
+  "done": "One Winter Coat of Protection, hand-knitted by Thor. Chilly Wizzy wore it into the sea by accident and screamed. Still. Thank you, {name}.",
+  "thanks": "Nice coat.",
+  "reward": [
+   [
+    "item-goldenmead",
+    1
+   ],
+   [
+    "item-lightPetal",
+    1
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urgwy_q_funk",
+  "items": [
+   [
+    "item-sprinkles",
+    2
+   ],
+   [
+    "item-block-flowering_azalea_leaves",
+    4
+   ]
+  ],
+  "notice": "Sprinkles and flowers! Air freshener, Order issue. Hand it over quickly. Breathe through your mouth.",
+  "give": "Freshen the air.",
+  "later": "Not yet.",
+  "done": "Sprinkled. The beach smells of flowers, cake and, faintly, Funk. Improvement. Kallark cried, but he cries a lot. Here, {name}.",
+  "thanks": "Much better.",
+  "reward": [
+   [
+    "item-mintleaf",
+    2
+   ],
+   [
+    "item-coconut",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgwy_q_yogurt",
+  "items": [
+   [
+    "item-goatmilk",
+    2
+   ],
+   [
+    "item-salmonsushi",
+    2
+   ]
+  ],
+  "notice": "Milk and fish. The evidence. Our stomach just filed a complaint.",
+  "give": "The evidence.",
+  "later": "Not yet.",
+  "done": "Recipe rebuilt. Monica took one spoon, said 'it has ears', and banned it beach-wide. Riot prevented. For you, {name}.",
+  "thanks": "Riot prevented.",
+  "reward": [
+   [
+    "item-holyWrit",
+    2
+   ],
+   [
+    "item-palabeans",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgwy_q_silver",
+  "items": [
+   [
+    "item-silvermacaroon",
+    4
+   ]
+  ],
+  "notice": "Macaroons! Silver ones! Hand them over. Slowly. No sudden moves.",
+  "give": "Four macaroons.",
+  "later": "Not yet.",
+  "done": "Crunch. Sweet. No dragon in it. Probably. We have been clean for one hour. A personal record. Take this, we do not want it, {name}.",
+  "thanks": "Stay strong.",
+  "reward": [
+   [
+    "item-dragondust",
+    1
+   ],
+   [
+    "money-silver",
+    3
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgwy_q_flame",
+  "items": [
+   [
+    "item-paladintorch",
+    2
+   ]
+  ],
+  "notice": "Paladin Torches! Quick, the flame is flickering. A squire is already crying.",
+  "give": "Relight it.",
+  "later": "Not yet.",
+  "done": "Relit. Burning steady. The squires have stopped checking our pulse. Mostly. For you, {name}.",
+  "thanks": "Long may it burn.",
+  "reward": [
+   [
+    "item-lightPetal",
+    1
+   ],
+   [
+    "item-scroll-light",
+    1
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urgwy_q_spider",
+  "items": [
+   [
+    "item-spideregg",
+    3
+   ],
+   [
+    "item-halloween-spiderCandy",
+    2
+   ]
+  ],
+  "notice": "Spider eggs. And Web Candy. Hand them over at arm's length. Longer, if you have it.",
+  "give": "At arm's length.",
+  "later": "Not yet.",
+  "done": "Inspected. Ordinary beach spiders. No Ageless. Fenrus ate the candy. Then an egg. He seems fine. Take this, {name}.",
+  "thanks": "Good dog?",
+  "reward": [
+   [
+    "item-bagofmedals",
+    1
+   ],
+   [
+    "item-tastycookie",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgwy_q_twin",
+  "items": [
+   [
+    "item-largeManaPotion",
+    1
+   ],
+   [
+    "item-smallManaPotion",
+    2
+   ]
+  ],
+  "notice": "Mana! Pass it here. Galen healed a crab five minutes ago and our ear is still ringing.",
+  "give": "Drink up.",
+  "later": "Not yet.",
+  "done": "Better. Steady. Galen waved. We waved back. Do not tell anyone we waved. Here, {name}.",
+  "thanks": "Not a word.",
+  "reward": [
+   [
+    "item-holyWrit",
+    1
+   ],
+   [
+    "item-pearl-raw",
+    1
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urgwy_q_night",
+  "items": [
+   [
+    "item-block-green_stained_glass",
+    2
+   ],
+   [
+    "item-moonstone",
+    2
+   ]
+  ],
+  "notice": "Green glass and moonstones! Our night lamp. Finally, a shift with no seagull.",
+  "give": "For the night.",
+  "later": "Not yet.",
+  "done": "Night lamp lit. Green. Lovely. Last night we went eleven hours without one form. Glory. For you, {name}.",
+  "thanks": "Sleep well.",
+  "reward": [
+   [
+    "item-palabeans",
+    1
+   ],
+   [
+    "item-goldenmead",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urgwy_q_bookclub",
+  "items": [
+   [
+    "item-chocolatecookie",
+    4
+   ],
+   [
+    "item-cheesewheel",
+    1
+   ]
+  ],
+  "notice": "Cookies and a cheese wheel. Book club snacks. We will slide them under the Realm of Shadows.",
+  "give": "Book club snacks.",
+  "later": "Not yet.",
+  "done": "Delivered. Dalfgan says thank you, and that chapter nine is 'about you, obviously'. We have no comment. Here, {name}.",
+  "thanks": "No comment.",
+  "reward": [
+   [
+    "item-scroll-light",
+    1
+   ],
+   [
+    "item-holyWrit",
+    1
+   ]
+  ],
+  "rep": 1
+ }
+]

@@ -279,6 +279,351 @@
       ]
     },
     {
+      "node": "urvir_silver_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_silver_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_silver_done"
+        },
+        {
+          "type": "has",
+          "item": "item-silvermacaroon",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-halloween-dragonCandy",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urvir_dog_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_dog_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_dog_done"
+        },
+        {
+          "type": "has",
+          "item": "item-hushpuppies",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urvir_tennis_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_tennis_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_tennis_done"
+        },
+        {
+          "type": "has",
+          "item": "item-friedpotatoes",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-cheese",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urvir_puddle_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_puddle_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_puddle_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-white_wool",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-emptybottle",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urvir_lance_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_lance_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_lance_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pinkgoatmilk",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-chocolatecookie",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urvir_memorial_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_memorial_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_memorial_done"
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-honeycomb",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urvir_receipt_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_receipt_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_receipt_done"
+        },
+        {
+          "type": "has",
+          "item": "item-playingcard",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urvir_todd_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_todd_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_todd_done"
+        },
+        {
+          "type": "has",
+          "item": "item-hotdog",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-goattownstew",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urvir_snobold_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_snobold_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_snobold_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-ice",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-cherry",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urvir_glasses_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_glasses_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_glasses_done"
+        },
+        {
+          "type": "has",
+          "item": "item-glassShards",
+          "amount": 6
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urvir_thor_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_thor_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_thor_done"
+        },
+        {
+          "type": "has",
+          "item": "item-goldenmead",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urvir_hangover_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_hangover_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_hangover_done"
+        },
+        {
+          "type": "has",
+          "item": "item-orangesoda",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-bread",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urvir_nimbus_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_nimbus_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_nimbus_done"
+        },
+        {
+          "type": "has",
+          "item": "item-halloween-ghostmallow",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-cake",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urvir_eyecandy_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_eyecandy_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_eyecandy_done"
+        },
+        {
+          "type": "has",
+          "item": "item-halloween-eyeCandy",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urvir_fenrus_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_fenrus_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_fenrus_done"
+        },
+        {
+          "type": "has",
+          "item": "item-drumstick",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 3
+        }
+      ]
+    },
+    {
       "node": "greet",
       "also": [
         "v_op_swim",
@@ -293,7 +638,12 @@
         "v_op_flame",
         "v_op_slam",
         "v_op_hope",
-        "v_op_shell"
+        "v_op_shell",
+        "v_op_silver",
+        "v_op_tennis",
+        "v_op_fenrus",
+        "v_op_thor",
+        "v_op_book"
       ]
     }
   ],
@@ -420,11 +770,14 @@
         "{name}. Good. A familiar face. With skin on. You'd be amazed how rare that is in my memories.",
         "Ah, {name}. The Light gives us strength, courage and hope. Thalassa gives us sunburn. What is it?",
         "Report, {name}! Hm. You walk like a recruit. That is a compliment. Recruits walk briskly. What do you need?",
-        "Glory to the Grand Paladin! Sorry. It comes out on its own now. Like a sneeze. Hello, {name}."
+        "Glory to the Grand Paladin! Sorry. It comes out on its own now. Like a sneeze. Hello, {name}.",
+        "{name}! I counted the columns on this beach. Forty. None hold anything up. Like Tennis. What do you need?",
+        "Halt! Oh, it's you, {name}. I thought you were a Snobold. You are not blue enough. Report!",
+        "At ease, {name}. I am watching the mountain. Well, the sandcastle. Jenathorn built a mountain. I am watching it."
       ],
       "editor": {
         "x": 40,
-        "y": 3790
+        "y": 7540
       }
     },
     "v_op_swim": {
@@ -453,7 +806,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 4110,
         "y": 40
       }
     },
@@ -483,7 +836,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4480,
         "y": 40
       }
     },
@@ -507,7 +860,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 4850,
         "y": 40
       }
     },
@@ -537,7 +890,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 5220,
         "y": 40
       }
     },
@@ -567,7 +920,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 5590,
         "y": 40
       }
     },
@@ -597,7 +950,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 5960,
         "y": 40
       }
     },
@@ -627,7 +980,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 6330,
         "y": 40
       }
     },
@@ -657,7 +1010,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 6700,
         "y": 40
       }
     },
@@ -687,7 +1040,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 7070,
         "y": 40
       }
     },
@@ -717,7 +1070,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 7440,
         "y": 40
       }
     },
@@ -736,7 +1089,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 7810,
         "y": 40
       }
     },
@@ -755,7 +1108,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 8180,
         "y": 40
       }
     },
@@ -785,7 +1138,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 8550,
         "y": 40
       }
     },
@@ -813,7 +1166,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3790
+        "y": 7540
       }
     },
     "v_topics2": {
@@ -861,7 +1214,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 2540
       }
     },
     "v_about": {
@@ -910,7 +1263,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 290
+        "y": 540
       }
     },
     "v_silvermine": {
@@ -929,7 +1282,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 40
+        "y": 790
       }
     },
     "v_young": {
@@ -948,7 +1301,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 540
+        "y": 790
       }
     },
     "v_young2": {
@@ -962,7 +1315,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 290
+        "y": 1040
       }
     },
     "v_book": {
@@ -989,11 +1342,16 @@
           "id": "urvir_bk_ten",
           "text": "Only ten percent?",
           "next": "greet"
+        },
+        {
+          "id": "urvir_bk_chap",
+          "text": "Which ten percent?",
+          "next": "v_topics4"
         }
       ],
       "editor": {
         "x": 1150,
-        "y": 790
+        "y": 1040
       }
     },
     "v_family": {
@@ -1036,7 +1394,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1040
+        "y": 1290
       }
     },
     "v_gwyneth2": {
@@ -1055,7 +1413,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 540
+        "y": 1540
       }
     },
     "v_dave": {
@@ -1069,7 +1427,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 40
+        "y": 1540
       }
     },
     "v_galen": {
@@ -1088,7 +1446,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1290
+        "y": 1540
       }
     },
     "v_nisovins": {
@@ -1102,7 +1460,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 790
+        "y": 1790
       }
     },
     "v_family2": {
@@ -1126,7 +1484,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1540
+        "y": 1790
       }
     },
     "v_fox": {
@@ -1151,7 +1509,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1040
+        "y": 2040
       }
     },
     "v_phineas": {
@@ -1181,7 +1539,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1290
+        "y": 2290
       }
     },
     "v_templeton": {
@@ -1195,7 +1553,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 790
+        "y": 2290
       }
     },
     "v_gpo": {
@@ -1228,7 +1586,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1790
+        "y": 2040
       }
     },
     "v_monica": {
@@ -1247,7 +1605,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1540
+        "y": 2540
       }
     },
     "v_monica2": {
@@ -1261,7 +1619,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1040
+        "y": 2540
       }
     },
     "v_incant": {
@@ -1280,7 +1638,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1790
+        "y": 2790
       }
     },
     "v_incant2": {
@@ -1306,7 +1664,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1290
+        "y": 2790
       }
     },
     "v_war": {
@@ -1328,7 +1686,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2040
+        "y": 2290
       }
     },
     "v_war2": {
@@ -1353,7 +1711,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2040
+        "y": 3040
       }
     },
     "v_war3": {
@@ -1367,7 +1725,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2290
+        "y": 3290
       }
     },
     "v_thal": {
@@ -1386,7 +1744,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2540
+        "y": 3540
       }
     },
     "v_poseidon": {
@@ -1411,7 +1769,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1540
+        "y": 3040
       }
     },
     "v_gossip": {
@@ -1441,7 +1799,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2790
+        "y": 3790
       }
     },
     "v_barr": {
@@ -1460,7 +1818,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1790
+        "y": 3290
       }
     },
     "v_potpup": {
@@ -1474,7 +1832,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 40
+        "y": 2040
       }
     },
     "v_gossip2": {
@@ -1493,7 +1851,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2040
+        "y": 3540
       }
     },
     "v_coober": {
@@ -1507,7 +1865,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 290
+        "y": 2290
       }
     },
     "v_nothing": {
@@ -1526,7 +1884,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2290
+        "y": 3790
       }
     },
     "v_nothing2": {
@@ -1552,7 +1910,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 540
+        "y": 2540
       }
     },
     "v_head": {
@@ -1585,7 +1943,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4040
+        "y": 7790
       }
     },
     "v_bopen": {
@@ -1629,7 +1987,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2540
+        "y": 2790
       }
     },
     "v_selfheal": {
@@ -1679,7 +2037,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2790
+        "y": 3040
       }
     },
     "v_simon": {
@@ -1704,7 +2062,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3040
+        "y": 4040
       }
     },
     "v_eye_story": {
@@ -1739,7 +2097,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 8920,
         "y": 40
       }
     },
@@ -1770,7 +2128,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 9290,
         "y": 40
       }
     },
@@ -1795,7 +2153,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 9660,
         "y": 40
       }
     },
@@ -1820,7 +2178,7 @@
         }
       ],
       "editor": {
-        "x": 8550,
+        "x": 10030,
         "y": 40
       }
     },
@@ -1834,7 +2192,7 @@
         }
       ],
       "editor": {
-        "x": 8920,
+        "x": 10400,
         "y": 40
       }
     },
@@ -1874,7 +2232,7 @@
         }
       ],
       "editor": {
-        "x": 9290,
+        "x": 10770,
         "y": 40
       }
     },
@@ -1893,7 +2251,7 @@
         }
       ],
       "editor": {
-        "x": 9660,
+        "x": 11140,
         "y": 40
       }
     },
@@ -1919,7 +2277,7 @@
         }
       ],
       "editor": {
-        "x": 10030,
+        "x": 11510,
         "y": 40
       }
     },
@@ -1944,7 +2302,7 @@
         }
       ],
       "editor": {
-        "x": 10400,
+        "x": 11880,
         "y": 40
       }
     },
@@ -1969,7 +2327,7 @@
         }
       ],
       "editor": {
-        "x": 10770,
+        "x": 12250,
         "y": 40
       }
     },
@@ -2000,7 +2358,7 @@
         }
       ],
       "editor": {
-        "x": 11140,
+        "x": 12620,
         "y": 40
       }
     },
@@ -2032,7 +2390,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 290
+        "y": 3540
       }
     },
     "v_jobs": {
@@ -2065,7 +2423,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4290
+        "y": 8040
       }
     },
     "v_jobs_head": {
@@ -2179,7 +2537,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 3790
+        "y": 4040
       }
     },
     "v_jobs4": {
@@ -2215,7 +2573,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3790
+        "y": 4790
       }
     },
     "v_jobs5": {
@@ -2261,7 +2619,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2790
+        "y": 4290
       }
     },
     "v_accepted": {
@@ -2271,6 +2629,11 @@
           "id": "urvir_acc_hub",
           "text": "Glory!",
           "next": "greet"
+        },
+        {
+          "id": "urvir_acc_more",
+          "text": "Any new orders?",
+          "next": "v_jobs6"
         }
       ],
       "alt": [
@@ -2329,7 +2692,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1040
+        "y": 3040
       }
     },
     "v_headq": {
@@ -2379,7 +2742,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 290
+        "y": 3540
       }
     },
     "v_eyeq": {
@@ -2404,7 +2767,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 3040
+        "y": 3290
       }
     },
     "v_keysq": {
@@ -2429,7 +2792,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 3290
+        "y": 3540
       }
     },
     "v_aleq": {
@@ -2454,7 +2817,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 3540
+        "y": 3790
       }
     },
     "v_cocoq": {
@@ -2479,7 +2842,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3290
+        "y": 4290
       }
     },
     "v_shellsq": {
@@ -2504,7 +2867,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3540
+        "y": 4540
       }
     },
     "v_soapq": {
@@ -2529,7 +2892,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2540
+        "y": 4040
       }
     },
     "v_kidsq": {
@@ -2554,7 +2917,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 290
+        "y": 1790
       }
     },
     "v_carrotq": {
@@ -2579,7 +2942,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 540
+        "y": 2040
       }
     },
     "v_flameq": {
@@ -2604,7 +2967,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 790
+        "y": 2790
       }
     },
     "urvir_swim_tdone": {
@@ -2656,7 +3019,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 540
+        "y": 290
       }
     },
     "urvir_swim_tin": {
@@ -2687,7 +3050,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 540
+        "y": 290
       }
     },
     "urvir_legal_tdone": {
@@ -2729,7 +3092,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 790
+        "y": 540
       }
     },
     "urvir_legal_tin": {
@@ -2755,7 +3118,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 790
+        "y": 540
       }
     },
     "urvir_head_tdone": {
@@ -2807,7 +3170,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1040
+        "y": 790
       }
     },
     "urvir_head_tin": {
@@ -2838,7 +3201,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1040
+        "y": 790
       }
     },
     "urvir_skull_tdone": {
@@ -2880,7 +3243,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1290
+        "y": 1040
       }
     },
     "urvir_skull_tin": {
@@ -2906,7 +3269,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1290
+        "y": 1040
       }
     },
     "urvir_eye_tdone": {
@@ -2948,7 +3311,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1540
+        "y": 1290
       }
     },
     "urvir_eye_tin": {
@@ -2974,7 +3337,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1540
+        "y": 1290
       }
     },
     "urvir_keys_tdone": {
@@ -3016,7 +3379,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1790
+        "y": 1540
       }
     },
     "urvir_keys_tin": {
@@ -3042,7 +3405,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1790
+        "y": 1540
       }
     },
     "urvir_ale_tdone": {
@@ -3084,7 +3447,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2040
+        "y": 1790
       }
     },
     "urvir_ale_tin": {
@@ -3110,7 +3473,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2040
+        "y": 1790
       }
     },
     "urvir_coco_tdone": {
@@ -3152,7 +3515,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2290
+        "y": 2040
       }
     },
     "urvir_coco_tin": {
@@ -3178,7 +3541,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2290
+        "y": 2040
       }
     },
     "urvir_shells_tdone": {
@@ -3220,7 +3583,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2540
+        "y": 2290
       }
     },
     "urvir_shells_tin": {
@@ -3246,7 +3609,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2540
+        "y": 2290
       }
     },
     "urvir_soap_tdone": {
@@ -3288,7 +3651,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2790
+        "y": 2540
       }
     },
     "urvir_soap_tin": {
@@ -3314,7 +3677,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2790
+        "y": 2540
       }
     },
     "urvir_kids_tdone": {
@@ -3356,7 +3719,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3040
+        "y": 2790
       }
     },
     "urvir_kids_tin": {
@@ -3382,7 +3745,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3040
+        "y": 2790
       }
     },
     "urvir_carrot_tdone": {
@@ -3424,7 +3787,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3290
+        "y": 3040
       }
     },
     "urvir_carrot_tin": {
@@ -3450,7 +3813,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3290
+        "y": 3040
       }
     },
     "urvir_flame_tdone": {
@@ -3492,7 +3855,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3540
+        "y": 3290
       }
     },
     "urvir_flame_tin": {
@@ -3518,7 +3881,2594 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3540
+        "y": 3290
+      }
+    },
+    "v_silverq": {
+      "text": "Elves eat silver to live longer. That silver is... never mind what it is. Someone sells silver macaroons here. Three of those and two dragon scale candies. I must taste test. For safety.",
+      "options": [
+        {
+          "id": "urvir_silver_take",
+          "text": "I'll fetch them.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_silver_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_silver_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "v_dogq": {
+      "text": "On the road to the Snobold cave I killed a stray dog. The donkey saw. The donkey left. Now every dog on this beach growls at me. Two hush puppies and three raw meat. A peace treaty.",
+      "options": [
+        {
+          "id": "urvir_dog_take",
+          "text": "Peace with dogs.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_dog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_dog_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "v_tennisq": {
+      "text": "Tennis volunteered to cook. Twenty years in my squad and he still thinks fire removes hair AND cooks. Three fried potatoes, three cheese. Real food. Before he finds the grill.",
+      "options": [
+        {
+          "id": "urvir_tennis_take",
+          "text": "Real food it is.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_tennis_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_tennis_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "v_puddleq": {
+      "text": "My squad once voted to puddle a gnome. I puddled him. Today I puddled a crab by reflex. Xavius says the lifeguard tower is sticky. Four white wool for rags, three bottles to wring into.",
+      "options": [
+        {
+          "id": "urvir_puddle_take",
+          "text": "I'll bring rags.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_puddle_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_puddle_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "v_lanceq": {
+      "text": "Grand Paladin Day. Thor and I tried to put little Lance Willakers to bed. Thor sang. I glared. Lance cried. Bruce did it in one song. He is grown now, but I want a rematch. Milk and cookies.",
+      "options": [
+        {
+          "id": "urvir_lance_take",
+          "text": "Two milk, four cookies.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_lance_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_lance_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "v_memorialq": {
+      "text": "A memorial for my fallen Sunswords. Elmar. Simon. Rindell. Ian Bates. Fizzy Wizzy. Dave. Xavius. ...Dave and Xavius are right there. Waving. I am keeping them on the list. Four driftwood, three honeycomb.",
+      "options": [
+        {
+          "id": "urvir_memorial_take",
+          "text": "For the fallen.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_memorial_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_memorial_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "v_receiptq": {
+      "text": "Reginald Barringster the Third signed a receipt for a delivery of BODIES. Since then I audit every receipt. The beach bar tabs are a mess. Three playing cards to sort them, two glue for the torn ones.",
+      "options": [
+        {
+          "id": "urvir_receipt_take",
+          "text": "Audit time.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_receipt_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_receipt_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "v_toddq": {
+      "text": "I crushed a gnome named Smiggons into a puddle. His grandson Todd was eating lunch at a campfire at the time. I owe the boy a lunch. Two hot dogs and a Goat Town stew. Do not mention the puddle.",
+      "options": [
+        {
+          "id": "urvir_todd_take",
+          "text": "Lunch for Todd.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_todd_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_todd_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "v_snoboldq": {
+      "text": "Snobolds. Arctic kobolds. They ambushed my squad in the snow and lost. Now three of them sweat under an umbrella over there. Two ice scrolls and three cherries. Snow cones. A truce.",
+      "options": [
+        {
+          "id": "urvir_snobold_take",
+          "text": "Snow cones, sir.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_snobold_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_snobold_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "v_glassesq": {
+      "text": "In my youth I wore glasses and hit people with my intellect. Mind Fist. I found my old specs in my pack. Smashed, naturally. Six glass shards and some glue. I want to read the Encyclopedia properly.",
+      "options": [
+        {
+          "id": "urvir_glasses_take",
+          "text": "I'll fix them.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_glasses_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_glasses_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "v_thorq": {
+      "text": "Thor got drunk on Grand Paladin Day and demanded the Light back. It went badly. He is a god, so somebody should apologise, and it will not be him. Two Golden Horn Mead and four grapes.",
+      "options": [
+        {
+          "id": "urvir_thor_take",
+          "text": "A basket for Thor.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_thor_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_thor_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "v_hangoverq": {
+      "text": "The toast went... well. Ghana is asleep in a sandcastle. Galen is wearing a crab. Last time this happened we woke up in a dwarven vault. Three orange sodas, two bread. Quietly.",
+      "options": [
+        {
+          "id": "urvir_hangover_take",
+          "text": "Hangover cure.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_hangover_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_hangover_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "v_nimbusq": {
+      "text": "Nathaniel calls Cecilia his cloud. His Nimbus. Long story. Nothing happened. I want to send her something cloud-shaped. Four ghostmallows and a cake. From an anonymous paladin.",
+      "options": [
+        {
+          "id": "urvir_nimbus_take",
+          "text": "Anonymous. Got it.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_nimbus_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_nimbus_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "v_eyecandyq": {
+      "text": "The pearl you brought sees the future. Good. But my old socket is lonely. Ghana keeps the real one. I do not ask where. Three eye candies for the socket and two sea weed for a patch.",
+      "options": [
+        {
+          "id": "urvir_eyecandy_take",
+          "text": "Eyes and weed.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_eyecandy_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_eyecandy_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 290
+      }
+    },
+    "v_fenrusq": {
+      "text": "The beach dogs like me now. Fenrus, my Sunhound, is JEALOUS. He plays fetch with himself and teleports when you whistle. He once swallowed a pot puppy. Two drumsticks, three bones.",
+      "options": [
+        {
+          "id": "urvir_fenrus_take",
+          "text": "Good boy, Fenrus.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_fenrus_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_fenrus_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 540
+      }
+    },
+    "v_jobs6": {
+      "text": "New orders, fresh from the Light. I wrote them on a towel.",
+      "options": [
+        {
+          "id": "urvir_silver_ask",
+          "text": "Silver macaroons?",
+          "next": "v_silverq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_silver_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_dog_ask",
+          "text": "The beach dogs?",
+          "next": "v_dogq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_dog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_jobs6_more",
+          "text": "More orders?",
+          "next": "v_jobs7"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "v_jobs7": {
+      "text": "Next. Squad business. Mostly cleaning up after the squad.",
+      "options": [
+        {
+          "id": "urvir_tennis_ask",
+          "text": "Tennis is cooking?",
+          "next": "v_tennisq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_tennis_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_puddle_ask",
+          "text": "A crab puddle?",
+          "next": "v_puddleq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_puddle_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_jobs7_more",
+          "text": "More orders?",
+          "next": "v_jobs8"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "v_jobs8": {
+      "text": "These are for old friends. Some living, some less so.",
+      "options": [
+        {
+          "id": "urvir_lance_ask",
+          "text": "Bedtime rematch?",
+          "next": "v_lanceq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_lance_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_memorial_ask",
+          "text": "A memorial?",
+          "next": "v_memorialq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_memorial_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_jobs8_more",
+          "text": "More orders?",
+          "next": "v_jobs9"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "v_jobs9": {
+      "text": "Paperwork and apologies. A Grand Paladin's real job.",
+      "options": [
+        {
+          "id": "urvir_receipt_ask",
+          "text": "An audit?",
+          "next": "v_receiptq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_receipt_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_todd_ask",
+          "text": "A gnome lunch?",
+          "next": "v_toddq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_todd_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_jobs9_more",
+          "text": "More orders?",
+          "next": "v_jobs10"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "v_jobs10": {
+      "text": "Old enemies, new snacks. Diplomacy, {name}.",
+      "options": [
+        {
+          "id": "urvir_snobold_ask",
+          "text": "Snobolds here?",
+          "next": "v_snoboldq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_snobold_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_glasses_ask",
+          "text": "Your old glasses?",
+          "next": "v_glassesq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_glasses_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_jobs10_more",
+          "text": "More orders?",
+          "next": "v_jobs11"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "v_jobs11": {
+      "text": "Gods and hangovers. Not always separate.",
+      "options": [
+        {
+          "id": "urvir_thor_ask",
+          "text": "An apology?",
+          "next": "v_thorq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_thor_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_hangover_ask",
+          "text": "The squad's hungover?",
+          "next": "v_hangoverq",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_ale_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urvir_q_hangover_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_jobs11_more",
+          "text": "More orders?",
+          "next": "v_jobs12"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "v_jobs12": {
+      "text": "The last of the towel. Follow-ups. Do not tell Ghana.",
+      "options": [
+        {
+          "id": "urvir_nimbus_ask",
+          "text": "Something for Cecilia?",
+          "next": "v_nimbusq",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_soap_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urvir_q_nimbus_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_eyecandy_ask",
+          "text": "Another eye job?",
+          "next": "v_eyecandyq",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_eye_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urvir_q_eyecandy_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_fenrus_ask",
+          "text": "Fenrus?",
+          "next": "v_fenrusq",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_dog_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urvir_q_fenrus_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 290
+      }
+    },
+    "v_topics4": {
+      "text": "The true ten percent? I have it memorised. Chapter one is mostly punching. Pick a chapter.",
+      "options": [
+        {
+          "id": "urvir_tp4_silver",
+          "text": "The Silvermine silver?",
+          "next": "v_t_silver"
+        },
+        {
+          "id": "urvir_tp4_road",
+          "text": "The Death of Virgo?",
+          "next": "v_t_show"
+        },
+        {
+          "id": "urvir_tp4_more",
+          "text": "Next chapter.",
+          "next": "v_topics5"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "v_topics5": {
+      "text": "Chapter four. Friends, squad, and one very drunk god.",
+      "options": [
+        {
+          "id": "urvir_tp5_tennis",
+          "text": "Tennis?",
+          "next": "v_t_tennis"
+        },
+        {
+          "id": "urvir_tp5_gpday",
+          "text": "Grand Paladin Day?",
+          "next": "v_t_gpday"
+        },
+        {
+          "id": "urvir_tp5_more",
+          "text": "Next chapter.",
+          "next": "v_topics6"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "v_topics6": {
+      "text": "The last chapters. Eyes, ships and paperwork.",
+      "options": [
+        {
+          "id": "urvir_tp6_james",
+          "text": "Who is James?",
+          "next": "v_t_james"
+        },
+        {
+          "id": "urvir_tp6_ship",
+          "text": "Your ship?",
+          "next": "v_t_ship"
+        },
+        {
+          "id": "urvir_tp6_names",
+          "text": "Retired names?",
+          "next": "v_t_names"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "v_t_silver": {
+      "text": "Do not eat the silver, {name}. It is not silver. Elves chip it off a mountain to live longer. I ordered that mountain built. I know what is under it.",
+      "options": [
+        {
+          "id": "urvir_ts_what",
+          "text": "What's under it?",
+          "next": "v_t_silver2"
+        },
+        {
+          "id": "urvir_silver_ask",
+          "text": "Silver macaroons?",
+          "next": "v_silverq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_silver_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_ts_back",
+          "text": "I'll skip dessert.",
+          "next": "v_topics4"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "v_t_silver2": {
+      "text": "Something old, asleep and scaly. The Cult of Bones wants it awake. I want it asleep. The mountain wants a snack. Two out of three agree with me.",
+      "options": [
+        {
+          "id": "urvir_ts2_secret",
+          "text": "You said scaly...",
+          "next": "v_s_golestandt",
+          "if": [
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "id": "urvir_ts2_back",
+          "text": "Back to the book.",
+          "next": "v_topics4"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "v_s_golestandt": {
+      "text": "...Fine. A dragon. Golestandt, the Ageless One. Elf silver is its scales. That is why we live forever. We eat dragon. Tell no elf. Here. Practise not eating it.",
+      "options": [
+        {
+          "id": "urvir_sg_take",
+          "text": "My lips are sealed.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-halloween-dragonCandy",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urvir_sg_ew",
+          "text": "Elves eat dragon?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "v_t_show": {
+      "text": "There is a story called The Death of Virgo. Named after me. And I did not die in it! Disappointing. Ghana says it is a to be continued.",
+      "options": [
+        {
+          "id": "urvir_tsh_road",
+          "text": "What happened?",
+          "next": "v_t_show2"
+        },
+        {
+          "id": "urvir_tsh_back",
+          "text": "Back to the book.",
+          "next": "v_topics4"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "v_t_show2": {
+      "text": "The road to the cave. I killed a dog, a donkey ran off, Nathaniel tamed a baby Elaphelk, the lake was too thin and Snobolds jumped us. A normal Tuesday.",
+      "options": [
+        {
+          "id": "urvir_dog_ask",
+          "text": "The beach dogs?",
+          "next": "v_dogq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_dog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_snobold_ask",
+          "text": "Snobolds here?",
+          "next": "v_snoboldq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_snobold_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_tsh2_back",
+          "text": "Back to the book.",
+          "next": "v_topics4"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "v_s_reginald": {
+      "text": "Reginald signed for the bodies and slipped away. I forgive Porcs. I forgave the Bocoe. I forgave a dragon. I do not forgive Reginald. Your audit found his name on a bar tab. Here.",
+      "options": [
+        {
+          "id": "urvir_sr_take",
+          "text": "Hunt him down.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urvir_sr_back",
+          "text": "Let it go, sir.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1540
+      }
+    },
+    "v_t_tennis": {
+      "text": "Tennis. Newest in my squad. Only twenty years of service. Everyone mocks him. He cannot cook. Ghana shields him. We love him. Do not tell him.",
+      "options": [
+        {
+          "id": "urvir_tt_cook",
+          "text": "How bad a cook?",
+          "next": "v_t_tennis2"
+        },
+        {
+          "id": "urvir_tt_back",
+          "text": "Back to the book.",
+          "next": "v_topics5"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "v_t_tennis2": {
+      "text": "He believes burning food removes the hair AND cooks it. Two jobs, one fire. Efficient. Inedible. He offered Phineas a charred crab. Phineas said it was all bones. Correct.",
+      "options": [
+        {
+          "id": "urvir_tennis_ask",
+          "text": "Tennis is cooking?",
+          "next": "v_tennisq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_tennis_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_tt2_back",
+          "text": "Poor Tennis.",
+          "next": "v_topics5"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "v_t_gpday": {
+      "text": "Grand Paladin Day! A holiday for the Light and the current Grand Paladin. I was a guest of Bruce. Thor was drunk. Baby Lance would not sleep.",
+      "options": [
+        {
+          "id": "urvir_tg_song",
+          "text": "How did Bruce do it?",
+          "next": "v_t_song"
+        },
+        {
+          "id": "urvir_thor_ask",
+          "text": "An apology?",
+          "next": "v_thorq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_thor_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_tg_back",
+          "text": "Back to the book.",
+          "next": "v_topics5"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "v_t_song": {
+      "text": "The Song of Dragons. Every elf recites it to come of age. I will train my body, I will focus my mind. I will master the Light, I will always be kind. Bruce sang it. Lance slept.",
+      "options": [
+        {
+          "id": "urvir_lance_ask",
+          "text": "Bedtime rematch?",
+          "next": "v_lanceq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_lance_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_tso_kind",
+          "text": "Always be kind?",
+          "next": "v_t_song2"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "v_t_song2": {
+      "text": "Kind! I am very kind. I only spat on ONE Porc. And I apologised to the crab. Eventually. Kindness takes practice. Like Lay on Hands.",
+      "options": [
+        {
+          "id": "urvir_tso2_back",
+          "text": "Back to the book.",
+          "next": "v_topics5"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 540
+      }
+    },
+    "v_t_james": {
+      "text": "James Briggs. A blind elf we lent to the dwarf king as a guard. I tried to cure his eyes with the Light. It failed. They are still not there.",
+      "options": [
+        {
+          "id": "urvir_tj_more",
+          "text": "Still not there?",
+          "next": "v_t_james2"
+        },
+        {
+          "id": "urvir_tj_back",
+          "text": "Back to the book.",
+          "next": "v_topics6"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2040
+      }
+    },
+    "v_t_james2": {
+      "text": "Not there, {name}. James. Simon. Coconuts. My healing has a reputation. I am working on it. With glasses, maybe I could aim.",
+      "options": [
+        {
+          "id": "urvir_glasses_ask",
+          "text": "Your old glasses?",
+          "next": "v_glassesq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_glasses_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_tj2_back",
+          "text": "Keep practising.",
+          "next": "v_topics6"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 790
+      }
+    },
+    "v_t_ship": {
+      "text": "My warship. Full of Sun Clerics. A pirate pot puppy named Cooper steered the Bocoe straight into it. I respect that dog. Then Fenrus swallowed him whole.",
+      "options": [
+        {
+          "id": "urvir_tsp_fen",
+          "text": "Who is Fenrus?",
+          "next": "v_t_fenrus"
+        },
+        {
+          "id": "urvir_tsp_back",
+          "text": "Back to the book.",
+          "next": "v_topics6"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2290
+      }
+    },
+    "v_t_fenrus": {
+      "text": "Fenrus the Sunhound. Guards my summer manor on Laeyuleaugh. Sun tiles under his paws. Plays fetch with himself. Teleports when whistled. Better soldier than Tennis.",
+      "options": [
+        {
+          "id": "urvir_fenrus_ask",
+          "text": "Fenrus?",
+          "next": "v_fenrusq",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_dog_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urvir_q_fenrus_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_tf_back",
+          "text": "Good dog.",
+          "next": "v_topics6"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1040
+      }
+    },
+    "v_t_names": {
+      "text": "In my army, some names are retired. There is no other Ghana. Legally. Nor a Nathaniel. Ghana changed his name after a vision. It spells shenanigans.",
+      "options": [
+        {
+          "id": "urvir_tn_why",
+          "text": "Why retire them?",
+          "next": "v_t_names2"
+        },
+        {
+          "id": "urvir_tn_rec",
+          "text": "And Reginald?",
+          "next": "v_s_reginald",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_receipt_done"
+            }
+          ]
+        },
+        {
+          "id": "urvir_tn_back",
+          "text": "Back to the book.",
+          "next": "v_topics6"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2540
+      }
+    },
+    "v_t_names2": {
+      "text": "Respect. And paperwork. One Ghana is enough paperwork for a lifetime. Two would end the army. I retired Virgo too. Nobody else may be this handsome.",
+      "options": [
+        {
+          "id": "urvir_tn2_back",
+          "text": "Very handsome.",
+          "next": "v_topics6"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1290
+      }
+    },
+    "v_op_silver": {
+      "text": "Someone at the snack stand tried to sell me a SILVER macaroon, {name}. I declined. Firmly. The stand is now in two pieces.",
+      "options": [
+        {
+          "id": "urvir_ops_why",
+          "text": "What's wrong with silver?",
+          "next": "v_t_silver"
+        },
+        {
+          "id": "urvir_ops_has",
+          "text": "I have one here...",
+          "next": "v_s_macaroon",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-silvermacaroon",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urvir_ops_hub2",
+          "text": "Poor stand.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12990,
+        "y": 40
+      }
+    },
+    "v_s_macaroon": {
+      "text": "PUT IT DOWN. Slowly. Do not bite it. If you bite it, the mountain may notice. ...Fine. Keep it. But if you hear rumbling, you never met me.",
+      "options": [
+        {
+          "id": "urvir_silver_ask",
+          "text": "Silver macaroons?",
+          "next": "v_silverq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_silver_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_sm2_back",
+          "text": "Rumbling. Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13360,
+        "y": 40
+      }
+    },
+    "v_op_tennis": {
+      "text": "Tennis just asked if crabs have hair. I said no. He looked sad and put the torch down. Twenty years, {name}. Twenty.",
+      "options": [
+        {
+          "id": "urvir_opt_who",
+          "text": "Who's Tennis?",
+          "next": "v_t_tennis"
+        },
+        {
+          "id": "urvir_tennis_ask",
+          "text": "Tennis is cooking?",
+          "next": "v_tennisq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_tennis_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_opt_hub",
+          "text": "Poor crabs.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13730,
+        "y": 40
+      }
+    },
+    "v_op_fenrus": {
+      "text": "A dog stole my sandal and ran into the sea. Then it appeared behind me with the sandal. That is a Sunhound trick. Fenrus? Is that you, boy?",
+      "options": [
+        {
+          "id": "urvir_opfe_who",
+          "text": "Who's Fenrus?",
+          "next": "v_t_fenrus"
+        },
+        {
+          "id": "urvir_opfe_dog",
+          "text": "Do dogs like you?",
+          "next": "v_t_show2"
+        },
+        {
+          "id": "urvir_opfe_hub",
+          "text": "Nice sandal.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 14100,
+        "y": 40
+      }
+    },
+    "v_op_thor": {
+      "text": "Thunder over the sea today. No clouds. Either Poseidon is showing off or Thor is drunk again. Both are gods. Both are trouble. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urvir_opth_gp",
+          "text": "Thor was drunk?",
+          "next": "v_t_gpday"
+        },
+        {
+          "id": "urvir_thor_ask",
+          "text": "An apology?",
+          "next": "v_thorq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_thor_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_opth_hub",
+          "text": "Glory!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 14470,
+        "y": 40
+      }
+    },
+    "v_op_book": {
+      "text": "A pirate boy once hid under a bucket and read about me in the Dungeoneer Encyclopedia mid-fight. Ten percent facts. He gave up. Smart boy.",
+      "options": [
+        {
+          "id": "urvir_opbk_ch",
+          "text": "Which ten percent?",
+          "next": "v_topics4"
+        },
+        {
+          "id": "urvir_opbk_fox",
+          "text": "Anything about Fox?",
+          "next": "v_s_fox",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 25
+            }
+          ]
+        },
+        {
+          "id": "urvir_opbk_hub",
+          "text": "Ha.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 14840,
+        "y": 40
+      }
+    },
+    "v_s_fox": {
+      "text": "Page three hundred says Fox went to a graveyard party and came back Ageless. One of my children is Ageless? I see no problem. At the beach. Do not tell Gwyneth.",
+      "options": [
+        {
+          "id": "urvir_sf_ok",
+          "text": "Your secret's safe.",
+          "next": "greet"
+        },
+        {
+          "id": "urvir_sf_purge",
+          "text": "Gwyneth would purge her.",
+          "next": "v_s_fox2"
+        }
+      ],
+      "editor": {
+        "x": 15210,
+        "y": 40
+      }
+    },
+    "v_s_fox2": {
+      "text": "Gwyneth purges everything. She purged my skull, I am told. It broke. Bopen got a new one. I do not know what that means and nobody will tell me.",
+      "options": [
+        {
+          "id": "urvir_sf2_back",
+          "text": "Best not ask.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 15580,
+        "y": 40
+      }
+    },
+    "urvir_silver_tdone": {
+      "text": "Macaroon: almond. Candy: sugar. No dragon in either. Thalassa is safe! I licked a scale for science. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_silver_tdone_paid",
+          "text": "For science.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-silvermacaroon",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-halloween-dragonCandy",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-silvermacaroon",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-halloween-dragonCandy",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_silver_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urvir_silver_tin": {
+      "text": "Silver macaroons. And dragon candy. Hold them at arm's length. Further. The mountain is listening.",
+      "options": [
+        {
+          "id": "urvir_q_silver_tin_give",
+          "text": "Taste test.",
+          "next": "urvir_silver_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-silvermacaroon",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-halloween-dragonCandy",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_silver_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "urvir_dog_tdone": {
+      "text": "Treaty signed! One dog licked my plate. The donkey came back and nodded once. I accept. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_dog_tdone_paid",
+          "text": "Good dogs.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hushpuppies",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-hushpuppies",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_dog_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urvir_dog_tin": {
+      "text": "Hush puppies and meat! The dogs are sniffing already. Steady. Do not make eye contact. Mine twitches.",
+      "options": [
+        {
+          "id": "urvir_q_dog_tin_give",
+          "text": "Peace offering.",
+          "next": "urvir_dog_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hushpuppies",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_dog_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "urvir_tennis_tdone": {
+      "text": "The squad eats! Tennis looked hurt, then had seconds. Ghana says the potatoes are better than the last war. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_tennis_tdone_paid",
+          "text": "Enjoy, sir.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-friedpotatoes",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-cheese",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-friedpotatoes",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-cheese",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_tennis_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "urvir_tennis_tin": {
+      "text": "Real food! Hide it from Tennis. He'll want to remove its hair.",
+      "options": [
+        {
+          "id": "urvir_q_tennis_tin_give",
+          "text": "Squad rations.",
+          "next": "urvir_tennis_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-friedpotatoes",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-cheese",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_tennis_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "urvir_puddle_tdone": {
+      "text": "Mopped, wrung, bottled. Xavius says the tower is no longer sticky. The crab's family glares. Fair. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_puddle_tdone_paid",
+          "text": "Clean work.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-white_wool",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-white_wool",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-emptybottle",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_puddle_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "urvir_puddle_tin": {
+      "text": "Rags and bottles! To the puddle! It has dried a bit. It is now a crab-shaped stain.",
+      "options": [
+        {
+          "id": "urvir_q_puddle_tin_give",
+          "text": "Mop it up.",
+          "next": "urvir_puddle_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-white_wool",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_puddle_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    },
+    "urvir_lance_tdone": {
+      "text": "I sang the Song of Dragons. Lance fell asleep. So did Kallark, two Barringsters and a seagull. Bruce, I win. Here.",
+      "options": [
+        {
+          "id": "urvir_q_lance_tdone_paid",
+          "text": "Sweet dreams.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pinkgoatmilk",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-chocolatecookie",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pinkgoatmilk",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-chocolatecookie",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_lance_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "urvir_lance_tin": {
+      "text": "Milk and cookies! Rematch time. Lance is a grown man now, but he will NAP.",
+      "options": [
+        {
+          "id": "urvir_q_lance_tin_give",
+          "text": "Bedtime kit.",
+          "next": "urvir_lance_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pinkgoatmilk",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-chocolatecookie",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_lance_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
+    },
+    "urvir_memorial_tdone": {
+      "text": "The memorial stands. Candles lit. Dave and Xavius came to read their own names and cried. DEFEND THE LIGHT. Here.",
+      "options": [
+        {
+          "id": "urvir_q_memorial_tdone_paid",
+          "text": "Defend the Light.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-honeycomb",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_memorial_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "urvir_memorial_tin": {
+      "text": "Driftwood and wax. Good. Stand straight, {name}. This is for the fallen.",
+      "options": [
+        {
+          "id": "urvir_q_memorial_tin_give",
+          "text": "For the fallen.",
+          "next": "urvir_memorial_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_memorial_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5040
+      }
+    },
+    "urvir_receipt_tdone": {
+      "text": "Audit complete. Trandon owes four olives. Johnny paid in bullets. One tab is signed R. Barringster. I KNEW IT. Here.",
+      "options": [
+        {
+          "id": "urvir_q_receipt_tdone_paid",
+          "text": "Justice served.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-playingcard",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_receipt_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
+    },
+    "urvir_receipt_tin": {
+      "text": "Cards and glue! Open the books. Every tab on this beach gets audited. Every one.",
+      "options": [
+        {
+          "id": "urvir_q_receipt_tin_give",
+          "text": "Start the audit.",
+          "next": "urvir_receipt_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_receipt_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5290
+      }
+    },
+    "urvir_todd_tdone": {
+      "text": "Todd ate it all, then hid behind a column. He said you can have them all back. Old habit. We are healing. Here.",
+      "options": [
+        {
+          "id": "urvir_q_todd_tdone_paid",
+          "text": "Peace, Todd.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hotdog",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-goattownstew",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-hotdog",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-goattownstew",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_todd_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5540
+      }
+    },
+    "urvir_todd_tin": {
+      "text": "Hot dogs and stew! A fine lunch. Hide the hammer. Gnomes notice hammers.",
+      "options": [
+        {
+          "id": "urvir_q_todd_tin_give",
+          "text": "Lunch for Todd.",
+          "next": "urvir_todd_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hotdog",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-goattownstew",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_todd_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5540
+      }
+    },
+    "urvir_snobold_tdone": {
+      "text": "Three cherry snow cones. The Snobolds saluted. One called me Grand Paladin. I did not correct him. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_snobold_tdone_paid",
+          "text": "Truce!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-ice",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-cherry",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-ice",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-cherry",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_snobold_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5790
+      }
+    },
+    "urvir_snobold_tin": {
+      "text": "Ice and cherries! The Snobolds are melting. Quickly, before they become puddles. Not my kind.",
+      "options": [
+        {
+          "id": "urvir_q_snobold_tin_give",
+          "text": "Snow cones.",
+          "next": "urvir_snobold_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-ice",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-cherry",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_snobold_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5790
+      }
+    },
+    "urvir_glasses_tdone": {
+      "text": "Glued! I can see the Encyclopedia. It says I am four metres tall. That part is true. Mind Fist is back. Here.",
+      "options": [
+        {
+          "id": "urvir_q_glasses_tdone_paid",
+          "text": "Looking sharp.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 6
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-glassShards",
+              "amount": 6
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_glasses_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6040
+      }
+    },
+    "urvir_glasses_tin": {
+      "text": "Shards and glue! My spectacles shall rise again. Do not let Ghana see me with glasses.",
+      "options": [
+        {
+          "id": "urvir_q_glasses_tin_give",
+          "text": "Fix them.",
+          "next": "urvir_glasses_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 6
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_glasses_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6040
+      }
+    },
+    "urvir_thor_tdone": {
+      "text": "I left it on the shore and shouted his name. Thunder, then a hiccup from the sky. Accepted. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_thor_tdone_paid",
+          "text": "Glory to the Light.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldenmead",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-goldenmead",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_thor_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6290
+      }
+    },
+    "urvir_thor_tin": {
+      "text": "Mead and grapes! A basket fit for a god. A drunk god. So, mostly the mead.",
+      "options": [
+        {
+          "id": "urvir_q_thor_tin_give",
+          "text": "Thor's basket.",
+          "next": "urvir_thor_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldenmead",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_thor_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6290
+      }
+    },
+    "urvir_hangover_tdone": {
+      "text": "The squad lives. Galen took the crab off. Nobody woke up in a vault. Best toast since Dundinborough. Here.",
+      "options": [
+        {
+          "id": "urvir_q_hangover_tdone_paid",
+          "text": "Never again.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-orangesoda",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-bread",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_hangover_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6540
+      }
+    },
+    "urvir_hangover_tin": {
+      "text": "Orange soda and bread. Whisper. Ghana's head is the size of the Silvermine Mountains.",
+      "options": [
+        {
+          "id": "urvir_q_hangover_tin_give",
+          "text": "Hangover cure.",
+          "next": "urvir_hangover_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_hangover_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6540
+      }
+    },
+    "urvir_nimbus_tdone": {
+      "text": "Delivered. She ate the cake and threw a dodgeball at Nathaniel. That means thank you. I think. Here.",
+      "options": [
+        {
+          "id": "urvir_q_nimbus_tdone_paid",
+          "text": "Nothing happened.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-halloween-ghostmallow",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-cake",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-halloween-ghostmallow",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_nimbus_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6790
+      }
+    },
+    "urvir_nimbus_tin": {
+      "text": "Ghostmallows and cake. Very cloud-like. Wrap it. No card. No name. Nothing happened.",
+      "options": [
+        {
+          "id": "urvir_q_nimbus_tin_give",
+          "text": "Anonymous gift.",
+          "next": "urvir_nimbus_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-halloween-ghostmallow",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-cake",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_nimbus_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6790
+      }
+    },
+    "urvir_eyecandy_tdone": {
+      "text": "Patch on. Eye candy in my pocket for emergencies. Phineas says I look like a pirate. I punched him. Gently. Here.",
+      "options": [
+        {
+          "id": "urvir_q_eyecandy_tdone_paid",
+          "text": "Arr, sir.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-halloween-eyeCandy",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-halloween-eyeCandy",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_eyecandy_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 7040
+      }
+    },
+    "urvir_eyecandy_tin": {
+      "text": "Eye candy! Three spares. And a sea weed patch. Fetching. Hold still, I'm fitting it.",
+      "options": [
+        {
+          "id": "urvir_q_eyecandy_tin_give",
+          "text": "Fit the patch.",
+          "next": "urvir_eyecandy_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-halloween-eyeCandy",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_eyecandy_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7040
+      }
+    },
+    "urvir_fenrus_tdone": {
+      "text": "He fetched them all from himself. Then teleported into the sea and back, soaking me. Good boy. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_fenrus_tdone_paid",
+          "text": "Good boy!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-drumstick",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-drumstick",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_fenrus_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 7290
+      }
+    },
+    "urvir_fenrus_tin": {
+      "text": "Drumsticks and bones! Fenrus! FENRUS! ...He is already behind me. He always is.",
+      "options": [
+        {
+          "id": "urvir_q_fenrus_tin_give",
+          "text": "Fetch, boy!",
+          "next": "urvir_fenrus_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-drumstick",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_fenrus_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7290
       }
     }
   },
@@ -3574,6 +6524,66 @@
     "urvir_q_flame": {
       "title": "Eternal Flame",
       "summary": "Five torches to ring Virgo's towel with fire in memory of Bruce Willakers."
+    },
+    "urvir_q_silver": {
+      "title": "Silver Is Dragon",
+      "summary": "Virgo wants proof the beach silver is not dragon. Bring 3 silver macaroons and 2 dragon scale candies to taste test."
+    },
+    "urvir_q_dog": {
+      "title": "Hush Puppy Penance",
+      "summary": "Virgo once killed a stray dog on the road. Bring 2 hush puppies and 3 raw meat to make peace with the beach dogs."
+    },
+    "urvir_q_tennis": {
+      "title": "Tennis Cooks Again",
+      "summary": "Tennis is cooking for the old squad. Bring 3 fried potatoes and 3 cheese before he burns the hair off anything."
+    },
+    "urvir_q_puddle": {
+      "title": "Puddle This Man",
+      "summary": "Virgo Seismic Slammed a crab into a puddle. Bring 4 white wool and 3 empty bottles to mop it up."
+    },
+    "urvir_q_lance": {
+      "title": "Bedtime for Lance",
+      "summary": "On Grand Paladin Day, Virgo and Thor failed to put baby Lance to bed. Bring 2 pink goat milk and 4 cookies."
+    },
+    "urvir_q_memorial": {
+      "title": "Fallen Sunswords",
+      "summary": "Virgo builds a sand memorial for his fallen Sunswords. Bring 4 driftwood and 3 honeycomb for candles."
+    },
+    "urvir_q_receipt": {
+      "title": "Receipt Audit",
+      "summary": "Reginald signed a receipt for bodies. Virgo audits every bar tab now. Bring 3 playing cards and 2 glue."
+    },
+    "urvir_q_todd": {
+      "title": "Lunch for Todd",
+      "summary": "Virgo puddled Todd's grandfather. Bring 2 hot dogs and 1 Goat Town stew as a peace lunch for the gnomes."
+    },
+    "urvir_q_snobold": {
+      "title": "Snobold Snow Cones",
+      "summary": "Snobolds ambushed Virgo once. Now they are on holiday too. Bring 2 ice scrolls and 3 cherries for snow cones."
+    },
+    "urvir_q_glasses": {
+      "title": "Old Reading Glasses",
+      "summary": "Young Virgo wore glasses and punched with his brain. Bring 6 glass shards and 1 glue to fix his old specs."
+    },
+    "urvir_q_thor": {
+      "title": "Thor's Apology",
+      "summary": "Thor once drunkenly demanded the Light back. Virgo wants to send an apology basket. Bring 2 mead and 4 grapes."
+    },
+    "urvir_q_hangover": {
+      "title": "Vault Hangover",
+      "summary": "The old squad drank too much again. Bring 3 orange soda and 2 bread for the hangover, Dundinborough style."
+    },
+    "urvir_q_nimbus": {
+      "title": "A Cloud for Cecilia",
+      "summary": "Cecilia is Nathaniel's cloud now. Virgo sends a peace offering: 4 ghostmallows and 1 cake. Nothing happened."
+    },
+    "urvir_q_eyecandy": {
+      "title": "Spare Eyes",
+      "summary": "Virgo lost an eye to a dragon. The Pearl wants company. Bring 3 eye candies and 2 sea weed for a patch."
+    },
+    "urvir_q_fenrus": {
+      "title": "Fetch for Fenrus",
+      "summary": "Fenrus the Sunhound plays fetch with himself and is jealous. Bring 2 drumsticks and 3 bones."
     }
   }
 }

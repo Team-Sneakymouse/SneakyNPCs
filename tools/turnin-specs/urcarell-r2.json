@@ -1,0 +1,35 @@
+[
+ {
+  "quest": "urcar_q_porco",
+  "items": [["item-bagofmedals", 1], ["item-cheesesoup", 2]],
+  "notice": "Medals AND cheese soup? Porco will weep purple. From the eye holes. It's how porcs cry. It's fake. It's lovely.",
+  "give": "Medals and soup.",
+  "later": "Not yet, Captain.",
+  "done": "Off it goes by seagull. The gull looked worried. Porco is now Corporal Porco of the Danevur Porc Guard. Here, {name}.",
+  "thanks": "Long live Porco.",
+  "reward": [["item-applepie", 2]],
+  "rep": 2
+ },
+ {
+  "quest": "urcar_q_goodword",
+  "items": [["item-chocolatecupcake", 3]],
+  "notice": "Chocolate cupcakes! Dave will deliver them. He'd better. I'll be watching from behind a column.",
+  "give": "Three cupcakes.",
+  "later": "Not yet, Captain.",
+  "done": "Dave delivered two. Gwyneth said 'Tell Ca-Rell thanks.' She said my NAME. I'm framing the air she said it in. Here.",
+  "thanks": "Impeccable.",
+  "reward": [["item-wine", 1]],
+  "rep": 1
+ },
+ {
+  "quest": "urcar_q_compress",
+  "items": [["item-icecreamsammy", 2], ["item-goatmilk", 1]],
+  "notice": "Ice cream sammies! Quick, before they turn into soup. The clerk deserves cold, not soup.",
+  "give": "The apology kit.",
+  "later": "Not yet, Captain.",
+  "done": "He accepted! He held a sammy where Ice Lord used to. My reports are found again. All three hundred pages. Here.",
+  "thanks": "Keep it cool.",
+  "reward": [["item-holyWrit", 1]],
+  "rep": 1
+ }
+]

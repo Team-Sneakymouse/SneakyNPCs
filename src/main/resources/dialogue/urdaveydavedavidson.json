@@ -260,6 +260,173 @@
       ]
     },
     {
+      "node": "urdav_bobchron_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_bobchron_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_bobchron_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-dark",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urdav_chains_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_chains_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_chains_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-chain",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urdav_icecream_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_icecream_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_icecream_done"
+        },
+        {
+          "type": "has",
+          "item": "item-icecreamsammy",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urdav_niece_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_niece_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_niece_done"
+        },
+        {
+          "type": "has",
+          "item": "item-gear",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-screw",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urdav_puppy_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_puppy_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_puppy_done"
+        },
+        {
+          "type": "has",
+          "item": "item-hushpuppies",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urdav_kobold_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_kobold_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_kobold_done"
+        },
+        {
+          "type": "has",
+          "item": "item-koboldrock",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urdav_bow_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_bow_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_bow_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dragondust",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urdav_blood_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_blood_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_blood_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bloodparfait",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urdav_goblin_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_goblin_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_goblin_done"
+        },
+        {
+          "type": "has",
+          "item": "item-smokebomb",
+          "amount": 3
+        }
+      ]
+    },
+    {
       "node": "greet",
       "also": [
         "op_neck",
@@ -275,7 +442,13 @@
         "op_ogre",
         "op_tears",
         "op_symp",
-        "op_thanks"
+        "op_thanks",
+        "op_bob",
+        "op_puppy",
+        "op_elmar",
+        "op_greeky",
+        "op_coober",
+        "op_niece"
       ]
     }
   ],
@@ -331,6 +504,42 @@
     "urdav_q_tears": {
       "title": "Real Tears",
       "summary": "Readers say chapter eight lacks emotion. Dave wants 3 Peasant Tears to dab on the pages."
+    },
+    "urdav_q_bobchron": {
+      "title": "The Bob Chronicles",
+      "summary": "Boyfriend Quest II is secretly about Bob. Bring Dave 3 Dark Scrolls of Inspiration for its gloomy chapters."
+    },
+    "urdav_q_chains": {
+      "title": "Chained to a Gnome",
+      "summary": "Bob's boss card has Honor Chains. Bring Dave 3 Chains as props for chapter two of the Bob Chronicles."
+    },
+    "urdav_q_icecream": {
+      "title": "Chilly Wizzy Night",
+      "summary": "Dave honours his ice cream truck pal Elmar with a Chilly Willy night. Bring 3 Ice Cream Sammies."
+    },
+    "urdav_q_niece": {
+      "title": "Tick-Tock Niece",
+      "summary": "Squinks once posed as Dave's niece and became a Clockodile. Bring 3 Gears and 5 Screws for her birthday cake."
+    },
+    "urdav_q_puppy": {
+      "title": "Hellhound Apology",
+      "summary": "Dave's Fireball turned a pot puppy into a Hellhound. Bring 3 Hush Puppies as an apology to Trandon's pups."
+    },
+    "urdav_q_kobold": {
+      "title": "Rocks for Kobolds",
+      "summary": "Dave once steered Gwyneth away from kobold kids. Bring 5 Kobold Rocks as a gift for Trusty and friends."
+    },
+    "urdav_q_bow": {
+      "title": "Dragon Silver Polish",
+      "summary": "Sea salt dulls Dave's Dragonskin Bow of dragon silver. Bring 3 Dragon Dust to polish it."
+    },
+    "urdav_q_blood": {
+      "title": "Blood Drinker Prop",
+      "summary": "Dave's sequel heroes conjure a Blood Drinker. Bring 2 Blood Velvet Parfaits as safe, edible stage props."
+    },
+    "urdav_q_goblin": {
+      "title": "Goblin Merchants",
+      "summary": "Dave regrets killing Greeky's brother and writes an apology chapter. Bring 3 Smoke Bombs for a dramatic entrance."
     }
   },
   "nodes": {
@@ -422,11 +631,14 @@
         "Hello again, {name}. The Magic Forums wiped my pages at midnight. Again. Talk to me, I need material.",
         "Glory to the Grand Paladin! Oh, it's you, {name}. Sorry. Reflex. What can I do for you?",
         "{name}, hold still. I'm describing you for a background character. Rugged. Mysterious. Slightly sunburnt.",
-        "Welcome back, {name}. I'm gonna note this down. You arrived. Good stuff. What do you need?"
+        "Welcome back, {name}. I'm gonna note this down. You arrived. Good stuff. What do you need?",
+        "{name}! Quick question. Does a gnome have a better side for portraits? Asking for the Bob Chronicles.",
+        "Ah, {name}. I'm a legendary card now, did you hear? Bow down. Or don't. Elves are casual on holiday.",
+        "Tick, tock... oh, {name}! Thought you were my niece. Long story. What do you need?"
       ],
       "editor": {
         "x": 40,
-        "y": 3540
+        "y": 5790
       }
     },
     "topics": {
@@ -450,7 +662,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3790
+        "y": 6040
       }
     },
     "topics2": {
@@ -556,11 +768,16 @@
           "id": "urdav_gft_back",
           "text": "Thanks, Dave.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_gft_jobs",
+          "text": "Any other work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 4540
+        "y": 5040
       }
     },
     "vote_hub": {
@@ -590,7 +807,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3540
+        "y": 5790
       }
     },
     "vote_pages": {
@@ -1395,7 +1612,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1040
+        "y": 1290
       }
     },
     "dr_johnny": {
@@ -1409,7 +1626,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1290
+        "y": 1540
       }
     },
     "dr_player": {
@@ -1423,7 +1640,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 540
+        "y": 1290
       }
     },
     "dr_coober": {
@@ -1437,7 +1654,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 790
+        "y": 1540
       }
     },
     "draft_end": {
@@ -1447,6 +1664,11 @@
           "id": "urdav_de_back",
           "text": "Keep writing.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_de_jobs",
+          "text": "Got other work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1559,7 +1781,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1540
+        "y": 1790
       }
     },
     "jobs": {
@@ -1583,7 +1805,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4040
+        "y": 6290
       }
     },
     "jobs_story": {
@@ -1750,6 +1972,11 @@
           "id": "urdav_ac_inspire_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_inspire_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1795,6 +2022,11 @@
           "id": "urdav_ac_ballot_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_ballot_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1840,6 +2072,11 @@
           "id": "urdav_ac_tears_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_tears_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1885,6 +2122,11 @@
           "id": "urdav_ac_symp_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_symp_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1930,6 +2172,11 @@
           "id": "urdav_ac_critic_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_critic_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1975,6 +2222,11 @@
           "id": "urdav_ac_stone_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_stone_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -2020,6 +2272,11 @@
           "id": "urdav_ac_beard_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_beard_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -2065,6 +2322,11 @@
           "id": "urdav_ac_silver_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_silver_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -2110,6 +2372,11 @@
           "id": "urdav_ac_chest_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_chest_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -2144,7 +2411,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 40
       }
     },
@@ -2155,10 +2422,15 @@
           "id": "urdav_ac_sand_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_sand_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 4480,
         "y": 40
       }
     },
@@ -2200,6 +2472,11 @@
           "id": "urdav_ac_plum_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_plum_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -2234,7 +2511,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 4850,
         "y": 40
       }
     },
@@ -2245,10 +2522,15 @@
           "id": "urdav_ac_staff_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urdav_ac_staff_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 5220,
         "y": 40
       }
     },
@@ -2280,7 +2562,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1040
+        "y": 2040
       }
     },
     "acc_dani": {
@@ -2294,7 +2576,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 540
+        "y": 1790
       }
     },
     "op_neck": {
@@ -2323,7 +2605,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 5590,
         "y": 40
       }
     },
@@ -2344,7 +2626,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 5960,
         "y": 40
       }
     },
@@ -2374,7 +2656,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 6330,
         "y": 40
       }
     },
@@ -2399,7 +2681,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 6700,
         "y": 40
       }
     },
@@ -2413,7 +2695,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 7070,
         "y": 40
       }
     },
@@ -2438,7 +2720,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 7440,
         "y": 40
       }
     },
@@ -2452,7 +2734,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 7810,
         "y": 40
       }
     },
@@ -2477,7 +2759,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 8180,
         "y": 40
       }
     },
@@ -2496,7 +2778,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 8550,
         "y": 40
       }
     },
@@ -2515,7 +2797,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 8920,
         "y": 40
       }
     },
@@ -2529,7 +2811,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 9290,
         "y": 40
       }
     },
@@ -2554,7 +2836,7 @@
         }
       ],
       "editor": {
-        "x": 8550,
+        "x": 9660,
         "y": 40
       }
     },
@@ -2568,7 +2850,7 @@
         }
       ],
       "editor": {
-        "x": 8920,
+        "x": 10030,
         "y": 40
       }
     },
@@ -2593,7 +2875,7 @@
         }
       ],
       "editor": {
-        "x": 9290,
+        "x": 10400,
         "y": 40
       }
     },
@@ -2612,7 +2894,7 @@
         }
       ],
       "editor": {
-        "x": 9660,
+        "x": 10770,
         "y": 40
       }
     },
@@ -2631,7 +2913,7 @@
         }
       ],
       "editor": {
-        "x": 10030,
+        "x": 11140,
         "y": 40
       }
     },
@@ -2645,7 +2927,7 @@
         }
       ],
       "editor": {
-        "x": 10400,
+        "x": 11510,
         "y": 40
       }
     },
@@ -2670,7 +2952,7 @@
         }
       ],
       "editor": {
-        "x": 10770,
+        "x": 11880,
         "y": 40
       }
     },
@@ -2695,7 +2977,7 @@
         }
       ],
       "editor": {
-        "x": 11140,
+        "x": 12250,
         "y": 40
       }
     },
@@ -2709,7 +2991,7 @@
         }
       ],
       "editor": {
-        "x": 11510,
+        "x": 12620,
         "y": 40
       }
     },
@@ -2728,7 +3010,7 @@
         }
       ],
       "editor": {
-        "x": 11880,
+        "x": 12990,
         "y": 40
       }
     },
@@ -2742,7 +3024,7 @@
         }
       ],
       "editor": {
-        "x": 12250,
+        "x": 13360,
         "y": 40
       }
     },
@@ -2944,7 +3226,7 @@
         }
       ],
       "editor": {
-        "x": 12620,
+        "x": 13730,
         "y": 40
       }
     },
@@ -2958,7 +3240,7 @@
         }
       ],
       "editor": {
-        "x": 12990,
+        "x": 14100,
         "y": 40
       }
     },
@@ -3101,7 +3383,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1790
+        "y": 2040
       }
     },
     "g_sunswords": {
@@ -3115,7 +3397,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2040
+        "y": 2290
       }
     },
     "g_cecilia": {
@@ -3129,7 +3411,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2290
+        "y": 2540
       }
     },
     "t_gpo": {
@@ -3207,7 +3489,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2540
+        "y": 2790
       }
     },
     "beans": {
@@ -3250,11 +3532,22 @@
           "id": "urdav_tbw_back",
           "text": "Fitting.",
           "next": "topics"
+        },
+        {
+          "id": "urdav_tbw_shine",
+          "text": "It's shining!",
+          "next": "bow_secret",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_bow_done"
+            }
+          ]
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 2790
+        "y": 3040
       }
     },
     "t_past": {
@@ -3322,7 +3615,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3040
+        "y": 3290
       }
     },
     "t_chimera": {
@@ -3355,7 +3648,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3290
+        "y": 3540
       }
     },
     "t_friends": {
@@ -3388,7 +3681,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3540
+        "y": 3790
       }
     },
     "t_friends2": {
@@ -3402,7 +3695,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3790
+        "y": 4040
       }
     },
     "t_theta": {
@@ -3415,7 +3708,7 @@
         }
       ],
       "editor": {
-        "x": 13360,
+        "x": 14470,
         "y": 40
       }
     },
@@ -3434,7 +3727,7 @@
         }
       ],
       "editor": {
-        "x": 13730,
+        "x": 14840,
         "y": 40
       }
     },
@@ -3448,7 +3741,7 @@
         }
       ],
       "editor": {
-        "x": 14100,
+        "x": 15210,
         "y": 40
       }
     },
@@ -3473,7 +3766,7 @@
         }
       ],
       "editor": {
-        "x": 14470,
+        "x": 15580,
         "y": 40
       }
     },
@@ -3498,7 +3791,7 @@
         }
       ],
       "editor": {
-        "x": 14840,
+        "x": 15950,
         "y": 40
       }
     },
@@ -3514,6 +3807,11 @@
           "id": "urdav_tth2_back",
           "text": "Lovely.",
           "next": "topics"
+        },
+        {
+          "id": "urdav_tth2_more",
+          "text": "Other topics...",
+          "next": "topics4"
         }
       ],
       "editor": {
@@ -3537,7 +3835,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4040
+        "y": 4290
       }
     },
     "poseidon": {
@@ -3551,7 +3849,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1290
+        "y": 2290
       }
     },
     "t_war": {
@@ -3566,6 +3864,11 @@
           "id": "urdav_tw_back",
           "text": "Glory.",
           "next": "topics"
+        },
+        {
+          "id": "urdav_tw_more",
+          "text": "Other topics...",
+          "next": "topics4"
         }
       ],
       "editor": {
@@ -3584,7 +3887,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4290
+        "y": 4790
       }
     },
     "urdav_inspire_tdone": {
@@ -4489,6 +4792,1797 @@
       "editor": {
         "x": 40,
         "y": 3290
+      }
+    },
+    "off_bobchron": {
+      "text": "Boyfriend Quest II is secretly about Bob. Bob and Phineas. Dark chapters: Blanket of Darkness, Lifedrain. Bring 3 Dark Scrolls of Inspiration before the midnight wipe.",
+      "options": [
+        {
+          "id": "urdav_of_bobchron_yes",
+          "text": "I'll find them.",
+          "next": "acc_bobchron",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_bobchron_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_bobchron_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_bobchron_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "acc_bobchron": {
+      "text": "Nobody asked for a Bob sequel. That's what makes it art.",
+      "options": [
+        {
+          "id": "urdav_ac_bobchron_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "off_chains": {
+      "text": "Chapter two of the Bob Chronicles: 'Chained to a Gnome.' Bob has Honor Chains on his boss card. I need 3 Chains as props. Purely literary chains.",
+      "options": [
+        {
+          "id": "urdav_of_chains_yes",
+          "text": "I'll bring chains.",
+          "next": "acc_chains",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_chains_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_chains_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_chains_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1040
+      }
+    },
+    "acc_chains": {
+      "text": "Don't tell Phineas what they're for. He'll assume the worst. He'll be right.",
+      "options": [
+        {
+          "id": "urdav_ac_chains_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 540
+      }
+    },
+    "off_icecream": {
+      "text": "My college pal Elmar. Chilly Wizzy. He drives an ice cream truck. He's not on this beach, so I'm holding a Chilly Willy night in his honour. 3 Ice Cream Sammies, please.",
+      "options": [
+        {
+          "id": "urdav_of_icecream_yes",
+          "text": "I'll get sammies.",
+          "next": "acc_icecream",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_icecream_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_icecream_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_icecream_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "acc_icecream": {
+      "text": "Nobody wins at Chilly Willy. That's the point. Nobody. Wins.",
+      "options": [
+        {
+          "id": "urdav_ac_icecream_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "off_niece": {
+      "text": "A kobold once posed as my niece to escape town. He turned into a Clockodile. Now the wiki says I have a niece. She ticks. Bring 3 Gears and 5 Screws for her cake topper.",
+      "options": [
+        {
+          "id": "urdav_of_niece_yes",
+          "text": "I'll find parts.",
+          "next": "acc_niece",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_niece_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_niece_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_niece_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "acc_niece": {
+      "text": "She's turning... how old is a Clockodile? Put eleven candles on. Tick tock.",
+      "options": [
+        {
+          "id": "urdav_ac_niece_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "off_puppy": {
+      "text": "My Fireball once hit a pot puppy named Annihilus. Turned it into a Hellhound. Trandon sells pot puppies here. I owe them all an apology. 3 Hush Puppies, as treats.",
+      "options": [
+        {
+          "id": "urdav_of_puppy_yes",
+          "text": "I'll get treats.",
+          "next": "acc_puppy",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_puppy_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_puppy_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_puppy_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "acc_puppy": {
+      "text": "Hellhounds like them crispy. Don't ask me how I know.",
+      "options": [
+        {
+          "id": "urdav_ac_puppy_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "off_kobold": {
+      "text": "The puppies forgave me! Now the kobold kids. I once steered Gwyneth away from Unter and Gunter. Trusty plays with them. Bring 5 Kobold Rocks, kobolds love rocks.",
+      "options": [
+        {
+          "id": "urdav_of_kobold_yes",
+          "text": "I'll bring rocks.",
+          "next": "acc_kobold",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_kobold_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_kobold_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_kobold_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 790
+      }
+    },
+    "acc_kobold": {
+      "text": "Normal rocks. Not Believer Stones. Those turn into swords and that's a whole thing.",
+      "options": [
+        {
+          "id": "urdav_ac_kobold_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 290
+      }
+    },
+    "off_bow": {
+      "text": "My Dragonskin Bow is dragon silver from Golestandt's scales. Sea salt makes it dull. Bring 3 Dragon Dust to polish it. Like with like.",
+      "options": [
+        {
+          "id": "urdav_of_bow_yes",
+          "text": "I'll find dust.",
+          "next": "acc_bow",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_bow_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_bow_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_bow_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 540
+      }
+    },
+    "acc_bow": {
+      "text": "Rub it in small circles. Like a dragon would. Probably.",
+      "options": [
+        {
+          "id": "urdav_ac_bow_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "off_blood": {
+      "text": "Boyfriend Quest II has a card. Its heroes conjure a Blood Drinker. For the stage reading I want something red and safe. 2 Blood Velvet Parfaits. Spoon, not sword.",
+      "options": [
+        {
+          "id": "urdav_of_blood_yes",
+          "text": "I'll get parfaits.",
+          "next": "acc_blood",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_blood_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_blood_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_blood_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 790
+      }
+    },
+    "acc_blood": {
+      "text": "If anyone asks, it's dessert. It IS dessert. Mostly.",
+      "options": [
+        {
+          "id": "urdav_ac_blood_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 290
+      }
+    },
+    "off_goblin": {
+      "text": "Long ago the elves wouldn't trade with two goblin merchants, and I... killed one. Greeky's brother. I'm writing it as an apology chapter. Bring 3 Smoke Bombs for the entrance.",
+      "options": [
+        {
+          "id": "urdav_of_goblin_yes",
+          "text": "I'll get bombs.",
+          "next": "acc_goblin",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_goblin_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_goblin_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_goblin_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 540
+      }
+    },
+    "acc_goblin": {
+      "text": "The goblin vanishes in smoke and forgives me. Fiction is wonderful.",
+      "options": [
+        {
+          "id": "urdav_ac_goblin_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "jobs_more": {
+      "text": "More work? The sequel eats research. Here's what's left on my list.",
+      "options": [
+        {
+          "id": "urdav_jm_bobchron",
+          "text": "The sequel.",
+          "next": "off_bobchron",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_bobchron_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jm_icecream",
+          "text": "Ice cream.",
+          "next": "off_icecream",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_icecream_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jm_more",
+          "text": "More...",
+          "next": "jobs_more2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "jobs_more2": {
+      "text": "Flip. These are messier jobs. Writers are messy people.",
+      "options": [
+        {
+          "id": "urdav_jm_niece",
+          "text": "Your niece.",
+          "next": "off_niece",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_niece_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jm_puppy",
+          "text": "A puppy.",
+          "next": "off_puppy",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_puppy_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jm2_more",
+          "text": "More...",
+          "next": "jobs_more3"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "jobs_more3": {
+      "text": "Nearly the end of my list. Then it's just doodles of Gwyneth's sword.",
+      "options": [
+        {
+          "id": "urdav_jm_bow",
+          "text": "Your bow.",
+          "next": "off_bow",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_bow_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jm_blood",
+          "text": "A prop sword.",
+          "next": "off_blood",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_blood_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jm3_more",
+          "text": "More...",
+          "next": "jobs_more4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "jobs_more4": {
+      "text": "Last page. Some of these only make sense once earlier chapters are done.",
+      "options": [
+        {
+          "id": "urdav_jm_goblin",
+          "text": "Goblin chapter.",
+          "next": "off_goblin",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_goblin_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jm_kobold",
+          "text": "Kobold kids.",
+          "next": "off_kobold",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_puppy_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urdav_q_kobold_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jm_chains",
+          "text": "Chained to a Gnome.",
+          "next": "off_chains",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_bobchron_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urdav_q_chains_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1040
+      }
+    },
+    "topics4": {
+      "text": "More? You're a proper reader, {name}. Readers ask. Critics just say 'stupid.'",
+      "options": [
+        {
+          "id": "urdav_tp4_bob",
+          "text": "The Bob Chronicles.",
+          "next": "t_bobchron"
+        },
+        {
+          "id": "urdav_tp4_coob",
+          "text": "Coober.",
+          "next": "t_coober"
+        },
+        {
+          "id": "urdav_tp4_more",
+          "text": "More...",
+          "next": "topics5"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4540
+      }
+    },
+    "topics5": {
+      "text": "Still here? Good. My quill is warm.",
+      "options": [
+        {
+          "id": "urdav_tp5_fam",
+          "text": "Elven Families.",
+          "next": "t_families"
+        },
+        {
+          "id": "urdav_tp5_porc",
+          "text": "Your disguise.",
+          "next": "t_porc"
+        },
+        {
+          "id": "urdav_tp5_more",
+          "text": "More...",
+          "next": "topics6"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3040
+      }
+    },
+    "topics6": {
+      "text": "Last page of questions. After this I start asking YOU things.",
+      "options": [
+        {
+          "id": "urdav_tp6_keys",
+          "text": "The Sun Keys.",
+          "next": "t_keys"
+        },
+        {
+          "id": "urdav_tp6_boss",
+          "text": "Are you tough?",
+          "next": "t_boss"
+        },
+        {
+          "id": "urdav_tp6_jobs",
+          "text": "Any work?",
+          "next": "jobs_more"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 3290
+      }
+    },
+    "t_bobchron": {
+      "text": "Boyfriend Quest II: The Bob Chronicles. It's a legendary card now! Read it aloud and you skip the Game Master's turn. Mostly it's Bob. And Phineas.",
+      "options": [
+        {
+          "id": "urdav_tbc_why",
+          "text": "Why Bob?",
+          "next": "bob_why"
+        },
+        {
+          "id": "urdav_tbc_help",
+          "text": "Need help?",
+          "next": "off_bobchron",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_bobchron_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_tbc_more",
+          "text": "Is that all?",
+          "next": "twist",
+          "if": [
+            {
+              "type": "rep",
+              "min": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
+      }
+    },
+    "bob_why": {
+      "text": "I once used a love staff to make Phineas kiss Bob. Readers want to know what happened next. So do I. So does Phineas, but he'd never say.",
+      "options": [
+        {
+          "id": "urdav_bw_phin",
+          "text": "Does Phineas know?",
+          "next": "bob_phin"
+        },
+        {
+          "id": "urdav_bw_back",
+          "text": "Oh, Dave.",
+          "next": "topics4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2040
+      }
+    },
+    "bob_phin": {
+      "text": "He found chapter one in the sand. He said 'I hate Dave.' Then he asked when chapter two comes out. That's a fan, {name}.",
+      "options": [
+        {
+          "id": "urdav_bp_back",
+          "text": "A secret fan.",
+          "next": "topics4"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1290
+      }
+    },
+    "twist": {
+      "text": "...Alright. Between us. Rufio once tried to cause a paradox. If Gwyneth had died, the whole Sunswords quest would have become my fan fiction.",
+      "options": [
+        {
+          "id": "urdav_tw2_and",
+          "text": "Would it?",
+          "next": "twist2",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urdav_tw2_back",
+          "text": "That's terrifying.",
+          "next": "topics4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2290
+      }
+    },
+    "twist2": {
+      "text": "Maybe it is. Maybe this beach is chapter forty. Pink sky? Everyone saved? Sounds like something I'd write. Glory to the Grand Paladin. Just in case.",
+      "options": [
+        {
+          "id": "urdav_tw3_back",
+          "text": "Write me rich.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1540
+      }
+    },
+    "t_coober": {
+      "text": "Coober is MY character. Gwyneth nearly named her baby Coober and then said no, 'he's a character from one of Dave's novels.' Canon!",
+      "options": [
+        {
+          "id": "urdav_tco_ask",
+          "text": "Does Coober agree?",
+          "next": "coober_ask"
+        },
+        {
+          "id": "urdav_tco_back",
+          "text": "Impressive.",
+          "next": "topics4"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2790
+      }
+    },
+    "coober_ask": {
+      "text": "He says he's a trivia gnome and not fictional. Then he asked me a riddle about it. The answer was 'Dave is wrong.' Rude riddle.",
+      "options": [
+        {
+          "id": "urdav_coa_back",
+          "text": "Classic Coober.",
+          "next": "topics4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2540
+      }
+    },
+    "t_families": {
+      "text": "Davidson is one of the old Elven Families. Daniels, Davidson, Drocha, Granger. We're the writers. The Grangers are the ones with tennis.",
+      "options": [
+        {
+          "id": "urdav_tfm_cec",
+          "text": "Granger? Cecilia?",
+          "next": "fam_cec"
+        },
+        {
+          "id": "urdav_tfm_back",
+          "text": "Very noble.",
+          "next": "topics5"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2790
+      }
+    },
+    "fam_cec": {
+      "text": "Cecilia Briggs hides from Nathaniel Granger behind my parasol. So technically I'm sheltering a family feud. I'm noting it down. Good stuff.",
+      "options": [
+        {
+          "id": "urdav_fc_back",
+          "text": "Juicy.",
+          "next": "topics5"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1790
+      }
+    },
+    "t_porc": {
+      "text": "I once went undercover as a Porc. The disguise was so good it smelled. Theta Squad called that a compliment. I still have it in my chest.",
+      "options": [
+        {
+          "id": "urdav_tpo_wear",
+          "text": "Wear it for me.",
+          "next": "porc_wear"
+        },
+        {
+          "id": "urdav_tpo_back",
+          "text": "Keep it there.",
+          "next": "topics5"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 3040
+      }
+    },
+    "porc_wear": {
+      "text": "Absolutely not. The last time I opened that chest, three gulls fainted. Monica said the smell counts as a weapon for the war.",
+      "options": [
+        {
+          "id": "urdav_pw2_back",
+          "text": "Fair.",
+          "next": "topics5"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2040
+      }
+    },
+    "t_keys": {
+      "text": "The Sun Keys. Eight orange keys that lock a demon away. Virgo's children hold them. Gwyneth, Galen and Fox are all on this beach.",
+      "options": [
+        {
+          "id": "urdav_tk_fox",
+          "text": "Asked Fox about it?",
+          "next": "keys_fox"
+        },
+        {
+          "id": "urdav_tk_back",
+          "text": "Keep them safe.",
+          "next": "topics6"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2290
+      }
+    },
+    "keys_fox": {
+      "text": "Fox has six kids and one key. I asked once. She handed me a baby and walked off. I fed it. It was a good baby. I never asked again.",
+      "options": [
+        {
+          "id": "urdav_kf_back",
+          "text": "Smart move.",
+          "next": "topics6"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1290
+      }
+    },
+    "t_boss": {
+      "text": "Tough? {name}, I'm a boss card. Two actions a round, and every critical gives me three Chaos Actions. Dragonskin Bow, Bladeturn. Fear me. Gently.",
+      "options": [
+        {
+          "id": "urdav_tbo_crit",
+          "text": "Show me a crit.",
+          "next": "boss_crit"
+        },
+        {
+          "id": "urdav_tbo_gw",
+          "text": "Gwyneth's secret?",
+          "next": "gwyn12",
+          "if": [
+            {
+              "type": "rep",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "id": "urdav_tbo_back",
+          "text": "Terrifying.",
+          "next": "topics6"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2540
+      }
+    },
+    "boss_crit": {
+      "text": "Rolls... a two. That's the other thing about being a boss card. Most of the time you're just an elf on a beach.",
+      "options": [
+        {
+          "id": "urdav_bc_back",
+          "text": "Still scary.",
+          "next": "topics6"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1540
+      }
+    },
+    "gwyn12": {
+      "text": "Fine. Gwyneth asked me for chapter twelve. In secret. She calls my books 'quite weird.' Quite weird is a five star rating from her. Here, take a bright idea.",
+      "options": [
+        {
+          "id": "urdav_g12_take",
+          "text": "I'll keep quiet.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urdav_g12_back",
+          "text": "Your secret's safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1790
+      }
+    },
+    "bow_secret": {
+      "text": "Polished like new. Look closely at the silver. You can see Golestandt's scale pattern. And a tiny 'D.D.' Monica engraved it. Don't tell the dragon.",
+      "options": [
+        {
+          "id": "urdav_bs2_take",
+          "text": "Very fancy.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "op_bob": {
+      "text": "I wrote a sequel nobody asked for. Boyfriend Quest II: The Bob Chronicles. Phineas hates it. He's on page eighty.",
+      "options": [
+        {
+          "id": "urdav_opbb_what",
+          "text": "Tell me more.",
+          "next": "t_bobchron"
+        },
+        {
+          "id": "urdav_opbb_help",
+          "text": "Need help?",
+          "next": "off_bobchron",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_bobchron_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_opbb_back",
+          "text": "Poor Bob.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 16320,
+        "y": 40
+      }
+    },
+    "op_puppy": {
+      "text": "One of Trandon's pot puppies growled at me. It knows. They all know about Annihilus. One Fireball, {name}. One.",
+      "options": [
+        {
+          "id": "urdav_opp2_what",
+          "text": "Annihilus?",
+          "next": "off_puppy",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_puppy_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_opp2_back",
+          "text": "Bad Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 16690,
+        "y": 40
+      }
+    },
+    "op_elmar": {
+      "text": "I got a nine, you got a four, do I win? ...Sorry. Practising Chilly Willy. Nobody ever wins. Elmar taught me that.",
+      "options": [
+        {
+          "id": "urdav_ope_who",
+          "text": "Who's Elmar?",
+          "next": "off_icecream",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_icecream_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_ope_back",
+          "text": "I think we all lose.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 17060,
+        "y": 40
+      }
+    },
+    "op_greeky": {
+      "text": "A goblin walked past and I hid behind my book. Old guilt. The elves wouldn't trade, and things got... stabby.",
+      "options": [
+        {
+          "id": "urdav_opg2_tell",
+          "text": "What happened?",
+          "next": "off_goblin",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_goblin_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_opg2_back",
+          "text": "Let it go, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 17430,
+        "y": 40
+      }
+    },
+    "op_coober": {
+      "text": "Coober gave me trivia today. 'Which famous author is wrong about everything?' He looked at me the whole time.",
+      "options": [
+        {
+          "id": "urdav_opco_why",
+          "text": "Why you?",
+          "next": "t_coober"
+        },
+        {
+          "id": "urdav_opco_back",
+          "text": "Ouch.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 17800,
+        "y": 40
+      }
+    },
+    "op_niece": {
+      "text": "Tick. Tock. Do you hear that? My niece is near. She's a Clockodile. Long story. Short kobold.",
+      "options": [
+        {
+          "id": "urdav_opn2_what",
+          "text": "Your niece?",
+          "next": "off_niece",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_niece_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_opn2_secret",
+          "text": "Real niece?",
+          "next": "niece_secret",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 25
+            }
+          ]
+        },
+        {
+          "id": "urdav_opn2_back",
+          "text": "Very odd.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 18170,
+        "y": 40
+      }
+    },
+    "niece_secret": {
+      "text": "No. It was Squinks, a kobold in a little elf dress. He charmed me. I hid him in jail like a good uncle. Then he ticked. Don't tell the Forums.",
+      "options": [
+        {
+          "id": "urdav_nse_back",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 18540,
+        "y": 40
+      }
+    },
+    "urdav_bobchron_tdone": {
+      "text": "Chapter one: Bob broods. Phineas broods harder. The Forums are FURIOUS. Perfect. Notes for you, {name}.",
+      "options": [
+        {
+          "id": "urdav_q_bobchron_tdone_paid",
+          "text": "Gloomy work.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-dark",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-dark",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_bobchron_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urdav_bobchron_tin": {
+      "text": "Dark scrolls! Three of them. I can feel the Lifedrain chapter coming on. Bob is going to suffer beautifully.",
+      "options": [
+        {
+          "id": "urdav_q_bobchron_tin_give",
+          "text": "Three dark ideas.",
+          "next": "urdav_bobchron_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-dark",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_bobchron_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "urdav_chains_tdone": {
+      "text": "'Chained to a Gnome' is finished. Phineas read it twice and denied it twice. A pearl and a writ, {name}.",
+      "options": [
+        {
+          "id": "urdav_q_chains_tdone_paid",
+          "text": "Poor Bob.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-chain",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-chain",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_chains_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urdav_chains_tin": {
+      "text": "Chains! Three lengths of literary bondage. For the gnome. For the PLOT.",
+      "options": [
+        {
+          "id": "urdav_q_chains_tin_give",
+          "text": "Three chains.",
+          "next": "urdav_chains_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-chain",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_chains_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "urdav_icecream_tdone": {
+      "text": "Chilly Willy night is on! I got a nine, you got a four. We all lose. Sprinkles for you, {name}.",
+      "options": [
+        {
+          "id": "urdav_q_icecream_tdone_paid",
+          "text": "Nobody wins.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icecreamsammy",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-icecreamsammy",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-sprinkles",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_icecream_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urdav_icecream_tin": {
+      "text": "Ice Cream Sammies! Elmar would be proud. Cold, sweet, and nobody wins. Hand them over.",
+      "options": [
+        {
+          "id": "urdav_q_icecream_tin_give",
+          "text": "Three sammies.",
+          "next": "urdav_icecream_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icecreamsammy",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_icecream_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "urdav_niece_tdone": {
+      "text": "A ticking cake for a ticking niece. Family is family, even when it's a kobold in disguise. Macaroons!",
+      "options": [
+        {
+          "id": "urdav_q_niece_tdone_paid",
+          "text": "Happy birthday.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-gear",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-screw",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-gear",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-screw",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-silvermacaroon",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_niece_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "urdav_niece_tin": {
+      "text": "Gears and screws! The cake topper will tick just like her. Tick, tock, give.",
+      "options": [
+        {
+          "id": "urdav_q_niece_tin_give",
+          "text": "Clockwork parts.",
+          "next": "urdav_niece_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-gear",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-screw",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_niece_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "urdav_puppy_tdone": {
+      "text": "They forgave me. One licked my hand. Only slightly on fire. Have some pearls, {name}.",
+      "options": [
+        {
+          "id": "urdav_q_puppy_tdone_paid",
+          "text": "Good pups.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hushpuppies",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-hushpuppies",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_puppy_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "urdav_puppy_tin": {
+      "text": "Hush Puppies! The pot puppies can smell them from here. So can I. Quickly, before I eat them.",
+      "options": [
+        {
+          "id": "urdav_q_puppy_tin_give",
+          "text": "Three treats.",
+          "next": "urdav_puppy_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hushpuppies",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_puppy_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    },
+    "urdav_kobold_tdone": {
+      "text": "Trusty built a rock tower and named it 'Dave.' Then knocked it over. Progress! A writ and a skipstone.",
+      "options": [
+        {
+          "id": "urdav_q_kobold_tdone_paid",
+          "text": "Cute kobolds.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-koboldrock",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_kobold_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "urdav_kobold_tin": {
+      "text": "Kobold Rocks! Five of them. Trusty's going to lose his little mind. Hand them here.",
+      "options": [
+        {
+          "id": "urdav_q_kobold_tin_give",
+          "text": "Five rocks.",
+          "next": "urdav_kobold_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_kobold_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
+    },
+    "urdav_bow_tdone": {
+      "text": "Shining like Golestandt on a good day. If a dragon asks, we never met. Pearls, {name}.",
+      "options": [
+        {
+          "id": "urdav_q_bow_tdone_paid",
+          "text": "Shiny bow.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dragondust",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dragondust",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_bow_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "urdav_bow_tin": {
+      "text": "Dragon Dust! Three pinches. My bow's practically humming. Small circles, remember?",
+      "options": [
+        {
+          "id": "urdav_q_bow_tin_give",
+          "text": "Three dusts.",
+          "next": "urdav_bow_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dragondust",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_bow_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5040
+      }
+    },
+    "urdav_blood_tdone": {
+      "text": "The stage reading was a hit. Only one parfait got eaten mid-scene. By me. Two writs, {name}.",
+      "options": [
+        {
+          "id": "urdav_q_blood_tdone_paid",
+          "text": "Encore!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bloodparfait",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bloodparfait",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_blood_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
+    },
+    "urdav_blood_tin": {
+      "text": "Blood Velvet Parfaits! Red, wobbly and legally a dessert. The Blood Drinker scene is saved.",
+      "options": [
+        {
+          "id": "urdav_q_blood_tin_give",
+          "text": "Two parfaits.",
+          "next": "urdav_blood_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bloodparfait",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_blood_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5290
+      }
+    },
+    "urdav_goblin_tdone": {
+      "text": "Chapter written. In it, Greeky's brother forgives me and opens a shop. I feel lighter. Cherryrock for you.",
+      "options": [
+        {
+          "id": "urdav_q_goblin_tdone_paid",
+          "text": "Well written.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-smokebomb",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-smokebomb",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-cherryrock",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_goblin_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5540
+      }
+    },
+    "urdav_goblin_tin": {
+      "text": "Smoke bombs! The goblin makes his entrance. Puff! Forgiveness! Give them here.",
+      "options": [
+        {
+          "id": "urdav_q_goblin_tin_give",
+          "text": "Three smoke bombs.",
+          "next": "urdav_goblin_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-smokebomb",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_goblin_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5540
       }
     }
   }

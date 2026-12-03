@@ -302,6 +302,206 @@
       ]
     },
     {
+      "node": "urphi_overflow_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_overflow_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_overflow_done"
+        },
+        {
+          "type": "has",
+          "item": "money-silver",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "node": "urphi_dance_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_dance_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_dance_done"
+        },
+        {
+          "type": "has",
+          "item": "item-cake",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-strawberrycupcake",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urphi_plans_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_plans_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_plans_done"
+        },
+        {
+          "type": "has",
+          "item": "item-coconut",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-orangesoda",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urphi_fees_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_fees_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_fees_done"
+        },
+        {
+          "type": "has",
+          "item": "item-goldbar",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urphi_bridge_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_bridge_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_bridge_done"
+        },
+        {
+          "type": "has",
+          "item": "item-salmonsushi",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urphi_ducks_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_ducks_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_ducks_done"
+        },
+        {
+          "type": "has",
+          "item": "item-egg",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urphi_pie_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_pie_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_pie_done"
+        },
+        {
+          "type": "has",
+          "item": "item-applepie",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urphi_sprites_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_sprites_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_sprites_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honeycomb",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urphi_puppies_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_puppies_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_puppies_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-flower_pot",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-guano",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urphi_lake_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_lake_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_lake_done"
+        },
+        {
+          "type": "has",
+          "item": "item-tacklebox",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-worms",
+          "amount": 5
+        }
+      ]
+    },
+    {
       "node": "swap_after",
       "if": [
         {
@@ -320,6 +520,32 @@
         {
           "type": "flag",
           "flag": "urphi_q_honey_done"
+        },
+        {
+          "type": "chance",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "node": "dance_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_dance_done"
+        },
+        {
+          "type": "chance",
+          "percent": 15
+        }
+      ]
+    },
+    {
+      "node": "fees_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_fees_done"
         },
         {
           "type": "chance",
@@ -348,7 +574,11 @@
         "op_beard",
         "op_war",
         "op_cookies",
-        "op_shells"
+        "op_shells",
+        "op_overflow",
+        "op_plans",
+        "op_kindred",
+        "op_lake"
       ]
     }
   ],
@@ -457,11 +687,13 @@
         "Shh! I'm hiding from Templeton. He has the spoon. If he asks, I'm a sandcastle. What do you want, {name}?",
         "Master Cabalist Phinease, at your service! The Grand Paladin's service first. Then yours. What is it?",
         "Oh, it's {name}. The sun is too bright here. I can only see your bones if I squint. Good bones. What's up?",
-        "Ninety-nine cards and you're not one of them, {name}. Yet. Hehe. What do you want?"
+        "Ninety-nine cards and you're not one of them, {name}. Yet. Hehe. What do you want?",
+        "Yeah! Oh, it's {name}. I thought a quest got done. Did a quest get done? No? What do you want, then?",
+        "{name}! I drew you on my Kindred card. You're not related to me. The card was wrong. Cards that exist are always wrong. What's up?"
       ],
       "editor": {
         "x": 40,
-        "y": 4790
+        "y": 7790
       }
     },
     "op_cards": {
@@ -490,7 +722,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 4480,
         "y": 40
       }
     },
@@ -520,7 +752,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 4850,
         "y": 40
       }
     },
@@ -550,7 +782,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 5220,
         "y": 40
       }
     },
@@ -594,7 +826,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 5590,
         "y": 40
       }
     },
@@ -613,7 +845,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 5960,
         "y": 40
       }
     },
@@ -643,7 +875,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 6330,
         "y": 40
       }
     },
@@ -673,7 +905,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 6700,
         "y": 40
       }
     },
@@ -692,7 +924,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 7070,
         "y": 40
       }
     },
@@ -712,7 +944,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4540
+        "y": 7540
       }
     },
     "op_cookies": {
@@ -741,7 +973,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 7440,
         "y": 40
       }
     },
@@ -766,7 +998,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 7810,
         "y": 40
       }
     },
@@ -791,7 +1023,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 5040
+        "y": 7540
       }
     },
     "binder_rare": {
@@ -893,7 +1125,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4790
+        "y": 7290
       }
     },
     "jobs2": {
@@ -1001,7 +1233,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4790
+        "y": 5040
       }
     },
     "jobs5": {
@@ -1041,7 +1273,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4290
+        "y": 5040
       }
     },
     "jobs6": {
@@ -1091,7 +1323,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 4290
+        "y": 6040
       }
     },
     "q_cards": {
@@ -1132,6 +1364,11 @@
           "id": "urphi_qcards_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qcards_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
@@ -1203,6 +1440,11 @@
           "id": "urphi_qcookies_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qcookies_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
@@ -1274,11 +1516,16 @@
           "id": "urphi_qbones_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qbones_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 3290
+        "y": 3540
       }
     },
     "q_bones_why": {
@@ -1304,7 +1551,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3540
+        "y": 3790
       }
     },
     "q_eyes": {
@@ -1345,11 +1592,16 @@
           "id": "urphi_qeyes_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qeyes_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 3790
+        "y": 4040
       }
     },
     "q_eyes_why": {
@@ -1375,7 +1627,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4040
+        "y": 4290
       }
     },
     "q_blanket": {
@@ -1406,7 +1658,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4290
+        "y": 4540
       }
     },
     "q_blanket_ok": {
@@ -1416,11 +1668,16 @@
           "id": "urphi_qblanket_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qblanket_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 2790
+        "y": 3540
       }
     },
     "q_blanket_why": {
@@ -1446,7 +1703,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3040
+        "y": 3790
       }
     },
     "q_beard": {
@@ -1477,7 +1734,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4540
+        "y": 4790
       }
     },
     "q_beard_ok": {
@@ -1487,11 +1744,16 @@
           "id": "urphi_qbeard_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qbeard_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
         "x": 1890,
-        "y": 3290
+        "y": 4040
       }
     },
     "q_beard_why": {
@@ -1517,7 +1779,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3540
+        "y": 4290
       }
     },
     "q_bob": {
@@ -1548,7 +1810,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3790
+        "y": 4540
       }
     },
     "q_bob_ok": {
@@ -1558,11 +1820,16 @@
           "id": "urphi_qbob_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qbob_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
         "x": 2260,
-        "y": 3040
+        "y": 4790
       }
     },
     "q_bob_why": {
@@ -1588,7 +1855,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 3290
+        "y": 5040
       }
     },
     "q_cats": {
@@ -1619,7 +1886,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4040
+        "y": 4790
       }
     },
     "q_cats_ok": {
@@ -1629,11 +1896,16 @@
           "id": "urphi_qcats_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qcats_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
         "x": 2260,
-        "y": 3540
+        "y": 5290
       }
     },
     "q_cats_why": {
@@ -1659,7 +1931,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 3790
+        "y": 5540
       }
     },
     "q_swap": {
@@ -1705,6 +1977,11 @@
           "id": "urphi_qswap_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qswap_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
@@ -1786,6 +2063,11 @@
           "id": "urphi_qhoney_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qhoney_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
@@ -1857,7 +2139,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 1040
+        "y": 3040
       }
     },
     "q_soul_ok": {
@@ -1867,11 +2149,16 @@
           "id": "urphi_qsoul_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qsoul_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
         "x": 3000,
-        "y": 540
+        "y": 3040
       }
     },
     "q_soul_why": {
@@ -1902,7 +2189,7 @@
       ],
       "editor": {
         "x": 3000,
-        "y": 790
+        "y": 3290
       }
     },
     "q_bonemail": {
@@ -1933,7 +2220,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 4040
+        "y": 5790
       }
     },
     "q_bonemail_ok": {
@@ -1943,11 +2230,16 @@
           "id": "urphi_qbonemail_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qbonemail_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
         "x": 2630,
-        "y": 290
+        "y": 2290
       }
     },
     "q_bonemail_why": {
@@ -1973,7 +2265,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 540
+        "y": 2540
       }
     },
     "q_shells": {
@@ -2004,7 +2296,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 790
+        "y": 2790
       }
     },
     "q_shells_ok": {
@@ -2014,11 +2306,16 @@
           "id": "urphi_qshells_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qshells_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
         "x": 3000,
-        "y": 40
+        "y": 2540
       }
     },
     "q_shells_why": {
@@ -2044,7 +2341,7 @@
       ],
       "editor": {
         "x": 3000,
-        "y": 290
+        "y": 2790
       }
     },
     "q_moondust": {
@@ -2090,6 +2387,11 @@
           "id": "urphi_qmoondust_okb",
           "text": "Back to the beach.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_qmoondust_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
         }
       ],
       "editor": {
@@ -2153,7 +2455,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4540
+        "y": 7040
       }
     },
     "topics2": {
@@ -2467,7 +2769,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 8180,
         "y": 40
       }
     },
@@ -2759,6 +3061,11 @@
           "id": "urphi_bp2_back",
           "text": "Your mind slave?",
           "next": "past"
+        },
+        {
+          "id": "urphi_bp2_more",
+          "text": "Got more stories?",
+          "next": "topics4"
         }
       ],
       "editor": {
@@ -2792,11 +3099,16 @@
           "id": "urphi_co2_back",
           "text": "Very suspicious.",
           "next": "past"
+        },
+        {
+          "id": "urphi_co2_more",
+          "text": "Got more stories?",
+          "next": "topics4"
         }
       ],
       "editor": {
         "x": 2630,
-        "y": 40
+        "y": 290
       }
     },
     "darkvision": {
@@ -2853,7 +3165,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 8550,
         "y": 40
       }
     },
@@ -2873,7 +3185,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4290
+        "y": 6790
       }
     },
     "chat2": {
@@ -2911,7 +3223,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 8920,
         "y": 40
       }
     },
@@ -2960,6 +3272,11 @@
           "id": "urphi_go3_back",
           "text": "Good gossip.",
           "next": "greet"
+        },
+        {
+          "id": "urphi_go3_more",
+          "text": "Got more stories?",
+          "next": "topics4"
         }
       ],
       "editor": {
@@ -3083,7 +3400,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4040
+        "y": 6540
       }
     },
     "honey_after": {
@@ -3097,7 +3414,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4290
+        "y": 6790
       }
     },
     "urphi_cards_tdone": {
@@ -4096,6 +4413,2205 @@
         "x": 40,
         "y": 3790
       }
+    },
+    "q_overflow": {
+      "text": "Back home I had a job. When there was money in the overflow, I walked in place by the counter. No money, I stand still. Look. I'm standing still. Eight silver coins?",
+      "options": [
+        {
+          "id": "urphi_qoverflow_take",
+          "text": "Eight silver.",
+          "next": "q_overflow_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_overflow_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qoverflow_why",
+          "text": "What's the overflow?",
+          "next": "q_overflow_why"
+        },
+        {
+          "id": "urphi_qoverflow_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "q_overflow_why": {
+      "text": "The overflow pays for Card Quests. Quests unlock cards. Cards go in the binder. Empty overflow means no walking. It's very sad. Look how still I am.",
+      "options": [
+        {
+          "id": "urphi_qoverflow_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_overflow_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_overflow_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qoverflow_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3290
+      }
+    },
+    "q_overflow_ok": {
+      "text": "Eight! Then I can walk in place again. On the spot. Really fast. It's my best move.",
+      "options": [
+        {
+          "id": "urphi_qoverflow_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_qoverflow_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3040
+      }
+    },
+    "q_dance": {
+      "text": "Every quest done, I yell Yeah! But the FINAL quest? I dance. It needs a party. One cake and three strawberry cupcakes. Then the last card unlocks.",
+      "options": [
+        {
+          "id": "urphi_qdance_take",
+          "text": "Party supplies.",
+          "next": "q_dance_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_dance_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qdance_why",
+          "text": "You dance?",
+          "next": "q_dance_why"
+        },
+        {
+          "id": "urphi_qdance_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "q_dance_why": {
+      "text": "Only for the final quest. Arms like this. Legs like that. Templeton calls it a medical event. The chat loved it. Monica will too. Glory to her.",
+      "options": [
+        {
+          "id": "urphi_qdance_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_dance_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_dance_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qdance_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3790
+      }
+    },
+    "q_dance_ok": {
+      "text": "Cake and cupcakes! Don't tell Templeton. He'll say sugar makes me see bones. I already see bones.",
+      "options": [
+        {
+          "id": "urphi_qdance_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_qdance_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3540
+      }
+    },
+    "q_plans": {
+      "text": "For the war I need plans. Plan A, attack. Plan B, bones. Plan C, cookies. Plan D... is nuts. Four coconuts. And an orange soda for Plan E.",
+      "options": [
+        {
+          "id": "urphi_qplans_take",
+          "text": "Coconuts and soda.",
+          "next": "q_plans_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_plans_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qplans_why",
+          "text": "What's Plan E?",
+          "next": "q_plans_why"
+        },
+        {
+          "id": "urphi_qplans_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 4040
+      }
+    },
+    "q_plans_why": {
+      "text": "Plan E is Energy. Plan F is when we get out of here. Brother says I shouldn't say Plan F's real name in front of the Grand Paladin.",
+      "options": [
+        {
+          "id": "urphi_qplans_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_plans_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_plans_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qplans_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "q_plans_ok": {
+      "text": "Four nuts, one soda. Plan D is going to be so round. The enemy won't know what hit them. Coconuts. Coconuts hit them.",
+      "options": [
+        {
+          "id": "urphi_qplans_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_qplans_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "q_fees": {
+      "text": "Johnny Feo got arrested on the beach. Guns to Moonwell Pass. Uncle Xenthrill can defend him! Barringster and Barringster. Two gold bars for the fee.",
+      "options": [
+        {
+          "id": "urphi_qfees_take",
+          "text": "Two gold bars.",
+          "next": "q_fees_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_fees_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qfees_why",
+          "text": "Who's Xenthrill?",
+          "next": "q_fees_why"
+        },
+        {
+          "id": "urphi_qfees_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 4290
+      }
+    },
+    "q_fees_why": {
+      "text": "My uncle! His law firm defends every criminal in Than'drellfal. He's not a nice person. He's a great lawyer. Those are the same thing, he says.",
+      "options": [
+        {
+          "id": "urphi_qfees_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_fees_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_fees_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qfees_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "q_fees_ok": {
+      "text": "Two bars. Uncle Xenthrill will send a letter. He doesn't leave his room anymore. Long story. Galen knows it.",
+      "options": [
+        {
+          "id": "urphi_qfees_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_qfees_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "q_bridge": {
+      "text": "Once I Fireballed Kallark at a bridge. And stabbed him. Over an ogre's ticket. He throws a disc with Trusty now. Three salmon sushi to say sorry?",
+      "options": [
+        {
+          "id": "urphi_qbridge_take",
+          "text": "Three salmon sushi.",
+          "next": "q_bridge_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_bridge_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qbridge_why",
+          "text": "You stabbed Kallark?",
+          "next": "q_bridge_why"
+        },
+        {
+          "id": "urphi_qbridge_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "q_bridge_why": {
+      "text": "The ogre wanted a Tambok Ticket. Kallark had one. I didn't. So I took charge. Then I made the ogre leader. Leadership is hard, {name}.",
+      "options": [
+        {
+          "id": "urphi_qbridge_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_bridge_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_bridge_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qbridge_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1040
+      }
+    },
+    "q_bridge_ok": {
+      "text": "Three! One for Kallark, one for Trusty, one for the ogre. The ogre isn't here. That one's mine.",
+      "options": [
+        {
+          "id": "urphi_qbridge_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_qbridge_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 790
+      }
+    },
+    "q_ducks": {
+      "text": "I need six eggs. To check them. For worms. Rainbow worms. Scrooges live in ducks, you know. Ducks always say yes. Don't ask how I know.",
+      "options": [
+        {
+          "id": "urphi_qducks_take",
+          "text": "Six eggs.",
+          "next": "q_ducks_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_ducks_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qducks_why",
+          "text": "Scrooges?",
+          "next": "q_ducks_why"
+        },
+        {
+          "id": "urphi_qducks_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "q_ducks_why": {
+      "text": "At a castle called Midaeum the guards were Scrooges. Little rainbow worm people. I chased them a lot. Then a man named Billy took me away.",
+      "options": [
+        {
+          "id": "urphi_qducks_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_ducks_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_ducks_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qducks_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1540
+      }
+    },
+    "q_ducks_ok": {
+      "text": "Six eggs. I'll hold them up to the sun. If one wiggles, we're in trouble. If none wiggle, omelette.",
+      "options": [
+        {
+          "id": "urphi_qducks_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_qducks_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1290
+      }
+    },
+    "q_pie": {
+      "text": "Godfather Virgo's head hurts. I call him Grandpapi. He punched me once. Two apple pies might make his head stop hurting. Or stop him punching.",
+      "options": [
+        {
+          "id": "urphi_qpie_take",
+          "text": "Two apple pies.",
+          "next": "q_pie_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_pie_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qpie_why",
+          "text": "Why does it hurt?",
+          "next": "q_pie_why"
+        },
+        {
+          "id": "urphi_qpie_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 1790
+      }
+    },
+    "q_pie_why": {
+      "text": "Something happened to his skull. A skeleton wore it for a while. Grandpa Bopen. It's complicated. Monica fixed him, mostly. Glory to her.",
+      "options": [
+        {
+          "id": "urphi_qpie_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_pie_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_pie_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qpie_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1540
+      }
+    },
+    "q_pie_ok": {
+      "text": "Two pies. I'll leave them on his towel and run. He looks at me and I can't move. It's a Sunsword thing.",
+      "options": [
+        {
+          "id": "urphi_qpie_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_qpie_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1290
+      }
+    },
+    "q_sprites": {
+      "text": "Templeton has air sprites. Alexander, Anthony, Amy and Xavier. They like him more than me. Four honeycombs, one each. Bribery. Cabalist style.",
+      "options": [
+        {
+          "id": "urphi_qsprites_take",
+          "text": "Four honeycombs.",
+          "next": "q_sprites_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_sprites_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qsprites_why",
+          "text": "Why bribe them?",
+          "next": "q_sprites_why"
+        },
+        {
+          "id": "urphi_qsprites_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2040
+      }
+    },
+    "q_sprites_why": {
+      "text": "If the sprites like me, they'll tell me when Templeton is coming with the spoon. Whoosh! Warning. Then I hide in a sandcastle.",
+      "options": [
+        {
+          "id": "urphi_qsprites_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_sprites_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_sprites_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qsprites_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 2040
+      }
+    },
+    "q_sprites_ok": {
+      "text": "Four! Don't give Amy the biggest one. Xavier gets jealous. Xavier is the worst sprite. I love him.",
+      "options": [
+        {
+          "id": "urphi_qsprites_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_qsprites_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1790
+      }
+    },
+    "q_puppies": {
+      "text": "Grandpa Trandon sells Pot Puppies. They only live a year. I want to grow my own! Three flower pots and five guano. Puppies grow best in poop.",
+      "options": [
+        {
+          "id": "urphi_qpuppies_take",
+          "text": "Pots and guano.",
+          "next": "q_puppies_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_puppies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qpuppies_why",
+          "text": "Is that how it works?",
+          "next": "q_puppies_why"
+        },
+        {
+          "id": "urphi_qpuppies_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 2290
+      }
+    },
+    "q_puppies_why": {
+      "text": "I told McCoy they live a year. He got very sad about his puppy Cooper. Maybe I lied. Maybe not. I don't remember. Insane, you know.",
+      "options": [
+        {
+          "id": "urphi_qpuppies_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_puppies_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_puppies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qpuppies_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 1540
+      }
+    },
+    "q_puppies_ok": {
+      "text": "Three pots, five guano. If a puppy grows, I'll name it Anson Two. Don't tell Trandon. He'll want a cut.",
+      "options": [
+        {
+          "id": "urphi_qpuppies_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_qpuppies_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 1290
+      }
+    },
+    "q_lake": {
+      "text": "I miss home. Danevur, on Emerald Lake. Our little house by the pier is full of fishing stuff. One tacklebox and five worms. I'll fish off the Thalassa pier.",
+      "options": [
+        {
+          "id": "urphi_qlake_take",
+          "text": "Tacklebox and worms.",
+          "next": "q_lake_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_lake_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qlake_why",
+          "text": "What's in the lake?",
+          "next": "q_lake_why"
+        },
+        {
+          "id": "urphi_qlake_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 2540
+      }
+    },
+    "q_lake_why": {
+      "text": "Fish, Templeton, and the Whisper Snake of Emerald Lake. It whispers. Mostly about bones. We get along great.",
+      "options": [
+        {
+          "id": "urphi_qlake_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_lake_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_lake_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qlake_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 2040
+      }
+    },
+    "q_lake_ok": {
+      "text": "Tacklebox and worms! I'll catch a fish and show it its bones. It'll be very surprised.",
+      "options": [
+        {
+          "id": "urphi_qlake_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_qlake_okm",
+          "text": "Any other jobs?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 1790
+      }
+    },
+    "jobs7": {
+      "text": "Other jobs? Ooh, the NEW binder pages. Fresh print. Smell that.",
+      "options": [
+        {
+          "id": "urphi_j7_overflow",
+          "text": "Need any money?",
+          "next": "q_overflow",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_overflow_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j7_dance",
+          "text": "Ready for the finale?",
+          "next": "q_dance",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_dance_taken"
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_overflow_done"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j7_more",
+          "text": "More?",
+          "next": "jobs8"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "jobs8": {
+      "text": "War stuff and family stuff. Barringsters always have family stuff.",
+      "options": [
+        {
+          "id": "urphi_j8_plans",
+          "text": "Need a war plan?",
+          "next": "q_plans",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_plans_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j8_fees",
+          "text": "Family business?",
+          "next": "q_fees",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_fees_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j8_more",
+          "text": "More?",
+          "next": "jobs9"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "jobs9": {
+      "text": "These ones are sorry jobs. I have to say sorry to people. Brother made a list.",
+      "options": [
+        {
+          "id": "urphi_j9_bridge",
+          "text": "Sorry to who?",
+          "next": "q_bridge",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_bridge_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j9_ducks",
+          "text": "Something odd?",
+          "next": "q_ducks",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_ducks_taken"
+            },
+            {
+              "type": "rep",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "id": "urphi_j9_more",
+          "text": "More?",
+          "next": "jobs10"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 4540
+      }
+    },
+    "jobs10": {
+      "text": "Family again. Godfathers and brothers and sprites. Sprites count as family. Templeton says they don't.",
+      "options": [
+        {
+          "id": "urphi_j10_pie",
+          "text": "For Virgo?",
+          "next": "q_pie",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_pie_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j10_sprites",
+          "text": "For the sprites?",
+          "next": "q_sprites",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_sprites_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j10_more",
+          "text": "More?",
+          "next": "jobs11"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2040
+      }
+    },
+    "jobs11": {
+      "text": "The very last page. It's a bit sticky. Don't ask.",
+      "options": [
+        {
+          "id": "urphi_j11_puppies",
+          "text": "Grow something?",
+          "next": "q_puppies",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_puppies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j11_lake",
+          "text": "Something homey?",
+          "next": "q_lake",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_lake_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j11_back",
+          "text": "That's all, then.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 2290
+      }
+    },
+    "topics4": {
+      "text": "Even deeper cuts! The binder's secret pockets.",
+      "options": [
+        {
+          "id": "urphi_tp4_cq",
+          "text": "Your old job?",
+          "next": "cardquest"
+        },
+        {
+          "id": "urphi_tp4_uncle",
+          "text": "Any uncles?",
+          "next": "uncle"
+        },
+        {
+          "id": "urphi_tp4_more",
+          "text": "More?",
+          "next": "topics5"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "topics5": {
+      "text": "Pockets inside the pockets.",
+      "options": [
+        {
+          "id": "urphi_tp5_virgo",
+          "text": "About Grandpapi?",
+          "next": "grandpapi"
+        },
+        {
+          "id": "urphi_tp5_home",
+          "text": "Where's home?",
+          "next": "danevur"
+        },
+        {
+          "id": "urphi_tp5_more",
+          "text": "More?",
+          "next": "topics6"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 540
+      }
+    },
+    "topics6": {
+      "text": "The pocket I sewed shut. Okay. Fine.",
+      "options": [
+        {
+          "id": "urphi_tp6_kin",
+          "text": "Kindred card?",
+          "next": "kindred"
+        },
+        {
+          "id": "urphi_tp6_midas",
+          "text": "Where were you?",
+          "next": "yesking",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "id": "urphi_tp6_back",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1040
+      }
+    },
+    "cardquest": {
+      "text": "Card Quests! Back home the overflow paid for them. Money in, I walk in place by the counter. Money out, I stand still. I'm a professional.",
+      "options": [
+        {
+          "id": "urphi_cq_more",
+          "text": "Then what?",
+          "next": "cardquest2"
+        },
+        {
+          "id": "urphi_cq_back",
+          "text": "Impressive.",
+          "next": "topics4"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "cardquest2": {
+      "text": "Quest done, I shout Yeah! Final quest done, I dance. Every card went in the big binder in the sky. It's the realest job I ever had.",
+      "options": [
+        {
+          "id": "urphi_cq2_job",
+          "text": "Want to do it again?",
+          "next": "q_overflow",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_overflow_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_cq2_yeah",
+          "text": "Yeah!",
+          "next": "topics4"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "uncle": {
+      "text": "Uncle Xenthrill Barringster! Barringster and Barringster, lawyers. He defends every criminal in Than'drellfal. Monocle. Grumpy. Family!",
+      "options": [
+        {
+          "id": "urphi_un_more",
+          "text": "Is he here?",
+          "next": "uncle2",
+          "if": [
+            {
+              "type": "rep",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "id": "urphi_un_job",
+          "text": "Could he help Johnny?",
+          "next": "q_fees",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_fees_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_un_back",
+          "text": "Nice uncle.",
+          "next": "topics4"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "uncle2": {
+      "text": "Secret. A dwarf killed him. Not a real dwarf, a Lotus spy. Galen Sunsword brought him back. Now he won't leave his room. Here, his card.",
+      "options": [
+        {
+          "id": "urphi_un2_take",
+          "text": "His business card?",
+          "next": "uncle_card",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-voteyay",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urphi_un2_back",
+          "text": "Poor uncle.",
+          "next": "topics4"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 290
+      }
+    },
+    "uncle_card": {
+      "text": "Barringster and Barringster. It looks like a jack of spades. That's lawyers for you. And a vote. He says every jury should vote yay. Thank Galen for me.",
+      "options": [
+        {
+          "id": "urphi_unc_back",
+          "text": "I will.",
+          "next": "topics4"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "grandpapi": {
+      "text": "Godfather Virgo. I call him Grandpapi. He punched me on the Bocoe once. One punch. It was very educational. I learned about floors.",
+      "options": [
+        {
+          "id": "urphi_gpa_more",
+          "text": "Are you scared of him?",
+          "next": "grandpapi2"
+        },
+        {
+          "id": "urphi_gpa_back",
+          "text": "Ouch.",
+          "next": "topics5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 540
+      }
+    },
+    "grandpapi2": {
+      "text": "He looks at me and my legs stop working. Fear. Sunsword fear. Now his head hurts, though. I feel bad. Mostly. A little.",
+      "options": [
+        {
+          "id": "urphi_gpa2_job",
+          "text": "Cheer him up?",
+          "next": "q_pie",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_pie_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_gpa2_back",
+          "text": "That's nice of you.",
+          "next": "topics5"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 290
+      }
+    },
+    "danevur": {
+      "text": "Danevur! Elf town on Emerald Lake. Templeton and I live in the little house next to the big house. There's a pier. And fishing stuff. So much fishing stuff.",
+      "options": [
+        {
+          "id": "urphi_dv_more",
+          "text": "Do you miss it?",
+          "next": "danevur2"
+        },
+        {
+          "id": "urphi_dv_back",
+          "text": "Sounds nice.",
+          "next": "topics5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 790
+      }
+    },
+    "danevur2": {
+      "text": "A little. Thalassa has no Whisper Snake. And no porcs to run off and fight. Brother says that's a feature. I say that's a bug.",
+      "options": [
+        {
+          "id": "urphi_dv2_job",
+          "text": "Want to go fishing?",
+          "next": "q_lake",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_lake_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_dv2_back",
+          "text": "I get it.",
+          "next": "topics5"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 540
+      }
+    },
+    "kindred": {
+      "text": "Kindred! A card where you draw two relatives you're somehow related to. Today I drew Uncle Xenthrill and a Barringster I've never met. Her name is Dorothy.",
+      "options": [
+        {
+          "id": "urphi_kn_more",
+          "text": "How many are there?",
+          "next": "kindred2"
+        },
+        {
+          "id": "urphi_kn_back",
+          "text": "Fun.",
+          "next": "topics6"
+        }
+      ],
+      "alt": [
+        "Kindred! Draw two relatives. Today: Grandpa Trandon and his famous mole. The mole counts as family. It's that big.",
+        "Kindred! Today I drew Templeton and Templeton. Two of him. Twice the spoons. Worst draw ever.",
+        "Kindred! Today I drew Aunt Jenathorn and Senator Stuart Barringster. He's Ageless and always smiling. Great bones."
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 790
+      }
+    },
+    "kindred2": {
+      "text": "Loads. Every Barringster is a bit insane. They say it's worst in me. I say I'm just the most popular.",
+      "options": [
+        {
+          "id": "urphi_kn2_back",
+          "text": "You are popular.",
+          "next": "topics6"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "yesking": {
+      "text": "Okay. On Grandpa Bopen's ship I went a bit crazy at a castle called Midaeum. The guards were Scrooges. I chased them. All of them. Even the classy one.",
+      "options": [
+        {
+          "id": "urphi_yk_more",
+          "text": "What happened then?",
+          "next": "yesking2"
+        },
+        {
+          "id": "urphi_yk_back",
+          "text": "Let's not.",
+          "next": "topics6"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 1040
+      }
+    },
+    "yesking2": {
+      "text": "A man named Billy took me away. He wins every dice roll. Funny thing, the GPO hired those guards. Glory to the Grand Paladin! Gloryto. She forgives me. Here.",
+      "options": [
+        {
+          "id": "urphi_yk2_take",
+          "text": "For me?",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scroll-dark",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_heard_yesking"
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urphi_yk2_back",
+          "text": "Keep it secret.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_heard_yesking"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 290
+      }
+    },
+    "op_overflow": {
+      "text": "Look at my legs, {name}. Not moving. The overflow is empty. When there's money, I walk in place. It's my job. Was my job. Is my job.",
+      "options": [
+        {
+          "id": "urphi_opo_help",
+          "text": "I can fill it.",
+          "next": "q_overflow",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_overflow_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_opo_what",
+          "text": "What overflow?",
+          "next": "cardquest"
+        },
+        {
+          "id": "urphi_opo_back",
+          "text": "Keep standing.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "op_plans": {
+      "text": "The binder says today is Plan D. Plan D is nuts. Plan F is getting out of here. I'm not allowed to say Plan F's whole name.",
+      "options": [
+        {
+          "id": "urphi_opp_help",
+          "text": "Need help with D?",
+          "next": "q_plans",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_plans_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_opp_back",
+          "text": "Good plan.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "op_kindred": {
+      "text": "I drew my Kindred card this morning. Two relatives! The cards never agree who they are. Do you want to know?",
+      "options": [
+        {
+          "id": "urphi_opk_who",
+          "text": "Who'd you draw?",
+          "next": "kindred"
+        },
+        {
+          "id": "urphi_opk_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "op_lake": {
+      "text": "This sea is too big. A lake knows where it ends. Emerald Lake knew. I miss the pier. And the snake. The snake whispered.",
+      "options": [
+        {
+          "id": "urphi_opl_home",
+          "text": "Tell me about home.",
+          "next": "danevur"
+        },
+        {
+          "id": "urphi_opl_help",
+          "text": "Go fishing here?",
+          "next": "q_lake",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_lake_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_opl_back",
+          "text": "Big sea.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "dance_after": {
+      "text": "{name}! Watch! Arms like this! Legs like that! YEAH! ... That was the final dance. You saw it. Nobody else did. Here, you earned a souvenir.",
+      "options": [
+        {
+          "id": "urphi_dna_take",
+          "text": "Thanks! Yeah!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-sprinkles",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urphi_dna_back",
+          "text": "Great moves.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7040
+      }
+    },
+    "fees_after": {
+      "text": "Uncle Xenthrill wrote back! He'll take Johnny's case. The letter says: Tell the boy to stop smiling at the jury. Then it says Barringster twice.",
+      "options": [
+        {
+          "id": "urphi_fa2_back",
+          "text": "Good news.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7290
+      }
+    },
+    "urphi_overflow_tdone": {
+      "text": "Walk walk walk walk. Quest complete! YEAH! Here, soda. Walking in place is thirsty work.",
+      "options": [
+        {
+          "id": "urphi_q_overflow_tdone_paid",
+          "text": "Yeah!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "money-silver",
+              "amount": 8
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "money-silver",
+              "amount": 8
+            },
+            {
+              "type": "item",
+              "item": "item-sodapop",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_overflow_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "urphi_overflow_tin": {
+      "text": "Silver! Eight! The overflow is full! Look, my legs are already walking in place!",
+      "options": [
+        {
+          "id": "urphi_q_overflow_tin_give",
+          "text": "Fill the overflow.",
+          "next": "urphi_overflow_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "money-silver",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_overflow_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "urphi_dance_tdone": {
+      "text": "Arms like this! Legs like that! YEAH! Final card unlocked. Here, a blank mixtape. Record my dance music. It's mostly yelling.",
+      "options": [
+        {
+          "id": "urphi_q_dance_tdone_paid",
+          "text": "Great dance.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-strawberrycupcake",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-strawberrycupcake",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-mixtape-blank",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_dance_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "urphi_dance_tin": {
+      "text": "Cake! Cupcakes! It's the FINAL quest! I can feel the dance coming!",
+      "options": [
+        {
+          "id": "urphi_q_dance_tin_give",
+          "text": "Party time.",
+          "next": "urphi_dance_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-strawberrycupcake",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_dance_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "urphi_plans_tdone": {
+      "text": "Plan D: nuts. Plan E: energy. Plan F: here, smoke bombs. You'll know when to use them. Run.",
+      "options": [
+        {
+          "id": "urphi_q_plans_tdone_paid",
+          "text": "Plan F, got it.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-coconut",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-orangesoda",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-smokebomb",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_plans_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "urphi_plans_tin": {
+      "text": "Coconuts! And soda! Plan D and Plan E, ready for war!",
+      "options": [
+        {
+          "id": "urphi_q_plans_tin_give",
+          "text": "Plans D and E.",
+          "next": "urphi_plans_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_plans_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    },
+    "urphi_fees_tdone": {
+      "text": "Sent to Barringster and Barringster. Uncle says every jury votes yay if you ask nicely. Here, two votes. Don't tell Johnny.",
+      "options": [
+        {
+          "id": "urphi_q_fees_tdone_paid",
+          "text": "Justice!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldbar",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-goldbar",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-voteyay",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_fees_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "urphi_fees_tin": {
+      "text": "Gold bars! That's Uncle Xenthrill's fee! Johnny is saved! Probably!",
+      "options": [
+        {
+          "id": "urphi_q_fees_tin_give",
+          "text": "For the lawyer.",
+          "next": "urphi_fees_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goldbar",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_fees_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
+    },
+    "urphi_bridge_tdone": {
+      "text": "Kallark said thank you and also stay away from me. Trusty ate the ogre's one. Here, pearls. Kallark found them with the disc.",
+      "options": [
+        {
+          "id": "urphi_q_bridge_tdone_paid",
+          "text": "Nice apology.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-salmonsushi",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-salmonsushi",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_bridge_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
+    },
+    "urphi_bridge_tin": {
+      "text": "Salmon sushi! The sorry lunch! Kallark can't stay mad at fish!",
+      "options": [
+        {
+          "id": "urphi_q_bridge_tin_give",
+          "text": "Three sushi.",
+          "next": "urphi_bridge_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-salmonsushi",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_bridge_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5040
+      }
+    },
+    "urphi_ducks_tdone": {
+      "text": "No wiggles. No Scrooges. Omelette! Here, ice scrolls. One Scrooge tried an ice spell on me once. It didn't work out for him.",
+      "options": [
+        {
+          "id": "urphi_q_ducks_tdone_paid",
+          "text": "Enjoy the omelette.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-egg",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-ice",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_ducks_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5540
+      }
+    },
+    "urphi_ducks_tin": {
+      "text": "Eggs! Six! Hold them still, I'm checking for wiggles!",
+      "options": [
+        {
+          "id": "urphi_q_ducks_tin_give",
+          "text": "Six eggs.",
+          "next": "urphi_ducks_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_ducks_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5290
+      }
+    },
+    "urphi_pie_tdone": {
+      "text": "He ate both and patted my head. Patted! Not punched! Here, a big mana potion. My legs still don't work. Fear, you know.",
+      "options": [
+        {
+          "id": "urphi_q_pie_tdone_paid",
+          "text": "Brave elf.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-applepie",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-applepie",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-largeManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_pie_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5790
+      }
+    },
+    "urphi_pie_tin": {
+      "text": "Apple pies! For Grandpapi! Okay. I'm going to run very fast.",
+      "options": [
+        {
+          "id": "urphi_q_pie_tin_give",
+          "text": "Two pies.",
+          "next": "urphi_pie_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-applepie",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_pie_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5540
+      }
+    },
+    "urphi_sprites_tdone": {
+      "text": "Alexander, Anthony, Amy, Xavier. All sticky. All mine now. Whoosh means spoon. Here, arcane scrolls. Brother won't miss them.",
+      "options": [
+        {
+          "id": "urphi_q_sprites_tdone_paid",
+          "text": "Sticky sprites.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honeycomb",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_sprites_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6040
+      }
+    },
+    "urphi_sprites_tin": {
+      "text": "Honeycombs! Four bribes for four sprites! Quick, before Templeton smells them!",
+      "options": [
+        {
+          "id": "urphi_q_sprites_tin_give",
+          "text": "Four honeycombs.",
+          "next": "urphi_sprites_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_sprites_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5790
+      }
+    },
+    "urphi_puppies_tdone": {
+      "text": "Planted. Watered. Nothing yet. Puppies are shy. Here, cookies. Don't feed them to the pots.",
+      "options": [
+        {
+          "id": "urphi_q_puppies_tdone_paid",
+          "text": "Good luck.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-flower_pot",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-guano",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-flower_pot",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-guano",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-chocolatecookie",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_puppies_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6290
+      }
+    },
+    "urphi_puppies_tin": {
+      "text": "Pots and poop! The Pot Puppy garden begins! Grow, little puppies!",
+      "options": [
+        {
+          "id": "urphi_q_puppies_tin_give",
+          "text": "Pots and guano.",
+          "next": "urphi_puppies_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-flower_pot",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-guano",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_puppies_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6040
+      }
+    },
+    "urphi_lake_tdone": {
+      "text": "Off the Thalassa pier! I caught a fish and showed it its bones. It's very upset. Here, sushi. Not from that fish.",
+      "options": [
+        {
+          "id": "urphi_q_lake_tdone_paid",
+          "text": "Good fishing.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tacklebox",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-tacklebox",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-worms",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-sushiroll",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_lake_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6540
+      }
+    },
+    "urphi_lake_tin": {
+      "text": "A tacklebox! And worms! It smells just like the little house in Danevur!",
+      "options": [
+        {
+          "id": "urphi_q_lake_tin_give",
+          "text": "Fishing gear.",
+          "next": "urphi_lake_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tacklebox",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_lake_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6290
+      }
     }
   },
   "quests": {
@@ -4154,6 +6670,46 @@
     "urphi_q_moondust": {
       "title": "Moondust",
       "summary": "Five ashes standing in for moondust, to power Phinease's Blanket of Death in the great war."
+    },
+    "urphi_q_overflow": {
+      "title": "Overflow Fund",
+      "summary": "Phinease only walks in place when the overflow has money in it. Eight silver coins should get his legs going."
+    },
+    "urphi_q_dance": {
+      "title": "The Final Dance",
+      "summary": "The last Card Quest needs a dance party: one cake and three strawberry cupcakes, so Phinease can bust his moves."
+    },
+    "urphi_q_plans": {
+      "title": "Plan D Is Nuts",
+      "summary": "Phinease is writing war plans from A to F. Plan D needs four coconuts. Plan E needs an orange soda."
+    },
+    "urphi_q_fees": {
+      "title": "Legal Fees",
+      "summary": "Two gold bars so Uncle Xenthrill of Barringster and Barringster will defend poor arrested Johnny Feo."
+    },
+    "urphi_q_bridge": {
+      "title": "Bridge Apology",
+      "summary": "Phinease once Fireballed and stabbed Kallark over a bridge ticket. Three salmon sushi as a sorry lunch."
+    },
+    "urphi_q_ducks": {
+      "title": "Quiet Duck Eggs",
+      "summary": "Six eggs so Phinease can check them for rainbow worm Scrooges. He met a lot of Scrooges once. Briefly."
+    },
+    "urphi_q_pie": {
+      "title": "Pie for Grandpapi",
+      "summary": "Two apple pies for Godfather Virgo, whose head still hurts. Phinease will leave them on his towel and run."
+    },
+    "urphi_q_sprites": {
+      "title": "Air Sprite Bribe",
+      "summary": "Four honeycombs, one for each of Templeton's air sprites, so they warn Phinease when the medicine spoon comes."
+    },
+    "urphi_q_puppies": {
+      "title": "Pot Puppy Garden",
+      "summary": "Three flower pots and five guano so Phinease can try to grow his own Pot Puppies. He is not sure that's how it works."
+    },
+    "urphi_q_lake": {
+      "title": "Emerald Lake Tackle",
+      "summary": "Phinease misses Danevur on Emerald Lake. One tacklebox and five worms so he can fish off the Thalassa pier."
     }
   }
 }

@@ -65,6 +65,41 @@
       ]
     },
     {
+      "node": "leap_toast",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_reesi_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urkal_q_water_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_leap_toasted"
+        }
+      ]
+    },
+    {
+      "node": "greeky_gem",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-redgem",
+          "amount": 1
+        },
+        {
+          "type": "flag",
+          "flag": "urkal_q_ticket_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_greeky_sent"
+        }
+      ]
+    },
+    {
       "node": "urkal_beard_tin",
       "if": [
         {
@@ -329,11 +364,282 @@
       ]
     },
     {
+      "node": "urkal_seeds_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_seeds_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_q_seeds_done"
+        },
+        {
+          "type": "has",
+          "item": "item-guano",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-worms",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urkal_fire_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_fire_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_q_fire_done"
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-block-dead_fire_coral",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urkal_carlos_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_carlos_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_q_carlos_done"
+        },
+        {
+          "type": "has",
+          "item": "item-chickennugget",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-hotdog",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urkal_water_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_water_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_q_water_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emptybottle",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urkal_pride_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_pride_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_q_pride_done"
+        },
+        {
+          "type": "has",
+          "item": "item-icecreamsammy",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urkal_wolster_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_wolster_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_q_wolster_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-goatmilk",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-silvermacaroon",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urkal_reesi_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_reesi_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_q_reesi_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-cut_sandstone",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urkal_mormo_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_mormo_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_q_mormo_done"
+        },
+        {
+          "type": "has",
+          "item": "item-mintleaf",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-block-white_wool",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urkal_cookies_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_cookies_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_q_cookies_done"
+        },
+        {
+          "type": "has",
+          "item": "item-chocolatecookie",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-orangesoda",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urkal_lullaby_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_lullaby_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_q_lullaby_done"
+        },
+        {
+          "type": "has",
+          "item": "item-mixtape-blank",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-alestone",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urkal_frog_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urkal_q_frog_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urkal_q_frog_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-ochre_froglight",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-block-pearlescent_froglight",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-banana",
+          "amount": 3
+        }
+      ]
+    },
+    {
       "node": "carlos_burst",
       "if": [
         {
           "type": "chance",
           "percent": 8
+        }
+      ]
+    },
+    {
+      "node": "carlos_wall",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 4
+        },
+        {
+          "type": "flag",
+          "flag": "urkal_q_carlos_done"
         }
       ]
     },
@@ -351,7 +657,12 @@
         "op_unter",
         "op_hands",
         "op_goblet",
-        "op_ticket"
+        "op_ticket",
+        "op_ice",
+        "op_wolster",
+        "op_kobold",
+        "op_seeds",
+        "op_reesi"
       ]
     }
   ],
@@ -486,11 +797,14 @@
         "{name}! Did you see that throw? Neither did Trusty. It hit him. He's fine. He's a Dwelf. Mostly. What's up?",
         "Glory to the Grand Paladin! Oh, it's you, {name}. Sorry, it comes out on its own now. What do you need?",
         "Hey, {name}. If you hear me talking to nobody, I'm not. Nobody's there. Definitely no Funk. What's up?",
-        "{name}! Trusty, say hi! ...He waved. You can't see it, he's behind a pebble. What can I do for you?"
+        "{name}! Trusty, say hi! ...He waved. You can't see it, he's behind a pebble. What can I do for you?",
+        "{name}! Wolster says I flex too much. I flexed at him. He sighed. Dwelf to Dwelf. What's up?",
+        "Hey, {name}. Trusty's teaching Annihilus to fetch the frisbee. Annihilus ate it. What can I do for you?",
+        "{name}! I'm not drunk. Xavius says I'm drunk. Xavius lies. Ask Gwyneth. Actually, don't. What's up?"
       ],
       "editor": {
         "x": 40,
-        "y": 4540
+        "y": 8040
       }
     },
     "topics": {
@@ -518,7 +832,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 5040
+        "y": 8040
       }
     },
     "about": {
@@ -590,7 +904,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 290
+        "y": 540
       }
     },
     "silvermine": {
@@ -681,6 +995,17 @@
           "id": "urkal_fk_smell",
           "text": "You still smell like it.",
           "next": "q_funk"
+        },
+        {
+          "id": "urkal_fk_bribe",
+          "text": "Can you bribe him?",
+          "next": "q_carlos",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_carlos_taken"
+            }
+          ]
         }
       ],
       "editor": {
@@ -780,7 +1105,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 790
+        "y": 1040
       }
     },
     "gpo_twitch": {
@@ -809,11 +1134,16 @@
           "id": "urkal_gb_fill",
           "text": "Is it empty now?",
           "next": "q_goblet"
+        },
+        {
+          "id": "urkal_gb_before",
+          "text": "Who had it before?",
+          "next": "fetchwater"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 1290
+        "y": 1540
       }
     },
     "goblet2": {
@@ -828,6 +1158,11 @@
           "id": "urkal_gb2_back",
           "text": "My lips are sealed.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_gb2_indria",
+          "text": "Indria beat you?",
+          "next": "indria"
         }
       ],
       "editor": {
@@ -854,7 +1189,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1040
+        "y": 1290
       }
     },
     "family": {
@@ -912,11 +1247,16 @@
           "id": "urkal_tr2_back",
           "text": "If you say so.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_tr2_sing",
+          "text": "Can he sing?",
+          "next": "jakelad"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 1540
+        "y": 1790
       }
     },
     "trusty3": {
@@ -935,7 +1275,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1790
+        "y": 2040
       }
     },
     "unter": {
@@ -950,6 +1290,11 @@
           "id": "urkal_un_pack",
           "text": "Send him something?",
           "next": "q_unter"
+        },
+        {
+          "id": "urkal_un_family",
+          "text": "Other family?",
+          "next": "dwelves"
         }
       ],
       "editor": {
@@ -973,7 +1318,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2040
+        "y": 2290
       }
     },
     "gunter2": {
@@ -987,7 +1332,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1540
+        "y": 2040
       }
     },
     "gwyn": {
@@ -1025,7 +1370,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2540
+        "y": 3040
       }
     },
     "xavius": {
@@ -1040,11 +1385,16 @@
           "id": "urkal_xv_beard",
           "text": "Any other feuds?",
           "next": "beardwar"
+        },
+        {
+          "id": "urkal_xv_truth",
+          "text": "Wait, who froze who?",
+          "next": "ticket_truth"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 2790
+        "y": 3290
       }
     },
     "beardwar": {
@@ -1063,7 +1413,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1790
+        "y": 2790
       }
     },
     "gossip": {
@@ -1120,7 +1470,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3040
+        "y": 3540
       }
     },
     "phineas": {
@@ -1130,6 +1480,17 @@
           "id": "urkal_ph_back",
           "text": "Sweet?",
           "next": "greet"
+        },
+        {
+          "id": "urkal_ph_peace",
+          "text": "Peace with Xavius?",
+          "next": "q_cookies",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_cookies_taken"
+            }
+          ]
         }
       ],
       "editor": {
@@ -1149,6 +1510,11 @@
           "id": "urkal_go2_sea",
           "text": "What's Thalassa like?",
           "next": "thalassa"
+        },
+        {
+          "id": "urkal_go2_pris",
+          "text": "Old prisoners?",
+          "next": "prisoners"
         }
       ],
       "editor": {
@@ -1168,11 +1534,22 @@
           "id": "urkal_pu_back",
           "text": "Cute name.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_pu_seeds",
+          "text": "A friend for him?",
+          "next": "q_seeds",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_seeds_taken"
+            }
+          ]
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 3290
+        "y": 4040
       }
     },
     "thalassa": {
@@ -1191,7 +1568,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3540
+        "y": 4290
       }
     },
     "thalassa2": {
@@ -1205,7 +1582,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2040
+        "y": 3540
       }
     },
     "frisbee": {
@@ -1238,7 +1615,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 5540
+        "y": 8540
       }
     },
     "frisbee2": {
@@ -1298,7 +1675,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 5290
+        "y": 8290
       }
     },
     "jobs_me": {
@@ -1428,6 +1805,11 @@
           "id": "urkal_qok_back",
           "text": "On it.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qok_more",
+          "text": "Any more work?",
+          "next": "jobs_more"
         }
       ],
       "alt": [
@@ -1437,7 +1819,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3790
+        "y": 4790
       }
     },
     "q_beard": {
@@ -1468,6 +1850,11 @@
           "id": "urkal_qbeard_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qbeard_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1503,6 +1890,11 @@
           "id": "urkal_qpuppy_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qpuppy_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1538,6 +1930,11 @@
           "id": "urkal_qfunk_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qfunk_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1573,6 +1970,11 @@
           "id": "urkal_qfield_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qfield_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1608,11 +2010,16 @@
           "id": "urkal_qsamples_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qsamples_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 4540
+        "y": 5790
       }
     },
     "q_unter": {
@@ -1643,11 +2050,16 @@
           "id": "urkal_qunter_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qunter_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 2290
+        "y": 2540
       }
     },
     "q_scale": {
@@ -1678,11 +2090,16 @@
           "id": "urkal_qscale_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qscale_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 4790
+        "y": 6040
       }
     },
     "q_ticket": {
@@ -1713,11 +2130,16 @@
           "id": "urkal_qticket_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qticket_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 4290
+        "y": 5540
       }
     },
     "q_gwyn": {
@@ -1748,6 +2170,11 @@
           "id": "urkal_qgwyn_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qgwyn_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1783,11 +2210,16 @@
           "id": "urkal_qenlarge_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qenlarge_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 540
+        "y": 790
       }
     },
     "q_spider": {
@@ -1818,11 +2250,16 @@
           "id": "urkal_qspider_no",
           "text": "Ew. No.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qspider_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
         "x": 1520,
-        "y": 4040
+        "y": 5290
       }
     },
     "q_goblet": {
@@ -1853,6 +2290,11 @@
           "id": "urkal_qgoblet_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qgoblet_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1888,6 +2330,11 @@
           "id": "urkal_qaurora_no",
           "text": "Not right now.",
           "next": "greet"
+        },
+        {
+          "id": "urkal_qaurora_more",
+          "text": "Other jobs?",
+          "next": "jobs_more"
         }
       ],
       "editor": {
@@ -1915,7 +2362,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 3740,
         "y": 40
       }
     },
@@ -1934,7 +2381,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 4110,
         "y": 40
       }
     },
@@ -1958,7 +2405,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 4480,
         "y": 40
       }
     },
@@ -1982,7 +2429,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 4850,
         "y": 40
       }
     },
@@ -2006,7 +2453,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 5220,
         "y": 40
       }
     },
@@ -2025,7 +2472,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 5590,
         "y": 40
       }
     },
@@ -2049,7 +2496,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 5960,
         "y": 40
       }
     },
@@ -2073,7 +2520,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 6330,
         "y": 40
       }
     },
@@ -2097,7 +2544,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 6700,
         "y": 40
       }
     },
@@ -2116,7 +2563,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 7070,
         "y": 40
       }
     },
@@ -2130,7 +2577,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 7440,
         "y": 40
       }
     },
@@ -2154,7 +2601,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 7810,
         "y": 40
       }
     },
@@ -2178,7 +2625,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 8180,
         "y": 40
       }
     },
@@ -2198,7 +2645,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4290
+        "y": 7540
       }
     },
     "carlos_burst2": {
@@ -2230,7 +2677,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4540
+        "y": 7540
       }
     },
     "carlos_snap": {
@@ -2244,7 +2691,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4790
+        "y": 7790
       }
     },
     "heart": {
@@ -2614,7 +3061,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1290
+        "y": 1540
       }
     },
     "urkal_beard_tin": {
@@ -2645,7 +3092,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1040
+        "y": 1540
       }
     },
     "urkal_puppy_tdone": {
@@ -2697,7 +3144,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1540
+        "y": 1790
       }
     },
     "urkal_puppy_tin": {
@@ -2728,7 +3175,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1290
+        "y": 1790
       }
     },
     "urkal_funk_tdone": {
@@ -2770,7 +3217,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1790
+        "y": 2040
       }
     },
     "urkal_funk_tin": {
@@ -2796,7 +3243,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1540
+        "y": 2040
       }
     },
     "urkal_field_tdone": {
@@ -2838,7 +3285,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2040
+        "y": 2290
       }
     },
     "urkal_field_tin": {
@@ -2864,7 +3311,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1790
+        "y": 2290
       }
     },
     "urkal_samples_tdone": {
@@ -2906,7 +3353,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2290
+        "y": 2540
       }
     },
     "urkal_samples_tin": {
@@ -2932,7 +3379,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2040
+        "y": 2540
       }
     },
     "urkal_unter_tdone": {
@@ -2984,7 +3431,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2540
+        "y": 2790
       }
     },
     "urkal_unter_tin": {
@@ -3015,7 +3462,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2290
+        "y": 2790
       }
     },
     "urkal_scale_tdone": {
@@ -3057,7 +3504,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2790
+        "y": 3040
       }
     },
     "urkal_scale_tin": {
@@ -3083,7 +3530,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2540
+        "y": 3040
       }
     },
     "urkal_ticket_tdone": {
@@ -3125,7 +3572,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3040
+        "y": 3290
       }
     },
     "urkal_ticket_tin": {
@@ -3151,7 +3598,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2790
+        "y": 3290
       }
     },
     "urkal_gwyn_tdone": {
@@ -3193,7 +3640,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3290
+        "y": 3540
       }
     },
     "urkal_gwyn_tin": {
@@ -3219,7 +3666,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3040
+        "y": 3540
       }
     },
     "urkal_enlarge_tdone": {
@@ -3271,7 +3718,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3540
+        "y": 3790
       }
     },
     "urkal_enlarge_tin": {
@@ -3302,7 +3749,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3290
+        "y": 3790
       }
     },
     "urkal_spider_tdone": {
@@ -3344,7 +3791,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3790
+        "y": 4040
       }
     },
     "urkal_spider_tin": {
@@ -3370,7 +3817,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3540
+        "y": 4040
       }
     },
     "urkal_goblet_tdone": {
@@ -3422,7 +3869,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4040
+        "y": 4290
       }
     },
     "urkal_goblet_tin": {
@@ -3453,7 +3900,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3790
+        "y": 4290
       }
     },
     "urkal_aurora_tdone": {
@@ -3505,7 +3952,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4290
+        "y": 4540
       }
     },
     "urkal_aurora_tin": {
@@ -3536,7 +3983,2170 @@
       ],
       "editor": {
         "x": 40,
+        "y": 4540
+      }
+    },
+    "q_seeds": {
+      "text": "Pot Puppies grow from seeds. Annihilus needs a sibling! Bring four Guano and three Worms for the soil. I'll plant it myself, so it loves me.",
+      "options": [
+        {
+          "id": "urkal_qseeds_take",
+          "text": "Guano and worms.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_seeds_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_seeds_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_seeds_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_qseeds_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "q_fire": {
+      "text": "Two Pot Puppies in one beard. If anyone casts Fireball near me, they turn Hellhound. Bring four Sea Weed and two Dead Fire Coral. Fire drill!",
+      "options": [
+        {
+          "id": "urkal_qfire_take",
+          "text": "Fire drill, got it.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_fire_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_fire_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_fire_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_qfire_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "q_carlos": {
+      "text": "Carlos keeps saying 'rescue' when he means 'eat'. About kids. I'll bribe him. Four Chicken Nuggets and two Hot Dogs. Funks don't eat. I do.",
+      "options": [
+        {
+          "id": "urkal_qcarlos_take",
+          "text": "Nuggets and dogs.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_carlos_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_carlos_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_carlos_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_qcarlos_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "q_water": {
+      "text": "The Goblet's full, but I owe Fetchthewater a toast. He never fetched the water. Bring six Empty Bottles. I'll fetch the sea. For him.",
+      "options": [
+        {
+          "id": "urkal_qwater_take",
+          "text": "Six bottles.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_water_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_water_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_water_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_qwater_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "q_pride": {
+      "text": "My pride is bruised. Also my face. Indria Vemtari punches like a carriage. Two Ice Cream Sammies for the swelling, two Raw Meat for the eye.",
+      "options": [
+        {
+          "id": "urkal_qpride_take",
+          "text": "Ice and meat.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_pride_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_pride_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_pride_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_qpride_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3290
+      }
+    },
+    "q_wolster": {
+      "text": "Old Wolster quit Silver and now his heart flutters. Three Honey, two Goat Milk and one Silver Macaroon. A bit of silver. Not too much.",
+      "options": [
+        {
+          "id": "urkal_qwolster_take",
+          "text": "For Wolster.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_wolster_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_wolster_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_wolster_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_qwolster_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3540
+      }
+    },
+    "q_reesi": {
+      "text": "I want to build Reesi a little tower on the dune. Two floors. Four Cut Sandstone and two Torches. Then I take the leap for her. It's not that big.",
+      "options": [
+        {
+          "id": "urkal_qreesi_take",
+          "text": "Sandstone and torches.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_reesi_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_reesi_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_reesi_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_qreesi_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "q_mormo": {
+      "text": "Mormo the Kobold touches faces. He touched mine. Rabies. My face still feels touched. Three Mint Leaves and two White Wool to scrub it clean.",
+      "options": [
+        {
+          "id": "urkal_qmormo_take",
+          "text": "Mint and wool.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_mormo_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_mormo_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_mormo_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_qmormo_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2790
+      }
+    },
+    "q_cookies": {
+      "text": "Phineas once brought Xavius his mother's cookies. Peace through cookies! Four Chocolate Cookies and two Orange Sodas. No grapes. Ever.",
+      "options": [
+        {
+          "id": "urkal_qcookies_take",
+          "text": "Cookies for Xavius.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_cookies_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_cookies_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_qcookies_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "q_lullaby": {
+      "text": "Unter hums 'F the Kobolds'. I co-wrote it. Bad dad. One Blank Mixtape and two Alestones for his snack. Trusty will sing him a nicer song.",
+      "options": [
+        {
+          "id": "urkal_qlullaby_take",
+          "text": "A new song.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_lullaby_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_lullaby_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_lullaby_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_qlullaby_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "q_frog": {
+      "text": "Tambok is a giant elven frog. My fake ticket won't fool him. A gift will! Two Ochre Froglights, one Pearlescent Froglight, three Bananas.",
+      "options": [
+        {
+          "id": "urkal_qfrog_take",
+          "text": "Frog gifts.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_frog_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_frog_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_frog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_qfrog_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "jobs_more": {
+      "text": "Older business? Oh, I have plenty. Puppies, Funks, and a Kobold who touches faces.",
+      "options": [
+        {
+          "id": "urkal_jm3_seeds",
+          "text": "A puppy sibling?",
+          "next": "q_seeds",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_seeds_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_jm3_carlos",
+          "text": "Bribe Carlos?",
+          "next": "q_carlos",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_carlos_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_jm3_more",
+          "text": "What else?",
+          "next": "jobs_more2"
+        }
+      ],
+      "alt": [
+        "More work? The Order loves a volunteer. Glory to the... yes. Pick one."
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "jobs_more2": {
+      "text": "Old friends, old bruises. Mostly bruises.",
+      "options": [
+        {
+          "id": "urkal_jm4_pride",
+          "text": "Your bruised pride?",
+          "next": "q_pride",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_pride_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_jm4_wolster",
+          "text": "Help Wolster?",
+          "next": "q_wolster",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_wolster_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_jm4_more",
+          "text": "Anything else?",
+          "next": "jobs_more3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4290
+      }
+    },
+    "jobs_more3": {
+      "text": "Family business. The sad kind, then the itchy kind.",
+      "options": [
+        {
+          "id": "urkal_jm5_reesi",
+          "text": "A tower for Reesi?",
+          "next": "q_reesi",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_reesi_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_jm5_mormo",
+          "text": "Your face?",
+          "next": "q_mormo",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_mormo_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_jm5_more",
+          "text": "Keep going.",
+          "next": "jobs_more4"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3790
+      }
+    },
+    "jobs_more4": {
+      "text": "Peace-making. A General makes war AND peace. Mostly war.",
+      "options": [
+        {
+          "id": "urkal_jm6_cookies",
+          "text": "Cookies for Xavius?",
+          "next": "q_cookies",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_jm6_lullaby",
+          "text": "A song for Unter?",
+          "next": "q_lullaby",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_lullaby_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_jm6_more",
+          "text": "Is that all?",
+          "next": "jobs_more5"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "jobs_more5": {
+      "text": "Only the follow-ups. Finish the first job, then we talk.",
+      "options": [
+        {
+          "id": "urkal_jm7_fire",
+          "text": "Fire drill?",
+          "next": "q_fire",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_seeds_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_fire_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_jm7_water",
+          "text": "Fetch the water?",
+          "next": "q_water",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_goblet_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_water_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_jm7_frog",
+          "text": "A gift for Tambok?",
+          "next": "q_frog",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_ticket_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_frog_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "ticket_truth": {
+      "text": "Fine. The real story. At the ogre bridge Xavius hit ME with a Ray of Frost. Natural twenty. Froze solid. Then he smashed my ticket.",
+      "options": [
+        {
+          "id": "urkal_tt_drunk",
+          "text": "And then?",
+          "next": "ticket_truth2"
+        },
+        {
+          "id": "urkal_tt_hurt",
+          "text": "That must've hurt.",
+          "next": "ticket_hurt",
+          "if": [
+            {
+              "type": "rep",
+              "min": 12
+            }
+          ]
+        },
+        {
+          "id": "urkal_tt_back",
+          "text": "Brr.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "ticket_truth2": {
+      "text": "Then he told Gwyneth I simply got drunk. Drunk! I was a popsicle! ...The spider ride, fine, that was drunk. Different story.",
+      "options": [
+        {
+          "id": "urkal_tt2_frog",
+          "text": "Still want to see Tambok?",
+          "next": "q_frog",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_ticket_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_frog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_tt2_ticket",
+          "text": "Make a new ticket?",
+          "next": "q_ticket",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_ticket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_tt2_back",
+          "text": "Poor popsicle.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "ticket_hurt": {
+      "text": "...Yeah. Not the ice. The lie. Gwyneth believed him for a while. Here. Don't tell Xavius I said anything nice about feelings.",
+      "options": [
+        {
+          "id": "urkal_th_take",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
+      }
+    },
+    "dwelves": {
+      "text": "Dwarves don't like Dwelves. We're not in the Ironstone Accords. My family, the Gandolins, were mostly killed off by Dwarves. Kept the beards though.",
+      "options": [
+        {
+          "id": "urkal_dw_left",
+          "text": "Any Gandolins left?",
+          "next": "reesi_talk"
+        },
+        {
+          "id": "urkal_dw_dad",
+          "text": "And your father?",
+          "next": "dwelf_dad"
+        },
+        {
+          "id": "urkal_dw_back",
+          "text": "Great beards.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "reesi_talk": {
+      "text": "Reesi Gandolin. Magician. Never met her. Died on the second floor of a wizard tower. Last words: I think we should make a leap. It's not that big.",
+      "options": [
+        {
+          "id": "urkal_rt_tower",
+          "text": "Honour her?",
+          "next": "q_reesi",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_reesi_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_rt_back",
+          "text": "I'm sorry.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "dwelf_dad": {
+      "text": "My father's a Bard. That's where Bolster Spirits comes from. I shout your name and you refuse to die. {name}! See? Still alive. You're welcome.",
+      "options": [
+        {
+          "id": "urkal_dd_back",
+          "text": "Thanks, I guess.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "indria": {
+      "text": "Indria Vemtari. Wolster's daughter. Fist fight. Me AND Fjord Stormstick, a Dwarf Thane, against her. I let her win. Fjord didn't. He just lost.",
+      "options": [
+        {
+          "id": "urkal_in_wolster",
+          "text": "Who's Wolster?",
+          "next": "wolster_talk"
+        },
+        {
+          "id": "urkal_in_let",
+          "text": "You let her win?",
+          "next": "q_pride",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_pride_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_in_back",
+          "text": "Sure you did.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "wolster_talk": {
+      "text": "Wolster Vemtari. Old Dwelf, sailor's hat, pipe, a gnome glass on one eye. Quit Silver, now his heart flutters. Runs the Order's childcare.",
+      "options": [
+        {
+          "id": "urkal_wo_help",
+          "text": "Can I help him?",
+          "next": "q_wolster",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_wolster_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_wo_kad",
+          "text": "Childcare?",
+          "next": "kaddoral"
+        },
+        {
+          "id": "urkal_wo_back",
+          "text": "Two Dwelves, one beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "kaddoral": {
+      "text": "At Kaddoral! Frozen tundra, the Order's keep. Spiders, goblins, a broodmother. And a nursery. Now it's pink sky and sand. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urkal_kd_back",
+          "text": "Big upgrade.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "fetchwater": {
+      "text": "Before me, a fellow called Fetchthewater held it. Twenty-seventh. Lance kept saying: I need you to fetch the water, Fetchthewater. He never did.",
+      "options": [
+        {
+          "id": "urkal_fw_toast",
+          "text": "Fetch it for him?",
+          "next": "q_water",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urkal_q_goblet_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urkal_q_water_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_fw_sea",
+          "text": "Where's the Goblet from?",
+          "next": "goblet_sea"
+        },
+        {
+          "id": "urkal_fw_back",
+          "text": "Poor guy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "goblet_sea": {
+      "text": "They say it held the blood of the old gods. A Dwarf named Fjord fell in the ocean with it, and it washed out to sea. Like this one. I stare at it a lot.",
+      "options": [
+        {
+          "id": "urkal_gs2_back",
+          "text": "Deep.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "prisoners": {
+      "text": "The Sunswords hauled prisoners. Jakelad the Porc bard. Three Kobolds: Mormo, Goggles, Rebooc. And Greeky the goblin. Locking him up was my idea.",
+      "options": [
+        {
+          "id": "urkal_pr_mormo",
+          "text": "Mormo?",
+          "next": "mormo_talk"
+        },
+        {
+          "id": "urkal_pr_jake",
+          "text": "Jakelad?",
+          "next": "jakelad"
+        },
+        {
+          "id": "urkal_pr_greeky",
+          "text": "Why Greeky?",
+          "next": "greeky"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "mormo_talk": {
+      "text": "Mormo touches faces. I told him: you're going to regret not getting in the cage. Then he touched my face. Rabies. So who regrets it now?",
+      "options": [
+        {
+          "id": "urkal_mo_wash",
+          "text": "Still feel it?",
+          "next": "q_mormo",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_mormo_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_mo_back",
+          "text": "Gross.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "jakelad": {
+      "text": "I helped Jakelad write a song. F the Kobolds. Catchy. Then I adopted two Kobolds. Then he charmed me and escaped. Musicians.",
+      "options": [
+        {
+          "id": "urkal_jk_song",
+          "text": "A better song?",
+          "next": "q_lullaby",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_lullaby_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_jk_back",
+          "text": "Catchy, though.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "greeky": {
+      "text": "To impress Gwyneth. That's it. Dave killed his brother the same day. Monica saved everyone, so Greeky's out there somewhere. I owe him a sorry.",
+      "options": [
+        {
+          "id": "urkal_gk_gem",
+          "text": "Send him something?",
+          "next": "greeky2"
+        },
+        {
+          "id": "urkal_gk_back",
+          "text": "You do.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
         "y": 4040
+      }
+    },
+    "greeky2": {
+      "text": "Goblins love shiny things. A Red Gem, maybe. If you ever carry one, I'll smell it. Dwelf nose. Elf eyes. Dwarf greed. Best of both worlds.",
+      "options": [
+        {
+          "id": "urkal_gk2_back",
+          "text": "I'll keep an eye out.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3040
+      }
+    },
+    "op_ice": {
+      "text": "Xavius blew his whistle at me again. Last time he did something cold to me, I was a popsicle for an hour. Don't laugh.",
+      "options": [
+        {
+          "id": "urkal_opi_what",
+          "text": "A popsicle?",
+          "next": "ticket_truth"
+        },
+        {
+          "id": "urkal_opi_peace",
+          "text": "Make peace?",
+          "next": "q_cookies",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_opi_back",
+          "text": "I'm not laughing.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "op_wolster": {
+      "text": "Wolster Vemtari just walked by. Told me to sit up straight. I'm a General! ...I sat up straight. He has that voice.",
+      "options": [
+        {
+          "id": "urkal_opw2_who",
+          "text": "Who's Wolster?",
+          "next": "wolster_talk"
+        },
+        {
+          "id": "urkal_opw2_indria",
+          "text": "His daughter?",
+          "next": "indria"
+        },
+        {
+          "id": "urkal_opw2_back",
+          "text": "Good posture.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "op_kobold": {
+      "text": "Unter's humming again. 'F the Kobolds.' He's a Kobold. I co-wrote it. This is what they call consequences.",
+      "options": [
+        {
+          "id": "urkal_opk2_song",
+          "text": "A better song?",
+          "next": "q_lullaby",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_lullaby_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_opk2_who",
+          "text": "Who wrote it?",
+          "next": "jakelad"
+        },
+        {
+          "id": "urkal_opk2_back",
+          "text": "Catchy, though.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "op_seeds": {
+      "text": "Annihilus looks lonely. He keeps barking at Trandon's Pot Puppies. Pot Puppies grow from seeds, you know. Loyal to whoever plants them.",
+      "options": [
+        {
+          "id": "urkal_ops2_plant",
+          "text": "Plant him a friend?",
+          "next": "q_seeds",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urkal_q_seeds_taken"
+            }
+          ]
+        },
+        {
+          "id": "urkal_ops2_back",
+          "text": "Cute.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "op_reesi": {
+      "text": "I toasted a Gandolin last night. Reesi. Never met her. She took a leap off a wizard tower. Family tradition: we don't look down.",
+      "options": [
+        {
+          "id": "urkal_opr_who",
+          "text": "Your family?",
+          "next": "dwelves"
+        },
+        {
+          "id": "urkal_opr_back",
+          "text": "To Reesi.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "greeky_gem": {
+      "text": "Is that a Red Gem I smell? Greeky loved shiny things. Give it here and I'll send it to him. With a note. The note says sorry. In Kobold, sadly.",
+      "options": [
+        {
+          "id": "urkal_gg_give",
+          "text": "Send it.",
+          "next": "greeky_gem2",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-redgem",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-redgem",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_greeky_sent"
+            }
+          ]
+        },
+        {
+          "id": "urkal_gg_no",
+          "text": "Not today.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_greeky_sent"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "greeky_gem2": {
+      "text": "Sent! Heart of Gold, they call me. Mostly I call me that. Here, a little something back.",
+      "options": [
+        {
+          "id": "urkal_gg2_take",
+          "text": "Thanks.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-salmonsushi",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "leap_toast": {
+      "text": "{name}. Sit. One bottle of sea for Fetchthewater, one leap for Reesi. Two people I never met, both owed a toast. Drink this. It floats.",
+      "options": [
+        {
+          "id": "urkal_lt_take",
+          "text": "To leaps.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-potionlevitation",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_leap_toasted"
+            }
+          ]
+        },
+        {
+          "id": "urkal_lt_back",
+          "text": "To leaps. Later.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urkal_leap_toasted"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "carlos_wall": {
+      "text": "Hi again. Carlos. Quick one. There's a Dave who dies at the end of Murder Bros. Not this Dave. A different Dave. Or the same Dave. Walls, man.",
+      "options": [
+        {
+          "id": "urkal_cw_what",
+          "text": "What?",
+          "next": "carlos_snap"
+        },
+        {
+          "id": "urkal_cw_snap",
+          "text": "Kallark, wake up!",
+          "next": "carlos_snap"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7790
+      }
+    },
+    "urkal_seeds_tdone": {
+      "text": "Planted, watered, and it already licked my boot. It's loyal to me! Annihilus is jealous. Here, {name}.",
+      "options": [
+        {
+          "id": "urkal_q_seeds_tdone_paid",
+          "text": "Cute pups.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-guano",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-guano",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-worms",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-hushpuppies",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_q_seeds_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "urkal_seeds_tin": {
+      "text": "Guano and worms! The finest soil a Pot Puppy could ask for. Annihilus, you're getting a sibling!",
+      "options": [
+        {
+          "id": "urkal_q_seeds_tin_give",
+          "text": "Plant away.",
+          "next": "urkal_seeds_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-guano",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urkal_q_seeds_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
+    },
+    "urkal_fire_tdone": {
+      "text": "Beard wrapped in wet weed. Two puppies, zero Hellhounds. I smell like low tide. Worth it. Here.",
+      "options": [
+        {
+          "id": "urkal_q_fire_tdone_paid",
+          "text": "Stay safe.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-block-dead_fire_coral",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-block-dead_fire_coral",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-potionresistance",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_q_fire_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "urkal_fire_tin": {
+      "text": "Sea Weed and dead coral! Wet beard, no fire. Dave can't hurt us now.",
+      "options": [
+        {
+          "id": "urkal_q_fire_tin_give",
+          "text": "Fireproof it.",
+          "next": "urkal_fire_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-block-dead_fire_coral",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urkal_q_fire_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5040
+      }
+    },
+    "urkal_carlos_tdone": {
+      "text": "All gone. Carlos says 'rescue' means rescue now. For a day. Kids are safe. Here, {name}.",
+      "options": [
+        {
+          "id": "urkal_q_carlos_tdone_paid",
+          "text": "Good deal.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chickennugget",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-hotdog",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-chickennugget",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-hotdog",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_q_carlos_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
+    },
+    "urkal_carlos_tin": {
+      "text": "Nuggets and hot dogs! Carlos, look! A bribe! ...He says Funks don't eat. Fine. More for me.",
+      "options": [
+        {
+          "id": "urkal_q_carlos_tin_give",
+          "text": "Bribe him.",
+          "next": "urkal_carlos_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chickennugget",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-hotdog",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urkal_q_carlos_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5290
+      }
+    },
+    "urkal_water_tdone": {
+      "text": "Six bottles of Thalassa sea, lined up on the sand. To Fetchthewater, who never did. Here.",
+      "options": [
+        {
+          "id": "urkal_q_water_tdone_paid",
+          "text": "To him.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-emptybottle",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_q_water_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5540
+      }
+    },
+    "urkal_water_tin": {
+      "text": "Six bottles! Time to fetch the water, Fetchthewater. Someone has to.",
+      "options": [
+        {
+          "id": "urkal_q_water_tin_give",
+          "text": "Fetch it.",
+          "next": "urkal_water_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urkal_q_water_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5540
+      }
+    },
+    "urkal_pride_tdone": {
+      "text": "Swelling's down. Pride's up. Next time I won't let her win. Here, {name}.",
+      "options": [
+        {
+          "id": "urkal_q_pride_tdone_paid",
+          "text": "Sure thing.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icecreamsammy",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-icecreamsammy",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-potionmoon",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_q_pride_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5790
+      }
+    },
+    "urkal_pride_tin": {
+      "text": "Ice Cream Sammies and meat! One for my face, one for my mouth. You decide which.",
+      "options": [
+        {
+          "id": "urkal_q_pride_tin_give",
+          "text": "Heal up.",
+          "next": "urkal_pride_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icecreamsammy",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urkal_q_pride_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5790
+      }
+    },
+    "urkal_wolster_tdone": {
+      "text": "He grunted. Then he patted my head. Dwelf to Dwelf. I may cry. Here, {name}.",
+      "options": [
+        {
+          "id": "urkal_q_wolster_tdone_paid",
+          "text": "Sweet old guy.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-silvermacaroon",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-goatmilk",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-silvermacaroon",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-spellThread",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_q_wolster_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6040
+      }
+    },
+    "urkal_wolster_tin": {
+      "text": "Honey, goat milk and one macaroon. Wolster's heart thanks you. He won't. He just grunts.",
+      "options": [
+        {
+          "id": "urkal_q_wolster_tin_give",
+          "text": "For Wolster.",
+          "next": "urkal_wolster_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-silvermacaroon",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urkal_q_wolster_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6040
+      }
+    },
+    "urkal_reesi_tdone": {
+      "text": "Built it. Climbed it. Leapt. Landed on Trusty. He's fine. For Reesi. Here.",
+      "options": [
+        {
+          "id": "urkal_q_reesi_tdone_paid",
+          "text": "For Reesi.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-cut_sandstone",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-cut_sandstone",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-potionjump",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_q_reesi_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6290
+      }
+    },
+    "urkal_reesi_tin": {
+      "text": "Sandstone and torches! Reesi's tower goes up today. Two floors. Not that big.",
+      "options": [
+        {
+          "id": "urkal_q_reesi_tin_give",
+          "text": "Build it.",
+          "next": "urkal_reesi_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-cut_sandstone",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urkal_q_reesi_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6290
+      }
+    },
+    "urkal_mormo_tdone": {
+      "text": "Minty fresh. My face feels untouched. Like new. Here, {name}.",
+      "options": [
+        {
+          "id": "urkal_q_mormo_tdone_paid",
+          "text": "Fresh face.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-block-white_wool",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-block-white_wool",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-largeManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_q_mormo_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6540
+      }
+    },
+    "urkal_mormo_tin": {
+      "text": "Mint and wool! Scrub the Mormo off me. My face has been touched enough.",
+      "options": [
+        {
+          "id": "urkal_q_mormo_tin_give",
+          "text": "Scrub it.",
+          "next": "urkal_mormo_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-block-white_wool",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urkal_q_mormo_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6540
+      }
+    },
+    "urkal_cookies_tdone": {
+      "text": "He ate them and sent this back. It's cold. Like him. I think it's a joke. Here.",
+      "options": [
+        {
+          "id": "urkal_q_cookies_tdone_paid",
+          "text": "Peace at last.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolatecookie",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-chocolatecookie",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-orangesoda",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-ice",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_q_cookies_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 6790
+      }
+    },
+    "urkal_cookies_tin": {
+      "text": "Cookies and soda! For Xavius. Peace offering. I'm only a little bitter.",
+      "options": [
+        {
+          "id": "urkal_q_cookies_tin_give",
+          "text": "Make peace.",
+          "next": "urkal_cookies_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolatecookie",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urkal_q_cookies_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 6790
+      }
+    },
+    "urkal_lullaby_tdone": {
+      "text": "Trusty sang. The song is called 'K the Kobolds'. K for Kindness. Unter loves it. Here.",
+      "options": [
+        {
+          "id": "urkal_q_lullaby_tdone_paid",
+          "text": "Lovely.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mixtape-blank",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-alestone",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-mixtape-blank",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-alestone",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_q_lullaby_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 7040
+      }
+    },
+    "urkal_lullaby_tin": {
+      "text": "A blank mixtape and Alestones! Trusty, warm up the voice. Unter, warm up the teeth.",
+      "options": [
+        {
+          "id": "urkal_q_lullaby_tin_give",
+          "text": "Record it.",
+          "next": "urkal_lullaby_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mixtape-blank",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-alestone",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urkal_q_lullaby_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7040
+      }
+    },
+    "urkal_frog_tdone": {
+      "text": "Sent with my ticket. No reply yet. A giant frog writes slowly. Here, {name}.",
+      "options": [
+        {
+          "id": "urkal_q_frog_tdone_paid",
+          "text": "Ribbit.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-ochre_froglight",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-block-pearlescent_froglight",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-banana",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-ochre_froglight",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-block-pearlescent_froglight",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-banana",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-treasurekey",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urkal_q_frog_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 7290
+      }
+    },
+    "urkal_frog_tin": {
+      "text": "Froglights and bananas! Tambok will LOVE me. Or eat me. He's a big frog.",
+      "options": [
+        {
+          "id": "urkal_q_frog_tin_give",
+          "text": "For Tambok.",
+          "next": "urkal_frog_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-ochre_froglight",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-block-pearlescent_froglight",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-banana",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urkal_q_frog_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 7290
       }
     }
   },
@@ -3592,6 +6202,50 @@
     "urkal_q_aurora": {
       "title": "Aurora Practice",
       "summary": "Kallark practises Aurora Borealis for the war. Light scrolls and honey for his throat."
+    },
+    "urkal_q_seeds": {
+      "title": "Seeds for a Sibling",
+      "summary": "Kallark wants to plant Annihilus a Pot Puppy sibling. Four Guano and three Worms for the soil."
+    },
+    "urkal_q_fire": {
+      "title": "Fire Drill",
+      "summary": "Fire turns Pot Puppies into Hellhounds. Sea Weed and Dead Fire Coral keep the beard safe."
+    },
+    "urkal_q_carlos": {
+      "title": "Eat or Rescue",
+      "summary": "Carlos mixes up 'rescue' and 'eat'. Bribe him with nuggets and hot dogs. Kallark eats them."
+    },
+    "urkal_q_water": {
+      "title": "Fetch the Water",
+      "summary": "A toast to Fetchthewater, 27th Goblet holder, who never fetched the water. Six bottles."
+    },
+    "urkal_q_pride": {
+      "title": "Bruised Pride",
+      "summary": "Indria Vemtari won the fist fight. Ice Cream Sammies and Raw Meat for Kallark's face."
+    },
+    "urkal_q_wolster": {
+      "title": "Old Dwelf, Old Heart",
+      "summary": "Wolster quit Silver and his heart flutters. Honey, Goat Milk and one Silver Macaroon."
+    },
+    "urkal_q_reesi": {
+      "title": "A Leap for Reesi",
+      "summary": "A two-floor sandstone tower for Reesi Gandolin, so Kallark can take the leap she did."
+    },
+    "urkal_q_mormo": {
+      "title": "Mormo's Hands",
+      "summary": "Mormo the Kobold touched Kallark's face. Mint Leaves and White Wool to scrub it."
+    },
+    "urkal_q_cookies": {
+      "title": "Cookies for Xavius",
+      "summary": "A cookie truce with Xavius, like Phineas brought him. Chocolate cookies and orange soda."
+    },
+    "urkal_q_lullaby": {
+      "title": "Kobold Lullaby",
+      "summary": "Unter hums 'F the Kobolds'. A mixtape for a nicer song, and Alestones for snacks."
+    },
+    "urkal_q_frog": {
+      "title": "A Frog for Tambok",
+      "summary": "Tambok is a giant elven frog. Froglights and Bananas to win him over."
     }
   }
 }

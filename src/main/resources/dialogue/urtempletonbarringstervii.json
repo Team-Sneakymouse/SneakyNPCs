@@ -62,6 +62,139 @@
       ]
     },
     {
+      "node": "urtem_b12_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_b12_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_b12_done"
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-cheese",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urtem_dose_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_dose_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_dose_done"
+        },
+        {
+          "type": "has",
+          "item": "item-largeManaPotion",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-honeycomb",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urtem_escort_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_escort_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_escort_done"
+        },
+        {
+          "type": "has",
+          "item": "item-holyWrit",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtem_settle_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_settle_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_settle_done"
+        },
+        {
+          "type": "has",
+          "item": "item-mintleaf",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-cola",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urtem_alive_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_alive_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_alive_done"
+        },
+        {
+          "type": "has",
+          "item": "item-cake",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-vanillacupcake",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtem_light_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_light_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_light_done"
+        },
+        {
+          "type": "has",
+          "item": "item-paladinemergencyflare",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 1
+        }
+      ]
+    },
+    {
       "node": "porc_gift",
       "if": [
         {
@@ -346,6 +479,79 @@
       ]
     },
     {
+      "node": "op_chant",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_dark"
+        },
+        {
+          "type": "chance",
+          "percent": 35
+        }
+      ]
+    },
+    {
+      "node": "op_sandwich",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_picnic_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_settle_done"
+        },
+        {
+          "type": "chance",
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "node": "op_anniv",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_dark"
+        },
+        {
+          "type": "chance",
+          "percent": 30
+        }
+      ]
+    },
+    {
+      "node": "op_lighthouse",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_light_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_light_done"
+        },
+        {
+          "type": "chance",
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "node": "box_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_game_done"
+        },
+        {
+          "type": "chance",
+          "percent": 40
+        }
+      ]
+    },
+    {
       "node": "greet",
       "also": [
         "op_cats",
@@ -431,6 +637,30 @@
     "urtem_q_sign": {
       "title": "A Proper Sign",
       "summary": "Four driftwood and three gull guano for a sign that spells Temple. Ton. Barring. Ster. right."
+    },
+    "urtem_q_b12": {
+      "title": "B12 for Phineas",
+      "summary": "Two raw meat and two cheese. The beach physician says B12 lives in both. Into the tonic it goes."
+    },
+    "urtem_q_dose": {
+      "title": "A Stronger Dose",
+      "summary": "One large mana potion and two honeycombs for a stronger, sweeter tonic. The bottle is very light lately."
+    },
+    "urtem_q_escort": {
+      "title": "Paladin Escort",
+      "summary": "Three Holy Writs, so the Order sends Templeton a paladin escort. Phineas keeps singing about hurting the doctor."
+    },
+    "urtem_q_settle": {
+      "title": "Settle My Stomach",
+      "summary": "Three mint leaves and a cola, to settle Templeton's stomach after the mystery sandwiches."
+    },
+    "urtem_q_alive": {
+      "title": "Not Dead Yet",
+      "summary": "One cake and three vanilla cupcakes for a party proving Templeton is alive. Phineas says he died a year ago today."
+    },
+    "urtem_q_light": {
+      "title": "The Lighthouse",
+      "summary": "Two Paladin Emergency Flares and a torch, so Templeton can go to the lighthouse that everyone told him to stay away from."
     }
   },
   "nodes": {
@@ -596,7 +826,8 @@
         "{name}. Have you seen a small elf in a cape far too long for him? He owes me one spoonful. Ahem. What is it?",
         "Mind the bottle, {name}, it's the family tonic. Not mine. I'm the sane one. What can I do for you?",
         "{name}! Mind the twins, Anthony and Amy are napping in the sand. Invisible, but napping. What is it?",
-        "Ah, {name}. I just waved at a porc. Personal growth. Glory to the Grand Paladin. What do you need?"
+        "Ah, {name}. I just waved at a porc. Personal growth. Glory to the Grand Paladin. What do you need?",
+        "Ah, {name}. Everybody seems to be concerned about Phineas today. I don't know why. Do mind the cloak."
       ],
       "editor": {
         "x": 40,
@@ -1394,6 +1625,11 @@
           "id": "urtem_mw_help",
           "text": "Let's trick him.",
           "next": "jobs_med"
+        },
+        {
+          "id": "urtem_mw_fetch",
+          "text": "Fetch more medicine?",
+          "next": "jobs_pharm"
         }
       ],
       "editor": {
@@ -1408,6 +1644,17 @@
           "id": "urtem_mc_bones",
           "text": "Skeletons?",
           "next": "q_bones"
+        },
+        {
+          "id": "urtem_mc_worry",
+          "text": "He's acting strange.",
+          "next": "jobs_worry",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urphi_dark"
+            }
+          ]
         },
         {
           "id": "urtem_mc_back",
@@ -4376,6 +4623,1069 @@
         "x": 40,
         "y": 540
       }
+    },
+    "jobs_pharm": {
+      "text": "The tonic is running low. Nobody knows why. Nobody. The beach physician gave me a list. Will you fetch what's on it?",
+      "options": [
+        {
+          "id": "urtem_jp_b12",
+          "text": "What's first?",
+          "next": "q_b12",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_b12_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jp_dose",
+          "text": "A stronger dose?",
+          "next": "q_dose",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_b12_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urtem_q_dose_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jp_back",
+          "text": "Never mind.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 100
+      }
+    },
+    "jobs_worry": {
+      "text": "Strange? He's always strange. But now he's... polite. He says please. He asks about my health. He hums. {name}, I'm frightened.",
+      "options": [
+        {
+          "id": "urtem_jw_escort",
+          "text": "Get some protection.",
+          "next": "q_escort",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_escort_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jw_alive",
+          "text": "He says you're dead.",
+          "next": "q_alive",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_alive_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jw_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 100
+      }
+    },
+    "op_chant": {
+      "text": "Phineas keeps singing a little song. I'm gonna hurt the doctor, I'm gonna make her cry. He wrote it on a gull. Is that about me?",
+      "options": [
+        {
+          "id": "urtem_och_help",
+          "text": "Want protection?",
+          "next": "q_escort",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_escort_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_och_more",
+          "text": "What else is he doing?",
+          "next": "jobs_worry"
+        },
+        {
+          "id": "urtem_och_back",
+          "text": "Probably not.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11840,
+        "y": 100
+      }
+    },
+    "op_sandwich": {
+      "text": "A lady in a pink hat left sandwiches and lemonade on my towel. From Phineas. I ate the sandwich and lemonade. Is that bad?",
+      "options": [
+        {
+          "id": "urtem_osw_bad",
+          "text": "Maybe a little.",
+          "next": "q_settle",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_settle_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_osw_back",
+          "text": "You're fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12260,
+        "y": 100
+      }
+    },
+    "op_anniv": {
+      "text": "Phineas told the whole beach I died a year ago today. I'm right here! On my towel! He brought me flowers. Funeral ones. And cried. Real tears.",
+      "options": [
+        {
+          "id": "urtem_oan_party",
+          "text": "Prove you're alive.",
+          "next": "q_alive",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_alive_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_oan_back",
+          "text": "Creepy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12680,
+        "y": 100
+      }
+    },
+    "op_lighthouse": {
+      "text": "A note on my towel: stay away from the lighthouse, it can be quite dangerous. Signed, a friend. Phineas's handwriting. So naturally I'm going.",
+      "options": [
+        {
+          "id": "urtem_olh_go",
+          "text": "Don't go!",
+          "next": "q_light",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_light_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_olh_back",
+          "text": "Good luck.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13100,
+        "y": 100
+      }
+    },
+    "box_after": {
+      "text": "Phineas gave somebody a box and said I love you. Then he gave ME a box and said I love you. I'm not opening it. ...Should I open it?",
+      "options": [
+        {
+          "id": "urtem_ba_no",
+          "text": "Don't open it.",
+          "next": "greet"
+        },
+        {
+          "id": "urtem_ba_yes",
+          "text": "Open it.",
+          "next": "box_after2"
+        }
+      ],
+      "editor": {
+        "x": 13520,
+        "y": 100
+      }
+    },
+    "box_after2": {
+      "text": "It's a card. Seven of clubs. It says, in crayon: Good luck, buddy. I'm going to miss you. I am going to sleep with my eyes open, {name}.",
+      "options": [
+        {
+          "id": "urtem_ba2_back",
+          "text": "Glory to the Order.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13940,
+        "y": 100
+      }
+    },
+    "q_b12": {
+      "text": "First, B12. The physician says it lives in meat and cheese. Two raw meat, two cheese. I'll stir it into the tonic. He'll never taste it. He tastes everything.",
+      "options": [
+        {
+          "id": "urtem_qb12_take",
+          "text": "Meat and cheese.",
+          "next": "q_b12_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_b12_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qb12_why",
+          "text": "Why?",
+          "next": "q_b12_why"
+        },
+        {
+          "id": "urtem_qb12_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 360
+      }
+    },
+    "q_b12_why": {
+      "text": "Phineas told me his old doctor's B12 only worked when she gave it to him. Why? Maybe I have a special touch, she said. Maybe I do too.",
+      "options": [
+        {
+          "id": "urtem_qb12_take2",
+          "text": "I'll get them.",
+          "next": "q_b12_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_b12_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qb12_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 360
+      }
+    },
+    "q_b12_ok": {
+      "text": "Thank you, {name}. Truly. Do hurry. And if Phineas asks, you haven't seen me. I'm a sandcastle.",
+      "options": [
+        {
+          "id": "urtem_qb12_okb",
+          "text": "Back soon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11840,
+        "y": 360
+      }
+    },
+    "q_dose": {
+      "text": "A stronger dose. One large mana potion, and two honeycombs so it goes down. The bottle has been very light lately. Gulls, probably. Thirsty gulls.",
+      "options": [
+        {
+          "id": "urtem_qdose_take",
+          "text": "Potion and comb.",
+          "next": "q_dose_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_dose_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qdose_why",
+          "text": "Why?",
+          "next": "q_dose_why"
+        },
+        {
+          "id": "urtem_qdose_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12260,
+        "y": 360
+      }
+    },
+    "q_dose_why": {
+      "text": "He asked me yesterday: have you taken your medicine today? Looked right at me. Smiling. I said no. That was mostly true.",
+      "options": [
+        {
+          "id": "urtem_qdose_take2",
+          "text": "I'll get them.",
+          "next": "q_dose_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_dose_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qdose_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12680,
+        "y": 360
+      }
+    },
+    "q_dose_ok": {
+      "text": "Thank you, {name}. Truly. Do hurry. And if Phineas asks, you haven't seen me. I'm a sandcastle.",
+      "options": [
+        {
+          "id": "urtem_qdose_okb",
+          "text": "Back soon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13100,
+        "y": 360
+      }
+    },
+    "q_escort": {
+      "text": "Three Holy Writs and the Order will send me an escort. A proper paladin with a number. Officer... Paladin 81. Someone serious. Please, {name}.",
+      "options": [
+        {
+          "id": "urtem_qescort_take",
+          "text": "Three writs.",
+          "next": "q_escort_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_escort_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qescort_why",
+          "text": "Why?",
+          "next": "q_escort_why"
+        },
+        {
+          "id": "urtem_qescort_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13520,
+        "y": 360
+      }
+    },
+    "q_escort_why": {
+      "text": "He hums it. One, two, three, four. Then he says he would never touch me, I'm one of his most favorite people in the world. Who says that?",
+      "options": [
+        {
+          "id": "urtem_qescort_take2",
+          "text": "I'll get them.",
+          "next": "q_escort_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_escort_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qescort_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13940,
+        "y": 360
+      }
+    },
+    "q_escort_ok": {
+      "text": "Thank you, {name}. Truly. Do hurry. And if Phineas asks, you haven't seen me. I'm a sandcastle.",
+      "options": [
+        {
+          "id": "urtem_qescort_okb",
+          "text": "Back soon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 620
+      }
+    },
+    "q_settle": {
+      "text": "My stomach is making a noise like an air sprite. Three mint leaves and a cola, to settle it. Hurry. Or don't. Probably it's nothing. Probably.",
+      "options": [
+        {
+          "id": "urtem_qsettle_take",
+          "text": "Mint and cola.",
+          "next": "q_settle_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_settle_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qsettle_why",
+          "text": "Why?",
+          "next": "q_settle_why"
+        },
+        {
+          "id": "urtem_qsettle_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 620
+      }
+    },
+    "q_settle_why": {
+      "text": "Why did I eat it? Because he says he loves me and says I'm his favorite doctor. That's why. I see him on a different level than you all.",
+      "options": [
+        {
+          "id": "urtem_qsettle_take2",
+          "text": "I'll get them.",
+          "next": "q_settle_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_settle_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qsettle_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11840,
+        "y": 620
+      }
+    },
+    "q_settle_ok": {
+      "text": "Thank you, {name}. Truly. Do hurry. And if Phineas asks, you haven't seen me. I'm a sandcastle.",
+      "options": [
+        {
+          "id": "urtem_qsettle_okb",
+          "text": "Back soon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12260,
+        "y": 620
+      }
+    },
+    "q_alive": {
+      "text": "A party. To prove I'm alive. One cake and three vanilla cupcakes. Everyone will see me eat them. Dead men don't eat cupcakes. That's science.",
+      "options": [
+        {
+          "id": "urtem_qalive_take",
+          "text": "Cake and cupcakes.",
+          "next": "q_alive_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_alive_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qalive_why",
+          "text": "Why?",
+          "next": "q_alive_why"
+        },
+        {
+          "id": "urtem_qalive_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12680,
+        "y": 620
+      }
+    },
+    "q_alive_why": {
+      "text": "He sat on the dock rolling dice and told Xavius, I miss my brother. This is the anniversary of his death. I was STANDING THERE.",
+      "options": [
+        {
+          "id": "urtem_qalive_take2",
+          "text": "I'll get them.",
+          "next": "q_alive_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_alive_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qalive_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13100,
+        "y": 620
+      }
+    },
+    "q_alive_ok": {
+      "text": "Thank you, {name}. Truly. Do hurry. And if Phineas asks, you haven't seen me. I'm a sandcastle.",
+      "options": [
+        {
+          "id": "urtem_qalive_okb",
+          "text": "Back soon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13520,
+        "y": 620
+      }
+    },
+    "q_light": {
+      "text": "I'm going to the lighthouse. Two Paladin Emergency Flares in case I need rescuing, and a torch in case it's dark. It won't be. Phineas lit it. How thoughtful.",
+      "options": [
+        {
+          "id": "urtem_qlight_take",
+          "text": "Flares and torch.",
+          "next": "q_light_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_light_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qlight_why",
+          "text": "Why?",
+          "next": "q_light_why"
+        },
+        {
+          "id": "urtem_qlight_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13940,
+        "y": 620
+      }
+    },
+    "q_light_why": {
+      "text": "Because a Barringster doesn't stay away from things! Also the note said there's a lot of accidents there, and I'd like to see one. From a distance.",
+      "options": [
+        {
+          "id": "urtem_qlight_take2",
+          "text": "I'll get them.",
+          "next": "q_light_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_light_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qlight_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 880
+      }
+    },
+    "q_light_ok": {
+      "text": "Thank you, {name}. Truly. Do hurry. And if Phineas asks, you haven't seen me. I'm a sandcastle.",
+      "options": [
+        {
+          "id": "urtem_qlight_okb",
+          "text": "Back soon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 880
+      }
+    },
+    "urtem_b12_tdone": {
+      "text": "Stirred in. He took the spoon from ME and said it only works when I give it to him. Maybe I have a special touch. Here.",
+      "options": [
+        {
+          "id": "urtem_q_b12_tdone_paid",
+          "text": "Special touch.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-cheese",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-cheese",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_b12_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urtem_b12_tin": {
+      "text": "Meat and cheese! B12, the physician says. Quickly, before Phineas smells it.",
+      "options": [
+        {
+          "id": "urtem_q_b12_tin_give",
+          "text": "B12, as ordered.",
+          "next": "urtem_b12_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-cheese",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_b12_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "urtem_dose_tdone": {
+      "text": "He gulped it and asked: have you taken your medicine today? I took one sip. For quality control. Here, a writ. Don't tell Mother.",
+      "options": [
+        {
+          "id": "urtem_q_dose_tdone_paid",
+          "text": "Quality control.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-largeManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-largeManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-honeycomb",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_dose_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urtem_dose_tin": {
+      "text": "The stronger dose! And honeycomb! He'll gulp it right down. Probably. Hopefully.",
+      "options": [
+        {
+          "id": "urtem_q_dose_tin_give",
+          "text": "Stronger dose.",
+          "next": "urtem_dose_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-largeManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_dose_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "urtem_escort_tdone": {
+      "text": "Paladin 81 is on his way. Phineas waved at him and said, I don't trust officers, so why would I talk to one? Then hugged him. Here.",
+      "options": [
+        {
+          "id": "urtem_q_escort_tdone_paid",
+          "text": "Stay safe.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-holyWrit",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_escort_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urtem_escort_tin": {
+      "text": "Holy Writs! Three! The Order will send me a proper escort. With a number!",
+      "options": [
+        {
+          "id": "urtem_q_escort_tin_give",
+          "text": "Three writs.",
+          "next": "urtem_escort_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-holyWrit",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_escort_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "urtem_settle_tdone": {
+      "text": "Better. Much better. Nothing was in the sandwiches. He says I'm his favorite doctor. I trust him. I trust him now. Mostly. Here.",
+      "options": [
+        {
+          "id": "urtem_q_settle_tdone_paid",
+          "text": "Mostly?",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-cola",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-sodapop",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_settle_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urtem_settle_tin": {
+      "text": "Mint! And cola! My stomach thanks you. It's making a noise like Xavier the sprite.",
+      "options": [
+        {
+          "id": "urtem_q_settle_tin_give",
+          "text": "Settle down.",
+          "next": "urtem_settle_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_settle_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "urtem_alive_tdone": {
+      "text": "Everyone came. Phineas ate four cupcakes and told Jenathorn it was a lovely memorial. Then he hugged me. Too long. Here, cookies.",
+      "options": [
+        {
+          "id": "urtem_q_alive_tdone_paid",
+          "text": "Happy not-dying.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-vanillacupcake",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-vanillacupcake",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-scootcookie",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_alive_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urtem_alive_tin": {
+      "text": "Cake! Cupcakes! The not-dead party is ON. Everyone, look at me. Alive! Chewing!",
+      "options": [
+        {
+          "id": "urtem_q_alive_tin_give",
+          "text": "Party time.",
+          "next": "urtem_alive_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cake",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-vanillacupcake",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_alive_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "urtem_light_tdone": {
+      "text": "I went. Nobody fell. Phineas was at the top, waving. Gotta be careful, someone could fall, he said. Then the hug. Near the edge. Here.",
+      "options": [
+        {
+          "id": "urtem_q_light_tdone_paid",
+          "text": "Glad you're back.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-paladinemergencyflare",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-paladinemergencyflare",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_light_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urtem_light_tin": {
+      "text": "Flares and a torch. Right. The lighthouse. Off I go. If I'm not back in an hour, I'm still alive. Probably.",
+      "options": [
+        {
+          "id": "urtem_q_light_tin_give",
+          "text": "Be careful.",
+          "next": "urtem_light_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-paladinemergencyflare",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_light_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
     }
   }
 }

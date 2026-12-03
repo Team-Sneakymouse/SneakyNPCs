@@ -502,6 +502,199 @@
       ]
     },
     {
+      "node": "dark_turn",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urphi_dark"
+        },
+        {
+          "type": "flag",
+          "flag": "urphi_q_swap_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urphi_q_cards_done"
+        },
+        {
+          "type": "rep",
+          "min": 8
+        }
+      ]
+    },
+    {
+      "node": "dark_turn",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urphi_dark"
+        },
+        {
+          "type": "flag",
+          "flag": "urphi_q_honey_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urphi_q_cards_done"
+        },
+        {
+          "type": "rep",
+          "min": 8
+        }
+      ]
+    },
+    {
+      "node": "urphi_toes_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_toes_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_toes_done"
+        },
+        {
+          "type": "has",
+          "item": "item-chickennugget",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urphi_picnic_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_picnic_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_picnic_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bread",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-orangesoda",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urphi_photos_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_photos_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_photos_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scryingprism",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-glassShards",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urphi_light_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_light_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_light_done"
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urphi_scuba_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_scuba_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_scuba_done"
+        },
+        {
+          "type": "has",
+          "item": "item-ballandchain",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urphi_tape_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_tape_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_tape_done"
+        },
+        {
+          "type": "has",
+          "item": "item-ducttape",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urphi_game_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_game_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_game_done"
+        },
+        {
+          "type": "has",
+          "item": "item-playingcard",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-blood",
+          "amount": 3
+        }
+      ]
+    },
+    {
       "node": "swap_after",
       "if": [
         {
@@ -551,6 +744,56 @@
           "type": "chance",
           "percent": 25
         }
+      ]
+    },
+    {
+      "node": "picnic_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_picnic_done"
+        },
+        {
+          "type": "chance",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "node": "game_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_game_done"
+        },
+        {
+          "type": "chance",
+          "percent": 30
+        }
+      ]
+    },
+    {
+      "node": "dgreet",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_dark"
+        }
+      ],
+      "also": [
+        "dop_toes",
+        "dop_water",
+        "dop_chant",
+        "dop_monica",
+        "dop_guns",
+        "dop_russians",
+        "dop_friend",
+        "dop_pictures",
+        "op_cards",
+        "op_bones",
+        "op_cat",
+        "op_gnome",
+        "op_shells"
       ]
     },
     {
@@ -689,7 +932,9 @@
         "Oh, it's {name}. The sun is too bright here. I can only see your bones if I squint. Good bones. What's up?",
         "Ninety-nine cards and you're not one of them, {name}. Yet. Hehe. What do you want?",
         "Yeah! Oh, it's {name}. I thought a quest got done. Did a quest get done? No? What do you want, then?",
-        "{name}! I drew you on my Kindred card. You're not related to me. The card was wrong. Cards that exist are always wrong. What's up?"
+        "{name}! I drew you on my Kindred card. You're not related to me. The card was wrong. Cards that exist are always wrong. What's up?",
+        "This looks like a great spot for a walk, {name}! Pink sky, big sea, nobody around. What do you need? Cards?",
+        "Hi, friend! Don't worry, you're just friend. What do you want? Is it cards? It's cards."
       ],
       "editor": {
         "x": 40,
@@ -828,7 +1073,10 @@
       "editor": {
         "x": 5590,
         "y": 40
-      }
+      },
+      "alt": [
+        "Templeton's coming with the bottle. I asked my old doctor once: why does it only seem to work when YOU give it to me? She said special touch. Yuck."
+      ]
     },
     "op_grandpa": {
       "text": "I wrote a letter to Grandpa Bopen. He's not my grandpa. He's a skeleton king. He kidnapped me. Best summer ever. Do you think Thalassa has a mailbox?",
@@ -926,7 +1174,10 @@
       "editor": {
         "x": 7070,
         "y": 40
-      }
+      },
+      "alt": [
+        "Practicing my war face. Grrrr. You know what I always say? If it's fun, I'm doing it. War sounds SO fun. Glory to the Grand Paladin!"
+      ]
     },
     "op_chat": {
       "text": "Psst. {name}. Can you hear them? The chat. Thousands of them, typing. They want me to go on an adventure. Chat would LOVE it if I came.",
@@ -1198,7 +1449,10 @@
       "editor": {
         "x": 1150,
         "y": 3290
-      }
+      },
+      "alt": [
+        "Still here? You're doing really good work, {name}. I like working with you."
+      ]
     },
     "jobs4": {
       "text": "More? You're greedy. I like greedy. Cabalists are greedy for darkness. I'm greedy for cards.",
@@ -6612,6 +6866,1775 @@
         "x": 40,
         "y": 6290
       }
+    },
+    "dark_turn": {
+      "text": "{name}. Shh. Someone's been sipping my medicine. Not me. Now the bones talk back, and they're SO funny. Should we die together?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urphi_dark"
+        }
+      ],
+      "once": true,
+      "options": [
+        {
+          "id": "urphi_dt_what",
+          "text": "What?!",
+          "next": "dark_turn2"
+        },
+        {
+          "id": "urphi_dt_no",
+          "text": "No, thank you.",
+          "next": "dark_turn2"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 100
+      }
+    },
+    "dark_turn2": {
+      "text": "No, I just asked if you wanted to die and then thought I would scare ya. That's because it is scary, silly. Want to play a game?",
+      "options": [
+        {
+          "id": "urphi_dt2_game",
+          "text": "What game?",
+          "next": "djobs1"
+        },
+        {
+          "id": "urphi_dt2_ok",
+          "text": "Are you okay?",
+          "next": "dark_ok"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 100
+      }
+    },
+    "dark_ok": {
+      "text": "Everything's fine. I'm just rolling some dice today, that's all. Spending some time with myself. I miss my brother.",
+      "options": [
+        {
+          "id": "urphi_dok_bro",
+          "text": "Templeton's right there.",
+          "next": "dark_bro"
+        },
+        {
+          "id": "urphi_dok_back",
+          "text": "Okay...",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11840,
+        "y": 100
+      }
+    },
+    "dark_bro": {
+      "text": "Is he? Today's when my brother died a year ago. I tried to help, but I couldn't help. ...Oh! There he is. Hi, Templeton! Hehe.",
+      "options": [
+        {
+          "id": "urphi_dbro_back",
+          "text": "That's not funny.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 12260,
+        "y": 100
+      }
+    },
+    "dgreet": {
+      "text": "Hello, {name}! I've got a game and you're gonna like it. Or you're not. Hehe. What do you want?",
+      "alt": [
+        "{name}! This looks like a great spot for a walk. Just you and me and the big, deep water.",
+        "Hi, friend. Don't worry, you're just friend. Not food. Probably not food. What do you want?",
+        "I'm having a fun time, {name}. I'll let you know later when the game really gets going, okay?",
+        "Hello, bones. I mean {name}. I mean bones. Hehe. Brother says names. Brother says lots of things."
+      ],
+      "options": [
+        {
+          "id": "urphi_dg_game",
+          "text": "The game?",
+          "next": "djobs1"
+        },
+        {
+          "id": "urphi_dg_talk",
+          "text": "Let's talk.",
+          "next": "dtopics"
+        },
+        {
+          "id": "urphi_dg_scared",
+          "text": "You're scaring me.",
+          "next": "dscared"
+        }
+      ],
+      "editor": {
+        "x": 12680,
+        "y": 100
+      }
+    },
+    "dscared": {
+      "text": "That's because it is scary, silly. I mean, you have to understand. If it's fun, I'm doing it.",
+      "options": [
+        {
+          "id": "urphi_dsc_back",
+          "text": "Right.",
+          "next": "dgreet"
+        },
+        {
+          "id": "urphi_dsc_old",
+          "text": "Where's the old you?",
+          "next": "dold"
+        }
+      ],
+      "editor": {
+        "x": 13100,
+        "y": 100
+      }
+    },
+    "dold": {
+      "text": "Old me? Right here! Hello, bones! Cards! See? Same Phinease. The medicine just made him quieter. Now he gets to talk too.",
+      "options": [
+        {
+          "id": "urphi_dold_cards",
+          "text": "Cards, then.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_dold_back",
+          "text": "Great.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13520,
+        "y": 100
+      }
+    },
+    "dop_toes": {
+      "text": "Did you know I only have one kidney? And I don't have any friends. Well. I had a friend, Jeff. I ate his toes. He still came back. Friendship!",
+      "options": [
+        {
+          "id": "urphi_dot_toes",
+          "text": "You ATE his toes?",
+          "next": "dtoes"
+        },
+        {
+          "id": "urphi_dot_back",
+          "text": "Hi, Phinease.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13940,
+        "y": 100
+      }
+    },
+    "dtoes": {
+      "text": "I mean, I ate your toes months ago, didn't I? That's what I told him. He said ow. Don't worry, {name}. You're wearing shoes.",
+      "options": [
+        {
+          "id": "urphi_dto_back",
+          "text": "Keeping my shoes on.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 360
+      }
+    },
+    "dop_water": {
+      "text": "You know what? A lot of people die here. It'd be real easy to, you know, just dump a body in the water. It's not good getting your clothes wet, though.",
+      "options": [
+        {
+          "id": "urphi_dow_who",
+          "text": "Whose body?",
+          "next": "dwater2"
+        },
+        {
+          "id": "urphi_dow_back",
+          "text": "Please don't.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 360
+      }
+    },
+    "dwater2": {
+      "text": "Nobody's! Silly. Whoa, no, I'm fine. This happens a lot. I always slip in the water. Everyone slips. Some people just stay down there.",
+      "options": [
+        {
+          "id": "urphi_dw2_back",
+          "text": "Okay.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11840,
+        "y": 360
+      }
+    },
+    "dop_chant": {
+      "text": "I'm gonna hurt the doctor, I'm gonna make her cry. I'm gonna hurt the doctor, someone's gonna die. One, two, three, four! It's a song. For Templeton.",
+      "options": [
+        {
+          "id": "urphi_doc_doc",
+          "text": "He's no doctor.",
+          "next": "dchant2"
+        },
+        {
+          "id": "urphi_doc_back",
+          "text": "Catchy.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 12260,
+        "y": 360
+      }
+    },
+    "dchant2": {
+      "text": "He gives me the spoon. That makes him my doctor. I would never touch you, Templeton. You're one of my most favorite people in the world. I practice that part.",
+      "options": [
+        {
+          "id": "urphi_dc2_back",
+          "text": "That's worse.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 12680,
+        "y": 360
+      }
+    },
+    "dop_monica": {
+      "text": "Tell me more about Monica. How rich? Oh, this Monica sounds like an interesting person. It's a shame it's impossible for me to meet her.",
+      "options": [
+        {
+          "id": "urphi_dom_gpo",
+          "text": "She saved you.",
+          "next": "dmonica2"
+        },
+        {
+          "id": "urphi_dom_back",
+          "text": "Glory to her.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13100,
+        "y": 360
+      }
+    },
+    "dmonica2": {
+      "text": "She did! Back in the city I called her a bad word. Oh, yeah, that b- GLORY TO THE GRAND PALADIN. See? My mouth fixes it now. She sounds... wonderful.",
+      "options": [
+        {
+          "id": "urphi_dm2_back",
+          "text": "Very loyal.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13520,
+        "y": 360
+      }
+    },
+    "dop_guns": {
+      "text": "I don't really like guns. I really don't like guns. Guns are loud. Bones are quiet. You didn't shoot anyone with a gun, did you, {name}?",
+      "options": [
+        {
+          "id": "urphi_dog_no",
+          "text": "No, never.",
+          "next": "dguns2"
+        },
+        {
+          "id": "urphi_dog_yes",
+          "text": "Maybe once?",
+          "next": "dguns3"
+        }
+      ],
+      "editor": {
+        "x": 13940,
+        "y": 360
+      }
+    },
+    "dguns2": {
+      "text": "Good. Then we're gonna be good friends. Because I didn't want to have to drive a chariot into the lamp oil. It explodes, you know.",
+      "options": [
+        {
+          "id": "urphi_dg2_back",
+          "text": "Good friends.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 620
+      }
+    },
+    "dguns3": {
+      "text": "Hehe. Wrong answer, but a fun one. You know if you crash a cart into the oil jars, they explode, right? Just asking. For a card.",
+      "options": [
+        {
+          "id": "urphi_dg3_back",
+          "text": "I was joking!",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 620
+      }
+    },
+    "dop_russians": {
+      "text": "They're going to get me. I know they are. The organ harvesters. I only have one kidney, and everyone says you need someone to get you. Will you get me?",
+      "options": [
+        {
+          "id": "urphi_dor_yes",
+          "text": "I'll get you.",
+          "next": "drus2"
+        },
+        {
+          "id": "urphi_dor_back",
+          "text": "There's no harvesters.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11840,
+        "y": 620
+      }
+    },
+    "drus2": {
+      "text": "Yay! I told the paladins all about the harvesters. Full name and number. I hope that makes a really believable story. Hehe. It's true. Mostly.",
+      "options": [
+        {
+          "id": "urphi_dr2_back",
+          "text": "Mostly?",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 12260,
+        "y": 620
+      }
+    },
+    "dop_friend": {
+      "text": "I just hope Jeff's in town, because he's my only friend. Jeff paid me to be a friend. How do you think I found Victor? Do you want to be paid, {name}?",
+      "options": [
+        {
+          "id": "urphi_dof_job",
+          "text": "Paid for what?",
+          "next": "djobs1"
+        },
+        {
+          "id": "urphi_dof_back",
+          "text": "No, thanks.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 12680,
+        "y": 620
+      }
+    },
+    "dop_pictures": {
+      "text": "It's all about the pictures, {name}. It's all about the pictures. If Templeton sneaks a sip, you take a picture. Hehe. I like working with you.",
+      "options": [
+        {
+          "id": "urphi_dop_back",
+          "text": "Sure, boss.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13100,
+        "y": 620
+      }
+    },
+    "dtopics": {
+      "text": "Talk? Okay. Sit close. Closer. Not that close, you'll fall in. Gotta be careful, though. Someone could fall.",
+      "options": [
+        {
+          "id": "urphi_dtp_city",
+          "text": "Where were you before?",
+          "next": "dcity"
+        },
+        {
+          "id": "urphi_dtp_doc",
+          "text": "Your old doctor?",
+          "next": "ddoc"
+        },
+        {
+          "id": "urphi_dtp_bro",
+          "text": "About your brother...",
+          "next": "dbro2"
+        }
+      ],
+      "editor": {
+        "x": 13520,
+        "y": 620
+      }
+    },
+    "dcity": {
+      "text": "Before the universe broke, I lived in a city. Cars, gas pumps, a lighthouse. And a prison. Don't worry, Jeff, we spent so much time in prison. Good times.",
+      "options": [
+        {
+          "id": "urphi_dci_more",
+          "text": "What happened there?",
+          "next": "dcity2"
+        },
+        {
+          "id": "urphi_dci_back",
+          "text": "Nice.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13940,
+        "y": 620
+      }
+    },
+    "dcity2": {
+      "text": "I made friends! Jeff, Victor, Bill Lustman, Mildred in the pink hat, Tony who takes pictures. Then I made them play a game. Most of them still have toes.",
+      "options": [
+        {
+          "id": "urphi_dc2b_most",
+          "text": "Most of them?",
+          "next": "dcity3"
+        },
+        {
+          "id": "urphi_dc2b_back",
+          "text": "I'm leaving.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 880
+      }
+    },
+    "dcity3": {
+      "text": "Victor didn't get the scuba gear. You know, I warned him. I said you gotta get the scuba gear. He was very quiet after. No tongue makes you quiet.",
+      "options": [
+        {
+          "id": "urphi_dc3_back",
+          "text": "Oh no.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 880
+      }
+    },
+    "ddoc": {
+      "text": "Dr. Hart gave me B12. Why does it only seem to work when you give it to me, I asked. Now Templeton gives me the spoon. Same question. Funny, huh?",
+      "options": [
+        {
+          "id": "urphi_ddo_why",
+          "text": "Why's that funny?",
+          "next": "ddoc2"
+        },
+        {
+          "id": "urphi_ddo_back",
+          "text": "Very funny.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11840,
+        "y": 880
+      }
+    },
+    "ddoc2": {
+      "text": "Because he's sipping it! The bottle's lighter every day. Maybe he has a special touch. I'll find out what kind. Have you taken your medicine today?",
+      "options": [
+        {
+          "id": "urphi_dd2_back",
+          "text": "Not funny.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 12260,
+        "y": 880
+      }
+    },
+    "dbro2": {
+      "text": "I tried to help, but I couldn't help. I couldn't help. I really wanted to help. Don't touch me, please. Please don't touch me. ...Okay! Cards?",
+      "options": [
+        {
+          "id": "urphi_db2_cards",
+          "text": "Okay. Cards.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12680,
+        "y": 880
+      }
+    },
+    "djobs1": {
+      "text": "The game! Every game needs players. You're a good player, {name}. Pick a job. I'll pay. I always pay. Eventually.",
+      "options": [
+        {
+          "id": "urphi_dj1_toes",
+          "text": "Something to snack on?",
+          "next": "q_toes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_toes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_dj1_picnic",
+          "text": "A delivery?",
+          "next": "q_picnic",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_toes_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urphi_q_picnic_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_dj1_more",
+          "text": "What else?",
+          "next": "djobs2"
+        }
+      ],
+      "editor": {
+        "x": 13100,
+        "y": 880
+      }
+    },
+    "djobs2": {
+      "text": "Ooh, the next round. You're doing really good work. I like working with you.",
+      "options": [
+        {
+          "id": "urphi_dj2_photos",
+          "text": "Some spying?",
+          "next": "q_photos",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_picnic_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urphi_q_photos_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_dj2_light",
+          "text": "The lighthouse?",
+          "next": "q_light",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_photos_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urphi_q_light_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_dj2_more",
+          "text": "What else?",
+          "next": "djobs3"
+        }
+      ],
+      "editor": {
+        "x": 13520,
+        "y": 880
+      }
+    },
+    "djobs3": {
+      "text": "The deep end. Gotta be careful, though. Someone could fall.",
+      "options": [
+        {
+          "id": "urphi_dj3_scuba",
+          "text": "Someone's swimming?",
+          "next": "q_scuba",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_light_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urphi_q_scuba_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_dj3_tape",
+          "text": "Someone talks too much?",
+          "next": "q_tape",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_scuba_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urphi_q_tape_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_dj3_more",
+          "text": "What else?",
+          "next": "djobs4"
+        }
+      ],
+      "editor": {
+        "x": 13940,
+        "y": 880
+      }
+    },
+    "djobs4": {
+      "text": "The last game. It's our last game, {name}. Is that okay? I'm going to take that as a consent for yes.",
+      "options": [
+        {
+          "id": "urphi_dj4_game",
+          "text": "Deal me in.",
+          "next": "q_game",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_tape_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_light_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urphi_q_game_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_dj4_wait",
+          "text": "Who's missing?",
+          "next": "dwait",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_tape_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urtem_q_light_done"
+            }
+          ]
+        },
+        {
+          "id": "urphi_dj4_back",
+          "text": "Not yet.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 1140
+      }
+    },
+    "dwait": {
+      "text": "Templeton has to go to the lighthouse first. He will. Everyone told him not to. Ask him about it. He loves being told things.",
+      "options": [
+        {
+          "id": "urphi_dw_back",
+          "text": "I'll ask him.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 1140
+      }
+    },
+    "q_toes": {
+      "text": "Jeff had ten toes. Then I got hungry. Bring me six chicken nuggets. Little, crunchy, toe-shaped. Dr. Hart would get mad at me if I ate real toes.",
+      "options": [
+        {
+          "id": "urphi_qtoes_take",
+          "text": "Six nuggets.",
+          "next": "q_toes_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_toes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qtoes_why",
+          "text": "Why?",
+          "next": "q_toes_why"
+        },
+        {
+          "id": "urphi_qtoes_no",
+          "text": "Not now.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11840,
+        "y": 1140
+      }
+    },
+    "q_toes_why": {
+      "text": "Because toes are the best part! Ten per person, and nobody counts. Can I eat his toes, I asked. Jeff said I could do whatever I want.",
+      "options": [
+        {
+          "id": "urphi_qtoes_take2",
+          "text": "Fine. I'll do it.",
+          "next": "q_toes_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_toes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qtoes_no2",
+          "text": "No way.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 12260,
+        "y": 1140
+      }
+    },
+    "q_toes_ok": {
+      "text": "Good. Then we're gonna be good friends. Don't tell Templeton. Or do. It's fun either way.",
+      "options": [
+        {
+          "id": "urphi_qtoes_okb",
+          "text": "Back soon.",
+          "next": "dgreet"
+        },
+        {
+          "id": "urphi_qtoes_okm",
+          "text": "Other jobs?",
+          "next": "djobs1"
+        }
+      ],
+      "editor": {
+        "x": 12680,
+        "y": 1140
+      }
+    },
+    "q_picnic": {
+      "text": "I want to send a picnic to my favorite doctor. Templeton! Three bread for sandwiches, two orange sodas for lemonade. Wear a pink hat. Nobody suspects a pink hat.",
+      "options": [
+        {
+          "id": "urphi_qpicnic_take",
+          "text": "Bread and soda.",
+          "next": "q_picnic_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_picnic_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qpicnic_why",
+          "text": "Why?",
+          "next": "q_picnic_why"
+        },
+        {
+          "id": "urphi_qpicnic_no",
+          "text": "Not now.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13100,
+        "y": 1140
+      }
+    },
+    "q_picnic_why": {
+      "text": "Mildred delivered Dr. Hart's sandwiches. An older lady with a pink sun hat. Dr. Hart ate them all. She trusted me. Nothing was in them. Probably.",
+      "options": [
+        {
+          "id": "urphi_qpicnic_take2",
+          "text": "Fine. I'll do it.",
+          "next": "q_picnic_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_picnic_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qpicnic_no2",
+          "text": "No way.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13520,
+        "y": 1140
+      }
+    },
+    "q_picnic_ok": {
+      "text": "Good. Then we're gonna be good friends. Don't tell Templeton. Or do. It's fun either way.",
+      "options": [
+        {
+          "id": "urphi_qpicnic_okb",
+          "text": "Back soon.",
+          "next": "dgreet"
+        },
+        {
+          "id": "urphi_qpicnic_okm",
+          "text": "Other jobs?",
+          "next": "djobs1"
+        }
+      ],
+      "editor": {
+        "x": 13940,
+        "y": 1140
+      }
+    },
+    "q_photos": {
+      "text": "Watch Templeton for me. When he sips the tonic, take a picture. A scrying prism is a camera if you squint. One prism and three glass shards for lenses.",
+      "options": [
+        {
+          "id": "urphi_qphotos_take",
+          "text": "Prism and glass.",
+          "next": "q_photos_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_photos_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qphotos_why",
+          "text": "Why?",
+          "next": "q_photos_why"
+        },
+        {
+          "id": "urphi_qphotos_no",
+          "text": "Not now.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 1400
+      }
+    },
+    "q_photos_why": {
+      "text": "It's all about the pictures. Tony took my pictures. Just stick to him like glue. He won't even know you're listening. He'll just be background noise.",
+      "options": [
+        {
+          "id": "urphi_qphotos_take2",
+          "text": "Fine. I'll do it.",
+          "next": "q_photos_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_photos_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qphotos_no2",
+          "text": "No way.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 1400
+      }
+    },
+    "q_photos_ok": {
+      "text": "Good. Then we're gonna be good friends. Don't tell Templeton. Or do. It's fun either way.",
+      "options": [
+        {
+          "id": "urphi_qphotos_okb",
+          "text": "Back soon.",
+          "next": "dgreet"
+        },
+        {
+          "id": "urphi_qphotos_okm",
+          "text": "Other jobs?",
+          "next": "djobs1"
+        }
+      ],
+      "editor": {
+        "x": 11840,
+        "y": 1400
+      }
+    },
+    "q_light": {
+      "text": "Could you tell everyone to stay away from the lighthouse? It's really dangerous. I'll light it up so they know where not to go. Four torches, two oil.",
+      "options": [
+        {
+          "id": "urphi_qlight_take",
+          "text": "Torches and oil.",
+          "next": "q_light_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_light_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qlight_why",
+          "text": "Why?",
+          "next": "q_light_why"
+        },
+        {
+          "id": "urphi_qlight_no",
+          "text": "Not now.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 12260,
+        "y": 1400
+      }
+    },
+    "q_light_why": {
+      "text": "I've heard there's a lot of accidents that happen there. I want to make sure my friends stay safe. Especially the ones who never listen. Like brother.",
+      "options": [
+        {
+          "id": "urphi_qlight_take2",
+          "text": "Fine. I'll do it.",
+          "next": "q_light_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_light_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qlight_no2",
+          "text": "No way.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 12680,
+        "y": 1400
+      }
+    },
+    "q_light_ok": {
+      "text": "Good. Then we're gonna be good friends. Don't tell Templeton. Or do. It's fun either way.",
+      "options": [
+        {
+          "id": "urphi_qlight_okb",
+          "text": "Back soon.",
+          "next": "dgreet"
+        },
+        {
+          "id": "urphi_qlight_okm",
+          "text": "Other jobs?",
+          "next": "djobs1"
+        }
+      ],
+      "editor": {
+        "x": 13100,
+        "y": 1400
+      }
+    },
+    "q_scuba": {
+      "text": "A friend is going swimming. He doesn't know yet. Bring me a ball and chain and five sea weed. The sea weed is decoration. The chain is also decoration.",
+      "options": [
+        {
+          "id": "urphi_qscuba_take",
+          "text": "Chain and weed.",
+          "next": "q_scuba_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_scuba_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qscuba_why",
+          "text": "Why?",
+          "next": "q_scuba_why"
+        },
+        {
+          "id": "urphi_qscuba_no",
+          "text": "Not now.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13520,
+        "y": 1400
+      }
+    },
+    "q_scuba_why": {
+      "text": "I just need to have you be unconscious there for me, friend. That's what I told Victor. You know, I warned him. I said you gotta get the scuba gear.",
+      "options": [
+        {
+          "id": "urphi_qscuba_take2",
+          "text": "Fine. I'll do it.",
+          "next": "q_scuba_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_scuba_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qscuba_no2",
+          "text": "No way.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13940,
+        "y": 1400
+      }
+    },
+    "q_scuba_ok": {
+      "text": "Good. Then we're gonna be good friends. Don't tell Templeton. Or do. It's fun either way.",
+      "options": [
+        {
+          "id": "urphi_qscuba_okb",
+          "text": "Back soon.",
+          "next": "dgreet"
+        },
+        {
+          "id": "urphi_qscuba_okm",
+          "text": "Other jobs?",
+          "next": "djobs1"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 1660
+      }
+    },
+    "q_tape": {
+      "text": "Someone talks to the paladins too much. Bring me three duct tape. It's kinder than the other way. The other way is a knife. I asked first. I always ask.",
+      "options": [
+        {
+          "id": "urphi_qtape_take",
+          "text": "Three duct tape.",
+          "next": "q_tape_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_tape_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qtape_why",
+          "text": "Why?",
+          "next": "q_tape_why"
+        },
+        {
+          "id": "urphi_qtape_no",
+          "text": "Not now.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 1660
+      }
+    },
+    "q_tape_why": {
+      "text": "I'm about to cut out his tongue. Is there anything else you would like done to him? That's what I asked Jeff. Tape is the polite version. I'm polite now.",
+      "options": [
+        {
+          "id": "urphi_qtape_take2",
+          "text": "Fine. I'll do it.",
+          "next": "q_tape_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_tape_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qtape_no2",
+          "text": "No way.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11840,
+        "y": 1660
+      }
+    },
+    "q_tape_ok": {
+      "text": "Good. Then we're gonna be good friends. Don't tell Templeton. Or do. It's fun either way.",
+      "options": [
+        {
+          "id": "urphi_qtape_okb",
+          "text": "Back soon.",
+          "next": "dgreet"
+        },
+        {
+          "id": "urphi_qtape_okm",
+          "text": "Other jobs?",
+          "next": "djobs1"
+        }
+      ],
+      "editor": {
+        "x": 12260,
+        "y": 1660
+      }
+    },
+    "q_game": {
+      "text": "Our last game. Templeton went to the lighthouse, like everyone told him not to. Bring me one playing card and three blood. Card to deal him in. Blood to sign.",
+      "options": [
+        {
+          "id": "urphi_qgame_take",
+          "text": "Card and blood.",
+          "next": "q_game_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_game_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qgame_why",
+          "text": "Why?",
+          "next": "q_game_why"
+        },
+        {
+          "id": "urphi_qgame_no",
+          "text": "Not now.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 12680,
+        "y": 1660
+      }
+    },
+    "q_game_why": {
+      "text": "Can you go and tell Templeton that Phinease has done something terrible? Say it's a life and death emergency. ...No, wait. Bring the card first. Hehe.",
+      "options": [
+        {
+          "id": "urphi_qgame_take2",
+          "text": "Fine. I'll do it.",
+          "next": "q_game_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_game_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qgame_no2",
+          "text": "No way.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13100,
+        "y": 1660
+      }
+    },
+    "q_game_ok": {
+      "text": "Good. Then we're gonna be good friends. Don't tell Templeton. Or do. It's fun either way.",
+      "options": [
+        {
+          "id": "urphi_qgame_okb",
+          "text": "Back soon.",
+          "next": "dgreet"
+        },
+        {
+          "id": "urphi_qgame_okm",
+          "text": "Other jobs?",
+          "next": "djobs1"
+        }
+      ],
+      "editor": {
+        "x": 13520,
+        "y": 1660
+      }
+    },
+    "picnic_after": {
+      "text": "Templeton ate the sandwiches! All of them! And the lemonade! He asked me, is that bad? Hehe. No. Probably not. He's fine. He's FINE.",
+      "options": [
+        {
+          "id": "urphi_pa_back",
+          "text": "Is he fine?",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 13940,
+        "y": 1660
+      }
+    },
+    "game_after": {
+      "text": "{name}! Should we die together? ...Kidding! I'm a good boy now. The Grand Paladin needs me for the war. Enemies first. Brother later. Glory!",
+      "options": [
+        {
+          "id": "urphi_ga_glory",
+          "text": "Glory to her.",
+          "next": "dgreet"
+        },
+        {
+          "id": "urphi_ga_later",
+          "text": "Brother LATER?",
+          "next": "game_after2"
+        }
+      ],
+      "editor": {
+        "x": 11000,
+        "y": 1920
+      }
+    },
+    "game_after2": {
+      "text": "Good luck, buddy. I'm going to miss you. That's what I'll say. To the enemy! Obviously the enemy. Why are you looking at me like that?",
+      "options": [
+        {
+          "id": "urphi_ga2_back",
+          "text": "No reason.",
+          "next": "dgreet"
+        }
+      ],
+      "editor": {
+        "x": 11420,
+        "y": 1920
+      }
+    },
+    "urphi_toes_tdone": {
+      "text": "Crunch. Crunch. Just like Jeff's. Here, a card that doesn't exist: Toe Collector, holo. It looks like a two of spades. Two toes.",
+      "options": [
+        {
+          "id": "urphi_q_toes_tdone_paid",
+          "text": "Gross. Thanks.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chickennugget",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-chickennugget",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_toes_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urphi_toes_tin": {
+      "text": "Are those... toes? Six little crunchy toes? Oh, nuggets. Even better. Nuggets don't kick.",
+      "options": [
+        {
+          "id": "urphi_q_toes_tin_give",
+          "text": "Six toes. Nuggets.",
+          "next": "urphi_toes_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chickennugget",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_toes_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "urphi_picnic_tdone": {
+      "text": "Delivered to his towel. Nothing in them. I promise. I would never touch you, Templeton. Here, pink darts. Pink like the hat.",
+      "options": [
+        {
+          "id": "urphi_q_picnic_tdone_paid",
+          "text": "Nothing in them?",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-orangesoda",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pinkdart",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_picnic_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urphi_picnic_tin": {
+      "text": "Bread and lemonade! Well, orange soda. A picnic for my favorite doctor! Did you wear the pink hat?",
+      "options": [
+        {
+          "id": "urphi_q_picnic_tin_give",
+          "text": "Picnic's ready.",
+          "next": "urphi_picnic_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_picnic_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "urphi_photos_tdone": {
+      "text": "Look. Templeton, sipping. Templeton, sipping again. Templeton, looking at the camera. Feel like I paid you money. Come on, take it.",
+      "options": [
+        {
+          "id": "urphi_q_photos_tdone_paid",
+          "text": "Nice pictures.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scryingprism",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scryingprism",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-glassShards",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_photos_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urphi_photos_tin": {
+      "text": "A camera! Lenses! It's all about the pictures, {name}. It's all about the pictures!",
+      "options": [
+        {
+          "id": "urphi_q_photos_tin_give",
+          "text": "Here's the camera.",
+          "next": "urphi_photos_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scryingprism",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_photos_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "urphi_light_tdone": {
+      "text": "Lit! I told everyone to stay away from the lighthouse. Especially Templeton. Twice. Here, fire scrolls. For more lights.",
+      "options": [
+        {
+          "id": "urphi_q_light_tdone_paid",
+          "text": "Very helpful.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-fire",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_light_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urphi_light_tin": {
+      "text": "Torches and oil! Now everyone will know exactly where the dangerous lighthouse is. So helpful.",
+      "options": [
+        {
+          "id": "urphi_q_light_tin_give",
+          "text": "Light it up.",
+          "next": "urphi_light_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_light_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "urphi_scuba_tdone": {
+      "text": "He went swimming. He didn't get the scuba gear. I warned him. He's fine! Probably. Here, pearls. I found them at the bottom.",
+      "options": [
+        {
+          "id": "urphi_q_scuba_tdone_paid",
+          "text": "Is he okay?",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ballandchain",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-ballandchain",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_scuba_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urphi_scuba_tin": {
+      "text": "A ball and chain! And sea weed! My friend is going to look so pretty swimming. He still doesn't know.",
+      "options": [
+        {
+          "id": "urphi_q_scuba_tin_give",
+          "text": "Here, decorations.",
+          "next": "urphi_scuba_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ballandchain",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_scuba_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "urphi_tape_tdone": {
+      "text": "There. He can't talk to the paladins now. See, no knives. Jeff, what do you want me to do with the tongue? Kidding! Here, dark scrolls.",
+      "options": [
+        {
+          "id": "urphi_q_tape_tdone_paid",
+          "text": "Kidding?",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-ducttape",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-dark",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_tape_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urphi_tape_tin": {
+      "text": "Duct tape! Three rolls! The polite version! I'm so polite now, {name}.",
+      "options": [
+        {
+          "id": "urphi_q_tape_tin_give",
+          "text": "The polite version.",
+          "next": "urphi_tape_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_tape_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
+    },
+    "urphi_game_tdone": {
+      "text": "Game over. Templeton's fine. Everyone's fine! Here, a box. I love you, {name}. Don't open it. Good luck, buddy. I'm going to miss you.",
+      "options": [
+        {
+          "id": "urphi_q_game_tdone_paid",
+          "text": "I love you too?",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-playingcard",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-blood",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-box",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_game_done"
+            }
+          ]
+        }
+      ]
+    },
+    "urphi_game_tin": {
+      "text": "The card. The blood. It's our last game, {name}. Ready? I'm going to take that as a consent for yes.",
+      "options": [
+        {
+          "id": "urphi_q_game_tin_give",
+          "text": "Deal him in.",
+          "next": "urphi_game_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_game_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ]
     }
   },
   "quests": {
@@ -6710,6 +8733,34 @@
     "urphi_q_lake": {
       "title": "Emerald Lake Tackle",
       "summary": "Phinease misses Danevur on Emerald Lake. One tacklebox and five worms so he can fish off the Thalassa pier."
+    },
+    "urphi_q_toes": {
+      "title": "Toe Snacks",
+      "summary": "Six chicken nuggets. They look like toes. Phinease ate his friend Jeff's toes once, and Templeton is watching."
+    },
+    "urphi_q_picnic": {
+      "title": "A Picnic for Brother",
+      "summary": "Three bread and two orange sodas: sandwiches and lemonade for Templeton, left on his towel by someone in a pink hat."
+    },
+    "urphi_q_photos": {
+      "title": "All About Pictures",
+      "summary": "A scrying prism and three glass shards, so Phinease can take pictures of Templeton sipping the tonic."
+    },
+    "urphi_q_light": {
+      "title": "Lighthouse Warning",
+      "summary": "Four torches and two oil to light the lighthouse, so everybody knows where to stay away from. Especially Templeton."
+    },
+    "urphi_q_scuba": {
+      "title": "No Scuba Gear",
+      "summary": "A ball and chain and five sea weed for a friend who is going swimming. The friend does not know yet."
+    },
+    "urphi_q_tape": {
+      "title": "Quiet Friend",
+      "summary": "Three duct tape for someone who talks to the paladins too much. Phinease says it's the polite version."
+    },
+    "urphi_q_game": {
+      "title": "Our Last Game",
+      "summary": "One playing card and three blood, so Phinease can deal Templeton into the last game at the lighthouse."
     }
   }
 }

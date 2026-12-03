@@ -29,12 +29,4 @@ class DialogueQuestsTest {
         }
         assertEquals(124, total)
     }
-
-    @Test
-    fun `quest recipes load and lead to their ingredients`() {
-        assertTrue(QuestRecipes.all.size >= 30)
-        val flare = QuestRecipes.forItem("item-emergencyflare")
-        assertEquals("item-emergencyflare", flare.first().make)
-        assertTrue(flare.any { it.make == "item-torch" })
-    }
 }

@@ -8,7 +8,6 @@ import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.READY_GREEN
 import com.danidipp.sneakynpcs.talk.QuestBook
-import com.danidipp.sneakynpcs.talk.QuestRecipes
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
 import io.papermc.paper.datacomponent.DataComponentTypes
 import net.kyori.adventure.text.Component
@@ -30,7 +29,8 @@ import org.bukkit.inventory.ItemStack
 /**
  * The quest log (the hub's Quests row, /questlog, /sneakynpcs quests): every dialogue quest the current character
  * accepted and hasn't handed in ([QuestBook]), five a page, each with what it asks for and whether they carry it now.
- * The chosen quest's details show over the hidden inventory. A missing item's socket opens the craft screen for it.
+ * The chosen quest's details show over the hidden inventory. Players collect the items themselves; there's no crafting
+ * (Rob, 2026-12-03).
  * Opened from an NPC's hub ([from]), that NPC's quests come first, and a ready one of theirs can be handed in from
  * here (it opens their talk at the turn-in); Esc goes back to their hub.
  */
@@ -92,7 +92,6 @@ internal class Npc3QuestLog(
             t.text(TEXT_X, y + 8, Npc3Text.fit("${npcName(a.npcId)} - $status", TEXT_W), if (ready) READY_GREEN else MUTED)
         }
         t.center(70, 112, "${page + 1} / ${pages()}", CREAM)
-        t.right(147, 112, "Craft", GOLD)
 
         val a = quests.getOrNull(selected)
         if (a != null) {
@@ -138,17 +137,12 @@ internal class Npc3QuestLog(
             inv.setItem(PREV, button("Previous page"))
             inv.setItem(NEXT, button("Next page"))
         }
-        inv.setItem(CRAFT, button("Crafting", listOf("Make quest items", if (quests.getOrNull(selected) != null) "Opens on what this quest needs" else "")))
     }
 
     /** What a quest asks for: the item, the amount needed, and what the player has. */
     private fun needIcon(item: String, amount: Int): ItemStack {
         val have = QuestBook.carried(player, item)
-        val recipe = QuestRecipes.making(item)
-        val lore = listOfNotNull(
-            "Needs $amount, you have $have",
-            if (have >= amount) "Got it!" else if (recipe != null) "Click to craft it" else "No recipe: find or buy it",
-        )
+        val lore = listOf("Needs $amount, you have $have", if (have >= amount) "Got it!" else "Still to find")
         val stack = QuestBook.icon(player, item, amount) ?: item(Material.BARRIER, item, listOf("Unknown item"))
         stack.editMeta { meta ->
             val old = meta.lore() ?: emptyList()
@@ -213,19 +207,9 @@ internal class Npc3QuestLog(
                 click()
                 redraw()
             }
-            raw == CRAFT -> {
-                val a = quests.getOrNull(selected)
-                val recipes = a?.let { QuestRecipes.forItems(it.quest.items.map { n -> n.item }) }.orEmpty()
-                openCraft(recipes.ifEmpty { QuestRecipes.all }, if (recipes.isEmpty()) null else a?.quest?.title)
-            }
             row < ROWS -> {
                 val index = page * ROWS + row
                 val a = quests.getOrNull(index) ?: return
-                if (col >= 6) {
-                    val need = a.quest.items.getOrNull(col - 6) ?: return
-                    if (QuestRecipes.making(need.item) == null) return fail("There's no recipe for that. Find it or buy it.")
-                    return openCraft(QuestRecipes.forItem(need.item), a.quest.title)
-                }
                 if (index == selected && handInHere(a)) return handIn(a)
                 selected = index
                 click()
@@ -251,12 +235,6 @@ internal class Npc3QuestLog(
         }
     }
 
-    private fun openCraft(recipes: List<com.danidipp.sneakynpcs.talk.QuestRecipe>, forLabel: String?) {
-        click()
-        ended = true
-        Npc3Craft(plugin, player, recipes, forLabel) { Npc3QuestLog(plugin, player, from).also { it.selected = selected; it.page = page }.open() }.open()
-    }
-
     private fun back() {
         ended = true
         click()
@@ -277,7 +255,6 @@ internal class Npc3QuestLog(
         private val BACK = Npc3Layout.slot(0, 5)
         private val PREV = Npc3Layout.slot(2, 5)
         private val NEXT = Npc3Layout.slot(4, 5)
-        private val CRAFT = Npc3Layout.slot(8, 5)
         private const val CLOSE = 27 + 4
 
         private val mask get() = Npc3Screen.mask

@@ -83,7 +83,6 @@ class SneakyNPCs : JavaPlugin() {
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Screen.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Talk.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener, this)
-        Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Craft.Listener, this)
         com.danidipp.sneakynpcs.talk.Dialogue.logger = logger
         com.danidipp.sneakynpcs.screens3.Npc3Config.loadTable(getResource("npc3/screens.yml"))
         Bukkit.getServer().pluginManager.registerEvents(persistenceManager, this)

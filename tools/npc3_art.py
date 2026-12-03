@@ -57,11 +57,9 @@ TALK_NARROW_X, TALK_WIDE_X, TALK_RIGHT = 64, 10, 168
 TALK_ROWS = (139, 157, 175)    # the hidden inventory's main rows: option bars
 TALK_CARDS = ((7, 79), (97, 169))   # two options: cards over columns 0-3 and 5-8, rows 0-2
 # quest log (Npc3QuestLog): rows 0-4 one quest each (icon col 0, text from x 28, item sockets cols 6-8), nav row 5;
-# the selected quest's details over the hidden inventory. Craft (Npc3Craft): recipes rows 0-2, the chosen recipe on
-# row 3 (ingredients cols 0-3, arrow col 4, result col 5), Make 1 / Make all plaques on row 4, nav row 5.
+# the selected quest's details over the hidden inventory.
 QUEST_ROWS = 5
 QUEST_ITEM_COLS = (6, 7, 8)
-CRAFT_MAKE = ((7, 79), (97, 169))    # the two make plaques on row 4 (x ranges)
 
 
 def slot_xy(c, r):
@@ -186,26 +184,6 @@ def cross(im, x, y):
         d.line([(cx + a[0], cy + a[1]), (cx + b[0], cy + b[1])], fill=(255, 238, 220), width=8)
 
 
-def hammer_mark(im, x, y, pal=GOATTOWN):
-    """A little brass hammer in the craft box."""
-    d = ImageDraw.Draw(im)
-    cx, cy = (x + 8) * S, (y + 8) * S
-    d.line([(cx - 16, cy + 18), (cx + 6, cy - 4)], fill=pal["metal_dark"], width=9)
-    d.line([(cx - 16, cy + 18), (cx + 6, cy - 4)], fill=pal["metal"], width=5)
-    head = [(cx - 2, cy - 18), (cx + 20, cy + 4), (cx + 12, cy + 12), (cx - 10, cy - 10)]
-    d.polygon(head, fill=pal["metal_dark"])
-    d.polygon([(cx + 1, cy - 13), (cx + 15, cy + 1), (cx + 11, cy + 5), (cx - 3, cy - 9)], fill=pal["metal_light"])
-
-
-def arrow_mark(im, x, y, pal=GOATTOWN):
-    """A brass arrow pointing right across the slot at (x, y), no socket: ingredients -> result."""
-    d = ImageDraw.Draw(im)
-    cx, cy = (x + 8) * S, (y + 8) * S
-    for fill, w in ((pal["metal_dark"], 12), (pal["metal"], 7)):
-        d.line([(cx - 24, cy), (cx + 18, cy)], fill=fill, width=w)
-        d.line([(cx + 2, cy - 16), (cx + 20, cy), (cx + 2, cy + 16)], fill=fill, width=w, joint="curve")
-
-
 def coin_mark(im, x, y, pal=GOATTOWN):
     """A faint coin in the sell box, so it reads as 'put things here'."""
     d = ImageDraw.Draw(im)
@@ -328,16 +306,12 @@ def shop(pal=GOATTOWN):
     return split(im)
 
 
-def nav_row(im, pal, craft_box=True):
-    """Row 5: back, previous, next (the page number sits between them) and, with craft_box, the craft box in col 8."""
+def nav_row(im, pal):
+    """Row 5: back, previous, next (the page number sits between them)."""
     for c, kind in ((0, "back"), (2, "prev"), (4, "next")):
         x, y = slot_xy(c, 5)
         socket(im, x, y, pal)
         chevron(im, x, y, kind != "next", pal, shaft=kind == "back")
-    if craft_box:
-        x, y = slot_xy(8, 5)
-        socket(im, x, y, pal, kind="sell")
-        hammer_mark(im, x, y, pal)
 
 
 def close_box(im, pal):
@@ -363,27 +337,6 @@ def questlog(pal=GOATTOWN):
     nav_row(im, pal)
     strap(im, pal)
     close_box(im, pal)
-    return split(im)
-
-
-def craft(pal=GOATTOWN):
-    """Crafting: recipes on rows 0-2, the chosen one laid out on row 3, make buttons on row 4, the player's items below."""
-    im = window(pal, 23)
-    header(im, pal)
-    for r in range(3):
-        for c in range(9):
-            socket(im, *slot_xy(c, r), pal)
-    for c in range(4):
-        socket(im, *slot_xy(c, 3), pal)
-    arrow_mark(im, *slot_xy(4, 3), pal)
-    socket(im, *slot_xy(5, 3), pal, kind="sell")
-    for x0, x1 in CRAFT_MAKE:
-        plaque(im, (x0, 90.5, x1, 105.5), pal)
-    nav_row(im, pal, craft_box=False)
-    strap(im, pal)
-    for r in range(4):
-        for c in range(9):
-            socket(im, *bottom_xy(c, r), pal)
     return split(im)
 
 
@@ -493,7 +446,7 @@ BAR_FULL, BAR_EMPTY = 0xE101, 0xE102
 SHIFT_BASE = 0xE110  # E110-E117: -1 .. -128, E118-E11F: +1 .. +128
 SPACE = 3
 KERN = 0xE120        # -1: the plugin puts it after every glyph, undoing the client's +1, so letters sit at their own spacing
-ART_BASE = 0xE200    # hub top, hub bottom, shop top, shop bottom, talk top, talk bottom (typing, 1, 2, 3 options), quest top/bottom, craft top/bottom
+ART_BASE = 0xE200    # hub top, hub bottom, shop top, shop bottom, talk top, talk bottom (typing, 1, 2, 3 options), quest top/bottom
 PORTRAIT_BASE = 0xE400  # one glyph per PORTRAITS entry, after the window tiles
 # Each window half is cut into TILE x TILE texel glyphs from TILE_BASE on: the vanilla font atlas is 256x256 per page, so a
 # whole 704 px half only rendered while ImmediatelyFast's atlas resizing was on (it turns off for packs with text shaders).
@@ -569,9 +522,9 @@ def build(assets: Path):
     talk_top, *talk_bottoms = talk()
     arts = [("hub_top", hub_top, 0), ("hub_bottom", hub_bottom, TOP_H), ("shop_top", shop_top, 0), ("shop_bottom", shop_bottom, TOP_H),
             ("talk_top", talk_top, 0)] + [(f"talk_bottom_{n}", im, TOP_H) for n, im in enumerate(talk_bottoms)]
-    # appended after the talk art (E209-E20C), so the older glyphs keep their codes
-    (quest_top, quest_bottom), (craft_top, craft_bottom) = questlog(), craft()
-    arts += [("quest_top", quest_top, 0), ("quest_bottom", quest_bottom, TOP_H), ("craft_top", craft_top, 0), ("craft_bottom", craft_bottom, TOP_H)]
+    # appended after the talk art (E209-E20A), so the older glyphs keep their codes
+    quest_top, quest_bottom = questlog()
+    arts += [("quest_top", quest_top, 0), ("quest_bottom", quest_bottom, TOP_H)]
     providers, widths, art_images, tiles = [], {}, {}, []
     code = TILE_BASE
     for i, (name, im, y) in enumerate(arts):
@@ -769,10 +722,10 @@ def preview(path, built):
 
 
 def quest_preview(path, built):
-    """The quest log (left) and craft screen (right) with sample text, placed like Npc3QuestLog / Npc3Craft."""
+    """The quest log with sample text, placed like Npc3QuestLog."""
     art, pics, widths, cells, nwidths, ncells = built
     pad = 8
-    out = Image.new("RGBA", ((W * 2 + pad * 3) * S, (TOP_H + BOTTOM_H + pad * 2) * S), (24, 24, 28, 255))
+    out = Image.new("RGBA", ((W + pad * 2) * S, (TOP_H + BOTTOM_H + pad * 2) * S), (24, 24, 28, 255))
     items = Image.new("RGBA", (16 * S, 16 * S), (0, 0, 0, 0))
     ImageDraw.Draw(items).rounded_rectangle([8, 8, 56, 56], 10, fill=(150, 110, 60, 255))
 
@@ -803,7 +756,6 @@ def quest_preview(path, built):
         for c in QUEST_ITEM_COLS[:n]:
             item(ox, *slot_xy(c, r))
     C(ox, 70, 112, "1 / 1", CREAM)
-    R(ox, 147, 112, "Craft", GOLD)
     T(ox, 8, 128, "Inventory", LABEL_GREY)
     T(ox, 10, 141, "Jimmy's Lunch", GOLD)
     R(ox, 166, 141, "Jimmy Brickton", MUTED)
@@ -811,23 +763,6 @@ def quest_preview(path, built):
         T(ox, 10, 152 + 10 * k, line, CREAM)
     C(ox, 88, 185, "Take it to Jimmy Brickton", (140, 214, 120))
 
-    ox = pad * 2 + W
-    out.alpha_composite(art["craft_top"], (ox * S, pad * S))
-    out.alpha_composite(art["craft_bottom"], (ox * S, (pad + TOP_H) * S))
-    draw(out, ncells, nwidths, ox + 9, pad + NAME_Y, "Crafting", GOLD, NAME_H, NAME_CELL)
-    R(ox, 167, 6, "For: Jimmy's Lunch", MUTED)
-    for k in range(11):
-        item(ox, *slot_xy(k % 9, k // 9))
-    for c in (0, 1, 2, 5):
-        item(ox, *slot_xy(c, 3))
-    T(ox, 120, 72, "Can make", MUTED)
-    T(ox, 120, 80, "3", GOLD)
-    C(ox, 43, 94, "Make 1", CREAM)
-    C(ox, 133, 94, "Make all", CREAM)
-    C(ox, 70, 112, "1 / 2", CREAM)
-    T(ox, 8, 128, "Inventory", LABEL_GREY)
-    for k in range(14):
-        item(ox, *bottom_xy(k % 9, k // 9))
     out.save(path)
 
 

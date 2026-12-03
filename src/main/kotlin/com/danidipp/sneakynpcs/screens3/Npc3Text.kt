@@ -137,11 +137,9 @@ internal object Npc3Layout {
     const val HUB_BOTTOM = ''
     const val SHOP_TOP = ''
     const val SHOP_BOTTOM = ''
-    /** quest log (Npc3QuestLog) and craft (Npc3Craft) windows: E209-E20C, after the talk art */
+    /** quest log window (Npc3QuestLog): E209-E20A, after the talk art (E20B-E20C were the dropped craft window) */
     const val QUEST_TOP = ''
     const val QUEST_BOTTOM = ''
-    const val CRAFT_TOP = ''
-    const val CRAFT_BOTTOM = ''
     const val READY_GREEN = 0x8CD678
 
     /** in tools/npc3_art.py's PORTRAITS order (rendered from the knowledge base's Citizens NPC skins) */

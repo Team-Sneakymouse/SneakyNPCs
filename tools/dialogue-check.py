@@ -6,7 +6,7 @@ Errors: bad JSON, links to missing nodes, more than 3 answers, repeated once ids
 item ids not in tools/dialogue-editor/known-items.txt, answers or speech that don't fit, unreachable nodes, non-ASCII,
 answers that take items without checking for them (has), repeatable +rep (rep farming), and quests (a flag ending in
 _taken) that nothing ever reads, so they can't be turned in. Also the quest log's `quests` block (a title and summary
-per quest that fit its rows) and src/main/resources/quest-recipes.json (known item ids, no duplicate recipes).
+per quest that fit its rows).
 --layout rewrites each node's editor x/y as a left-to-right tree (what the editor's Auto layout does).
 """
 import json
@@ -207,25 +207,6 @@ def pages_of(text, room):
     return lines + [line]
 
 
-def check_recipes():
-    """src/main/resources/quest-recipes.json: known item ids, no duplicates, positive amounts."""
-    errs, made = [], set()
-    data = json.loads((ROOT / "src/main/resources/quest-recipes.json").read_text(encoding="utf-8"))
-    for r in data.get("recipes", []):
-        rid = r.get("id")
-        if r.get("make") in made:
-            errs.append(f"recipe {rid}: a second recipe for {r.get('make')}")
-        made.add(r.get("make"))
-        for item, n in [(r.get("make"), r.get("amount", 1))] + [tuple(x) for x in r.get("needs", [])]:
-            if item not in KNOWN:
-                errs.append(f"recipe {rid}: unknown item {item}")
-            if not isinstance(n, int) or n < 1:
-                errs.append(f"recipe {rid}: bad amount {n} for {item}")
-        if not r.get("needs"):
-            errs.append(f"recipe {rid}: needs nothing")
-    return len(data.get("recipes", [])), errs
-
-
 def layout(d):
     nodes = d["nodes"]
     depth, order, queue = {}, [], [(e["node"], 0) for e in d.get("entries", [])]
@@ -262,9 +243,4 @@ if __name__ == "__main__":
         if "--layout" in sys.argv and not errs:
             layout(d)
             Path(path).write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    count, rerrs = check_recipes()
-    print(f"quest-recipes.json: {count} recipes, {len(rerrs)} errors")
-    for e in rerrs:
-        print("  ERROR", e)
-    bad += len(rerrs)
     sys.exit(1 if bad else 0)

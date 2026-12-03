@@ -8,7 +8,7 @@ import org.bukkit.inventory.ItemStack
 /**
  * The quests a character has on the go, read from the dialogue files ([Dialogue.quests]) and their talk memory
  * ([DialogueMemory]): accepted (`<quest>_taken`) and not finished (`<quest>_done`). Also the item counting and taking
- * the talk screen and the craft screen share.
+ * the talk screen and the quest log share.
  */
 object QuestBook {
     /** [npcId]: the dialogue's NPC (as in npc/<id>.yml), [dialogue]: its file */

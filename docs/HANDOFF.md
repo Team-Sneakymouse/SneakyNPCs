@@ -3,8 +3,8 @@
 ## What it is
 Reimagined NPC menus that run beside the old `NPCGui` menus, which stay untouched until Rob swaps them. Each screen is a 6-row chest whose **title draws the whole window** as font glyphs: art, portrait and live text. **opengui3** is the current one and copies SneakyRoamin's `/roamin` technique: smooth 4x art drawn as two title glyphs (top 128 px, bottom 100 px) covering both the chest and the player inventory, with items sitting in drawn sockets. opengui2 (`screens2/`) is the earlier take; Rob called it "cheap" and it stays as it is.
 
-## Status (2026-12-03): Quests row, quest log, crafting
-Rob asked for a quest log in the NPC window style with its own craft menu, and for Sell goods to become the way to your quests. Done: the hub's Sell goods row is now **Quests** (goes straight to that NPC's turn-in when one is ready, else the quest log), a quest log screen (`screens3/Npc3QuestLog.kt`, `/questlog`, `/sneakynpcs quests [player]`), and a craft screen (`screens3/Npc3Craft.kt`, 39 recipes in `src/main/resources/quest-recipes.json`). Quests are found in the dialogue files (`Dialogue.quests`, `talk/QuestBook.kt`); every Jimmy file has a `quests` block with titles and summaries. New art E209-E20C in craftengine-resources `resources/systems`; preview `docs/npc3_quests_preview.png`. Details in `docs/dialogue.md` ("Quest log"). Untested in game.
+## Status (2026-12-03): Quests row and quest log
+Rob asked for a quest log in the NPC window style and for Sell goods to become the way to your quests. (A craft screen came with it and was removed the same day: Rob doesn't want players crafting, only collecting items and bringing them to NPCs.) Done: the hub's Sell goods row is now **Quests** (goes straight to that NPC's turn-in when one is ready, else the quest log), a quest log screen (`screens3/Npc3QuestLog.kt`, `/questlog`, `/sneakynpcs quests [player]`). Quests are found in the dialogue files (`Dialogue.quests`, `talk/QuestBook.kt`); every Jimmy file has a `quests` block with titles and summaries. New art E209-E20A in craftengine-resources `resources/systems`; preview `docs/npc3_quests_preview.png`. Details in `docs/dialogue.md` ("Quest log"). Untested in game.
 
 ## Status (2026-12-02): Talk gaps fixed
 Quest turn-ins are real now: new `has` condition and `take` action (plugin, editor playtest "Carrying" box, checker), and all 123 Jimmy sheet quests ask for items and take them (a Jimmy opens with "is that my...?" when you carry them; `tools/dialogue-turnin.py` + `tools/turnin-specs/`). Positive rep is once-only everywhere (new per-action `"once": true`, so the answers stay). Chance conditions roll once per character, spot and day (`DialogueMemory.roll`). No Citizens NPC opened a Jimmy; `docs/dialogue.md` lists the bind commands for the 8 dev Citizens Jimmys (440 Brickton, 441 Royal, 442 Grove) and the 8 Jimmys with no NPC. Untested in game.
@@ -43,7 +43,7 @@ Rob confirmed opengui3 works in game ("really good"), so the MythicHUD tile fix 
 - `shop/NpcWalletService.kt`: wallet restock; `fill()` gives the fraction and the time it's full again.
 - `tools/npc3_art.py`: draws all art, fonts and the preview, and writes `src/main/resources/npc3_font.txt`. The palette dict `GOATTOWN` and layout constants are at the top.
 - `docs/npc3_preview.png`: the latest preview (hub left, shop right).
-- `screens3/Npc3QuestLog.kt` / `screens3/Npc3Craft.kt`: quest log and craft screens (masked bottom, retitled in place); `talk/QuestBook.kt` (active quests, carry/take/give), `talk/QuestRecipes.kt`.
+- `screens3/Npc3QuestLog.kt`: the quest log (masked bottom, retitled in place); `talk/QuestBook.kt` (active quests, carry/take/give).
 - `screens3/Npc3Config.kt` + `src/main/resources/npc3/screens.yml`: hub rows from `npc/<id>.yml`, labels/names from the jar table. opengui2 still reads `npc2/<id>.yml`.
 
 ## Decisions and why

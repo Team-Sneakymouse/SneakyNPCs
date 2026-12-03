@@ -99,7 +99,7 @@ take the items now. `python tools/dialogue-turnin.py <file> <spec.json>` adds tu
 docstring); the specs used for the Jimmys are in `tools/turnin-specs/`. The checker errors on a `_taken` flag
 that nothing reads and on an answer that sets a quest `_done` without taking anything.
 
-## Quest log, Quests row and crafting (2026-12-03)
+## Quest log and Quests row (2026-12-03)
 
 Rob (2026-12-03): the hub's **Sell goods** row is now **Quests** (selling stays in Browse wares). NPCs with a shop get
 it where Sell was; an NPC with quests in its dialogue and no shop gets it after Talk.
@@ -119,13 +119,9 @@ it where Sell was; an NPC with quests in its dialogue and no shop gets it after 
   All 124 Jimmy quests have one. Titles must fit 84 px (about 22 letters), summaries 3 lines of 156 px (about 120
   letters); the checker enforces both and errors on a quest missing from a file that has the block. Without a title the
   log shows the id ("brick_q_lunch" -> "Lunch"). The editor keeps the block when it saves.
-- **Craft screen** (`screens3/Npc3Craft.kt`): recipes from `src/main/resources/quest-recipes.json` in the jar (39, each
-  `make` + `amount` + `needs`; ids checked by the checker against `known-items.txt`). SneakyCrafting's recipes run on
-  MagicSpells craft spells and learn variables and cover only a handful of quest items, so this is its own small table;
-  the flare, dynamite, glue, torch, skeleton key and deck amounts follow SneakyCrafting. Opened from the log's hammer
-  box (that quest's items and their ingredients, or every recipe) or a missing item's socket. Make 1 / Make all (up to
-  16 crafts); takes and gives are logged like gifts and each craft is reported as `sneakynpcs.craft`.
-- Art: `tools/npc3_art.py` `questlog()` and `craft()` (glyphs E209-E20C, appended after the talk art); preview
+- **No crafting** (Rob, 2026-12-03): players collect the items and bring them to the NPC. A craft screen was built and
+  removed the same day.
+- Art: `tools/npc3_art.py` `questlog()` (glyphs E209-E20A, appended after the talk art); preview
   `docs/npc3_quests_preview.png`.
 
 ## Which Citizens NPC opens which Jimmy (dev, 2026-12-02)

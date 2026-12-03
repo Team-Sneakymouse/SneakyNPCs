@@ -1,0 +1,5171 @@
+{
+  "npc": "UrCoober",
+  "label": "Talk",
+  "hint": "Play Coober's Magical Quiz",
+  "voice": {
+    "sound": "minecraft:block.note_block.chime",
+    "pitch": 1.7,
+    "variance": 0.15,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "urcoo_first",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urcoo_met"
+        }
+      ]
+    },
+    {
+      "node": "urcoo_grand",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_t_c1"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_c2"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_c3"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_c4"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_c5"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_s1"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_s2"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_s3"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_s4"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_s5"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_r1"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_r2"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_r3"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_r4"
+        },
+        {
+          "type": "flag",
+          "flag": "urcoo_t_r5"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_grand_done"
+        }
+      ]
+    },
+    {
+      "node": "urcoo_lotus",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-wand-ironoflotus",
+          "amount": 1
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_lotus_seen"
+        }
+      ]
+    },
+    {
+      "node": "urcoo_cards_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_cards_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_cards_done"
+        },
+        {
+          "type": "has",
+          "item": "item-playingcard",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urcoo_prizes_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_prizes_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_prizes_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pearl-raw",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcoo_disco_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_disco_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_disco_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-sea_lantern",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urcoo_beetles_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_beetles_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_beetles_done"
+        },
+        {
+          "type": "has",
+          "item": "item-worms",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urcoo_frog_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_frog_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_frog_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-ochre_froglight",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urcoo_staff_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_staff_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_staff_done"
+        },
+        {
+          "type": "has",
+          "item": "item-smallManaPotion",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcoo_cats_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_cats_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_cats_done"
+        },
+        {
+          "type": "has",
+          "item": "item-salmonsushi",
+          "amount": 7
+        }
+      ]
+    },
+    {
+      "node": "urcoo_papers_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_papers_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_papers_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-light",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcoo_george_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_george_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_george_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dirtyBadge",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urcoo_nisovin_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_nisovin_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_nisovin_done"
+        },
+        {
+          "type": "has",
+          "item": "item-tincan",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urcoo_rebooc_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_rebooc_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_rebooc_done"
+        },
+        {
+          "type": "has",
+          "item": "item-koboldrock",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcoo_buzzer_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_buzzer_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_buzzer_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-note_block",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcoo_dave_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcoo_q_dave_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcoo_q_dave_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-bookshelf",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urcoo_kobold",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 5
+        }
+      ]
+    },
+    {
+      "node": "urcoo_greet",
+      "also": [
+        "urcoo_op_cards",
+        "urcoo_op_prizes",
+        "urcoo_op_disco",
+        "urcoo_op_beetles",
+        "urcoo_op_frog",
+        "urcoo_op_staff",
+        "urcoo_op_cats",
+        "urcoo_op_papers",
+        "urcoo_op_george",
+        "urcoo_op_nisovin",
+        "urcoo_op_rebooc",
+        "urcoo_op_buzzer",
+        "urcoo_op_dave",
+        "urcoo_op_war",
+        "urcoo_op_tower"
+      ]
+    }
+  ],
+  "quests": {
+    "urcoo_q_cards": {
+      "title": "Fresh Trivia Cards",
+      "summary": "Coober has asked every question on his cards three times. Bring blank playing cards for new ones."
+    },
+    "urcoo_q_prizes": {
+      "title": "Prize Shelf",
+      "summary": "Coober gave his last legendary spoon away in the Tower. Raw pearls will look legendary on the empty shelf."
+    },
+    "urcoo_q_disco": {
+      "title": "Floor Ten Disco",
+      "summary": "Coober wants glowing tiles like Floor Ten of the Tower. Four sea lanterns will make the beach flash."
+    },
+    "urcoo_q_beetles": {
+      "title": "Gnome Snacks",
+      "summary": "Beetles are a gnome delicacy and Thalassa has none. Coober will settle for worms, which are long beetles."
+    },
+    "urcoo_q_frog": {
+      "title": "Un-Frog Gerald",
+      "summary": "Coober turned a smug contestant into a frog. Turning him back needs a froglight and seaweed for snacks."
+    },
+    "urcoo_q_staff": {
+      "title": "Lotus Staff Top-Up",
+      "summary": "Coober's lotus staff from the Grand Paladin is flickering. It needs small mana potions to glow again."
+    },
+    "urcoo_q_cats": {
+      "title": "Seven Cat Treats",
+      "summary": "Queen Maria Gandolin's seven cats are coming on holiday. Each one needs a salmon sushi. Seven."
+    },
+    "urcoo_q_papers": {
+      "title": "Show License",
+      "summary": "The GPO wants Coober's game show license in triplicate. Gnomes love paperwork. Bring official parchment."
+    },
+    "urcoo_q_george": {
+      "title": "George Clan Badge",
+      "summary": "Coober claims he's in the George Clan. To look the part he needs badges. Any badges."
+    },
+    "urcoo_q_nisovin": {
+      "title": "Nisovin's Orders",
+      "summary": "Coober says he works for Nisovin. Tin cans make a fine mission report for a man with a metal detector."
+    },
+    "urcoo_q_rebooc": {
+      "title": "Definitely Not Rebooc",
+      "summary": "Someone says Coober is Rebooc backwards. He'll prove he's no kobold by NOT eating kobold rocks."
+    },
+    "urcoo_q_buzzer": {
+      "title": "Buzzers Please",
+      "summary": "A game show needs buzzers. Note blocks will do: three contestants, three buzzers."
+    },
+    "urcoo_q_dave": {
+      "title": "Dave's Novels",
+      "summary": "Dave says Coober is a character from his novels. Coober wants bookshelves to fill with them and find proof."
+    }
+  },
+  "nodes": {
+    "urcoo_first": {
+      "text": "Ding ding ding! A new contestant! Welcome to Coober's Magical Quiz, live from beautiful Thalassa! I'm your host, Coober. And you are...?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urcoo_met"
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_fm_name",
+          "text": "I'm {name}.",
+          "next": "urcoo_first2"
+        },
+        {
+          "id": "urcoo_fm_pass",
+          "text": "Just passing by.",
+          "next": "urcoo_first2"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "urcoo_first2": {
+      "text": "{name}! Lovely. Rules: I ask, you answer. Right answers win prizes. Wrong answers win... experiences. Glory to the Grand Paladin! Shall we?",
+      "options": [
+        {
+          "id": "urcoo_fm2_play",
+          "text": "Let's play!",
+          "next": "urcoo_quiz"
+        },
+        {
+          "id": "urcoo_fm2_where",
+          "text": "Where am I?",
+          "next": "urcoo_t_thalassa"
+        },
+        {
+          "id": "urcoo_fm2_later",
+          "text": "Maybe later.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "urcoo_greet": {
+      "text": "Welcome back, {name}, to Coober's Magical Quiz! The sea is pink, the sky is pinker, and the prizes are technically real. What'll it be?",
+      "alt": [
+        "It's {name}! Give it up for {name}, everyone! The seagulls are clapping. That's what that is. What'll it be?",
+        "Contestant {name}! Back for more? The waves are run by Poseidon and he is NOT rigged. Mostly. What'll it be?",
+        "Ah, {name}. Coober sees all, Coober knows all, Coober forgot your score. Doesn't matter! What'll it be?",
+        "Ding! {name} returns! Today's quiz is brought to you by the Grand Paladin Order. Glory to the Grand Paladin! What'll it be?",
+        "{name}! Sit, sit. Mind the tiles, they still flash sometimes. Old Floor Ten habit. What'll it be?"
+      ],
+      "options": [
+        {
+          "id": "urcoo_gr_quiz",
+          "text": "Quiz me!",
+          "next": "urcoo_quiz"
+        },
+        {
+          "id": "urcoo_gr_chat",
+          "text": "Let's chat.",
+          "next": "urcoo_topics1"
+        },
+        {
+          "id": "urcoo_gr_work",
+          "text": "Got any work?",
+          "next": "urcoo_jobs1"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "urcoo_quiz": {
+      "text": "Pick a category! City Streets, Skills and Races, or Realms and Royals. Five questions each. Right answers win prizes. Wrong ones make Coober laugh.",
+      "alt": [
+        "Categories! Coober has three. City Streets, Skills and Races, Realms and Royals. Every right answer is a prize. Once. Coober isn't made of prizes."
+      ],
+      "options": [
+        {
+          "id": "urcoo_qz_city",
+          "text": "City Streets.",
+          "next": "urcoo_c1"
+        },
+        {
+          "id": "urcoo_qz_skill",
+          "text": "Skills and Races.",
+          "next": "urcoo_s1"
+        },
+        {
+          "id": "urcoo_qz_realm",
+          "text": "Realms and Royals.",
+          "next": "urcoo_r1"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urcoo_round_end": {
+      "text": "That's the round! Your score is... technically excellent. Get every question right in all three rounds and Coober has a LEGENDARY prize.",
+      "options": [
+        {
+          "id": "urcoo_re_again",
+          "text": "Another round!",
+          "next": "urcoo_quiz"
+        },
+        {
+          "id": "urcoo_re_back",
+          "text": "That's enough.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "urcoo_c1_no0": {
+      "text": "Ohhh, no! The giant Jimmy is a week away. Under the square is a speakeasy. You did not hear that from a GPO quizmaster.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c1_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_c1"
+        },
+        {
+          "id": "urcoo_c1_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_c2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "urcoo_c1_ok1": {
+      "text": "Ding ding ding! The Speakeasy! Drinks down below, questions up top. Here's your prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c1_ok1_n",
+          "text": "Next question!",
+          "next": "urcoo_c2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "urcoo_c1_no2": {
+      "text": "Coober has no lair. Coober has a beach towel. And a lair on Floor Ten, technically, but I can't find it.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c1_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_c1"
+        },
+        {
+          "id": "urcoo_c1_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_c2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "urcoo_c1": {
+      "text": "City Streets, question one! What lies hidden under Royal Townsquare, the old spawn?",
+      "options": [
+        {
+          "id": "urcoo_c1_a0",
+          "text": "A giant Jimmy.",
+          "next": "urcoo_c1_no0"
+        },
+        {
+          "id": "urcoo_c1_a1",
+          "text": "The Speakeasy.",
+          "next": "urcoo_c1_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_c1"
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_c1_a2",
+          "text": "Coober's lair.",
+          "next": "urcoo_c1_no2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "urcoo_c2_no0": {
+      "text": "The Grove? They keep trees and feelings there. Not prisoners. Not on purpose.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c2_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_c2"
+        },
+        {
+          "id": "urcoo_c2_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_c3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "urcoo_c2_no1": {
+      "text": "Goat Town keeps goats and a courthouse. Zero power plants. The goats asked.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c2_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_c2"
+        },
+        {
+          "id": "urcoo_c2_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_c3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "urcoo_c2_ok2": {
+      "text": "Correct! Sticky! Prison and power side by side, so the lights stay on during the escape. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c2_ok2_n",
+          "text": "Next question!",
+          "next": "urcoo_c3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "urcoo_c2": {
+      "text": "Which district keeps both the Prison and the Power Plant?",
+      "options": [
+        {
+          "id": "urcoo_c2_a0",
+          "text": "The Grove.",
+          "next": "urcoo_c2_no0"
+        },
+        {
+          "id": "urcoo_c2_a1",
+          "text": "Goat Town.",
+          "next": "urcoo_c2_no1"
+        },
+        {
+          "id": "urcoo_c2_a2",
+          "text": "The Sticky District.",
+          "next": "urcoo_c2_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_c2"
+            },
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "urcoo_c3_ok0": {
+      "text": "Ding! The Magic School! They turned down my application. Twice. 'Gnomes fail spells,' they said. Rude! Prize.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c3_ok0_n",
+          "text": "Next question!",
+          "next": "urcoo_c4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "urcoo_c3_no1": {
+      "text": "Ooh, a trick answer! Brightvale floats over Darkvale, not Southshire. Coober respects the attempt. Bzzt.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c3_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_c3"
+        },
+        {
+          "id": "urcoo_c3_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_c4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "urcoo_c3_no2": {
+      "text": "All clouds are lost, contestant. That's why they wander. Deep. But wrong.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c3_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_c3"
+        },
+        {
+          "id": "urcoo_c3_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_c4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "urcoo_c3": {
+      "text": "What floats in the sky high above Southshire?",
+      "options": [
+        {
+          "id": "urcoo_c3_a0",
+          "text": "The Magic School.",
+          "next": "urcoo_c3_ok0",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_c3"
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_c3_a1",
+          "text": "Brightvale.",
+          "next": "urcoo_c3_no1"
+        },
+        {
+          "id": "urcoo_c3_a2",
+          "text": "A lost cloud.",
+          "next": "urcoo_c3_no2"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "urcoo_c4_no0": {
+      "text": "A puddle! Ha! It's The Lake, and don't call it a puddle near anyone from Moonbay. They splash.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c4_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_c4"
+        },
+        {
+          "id": "urcoo_c4_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_c5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "urcoo_c4_no1": {
+      "text": "The ocean is HERE, on Thalassa. Poseidon says hi. Moonbay has The Lake. Smaller. Wetter, somehow.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c4_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_c4"
+        },
+        {
+          "id": "urcoo_c4_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_c5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 290
+      }
+    },
+    "urcoo_c4_ok2": {
+      "text": "Correct! The Lake! A beach without an ocean, like a quiz without a host. Sad, but it works. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c4_ok2_n",
+          "text": "Next question!",
+          "next": "urcoo_c5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 540
+      }
+    },
+    "urcoo_c4": {
+      "text": "Moonbay is a beach district wrapped around what?",
+      "options": [
+        {
+          "id": "urcoo_c4_a0",
+          "text": "A puddle.",
+          "next": "urcoo_c4_no0"
+        },
+        {
+          "id": "urcoo_c4_a1",
+          "text": "The ocean.",
+          "next": "urcoo_c4_no1"
+        },
+        {
+          "id": "urcoo_c4_a2",
+          "text": "The Lake.",
+          "next": "urcoo_c4_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_c4"
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "urcoo_c5_ok0": {
+      "text": "Ding ding ding! Brickton! Red brick, copper, and a tower full of people selling you the chance to sell things. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c5_ok0_n",
+          "text": "Round over!",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "urcoo_c5_no1": {
+      "text": "Royal has the bank and the Auction House. The MLM Tower would never. Too honest. Wait, no.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c5_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_c5"
+        },
+        {
+          "id": "urcoo_c5_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 290
+      }
+    },
+    "urcoo_c5_no2": {
+      "text": "The Slums have the Slum Tower. Different tower. Fewer pyramids. More honesty, honestly.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_c5_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_c5"
+        },
+        {
+          "id": "urcoo_c5_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 540
+      }
+    },
+    "urcoo_c5": {
+      "text": "Last City question! In which district stands the MLM Tower?",
+      "options": [
+        {
+          "id": "urcoo_c5_a0",
+          "text": "Brickton.",
+          "next": "urcoo_c5_ok0",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_c5"
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_c5_a1",
+          "text": "Royal.",
+          "next": "urcoo_c5_no1"
+        },
+        {
+          "id": "urcoo_c5_a2",
+          "text": "The Slums.",
+          "next": "urcoo_c5_no2"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "urcoo_s1_no0": {
+      "text": "Ha! The classic! More than five is a waste... but the journal has twenty-nine. That's a waste of twenty-four!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s1_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_s1"
+        },
+        {
+          "id": "urcoo_s1_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_s2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "urcoo_s1_ok1": {
+      "text": "Twenty-nine! Correct! From Jumping to Painting. Coober has prestiged in Existing. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s1_ok1_n",
+          "text": "Next question!",
+          "next": "urcoo_s2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "urcoo_s1_no2": {
+      "text": "That's the level cap, contestant, not the skill count. Close in spirit. Far in numbers.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s1_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_s1"
+        },
+        {
+          "id": "urcoo_s1_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_s2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "urcoo_s1": {
+      "text": "Skills and Races, question one! How many skills are in the skill journal?",
+      "options": [
+        {
+          "id": "urcoo_s1_a0",
+          "text": "Five. More's a waste.",
+          "next": "urcoo_s1_no0"
+        },
+        {
+          "id": "urcoo_s1_a1",
+          "text": "Twenty-nine.",
+          "next": "urcoo_s1_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_s1"
+            },
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 3,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_s1_a2",
+          "text": "Two hundred fifty.",
+          "next": "urcoo_s1_no2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "urcoo_s2_no0": {
+      "text": "Ninety-nine is how high a stack goes. Different number, same energy. Wrong though!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s2_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_s2"
+        },
+        {
+          "id": "urcoo_s2_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_s3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "urcoo_s2_no1": {
+      "text": "Everything is a week away! That's not a level, that's a lifestyle. Bzzt.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s2_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_s2"
+        },
+        {
+          "id": "urcoo_s2_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_s3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "urcoo_s2_ok2": {
+      "text": "Ding! Two hundred and fifty, then back to zero with five prestige points. Like Coober's patience. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s2_ok2_n",
+          "text": "Next question!",
+          "next": "urcoo_s3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "urcoo_s2": {
+      "text": "What level must a skill reach before you can prestige it?",
+      "options": [
+        {
+          "id": "urcoo_s2_a0",
+          "text": "Ninety-nine.",
+          "next": "urcoo_s2_no0"
+        },
+        {
+          "id": "urcoo_s2_a1",
+          "text": "A week away.",
+          "next": "urcoo_s2_no1"
+        },
+        {
+          "id": "urcoo_s2_a2",
+          "text": "Two hundred fifty.",
+          "next": "urcoo_s2_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_s2"
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "urcoo_s3_ok0": {
+      "text": "Correct. Point seven five. Fine. FINE. Small but mighty. Here's your prize, you tall menace.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s3_ok0_n",
+          "text": "Next question!",
+          "next": "urcoo_s4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "urcoo_s3_no1": {
+      "text": "...Coober accepts this answer emotionally, but not legally. No prize. But thank you. Truly.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s3_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_s3"
+        },
+        {
+          "id": "urcoo_s3_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_s4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "urcoo_s3_no2": {
+      "text": "That's a GIANT. Do I look like a giant? Don't answer that. Coober is standing on a towel.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s3_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_s3"
+        },
+        {
+          "id": "urcoo_s3_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_s4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "urcoo_s3": {
+      "text": "How big is a gnome next to everyone else? Careful now.",
+      "options": [
+        {
+          "id": "urcoo_s3_a0",
+          "text": "Three quarters size.",
+          "next": "urcoo_s3_ok0",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_s3"
+            },
+            {
+              "type": "item",
+              "item": "item-scootcookie",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_s3_a1",
+          "text": "Tall in spirit.",
+          "next": "urcoo_s3_no1"
+        },
+        {
+          "id": "urcoo_s3_a2",
+          "text": "One and a half.",
+          "next": "urcoo_s3_no2"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "urcoo_s4_no0": {
+      "text": "More than five is a waste, but the dwarves didn't listen. They never listen. They drink.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s4_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_s4"
+        },
+        {
+          "id": "urcoo_s4_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_s5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 790
+      }
+    },
+    "urcoo_s4_no1": {
+      "text": "That's not a rune book, that's a rune boulder. Dwarves would love it. Still wrong.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s4_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_s4"
+        },
+        {
+          "id": "urcoo_s4_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_s5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1040
+      }
+    },
+    "urcoo_s4_ok2": {
+      "text": "Ten! Light, Clean, Strong, Ore, Restore, Magnet, Power, Gather, Wisdom, Quake! Coober memorised them for this. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s4_ok2_n",
+          "text": "Next question!",
+          "next": "urcoo_s5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1290
+      }
+    },
+    "urcoo_s4": {
+      "text": "How many runes fit in a dwarf's rune book?",
+      "options": [
+        {
+          "id": "urcoo_s4_a0",
+          "text": "Five.",
+          "next": "urcoo_s4_no0"
+        },
+        {
+          "id": "urcoo_s4_a1",
+          "text": "One, really big.",
+          "next": "urcoo_s4_no1"
+        },
+        {
+          "id": "urcoo_s4_a2",
+          "text": "Ten.",
+          "next": "urcoo_s4_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_s4"
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "urcoo_s5_ok0": {
+      "text": "Ding ding ding! Kobolds eat blocks! The world grows back. The kobold never apologises. Prize: kobold snacks!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s5_ok0_n",
+          "text": "Round over!",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 790
+      }
+    },
+    "urcoo_s5_no1": {
+      "text": "Wrong game, contestant. Kobolds don't pay respects. They pay in rocks. Chewed rocks.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s5_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_s5"
+        },
+        {
+          "id": "urcoo_s5_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 1040
+      }
+    },
+    "urcoo_s5_no2": {
+      "text": "That's GNOMES. Gnomes love paperwork. Kobolds eat paperwork. Bzzt!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_s5_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_s5"
+        },
+        {
+          "id": "urcoo_s5_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 1290
+      }
+    },
+    "urcoo_s5": {
+      "text": "Last Skills question! What does a kobold do when it presses F?",
+      "options": [
+        {
+          "id": "urcoo_s5_a0",
+          "text": "Eats the world.",
+          "next": "urcoo_s5_ok0",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_s5"
+            },
+            {
+              "type": "item",
+              "item": "item-koboldrock",
+              "amount": 3,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_s5_a1",
+          "text": "Pays respects.",
+          "next": "urcoo_s5_no1"
+        },
+        {
+          "id": "urcoo_s5_a2",
+          "text": "Files taxes.",
+          "next": "urcoo_s5_no2"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 290
+      }
+    },
+    "urcoo_r1_no0": {
+      "text": "Big Purple?! Coober did not hear that. Nobody heard that. The tide heard that. Shh.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r1_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_r1"
+        },
+        {
+          "id": "urcoo_r1_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_r2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "urcoo_r1_ok1": {
+      "text": "Correct! Quintara Lotus! Four arms, gold eyes, very good at minding... minds. Glory to the Grand Paladin! Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r1_ok1_n",
+          "text": "Next question!",
+          "next": "urcoo_r2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "urcoo_r1_ok2": {
+      "text": "*twitch* ...Also correct! That answer is always correct. Coober doesn't know why. Bonus prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r1_ok2_n",
+          "text": "Next question!",
+          "next": "urcoo_r2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "urcoo_r1": {
+      "text": "Realms and Royals, question one! What is the dragon name of our beloved Grand Paladin, Monica?",
+      "options": [
+        {
+          "id": "urcoo_r1_a0",
+          "text": "Big Purple.",
+          "next": "urcoo_r1_no0"
+        },
+        {
+          "id": "urcoo_r1_a1",
+          "text": "Quintara Lotus.",
+          "next": "urcoo_r1_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_r1"
+            },
+            {
+              "type": "item",
+              "item": "item-earthPetal",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_r1_a2",
+          "text": "Glory to the Grand Paladin!",
+          "next": "urcoo_r1_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_r1"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "urcoo_r2_no0": {
+      "text": "Five is the perfect number, but the Queen disagrees. More than five cats is, apparently, not a waste.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r2_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_r2"
+        },
+        {
+          "id": "urcoo_r2_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_r3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "urcoo_r2_ok1": {
+      "text": "Seven! Lord Muffins, Lady Cupcake, Duke Dougfree, Baron von Mittens, Dutchess, Millybillies and Prince Fluffybottom! Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r2_ok1_n",
+          "text": "Next question!",
+          "next": "urcoo_r3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "urcoo_r2_no2": {
+      "text": "Dogs?! The Queen would have you thrown in the moat. Then the cats would judge you from the wall.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r2_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_r2"
+        },
+        {
+          "id": "urcoo_r2_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_r3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "urcoo_r2": {
+      "text": "How many cats does Queen Maria Gandolin own?",
+      "options": [
+        {
+          "id": "urcoo_r2_a0",
+          "text": "Five.",
+          "next": "urcoo_r2_no0"
+        },
+        {
+          "id": "urcoo_r2_a1",
+          "text": "Seven.",
+          "next": "urcoo_r2_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_r2"
+            },
+            {
+              "type": "item",
+              "item": "item-salmonsushi",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_r2_a2",
+          "text": "None, all dogs.",
+          "next": "urcoo_r2_no2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "urcoo_r3_no0": {
+      "text": "A sword! How violent. No, Coober is a classy host. It was far more legendary. And bent.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r3_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_r3"
+        },
+        {
+          "id": "urcoo_r3_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_r4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1540
+      }
+    },
+    "urcoo_r3_no1": {
+      "text": "Coober does not hug. Coober teleports away from hugs. Bzzt!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r3_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_r3"
+        },
+        {
+          "id": "urcoo_r3_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_r4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1790
+      }
+    },
+    "urcoo_r3_ok2": {
+      "text": "Ding! The Spoon of Bent Realities! It becomes any legendary. Rhedmun had lost his. Coober is thoughtful. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r3_ok2_n",
+          "text": "Next question!",
+          "next": "urcoo_r4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2040
+      }
+    },
+    "urcoo_r3": {
+      "text": "When Coober hosted this quiz in the Tower of Ultimate Wizardry, what legendary prize did the winner get?",
+      "options": [
+        {
+          "id": "urcoo_r3_a0",
+          "text": "A legendary sword.",
+          "next": "urcoo_r3_no0"
+        },
+        {
+          "id": "urcoo_r3_a1",
+          "text": "A hug.",
+          "next": "urcoo_r3_no1"
+        },
+        {
+          "id": "urcoo_r3_a2",
+          "text": "A spoon.",
+          "next": "urcoo_r3_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_r3"
+            },
+            {
+              "type": "item",
+              "item": "item-bowl",
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "urcoo_r4_ok0": {
+      "text": "A'nu! Correct! A rude word, but a correct one. Nobody got it in the Tower. You did. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r4_ok0_n",
+          "text": "Next question!",
+          "next": "urcoo_r5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1540
+      }
+    },
+    "urcoo_r4_no1": {
+      "text": "That's what it MEANS, contestant, not what they SAY. Close! Like a bear hug. From a distance.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r4_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_r4"
+        },
+        {
+          "id": "urcoo_r4_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_r5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 1790
+      }
+    },
+    "urcoo_r4_no2": {
+      "text": "Steve is a perfectly respectable bear name. It is not an insult. Apologise to Steve.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r4_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_r4"
+        },
+        {
+          "id": "urcoo_r4_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_r5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 2040
+      }
+    },
+    "urcoo_r4": {
+      "text": "What do Highbears call a Highbear who has been disgraced?",
+      "options": [
+        {
+          "id": "urcoo_r4_a0",
+          "text": "A'nu.",
+          "next": "urcoo_r4_ok0",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_r4"
+            },
+            {
+              "type": "item",
+              "item": "item-spellThread",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_r4_a1",
+          "text": "A Lowbear.",
+          "next": "urcoo_r4_no1"
+        },
+        {
+          "id": "urcoo_r4_a2",
+          "text": "Steve.",
+          "next": "urcoo_r4_no2"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 540
+      }
+    },
+    "urcoo_r5_no0": {
+      "text": "Fox has SIX kids and not one is named Coober. Six chances! Coober is hurt. Ask her about it.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r5_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_r5"
+        },
+        {
+          "id": "urcoo_r5_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 1540
+      }
+    },
+    "urcoo_r5_ok1": {
+      "text": "Ding! Gwyneth! Then she decided Coober is a character from one of Dave's novels. I am NOT. I think. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r5_ok1_n",
+          "text": "Round over!",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 1790
+      }
+    },
+    "urcoo_r5_no2": {
+      "text": "Cecilia is busy dodging Nathaniel and dodgeballs. No time to name babies after quizmasters. Bzzt.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_r5_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_r5"
+        },
+        {
+          "id": "urcoo_r5_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 2040
+      }
+    },
+    "urcoo_r5": {
+      "text": "Final question! Which of our beach friends nearly named her child Coober?",
+      "options": [
+        {
+          "id": "urcoo_r5_a0",
+          "text": "Fox Sunsword.",
+          "next": "urcoo_r5_no0"
+        },
+        {
+          "id": "urcoo_r5_a1",
+          "text": "Gwyneth Sunsword.",
+          "next": "urcoo_r5_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_r5"
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_r5_a2",
+          "text": "Cecilia Briggs.",
+          "next": "urcoo_r5_no2"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 540
+      }
+    },
+    "urcoo_grand": {
+      "text": "STOP EVERYTHING! {name} got every single question right! Cue the disco tiles! Cue the confetti! Cue... the LEGENDARY PRIZE!",
+      "options": [
+        {
+          "id": "urcoo_gp_what",
+          "text": "What is it?!",
+          "next": "urcoo_grand2",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_grand_done"
+            },
+            {
+              "type": "item",
+              "item": "item-manaBloom",
+              "amount": 2,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-bowl",
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "rep",
+              "amount": 3,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "urcoo_grand2": {
+      "text": "It's a spoon! Well. It would be, if Coober had one left. It's a bowl. And some blooms. Technically legendary. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urcoo_gp2_ok",
+          "text": "Technically.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "urcoo_lotus": {
+      "text": "Wait. Is that an Iron of Lotus? Lotus! Like my staff! Like Quintara Lotus! You're practically family. Practically GPO royalty!",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urcoo_lotus_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_lt_glory",
+          "text": "Glory to the Grand Paladin!",
+          "next": "urcoo_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-manaBloom",
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "rep",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_lt_mine",
+          "text": "It's just a wand.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urcoo_kobold": {
+      "text": "Kobold. Kobold kobold, kobold? ...Ahem. Sorry. Wrong script. Coober was reading lines for a friend. Welcome back, {name}!",
+      "options": [
+        {
+          "id": "urcoo_kb_rebooc",
+          "text": "...Rebooc?",
+          "next": "urcoo_kobold2"
+        },
+        {
+          "id": "urcoo_kb_play",
+          "text": "Let's play.",
+          "next": "urcoo_quiz"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "urcoo_kobold2": {
+      "text": "WHO? Never heard of him. Lovely kobold, probably. Spoke only one word, probably. Coober speaks many words. See? Words.",
+      "options": [
+        {
+          "id": "urcoo_kb2_sure",
+          "text": "Sure.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urcoo_op_cards": {
+      "text": "Ugh. I've asked every question on these cards three times. The seagulls know all the answers now. Coober needs fresh cards.",
+      "options": [
+        {
+          "id": "urcoo_op_cards_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_cards"
+        },
+        {
+          "id": "urcoo_op_cards_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "urcoo_offer_cards": {
+      "text": "Bring me five playing cards. I'll write new questions on the backs. The Grand Paladin approved them. They're mostly about her.",
+      "options": [
+        {
+          "id": "urcoo_of_cards_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_cards_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_cards_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_cards_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_cards_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_cards_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_cards_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "urcoo_op_prizes": {
+      "text": "Look at my prize shelf. Empty! Coober gave away the last legendary spoon in the Tower. To a man who'd lost one. Generous!",
+      "options": [
+        {
+          "id": "urcoo_op_prizes_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_prizes"
+        },
+        {
+          "id": "urcoo_op_prizes_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "urcoo_offer_prizes": {
+      "text": "Three raw pearls. Shiny, round, legendary-ish. Contestants won't know the difference. Coober barely does.",
+      "options": [
+        {
+          "id": "urcoo_of_prizes_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_prizes_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_prizes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_prizes_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_prizes_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_prizes_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_prizes_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "urcoo_op_disco": {
+      "text": "Do you hear that? Faint disco music. No? Just Coober, then. It followed me from Floor Ten. I miss the glowing tiles.",
+      "options": [
+        {
+          "id": "urcoo_op_disco_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_disco"
+        },
+        {
+          "id": "urcoo_op_disco_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "urcoo_offer_disco": {
+      "text": "Floor Ten had tiles that changed colour and disco music. Bring me four sea lanterns and Thalassa gets a quiz floor that flashes!",
+      "options": [
+        {
+          "id": "urcoo_of_disco_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_disco_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_disco_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_disco_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_disco_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_disco_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_disco_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "urcoo_op_beetles": {
+      "text": "Coober is STARVING. Do they have beetles on Thalassa? Crunchy, salty beetles? No? Just olives? Barbaric.",
+      "options": [
+        {
+          "id": "urcoo_op_beetles_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_beetles"
+        },
+        {
+          "id": "urcoo_op_beetles_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "urcoo_offer_beetles": {
+      "text": "Beetles are a gnome delicacy. Bring me five... worms. They're just long beetles. Don't argue with the host.",
+      "options": [
+        {
+          "id": "urcoo_of_beetles_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_beetles_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_beetles_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_beetles_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_beetles_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_beetles_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_beetles_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4290
+      }
+    },
+    "urcoo_op_frog": {
+      "text": "Don't step on that frog. That's Gerald, a contestant. He said 'final answer' too smugly. Coober will change him back. Probably.",
+      "options": [
+        {
+          "id": "urcoo_op_frog_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_frog"
+        },
+        {
+          "id": "urcoo_op_frog_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "urcoo_offer_frog": {
+      "text": "To change Gerald back I need a froglight. Yes, a literal frog light. And five seaweed, he's hungry. Magic is mostly puns.",
+      "options": [
+        {
+          "id": "urcoo_of_frog_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_frog_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_frog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_frog_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_frog_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_frog_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_frog_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "urcoo_op_staff": {
+      "text": "My lotus staff is flickering. A gift from the Grand Paladin herself. Glory to... *twitch* ...her. It needs a top-up.",
+      "options": [
+        {
+          "id": "urcoo_op_staff_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_staff"
+        },
+        {
+          "id": "urcoo_op_staff_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "urcoo_offer_staff": {
+      "text": "Once I asked some dwarves to enchant my staff. They bickered so long I teleported away. You won't bicker. Three small mana potions.",
+      "options": [
+        {
+          "id": "urcoo_of_staff_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_staff_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_staff_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_staff_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_staff_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_staff_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_staff_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "urcoo_op_cats": {
+      "text": "Big news! Queen Maria Gandolin is sending her seven cats on holiday to Thalassa. Coober is the welcoming committee.",
+      "options": [
+        {
+          "id": "urcoo_op_cats_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_cats"
+        },
+        {
+          "id": "urcoo_op_cats_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "urcoo_offer_cats": {
+      "text": "Each cat needs one salmon sushi. Seven cats, seven sushi. If Prince Fluffybottom gets none, there will be a war before the war.",
+      "options": [
+        {
+          "id": "urcoo_of_cats_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_cats_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_cats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_cats_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_cats_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_cats_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_cats_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "urcoo_op_papers": {
+      "text": "Gnomes love paperwork. Coober loves paperwork. The Order says the show needs a license. In triplicate! Glorious!",
+      "options": [
+        {
+          "id": "urcoo_op_papers_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_papers"
+        },
+        {
+          "id": "urcoo_op_papers_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "urcoo_offer_papers": {
+      "text": "Bring me three Scrolls of Inspiration: Light. Official parchment. Coober will fill in every box. Even the optional ones.",
+      "options": [
+        {
+          "id": "urcoo_of_papers_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_papers_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_papers_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_papers_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_papers_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_papers_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_papers_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4290
+      }
+    },
+    "urcoo_op_george": {
+      "text": "I'm a proud member of the George Clan. Very exclusive. So exclusive no George has ever heard of me.",
+      "options": [
+        {
+          "id": "urcoo_op_george_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_george"
+        },
+        {
+          "id": "urcoo_op_george_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "urcoo_offer_george": {
+      "text": "Members of the George Clan wear badges. Probably. Bring me two badges, any badges, and Coober will look extremely George.",
+      "options": [
+        {
+          "id": "urcoo_of_george_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_george_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_george_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_george_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_george_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_george_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_george_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
+      }
+    },
+    "urcoo_op_nisovin": {
+      "text": "Nisovin keeps waving his metal detector at me. I told him I work for him. He says he's never met me. Awkward.",
+      "options": [
+        {
+          "id": "urcoo_op_nisovin_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_nisovin"
+        },
+        {
+          "id": "urcoo_op_nisovin_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "urcoo_offer_nisovin": {
+      "text": "Bring me five tin cans. I'll give them to Nisovin as my mission report. Metal! He loves metal! Then he'll remember hiring me.",
+      "options": [
+        {
+          "id": "urcoo_of_nisovin_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_nisovin_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_nisovin_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_nisovin_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_nisovin_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_nisovin_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_nisovin_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2790
+      }
+    },
+    "urcoo_op_rebooc": {
+      "text": "Someone said my name backwards today. Rebooc. As if Coober were some kobold wizard who only says 'kobold'. Ridiculous.",
+      "options": [
+        {
+          "id": "urcoo_op_rebooc_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_rebooc"
+        },
+        {
+          "id": "urcoo_op_rebooc_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "urcoo_offer_rebooc": {
+      "text": "Bring me three kobold rocks. I will NOT eat them, in front of everyone, proving Coober is no kobold. Science!",
+      "options": [
+        {
+          "id": "urcoo_of_rebooc_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_rebooc_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_rebooc_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_rebooc_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_rebooc_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_rebooc_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_rebooc_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 3040
+      }
+    },
+    "urcoo_op_buzzer": {
+      "text": "A game show without buzzers is just a gnome yelling at people. Which is fine. But buzzers are classier.",
+      "options": [
+        {
+          "id": "urcoo_op_buzzer_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_buzzer"
+        },
+        {
+          "id": "urcoo_op_buzzer_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "urcoo_offer_buzzer": {
+      "text": "Bring me three note blocks. Three buzzers, three contestants. Floor Ten needed four people, but three plus Coober is four!",
+      "options": [
+        {
+          "id": "urcoo_of_buzzer_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_buzzer_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_buzzer_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_buzzer_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_buzzer_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_buzzer_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_buzzer_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 3290
+      }
+    },
+    "urcoo_op_dave": {
+      "text": "Dave says Coober is a character in one of his novels. Coober is a REAL gnome! With a real staff! And a real beach towel.",
+      "options": [
+        {
+          "id": "urcoo_op_dave_ask",
+          "text": "Can I help?",
+          "next": "urcoo_offer_dave"
+        },
+        {
+          "id": "urcoo_op_dave_back",
+          "text": "Good luck.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "urcoo_offer_dave": {
+      "text": "Bring me two bookshelves. I'll fill them with Dave's novels and read every page until I find proof I'm real. Or my royalties.",
+      "options": [
+        {
+          "id": "urcoo_of_dave_yes",
+          "text": "I'll get them.",
+          "next": "urcoo_accepted",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_dave_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_dave_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_dave_on",
+          "text": "Already on it.",
+          "next": "urcoo_greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_dave_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_dave_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_of_dave_no",
+          "text": "Not right now.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 790
+      }
+    },
+    "urcoo_accepted": {
+      "text": "Wonderful! Bring them to Coober and you win... a prize! Technically always helpful, that's Coober.",
+      "alt": [
+        "Contestant {name} accepts the challenge! The crowd goes wild! The crowd is two seagulls. Off you go!",
+        "Splendid! Coober will wait right here. On this towel. Coober never moves. Coober might be stuck. Kidding! Go!"
+      ],
+      "options": [
+        {
+          "id": "urcoo_ac_back",
+          "text": "Back.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "urcoo_jobs1": {
+      "text": "Work? For Coober? Of course! Coober always has a little something. Technically.",
+      "options": [
+        {
+          "id": "urcoo_jb0_cards",
+          "text": "Fresh Trivia Cards?",
+          "next": "urcoo_offer_cards",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_cards_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb0_prizes",
+          "text": "Prize Shelf?",
+          "next": "urcoo_offer_prizes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_prizes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb0_more",
+          "text": "Anything else?",
+          "next": "urcoo_jobs2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "urcoo_jobs2": {
+      "text": "Let Coober check his cards... ah, here's more.",
+      "options": [
+        {
+          "id": "urcoo_jb1_disco",
+          "text": "Floor Ten Disco?",
+          "next": "urcoo_offer_disco",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_disco_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb1_beetles",
+          "text": "Gnome Snacks?",
+          "next": "urcoo_offer_beetles",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_beetles_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb1_more",
+          "text": "Anything else?",
+          "next": "urcoo_jobs3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "urcoo_jobs3": {
+      "text": "More work! Coober is very busy for a gnome on holiday.",
+      "options": [
+        {
+          "id": "urcoo_jb2_frog",
+          "text": "Un-Frog Gerald?",
+          "next": "urcoo_offer_frog",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_frog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb2_staff",
+          "text": "Lotus Staff Top-Up?",
+          "next": "urcoo_offer_staff",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_staff_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb2_more",
+          "text": "Anything else?",
+          "next": "urcoo_jobs4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4540
+      }
+    },
+    "urcoo_jobs4": {
+      "text": "Hmm, hmm. Coober has these too.",
+      "options": [
+        {
+          "id": "urcoo_jb3_cats",
+          "text": "Seven Cat Treats?",
+          "next": "urcoo_offer_cats",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_cats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb3_papers",
+          "text": "Show License?",
+          "next": "urcoo_offer_papers",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_papers_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb3_more",
+          "text": "Anything else?",
+          "next": "urcoo_jobs5"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "urcoo_jobs5": {
+      "text": "Still going? Coober likes you. Here's more.",
+      "options": [
+        {
+          "id": "urcoo_jb4_george",
+          "text": "George Clan Badge?",
+          "next": "urcoo_offer_george",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_george_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb4_nisovin",
+          "text": "Nisovin's Orders?",
+          "next": "urcoo_offer_nisovin",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_nisovin_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb4_more",
+          "text": "Anything else?",
+          "next": "urcoo_jobs6"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4540
+      }
+    },
+    "urcoo_jobs6": {
+      "text": "Almost done. Coober's to-do list is shorter than Coober. Barely.",
+      "options": [
+        {
+          "id": "urcoo_jb5_rebooc",
+          "text": "Definitely Not Rebooc?",
+          "next": "urcoo_offer_rebooc",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_rebooc_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb5_buzzer",
+          "text": "Buzzers Please?",
+          "next": "urcoo_offer_buzzer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_buzzer_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb5_more",
+          "text": "Anything else?",
+          "next": "urcoo_jobs7"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3040
+      }
+    },
+    "urcoo_jobs7": {
+      "text": "Last card in the pile!",
+      "options": [
+        {
+          "id": "urcoo_jb6_dave",
+          "text": "Dave's Novels?",
+          "next": "urcoo_offer_dave",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcoo_q_dave_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_jb6_back",
+          "text": "That's all?",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 3540
+      }
+    },
+    "urcoo_op_war": {
+      "text": "When the great war comes, Coober will stand beside the Grand Paladin. Asking the enemy questions. Hard ones. No lifelines.",
+      "options": [
+        {
+          "id": "urcoo_opw_hard",
+          "text": "Hard questions?",
+          "next": "urcoo_t_war"
+        },
+        {
+          "id": "urcoo_opw_quiz",
+          "text": "Quiz me first.",
+          "next": "urcoo_quiz"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "urcoo_op_tower": {
+      "text": "Some days Coober misses the Tower. Floor Ten, the purple door, the disco. Then Coober looks at the sea and stops missing it.",
+      "options": [
+        {
+          "id": "urcoo_opt_tell",
+          "text": "Tell me about it.",
+          "next": "urcoo_t_tower"
+        },
+        {
+          "id": "urcoo_opt_back",
+          "text": "The sea is nice.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "urcoo_topics1": {
+      "text": "Ask away! Coober answers every question. Technically.",
+      "alt": [
+        "A question for the quizmaster? How the tables turn! Go on."
+      ],
+      "options": [
+        {
+          "id": "urcoo_tp1_who",
+          "text": "Who are you, really?",
+          "next": "urcoo_t_who"
+        },
+        {
+          "id": "urcoo_tp1_tower",
+          "text": "The Tower?",
+          "next": "urcoo_t_tower"
+        },
+        {
+          "id": "urcoo_tp1_more",
+          "text": "More topics.",
+          "next": "urcoo_topics2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "urcoo_topics2": {
+      "text": "Next category!",
+      "options": [
+        {
+          "id": "urcoo_tp2_th",
+          "text": "Thalassa?",
+          "next": "urcoo_t_thalassa"
+        },
+        {
+          "id": "urcoo_tp2_gpo",
+          "text": "The Grand Paladin?",
+          "next": "urcoo_t_gpo"
+        },
+        {
+          "id": "urcoo_tp2_more",
+          "text": "More topics.",
+          "next": "urcoo_topics3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "urcoo_topics3": {
+      "text": "Coober loves this game. Next!",
+      "options": [
+        {
+          "id": "urcoo_tp3_war",
+          "text": "The great war?",
+          "next": "urcoo_t_war"
+        },
+        {
+          "id": "urcoo_tp3_goss",
+          "text": "Beach gossip?",
+          "next": "urcoo_t_gossip1"
+        },
+        {
+          "id": "urcoo_tp3_more",
+          "text": "More topics.",
+          "next": "urcoo_topics4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "urcoo_topics4": {
+      "text": "Bonus round!",
+      "options": [
+        {
+          "id": "urcoo_tp4_items",
+          "text": "Your card and staff?",
+          "next": "urcoo_t_items"
+        },
+        {
+          "id": "urcoo_tp4_gnome",
+          "text": "Gnome stuff?",
+          "next": "urcoo_t_gnome"
+        },
+        {
+          "id": "urcoo_tp4_sec",
+          "text": "Any secrets?",
+          "next": "urcoo_t_secret"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "urcoo_t_who": {
+      "text": "Coober! Gnome. Wizard. Host. Master of magic, cunning and misdirection. Technically always helpful, technically always not helpful.",
+      "options": [
+        {
+          "id": "urcoo_tw_which",
+          "text": "Which one now?",
+          "next": "urcoo_t_who2"
+        },
+        {
+          "id": "urcoo_tw_charm",
+          "text": "Cast Charm on him.",
+          "next": "urcoo_charm"
+        },
+        {
+          "id": "urcoo_tw_back",
+          "text": "Back.",
+          "next": "urcoo_topics1"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "urcoo_t_who2": {
+      "text": "Both! That's the trick. Ask Coober for directions, you get there. Eventually. Via a dungeon. With bats.",
+      "options": [
+        {
+          "id": "urcoo_tw2_bats",
+          "text": "Bats?",
+          "next": "urcoo_t_bats"
+        },
+        {
+          "id": "urcoo_tw2_back",
+          "text": "Back.",
+          "next": "urcoo_topics1"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "urcoo_t_bats": {
+      "text": "Once Coober saved some adventurers from multiplying bats. Price: they serve Coober forever. They plotted to kill me, so I made them frogs. Fair!",
+      "options": [
+        {
+          "id": "urcoo_tb_harsh",
+          "text": "That's harsh.",
+          "next": "urcoo_topics1"
+        },
+        {
+          "id": "urcoo_tb_fair",
+          "text": "Very fair.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "urcoo_charm": {
+      "text": "You wiggle your fingers at Coober. He squints. His staff hums. The seagulls hold their breath...",
+      "options": [
+        {
+          "id": "urcoo_ch_ok",
+          "text": "He's smiling!",
+          "next": "urcoo_charm_ok",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 30
+            }
+          ]
+        },
+        {
+          "id": "urcoo_ch_no",
+          "text": "Ribbit?",
+          "next": "urcoo_charm_no"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "urcoo_charm_ok": {
+      "text": "...Oh. Oh, you're delightful. Buford did this once and Coober let him skip a whole fight. You can skip the quiz! Take a prize!",
+      "options": [
+        {
+          "id": "urcoo_cho_take",
+          "text": "Thanks, friend.",
+          "next": "urcoo_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "urcoo_charm_no": {
+      "text": "Nice try. Coober turns you into a frog. ...There. And back. You were a frog for a second. You won't remember. Ribbit.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:entity.frog.ambient",
+          "pitch": 1.0,
+          "volume": 0.8
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_chn_rib",
+          "text": "Ribbit.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "urcoo_t_tower": {
+      "text": "The Tower of Ultimate Wizardry! Floor Ten was mine. Glowing tiles, disco music, a purple door that needs four people. I came alone. Oops.",
+      "options": [
+        {
+          "id": "urcoo_tt_stuck",
+          "text": "You were stuck?",
+          "next": "urcoo_t_tower2"
+        },
+        {
+          "id": "urcoo_tt_who",
+          "text": "Who came by?",
+          "next": "urcoo_t_tower3"
+        },
+        {
+          "id": "urcoo_tt_back",
+          "text": "Back.",
+          "next": "urcoo_topics1"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "urcoo_t_tower2": {
+      "text": "Stuck is a strong word. Coober was... hosting. For a very long time. Then the universe collapsed and Monica saved everyone. Now: beach!",
+      "options": [
+        {
+          "id": "urcoo_tt2_lucky",
+          "text": "Lucky you.",
+          "next": "urcoo_topics1"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "urcoo_t_tower3": {
+      "text": "Trandon, Rhedmun and Buford. Rhed won the spoon. Trandon scored one point and now sells Pot Puppies down the beach. Buford charmed me. Cheater.",
+      "options": [
+        {
+          "id": "urcoo_tt3_pp",
+          "text": "Pot Puppies?",
+          "next": "urcoo_g_barr"
+        },
+        {
+          "id": "urcoo_tt3_back",
+          "text": "Back.",
+          "next": "urcoo_topics1"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "urcoo_t_thalassa": {
+      "text": "Thalassa! Pink sky, warm sea, columns everywhere. Someone put an amphora on my head this morning. Coober kept it. It suits me.",
+      "options": [
+        {
+          "id": "urcoo_th_hat",
+          "text": "Nice hat.",
+          "next": "urcoo_topics2"
+        },
+        {
+          "id": "urcoo_th_who",
+          "text": "Who brought you here?",
+          "next": "urcoo_t_gpo"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "urcoo_t_gpo": {
+      "text": "The Grand Paladin Order! Monica saved us all, and Coober loves her. Loves the Order. Totally. Glory to the Grand Paladin! *twitch*",
+      "options": [
+        {
+          "id": "urcoo_tg_ok",
+          "text": "Are you okay?",
+          "next": "urcoo_t_gpo2"
+        },
+        {
+          "id": "urcoo_tg_glory",
+          "text": "Glory to her!",
+          "next": "urcoo_t_gpo3",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_tg_back",
+          "text": "Back.",
+          "next": "urcoo_topics2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "urcoo_t_gpo2": {
+      "text": "Never better! Coober used to serve nobody. Now Coober serves the Order and feels GREAT about it. Did my eye do a thing? It does a thing.",
+      "options": [
+        {
+          "id": "urcoo_tg2_thing",
+          "text": "It did a thing.",
+          "next": "urcoo_topics2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "urcoo_t_gpo3": {
+      "text": "Ha! A fellow fan! Here, a bonus point. Coober keeps them in his hat. Well, the amphora.",
+      "options": [
+        {
+          "id": "urcoo_tg3_thx",
+          "text": "Thanks.",
+          "next": "urcoo_topics2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "urcoo_t_war": {
+      "text": "The great war is coming. When it does, Coober stands beside the Grand Paladin. I've prepared a lightning round. Actual lightning.",
+      "alt": [
+        "War is coming, {name}. Coober will be there, beside the Grand Paladin, with a buzzer. Bzzt! You're dead! That's the plan."
+      ],
+      "options": [
+        {
+          "id": "urcoo_twr_light",
+          "text": "Actual lightning?",
+          "next": "urcoo_t_war2"
+        },
+        {
+          "id": "urcoo_twr_back",
+          "text": "Back.",
+          "next": "urcoo_topics3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "urcoo_t_war2": {
+      "text": "Question one: do you surrender? Wrong answers get struck. Right answers also get struck, but politely. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urcoo_twr2_ok",
+          "text": "Brutal.",
+          "next": "urcoo_topics3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "urcoo_t_gossip1": {
+      "text": "Gossip? Coober LOVES gossip. Gossip is just trivia that hasn't been confirmed yet. Who do you want to hear about?",
+      "options": [
+        {
+          "id": "urcoo_gs_barr",
+          "text": "The Barringsters.",
+          "next": "urcoo_g_barr"
+        },
+        {
+          "id": "urcoo_gs_sun",
+          "text": "The Sunswords.",
+          "next": "urcoo_g_sun"
+        },
+        {
+          "id": "urcoo_gs_rest",
+          "text": "Everyone else.",
+          "next": "urcoo_g_rest"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "urcoo_g_barr": {
+      "text": "Trandon sells Pot Puppies, Phineas collects cards that don't exist, Templeton chases him with medicine, Jenathorn builds sandcastles. Very rich. Very weird.",
+      "options": [
+        {
+          "id": "urcoo_gb_phin",
+          "text": "Cards that don't exist?",
+          "next": "urcoo_g_phin"
+        },
+        {
+          "id": "urcoo_gb_back",
+          "text": "Back.",
+          "next": "urcoo_t_gossip1"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "urcoo_g_phin": {
+      "text": "Phineas asked Coober for trivia cards for his collection. I told him they exist. He looked so disappointed. He gave them back.",
+      "options": [
+        {
+          "id": "urcoo_gp_poor",
+          "text": "Poor Phineas.",
+          "next": "urcoo_t_gossip1"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "urcoo_g_sun": {
+      "text": "Gwyneth gets called in to work on holiday. Galen hunts Nisovins. Virgo's head hurts. Fox has six kids, none named Coober. Rude.",
+      "options": [
+        {
+          "id": "urcoo_gsu_gwyn",
+          "text": "Named Coober?",
+          "next": "urcoo_g_gwyn"
+        },
+        {
+          "id": "urcoo_gsu_back",
+          "text": "Back.",
+          "next": "urcoo_t_gossip1"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "urcoo_g_gwyn": {
+      "text": "Gwyneth wanted to call her son Coober! Then she said Coober is a character from Dave's novels. I'm REAL. Dave just has good taste in names.",
+      "options": [
+        {
+          "id": "urcoo_gg_sure",
+          "text": "Sure.",
+          "next": "urcoo_t_gossip1"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "urcoo_g_rest": {
+      "text": "Kallark and Trusty throw frisbees, Ca'rell surfs, Lann warns about the Maelstrom, Johnny got arrested, Dave wants Gwyneth courted. And Nisovin is my boss.",
+      "options": [
+        {
+          "id": "urcoo_gr2_boss",
+          "text": "Your boss?",
+          "next": "urcoo_g_nis"
+        },
+        {
+          "id": "urcoo_gr2_back",
+          "text": "Back.",
+          "next": "urcoo_t_gossip1"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "urcoo_g_nis": {
+      "text": "Absolutely my boss. Coober works on Nisovin's orders. Nisovin disagrees. The George Clan says the same thing. Coober is VERY George.",
+      "options": [
+        {
+          "id": "urcoo_gn_george",
+          "text": "Very George.",
+          "next": "urcoo_t_gossip1"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "urcoo_t_items": {
+      "text": "This? My trivia card. Every answer is on the back. Don't look. And my lotus staff, a gift from the Grand Paladin. It glows when I'm right.",
+      "options": [
+        {
+          "id": "urcoo_ti_card",
+          "text": "Can I have a card?",
+          "next": "urcoo_t_card",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_ti_staff",
+          "text": "The staff?",
+          "next": "urcoo_t_staff"
+        },
+        {
+          "id": "urcoo_ti_back",
+          "text": "Back.",
+          "next": "urcoo_topics4"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "urcoo_t_card": {
+      "text": "A spare! Front: 'Who is the best quizmaster?' Back: 'Coober.' Study it. It'll be on the test.",
+      "options": [
+        {
+          "id": "urcoo_tc_thx",
+          "text": "Thanks.",
+          "next": "urcoo_topics4"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "urcoo_t_staff": {
+      "text": "The lotus is for Quintara Lotus, the Grand Paladin's dragon name. Bonus fact! Point it at a liar and it glows. It glows at everything.",
+      "options": [
+        {
+          "id": "urcoo_ts_you",
+          "text": "Even at you?",
+          "next": "urcoo_t_staff2"
+        },
+        {
+          "id": "urcoo_ts_back",
+          "text": "Back.",
+          "next": "urcoo_topics4"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "urcoo_t_staff2": {
+      "text": "Especially at Coober. Next topic!",
+      "options": [
+        {
+          "id": "urcoo_ts2_ha",
+          "text": "Ha.",
+          "next": "urcoo_topics4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2290
+      }
+    },
+    "urcoo_t_gnome": {
+      "text": "Gnomes! Small, clever, love machines, paperwork and beetles. Gnomes fail spells twice as often. Coober doesn't. Coober doesn't count failures.",
+      "options": [
+        {
+          "id": "urcoo_tgn_swear",
+          "text": "Gnome swear words?",
+          "next": "urcoo_t_moist"
+        },
+        {
+          "id": "urcoo_tgn_back",
+          "text": "Back.",
+          "next": "urcoo_topics4"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "urcoo_t_moist": {
+      "text": "There's a gnome swear word so high only gnomes can hear it. Other races write it as 'moist'. Coober just said it. Twice. You missed it.",
+      "options": [
+        {
+          "id": "urcoo_tm_moist",
+          "text": "Moist?",
+          "next": "urcoo_t_moist2"
+        },
+        {
+          "id": "urcoo_tm_back",
+          "text": "Back.",
+          "next": "urcoo_topics4"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "urcoo_t_moist2": {
+      "text": "Don't! Well, you can't. You said it far too low. It's fine. Coober is blushing anyway.",
+      "options": [
+        {
+          "id": "urcoo_tm2_ok",
+          "text": "Sorry.",
+          "next": "urcoo_topics4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2540
+      }
+    },
+    "urcoo_t_secret": {
+      "text": "Secrets? Coober has many. Coober shares them with friends. Are we friends? Coober checks... the list.",
+      "options": [
+        {
+          "id": "urcoo_sc_friend",
+          "text": "We're friends, right?",
+          "next": "urcoo_s_lost",
+          "if": [
+            {
+              "type": "rep",
+              "min": 10
+            }
+          ]
+        },
+        {
+          "id": "urcoo_sc_rebooc",
+          "text": "About Rebooc...",
+          "next": "urcoo_s_rebooc",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcoo_q_rebooc_done"
+            }
+          ]
+        },
+        {
+          "id": "urcoo_sc_later",
+          "text": "Maybe later.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "urcoo_s_lost": {
+      "text": "Fine. Truth: Coober is still a little bit lost. I came to the Tower alone, then the universe ended, then a beach. I never found the door. Shh.",
+      "options": [
+        {
+          "id": "urcoo_sl_safe",
+          "text": "Your secret's safe.",
+          "next": "urcoo_greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-manaBloom",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "urcoo_s_rebooc": {
+      "text": "You saw me not eat the rocks. Mostly. ...Fine. Coober, backwards, is Rebooc. Coincidence. Coober has never said 'kobold' in his life. Kobold.",
+      "options": [
+        {
+          "id": "urcoo_sr_said",
+          "text": "You just said it.",
+          "next": "urcoo_s_rebooc2"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "urcoo_s_rebooc2": {
+      "text": "Said what? Kobold? Coober didn't. Next topic! Kobold.",
+      "options": [
+        {
+          "id": "urcoo_sr2_ok",
+          "text": "Sure, Coober.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 2790
+      }
+    },
+    "urcoo_cards_tdone": {
+      "text": "Question one: who is the best contestant? Answer: {name}. That one's free. Here's your prize!",
+      "options": [
+        {
+          "id": "urcoo_q_cards_tdone_paid",
+          "text": "Free points!",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-playingcard",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_cards_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "urcoo_cards_tin": {
+      "text": "Playing cards! Five blank backs, ready for questions! Ooh, Coober can smell the trivia.",
+      "options": [
+        {
+          "id": "urcoo_q_cards_tin_give",
+          "text": "Five cards.",
+          "next": "urcoo_cards_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_cards_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urcoo_prizes_tdone": {
+      "text": "The shelf sparkles! Here, a fine pearl. I polished it with your raw ones. Technically that's alchemy.",
+      "options": [
+        {
+          "id": "urcoo_q_prizes_tdone_paid",
+          "text": "Technically.",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-raw",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pearl-raw",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_prizes_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "urcoo_prizes_tin": {
+      "text": "Pearls! Raw and round and ready to be called legendary on live television!",
+      "options": [
+        {
+          "id": "urcoo_q_prizes_tin_give",
+          "text": "Three pearls.",
+          "next": "urcoo_prizes_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-raw",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_prizes_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urcoo_disco_tdone": {
+      "text": "Look at it flash! Pink sky, glowing floor, faint disco. It's Floor Ten with sand. Dance, contestant! Then take this.",
+      "options": [
+        {
+          "id": "urcoo_q_disco_tdone_paid",
+          "text": "Boogie.",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sea_lantern",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-sea_lantern",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-manaBloom",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_disco_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urcoo_disco_tin": {
+      "text": "Sea lanterns! Four glowing tiles! Coober feels the disco returning to his tiny bones!",
+      "options": [
+        {
+          "id": "urcoo_q_disco_tin_give",
+          "text": "Four lanterns.",
+          "next": "urcoo_disco_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sea_lantern",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_disco_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urcoo_beetles_tdone": {
+      "text": "Mmm. Crunchy? No. Salty? No. Beetles? Absolutely not. Still delicious. Here, something sweet for you.",
+      "options": [
+        {
+          "id": "urcoo_q_beetles_tdone_paid",
+          "text": "Enjoy?",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-worms",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_beetles_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urcoo_beetles_tin": {
+      "text": "Worms! Long beetles! Coober's tummy is doing a little drumroll.",
+      "options": [
+        {
+          "id": "urcoo_q_beetles_tin_give",
+          "text": "Five worms.",
+          "next": "urcoo_beetles_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_beetles_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urcoo_frog_tdone": {
+      "text": "Poof! Gerald is a man again. He still says 'ribbit' a lot. And he's afraid of herons. Here, take this.",
+      "options": [
+        {
+          "id": "urcoo_q_frog_tdone_paid",
+          "text": "Bye, Gerald.",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-ochre_froglight",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-ochre_froglight",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_frog_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urcoo_frog_tin": {
+      "text": "A froglight and seaweed! Gerald, buddy, you're going home! Or to a pond. One of those.",
+      "options": [
+        {
+          "id": "urcoo_q_frog_tin_give",
+          "text": "Save Gerald.",
+          "next": "urcoo_frog_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-ochre_froglight",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_frog_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urcoo_staff_tdone": {
+      "text": "Glug glug glug. The lotus glows! It glows at liars. It glows at everything, actually. Here, some thread.",
+      "options": [
+        {
+          "id": "urcoo_q_staff_tdone_paid",
+          "text": "It's glowing.",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-smallManaPotion",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-smallManaPotion",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-spellThread",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_staff_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urcoo_staff_tin": {
+      "text": "Mana potions! No bickering, no dwarves, just glowing! You are Coober's favourite contestant.",
+      "options": [
+        {
+          "id": "urcoo_q_staff_tin_give",
+          "text": "Three potions.",
+          "next": "urcoo_staff_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-smallManaPotion",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_staff_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urcoo_cats_tdone": {
+      "text": "Every cat fed. Baron von Mittens bowed. Millybillies sneezed. Here, petals for your trouble.",
+      "options": [
+        {
+          "id": "urcoo_q_cats_tdone_paid",
+          "text": "Royal cats.",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-salmonsushi",
+              "amount": 7
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-salmonsushi",
+              "amount": 7
+            },
+            {
+              "type": "item",
+              "item": "item-earthPetal",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_cats_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urcoo_cats_tin": {
+      "text": "Salmon sushi! Seven! Lord Muffins will be pleased. Lady Cupcake will pretend not to be.",
+      "options": [
+        {
+          "id": "urcoo_q_cats_tin_give",
+          "text": "Seven sushi.",
+          "next": "urcoo_cats_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-salmonsushi",
+              "amount": 7
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_cats_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urcoo_papers_tdone": {
+      "text": "Filled, signed, stamped, stamped again. The show is now fully legal. Glory to the Grand Paladin! Here.",
+      "options": [
+        {
+          "id": "urcoo_q_papers_tdone_paid",
+          "text": "Very legal.",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-light",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_papers_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urcoo_papers_tin": {
+      "text": "Parchment! Three sheets! Coober's little gnome heart is racing. Stamps! Where are my stamps?",
+      "options": [
+        {
+          "id": "urcoo_q_papers_tin_give",
+          "text": "Three scrolls.",
+          "next": "urcoo_papers_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_papers_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urcoo_george_tdone": {
+      "text": "How do I look? Extremely George? I'll go introduce myself to the Georges. Again. Here, cookies.",
+      "options": [
+        {
+          "id": "urcoo_q_george_tdone_paid",
+          "text": "Very George.",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dirtyBadge",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dirtyBadge",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-scootcookie",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_george_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urcoo_george_tin": {
+      "text": "Badges! Dirty ones! The George Clan is famously dirty. Probably. Hand them over.",
+      "options": [
+        {
+          "id": "urcoo_q_george_tin_give",
+          "text": "Two badges.",
+          "next": "urcoo_george_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dirtyBadge",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_george_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urcoo_nisovin_tdone": {
+      "text": "He beeped at every can and said 'who are you?' again. Progress! Here, skipstones for your trouble.",
+      "options": [
+        {
+          "id": "urcoo_q_nisovin_tdone_paid",
+          "text": "Progress.",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-tincan",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_nisovin_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urcoo_nisovin_tin": {
+      "text": "Tin cans! Five mission reports! Nisovin's detector will sing.",
+      "options": [
+        {
+          "id": "urcoo_q_nisovin_tin_give",
+          "text": "Five cans.",
+          "next": "urcoo_nisovin_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_nisovin_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urcoo_rebooc_tdone": {
+      "text": "Look, everyone! Not eating them! ...Mostly. One fell in my mouth. That doesn't count. Here, take this.",
+      "options": [
+        {
+          "id": "urcoo_q_rebooc_tdone_paid",
+          "text": "Mostly.",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-koboldrock",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_rebooc_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urcoo_rebooc_tin": {
+      "text": "Kobold rocks! Delicious-looking. I mean disgusting. Coober means disgusting.",
+      "options": [
+        {
+          "id": "urcoo_q_rebooc_tin_give",
+          "text": "Three rocks.",
+          "next": "urcoo_rebooc_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_rebooc_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urcoo_buzzer_tdone": {
+      "text": "BZZT! Wrong! BZZT! Also wrong! Oh, this is wonderful. Here, have a drink on the house. The house is a towel.",
+      "options": [
+        {
+          "id": "urcoo_q_buzzer_tdone_paid",
+          "text": "Bzzt!",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-note_block",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-note_block",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_buzzer_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urcoo_buzzer_tin": {
+      "text": "Note blocks! Buzzers! Bzzt! Bzzt! Oh, Coober has missed buzzing people.",
+      "options": [
+        {
+          "id": "urcoo_q_buzzer_tin_give",
+          "text": "Three blocks.",
+          "next": "urcoo_buzzer_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-note_block",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_buzzer_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "urcoo_dave_tdone": {
+      "text": "Page four hundred: 'Coober the wizard, short and handsome.' Handsome! Dave HAS good taste. Here, a scroll.",
+      "options": [
+        {
+          "id": "urcoo_q_dave_tdone_paid",
+          "text": "Short, handsome.",
+          "next": "urcoo_greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-bookshelf",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-bookshelf",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcoo_q_dave_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urcoo_dave_tin": {
+      "text": "Bookshelves! Time to read every Dave novel ever written. Even Boyfriend Quest.",
+      "options": [
+        {
+          "id": "urcoo_q_dave_tin_give",
+          "text": "Two shelves.",
+          "next": "urcoo_dave_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-bookshelf",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urcoo_q_dave_tin_later",
+          "text": "Not yet.",
+          "next": "urcoo_greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    }
+  }
+}

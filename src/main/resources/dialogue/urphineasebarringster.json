@@ -1,0 +1,4159 @@
+{
+  "npc": "UrPhineaseBarringster",
+  "label": "Talk",
+  "hint": "Trade cards that don't exist with Phinease",
+  "voice": {
+    "sound": "minecraft:block.note_block.flute",
+    "pitch": 1.6,
+    "variance": 0.22,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urphi_met"
+        }
+      ]
+    },
+    {
+      "node": "deck_seen",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-deckofcards",
+          "amount": 1
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_deck_seen"
+        }
+      ]
+    },
+    {
+      "node": "urphi_cards_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_cards_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_cards_done"
+        },
+        {
+          "type": "has",
+          "item": "item-playingcard",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urphi_cookies_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_cookies_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_cookies_done"
+        },
+        {
+          "type": "has",
+          "item": "item-tastycookie",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-sprinkles",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urphi_bones_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_bones_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_bones_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urphi_eyes_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_eyes_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_eyes_done"
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urphi_blanket_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_blanket_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_blanket_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-black_wool",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "node": "urphi_beard_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_beard_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_beard_done"
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urphi_bob_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_bob_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_bob_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pearl-raw",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urphi_cats_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_cats_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_cats_done"
+        },
+        {
+          "type": "has",
+          "item": "item-rat",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urphi_swap_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_swap_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_swap_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emptybottle",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-pinkgoatmilk",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urphi_honey_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_honey_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_honey_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urphi_soul_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_soul_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_soul_done"
+        },
+        {
+          "type": "has",
+          "item": "item-soulstone",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urphi_bonemail_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_bonemail_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_bonemail_done"
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urphi_shells_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_shells_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_shells_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urphi_moondust_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_moondust_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urphi_q_moondust_done"
+        },
+        {
+          "type": "has",
+          "item": "item-ashes",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "swap_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_swap_done"
+        },
+        {
+          "type": "chance",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "node": "honey_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urphi_q_honey_done"
+        },
+        {
+          "type": "chance",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "node": "op_chat",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 8
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_cards",
+        "op_bones",
+        "op_cat",
+        "op_meds",
+        "op_grandpa",
+        "op_gnome",
+        "op_beard",
+        "op_war",
+        "op_cookies",
+        "op_shells"
+      ]
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "BONES! A new set of bones! Hello, bones. I am Phinease Barringster, Master Cabalist. Do you collect cards? Say yes. Nobody on this beach says yes.",
+      "options": [
+        {
+          "id": "urphi_fm_yes",
+          "text": "I'm {name}. Sure, cards.",
+          "next": "fm_cards"
+        },
+        {
+          "id": "urphi_fm_bones",
+          "text": "Why do you call me bones?",
+          "next": "fm_bones"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urphi_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_bones": {
+      "text": "Darkvision! Aunt Jenathorn taught me. Everyone is bones. You're very nice bones, {name}. Good posture. Templeton says that's the medicine wearing off.",
+      "options": [
+        {
+          "id": "urphi_fmb_cards",
+          "text": "So... cards?",
+          "next": "fm_cards"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_cards": {
+      "text": "I collect cards that don't exist. They're the rarest kind. Nobody else has them, because they don't exist! Hold out your hand. I'll give you a starter.",
+      "options": [
+        {
+          "id": "urphi_fmc_hand",
+          "text": "Hold out my hand.",
+          "next": "fm_gift",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urphi_fmc_no",
+          "text": "I'm good, thanks.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_gift": {
+      "text": "That's Blanket of Death EX, holo foil. To you it looks like a seven of clubs. That's how you know it's real. Welcome to the club! Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urphi_fmg_glory",
+          "text": "Glory to... sure.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "Hello, bones! I mean {name}. Brother says I have to use names now. What do you want? Is it cards? It's cards.",
+      "options": [
+        {
+          "id": "urphi_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urphi_gr_jobs",
+          "text": "Need anything?",
+          "next": "jobs1"
+        },
+        {
+          "id": "urphi_gr_binder",
+          "text": "Show me your cards.",
+          "next": "binder"
+        }
+      ],
+      "alt": [
+        "{name}! I knew it was you. Nobody else has a skull shaped like that. It's a compliment. What do you need?",
+        "Shh! I'm hiding from Templeton. He has the spoon. If he asks, I'm a sandcastle. What do you want, {name}?",
+        "Master Cabalist Phinease, at your service! The Grand Paladin's service first. Then yours. What is it?",
+        "Oh, it's {name}. The sun is too bright here. I can only see your bones if I squint. Good bones. What's up?",
+        "Ninety-nine cards and you're not one of them, {name}. Yet. Hehe. What do you want?"
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
+    },
+    "op_cards": {
+      "text": "{name}! Look! Look! I just pulled a Legendary Gnome of Infinite Cookies. Mythic rare. It doesn't exist. Do you have any doubles? I need doubles.",
+      "options": [
+        {
+          "id": "urphi_opc_what",
+          "text": "Doubles of what?",
+          "next": "q_cards",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_cards_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_opc_binder",
+          "text": "Show me the binder.",
+          "next": "binder"
+        },
+        {
+          "id": "urphi_opc_back",
+          "text": "Hi, Phinease.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "op_bones": {
+      "text": "Did you know the seagulls are bones too? Everything is bones. The crabs are bones on the OUTSIDE. Show-offs. I'm building a friend out of bones.",
+      "options": [
+        {
+          "id": "urphi_opb_friend",
+          "text": "A friend out of bones?",
+          "next": "q_bones",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_bones_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_opb_dark",
+          "text": "How do you see bones?",
+          "next": "darkvision"
+        },
+        {
+          "id": "urphi_opb_back",
+          "text": "Okay then.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_cat": {
+      "text": "Is that a CAT? Behind you! No, it's a coconut. False alarm. Don't laugh. Cats are bones with knives in their feet. Somebody has to say it.",
+      "options": [
+        {
+          "id": "urphi_opct_help",
+          "text": "Want me to deal with cats?",
+          "next": "q_cats",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_cats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_opct_why",
+          "text": "Why are you scared of cats?",
+          "next": "cats_why"
+        },
+        {
+          "id": "urphi_opct_back",
+          "text": "It's just a coconut.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_meds": {
+      "text": "Templeton's coming with the bottle again. Every day, one spoon. When I take it, the bones get faces on them. Squishy faces. Yuck.",
+      "options": [
+        {
+          "id": "urphi_opm_hide",
+          "text": "Want to hide it?",
+          "next": "q_swap",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_swap_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urphi_q_honey_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_opm_honey",
+          "text": "Maybe with some honey?",
+          "next": "q_honey",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_honey_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urphi_q_swap_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_opm_back",
+          "text": "Take your medicine.",
+          "next": "meds_talk"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_grandpa": {
+      "text": "I wrote a letter to Grandpa Bopen. He's not my grandpa. He's a skeleton king. He kidnapped me. Best summer ever. Do you think Thalassa has a mailbox?",
+      "options": [
+        {
+          "id": "urphi_opg_who",
+          "text": "Who's Bopen?",
+          "next": "bopen"
+        },
+        {
+          "id": "urphi_opg_back",
+          "text": "Probably not.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_gnome": {
+      "text": "Have you seen any gnomes? Small, round, beards, big hearts? I had three gnome servants at home. I miss them. They let me pat their heads.",
+      "options": [
+        {
+          "id": "urphi_opgn_bob",
+          "text": "Any gnome in particular?",
+          "next": "bob"
+        },
+        {
+          "id": "urphi_opgn_gift",
+          "text": "Want to send a gnome a gift?",
+          "next": "q_bob",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_bob_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_opgn_back",
+          "text": "No gnomes here.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_beard": {
+      "text": "Watch this. Spell of Bearding! ... Nothing? Cousin Xavius taught me this spell years ago. I know every word. It just never works on me.",
+      "options": [
+        {
+          "id": "urphi_opbe_help",
+          "text": "Maybe a fake beard?",
+          "next": "q_beard",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_beard_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_opbe_xav",
+          "text": "Xavius taught you?",
+          "next": "xavius"
+        },
+        {
+          "id": "urphi_opbe_back",
+          "text": "Keep practicing.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_war": {
+      "text": "I'm practicing my war face. Grrrr. The great war is coming and I'll be right beside the Grand Paladin. Throwing darkness. And cards.",
+      "options": [
+        {
+          "id": "urphi_opw_war",
+          "text": "Tell me about the war.",
+          "next": "war"
+        },
+        {
+          "id": "urphi_opw_back",
+          "text": "Scary face.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_chat": {
+      "text": "Psst. {name}. Can you hear them? The chat. Thousands of them, typing. They want me to go on an adventure. Chat would LOVE it if I came.",
+      "options": [
+        {
+          "id": "urphi_opch_who",
+          "text": "Who is chat?",
+          "next": "chat"
+        },
+        {
+          "id": "urphi_opch_back",
+          "text": "There's nobody there.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    },
+    "op_cookies": {
+      "text": "My mother's elven sugar cookies. Not tasty. Not tasty at ALL. But eat one and you get an extra turn every round. I ate my last one at breakfast.",
+      "options": [
+        {
+          "id": "urphi_opck_more",
+          "text": "Can I find you more?",
+          "next": "q_cookies",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_opck_mom",
+          "text": "Tell me about your mother.",
+          "next": "mother"
+        },
+        {
+          "id": "urphi_opck_back",
+          "text": "Extra turns, huh.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_shells": {
+      "text": "The sea keeps printing cards and washing them up. Shells! Every shell is a card that doesn't exist yet. I have to catch them before they do.",
+      "options": [
+        {
+          "id": "urphi_ops_help",
+          "text": "I could collect some.",
+          "next": "q_shells",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_ops_back",
+          "text": "Sure they are.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "binder": {
+      "text": "My binder! Page one: Blanket of Death EX. Page two: Grandpa Bopen, signed. Page three: Spell of Breathing, banned. You can't see them. That's normal.",
+      "options": [
+        {
+          "id": "urphi_bi_rare",
+          "text": "Rarest card?",
+          "next": "binder_rare"
+        },
+        {
+          "id": "urphi_bi_me",
+          "text": "Am I in there?",
+          "next": "binder_me"
+        },
+        {
+          "id": "urphi_bi_back",
+          "text": "Very nice.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "binder_rare": {
+      "text": "The Grand Paladin, ultra secret rare. She glows. She is SO glowy. Glory to the Grand Paladin. Glorytothegrandpaladin. Sorry, my mouth did that.",
+      "options": [
+        {
+          "id": "urphi_bir_back",
+          "text": "Lovely.",
+          "next": "binder"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "binder_me": {
+      "text": "Not yet. You only get a card when you do something brave. Or bring me cards. Bringing cards counts as brave.",
+      "options": [
+        {
+          "id": "urphi_bim_card",
+          "text": "And now?",
+          "next": "binder_rookie",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_cards_done"
+            }
+          ]
+        },
+        {
+          "id": "urphi_bim_back",
+          "text": "Fair enough.",
+          "next": "binder"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "binder_rookie": {
+      "text": "Yes! Look! {name}, rookie card, holo! Power: brings cards. Weakness: is made of bones. Here, you get a copy. It looks like a jack. It isn't.",
+      "options": [
+        {
+          "id": "urphi_bik_take",
+          "text": "My own card!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urphi_bik_back",
+          "text": "Thanks, Phinease.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "jobs1": {
+      "text": "Jobs? I'm a Master Cabalist on vacation. But I need lots of things. Cards, mostly. And things that are almost cards.",
+      "options": [
+        {
+          "id": "urphi_j1_cards",
+          "text": "Cards that don't exist?",
+          "next": "q_cards",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_cards_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j1_cookies",
+          "text": "Something sweet?",
+          "next": "q_cookies",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j1_more",
+          "text": "Anything else?",
+          "next": "jobs2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "jobs2": {
+      "text": "Ooh, yes, there's more. Brother says I make too many lists. Brother's list is one thing long: medicine.",
+      "options": [
+        {
+          "id": "urphi_j2_bones",
+          "text": "Bone stuff?",
+          "next": "q_bones",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_bones_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j2_eyes",
+          "text": "Something to eat?",
+          "next": "q_eyes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_eyes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j2_more",
+          "text": "Anything else?",
+          "next": "jobs3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "jobs3": {
+      "text": "Still here? You're a good set of bones, {name}.",
+      "options": [
+        {
+          "id": "urphi_j3_blanket",
+          "text": "Something for a nap?",
+          "next": "q_blanket",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_blanket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j3_beard",
+          "text": "Something for your face?",
+          "next": "q_beard",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_beard_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j3_more",
+          "text": "Anything else?",
+          "next": "jobs4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "jobs4": {
+      "text": "More? You're greedy. I like greedy. Cabalists are greedy for darkness. I'm greedy for cards.",
+      "options": [
+        {
+          "id": "urphi_j4_bob",
+          "text": "A gift for someone?",
+          "next": "q_bob",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_bob_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j4_cats",
+          "text": "Trouble with animals?",
+          "next": "q_cats",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_cats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j4_more",
+          "text": "Anything else?",
+          "next": "jobs5"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "jobs5": {
+      "text": "Okay. Okay okay okay. Don't tell Templeton about these ones.",
+      "options": [
+        {
+          "id": "urphi_j5_swap",
+          "text": "About the medicine...",
+          "next": "q_swap",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_swap_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urphi_q_honey_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j5_armor",
+          "text": "Your armor looks rusty.",
+          "next": "q_bonemail",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_bonemail_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j5_more",
+          "text": "Anything else?",
+          "next": "jobs6"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4290
+      }
+    },
+    "jobs6": {
+      "text": "Last page. The secret page. Some jobs only show up for good bones.",
+      "options": [
+        {
+          "id": "urphi_j6_shells",
+          "text": "Something from the sea?",
+          "next": "q_shells",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_j6_soul",
+          "text": "Anything really secret?",
+          "next": "q_soul",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_soul_taken"
+            },
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "id": "urphi_j6_dust",
+          "text": "Something for the war?",
+          "next": "q_moondust",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_moondust_taken"
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_heard_war"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 4290
+      }
+    },
+    "q_cards": {
+      "text": "I need five more cards that don't exist. They look exactly like playing cards. That's their disguise. Find me five, {name}. Any five.",
+      "options": [
+        {
+          "id": "urphi_qcards_take",
+          "text": "Five fake cards. Got it.",
+          "next": "q_cards_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_cards_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qcards_why",
+          "text": "Why playing cards?",
+          "next": "q_cards_why"
+        },
+        {
+          "id": "urphi_qcards_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "q_cards_ok": {
+      "text": "Not fake! Nonexistent! There's a difference. Brother can't tell either. Five playing cards. Go, go!",
+      "options": [
+        {
+          "id": "urphi_qcards_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "q_cards_why": {
+      "text": "Because real URealms cards have pictures and rules and numbers. Boring. A card that doesn't exist can do ANYTHING. Like this one. It eats Mondays.",
+      "options": [
+        {
+          "id": "urphi_qcards_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_cards_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_cards_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qcards_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "q_cookies": {
+      "text": "Mother's elven sugar cookies. I can't get them on Thalassa. Bring me four tasty cookies and two jars of sprinkles. I'll make them worse myself.",
+      "options": [
+        {
+          "id": "urphi_qcookies_take",
+          "text": "Cookies and sprinkles.",
+          "next": "q_cookies_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qcookies_why",
+          "text": "Worse? Why?",
+          "next": "q_cookies_why"
+        },
+        {
+          "id": "urphi_qcookies_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "q_cookies_ok": {
+      "text": "Four cookies, two sprinkles. If they taste good I'll fix that. Extra turns don't come from flavor.",
+      "options": [
+        {
+          "id": "urphi_qcookies_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "q_cookies_why": {
+      "text": "Cousin Xavius HATES them. That's how you know they work. The worse they taste, the more turns you get. It's science. Elven science.",
+      "options": [
+        {
+          "id": "urphi_qcookies_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_cookies_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qcookies_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "q_bones": {
+      "text": "I'm building a new friend. Out of bones! He'll be just like Grandpa Bopen, but smaller and not trying to drown everyone. Ten bones should do.",
+      "options": [
+        {
+          "id": "urphi_qbones_take",
+          "text": "Ten bones for your friend.",
+          "next": "q_bones_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_bones_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qbones_why",
+          "text": "Who's Grandpa Bopen?",
+          "next": "q_bones_why"
+        },
+        {
+          "id": "urphi_qbones_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "q_bones_ok": {
+      "text": "Ten bones! Don't bring ribs from anyone still using them. Templeton made me promise that one.",
+      "options": [
+        {
+          "id": "urphi_qbones_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "q_bones_why": {
+      "text": "A skeleton king! He took over Godfather Virgo's ship. I smashed him into pieces. He put himself back together and we became friends. Grandpas do that.",
+      "options": [
+        {
+          "id": "urphi_qbones_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_bones_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_bones_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qbones_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "q_eyes": {
+      "text": "Everyone here eats olives. I want goblin eyeballs. Elves like kidneys, I like eyeballs. Peeled grapes feel the same. Ten grapes, please.",
+      "options": [
+        {
+          "id": "urphi_qeyes_take",
+          "text": "Ten grapes. Eyeballs.",
+          "next": "q_eyes_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_eyes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qeyes_why",
+          "text": "Goblin eyeballs?",
+          "next": "q_eyes_why"
+        },
+        {
+          "id": "urphi_qeyes_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "q_eyes_ok": {
+      "text": "Ten! I'll peel them and pretend. Don't tell Trusty, he gets queasy.",
+      "options": [
+        {
+          "id": "urphi_qeyes_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "q_eyes_why": {
+      "text": "Crunchy outside, squishy inside, look at you while you eat them. Elves eat kidneys. Kidneys don't look at you. Where's the fun?",
+      "options": [
+        {
+          "id": "urphi_qeyes_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_eyes_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_eyes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qeyes_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "q_blanket": {
+      "text": "It's too bright on Thalassa to sleep. At home I sleep under a Blanket of Darkness. Bring me eight black wool and I'll knit a pretend one.",
+      "options": [
+        {
+          "id": "urphi_qblanket_take",
+          "text": "Eight black wool.",
+          "next": "q_blanket_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_blanket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qblanket_why",
+          "text": "Doesn't that drive you mad?",
+          "next": "q_blanket_why"
+        },
+        {
+          "id": "urphi_qblanket_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "q_blanket_ok": {
+      "text": "Eight! When it's done I'll nap and hear everyone's thoughts. Mostly seagulls. Seagulls only think about bread.",
+      "options": [
+        {
+          "id": "urphi_qblanket_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "q_blanket_why": {
+      "text": "Already done! Can't go mad twice. Brother says that's not how it works. Brother isn't a Master Cabalist.",
+      "options": [
+        {
+          "id": "urphi_qblanket_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_blanket_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_blanket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qblanket_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "q_beard": {
+      "text": "The Spell of Bearding never works on me. So I want a fake beard. Bring ten sea weed and some glue. Big beard. Bigger than Kallark's.",
+      "options": [
+        {
+          "id": "urphi_qbeard_take",
+          "text": "Sea weed and glue.",
+          "next": "q_beard_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_beard_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qbeard_why",
+          "text": "Why a beard?",
+          "next": "q_beard_why"
+        },
+        {
+          "id": "urphi_qbeard_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "q_beard_ok": {
+      "text": "Ten sea weed, one glue. Then I'll look like a dwarf. A wet dwarf. A wet, dangerous dwarf.",
+      "options": [
+        {
+          "id": "urphi_qbeard_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "q_beard_why": {
+      "text": "Elves only grow wispy ones. Cousin Xavius had a beard so big Dave had to shave it off with fire. The Spell of Shaving. It's a fireball.",
+      "options": [
+        {
+          "id": "urphi_qbeard_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_beard_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_beard_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qbeard_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "q_bob": {
+      "text": "I want to send a gift to Bob. Bob is a gnome. A tough gnome. We wrestle. That's all. Three raw pearls, please. Shiny, like his head.",
+      "options": [
+        {
+          "id": "urphi_qbob_take",
+          "text": "Three pearls for Bob.",
+          "next": "q_bob_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_bob_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qbob_why",
+          "text": "Who's Bob?",
+          "next": "q_bob_why"
+        },
+        {
+          "id": "urphi_qbob_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "q_bob_ok": {
+      "text": "Three! Don't tell him they're from me. Tell him they're from a very strong elf. Who is not blushing.",
+      "options": [
+        {
+          "id": "urphi_qbob_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3040
+      }
+    },
+    "q_bob_why": {
+      "text": "We met escorting prisoners with the Sunswords. Dave's staff made us kiss. It was the staff! Later he taught me a chokehold. I nearly killed him. Friendship.",
+      "options": [
+        {
+          "id": "urphi_qbob_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_bob_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_bob_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qbob_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3290
+      }
+    },
+    "q_cats": {
+      "text": "There's a cat on this beach. I saw its bones. Bring me five dead rats. I'll leave a trail to Templeton's towel. Then the cat is HIS problem.",
+      "options": [
+        {
+          "id": "urphi_qcats_take",
+          "text": "Five dead rats.",
+          "next": "q_cats_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_cats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qcats_why",
+          "text": "Isn't that mean?",
+          "next": "q_cats_why"
+        },
+        {
+          "id": "urphi_qcats_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "q_cats_ok": {
+      "text": "Five rats. Brother will be so surprised. And covered in cat. Hehehe.",
+      "options": [
+        {
+          "id": "urphi_qcats_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3540
+      }
+    },
+    "q_cats_why": {
+      "text": "Templeton sicced Theta Squad on me when I ran away to fight porcs. Then I saved myself and he got jealous. A cat is fair.",
+      "options": [
+        {
+          "id": "urphi_qcats_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_cats_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_cats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qcats_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3790
+      }
+    },
+    "q_swap": {
+      "text": "I have a plan. Bring me three empty bottles and some pink goat milk. I'll swap Templeton's medicine. He'll spoon me milk and never know.",
+      "options": [
+        {
+          "id": "urphi_qswap_take",
+          "text": "Bottles and pink milk.",
+          "next": "q_swap_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_honey_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_swap_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qswap_why",
+          "text": "Is that a good idea?",
+          "next": "q_swap_why"
+        },
+        {
+          "id": "urphi_qswap_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "q_swap_ok": {
+      "text": "Three empty bottles, one pink goat milk. Don't let Templeton see you. He sees everything. He's very nearsighted, so mostly close things.",
+      "options": [
+        {
+          "id": "urphi_qswap_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "q_swap_why": {
+      "text": "The medicine puts faces on everyone. I like the bones. Bones don't frown at you. Bones don't say Phinease, put that down.",
+      "options": [
+        {
+          "id": "urphi_qswap_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_swap_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_honey_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_swap_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qswap_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "q_honey": {
+      "text": "Fine. FINE. If I have to take it, it needs honey. Lots of honey. Three jars of honey and maybe I'll swallow the spoon.",
+      "options": [
+        {
+          "id": "urphi_qhoney_take",
+          "text": "Three jars of honey.",
+          "next": "q_honey_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_swap_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_honey_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qhoney_why",
+          "text": "Why does he care so much?",
+          "next": "q_honey_why"
+        },
+        {
+          "id": "urphi_qhoney_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "q_honey_ok": {
+      "text": "Three honey. I'm only doing this because brother cried a little yesterday. Not because faces are nice. Faces are gross.",
+      "options": [
+        {
+          "id": "urphi_qhoney_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "q_honey_why": {
+      "text": "He thinks I'll run off on another adventure. Or join the Ageless again. I only joined them a little. I came back. Mostly.",
+      "options": [
+        {
+          "id": "urphi_qhoney_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_honey_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_swap_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_honey_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qhoney_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "q_soul": {
+      "text": "Secret. I traded my soul for power once. Now I can't cast light spells. A SOUL STONE shows who owns your soul. Bring me one. I have to know.",
+      "options": [
+        {
+          "id": "urphi_qsoul_take",
+          "text": "One Soul Stone.",
+          "next": "q_soul_ok",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_soul_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qsoul_why",
+          "text": "Who did you trade it to?",
+          "next": "q_soul_why"
+        },
+        {
+          "id": "urphi_qsoul_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "q_soul_ok": {
+      "text": "One! If it says Grandpa Bopen, I'm in trouble. If it says the Grand Paladin, that's fine. Better than fine. Glory.",
+      "options": [
+        {
+          "id": "urphi_qsoul_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 540
+      }
+    },
+    "q_soul_why": {
+      "text": "I don't remember. I was little. There was a contract and a quill made of a finger. Maybe a finger made of a quill. I was very insane that day.",
+      "options": [
+        {
+          "id": "urphi_qsoul_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_soul_ok",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_soul_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qsoul_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 790
+      }
+    },
+    "q_bonemail": {
+      "text": "My Elaphelk Bonemail creaks in the salt air. It's made of elaphelk bones, strapped and sawed together. Three oil will stop the creaking.",
+      "options": [
+        {
+          "id": "urphi_qbonemail_take",
+          "text": "Three oil for the armor.",
+          "next": "q_bonemail_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_bonemail_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qbonemail_why",
+          "text": "Where did you get it?",
+          "next": "q_bonemail_why"
+        },
+        {
+          "id": "urphi_qbonemail_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 4040
+      }
+    },
+    "q_bonemail_ok": {
+      "text": "Three oil! Then animals will fear me again. Right now the crabs just laugh.",
+      "options": [
+        {
+          "id": "urphi_qbonemail_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "q_bonemail_why": {
+      "text": "On the Bocoe I wore porc skulls and porc skin. Then I got proper bonemail. Beasts fear it. Templeton fears it. I love it.",
+      "options": [
+        {
+          "id": "urphi_qbonemail_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_bonemail_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_bonemail_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qbonemail_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "q_shells": {
+      "text": "Every shell is a card the sea is still printing. Six sea shells, {name}. I'll open them before they finish. Pre-release!",
+      "options": [
+        {
+          "id": "urphi_qshells_take",
+          "text": "Six shells.",
+          "next": "q_shells_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qshells_why",
+          "text": "Why are shells cards?",
+          "next": "q_shells_why"
+        },
+        {
+          "id": "urphi_qshells_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "q_shells_ok": {
+      "text": "Six! Don't open them. Opening them is my job. That's the best part. Smell the fresh ocean ink.",
+      "options": [
+        {
+          "id": "urphi_qshells_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "q_shells_why": {
+      "text": "Because they're flat-ish and you collect them and nobody can play them. Exactly like cards that don't exist. I'm very smart today.",
+      "options": [
+        {
+          "id": "urphi_qshells_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_shells_ok",
+          "if": [],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qshells_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "q_moondust": {
+      "text": "For the war. Blanket of Death runs on moondust, the ashes of Dragon God Phanto. Ashes from a campfire are close. Five ashes. Secret.",
+      "options": [
+        {
+          "id": "urphi_qmoondust_take",
+          "text": "Five ashes. Secret.",
+          "next": "q_moondust_ok",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urphi_heard_war"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_moondust_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qmoondust_why",
+          "text": "Doesn't it kill you?",
+          "next": "q_moondust_why"
+        },
+        {
+          "id": "urphi_qmoondust_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "q_moondust_ok": {
+      "text": "Five! I'll sprinkle them over the enemy on the big day. Don't tell Templeton. He says Blanket of Death kills the caster.",
+      "options": [
+        {
+          "id": "urphi_qmoondust_okb",
+          "text": "Back to the beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "q_moondust_why": {
+      "text": "Only if you're not Ageless. I'm a little bit Ageless. Or the Grand Paladin will save me. She saved everyone once. She can do it twice.",
+      "options": [
+        {
+          "id": "urphi_qmoondust_take2",
+          "text": "Fine, I'll get them.",
+          "next": "q_moondust_ok",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urphi_heard_war"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urphi_q_moondust_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_qmoondust_no2",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "topics": {
+      "text": "Talk? Okay! Sit on this towel. Not that one. That one's Templeton's. It's got a cat on it. Long story. What about?",
+      "options": [
+        {
+          "id": "urphi_tp_family",
+          "text": "Your family.",
+          "next": "family"
+        },
+        {
+          "id": "urphi_tp_beach",
+          "text": "This beach.",
+          "next": "thalassa"
+        },
+        {
+          "id": "urphi_tp_more",
+          "text": "Something else.",
+          "next": "topics2"
+        }
+      ],
+      "alt": [
+        "A chat! With bones! Pick a topic. Pick cards. No? Fine, pick another one.",
+        "I love talking. Templeton says I talk like a blanket of darkness: everyone goes a bit funny after."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "topics2": {
+      "text": "More topics? You're like the chat. Always wanting more.",
+      "options": [
+        {
+          "id": "urphi_tp_gpo",
+          "text": "The Grand Paladin.",
+          "next": "gpo"
+        },
+        {
+          "id": "urphi_tp_war",
+          "text": "The war.",
+          "next": "war"
+        },
+        {
+          "id": "urphi_tp_more2",
+          "text": "Something else.",
+          "next": "topics3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "topics3": {
+      "text": "Okay, the deep cuts.",
+      "options": [
+        {
+          "id": "urphi_tp_past",
+          "text": "Your adventures.",
+          "next": "past"
+        },
+        {
+          "id": "urphi_tp_gossip",
+          "text": "Beach gossip?",
+          "next": "gossip"
+        },
+        {
+          "id": "urphi_tp_secret",
+          "text": "Any secrets?",
+          "next": "secret",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "family": {
+      "text": "Barringsters! We're all a bit insane. It's hereditary. Except Templeton. He's just tense. Who do you want to know about?",
+      "options": [
+        {
+          "id": "urphi_fa_temp",
+          "text": "Templeton.",
+          "next": "templeton"
+        },
+        {
+          "id": "urphi_fa_xav",
+          "text": "Xavius.",
+          "next": "xavius"
+        },
+        {
+          "id": "urphi_fa_more",
+          "text": "The others.",
+          "next": "family2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "family2": {
+      "text": "There's lots of us. Kindred, the cards call it. Big complicated family, lots of cousins.",
+      "options": [
+        {
+          "id": "urphi_fa_virgo",
+          "text": "Your godfather?",
+          "next": "virgo"
+        },
+        {
+          "id": "urphi_fa_jen",
+          "text": "Aunt Jenathorn?",
+          "next": "jenathorn"
+        },
+        {
+          "id": "urphi_fa_tran",
+          "text": "Trandon?",
+          "next": "trandon"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "templeton": {
+      "text": "My big brother! He's a Cabalist too, but worse. He has air sprites with names. Alexander. Anthony and Amy, they're twins. He cried when they died.",
+      "options": [
+        {
+          "id": "urphi_te_meds",
+          "text": "He wants you on medicine?",
+          "next": "meds_talk"
+        },
+        {
+          "id": "urphi_te_porc",
+          "text": "Is he protective?",
+          "next": "templeton2"
+        },
+        {
+          "id": "urphi_te_back",
+          "text": "Sweet.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "templeton2": {
+      "text": "He never let me go on adventures. So I ran off and killed four porc guards and two skelephelks by myself. Then he wasn't protective. He was jealous.",
+      "options": [
+        {
+          "id": "urphi_te2_back",
+          "text": "Sibling stuff.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "meds_talk": {
+      "text": "One spoon a day, from the bottle. Then the bones go away and everyone has squishy faces and Templeton says good boy. I hate it. Mostly.",
+      "options": [
+        {
+          "id": "urphi_me_hide",
+          "text": "I could help you hide it.",
+          "next": "q_swap",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_swap_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urphi_q_honey_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_me_honey",
+          "text": "Honey might help.",
+          "next": "q_honey",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_honey_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urphi_q_swap_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_me_back",
+          "text": "Listen to your brother.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "xavius": {
+      "text": "Cousin Xavius! He taught me the Spell of Bearding and gave me a Warp Blade off a dead goblin. He was dead too, for a while. The Grand Paladin fixed it.",
+      "options": [
+        {
+          "id": "urphi_xa_now",
+          "text": "What's he doing now?",
+          "next": "xavius2"
+        },
+        {
+          "id": "urphi_xa_back",
+          "text": "Neat.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "xavius2": {
+      "text": "Lifeguard! He sits on a big chair and posts memes. Nobody drowns while he's watching. They laugh too hard to swim, so they just float.",
+      "options": [
+        {
+          "id": "urphi_xa2_back",
+          "text": "Good cousin.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "virgo": {
+      "text": "Godfather Virgo. He's very powerful. He spat in a porc's face once. I'm a little scared of him. He keeps saying his head hurts. Same, Godfather.",
+      "options": [
+        {
+          "id": "urphi_vi_bopen",
+          "text": "Did he meet Bopen?",
+          "next": "bopen"
+        },
+        {
+          "id": "urphi_vi_back",
+          "text": "Scary.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "jenathorn": {
+      "text": "Aunt Jenathorn taught me Darkvision so I can spot Ageless in disguise. Now she builds sandcastles. Very spooky sandcastles. Little skull towers.",
+      "options": [
+        {
+          "id": "urphi_je_dark",
+          "text": "How does Darkvision work?",
+          "next": "darkvision"
+        },
+        {
+          "id": "urphi_je_back",
+          "text": "Cute.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "trandon": {
+      "text": "Great great great something Trandon! He sells Pot Puppies by the dunes. They live about a year, then turn to mulch. Very sad. Very good business.",
+      "options": [
+        {
+          "id": "urphi_tr_true",
+          "text": "Is that true?",
+          "next": "trandon2"
+        },
+        {
+          "id": "urphi_tr_back",
+          "text": "Poor puppies.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "trandon2": {
+      "text": "Maybe! I told it to McCoy on the Bocoe about his pot puppy Cooper. Cooper drove the ship. Then McCoy made Cooper first mate. Over ME.",
+      "options": [
+        {
+          "id": "urphi_tr2_back",
+          "text": "Rough.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "mother": {
+      "text": "Mother makes elven sugar cookies. They're for battle, not for eating. Here, I saved a crumb. Well, a cookie. Don't tell Mother it was edible.",
+      "options": [
+        {
+          "id": "urphi_mo_take",
+          "text": "Thanks!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urphi_mo_back",
+          "text": "Keep it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "thalassa": {
+      "text": "Thalassa! Pink sky, warm sea, columns everywhere for no reason. The Grand Paladin brought us here when the universe broke. Nobody was bones for a while.",
+      "options": [
+        {
+          "id": "urphi_th_like",
+          "text": "Do you like it?",
+          "next": "thalassa2"
+        },
+        {
+          "id": "urphi_th_back",
+          "text": "Nice place.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "thalassa2": {
+      "text": "Yes! Except the sun. And the cat. And the olives. Someone tried to give me ouzo. Templeton slapped it away. It's grown-up medicine, apparently.",
+      "options": [
+        {
+          "id": "urphi_th2_gift",
+          "text": "Got any souvenirs?",
+          "next": "thalassa_gift"
+        },
+        {
+          "id": "urphi_th2_back",
+          "text": "Sounds fun.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "thalassa_gift": {
+      "text": "Here, a card that doesn't exist: Poseidon's Pocket Trident. It looks like a playing card. It IS a playing card. That's the disguise.",
+      "options": [
+        {
+          "id": "urphi_thg_take",
+          "text": "Thanks, Phinease.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urphi_thg_back",
+          "text": "Keep it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "gpo": {
+      "text": "The Grand Paladin Order! Glory to the Grand Paladin. Glorytothegrandpaladin. Sorry. My mouth does that now. It's a nice feeling. Like a warm blanket.",
+      "options": [
+        {
+          "id": "urphi_gp_monica",
+          "text": "And Monica?",
+          "next": "gpo2"
+        },
+        {
+          "id": "urphi_gp_ageless",
+          "text": "Weren't you with the Ageless?",
+          "next": "gpo3"
+        },
+        {
+          "id": "urphi_gp_back",
+          "text": "Glory, sure.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "gpo2": {
+      "text": "Monica saved everyone when everything collapsed. Even the bones. I looked at her with Darkvision once. No bones. Just glow. I had to lie down.",
+      "options": [
+        {
+          "id": "urphi_gp2_back",
+          "text": "Wow.",
+          "next": "gpo"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "gpo3": {
+      "text": "A little! Grandpa Bopen took me to Deadlantis. The Senate saw I could see their true forms. Then Billy kidnapped me. Now I'm a paladin fan. Twitch.",
+      "options": [
+        {
+          "id": "urphi_gp3_back",
+          "text": "Twitch?",
+          "next": "gpo"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "war": {
+      "text": "The great war is coming! I'll be right beside the Grand Paladin. I'll throw a Blanket of Darkness so big the enemy forgets their names. Then cards.",
+      "options": [
+        {
+          "id": "urphi_wa_how",
+          "text": "What will you need?",
+          "next": "war2"
+        },
+        {
+          "id": "urphi_wa_back",
+          "text": "Brave elf.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urphi_heard_war"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "war2": {
+      "text": "Moondust, for my Blanket of Death. I've got four of those in my bag. Don't tell Templeton. He says they kill the caster. Only if you're not Ageless!",
+      "options": [
+        {
+          "id": "urphi_wa2_dust",
+          "text": "I could find moondust.",
+          "next": "q_moondust",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_moondust_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_wa2_back",
+          "text": "Please be careful.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "past": {
+      "text": "My adventures! I've been on loads. Brother says I was on most of them by accident. What do you want to hear?",
+      "options": [
+        {
+          "id": "urphi_pa_porc",
+          "text": "Porc Hunters.",
+          "next": "porc"
+        },
+        {
+          "id": "urphi_pa_bocoe",
+          "text": "Pirates.",
+          "next": "bocoe"
+        },
+        {
+          "id": "urphi_pa_more",
+          "text": "More.",
+          "next": "past2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "past2": {
+      "text": "Ooh, the good ones.",
+      "options": [
+        {
+          "id": "urphi_pa_bopen",
+          "text": "The skeleton king.",
+          "next": "bopen"
+        },
+        {
+          "id": "urphi_pa_coe",
+          "text": "The tall dwarves.",
+          "next": "coe"
+        },
+        {
+          "id": "urphi_pa_dark",
+          "text": "Darkvision.",
+          "next": "darkvision"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "porc": {
+      "text": "Brother wouldn't let me come so I ran off. The porcs locked me up for Porbo to eat. I got out, killed lots of them, and joined Theta Squad. Easy.",
+      "options": [
+        {
+          "id": "urphi_po_back",
+          "text": "Impressive.",
+          "next": "past"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "bocoe": {
+      "text": "The Bocoe! A pirate ship. McCoy said I needed a note from my parents to join. So I came back and said I killed them. He let me on. I was joking. Mostly.",
+      "options": [
+        {
+          "id": "urphi_bo_more",
+          "text": "And then?",
+          "next": "bocoe2"
+        },
+        {
+          "id": "urphi_bo_back",
+          "text": "Yikes.",
+          "next": "past"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "bocoe2": {
+      "text": "Godfather Virgo's warship caught us. I said we should surrender. Nobody listened. I cast a huge blanket of darkness and fell in the drink.",
+      "options": [
+        {
+          "id": "urphi_bo2_back",
+          "text": "Classic.",
+          "next": "past"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "bopen": {
+      "text": "Grandpa Bopen! Skeleton king. I smashed him into bones. Then I woke up and thought he was Godfather Virgo. Everyone's bones to me, see.",
+      "options": [
+        {
+          "id": "urphi_bp_more",
+          "text": "Then?",
+          "next": "bopen2"
+        },
+        {
+          "id": "urphi_bp_back",
+          "text": "Grandpa.",
+          "next": "past"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "bopen2": {
+      "text": "BOOOONES. That's how I explained it to him. He got very angry, then very impressed. A medusa tried to charm me. She got charmed instead. My mind slave!",
+      "options": [
+        {
+          "id": "urphi_bp2_back",
+          "text": "Your mind slave?",
+          "next": "past"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "coe": {
+      "text": "Coe and Roamin and Kinney Boots! We went on a quest. I asked where babies come from. Everybody yelled. Coe punched an old pirate. Roamin ate a rock.",
+      "options": [
+        {
+          "id": "urphi_co_ans",
+          "text": "Where DO babies come from?",
+          "next": "coe2"
+        },
+        {
+          "id": "urphi_co_back",
+          "text": "Sounds fun.",
+          "next": "past"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "coe2": {
+      "text": "Nobody would tell me! Roamin said marriage. Kinney said not necessarily. Coe said ask your brother. Templeton said medicine time. Suspicious.",
+      "options": [
+        {
+          "id": "urphi_co2_back",
+          "text": "Very suspicious.",
+          "next": "past"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "darkvision": {
+      "text": "Darkvision shows what's under the skin. Bones! Ageless can't hide from me. The Senate of Deadlantis found that out. Faces are just bone wrapping paper.",
+      "options": [
+        {
+          "id": "urphi_da_me",
+          "text": "What do my bones look like?",
+          "next": "darkvision2"
+        },
+        {
+          "id": "urphi_da_back",
+          "text": "Creepy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "darkvision2": {
+      "text": "Very sturdy. Excellent knees. A little crooked on the left pinky. Eat more milk. Or fewer adventures. That's what brother would say.",
+      "options": [
+        {
+          "id": "urphi_da2_back",
+          "text": "Thanks, I think.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "cats_why": {
+      "text": "Cats look at you like they know your bones. Only I'm allowed to know bones. Also they have knives in their feet. Nobody talks about it!",
+      "options": [
+        {
+          "id": "urphi_cw_help",
+          "text": "I'll deal with the cat.",
+          "next": "q_cats",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_cats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_cw_back",
+          "text": "Fair point.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "chat": {
+      "text": "The chat! They watch everything. In Porc Hunters I told brother the chat wanted me to come. He didn't listen. He never listens to chat.",
+      "options": [
+        {
+          "id": "urphi_ch_say",
+          "text": "What does chat say now?",
+          "next": "chat2"
+        },
+        {
+          "id": "urphi_ch_back",
+          "text": "Okay, Phinease.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "chat2": {
+      "text": "They say {name} should bring me cards. Lots of them. And that Templeton is a tight butt. Cousin Xavius said that, actually. Chat agrees.",
+      "options": [
+        {
+          "id": "urphi_ch2_back",
+          "text": "Chat is wise.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "bob": {
+      "text": "Bob! Bobby Bob Bobertson. A gnome with a tough voice and a soft voice. He used the soft one for me. We wrestled. We are NOT in denial about anything.",
+      "options": [
+        {
+          "id": "urphi_bb_gift",
+          "text": "Want to send him something?",
+          "next": "q_bob",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urphi_q_bob_taken"
+            }
+          ]
+        },
+        {
+          "id": "urphi_bb_back",
+          "text": "Sure you're not.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "gossip": {
+      "text": "Gossip? Kallark and Trusty throw a disc all day. I once tried to stab Kallark to be leader. He forgave me. I think. He doesn't turn his back on me.",
+      "options": [
+        {
+          "id": "urphi_go_more",
+          "text": "More gossip.",
+          "next": "gossip2"
+        },
+        {
+          "id": "urphi_go_back",
+          "text": "Wow.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "gossip2": {
+      "text": "Davey Dave Davidson keeps asking who should court Gwyneth next. His staff made me kiss a gnome. I say the staff should court Gwyneth.",
+      "options": [
+        {
+          "id": "urphi_go2_more",
+          "text": "More.",
+          "next": "gossip3"
+        },
+        {
+          "id": "urphi_go2_back",
+          "text": "Ha.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "gossip3": {
+      "text": "Ca-Rell surfs now. She was Templeton's captain. She left to rule the porcs. Now she rules the waves. Brother still says she was drinking. She wasn't.",
+      "options": [
+        {
+          "id": "urphi_go3_back",
+          "text": "Good gossip.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
+      }
+    },
+    "secret": {
+      "text": "Okay. Big secret. Before the Grand Paladin, I was on a dark path. I wanted to join the Ageless forever. Grandpa Bopen was so proud.",
+      "options": [
+        {
+          "id": "urphi_se_now",
+          "text": "And now?",
+          "next": "secret2"
+        },
+        {
+          "id": "urphi_se_back",
+          "text": "Thanks for telling me.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "secret2": {
+      "text": "Now I see the Grand Paladin and my head goes all warm and quiet. Better than a Blanket of Darkness. Don't tell the Ageless. They'd be so jealous.",
+      "options": [
+        {
+          "id": "urphi_se2_gift",
+          "text": "Your secret's safe.",
+          "next": "secret_gift"
+        },
+        {
+          "id": "urphi_se2_back",
+          "text": "Glory to her.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "secret_gift": {
+      "text": "Here. My best card that doesn't exist: The Grand Paladin, ultra secret rare. Keep it near your bones. It looks like a queen of hearts. Obviously.",
+      "options": [
+        {
+          "id": "urphi_sg_take",
+          "text": "I'll keep it safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2790
+      }
+    },
+    "deck_seen": {
+      "text": "AAAH! Is that a DECK? Of REAL cards? With numbers and suits that EXIST? Put it away! Put it away before my cards see it!",
+      "options": [
+        {
+          "id": "urphi_dk_sorry",
+          "text": "Sorry! Hiding it.",
+          "next": "greet"
+        },
+        {
+          "id": "urphi_dk_why",
+          "text": "What's wrong with real cards?",
+          "next": "deck_why"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urphi_deck_seen"
+        }
+      ],
+      "once": true,
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "deck_why": {
+      "text": "Real cards only do what's printed on them. That's so sad. Like a puppy that only lives a year. Okay. Calm. Hello, {name}.",
+      "options": [
+        {
+          "id": "urphi_dkw_back",
+          "text": "Hello, Phinease.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "swap_after": {
+      "text": "{name}! The milk plan works! Templeton spoons me milk every day and says good boy. Everyone is SO bones today. Beautiful, beautiful bones.",
+      "options": [
+        {
+          "id": "urphi_sa_back",
+          "text": "Glad it worked?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "honey_after": {
+      "text": "{name}. I took the medicine. With honey. I saw a face today. Templeton's. He was smiling. It was horrible. Squishy. I smiled back. Don't tell anyone.",
+      "options": [
+        {
+          "id": "urphi_ha_back",
+          "text": "Your secret's safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "urphi_cards_tdone": {
+      "text": "Not fake. Nonexistent! This one's a Legendary Grandpa. This one eats Mondays. Here, a gross deck of REAL cards. Take it away.",
+      "options": [
+        {
+          "id": "urphi_q_cards_tdone_paid",
+          "text": "Real cards, ew.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-playingcard",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-deckofcards",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_cards_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "urphi_cards_tin": {
+      "text": "Are those... CARDS THAT DON'T EXIST? Five of them! Disguised as playing cards! Brilliant disguise!",
+      "options": [
+        {
+          "id": "urphi_q_cards_tin_give",
+          "text": "Five fake cards.",
+          "next": "urphi_cards_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_cards_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urphi_cookies_tdone": {
+      "text": "Mmm, disgusting. Perfect. Extra turns for everyone. Here, potions. They taste better than these.",
+      "options": [
+        {
+          "id": "urphi_q_cookies_tdone_paid",
+          "text": "Enjoy the turns.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tastycookie",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-sprinkles",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-tastycookie",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-sprinkles",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_cookies_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urphi_cookies_tin": {
+      "text": "Cookies and sprinkles! I can make them taste awful, just like Mother's!",
+      "options": [
+        {
+          "id": "urphi_q_cookies_tin_give",
+          "text": "Here, ruin them.",
+          "next": "urphi_cookies_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tastycookie",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-sprinkles",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_cookies_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urphi_bones_tdone": {
+      "text": "I'll name him Grandpa Junior. He already looks disappointed in me. Here, a key made of bone. Opens anything once.",
+      "options": [
+        {
+          "id": "urphi_q_bones_tdone_paid",
+          "text": "Hi, Grandpa Junior.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-skeletonkey",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_bones_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urphi_bones_tin": {
+      "text": "BONES! Ten lovely bones! My new friend is going to be so pointy!",
+      "options": [
+        {
+          "id": "urphi_q_bones_tin_give",
+          "text": "Ten bones.",
+          "next": "urphi_bones_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_bones_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urphi_eyes_tdone": {
+      "text": "Peel, pop, crunch. Almost as good as goblin. Here, honey. Templeton says it goes with everything.",
+      "options": [
+        {
+          "id": "urphi_q_eyes_tdone_paid",
+          "text": "Enjoy your eyes.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_eyes_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urphi_eyes_tin": {
+      "text": "Grapes! Eyeballs! They're looking at me! No, they're grapes. Still exciting!",
+      "options": [
+        {
+          "id": "urphi_q_eyes_tin_give",
+          "text": "Ten eyeballs.",
+          "next": "urphi_eyes_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_eyes_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urphi_blanket_tdone": {
+      "text": "Ahh. Darkness. I can hear the seagulls thinking. Bread, bread, bread. Here, some dark scrolls.",
+      "options": [
+        {
+          "id": "urphi_q_blanket_tdone_paid",
+          "text": "Sleep well.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-black_wool",
+              "amount": 8
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-black_wool",
+              "amount": 8
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-dark",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_blanket_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urphi_blanket_tin": {
+      "text": "Black wool! Eight! My Blanket of Darkness is going to be so cozy!",
+      "options": [
+        {
+          "id": "urphi_q_blanket_tin_give",
+          "text": "Eight black wool.",
+          "next": "urphi_blanket_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-black_wool",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_blanket_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urphi_beard_tdone": {
+      "text": "Look at me! A wet, dangerous dwarf! Kallark will be so jealous. Here, mint. For beard breath.",
+      "options": [
+        {
+          "id": "urphi_q_beard_tdone_paid",
+          "text": "Nice beard.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_beard_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urphi_beard_tin": {
+      "text": "Sea weed and glue! My beard is coming! Spell of Bearding, the craft version!",
+      "options": [
+        {
+          "id": "urphi_q_beard_tin_give",
+          "text": "Beard supplies.",
+          "next": "urphi_beard_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_beard_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urphi_bob_tdone": {
+      "text": "I'll mail them with a note: From a strong elf. Not blushing. Here, cookies. For being a good postman.",
+      "options": [
+        {
+          "id": "urphi_q_bob_tdone_paid",
+          "text": "Say hi to Bob.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-raw",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pearl-raw",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_bob_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urphi_bob_tin": {
+      "text": "Pearls! Shiny like Bob's head! Not that I look at his head. I look at everyone's head.",
+      "options": [
+        {
+          "id": "urphi_q_bob_tin_give",
+          "text": "Pearls for Bob.",
+          "next": "urphi_bob_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-raw",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_bob_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urphi_cats_tdone": {
+      "text": "Trail laid. The cat is going. Templeton is screaming. Best day. Here, coconuts. Throw them at the cat if it comes back.",
+      "options": [
+        {
+          "id": "urphi_q_cats_tdone_paid",
+          "text": "Poor Templeton.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-rat",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-rat",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_cats_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urphi_cats_tin": {
+      "text": "Dead rats! Five! The cat trail begins! Templeton's towel won't know what hit it!",
+      "options": [
+        {
+          "id": "urphi_q_cats_tin_give",
+          "text": "Five rats.",
+          "next": "urphi_cats_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-rat",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_cats_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urphi_swap_tdone": {
+      "text": "Swapped! He'll spoon me strawberry milk forever. Bones forever! Here, sprinkles. Our secret.",
+      "options": [
+        {
+          "id": "urphi_q_swap_tdone_paid",
+          "text": "Our secret.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-pinkgoatmilk",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-emptybottle",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-pinkgoatmilk",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-sprinkles",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_swap_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urphi_swap_tin": {
+      "text": "Bottles and pink milk! The swap is ON. Quick, before brother sees!",
+      "options": [
+        {
+          "id": "urphi_q_swap_tin_give",
+          "text": "Swap supplies.",
+          "next": "urphi_swap_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-pinkgoatmilk",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_swap_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urphi_honey_tdone": {
+      "text": "Gulp. ... Faces. Squishy faces. Templeton is crying again, the happy kind. Here, take these writs. He wanted you to have them.",
+      "options": [
+        {
+          "id": "urphi_q_honey_tdone_paid",
+          "text": "Proud of you.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_honey_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urphi_honey_tin": {
+      "text": "Honey. Three jars. You really did it. Okay. Okay. I'll take the medicine.",
+      "options": [
+        {
+          "id": "urphi_q_honey_tin_give",
+          "text": "Spoon up.",
+          "next": "urphi_honey_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_honey_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urphi_soul_tdone": {
+      "text": "It says... Monica Rupert. Oh. OH. Glory to the Grand Paladin! That's the best owner! Here, light scrolls. I can't use them anyway.",
+      "options": [
+        {
+          "id": "urphi_q_soul_tdone_paid",
+          "text": "Glory to her.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soulstone",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-soulstone",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_soul_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urphi_soul_tin": {
+      "text": "A SOUL STONE! Give it here. I need to know who has my soul!",
+      "options": [
+        {
+          "id": "urphi_q_soul_tin_give",
+          "text": "Here, look.",
+          "next": "urphi_soul_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soulstone",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_soul_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urphi_bonemail_tdone": {
+      "text": "Silent bones. The crabs have stopped laughing. They're scared now. Here, writs for the Order.",
+      "options": [
+        {
+          "id": "urphi_q_bonemail_tdone_paid",
+          "text": "Scary armor.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_bonemail_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urphi_bonemail_tin": {
+      "text": "Oil! Three! My bonemail can stop sounding like a haunted door!",
+      "options": [
+        {
+          "id": "urphi_q_bonemail_tin_give",
+          "text": "Three oil.",
+          "next": "urphi_bonemail_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_bonemail_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urphi_shells_tdone": {
+      "text": "Crack. A pearl! That's the shiny rare. Crack. Another! Here, you can have the shiny rares. I keep the shells.",
+      "options": [
+        {
+          "id": "urphi_q_shells_tdone_paid",
+          "text": "Nice pulls.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_shells_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urphi_shells_tin": {
+      "text": "Shells! Six pre-release cards from the sea! Don't open them! That's MY job!",
+      "options": [
+        {
+          "id": "urphi_q_shells_tin_give",
+          "text": "Six shells.",
+          "next": "urphi_shells_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_shells_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "urphi_moondust_tdone": {
+      "text": "My Blanket of Death is fully loaded. When the war comes, I'll stand right beside the Grand Paladin. Here, writs.",
+      "options": [
+        {
+          "id": "urphi_q_moondust_tdone_paid",
+          "text": "For the war.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ashes",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-ashes",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urphi_q_moondust_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urphi_moondust_tin": {
+      "text": "Ashes! Moondust! Well, campfire dust. Close enough for the war!",
+      "options": [
+        {
+          "id": "urphi_q_moondust_tin_give",
+          "text": "Five ashes.",
+          "next": "urphi_moondust_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ashes",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urphi_q_moondust_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    }
+  },
+  "quests": {
+    "urphi_q_cards": {
+      "title": "Cards Not Existing",
+      "summary": "Phinease needs five cards that don't exist. They look exactly like playing cards. That's the disguise."
+    },
+    "urphi_q_cookies": {
+      "title": "Mother's Cookies",
+      "summary": "Four tasty cookies and two jars of sprinkles, so Phinease can fake his mother's elven sugar cookies."
+    },
+    "urphi_q_bones": {
+      "title": "A Friend of Bones",
+      "summary": "Ten bones so Phinease can build a small friend just like Grandpa Bopen the skeleton king."
+    },
+    "urphi_q_eyes": {
+      "title": "Not Kidneys",
+      "summary": "Ten grapes. Peeled, they feel like goblin eyeballs, which Phinease likes far more than kidneys."
+    },
+    "urphi_q_blanket": {
+      "title": "Blanket of Darkness",
+      "summary": "Eight black wool for a pretend Blanket of Darkness, so Phinease can nap in the Thalassa sun."
+    },
+    "urphi_q_beard": {
+      "title": "Spell of Bearding",
+      "summary": "Ten sea weed and a glue for a fake beard, since the Spell of Bearding never works on Phinease."
+    },
+    "urphi_q_bob": {
+      "title": "Pearls for Bob",
+      "summary": "Three raw pearls for Bob the gnome, from a very strong elf who is not blushing."
+    },
+    "urphi_q_cats": {
+      "title": "Cat Trouble",
+      "summary": "Five dead rats to lure the beach cat to Templeton's towel. Phinease is terrified of cats."
+    },
+    "urphi_q_swap": {
+      "title": "Medicine Swap",
+      "summary": "Three empty bottles and a pink goat milk, so Phinease can swap out Templeton's medicine."
+    },
+    "urphi_q_honey": {
+      "title": "Spoon of Honey",
+      "summary": "Three jars of honey so Phinease will finally take his medicine for Templeton."
+    },
+    "urphi_q_soul": {
+      "title": "Traded Soul",
+      "summary": "A SOUL STONE, to see who owns the soul Phinease traded away for power."
+    },
+    "urphi_q_bonemail": {
+      "title": "Creaky Bonemail",
+      "summary": "Three oil for Phinease's Elaphelk Bonemail, which creaks in the salt air."
+    },
+    "urphi_q_shells": {
+      "title": "Pre-release Shells",
+      "summary": "Six sea shells. Phinease says each is a card the sea is still printing."
+    },
+    "urphi_q_moondust": {
+      "title": "Moondust",
+      "summary": "Five ashes standing in for moondust, to power Phinease's Blanket of Death in the great war."
+    }
+  }
+}

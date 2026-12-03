@@ -1,0 +1,4727 @@
+{
+  "npc": "UrNisovin",
+  "label": "Talk",
+  "hint": "Ask Nisovin what his detector found",
+  "voice": {
+    "sound": "minecraft:block.note_block.chime",
+    "pitch": 1.25,
+    "variance": 0.2,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urnis_met"
+        }
+      ]
+    },
+    {
+      "node": "skelkey",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-skeletonkey",
+          "amount": 1
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_skel_seen"
+        }
+      ]
+    },
+    {
+      "node": "galen_census",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_census_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_galen_seen"
+        }
+      ]
+    },
+    {
+      "node": "galen_keys",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_keys_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_keys_seen"
+        }
+      ]
+    },
+    {
+      "node": "urnis_beep_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_beep_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_beep_done"
+        },
+        {
+          "type": "has",
+          "item": "item-screw",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-bolt",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urnis_sunkey_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_sunkey_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_sunkey_done"
+        },
+        {
+          "type": "has",
+          "item": "item-treasurekey",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-orangesoda",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urnis_gem_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_gem_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_gem_done"
+        },
+        {
+          "type": "has",
+          "item": "item-redgem",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urnis_eggs_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_eggs_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_eggs_done"
+        },
+        {
+          "type": "has",
+          "item": "item-egg",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-dragondust",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urnis_pearl_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_pearl_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_pearl_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pearl-raw",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urnis_specs_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_specs_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_specs_done"
+        },
+        {
+          "type": "has",
+          "item": "item-glassShards",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urnis_coat_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_coat_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_coat_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-arcane",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-spellThread-dirty",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urnis_ticket_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_ticket_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_ticket_done"
+        },
+        {
+          "type": "has",
+          "item": "item-playingcard",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urnis_bios_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_bios_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_bios_done"
+        },
+        {
+          "type": "has",
+          "item": "item-craftingnote",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urnis_betty_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_betty_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_betty_done"
+        },
+        {
+          "type": "has",
+          "item": "item-koboldrock",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urnis_raft_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_raft_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_raft_done"
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-ducttape",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urnis_show_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_show_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_show_done"
+        },
+        {
+          "type": "has",
+          "item": "item-brickshiny",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-chocolategoldencoin",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urnis_symp_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urnis_q_symp_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urnis_q_symp_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "mirror",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urnis_mirror_seen"
+        },
+        {
+          "type": "chance",
+          "percent": 12
+        }
+      ]
+    },
+    {
+      "node": "wormhole_rare",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urnis_wormhole_seen"
+        },
+        {
+          "type": "rep",
+          "min": 4
+        },
+        {
+          "type": "chance",
+          "percent": 10
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_beep",
+        "op_sunkey",
+        "op_gem",
+        "op_eggs",
+        "op_pearl",
+        "op_specs",
+        "op_coat",
+        "op_ticket",
+        "op_bios",
+        "op_betty",
+        "op_raft",
+        "op_show",
+        "op_symp",
+        "op_beaver",
+        "op_war",
+        "op_galen"
+      ]
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Halt. Do not step on that sand. I am Nisovin, legendary Keen wizard, and that sand is BEEPING.",
+      "options": [
+        {
+          "id": "urnis_fm_who",
+          "text": "THE Nisovin?",
+          "next": "fm_the"
+        },
+        {
+          "id": "urnis_fm_beep",
+          "text": "Sand doesn't beep.",
+          "next": "fm_beep"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urnis_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_the": {
+      "text": "The one and only. Mostly only. There may be a few others. Do not ask. Now, are you looking for work, {name}?",
+      "options": [
+        {
+          "id": "urnis_fm_work",
+          "text": "What kind of work?",
+          "next": "fm_work"
+        },
+        {
+          "id": "urnis_fm_others",
+          "text": "A few OTHERS?",
+          "next": "fm_others"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_beep": {
+      "text": "Everything beeps if you wave this at it. Metal detector. Gnomish make. It finds artifacts of some importance. And spoons.",
+      "options": [
+        {
+          "id": "urnis_fm_beep_work",
+          "text": "Artifacts?",
+          "next": "fm_work"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_others": {
+      "text": "Believers. Copies. Mirror images. Biographies that got out of hand. I am the real one. I checked. Twice. Next question.",
+      "options": [
+        {
+          "id": "urnis_fm_others_ok",
+          "text": "Fair enough.",
+          "next": "fm_work"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "fm_work": {
+      "text": "I give people tasks to retrieve things. I never say why. That is the tradition. Here, a welcome gift. My detector found it.",
+      "options": [
+        {
+          "id": "urnis_fm_gift",
+          "text": "Thanks, Nisovin.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "money-penny",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_fm_why",
+          "text": "Why never say why?",
+          "next": "fm_why"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "fm_why": {
+      "text": "Because it is currently unknown what I desire these objects for. Even to me. Very mysterious. Take your pennies.",
+      "options": [
+        {
+          "id": "urnis_fm_gift2",
+          "text": "Mysterious pennies.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "money-penny",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_fm_why_back",
+          "text": "Weird, but okay.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "Ah, {name}. Mind the sand. Glory-to-the-Grand-Paladin. What do you want?",
+      "options": [
+        {
+          "id": "urnis_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urnis_gr_jobs",
+          "text": "Got any work?",
+          "next": "jobs1"
+        },
+        {
+          "id": "urnis_gr_sweep",
+          "text": "Found anything?",
+          "next": "sweep"
+        }
+      ],
+      "alt": [
+        "{name}. You have arrived at the precise moment I expected. I expected nothing. Speak.",
+        "Beep. Beep. Oh, it is only you, {name}. The detector likes you. Suspicious. What is it?",
+        "The legendary Nisovin is busy. The legendary Nisovin is also bored. Speak quickly, {name}.",
+        "{name}! Do not be a coward. Cowards fail. What do you need from me?",
+        "Pink sky, warm sand, an artifact of some importance under every footstep. Paradise. Speak, {name}.",
+        "WORMHOLE! ...Sorry. Reflex. I thought you were a dragon. What do you want, {name}?"
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
+    },
+    "op_beep": {
+      "text": "The detector screamed all morning by the columns. I dug for an hour. Screws. Bolts. An artifact of some importance, surely.",
+      "options": [
+        {
+          "id": "urnis_op_beep_more",
+          "text": "Screws are artifacts?",
+          "next": "q_beep",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_beep_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_beep_done",
+          "text": "I already helped.",
+          "next": "q_beep_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_beep_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_beep_back",
+          "text": "Good luck with that.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_sunkey": {
+      "text": "Do you know what colour orange is, {name}? Tang. The Sun Keys are tang. Eight of them. I have... a normal amount of them.",
+      "options": [
+        {
+          "id": "urnis_op_sunkey_more",
+          "text": "Sun Keys?",
+          "next": "q_sunkey",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_sunkey_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_sunkey_done",
+          "text": "I already helped.",
+          "next": "q_sunkey_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_sunkey_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_sunkey_back",
+          "text": "Orange is orange.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_gem": {
+      "text": "A monkey fish waved at me from the surf this morning. Rudely. They hold grudges. Something about a red gem.",
+      "options": [
+        {
+          "id": "urnis_op_gem_more",
+          "text": "What red gem?",
+          "next": "q_gem",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_gem_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_gem_done",
+          "text": "I already helped.",
+          "next": "q_gem_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_gem_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_gem_back",
+          "text": "Fish don't wave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_eggs": {
+      "text": "I once had a cave full of dragon eggs. Most went inert. I kept two. At least two. I miss them like children.",
+      "options": [
+        {
+          "id": "urnis_op_eggs_more",
+          "text": "Where are they now?",
+          "next": "q_eggs",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_eggs_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_eggs_done",
+          "text": "I already helped.",
+          "next": "q_eggs_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_eggs_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_eggs_back",
+          "text": "Weird children.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_pearl": {
+      "text": "I lost my Pearl of Hindsight in the sand. Looking into it shows the mistakes you made. Losing it was one of them.",
+      "options": [
+        {
+          "id": "urnis_op_pearl_more",
+          "text": "Can I help?",
+          "next": "q_pearl",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_pearl_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_pearl_done",
+          "text": "I already helped.",
+          "next": "q_pearl_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_pearl_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_pearl_back",
+          "text": "Oh no.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_specs": {
+      "text": "My Gnomish Spectacles cracked. Now I only see four colours. Plaor, Dellaian, Shibanka and Green. Terrible.",
+      "options": [
+        {
+          "id": "urnis_op_specs_more",
+          "text": "Those aren't colours.",
+          "next": "q_specs",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_specs_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_specs_done",
+          "text": "I already helped.",
+          "next": "q_specs_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_specs_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_specs_back",
+          "text": "Sounds colourful.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_coat": {
+      "text": "This Runecoat holds a scroll for every spell in the realm. If I could find the right pocket. Seventy pockets in, still sand.",
+      "options": [
+        {
+          "id": "urnis_op_coat_more",
+          "text": "Need more scrolls?",
+          "next": "q_coat",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_coat_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_coat_done",
+          "text": "I already helped.",
+          "next": "q_coat_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_coat_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_coat_back",
+          "text": "Try the left one.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_ticket": {
+      "text": "A giant elven frog appeared on the beach last night. Froze time. Then left. Tambok. You should have killed him. Tickets.",
+      "options": [
+        {
+          "id": "urnis_op_ticket_more",
+          "text": "Tickets?",
+          "next": "q_ticket",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_ticket_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_ticket_done",
+          "text": "I already helped.",
+          "next": "q_ticket_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_ticket_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_ticket_back",
+          "text": "I was asleep.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_bios": {
+      "text": "Another Nisovin popped into smoke by the dunes this morning. Left a book behind. Very normal. Happens all the time.",
+      "options": [
+        {
+          "id": "urnis_op_bios_more",
+          "text": "ANOTHER Nisovin?",
+          "next": "q_bios",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bios_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_bios_done",
+          "text": "I already helped.",
+          "next": "q_bios_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_bios_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_bios_back",
+          "text": "Totally normal.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_betty": {
+      "text": "Big Betty jammed again. Ten pebbles a second, they said. Kills divines, they said. Eats sand, they did not say.",
+      "options": [
+        {
+          "id": "urnis_op_betty_more",
+          "text": "Who's Big Betty?",
+          "next": "q_betty",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_betty_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_betty_done",
+          "text": "I already helped.",
+          "next": "q_betty_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_betty_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_betty_back",
+          "text": "I'll stand back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_raft": {
+      "text": "Has anyone seen my apprentice? Rick Snot. Elf. Big backpack. I sent him on a boat once. Years ago. He should be back soon.",
+      "options": [
+        {
+          "id": "urnis_op_raft_more",
+          "text": "Years ago?",
+          "next": "q_raft",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_raft_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_raft_done",
+          "text": "I already helped.",
+          "next": "q_raft_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_raft_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_raft_back",
+          "text": "Not seen him.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_show": {
+      "text": "I am judging a Show and Tell on the beach. Fourth, third, second and first place. Nobody has shown me anything good yet.",
+      "options": [
+        {
+          "id": "urnis_op_show_more",
+          "text": "Can I enter?",
+          "next": "q_show",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_show_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_show_done",
+          "text": "I already helped.",
+          "next": "q_show_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_show_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_show_back",
+          "text": "Tough crowd.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "op_symp": {
+      "text": "The Greeks drink wine and argue about the universe. A symposium. I plan to argue with myself. My Mirror Image is very wrong.",
+      "options": [
+        {
+          "id": "urnis_op_symp_more",
+          "text": "You need wine?",
+          "next": "q_symp",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_symp_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_symp_done",
+          "text": "I already helped.",
+          "next": "q_symp_after",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_symp_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_op_symp_back",
+          "text": "Who wins?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "op_beaver": {
+      "text": "A child asked me what a beaver is. I told her. It is a dwarf, but the beard goes on his butt. She cried. Education hurts.",
+      "options": [
+        {
+          "id": "urnis_op_beaver_ok",
+          "text": "That's not a beaver.",
+          "next": "beaver"
+        },
+        {
+          "id": "urnis_op_beaver_back",
+          "text": "Accurate.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "op_war": {
+      "text": "Do you feel it, {name}? The great war is coming. I have practised my Wormhole on the waves. Three tidal waves so far.",
+      "options": [
+        {
+          "id": "urnis_op_war_more",
+          "text": "Tell me about the war.",
+          "next": "war"
+        },
+        {
+          "id": "urnis_op_war_back",
+          "text": "Please stop.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "op_galen": {
+      "text": "Galen Sunsword keeps staring at me with a magnifying glass. Asking how many of me there are. Rude. The answer is one. Ish.",
+      "options": [
+        {
+          "id": "urnis_op_galen_more",
+          "text": "One-ish?",
+          "next": "galen"
+        },
+        {
+          "id": "urnis_op_galen_back",
+          "text": "He's a detective.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "q_beep": {
+      "text": "Bring me five screws and five bolts. They beep the loudest. The Grand Paladin needs them. Why? Unknown. That is how you know it matters.",
+      "options": [
+        {
+          "id": "urnis_beep_take",
+          "text": "I'll find some.",
+          "next": "q_beep_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_beep_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_beep_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_beep_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_beep_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_beep_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_beep_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "q_beep_ok": {
+      "text": "Excellent. Do not tell anyone what they are for. Mostly because I do not know.",
+      "options": [
+        {
+          "id": "urnis_beep_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "q_sunkey": {
+      "text": "I sent thieves after Gwyneth's key. Then pirates after a Sunsword key. Both failed. Bring me a key and orange soda. I will dye it tang. Close enough.",
+      "options": [
+        {
+          "id": "urnis_sunkey_take",
+          "text": "One fake Sun Key.",
+          "next": "q_sunkey_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_sunkey_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_sunkey_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_sunkey_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_sunkey_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_sunkey_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_sunkey_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "q_sunkey_ok": {
+      "text": "Do not tell Gwyneth. We are both GPO now. It is awkward at the beach volleyball.",
+      "options": [
+        {
+          "id": "urnis_sunkey_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "q_gem": {
+      "text": "Years ago the Monkey Fish King nearly went mad at my name. Something about his red gem. Bring me a red gem. I will give it back. Probably.",
+      "options": [
+        {
+          "id": "urnis_gem_take",
+          "text": "One red gem.",
+          "next": "q_gem_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_gem_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_gem_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_gem_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_gem_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_gem_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_gem_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "q_gem_ok": {
+      "text": "If a monkey fish blows a raspberry at you, that is Albert. He means well. He is special.",
+      "options": [
+        {
+          "id": "urnis_gem_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "q_eggs": {
+      "text": "I hired an army to steal dragon eggs from a Den of Devils. Many died. I got two eggs. Bring me two more and some dragon dust. For research.",
+      "options": [
+        {
+          "id": "urnis_eggs_take",
+          "text": "Two eggs, coming.",
+          "next": "q_eggs_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_eggs_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_eggs_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_eggs_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_eggs_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_eggs_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_eggs_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "q_eggs_ok": {
+      "text": "Do not tell Trandon Barringster. He has a dragon egg too. He thinks his is bigger.",
+      "options": [
+        {
+          "id": "urnis_eggs_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "q_pearl": {
+      "text": "Bring me three raw pearls. One of them may be my Pearl of Hindsight. If not, I will look into them and see what I did wrong.",
+      "options": [
+        {
+          "id": "urnis_pearl_take",
+          "text": "Three pearls.",
+          "next": "q_pearl_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_pearl_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_pearl_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_pearl_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_pearl_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_pearl_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_pearl_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "q_pearl_ok": {
+      "text": "Look into the sea while you search. The sea knows your mistakes too. It just does not care.",
+      "options": [
+        {
+          "id": "urnis_pearl_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "q_specs": {
+      "text": "Four glass shards and a bowl of glue. The lenses must be fixed. I only see colours that do not exist. Green keeps looking at me.",
+      "options": [
+        {
+          "id": "urnis_specs_take",
+          "text": "Shards and glue.",
+          "next": "q_specs_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_specs_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_specs_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_specs_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_specs_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_specs_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_specs_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "q_specs_ok": {
+      "text": "Glass shards bring bad luck, they say. I already roll ones. Cannot get worse.",
+      "options": [
+        {
+          "id": "urnis_specs_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "q_coat": {
+      "text": "Three arcane scrolls and two dirty spell threads to patch the holes. Sand got into pocket forty one. I keep casting beach.",
+      "options": [
+        {
+          "id": "urnis_coat_take",
+          "text": "I'll restock you.",
+          "next": "q_coat_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_coat_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_coat_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_coat_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_coat_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_coat_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_coat_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "q_coat_ok": {
+      "text": "If you hear my coat mumbling, that is pocket nine. He knows a curse.",
+      "options": [
+        {
+          "id": "urnis_coat_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "q_ticket": {
+      "text": "Tambok tickets are paper, crummy, with a frog drawn on. Bring me five playing cards. I will draw frogs. We are going to the Special Friend Show.",
+      "options": [
+        {
+          "id": "urnis_ticket_take",
+          "text": "Five cards.",
+          "next": "q_ticket_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_ticket_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_ticket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_ticket_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_ticket_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_ticket_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_ticket_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4290
+      }
+    },
+    "q_ticket_ok": {
+      "text": "The writing at the bottom does not know which letter it is. That part is easy. I do not either.",
+      "options": [
+        {
+          "id": "urnis_ticket_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "q_bios": {
+      "text": "Once I wrote so many biographies of myself a whole village of Believers became me. Bring six notes. I need to rewrite the census. Galen keeps asking.",
+      "options": [
+        {
+          "id": "urnis_bios_take",
+          "text": "Six notes.",
+          "next": "q_bios_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bios_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_bios_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_bios_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_bios_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bios_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_bios_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "q_bios_ok": {
+      "text": "Do not read the biographies. A Believer might grab them. Then there are more of me. Then Galen sighs.",
+      "options": [
+        {
+          "id": "urnis_bios_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "q_betty": {
+      "text": "A gnome named Gherkin tried to kill me once. He sealed himself in an egg instead. I kept his gun. Big Betty. Ten pebbles a second. Bring ten.",
+      "options": [
+        {
+          "id": "urnis_betty_take",
+          "text": "Ten rocks.",
+          "next": "q_betty_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_betty_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_betty_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_betty_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_betty_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_betty_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_betty_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "q_betty_ok": {
+      "text": "She can hurt divines, you know. I will point her only at enemies of the Grand Paladin. And seagulls.",
+      "options": [
+        {
+          "id": "urnis_betty_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "q_raft": {
+      "text": "I sent Rick with pirates to steal a Sun Key. Virgo captured nearly everyone. Rick stayed on the boat with two goblins. Five driftwood and tape. A raft.",
+      "options": [
+        {
+          "id": "urnis_raft_take",
+          "text": "I'll build him a ride.",
+          "next": "q_raft_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_raft_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_raft_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_raft_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_raft_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_raft_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_raft_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "q_raft_ok": {
+      "text": "Virgo is on this very beach. He waves at me. I wave back. Neither of us mentions the pirates.",
+      "options": [
+        {
+          "id": "urnis_raft_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "q_show": {
+      "text": "At Okagnoma I judged Show and Tell. One boy won first AND second place. Bring me something shiny. A Shiny Brick and a Golden Coin. Impress me.",
+      "options": [
+        {
+          "id": "urnis_show_take",
+          "text": "I'll impress you.",
+          "next": "q_show_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_show_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_show_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_show_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_show_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_show_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_show_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "q_show_ok": {
+      "text": "The last winner got a legendary spell. You will get my respect. And something smaller.",
+      "options": [
+        {
+          "id": "urnis_show_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "q_symp": {
+      "text": "A symposium, {name}. Wine, grapes, togas, arguing about the universe. Me against my Mirror Image. Three wines, five grapes.",
+      "options": [
+        {
+          "id": "urnis_symp_take",
+          "text": "Wine for two of you.",
+          "next": "q_symp_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_symp_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_symp_taken"
+            }
+          ]
+        },
+        {
+          "id": "urnis_symp_onit",
+          "text": "Still looking.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_symp_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urnis_q_symp_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_symp_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "q_symp_ok": {
+      "text": "If he says he is the real one, he is lying. If I say it, I am right. That is philosophy.",
+      "options": [
+        {
+          "id": "urnis_symp_ok_back",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "q_beep_after": {
+      "text": "The box of screws hums at night now. I think it is an artifact after all. Or a box.",
+      "options": [
+        {
+          "id": "urnis_beep_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "q_sunkey_after": {
+      "text": "The fake key is in my coat. Pocket twelve. Gwyneth looked at it once. I said it was a carrot.",
+      "options": [
+        {
+          "id": "urnis_sunkey_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "q_gem_after": {
+      "text": "The Monkey Fish King sent a thank-you note. It was a raspberry. Albert delivered it. Personally.",
+      "options": [
+        {
+          "id": "urnis_gem_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "q_eggs_after": {
+      "text": "The eggs are warm. I sing to them. Trandon says his egg sings back. Liar.",
+      "options": [
+        {
+          "id": "urnis_eggs_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "q_pearl_after": {
+      "text": "I found my real pearl, by the way. In my beard. In hindsight, obvious.",
+      "options": [
+        {
+          "id": "urnis_pearl_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "q_specs_after": {
+      "text": "I see in only the normal colours now. Boring. I miss Shibanka.",
+      "options": [
+        {
+          "id": "urnis_specs_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "q_coat_after": {
+      "text": "Pocket forty one cast a real fireball yesterday. Out of nowhere. It burned a sandcastle. Jenathorn cried.",
+      "options": [
+        {
+          "id": "urnis_coat_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
+      }
+    },
+    "q_ticket_after": {
+      "text": "The Special Friend Show refused the duck ticket. Tambok has standards. I respect him.",
+      "options": [
+        {
+          "id": "urnis_ticket_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12250,
+        "y": 40
+      }
+    },
+    "q_bios_after": {
+      "text": "The census is done. Ask me about it. Carefully.",
+      "options": [
+        {
+          "id": "urnis_bios_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12620,
+        "y": 40
+      }
+    },
+    "q_betty_after": {
+      "text": "Betty is cleaned, fed and sleeping in a towel. Like a baby. A baby that kills gods.",
+      "options": [
+        {
+          "id": "urnis_betty_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12990,
+        "y": 40
+      }
+    },
+    "q_raft_after": {
+      "text": "No word from Rick yet. But a raft washed back with a note: NOT YET. That is a start.",
+      "options": [
+        {
+          "id": "urnis_raft_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13360,
+        "y": 40
+      }
+    },
+    "q_show_after": {
+      "text": "You remain first and second place, {name}. Nobody has beaten you. Nobody else entered.",
+      "options": [
+        {
+          "id": "urnis_show_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13730,
+        "y": 40
+      }
+    },
+    "q_symp_after": {
+      "text": "My Mirror Image still owes me a grape. He says I owe him one. We are both right.",
+      "options": [
+        {
+          "id": "urnis_symp_after_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 14100,
+        "y": 40
+      }
+    },
+    "jobs1": {
+      "text": "Work? I always have work. I never explain it. Pick something, {name}.",
+      "options": [
+        {
+          "id": "urnis_job_beep",
+          "text": "Screws and bolts?",
+          "next": "q_beep",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_beep_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_sunkey",
+          "text": "A Sun Key?",
+          "next": "q_sunkey",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_sunkey_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_more0",
+          "text": "Anything else?",
+          "next": "jobs2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "jobs2": {
+      "text": "More? Ambitious. Lola would approve. She approved of everything I did.",
+      "options": [
+        {
+          "id": "urnis_job_gem",
+          "text": "A red gem?",
+          "next": "q_gem",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_gem_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_eggs",
+          "text": "Dragon eggs?",
+          "next": "q_eggs",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_eggs_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_more1",
+          "text": "Anything else?",
+          "next": "jobs3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "jobs3": {
+      "text": "Still more. You are no coward. Good. Cowards fail my class.",
+      "options": [
+        {
+          "id": "urnis_job_pearl",
+          "text": "Your lost pearl?",
+          "next": "q_pearl",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_pearl_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_specs",
+          "text": "Your spectacles?",
+          "next": "q_specs",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_specs_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_more2",
+          "text": "Anything else?",
+          "next": "jobs4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "jobs4": {
+      "text": "My list is long. My coat is longer. Choose.",
+      "options": [
+        {
+          "id": "urnis_job_coat",
+          "text": "Your Runecoat?",
+          "next": "q_coat",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_coat_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_ticket",
+          "text": "Tambok tickets?",
+          "next": "q_ticket",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_ticket_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_more3",
+          "text": "Anything else?",
+          "next": "jobs5"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "jobs5": {
+      "text": "Ah, the important ones. They are all important. That is my whole thing.",
+      "options": [
+        {
+          "id": "urnis_job_bios",
+          "text": "Your biographies?",
+          "next": "q_bios",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_bios_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_betty",
+          "text": "Big Betty?",
+          "next": "q_betty",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_betty_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_more4",
+          "text": "Anything else?",
+          "next": "jobs6"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4540
+      }
+    },
+    "jobs6": {
+      "text": "Nearly at the bottom of the list. The bottom is sandy.",
+      "options": [
+        {
+          "id": "urnis_job_raft",
+          "text": "Rick Snot?",
+          "next": "q_raft",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_raft_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_show",
+          "text": "Show and Tell?",
+          "next": "q_show",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_show_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_more5",
+          "text": "Anything else?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "jobs7": {
+      "text": "The last job. For now. Tomorrow the detector will find more.",
+      "options": [
+        {
+          "id": "urnis_job_symp",
+          "text": "A symposium?",
+          "next": "q_symp",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urnis_q_symp_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_job_end",
+          "text": "That's all?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "sweep": {
+      "text": "Let us see. Wave, wave... BEEP. Dig here, {name}. Use your hands. Wizards do not dig.",
+      "options": [
+        {
+          "id": "urnis_sw_dig",
+          "text": "I'll dig.",
+          "next": "sweep_1"
+        },
+        {
+          "id": "urnis_sw_deeper",
+          "text": "Dig deeper.",
+          "next": "sweep_2",
+          "if": [
+            {
+              "type": "rep",
+              "min": 3
+            }
+          ]
+        },
+        {
+          "id": "urnis_sw_no",
+          "text": "Dig yourself.",
+          "next": "sweep_no"
+        }
+      ],
+      "alt": [
+        "Hold still. The detector is twitching. So am I. Glory-to-the-Grand-Paladin. Dig there, {name}.",
+        "The sand speaks. It says BEEP. It always says BEEP. Dig, {name}."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "sweep_1": {
+      "text": "A tin can. An artifact of some importance! No. A can. Keep it. I have nine hundred.",
+      "options": [
+        {
+          "id": "urnis_sw1_keep",
+          "text": "Thanks, I guess.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-tincan",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_sw1_more",
+          "text": "Keep sweeping.",
+          "next": "sweep_3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "sweep_3": {
+      "text": "BEEP BEEP. Gears! A gnome lost his whole watch here. Or his whole gnome. Take the gears.",
+      "options": [
+        {
+          "id": "urnis_sw3_keep",
+          "text": "Gears!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-gear",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urnis_sw3_rare",
+          "text": "Anything rarer?",
+          "next": "sweep_rare",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 15
+            }
+          ]
+        },
+        {
+          "id": "urnis_sw3_back",
+          "text": "Enough sand.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "sweep_2": {
+      "text": "Deeper. Deeper. An amphora handle! Greek! Old! Broken! Under it, a coin. Poseidon's tip jar, probably.",
+      "options": [
+        {
+          "id": "urnis_sw2_keep",
+          "text": "Take the coin.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "money-silver",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_sw2_back",
+          "text": "Put it back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "sweep_rare": {
+      "text": "Oh. Oh no. A rainbow wand. The Wand of VERY Limited Possibilities. A knock-off of mine. Collectors sell these. Never cast with it.",
+      "options": [
+        {
+          "id": "urnis_swr_keep",
+          "text": "I'll keep its thread.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-spellThread-dirty",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urnis_swr_why",
+          "text": "Why not cast?",
+          "next": "sweep_rare2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5290
+      }
+    },
+    "sweep_rare2": {
+      "text": "It waits for the worst moment, then your spell fails. Mine is the real one. Random spell every swing. Very limited. Very possible.",
+      "options": [
+        {
+          "id": "urnis_swr2_keep",
+          "text": "Fine, the thread.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-spellThread-dirty",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urnis_swr2_back",
+          "text": "Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4790
+      }
+    },
+    "sweep_no": {
+      "text": "Rude. I once failed a whole class for less. Still, the detector likes you. Strange taste.",
+      "options": [
+        {
+          "id": "urnis_swn_back",
+          "text": "Sorry, Professor.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2540
+      }
+    },
+    "topics": {
+      "text": "Talk? With the legendary Nisovin? You are lucky. My face was on the Wizard cards, you know. What about?",
+      "options": [
+        {
+          "id": "urnis_tp_you",
+          "text": "Tell me about you.",
+          "next": "about"
+        },
+        {
+          "id": "urnis_tp_beach",
+          "text": "Who else is here?",
+          "next": "beach1"
+        },
+        {
+          "id": "urnis_tp_more",
+          "text": "Other things.",
+          "next": "topics2"
+        }
+      ],
+      "alt": [
+        "Speak. I have time. The sand is not going anywhere. Neither, it seems, is Rick.",
+        "Questions? I answer some. I explain none. Go."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "topics2": {
+      "text": "Other things. Ah. The deep questions. Choose carefully.",
+      "options": [
+        {
+          "id": "urnis_tp_gpo",
+          "text": "The Grand Paladin.",
+          "next": "gpo"
+        },
+        {
+          "id": "urnis_tp_thal",
+          "text": "This place, Thalassa.",
+          "next": "thalassa"
+        },
+        {
+          "id": "urnis_tp_past",
+          "text": "Your old jobs.",
+          "next": "past1"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "about": {
+      "text": "Keen. Wizard. Dreamweaver on weekends. Legendary. Tanned. My beard is combed in a swirl every morning. It takes an hour. Worth it.",
+      "options": [
+        {
+          "id": "urnis_ab_wand",
+          "text": "Nice wand.",
+          "next": "about_wand"
+        },
+        {
+          "id": "urnis_ab_believer",
+          "text": "Are you a Believer?",
+          "next": "believer",
+          "if": [
+            {
+              "type": "rep",
+              "min": 10
+            }
+          ]
+        },
+        {
+          "id": "urnis_ab_why",
+          "text": "What are the artifacts for?",
+          "next": "about_why"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "about_wand": {
+      "text": "The Wand of Limited Possibilities. Every swing casts a random spell. Once I meant to light a candle and summoned a goat. Limited. Possible.",
+      "options": [
+        {
+          "id": "urnis_abw_coat",
+          "text": "And the coat?",
+          "next": "about_coat"
+        },
+        {
+          "id": "urnis_abw_back",
+          "text": "Fancy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "about_coat": {
+      "text": "Runecoat. A pocket for every scroll. Any spell in the realm, if I find the right pocket. I have never found the right pocket.",
+      "options": [
+        {
+          "id": "urnis_abc_goggles",
+          "text": "The goggles?",
+          "next": "about_goggles"
+        },
+        {
+          "id": "urnis_abc_back",
+          "text": "Keep looking.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "about_goggles": {
+      "text": "Color Blinding Goggles. They show colours like Plaor and Shibanka. Once a game they let me see through reality itself. Reality is beige.",
+      "options": [
+        {
+          "id": "urnis_abg_back",
+          "text": "Beige?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "about_why": {
+      "text": "It is currently unknown what I desire these objects for. People write that about me. I read it. I agreed.",
+      "options": [
+        {
+          "id": "urnis_abwy_deep",
+          "text": "Come on, tell me.",
+          "next": "about_why2",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "id": "urnis_abwy_back",
+          "text": "Very mysterious.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "about_why2": {
+      "text": "Fine. The keys open the Realm of Shadows. Dalfgan is there. I wanted to... talk. Now I collect for the Grand Paladin. Same hobby. Better boss.",
+      "options": [
+        {
+          "id": "urnis_abwy2_ok",
+          "text": "Dalfgan?",
+          "next": "dalfgan"
+        },
+        {
+          "id": "urnis_abwy2_back",
+          "text": "Better boss.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "dalfgan": {
+      "text": "A frozen giant who reads Boyfriend Quest. I once sent a class to fight him as a final exam. Well, an illusion of him. Probably.",
+      "options": [
+        {
+          "id": "urnis_dal_more",
+          "text": "What happened?",
+          "next": "okag"
+        },
+        {
+          "id": "urnis_dal_back",
+          "text": "Harsh exam.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "believer": {
+      "text": "A Believer? Me? Believers cannot question their own existence. So I will not. Because I am real. I have the biographies to prove it.",
+      "options": [
+        {
+          "id": "urnis_bel_push",
+          "text": "But what if you're not?",
+          "next": "believer2"
+        },
+        {
+          "id": "urnis_bel_ok",
+          "text": "Okay, okay.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "believer2": {
+      "text": "What if I... what if... BEEP. Sorry, detector. Where was I? Oh yes. Very real. Here, take this and stop asking.",
+      "options": [
+        {
+          "id": "urnis_bel2_gift",
+          "text": "Hush money?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_bel2_back",
+          "text": "You glitched.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "beach1": {
+      "text": "The whole beach is people Monica saved. Many of them I tried to rob once. We do not talk about it. Who do you want gossip on?",
+      "options": [
+        {
+          "id": "urnis_bc_sun",
+          "text": "The Sunswords.",
+          "next": "sunswords"
+        },
+        {
+          "id": "urnis_bc_galen",
+          "text": "Galen, the detective.",
+          "next": "galen"
+        },
+        {
+          "id": "urnis_bc_more",
+          "text": "Who else?",
+          "next": "beach2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "beach2": {
+      "text": "More? Fine. There is a goblin, a Barringster or seven, and three people who feel strangely familiar.",
+      "options": [
+        {
+          "id": "urnis_bc_fam",
+          "text": "Strangely familiar?",
+          "next": "familiar"
+        },
+        {
+          "id": "urnis_bc_barr",
+          "text": "The Barringsters.",
+          "next": "barringsters"
+        },
+        {
+          "id": "urnis_bc_coober",
+          "text": "The goblin?",
+          "next": "coober"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "sunswords": {
+      "text": "Gwyneth wore a Sun Key around her neck. I sent thieves. Then pirates. Now she sunbathes ten feet away. I say hello. She clutches her neck.",
+      "options": [
+        {
+          "id": "urnis_sun_virgo",
+          "text": "And Virgo?",
+          "next": "virgo"
+        },
+        {
+          "id": "urnis_sun_fox",
+          "text": "Fox Sunsword?",
+          "next": "fox"
+        },
+        {
+          "id": "urnis_sun_back",
+          "text": "Awkward.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "virgo": {
+      "text": "Virgo once told me a poem about a Den of Devils. Privately. Then he captured my apprentice. Now we share a sunscreen. Life.",
+      "options": [
+        {
+          "id": "urnis_vir_poem",
+          "text": "How did the poem go?",
+          "next": "virgo_poem"
+        },
+        {
+          "id": "urnis_vir_back",
+          "text": "Life.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "virgo_poem": {
+      "text": "Under the crust, the earth, and the soil, the devils of fire skirmish and toil. That is all I remember. It rhymed. I went and stole eggs.",
+      "options": [
+        {
+          "id": "urnis_vp_back",
+          "text": "Lovely.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "fox": {
+      "text": "Fox Sunsword had a key I never dared touch. Six children and a key. The children are scarier. One of them bit my wand.",
+      "options": [
+        {
+          "id": "urnis_fox_back",
+          "text": "Brave kid.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "galen": {
+      "text": "Galen Sunsword, Private Investigator, wants 'the remaining Nisovins'. I told him there is one Nisovin. He wrote down: suspect lying.",
+      "options": [
+        {
+          "id": "urnis_gal_how",
+          "text": "How many ARE there?",
+          "next": "galen2"
+        },
+        {
+          "id": "urnis_gal_back",
+          "text": "Good detective.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "galen2": {
+      "text": "Hmm. I once wrote so many biographies of myself that a village of Believers became me. And I have two Mirror Images. And... no. One. Ish.",
+      "options": [
+        {
+          "id": "urnis_gal2_help",
+          "text": "I could count them.",
+          "next": "q_bios"
+        },
+        {
+          "id": "urnis_gal2_census",
+          "text": "About that census...",
+          "next": "census",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_bios_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_gal2_back",
+          "text": "One-ish.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "familiar": {
+      "text": "A kobold in handcuffs, a very tall dwarf with a sword, and an elven friar. Johnny, Lann, Veseran. They roll ones. A lot. Like me.",
+      "options": [
+        {
+          "id": "urnis_fam_more",
+          "text": "Coincidence?",
+          "next": "familiar2"
+        },
+        {
+          "id": "urnis_fam_back",
+          "text": "Odd.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "familiar2": {
+      "text": "When they fall over, their faces do not change. Neither does mine. We all think: this is fine. In Elven. I do not like it, {name}.",
+      "options": [
+        {
+          "id": "urnis_fam2_census",
+          "text": "Should I tell Galen?",
+          "next": "census",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urnis_q_bios_done"
+            }
+          ]
+        },
+        {
+          "id": "urnis_fam2_back",
+          "text": "Spooky.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "barringsters": {
+      "text": "Phineas sailed on the Bocoe for one of my jobs. Trandon has a dragon egg, the show-off. And Leopold got all the junk I sold to the Sandbolds.",
+      "options": [
+        {
+          "id": "urnis_bar_junk",
+          "text": "What junk?",
+          "next": "sandbolds"
+        },
+        {
+          "id": "urnis_bar_back",
+          "text": "Big family.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "coober": {
+      "text": "Coober once told a crowd he worked for me. He never worked for me. I have never met him. Yet here he is, quizzing tourists. Bold.",
+      "options": [
+        {
+          "id": "urnis_coo_back",
+          "text": "He IS bold.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "gpo": {
+      "text": "The Grand Paladin Order! Glory-to-the-Grand-Paladin. Monica runs it now. Wonderful woman. I would follow her into a volcano. I have. Twice.",
+      "options": [
+        {
+          "id": "urnis_gpo_mind",
+          "text": "Is she controlling you?",
+          "next": "gpo_mind"
+        },
+        {
+          "id": "urnis_gpo_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urnis_gpo_back",
+          "text": "Glory.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "gpo_mind": {
+      "text": "Mind control? Ha. I once planned to mind control Virgo for a key. That is very differ... very... Glory-to-the-Grand-Paladin. What were we saying?",
+      "options": [
+        {
+          "id": "urnis_gm_ok",
+          "text": "Nothing. Nevermind.",
+          "next": "greet"
+        },
+        {
+          "id": "urnis_gm_push",
+          "text": "You twitched.",
+          "next": "gpo_mind2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "gpo_mind2": {
+      "text": "I did not twitch. That was my Mirror Image. He twitches. I glory. Glory-to... see? Smooth. Totally voluntary.",
+      "options": [
+        {
+          "id": "urnis_gm2_back",
+          "text": "Totally.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "war": {
+      "text": "The great war comes. When it does, I stand beside the Grand Paladin. Wormhole in one hand, Big Betty in the other. And snacks.",
+      "options": [
+        {
+          "id": "urnis_war_plan",
+          "text": "What's the plan?",
+          "next": "war2"
+        },
+        {
+          "id": "urnis_war_back",
+          "text": "Glory.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "war2": {
+      "text": "Step one: open a portal. Step two: everyone stalls while I open the portal. Step three: Wormhole. It worked in the Den of Devils. Mostly.",
+      "options": [
+        {
+          "id": "urnis_war2_mostly",
+          "text": "Mostly?",
+          "next": "war3"
+        },
+        {
+          "id": "urnis_war2_back",
+          "text": "Solid plan.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "war3": {
+      "text": "Some died. A porc named Dublin got sucked in and lived. Lunk did not like it. But we got two eggs. War is about priorities.",
+      "options": [
+        {
+          "id": "urnis_war3_back",
+          "text": "Grim priorities.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "thalassa": {
+      "text": "Thalassa. Pink sky, warm sea, columns everywhere. Monica brought us here after the universe fell over. The sand is ninety percent artifacts.",
+      "options": [
+        {
+          "id": "urnis_thal_pos",
+          "text": "Seen Poseidon?",
+          "next": "thal_pos"
+        },
+        {
+          "id": "urnis_thal_ouzo",
+          "text": "Any good drinks?",
+          "next": "thal_ouzo"
+        },
+        {
+          "id": "urnis_thal_back",
+          "text": "Paradise.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "thal_pos": {
+      "text": "I detected a trident once. It was a fork. Poseidon, if he exists, eats very small fish. Glory to him too. Just in case.",
+      "options": [
+        {
+          "id": "urnis_tp_back",
+          "text": "Just in case.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "thal_ouzo": {
+      "text": "Ouzo. Tastes like licorice and regret. Davey Dave drinks it with Johnny's cellmates. Here, have a grape. Wizards do not share ouzo.",
+      "options": [
+        {
+          "id": "urnis_to_grape",
+          "text": "A single grape.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-grapes",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urnis_to_back",
+          "text": "Stingy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "past1": {
+      "text": "My old jobs. I hire people to fetch things. They usually fail. Thieves, pirates, students, mercenaries. Which story?",
+      "options": [
+        {
+          "id": "urnis_pa_thieves",
+          "text": "The thieves.",
+          "next": "thieves"
+        },
+        {
+          "id": "urnis_pa_okag",
+          "text": "Your students.",
+          "next": "okag"
+        },
+        {
+          "id": "urnis_pa_more",
+          "text": "Mercenaries?",
+          "next": "past2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "past2": {
+      "text": "Mercenaries, pirates, gnome assassins, a lot of sand people. Pick.",
+      "options": [
+        {
+          "id": "urnis_pa_den",
+          "text": "The Den of Devils.",
+          "next": "den"
+        },
+        {
+          "id": "urnis_pa_bocoe",
+          "text": "The pirates.",
+          "next": "bocoe"
+        },
+        {
+          "id": "urnis_pa_beenu",
+          "text": "Gnome assassins?",
+          "next": "beenu"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "thieves": {
+      "text": "Yumi's band. A kobold, a bard and a gnome. They hired a dwarf and called him Dwarf Number Three. I asked why. They said: do not ask about the first two.",
+      "options": [
+        {
+          "id": "urnis_thi_how",
+          "text": "Did they get the key?",
+          "next": "thieves2"
+        },
+        {
+          "id": "urnis_thi_back",
+          "text": "Good advice.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "thieves2": {
+      "text": "No. I told them not to go in the cave. They heard: go in the cave. Kobolds, monkey fish, a fight with elves. I never got my key.",
+      "options": [
+        {
+          "id": "urnis_thi2_back",
+          "text": "Classic.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "okag": {
+      "text": "Professor Nisovin, Okagnoma Guild Hall. Final exam: I teleported the class to fight Dalfgan. Then opened a portal home. Those who ran, failed.",
+      "options": [
+        {
+          "id": "urnis_ok_stay",
+          "text": "And those who stayed?",
+          "next": "okag2"
+        },
+        {
+          "id": "urnis_ok_back",
+          "text": "Harsh.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "okag2": {
+      "text": "Lola stayed and nearly beat him alone. A plus. Those who fell got A plus too. Moral: do not be a coward. Also, it might have been a Believer me.",
+      "options": [
+        {
+          "id": "urnis_ok2_lola",
+          "text": "Lola?",
+          "next": "lola"
+        },
+        {
+          "id": "urnis_ok2_back",
+          "text": "Might have been?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "lola": {
+      "text": "Lola van Drych. Brilliant. Rude. Fan of mine. She told everyone they were wrong. They were. I liked her very much.",
+      "options": [
+        {
+          "id": "urnis_lola_back",
+          "text": "She sounds fun.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "den": {
+      "text": "I hired the Guild of Explorers to steal dragon eggs. There was a river of molten dragon gold. I said do not touch it. Someone peed in it.",
+      "options": [
+        {
+          "id": "urnis_den_tambok",
+          "text": "And then?",
+          "next": "den2"
+        },
+        {
+          "id": "urnis_den_back",
+          "text": "Gross.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "den2": {
+      "text": "Then Tambok, the elven frog, froze time. I said kill it. Nobody asked why. They nearly did. You get a Tambok Ticket for that. Shame.",
+      "options": [
+        {
+          "id": "urnis_den2_eggs",
+          "text": "The eggs?",
+          "next": "q_eggs"
+        },
+        {
+          "id": "urnis_den2_back",
+          "text": "Shame.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "bocoe": {
+      "text": "Captain Merci. First a jewel from the Dingo Isles. I was going to double cross him with a bigger boat. The show ran late. Then I sent him for a key.",
+      "options": [
+        {
+          "id": "urnis_boc_rick",
+          "text": "And Rick?",
+          "next": "q_raft"
+        },
+        {
+          "id": "urnis_boc_back",
+          "text": "Bigger boat.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "beenu": {
+      "text": "At a dwarven king's assassination, a gnome named Gherkin jumped me. He cast Eggtomb on himself. Died in an egg. I punched it. Goo and a gun.",
+      "options": [
+        {
+          "id": "urnis_bee_gun",
+          "text": "The gun?",
+          "next": "q_betty"
+        },
+        {
+          "id": "urnis_bee_back",
+          "text": "Egg death.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "sandbolds": {
+      "text": "Someone donated, so a legendary had to appear. I appeared. Then I sold the Sandbolds items that only made things worse. Leopold got them. Business.",
+      "options": [
+        {
+          "id": "urnis_sb_back",
+          "text": "That's a scam.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "beaver": {
+      "text": "Not a beaver? Then what is the dwarf with the butt beard I keep seeing by the river? Do not answer. I prefer my version.",
+      "options": [
+        {
+          "id": "urnis_bv_back",
+          "text": "Fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 14470,
+        "y": 40
+      }
+    },
+    "mirror": {
+      "text": "Wait. Which one of me are you talking to? The left one is my Mirror Image. Poke him. If he pops, he was fake. If I pop... we do not discuss that.",
+      "options": [
+        {
+          "id": "urnis_mir_poke",
+          "text": "Poke the left one.",
+          "next": "mirror2"
+        },
+        {
+          "id": "urnis_mir_no",
+          "text": "I'll pass.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urnis_mirror_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "mirror2": {
+      "text": "Pop. Ha! Fake. He will be back next round. They always come back. Here, he dropped this.",
+      "options": [
+        {
+          "id": "urnis_mir2_gift",
+          "text": "Thanks, both of you.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "census": {
+      "text": "The census. Fine. Every Believer Nisovin, every Mirror Image, every biography. And those three: Johnny, Lann, Veseran. Same player energy.",
+      "options": [
+        {
+          "id": "urnis_cen_more",
+          "text": "Player energy?",
+          "next": "census2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "census2": {
+      "text": "Somewhere above the pink sky, someone rolls dice for all of us. He rolls ones. Always ones. N-one-sov-one. Tell Galen. He will not believe you.",
+      "options": [
+        {
+          "id": "urnis_cen2_gift",
+          "text": "Your secret is safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urnis_census_known"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urnis_cen2_back",
+          "text": "That's terrifying.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "skelkey": {
+      "text": "Is that a key? Is it orange? ...No. Skeleton. Disappointing. Old habits, {name}. Put it away before Gwyneth sees and clutches her neck again.",
+      "options": [
+        {
+          "id": "urnis_sk_ok",
+          "text": "Sorry.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-orangesoda",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_sk_back",
+          "text": "Want it?",
+          "next": "skelkey2"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urnis_skel_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "skelkey2": {
+      "text": "Want it? I am a reformed key thief. Loyal to the GPO. I want it only a little. Keep it. Have an orange soda. To remind you what tang tastes like.",
+      "options": [
+        {
+          "id": "urnis_sk2_ok",
+          "text": "Tang.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-orangesoda",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "wormhole_rare": {
+      "text": "WORMHOLE! ...Oh. It is you. The wave is fine. The seagulls are not. Do not tell Xavius, he is the lifeguard. Here, keep quiet.",
+      "options": [
+        {
+          "id": "urnis_wr_gift",
+          "text": "My lips are sealed.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urnis_wr_tell",
+          "text": "XAVIUS!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urnis_wormhole_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    },
+    "galen_census": {
+      "text": "You. You helped Galen count me. He came by with a list and a magnifying glass. He said the number out loud. I fainted. Both of me.",
+      "options": [
+        {
+          "id": "urnis_gc_num",
+          "text": "What was the number?",
+          "next": "galen_census2"
+        },
+        {
+          "id": "urnis_gc_sorry",
+          "text": "Sorry, Nisovin.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urnis_galen_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "galen_census2": {
+      "text": "Classified by order of the Grand Paladin. Let us say: more than five. And more than five is a waste. Here, take this and stop counting.",
+      "options": [
+        {
+          "id": "urnis_gc2_gift",
+          "text": "My lips are sealed.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "galen_keys": {
+      "text": "Someone dangled Treasure Keys off the pier yesterday. I jumped in. Twice. Galen was there with a net. I regret nothing. Was that you?",
+      "options": [
+        {
+          "id": "urnis_gk_yes",
+          "text": "Maybe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-seaweed",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urnis_gk_no",
+          "text": "Never.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urnis_keys_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urnis_beep_tdone": {
+      "text": "Magnificent. I will put them in a box and stare at it meaningfully. Here, for your trouble.",
+      "options": [
+        {
+          "id": "urnis_q_beep_tdone_paid",
+          "text": "Glory to the box.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-screw",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-bolt",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-screw",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-bolt",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_beep_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urnis_beep_tin": {
+      "text": "BEEP. BEEP. Your pockets are screaming, {name}. Screws? Bolts? Artifacts of some importance?",
+      "options": [
+        {
+          "id": "urnis_q_beep_tin_give",
+          "text": "Five of each.",
+          "next": "urnis_beep_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-screw",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-bolt",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_beep_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urnis_sunkey_tdone": {
+      "text": "Tang. Perfectly tang. Now I need only seven more and Virgo to read the incantation. Kidding. Mostly. Here.",
+      "options": [
+        {
+          "id": "urnis_q_sunkey_tdone_paid",
+          "text": "Nice key.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-treasurekey",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-orangesoda",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_sunkey_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urnis_sunkey_tin": {
+      "text": "A key! And orange soda! Pour, {name}, pour. Make it TANG.",
+      "options": [
+        {
+          "id": "urnis_q_sunkey_tin_give",
+          "text": "Here, dye away.",
+          "next": "urnis_sunkey_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-orangesoda",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_sunkey_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urnis_gem_tdone": {
+      "text": "I will return it with a note: sorry, from Nisovin. Glory to the GPO. Here, a pearl.",
+      "options": [
+        {
+          "id": "urnis_q_gem_tdone_paid",
+          "text": "Peace with fish.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-redgem",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-redgem",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_gem_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urnis_gem_tin": {
+      "text": "Is that a red gem? Hide it! The monkey fish can smell gems. They smell everything. They live in a butt.",
+      "options": [
+        {
+          "id": "urnis_q_gem_tin_give",
+          "text": "Take the gem.",
+          "next": "urnis_gem_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-redgem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_gem_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urnis_eggs_tdone": {
+      "text": "Two eggs. At least two. My heart is full. Here, thread from my Runecoat.",
+      "options": [
+        {
+          "id": "urnis_q_eggs_tdone_paid",
+          "text": "Hatch carefully.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-dragondust",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-egg",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-dragondust",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-spellThread",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_eggs_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urnis_eggs_tin": {
+      "text": "Eggs! And dragon dust! Quick, before they hatch into feral whelplings. Or omelettes.",
+      "options": [
+        {
+          "id": "urnis_q_eggs_tin_give",
+          "text": "Here they are.",
+          "next": "urnis_eggs_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-dragondust",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_eggs_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urnis_pearl_tdone": {
+      "text": "Not my pearl. But in this one I see you forgetting to stretch. Shameful. Take these anyway.",
+      "options": [
+        {
+          "id": "urnis_q_pearl_tdone_paid",
+          "text": "I'll stretch.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-raw",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pearl-raw",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_pearl_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urnis_pearl_tin": {
+      "text": "Pearls! Let me look... I see a mistake. It is you, holding them instead of giving them to me.",
+      "options": [
+        {
+          "id": "urnis_q_pearl_tin_give",
+          "text": "Fine, here.",
+          "next": "urnis_pearl_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-raw",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_pearl_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urnis_specs_tdone": {
+      "text": "I can see! Red, blue, Plaor. Close enough. Here, a scroll I can now read.",
+      "options": [
+        {
+          "id": "urnis_q_specs_tdone_paid",
+          "text": "Looking sharp.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-glassShards",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_specs_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urnis_specs_tin": {
+      "text": "Shards! Glue! Hold still, I need to see you in only the normal amount of colours.",
+      "options": [
+        {
+          "id": "urnis_q_specs_tin_give",
+          "text": "Fix your glasses.",
+          "next": "urnis_specs_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_specs_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urnis_coat_tdone": {
+      "text": "Patched and stuffed. Now I can cast any spell in the realm. Watch. Fireball. ...Beach again. Here.",
+      "options": [
+        {
+          "id": "urnis_q_coat_tdone_paid",
+          "text": "Nice try.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-arcane",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-spellThread-dirty",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-arcane",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-spellThread-dirty",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_coat_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urnis_coat_tin": {
+      "text": "Scrolls! Thread! Pocket forty one is weeping with joy. Or sand.",
+      "options": [
+        {
+          "id": "urnis_q_coat_tin_give",
+          "text": "Fill those pockets.",
+          "next": "urnis_coat_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-arcane",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-spellThread-dirty",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_coat_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urnis_ticket_tdone": {
+      "text": "Five tickets. Five frogs. One of them is a duck, I panicked. Here, a strange elixir for the show.",
+      "options": [
+        {
+          "id": "urnis_q_ticket_tdone_paid",
+          "text": "See you there.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-playingcard",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_ticket_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urnis_ticket_tin": {
+      "text": "Cards! Hand them over. I have a crayon and a lot of frog energy.",
+      "options": [
+        {
+          "id": "urnis_q_ticket_tin_give",
+          "text": "Draw your frogs.",
+          "next": "urnis_ticket_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_ticket_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urnis_bios_tdone": {
+      "text": "Counted, written, sealed. Now I know exactly how many of me there are. Too many. Here, and ask me about the census.",
+      "options": [
+        {
+          "id": "urnis_q_bios_tdone_paid",
+          "text": "I will.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-craftingnote",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-craftingnote",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-chocolategoldencoin",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_bios_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urnis_bios_tin": {
+      "text": "Paper! Excellent. Every page of me must be counted. Hand it over, {name}.",
+      "options": [
+        {
+          "id": "urnis_q_bios_tin_give",
+          "text": "Here's the paper.",
+          "next": "urnis_bios_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-craftingnote",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_bios_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urnis_betty_tdone": {
+      "text": "Rat-a-tat. One second of ammo. We are ready for the war. Briefly. Here, dwarven ale. Long story.",
+      "options": [
+        {
+          "id": "urnis_q_betty_tdone_paid",
+          "text": "Point it away.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-koboldrock",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-dwarvenale",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_betty_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urnis_betty_tin": {
+      "text": "Pebbles! Kobold Rocks, even. Betty loves a crunchy breakfast.",
+      "options": [
+        {
+          "id": "urnis_q_betty_tin_give",
+          "text": "Feed her.",
+          "next": "urnis_betty_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_betty_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urnis_raft_tdone": {
+      "text": "Launched. A message in tape on the side: COME HOME RICK, BRING THE KEY. Here, a tacklebox. For waiting.",
+      "options": [
+        {
+          "id": "urnis_q_raft_tdone_paid",
+          "text": "Good luck, Rick.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-ducttape",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-tacklebox",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_raft_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urnis_raft_tin": {
+      "text": "Driftwood! Tape! Rick will float home to me at last. Or somewhere. Floating is the important part.",
+      "options": [
+        {
+          "id": "urnis_q_raft_tin_give",
+          "text": "Here, for Rick.",
+          "next": "urnis_raft_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_raft_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "urnis_show_tdone": {
+      "text": "Fourth place: nobody. Third: nobody. Second AND first: you, {name}. Here is your prize.",
+      "options": [
+        {
+          "id": "urnis_q_show_tdone_paid",
+          "text": "I am the best.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-brickshiny",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-chocolategoldencoin",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-brickshiny",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-chocolategoldencoin",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_show_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urnis_show_tin": {
+      "text": "Show and Tell! What have you got? Shiny. Golden. Keep showing. Now tell.",
+      "options": [
+        {
+          "id": "urnis_q_show_tin_give",
+          "text": "Here, I show.",
+          "next": "urnis_show_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-brickshiny",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-chocolategoldencoin",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_show_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "urnis_symp_tdone": {
+      "text": "We argued all night. I won. He also won. Nobody knows which of us is holding this honey. Take it.",
+      "options": [
+        {
+          "id": "urnis_q_symp_tdone_paid",
+          "text": "Opa!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urnis_q_symp_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urnis_symp_tin": {
+      "text": "Wine! Grapes! Fetch the togas! Fetch... myself.",
+      "options": [
+        {
+          "id": "urnis_q_symp_tin_give",
+          "text": "Here's the wine.",
+          "next": "urnis_symp_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urnis_q_symp_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    }
+  },
+  "quests": {
+    "urnis_q_beep": {
+      "title": "Beep Beep Treasures",
+      "summary": "Nisovin's detector keeps finding screws and bolts. He wants a full set, for reasons unknown, even to him."
+    },
+    "urnis_q_sunkey": {
+      "title": "A Tang-Coloured Key",
+      "summary": "Nisovin is still after orange Sun Keys. Bring a Treasure Key and three orange sodas so he can 'tang' it."
+    },
+    "urnis_q_gem": {
+      "title": "Monkey Fish Grudge",
+      "summary": "The Monkey Fish King still hates Nisovin. A red gem might settle it. Or start it all again."
+    },
+    "urnis_q_eggs": {
+      "title": "At Least Two Eggs",
+      "summary": "Nisovin misses the dragon eggs he raided from the Den of Devils. Two eggs and some dragon dust will do."
+    },
+    "urnis_q_pearl": {
+      "title": "Pearl of Hindsight",
+      "summary": "Nisovin lost his Pearl of Hindsight in the sand. Three raw pearls might include it. In hindsight."
+    },
+    "urnis_q_specs": {
+      "title": "Gnomish Spectacles",
+      "summary": "Nisovin's spectacles cracked. He needs glass shards and glue to fix them before he sees Green again."
+    },
+    "urnis_q_coat": {
+      "title": "The Right Pocket",
+      "summary": "Nisovin's Runecoat holds every spell, if he finds the right pocket. Help him restock it."
+    },
+    "urnis_q_ticket": {
+      "title": "Tambok's Friend Show",
+      "summary": "Tambok tickets look like crummy cards a child made. Nisovin wants five playing cards to fake some."
+    },
+    "urnis_q_bios": {
+      "title": "Nisovin Biographies",
+      "summary": "Nisovin wants paper to rewrite the biographies that once made a whole village of Nisovin Believers."
+    },
+    "urnis_q_betty": {
+      "title": "Ammo for Big Betty",
+      "summary": "Big Betty shoots ten small pebbles a second. Nisovin needs ten Kobold Rocks to keep her fed for the war."
+    },
+    "urnis_q_raft": {
+      "title": "Rescue Rick Snot",
+      "summary": "Nisovin's apprentice Rick Snot is still on the Bocoe. Bring driftwood and duct tape for a rescue raft."
+    },
+    "urnis_q_show": {
+      "title": "Beach Show and Tell",
+      "summary": "Nisovin is judging Show and Tell. Bring a Shiny Brick and a Golden Coin. He gives out first AND second place."
+    },
+    "urnis_q_symp": {
+      "title": "Symposium of Me",
+      "summary": "Nisovin wants a Greek symposium to debate his own Mirror Image. Bring wine and grapes."
+    }
+  }
+}

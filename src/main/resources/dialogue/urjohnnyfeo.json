@@ -1,0 +1,4094 @@
+{
+  "npc": "UrJohnnyFeo",
+  "label": "Talk",
+  "hint": "Chat with Big Johnny (he's cuffed)",
+  "voice": {
+    "sound": "minecraft:block.note_block.bass",
+    "pitch": 0.85,
+    "variance": 0.12,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urjoh_met"
+        }
+      ]
+    },
+    {
+      "node": "sec_exp",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-EXP",
+          "amount": 1
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_exp_given"
+        }
+      ]
+    },
+    {
+      "node": "urjoh_bail_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_bail_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_bail_done"
+        },
+        {
+          "type": "has",
+          "item": "money-silver",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urjoh_chef_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_chef_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_chef_done"
+        },
+        {
+          "type": "has",
+          "item": "item-egg",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-butter",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-koboldrock",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urjoh_hobmom_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_hobmom_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_hobmom_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-pearl-fine",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urjoh_tubs_job_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_tubs_job_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_tubs_job_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bread",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-skeletonkey",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urjoh_ear_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_ear_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_ear_done"
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-mintleaf",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urjoh_jam_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_jam_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_jam_done"
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urjoh_sober_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_sober_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_sober_done"
+        },
+        {
+          "type": "has",
+          "item": "item-cola",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urjoh_grapes_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_grapes_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_grapes_done"
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urjoh_dave_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_dave_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_dave_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urjoh_galen_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_galen_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_galen_done"
+        },
+        {
+          "type": "has",
+          "item": "item-applepie",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urjoh_duel_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_duel_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_duel_done"
+        },
+        {
+          "type": "has",
+          "item": "item-tincan",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urjoh_rocks_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_rocks_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_rocks_done"
+        },
+        {
+          "type": "has",
+          "item": "item-stone",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-cherryrock",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urjoh_dry_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjoh_q_dry_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjoh_q_dry_done"
+        },
+        {
+          "type": "has",
+          "item": "item-straw",
+          "amount": 6
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "sec_orb",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 5
+        },
+        {
+          "type": "flag",
+          "flag": "urjoh_q_chef_done"
+        }
+      ]
+    },
+    {
+      "node": "sec_ones",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 8
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_cuffs",
+        "op_chef",
+        "op_hobmom",
+        "op_tubs",
+        "op_ear",
+        "op_jam",
+        "op_sober",
+        "op_moon",
+        "op_dave",
+        "op_galen",
+        "op_duel",
+        "op_rocks",
+        "op_dry",
+        "op_noon"
+      ]
+    }
+  ],
+  "quests": {
+    "urjoh_q_bail": {
+      "title": "Bail For Big Johnny",
+      "summary": "Johnny's bail is ten silver coins. The Paladins say he's mostly harmless now. Mostly."
+    },
+    "urjoh_q_chef": {
+      "title": "Rock Souffle",
+      "summary": "Johnny's first gourmet dish needs five eggs, two butter and three kobold rocks. Crunchy inside."
+    },
+    "urjoh_q_hobmom": {
+      "title": "Hobmom's Birthday",
+      "summary": "Johnny wants three sea shells and a fine pearl to mail to his Hobgoblin mom's cave."
+    },
+    "urjoh_q_tubs_job": {
+      "title": "Bread For Tubs",
+      "summary": "A care package for Johnny's jailed brother Tubs: three loaves of bread and one skeleton key."
+    },
+    "urjoh_q_ear": {
+      "title": "Beach Grooming",
+      "summary": "Johnny wants two soaps and three mint leaves to impress the ladies. The upside-down ear stays."
+    },
+    "urjoh_q_jam": {
+      "title": "No More Head Checks",
+      "summary": "Johnny needs three oil so his revolvers stop jamming. He checks jams by aiming at his head."
+    },
+    "urjoh_q_sober": {
+      "title": "Sober Summer",
+      "summary": "Johnny wants five colas to hold at parties so nobody hands him E.X.X.X.P. Ale ever again."
+    },
+    "urjoh_q_grapes": {
+      "title": "Not Guns, Grapes",
+      "summary": "Johnny wants ten grapes to stuff into his Moonwell Pass gun crates. Very legal. Probably."
+    },
+    "urjoh_q_dave": {
+      "title": "Sorry About Your Head",
+      "summary": "Johnny wants two bottles of wine to say sorry to Dave, who lost his head on the train."
+    },
+    "urjoh_q_galen": {
+      "title": "Pie For Galen",
+      "summary": "Johnny wants two apple pies for Galen, who arrested him. He'll say he baked them."
+    },
+    "urjoh_q_duel": {
+      "title": "High Noon Practice",
+      "summary": "Johnny wants ten tin cans to warm up for a friendly duel with Lann McRoberts."
+    },
+    "urjoh_q_rocks": {
+      "title": "Boring Rocks",
+      "summary": "Johnny wants ten raw stones and two cherryrocks. Worthless rocks taste best to a kobold."
+    },
+    "urjoh_q_dry": {
+      "title": "A Dry Hut",
+      "summary": "Kobolds hate water. Johnny wants six straw and four driftwood for a little dry hut."
+    }
+  },
+  "nodes": {
+    "first_meeting": {
+      "text": "Hey. Don't mind the cuffs. They're a beach accessory. Very in this season. I'm Johnny. Johnny Feo. Big Johnny, to the ladies. They don't call me that yet.",
+      "options": [
+        {
+          "id": "urjoh_fm_name",
+          "text": "I'm {name}.",
+          "next": "fm_name"
+        },
+        {
+          "id": "urjoh_fm_cuffs",
+          "text": "Why the handcuffs?",
+          "next": "fm_cuffs"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urjoh_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_name": {
+      "text": "{name}. Nice name. Short. Mine means ugly. Hobmom picked it. She said it was a compliment where she's from. She's from a cave.",
+      "options": [
+        {
+          "id": "urjoh_fm_gift",
+          "text": "Nice to meet you.",
+          "next": "fm_gift"
+        },
+        {
+          "id": "urjoh_fm_ear",
+          "text": "Your ear is upside down.",
+          "next": "fm_ear"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_ear": {
+      "text": "It grew that way. Ladies say it's distinguished. Well, one lady. She said 'distinguish that.' Then she left. Close enough.",
+      "options": [
+        {
+          "id": "urjoh_fm_ear_ok",
+          "text": "Very handsome.",
+          "next": "fm_gift",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjoh_fm_ear_lol",
+          "text": "Okay, buddy.",
+          "next": "fm_gift"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "fm_cuffs": {
+      "text": "The Paladins got me. Gun smuggling to Moonwell Pass. Which is crazy, because I was smuggling them FOR the Paladins. Glory to the Grand Paladin. Paperwork's a week away.",
+      "options": [
+        {
+          "id": "urjoh_fm_cuffs_ok",
+          "text": "Smuggling FOR them?",
+          "next": "fm_gift"
+        },
+        {
+          "id": "urjoh_fm_cuffs_bye",
+          "text": "Good luck with that.",
+          "next": "fm_gift"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_gift": {
+      "text": "Here. A rock. Kobolds give rocks. It's worth nothing, which makes it delicious. Don't eat it in front of me. I'll get jealous.",
+      "options": [
+        {
+          "id": "urjoh_fm_rock",
+          "text": "Thanks, Johnny.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-koboldrock",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjoh_fm_norock",
+          "text": "I'm good.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "Hey, {name}. Still cuffed. Still handsome. What's up?",
+      "options": [
+        {
+          "id": "urjoh_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjoh_gr_jobs",
+          "text": "Need a hand?",
+          "next": "jobs"
+        },
+        {
+          "id": "urjoh_gr_cuffs",
+          "text": "How are the cuffs?",
+          "next": "cuffs"
+        }
+      ],
+      "alt": [
+        "{name}. Hey. Don't stand in my sun. My fur's still drying from Tuesday. What do you need?",
+        "Oh. {name}. I thought you were Galen. You're shorter. And you're not arresting me. Probably. What's up?",
+        "Hey. Glory to the Grand Paladin. Sorry. It just comes out now. Like a hiccup. What can Big Johnny do for you?",
+        "{name}. I was just practicing my smile for the ladies. Did it work? Don't answer. What's up?",
+        "Hey, {name}. It's not High Noon. I checked. Twice. With my eyes, not my guns. What do you need?",
+        "{name}! Good. Somebody to talk to. The sea doesn't talk back. It just splashes. Rude. What's up?"
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "topics": {
+      "text": "Talk? Sure. I'm a quiet guy. But I got time. Lots of time. Sentencing's a week away.",
+      "options": [
+        {
+          "id": "urjoh_tp_me",
+          "text": "Tell me about you.",
+          "next": "about"
+        },
+        {
+          "id": "urjoh_tp_bros",
+          "text": "The Murder Bros?",
+          "next": "bros"
+        },
+        {
+          "id": "urjoh_tp_more",
+          "text": "Something else.",
+          "next": "topics2"
+        }
+      ],
+      "alt": [
+        "Talking's like shooting. You point your mouth and hope. What do you wanna know?",
+        "Ask away. I'll answer. Unless it's about Moonwell Pass. Then I'll answer, but quieter."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "topics2": {
+      "text": "Okay. What else? I know the beach. I know the Paladins. I know a lot about rocks.",
+      "options": [
+        {
+          "id": "urjoh_tp_beach",
+          "text": "Who's on the beach?",
+          "next": "gossip"
+        },
+        {
+          "id": "urjoh_tp_gpo",
+          "text": "The Grand Paladin?",
+          "next": "gpo"
+        },
+        {
+          "id": "urjoh_tp_more2",
+          "text": "Something else.",
+          "next": "topics3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "topics3": {
+      "text": "More? You're a good listener, {name}. Hobmom would like you. She'd hit you with a spoon. That means she likes you.",
+      "options": [
+        {
+          "id": "urjoh_tp_thal",
+          "text": "Thalassa?",
+          "next": "thalassa"
+        },
+        {
+          "id": "urjoh_tp_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urjoh_tp_chef",
+          "text": "You cook?",
+          "next": "chef_talk"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "about": {
+      "text": "Kobold. Raised by Hobgoblins. Got Giant's Blood, so I'm big. Got a weird ear, so I'm ugly. Got two revolvers, so nobody says it.",
+      "options": [
+        {
+          "id": "urjoh_ab_parents",
+          "text": "Your real parents?",
+          "next": "about_parents"
+        },
+        {
+          "id": "urjoh_ab_guns",
+          "text": "Where are the guns?",
+          "next": "about_guns"
+        },
+        {
+          "id": "urjoh_ab_back",
+          "text": "Big and ugly, got it.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "about_parents": {
+      "text": "Left me in a cave. Too deformed. Hobmom found me. She was looking for rocks. She took me home instead. I think she was disappointed. She never said.",
+      "options": [
+        {
+          "id": "urjoh_abp_sad",
+          "text": "That's sad, Johnny.",
+          "next": "about_hobmom"
+        },
+        {
+          "id": "urjoh_abp_back",
+          "text": "Moving on.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "about_hobmom": {
+      "text": "Nah. Hobmom's great. She raised me and Tubs. Tubs is a Porc. Nobody wanted us. So we joined a gang. That's what you do when nobody wants you.",
+      "options": [
+        {
+          "id": "urjoh_abh_tubs",
+          "text": "Who's Tubs?",
+          "next": "tubs"
+        },
+        {
+          "id": "urjoh_abh_back",
+          "text": "Rough childhood.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "about_guns": {
+      "text": "The Paladins took them. Both Magical Revolvers. And Tinderflame, my legendary one. Crits make fireballs. They said a beach is no place for fireballs. Fair.",
+      "options": [
+        {
+          "id": "urjoh_abg_jam",
+          "text": "Do they jam?",
+          "next": "jam_talk"
+        },
+        {
+          "id": "urjoh_abg_shadow",
+          "text": "Anything else?",
+          "next": "about_shadow"
+        },
+        {
+          "id": "urjoh_abg_back",
+          "text": "Probably for the best.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "about_shadow": {
+      "text": "Shadowshade, too. Dark blade. Very cool. And my Duplication Orb. That one they never found. Because there's two of it. Somewhere. I think.",
+      "options": [
+        {
+          "id": "urjoh_abs_orb",
+          "text": "Two of it?",
+          "next": "orb_talk"
+        },
+        {
+          "id": "urjoh_abs_back",
+          "text": "Sure, Johnny.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "orb_talk": {
+      "text": "It duplicates stuff. I used it once. Now there's two of something. I don't know what. Every morning I count my ears. Still two. Phew.",
+      "options": [
+        {
+          "id": "urjoh_orb_back",
+          "text": "Keep counting.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "jam_talk": {
+      "text": "Sometimes. To check, I put the barrel to my head and pull. If it goes click, it's jammed. If it goes bang... well, it was fine. Galen says that's 'not a system.'",
+      "options": [
+        {
+          "id": "urjoh_jam_bad",
+          "text": "That's insane.",
+          "next": "jam"
+        },
+        {
+          "id": "urjoh_jam_back",
+          "text": "Galen's right.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "bros": {
+      "text": "The Murder Bros. Best gang in the Silverflats. Empusa, Chimera, Borracho, Conner, Bubs, Tubs. And me. Kobolds who ate dragon scales by accident. Then on purpose.",
+      "options": [
+        {
+          "id": "urjoh_br_heist",
+          "text": "The train heist?",
+          "next": "bros_train"
+        },
+        {
+          "id": "urjoh_br_ale",
+          "text": "I heard about ale.",
+          "next": "bros_ale"
+        },
+        {
+          "id": "urjoh_br_end",
+          "text": "How'd it end?",
+          "next": "bros_end"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "bros_train": {
+      "text": "We were on E.X.X.X.P. Ale. We thought the carriage was a tentacle monster. We shot it. Then the train was alive. We shot that too. It derailed. Empusa was so mad.",
+      "options": [
+        {
+          "id": "urjoh_brt_dave",
+          "text": "Anyone on board?",
+          "next": "bros_dave"
+        },
+        {
+          "id": "urjoh_brt_back",
+          "text": "Classic Bros.",
+          "next": "bros"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "bros_dave": {
+      "text": "Some Sunsword elves. And a guy named Dave. Chimera took his head. Dave's here on the beach now. With his head on. Monica fixed it. We don't talk about it. He waves sometimes.",
+      "options": [
+        {
+          "id": "urjoh_brd_sorry",
+          "text": "You should apologize.",
+          "next": "dave"
+        },
+        {
+          "id": "urjoh_brd_back",
+          "text": "Awkward.",
+          "next": "bros"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "bros_ale": {
+      "text": "E.X.X.X.P. Ale. One shot, you're drunk for a day. Your clothes come off. Everything else... stands up. The barkeep yelled at me. For three hours. I don't drink now.",
+      "options": [
+        {
+          "id": "urjoh_bra_sober",
+          "text": "Good for you.",
+          "next": "sober"
+        },
+        {
+          "id": "urjoh_bra_back",
+          "text": "Oh no.",
+          "next": "bros"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "bros_end": {
+      "text": "Galen and some cowboys found our mine. A guy named Sly hit me with a paint bomb. I said 'It's High Noon.' Shot a hundred arcane shots. They all came back at me.",
+      "options": [
+        {
+          "id": "urjoh_bre_ow",
+          "text": "Ouch.",
+          "next": "bros_end2"
+        },
+        {
+          "id": "urjoh_bre_back",
+          "text": "Classic Johnny.",
+          "next": "bros"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "bros_end2": {
+      "text": "Yeah. Strongest player character in all the Realms, they said. Knocked out by himself. Still the strongest. Nobody else could hit me that hard.",
+      "options": [
+        {
+          "id": "urjoh_bre2_back",
+          "text": "Technically true.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "tubs": {
+      "text": "My brother. Porc. Big apron, little brain, huge heart. We're gonna open a restaurant. I'm the chef. He's the sous chef. He thinks sous means soup. I let him.",
+      "options": [
+        {
+          "id": "urjoh_tb_where",
+          "text": "Where is he?",
+          "next": "tubs_where"
+        },
+        {
+          "id": "urjoh_tb_back",
+          "text": "Cute.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "tubs_where": {
+      "text": "Still in a cell somewhere. Him and Bubs. Monica saved me first. Said Tubs was 'a week away.' It's been a few weeks. Weeks are long here.",
+      "options": [
+        {
+          "id": "urjoh_tbw_help",
+          "text": "Can I help him?",
+          "next": "tubs_job"
+        },
+        {
+          "id": "urjoh_tbw_back",
+          "text": "He'll turn up.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "gossip": {
+      "text": "Everybody's here. It's weird. Half of them arrested me once. The other half I shot at. Now we share sunscreen.",
+      "options": [
+        {
+          "id": "urjoh_gs_galen",
+          "text": "Galen Sunsword?",
+          "next": "gs_galen"
+        },
+        {
+          "id": "urjoh_gs_lann",
+          "text": "Lann McRoberts?",
+          "next": "gs_lann"
+        },
+        {
+          "id": "urjoh_gs_more",
+          "text": "Who else?",
+          "next": "gossip2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "gs_galen": {
+      "text": "Galen arrested me in Buckeroos. Chained up Chimera with his own hands. Now he wants me to help find Nisovins. I don't know what a Nisovin is. I'm afraid to ask.",
+      "options": [
+        {
+          "id": "urjoh_gsg_pie",
+          "text": "Make peace with him?",
+          "next": "galen"
+        },
+        {
+          "id": "urjoh_gsg_back",
+          "text": "Nisovins, huh.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "gs_lann": {
+      "text": "Lann swings swords like I shoot guns. Sharpswordsman. Sharpshooter. We're the same guy, kind of. It's spooky. He keeps warning about a Maelstrom. And Empusa. I know Empusa. She yells.",
+      "options": [
+        {
+          "id": "urjoh_gsl_duel",
+          "text": "You two should duel.",
+          "next": "duel"
+        },
+        {
+          "id": "urjoh_gsl_back",
+          "text": "Spooky.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "gossip2": {
+      "text": "Let's see. There's a guy with a metal detector. Nisovin. Every time he talks I feel like I should say the same thing. Like he's... my voice. Creepy guy. Nice guy.",
+      "options": [
+        {
+          "id": "urjoh_gs2_cuffkey",
+          "text": "Metal detector?",
+          "next": "gs_key"
+        },
+        {
+          "id": "urjoh_gs2_kal",
+          "text": "The frisbee guys?",
+          "next": "gs_kal"
+        },
+        {
+          "id": "urjoh_gs2_more",
+          "text": "Anyone else?",
+          "next": "gossip3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "gs_key": {
+      "text": "Galen gave me the key to these cuffs. For good behavior. Then I dropped it in the sand. Nisovin's looking. He found eleven bottle caps and a sword. Not the key.",
+      "options": [
+        {
+          "id": "urjoh_gsk_back",
+          "text": "Keep the faith.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "gs_kal": {
+      "text": "Kallark and his kid Trusty. Gandolins. Their family runs the Silverflats. I robbed their town a little. Shot their train a little. They still throw me the frisbee. Good people.",
+      "options": [
+        {
+          "id": "urjoh_gsk2_back",
+          "text": "Very forgiving.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "gossip3": {
+      "text": "Trandon sells Pot Puppies. Coober knows every fact. Gwyneth complains she gets called to work. I'd kill for a job. Not literally. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urjoh_gs3_gwyn",
+          "text": "Gwyneth, huh?",
+          "next": "gs_gwyn"
+        },
+        {
+          "id": "urjoh_gs3_back",
+          "text": "Busy beach.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "gs_gwyn": {
+      "text": "She's very pretty. Very elf. Very not into me. Dave's asking who should court her next. I put my name in. He laughed. He wrote it down though. Maybe.",
+      "options": [
+        {
+          "id": "urjoh_gsw_ear",
+          "text": "Fix the ear first.",
+          "next": "ear"
+        },
+        {
+          "id": "urjoh_gsw_back",
+          "text": "Good luck.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "gpo": {
+      "text": "The Grand Paladin. Monica. She saved us all when everything went... crunch. Now I love the Order. A lot. Very much. Glory to the Grand Paladin. See? It just happens.",
+      "options": [
+        {
+          "id": "urjoh_gpo_mind",
+          "text": "Is that mind control?",
+          "next": "gpo_mind"
+        },
+        {
+          "id": "urjoh_gpo_arrest",
+          "text": "But they arrested you.",
+          "next": "gpo_arrest"
+        },
+        {
+          "id": "urjoh_gpo_back",
+          "text": "Glory to her.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "gpo_mind": {
+      "text": "Mind control? No. I just think about her and my ear goes straight up. The weird ear. It never goes up. That's not control. That's... respect. Glory to the... yeah.",
+      "options": [
+        {
+          "id": "urjoh_gpm_back",
+          "text": "Sure, Johnny.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "gpo_arrest": {
+      "text": "I was running guns up to Moonwell Pass. For the Paladins! For the war! But I didn't fill out a form. Paladins love forms. Now I'm the evidence and the criminal.",
+      "options": [
+        {
+          "id": "urjoh_gpa_moon",
+          "text": "What's at Moonwell Pass?",
+          "next": "moonwell"
+        },
+        {
+          "id": "urjoh_gpa_back",
+          "text": "Forms matter.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "moonwell": {
+      "text": "A Paladin camp, up in the cliffs. They need guns for the war. I had guns. Crates of them. The patrol opened one. I said 'olives.' They were not olives.",
+      "options": [
+        {
+          "id": "urjoh_mw_fix",
+          "text": "Can we fix that?",
+          "next": "grapes"
+        },
+        {
+          "id": "urjoh_mw_back",
+          "text": "Not olives.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "thalassa": {
+      "text": "Pink sky. Big sea. Columns everywhere, holding up nothing. And water. So much water. Kobolds hate water. I'm made of rock and mud. I'm basically dissolving.",
+      "options": [
+        {
+          "id": "urjoh_th_dry",
+          "text": "How do you stay dry?",
+          "next": "dry"
+        },
+        {
+          "id": "urjoh_th_food",
+          "text": "How's the food?",
+          "next": "thal_food"
+        },
+        {
+          "id": "urjoh_th_back",
+          "text": "Paradise, though.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "thal_food": {
+      "text": "Olives. Feta. Fish. Ouzo, which I don't drink. And the rocks here are all salty. Sea salt rocks. Gourmet, they say. I say it tastes like a sailor's foot.",
+      "options": [
+        {
+          "id": "urjoh_thf_rocks",
+          "text": "Want better rocks?",
+          "next": "rocks"
+        },
+        {
+          "id": "urjoh_thf_back",
+          "text": "Gross.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "war": {
+      "text": "The great war. It's coming. When it does, I'm going All In for the Grand Paladin. Both guns. Tinderflame too, if they give it back. I'll even fill out the form.",
+      "options": [
+        {
+          "id": "urjoh_wr_noon",
+          "text": "High Noon?",
+          "next": "war_noon"
+        },
+        {
+          "id": "urjoh_wr_back",
+          "text": "Glory to her.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "war_noon": {
+      "text": "High Noon. I call it, and everybody gets shot. Usually them. Sometimes me. In the war I'll aim away from my face. Galen made me promise. He made me pinky swear.",
+      "options": [
+        {
+          "id": "urjoh_wrn_cards",
+          "text": "Need cards for luck?",
+          "next": "war_cards",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urjoh_wrn_back",
+          "text": "Aim carefully.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "war_cards": {
+      "text": "Keep those. All In means all the cards. Borracho said that once. Then he lost everything. But he looked cool. Looking cool is half the war.",
+      "options": [
+        {
+          "id": "urjoh_wrc_back",
+          "text": "Got it.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
+      }
+    },
+    "chef_talk": {
+      "text": "I don't like murdering. Never did. I wanna be a gourmet chef. Fancy plates. Little sauces. A drizzle. I've never drizzled. I dream about drizzling.",
+      "options": [
+        {
+          "id": "urjoh_cf_job",
+          "text": "What would you cook?",
+          "next": "chef"
+        },
+        {
+          "id": "urjoh_cf_secret",
+          "text": "Any family recipes?",
+          "next": "sec_recipe",
+          "if": [
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "id": "urjoh_cf_back",
+          "text": "Drizzle away.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "cuffs": {
+      "text": "They're fine. I can still eat. I can still wave. I can't clap. Nobody claps for me anyway. Except Tubs. Tubs claps for everything.",
+      "options": [
+        {
+          "id": "urjoh_cu_truth",
+          "text": "Who packed the crates?",
+          "next": "sec_truth",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_dave_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_galen_done"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_cu_bail",
+          "text": "Can I bail you out?",
+          "next": "bail"
+        },
+        {
+          "id": "urjoh_cu_key",
+          "text": "Where's the key?",
+          "next": "gs_key"
+        }
+      ],
+      "alt": [
+        "Still on. I tried to slip out of them. Giant's Blood. Big wrists. The cuffs won. The cuffs always win."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "jobs": {
+      "text": "A hand? I got two, but they're stuck together. Yeah, I got jobs. Legal ones. Mostly.",
+      "options": [
+        {
+          "id": "urjoh_jb_bail",
+          "text": "Your bail?",
+          "next": "bail"
+        },
+        {
+          "id": "urjoh_jb_chef",
+          "text": "Cooking stuff?",
+          "next": "chef"
+        },
+        {
+          "id": "urjoh_jb_more",
+          "text": "Other jobs?",
+          "next": "jobs2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "jobs2": {
+      "text": "Let me think. My face itches when I think. Okay. Family stuff, or criminal stuff?",
+      "options": [
+        {
+          "id": "urjoh_jb_tubs",
+          "text": "Help Tubs.",
+          "next": "tubs_job"
+        },
+        {
+          "id": "urjoh_jb_hob",
+          "text": "Something for Hobmom?",
+          "next": "hobmom"
+        },
+        {
+          "id": "urjoh_jb_more2",
+          "text": "More jobs.",
+          "next": "jobs3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "jobs3": {
+      "text": "More? You're a hard worker. You'd make a good Murder Bro. That's a compliment. Please don't arrest me.",
+      "options": [
+        {
+          "id": "urjoh_jb_moon",
+          "text": "The Moonwell crates?",
+          "next": "grapes"
+        },
+        {
+          "id": "urjoh_jb_jam",
+          "text": "Your guns?",
+          "next": "jam"
+        },
+        {
+          "id": "urjoh_jb_more3",
+          "text": "Even more.",
+          "next": "jobs4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "jobs4": {
+      "text": "Okay. Personal stuff now. Grooming. Snacks. Apologies. The hard ones.",
+      "options": [
+        {
+          "id": "urjoh_jb_ear",
+          "text": "Grooming?",
+          "next": "ear"
+        },
+        {
+          "id": "urjoh_jb_rocks",
+          "text": "Snacks?",
+          "next": "rocks"
+        },
+        {
+          "id": "urjoh_jb_more4",
+          "text": "Apologies?",
+          "next": "jobs5"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "jobs5": {
+      "text": "Apologies. Yeah. I've got a list. It's long. I'll start with the guys on this beach.",
+      "options": [
+        {
+          "id": "urjoh_jb_dave",
+          "text": "Dave.",
+          "next": "dave"
+        },
+        {
+          "id": "urjoh_jb_galen",
+          "text": "Galen.",
+          "next": "galen"
+        },
+        {
+          "id": "urjoh_jb_more5",
+          "text": "Anything else?",
+          "next": "jobs6"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5040
+      }
+    },
+    "jobs6": {
+      "text": "Last ones. Staying dry. Staying sober. And a duel. A nice one. Nobody dies.",
+      "options": [
+        {
+          "id": "urjoh_jb_dry",
+          "text": "Staying dry.",
+          "next": "dry"
+        },
+        {
+          "id": "urjoh_jb_sober",
+          "text": "Staying sober.",
+          "next": "sober"
+        },
+        {
+          "id": "urjoh_jb_duel",
+          "text": "The duel.",
+          "next": "duel"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3790
+      }
+    },
+    "bail": {
+      "text": "Bail. Ten silver coins. The Paladins said it's cheap because I'm 'mostly harmless now.' Mostly. I'm a little hurt.",
+      "options": [
+        {
+          "id": "urjoh_bail_yes",
+          "text": "I'll do it.",
+          "next": "bail_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_bail_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_bail_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_bail_why",
+          "text": "Why?",
+          "next": "bail_why"
+        },
+        {
+          "id": "urjoh_bail_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "bail_why": {
+      "text": "If I'm free I can ship the guns properly. With forms. For the war. The Paladins get guns, I get freedom, you get a hug. Cuffed hug. Awkward but sincere.",
+      "options": [
+        {
+          "id": "urjoh_bail_why_yes",
+          "text": "I'll do it.",
+          "next": "bail_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_bail_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_bail_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_bail_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "bail_take": {
+      "text": "Thanks, {name}. Hobmom always said, 'Someone will pay for you one day.' She meant bounty. But this is nicer.",
+      "options": [
+        {
+          "id": "urjoh_bail_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "chef": {
+      "text": "My first gourmet dish. Rock Souffle. Five eggs, two butter, three kobold rocks. Fluffy outside, crunchy inside. Like me.",
+      "options": [
+        {
+          "id": "urjoh_chef_yes",
+          "text": "I'll do it.",
+          "next": "chef_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_chef_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_chef_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_chef_why",
+          "text": "Why?",
+          "next": "chef_why"
+        },
+        {
+          "id": "urjoh_chef_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "chef_why": {
+      "text": "Every chef needs a signature dish. Mine is a souffle that can also be used as a weapon. Tubs will taste it. Tubs tastes everything. Even the plate.",
+      "options": [
+        {
+          "id": "urjoh_chef_why_yes",
+          "text": "I'll do it.",
+          "next": "chef_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_chef_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_chef_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_chef_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "chef_take": {
+      "text": "A drizzle. I'm gonna drizzle something on it. I don't know what yet. Here, take a crafting note. It's my recipe. Mostly drawings of rocks.",
+      "options": [
+        {
+          "id": "urjoh_chef_gift",
+          "text": "Thanks, chef.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjoh_chef_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "hobmom": {
+      "text": "Hobmom's birthday. She likes shiny stuff. Three sea shells and a fine pearl. I'll mail them to her cave. The cave has an address now. Very modern.",
+      "options": [
+        {
+          "id": "urjoh_hobmom_yes",
+          "text": "I'll do it.",
+          "next": "hobmom_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_hobmom_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_hobmom_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_hobmom_why",
+          "text": "Why?",
+          "next": "hobmom_why"
+        },
+        {
+          "id": "urjoh_hobmom_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "hobmom_why": {
+      "text": "She raised a deformed kobold and a dumb Porc and never once tried to sell us. Well, once. But she came back for us. That's love.",
+      "options": [
+        {
+          "id": "urjoh_hobmom_why_yes",
+          "text": "I'll do it.",
+          "next": "hobmom_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_hobmom_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_hobmom_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_hobmom_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "hobmom_take": {
+      "text": "Don't get the shells wet. Wait, they're from the sea. Okay, they can be wet. I'm bad at beaches.",
+      "options": [
+        {
+          "id": "urjoh_hobmom_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "tubs_job": {
+      "text": "Tubs needs a care package. Three loaves of bread and one skeleton key. Just bread. With a key in it. For... dental reasons.",
+      "options": [
+        {
+          "id": "urjoh_tubs_job_yes",
+          "text": "Bread and key.",
+          "next": "tubs_job_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_tubs_job_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_tubs_job_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_tubs_job_why",
+          "text": "Why?",
+          "next": "tubs_job_why"
+        },
+        {
+          "id": "urjoh_tubs_job_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "tubs_job_why": {
+      "text": "Tubs gets sad without bread. And without freedom. This fixes both. The Grand Paladin will understand. Glory to the... look, it's bread.",
+      "options": [
+        {
+          "id": "urjoh_tubs_job_why_yes",
+          "text": "Bread and key.",
+          "next": "tubs_job_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_tubs_job_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_tubs_job_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_tubs_job_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "tubs_job_take": {
+      "text": "Thanks. Don't tell Galen. Or tell him it's bread. It is bread. Mostly.",
+      "options": [
+        {
+          "id": "urjoh_tubs_job_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "ear": {
+      "text": "Ladies on this beach. Lots of ladies. I need to look sharp. Two bars of soap and three mint leaves. Clean fur, fresh breath. The ear stays. It's my brand.",
+      "options": [
+        {
+          "id": "urjoh_ear_yes",
+          "text": "I'll do it.",
+          "next": "ear_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_ear_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_ear_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_ear_why",
+          "text": "Why?",
+          "next": "ear_why"
+        },
+        {
+          "id": "urjoh_ear_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4540
+      }
+    },
+    "ear_why": {
+      "text": "Hobmom said you get one chance at a first impression. I got about forty chances. I used them all. Now I need a second first impression.",
+      "options": [
+        {
+          "id": "urjoh_ear_why_yes",
+          "text": "I'll do it.",
+          "next": "ear_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_ear_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_ear_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_ear_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3040
+      }
+    },
+    "ear_take": {
+      "text": "You're a good wingman, {name}. Tubs was my wingman. He kept eating the flowers I was gonna give.",
+      "options": [
+        {
+          "id": "urjoh_ear_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2790
+      }
+    },
+    "jam": {
+      "text": "When I get my revolvers back, I don't wanna check for jams the old way. The head way. Bring me three oil. Clean guns don't jam.",
+      "options": [
+        {
+          "id": "urjoh_jam_yes",
+          "text": "I'll do it.",
+          "next": "jam_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_jam_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_jam_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_jam_why",
+          "text": "Why?",
+          "next": "jam_why"
+        },
+        {
+          "id": "urjoh_jam_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "jam_why": {
+      "text": "Galen said if I point a gun at my own head again, he'll take my sunscreen. A kobold without sunscreen? That's just a hot rock.",
+      "options": [
+        {
+          "id": "urjoh_jam_why_yes",
+          "text": "I'll do it.",
+          "next": "jam_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_jam_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_jam_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_jam_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4290
+      }
+    },
+    "jam_take": {
+      "text": "Thanks. Clean guns. Clean head. No holes. Hobmom would be proud. She'd also hit me with a spoon. Out of pride.",
+      "options": [
+        {
+          "id": "urjoh_jam_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "sober": {
+      "text": "No more E.X.X.X.P. Ale. Ever. But I need something to hold at parties. Five colas. If I hold a cola, nobody hands me ale. And I keep my pants on.",
+      "options": [
+        {
+          "id": "urjoh_sober_yes",
+          "text": "I'll do it.",
+          "next": "sober_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_sober_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_sober_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_sober_why",
+          "text": "Why?",
+          "next": "sober_why"
+        },
+        {
+          "id": "urjoh_sober_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "sober_why": {
+      "text": "Last time I drank, I fought a train. I lost my clothes for a whole heist. The barkeep asked how I was so... upright. For three hours. Never again.",
+      "options": [
+        {
+          "id": "urjoh_sober_why_yes",
+          "text": "I'll do it.",
+          "next": "sober_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_sober_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_sober_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_sober_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "sober_take": {
+      "text": "Sober Johnny. Classy Johnny. Clothed Johnny. The ladies won't know what hit them.",
+      "options": [
+        {
+          "id": "urjoh_sober_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "grapes": {
+      "text": "The crates I ran to Moonwell Pass. Evidence. If they're full of grapes, it's just fruit. Bring me ten grapes. I'll stuff them in. Greek stuff. Very legal.",
+      "options": [
+        {
+          "id": "urjoh_grapes_yes",
+          "text": "I'll do it.",
+          "next": "grapes_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_grapes_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_grapes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_grapes_why",
+          "text": "Why?",
+          "next": "grapes_why"
+        },
+        {
+          "id": "urjoh_grapes_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "grapes_why": {
+      "text": "The Paladins open the crate, they see grapes, they say 'Oh, olives, our mistake.' Grapes aren't olives. But they're close. It's a beach. Everyone's sleepy.",
+      "options": [
+        {
+          "id": "urjoh_grapes_why_yes",
+          "text": "I'll do it.",
+          "next": "grapes_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_grapes_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_grapes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_grapes_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "grapes_take": {
+      "text": "Smart. You're smart, {name}. I'm not smart. I'm handsome. Together we're one pretty good criminal. For the Paladins.",
+      "options": [
+        {
+          "id": "urjoh_grapes_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "dave": {
+      "text": "Dave. The guy on the train. We, uh. Chimera took his head. I watched. I wanna say sorry. With wine. Two bottles. Elves like wine. Right?",
+      "options": [
+        {
+          "id": "urjoh_dave_yes",
+          "text": "I'll do it.",
+          "next": "dave_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_dave_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_dave_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_dave_why",
+          "text": "Why?",
+          "next": "dave_why"
+        },
+        {
+          "id": "urjoh_dave_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "dave_why": {
+      "text": "He was going for his book. Boyfriend Quest. He wrote it. Elves love it. He died reaching for his own book. That's... a writer. I respect that.",
+      "options": [
+        {
+          "id": "urjoh_dave_why_yes",
+          "text": "I'll do it.",
+          "next": "dave_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_dave_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_dave_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_dave_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "dave_take": {
+      "text": "Thanks. I'll leave them by his chair. With a note. 'Sorry about your head.' Too much? I'll workshop it.",
+      "options": [
+        {
+          "id": "urjoh_dave_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "galen": {
+      "text": "Galen arrested me. Fair. Chained up my boss. Fair. Now we share a beach. I wanna make him a pie. Two apple pies. I can't use the oven. Cuffs.",
+      "options": [
+        {
+          "id": "urjoh_galen_yes",
+          "text": "I'll do it.",
+          "next": "galen_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_galen_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_galen_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_galen_why",
+          "text": "Why?",
+          "next": "galen_why"
+        },
+        {
+          "id": "urjoh_galen_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "galen_why": {
+      "text": "You buy the pies, I say I baked them. That's what real chefs do. I read that. In a magazine. The magazine was mostly pictures of rocks.",
+      "options": [
+        {
+          "id": "urjoh_galen_why_yes",
+          "text": "I'll do it.",
+          "next": "galen_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_galen_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_galen_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_galen_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "galen_take": {
+      "text": "He'll love it. Or arrest me. Either way, he gets pie. Win win. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urjoh_galen_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "duel": {
+      "text": "Me and Lann. A duel at high noon. Friendly. I need targets to warm up. Ten tin cans. I'll throw rocks at them. Paladins took my guns. Rocks are guns for kobolds.",
+      "options": [
+        {
+          "id": "urjoh_duel_yes",
+          "text": "I'll do it.",
+          "next": "duel_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_duel_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_duel_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_duel_why",
+          "text": "Why?",
+          "next": "duel_why"
+        },
+        {
+          "id": "urjoh_duel_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "duel_why": {
+      "text": "He's the sharpswordsman. I'm the sharpshooter. Somebody up there made us twins. I want to know who's better. In a nice way. Nobody dies. Nobody.",
+      "options": [
+        {
+          "id": "urjoh_duel_why_yes",
+          "text": "I'll do it.",
+          "next": "duel_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_duel_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_duel_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_duel_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "duel_take": {
+      "text": "If I hit all ten, I'm ready. If I hit myself, I'm still Johnny. Either way I win something.",
+      "options": [
+        {
+          "id": "urjoh_duel_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "rocks": {
+      "text": "Real rocks. Not salty beach rocks. Ten raw stones and two cherryrocks. Cherryrock's dessert. Worthless rocks taste best. Expensive ones taste like guilt.",
+      "options": [
+        {
+          "id": "urjoh_rocks_yes",
+          "text": "I'll do it.",
+          "next": "rocks_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_rocks_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_rocks_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_rocks_why",
+          "text": "Why?",
+          "next": "rocks_why"
+        },
+        {
+          "id": "urjoh_rocks_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4790
+      }
+    },
+    "rocks_why": {
+      "text": "Kobolds eat rocks. Worth nothing is best. Gems are okay but you feel bad. Like eating money. Dragon scales were the best. We got hooked. Long story.",
+      "options": [
+        {
+          "id": "urjoh_rocks_why_yes",
+          "text": "I'll do it.",
+          "next": "rocks_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_rocks_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_rocks_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_rocks_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3540
+      }
+    },
+    "rocks_take": {
+      "text": "You're a real friend. Most people bring me fish. Fish is fine. But a rock? A rock says 'I get you.'",
+      "options": [
+        {
+          "id": "urjoh_rocks_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 3290
+      }
+    },
+    "dry": {
+      "text": "Kobolds hate water. I'm rock and mud, {name}. I need a dry hut. Six straw and four driftwood. A little hut. Mine. No splashing.",
+      "options": [
+        {
+          "id": "urjoh_dry_yes",
+          "text": "I'll do it.",
+          "next": "dry_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_dry_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_dry_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_dry_why",
+          "text": "Why?",
+          "next": "dry_why"
+        },
+        {
+          "id": "urjoh_dry_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "dry_why": {
+      "text": "Every wave that hits me, I lose a little fur. Well, mud. Same thing. I'm half the kobold I was. Still twice the size of a normal kobold though. Giant's Blood.",
+      "options": [
+        {
+          "id": "urjoh_dry_why_yes",
+          "text": "I'll do it.",
+          "next": "dry_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjoh_q_dry_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjoh_q_dry_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_dry_why_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "dry_take": {
+      "text": "Thanks. Somewhere dry. Somewhere mine. Like a cell, but with a view.",
+      "options": [
+        {
+          "id": "urjoh_dry_take_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "op_cuffs": {
+      "text": "Hey, {name}. Try this. Hold your wrists together. Now scratch your nose. Can't, right? That's my whole life now. My nose itches all the time.",
+      "options": [
+        {
+          "id": "urjoh_opc_bail",
+          "text": "Let me bail you out.",
+          "next": "bail"
+        },
+        {
+          "id": "urjoh_opc_scratch",
+          "text": "Want me to scratch it?",
+          "next": "op_cuffs2"
+        },
+        {
+          "id": "urjoh_opc_back",
+          "text": "Rough.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "op_cuffs2": {
+      "text": "...Yeah. A little left. Up. Up. Perfect. You're a good friend. Here. A rock for your trouble. Worth nothing. Tastes great.",
+      "options": [
+        {
+          "id": "urjoh_opc2_rock",
+          "text": "Thanks, Johnny.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-koboldrock",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjoh_opc2_back",
+          "text": "Anytime.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "op_chef": {
+      "text": "I dreamed about a sauce last night. Golden. Shiny. Smells like a mine at dawn. I woke up licking a rock. Normal kobold stuff.",
+      "options": [
+        {
+          "id": "urjoh_opch_cook",
+          "text": "Let's cook.",
+          "next": "chef"
+        },
+        {
+          "id": "urjoh_opch_back",
+          "text": "Normal stuff.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "op_hobmom": {
+      "text": "Got a letter from Hobmom. It said 'Johnny, eat your rocks, stop shooting people, find a nice girl.' Two out of three. I'm working on the girl.",
+      "options": [
+        {
+          "id": "urjoh_oph_gift",
+          "text": "Send her something?",
+          "next": "hobmom"
+        },
+        {
+          "id": "urjoh_oph_back",
+          "text": "Good mom.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_tubs": {
+      "text": "I miss Tubs. He'd love this beach. He'd try to eat a jellyfish. I'd stop him. Then he'd eat a different jellyfish.",
+      "options": [
+        {
+          "id": "urjoh_opt_help",
+          "text": "Can I help him?",
+          "next": "tubs_job"
+        },
+        {
+          "id": "urjoh_opt_back",
+          "text": "Brothers.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_ear": {
+      "text": "Look at my ear. Today it's pointing at the water. That means the ladies are in the water. My ear knows things.",
+      "options": [
+        {
+          "id": "urjoh_ope_fix",
+          "text": "Want to look sharp?",
+          "next": "ear"
+        },
+        {
+          "id": "urjoh_ope_back",
+          "text": "Wise ear.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_jam": {
+      "text": "I keep reaching for my holster. It's empty. My hand doesn't know. It keeps checking. Like a dog looking for a stick it ate.",
+      "options": [
+        {
+          "id": "urjoh_opj_oil",
+          "text": "About those guns...",
+          "next": "jam"
+        },
+        {
+          "id": "urjoh_opj_back",
+          "text": "Poor hand.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_sober": {
+      "text": "Somebody brought ouzo to the beach. I left. It's not E.X.X.X.P. Ale, but it smells like poor choices. I've made all of those.",
+      "options": [
+        {
+          "id": "urjoh_ops_cola",
+          "text": "Want a cola instead?",
+          "next": "sober"
+        },
+        {
+          "id": "urjoh_ops_back",
+          "text": "Smart move.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_moon": {
+      "text": "If anyone asks, those crates were olives. Greek olives. From Greece. Which is here. Probably. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urjoh_opm_grapes",
+          "text": "We can fix the crates.",
+          "next": "grapes"
+        },
+        {
+          "id": "urjoh_opm_back",
+          "text": "Olives. Sure.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_dave": {
+      "text": "Dave waved at me again. With his whole arm. His head stayed on. I waved back. Then I hid behind a column.",
+      "options": [
+        {
+          "id": "urjoh_opd_sorry",
+          "text": "Say sorry to him.",
+          "next": "dave"
+        },
+        {
+          "id": "urjoh_opd_back",
+          "text": "Brave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_galen": {
+      "text": "Galen walked by. He said 'Johnny.' I said 'Galen.' Then he said 'Johnny' again. I think we're friends now.",
+      "options": [
+        {
+          "id": "urjoh_opg_pie",
+          "text": "Bake him a pie.",
+          "next": "galen"
+        },
+        {
+          "id": "urjoh_opg_back",
+          "text": "Best friends.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_duel": {
+      "text": "Lann McRoberts looked at me today. I looked at him. We both reached for weapons we don't have. Then we got ice cream.",
+      "options": [
+        {
+          "id": "urjoh_opdu_duel",
+          "text": "Have a real duel.",
+          "next": "duel"
+        },
+        {
+          "id": "urjoh_opdu_back",
+          "text": "Ice cream wins.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_rocks": {
+      "text": "I tried a beach pebble. Salt. All salt. My tongue's still angry. I need a real rock. A boring rock. A rock with no ambitions.",
+      "options": [
+        {
+          "id": "urjoh_opr_rocks",
+          "text": "I'll find rocks.",
+          "next": "rocks"
+        },
+        {
+          "id": "urjoh_opr_back",
+          "text": "Poor tongue.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_dry": {
+      "text": "A wave got me. Right in the fur. Now I'm a little shorter. Some of me washed out to sea. Bye, me.",
+      "options": [
+        {
+          "id": "urjoh_opdr_hut",
+          "text": "Build a dry hut?",
+          "next": "dry"
+        },
+        {
+          "id": "urjoh_opdr_back",
+          "text": "Bye, you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_noon": {
+      "text": "...Is it High Noon? No. No no no. Johnny, breathe. It's just a sunny beach. Sun up high. That's all. Nobody's getting shot.",
+      "options": [
+        {
+          "id": "urjoh_opn_calm",
+          "text": "Breathe, Johnny.",
+          "next": "op_noon2"
+        },
+        {
+          "id": "urjoh_opn_back",
+          "text": "It's noon, though.",
+          "next": "op_noon3"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "op_noon2": {
+      "text": "In. Out. In. Okay. When I get scared, my hands go to my guns. My guns are gone. So my hands go to my face. It's fine. Thanks, {name}.",
+      "options": [
+        {
+          "id": "urjoh_opn2_back",
+          "text": "Anytime.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "op_noon3": {
+      "text": "DON'T SAY THAT. ...Sorry. Sorry. Last time I said that I shot myself a hundred times. A paint bomb did it. There's paint in my ear still. The weird ear.",
+      "options": [
+        {
+          "id": "urjoh_opn3_back",
+          "text": "Sorry, Johnny.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "sec_ones": {
+      "text": "Hey, {name}. Wanna know a secret? I'm not the luckiest kobold. But I can still roll ones. Always. Nobody rolls ones like me. That's a skill.",
+      "options": [
+        {
+          "id": "urjoh_so_lucky",
+          "text": "That's not good.",
+          "next": "sec_ones2"
+        },
+        {
+          "id": "urjoh_so_back",
+          "text": "Impressive.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "sec_ones2": {
+      "text": "It's good if you need a one. Nobody needs a one. But if they ever do, they come to Johnny. Here. A lucky card. It's a one. Well, an ace.",
+      "options": [
+        {
+          "id": "urjoh_so2_card",
+          "text": "Thanks, Johnny.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjoh_so2_back",
+          "text": "Keep it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "sec_exp": {
+      "text": "Wait. Is that... E.X.P.? I can smell it. Get it away. Give it to me. No! Don't give it to me. Throw it in the sea. No, the fish! Give it to me. I'll hand it to the Paladins. I swear.",
+      "options": [
+        {
+          "id": "urjoh_se_give",
+          "text": "Here, take it.",
+          "next": "sec_exp2",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-EXP",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjoh_se_keep",
+          "text": "I'll keep it.",
+          "next": "sec_exp3"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "sec_exp2": {
+      "text": "Okay. Okay. I'm holding it. I'm not drinking it. My pants are on. Pants are on. ...Done. I gave it to a Paladin. He looked happy. Too happy. Here, thanks.",
+      "options": [
+        {
+          "id": "urjoh_se2_paid",
+          "text": "Pants stay on.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-EXP",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "money-silver",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_exp_given"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "sec_exp3": {
+      "text": "Fine. But stand downwind. And if I start fighting a column, it's your fault. Columns are scary on that stuff. They have so many lines.",
+      "options": [
+        {
+          "id": "urjoh_se3_back",
+          "text": "Downwind. Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "sec_recipe": {
+      "text": "You know what, {name}? You're good people. I'll tell you Hobmom's secret recipe. Gravel Gumbo. The secret is... more gravel. Don't tell Tubs. He thinks it's love.",
+      "options": [
+        {
+          "id": "urjoh_sr_take",
+          "text": "I'll keep it secret.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-boulderburger",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjoh_sr_back",
+          "text": "More gravel. Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "sec_truth": {
+      "text": "{name}. You helped me say sorry to Dave and Galen. So I'll be honest. The guns at Moonwell Pass? Tubs packed them. Tubs ran them. I just took the cuffs.",
+      "options": [
+        {
+          "id": "urjoh_st_why",
+          "text": "Why take the blame?",
+          "next": "sec_truth2"
+        },
+        {
+          "id": "urjoh_st_back",
+          "text": "Your secret's safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "sec_truth2": {
+      "text": "He's my brother. And he's dumb. If they asked him, he'd say 'Yes, guns, lots, here's a map.' Me, I say 'olives.' A good brother says olives. Here. For keeping quiet.",
+      "options": [
+        {
+          "id": "urjoh_st2_gift",
+          "text": "Olives. Got it.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_truth_known"
+            }
+          ]
+        },
+        {
+          "id": "urjoh_st2_back",
+          "text": "Good brother.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "sec_orb": {
+      "text": "{name}! I figured it out. What the orb duplicated. It was a rock. My favorite rock. Now there's two. I found one. You take the other. Wherever it is. Here, have this one. I'll find the other.",
+      "options": [
+        {
+          "id": "urjoh_sob_take",
+          "text": "A rock. Wow.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-riverrock",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjoh_sob_back",
+          "text": "Keep both.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "urjoh_bail_tdone": {
+      "text": "Paid. The Paladin said the form takes a week. Everything's a week. Here, I owe you. Kobolds pay debts in rocks. And cards.",
+      "options": [
+        {
+          "id": "urjoh_q_bail_tdone_paid",
+          "text": "Enjoy freedom.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "money-silver",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "money-silver",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-koboldrock",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_bail_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urjoh_bail_tin": {
+      "text": "Is that silver? Ten coins? That's my bail! Big Johnny walks free! Well, walks. Still cuffed till the form clears.",
+      "options": [
+        {
+          "id": "urjoh_q_bail_tin_give",
+          "text": "Here's your bail.",
+          "next": "urjoh_bail_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "money-silver",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_bail_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urjoh_chef_tdone": {
+      "text": "It rose! It crunched! I drizzled... butter. My first drizzle. I'm crying a little. Take a burger, I made it. Mostly rock.",
+      "options": [
+        {
+          "id": "urjoh_q_chef_tdone_paid",
+          "text": "Beautiful drizzle.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-butter",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-egg",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-butter",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-koboldrock",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-boulderburger",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_chef_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urjoh_chef_tin": {
+      "text": "Eggs, butter and kobold rocks! The souffle! Hand them over before Tubs smells them from prison.",
+      "options": [
+        {
+          "id": "urjoh_q_chef_tin_give",
+          "text": "Cook, chef.",
+          "next": "urjoh_chef_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-butter",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_chef_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urjoh_hobmom_tdone": {
+      "text": "Mailed. To 'Hobmom, The Cave, Left Of The Big Rock.' She'll get it. Here, she sent cookies last time. I saved some. They're rocks now.",
+      "options": [
+        {
+          "id": "urjoh_q_hobmom_tdone_paid",
+          "text": "Thanks, Hobmom.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-pearl-fine",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_hobmom_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urjoh_hobmom_tin": {
+      "text": "Shells and a pearl! Shiny! Hobmom's gonna hit me with a spoon. Out of love.",
+      "options": [
+        {
+          "id": "urjoh_q_hobmom_tin_give",
+          "text": "For Hobmom.",
+          "next": "urjoh_hobmom_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-pearl-fine",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_hobmom_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urjoh_tubs_job_tdone": {
+      "text": "Shipped. Tubs will eat the bread. Then the key. Then maybe the cell door. He's resourceful. Here, for the risk.",
+      "options": [
+        {
+          "id": "urjoh_q_tubs_job_tdone_paid",
+          "text": "Go Tubs.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-skeletonkey",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-skeletonkey",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "money-silver",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_tubs_job_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urjoh_tubs_job_tin": {
+      "text": "Bread! And a, uh, bread accessory. The key. Quick, before a Paladin walks by.",
+      "options": [
+        {
+          "id": "urjoh_q_tubs_job_tin_give",
+          "text": "Bread for Tubs.",
+          "next": "urjoh_tubs_job_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-skeletonkey",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_tubs_job_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urjoh_ear_tdone": {
+      "text": "How do I look? Don't answer. I smell like a mint rock. That's a good smell. Take some coconuts. I can't open them. Cuffs.",
+      "options": [
+        {
+          "id": "urjoh_q_ear_tdone_paid",
+          "text": "Very handsome.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_ear_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urjoh_ear_tin": {
+      "text": "Soap and mint! Clean fur, fresh breath! Ladies of Thalassa, look out.",
+      "options": [
+        {
+          "id": "urjoh_q_ear_tin_give",
+          "text": "Look sharp.",
+          "next": "urjoh_ear_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_ear_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urjoh_jam_tdone": {
+      "text": "Clean. Shiny. Pointing away from my face. Here, fire scrolls. Tinderflame likes fire. I like Tinderflame. Circle of life.",
+      "options": [
+        {
+          "id": "urjoh_q_jam_tdone_paid",
+          "text": "Aim away.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-fire",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_jam_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urjoh_jam_tin": {
+      "text": "Oil! For my revolvers! No more head checks. Galen will be so proud.",
+      "options": [
+        {
+          "id": "urjoh_q_jam_tin_give",
+          "text": "Oil your guns.",
+          "next": "urjoh_jam_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_jam_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urjoh_sober_tdone": {
+      "text": "Look at me. Cola in hand. Pants on. I'm a gentleman now. Here, take some orange soda. Variety is classy too.",
+      "options": [
+        {
+          "id": "urjoh_q_sober_tdone_paid",
+          "text": "Pants on.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-cola",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-orangesoda",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_sober_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urjoh_sober_tin": {
+      "text": "Five colas! My party shield! Nobody hands ale to a man already holding a cola.",
+      "options": [
+        {
+          "id": "urjoh_q_sober_tin_give",
+          "text": "Stay classy.",
+          "next": "urjoh_sober_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_sober_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urjoh_grapes_tdone": {
+      "text": "Stuffed. The Paladins opened one and said 'olives?' I said 'yes.' They believed me. Glory to the Grand Paladin. Here, a pearl. Found it in a crate.",
+      "options": [
+        {
+          "id": "urjoh_q_grapes_tdone_paid",
+          "text": "Olives. Sure.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_grapes_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urjoh_grapes_tin": {
+      "text": "Grapes! Ten! The crates are saved! They're just fruit now. Very Greek. Very legal.",
+      "options": [
+        {
+          "id": "urjoh_q_grapes_tin_give",
+          "text": "Hide the guns.",
+          "next": "urjoh_grapes_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_grapes_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urjoh_dave_tdone": {
+      "text": "I left them by his chair. He read my note. He laughed. Then he wrote something down. I think I'm in his next book. Here, {name}.",
+      "options": [
+        {
+          "id": "urjoh_q_dave_tdone_paid",
+          "text": "Hope it's nice.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_dave_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urjoh_dave_tin": {
+      "text": "Wine for Dave! You think he'll forgive me? He forgave Chimera. Chimera took his head. I just watched.",
+      "options": [
+        {
+          "id": "urjoh_q_dave_tin_give",
+          "text": "For Dave.",
+          "next": "urjoh_dave_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_dave_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urjoh_galen_tdone": {
+      "text": "Galen ate both. He said 'Johnny, you didn't bake these.' I said 'I did.' He said 'Johnny.' I said 'Galen.' We're best friends now. Here.",
+      "options": [
+        {
+          "id": "urjoh_q_galen_tdone_paid",
+          "text": "Best friends.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-applepie",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-applepie",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "money-silver",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_galen_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urjoh_galen_tin": {
+      "text": "Pies! Two apple pies! I baked these. Officially. Hand them over, I'll put my thumbprint in them.",
+      "options": [
+        {
+          "id": "urjoh_q_galen_tin_give",
+          "text": "Your pies, chef.",
+          "next": "urjoh_galen_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-applepie",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_galen_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urjoh_duel_tdone": {
+      "text": "Hit nine. Hit myself once. A personal best. Lann's in trouble. Here, arcane scrolls. Arcane Shots, you know. Very me.",
+      "options": [
+        {
+          "id": "urjoh_q_duel_tdone_paid",
+          "text": "Nice shooting.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-tincan",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_duel_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urjoh_duel_tin": {
+      "text": "Tin cans! Ten! Line them up. Johnny's warming up for High Noon.",
+      "options": [
+        {
+          "id": "urjoh_q_duel_tin_give",
+          "text": "Ten targets.",
+          "next": "urjoh_duel_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_duel_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urjoh_rocks_tdone": {
+      "text": "Crunch. No salt. No ambition. Delicious. Here, a red gem. I didn't eat it. Gems taste like guilt.",
+      "options": [
+        {
+          "id": "urjoh_q_rocks_tdone_paid",
+          "text": "Enjoy, Johnny.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-stone",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-cherryrock",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-stone",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-cherryrock",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-redgem",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_rocks_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urjoh_rocks_tin": {
+      "text": "Real rocks! Boring, worthless, perfect! And cherryrock for dessert!",
+      "options": [
+        {
+          "id": "urjoh_q_rocks_tin_give",
+          "text": "Bon appetit.",
+          "next": "urjoh_rocks_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-stone",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-cherryrock",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_rocks_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urjoh_dry_tdone": {
+      "text": "Built. Dry. Mine. A wave hit it. It's fine. Mostly. Here, some shells the wave brought. The sea apologized.",
+      "options": [
+        {
+          "id": "urjoh_q_dry_tdone_paid",
+          "text": "Stay dry.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 6
+            },
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-straw",
+              "amount": 6
+            },
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjoh_q_dry_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urjoh_dry_tin": {
+      "text": "Straw and driftwood! My dry hut! No more splashing!",
+      "options": [
+        {
+          "id": "urjoh_q_dry_tin_give",
+          "text": "Build your hut.",
+          "next": "urjoh_dry_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 6
+            },
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urjoh_q_dry_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    }
+  }
+}

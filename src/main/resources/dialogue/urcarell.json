@@ -1,0 +1,4560 @@
+{
+  "npc": "UrCaRell",
+  "label": "Talk",
+  "hint": "Report to Captain Ca-Rell",
+  "voice": {
+    "sound": "minecraft:block.note_block.snare",
+    "pitch": 1.35,
+    "variance": 0.15,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urcar_met"
+        }
+      ]
+    },
+    {
+      "node": "kinney",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_surge_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_kinney_heard"
+        }
+      ]
+    },
+    {
+      "node": "urcar_wax_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_wax_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_wax_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honeycomb",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urcar_board_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_board_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_board_done"
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urcar_insignia_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_insignia_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_insignia_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urcar_porcs_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_porcs_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_porcs_done"
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 10
+        },
+        {
+          "type": "has",
+          "item": "item-goatmilk",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urcar_surge_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_surge_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_surge_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-lightning_rod",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcar_flare_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_flare_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_flare_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emergencyflare",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcar_pizza_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_pizza_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_pizza_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pizza",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-dwarvenale",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcar_shiny_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_shiny_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_shiny_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pearl-fine",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcar_medal_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_medal_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_medal_done"
+        },
+        {
+          "type": "has",
+          "item": "item-icePetal",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcar_pledge_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_pledge_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_pledge_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-light",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urcar_credit_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_credit_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_credit_done"
+        },
+        {
+          "type": "has",
+          "item": "item-chocolategoldencoin",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcar_goblin_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_goblin_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_goblin_done"
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urcar_icelord_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcar_q_icelord_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_icelord_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-ice",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "flare_carry",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-emergencyflare",
+          "amount": 1
+        },
+        {
+          "type": "noflag",
+          "flag": "urcar_q_flare_taken"
+        },
+        {
+          "type": "chance",
+          "percent": 30
+        }
+      ]
+    },
+    {
+      "node": "wipeout",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 8
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_wax",
+        "op_porcs",
+        "op_poseidon",
+        "op_salute",
+        "op_goblin",
+        "op_medal",
+        "op_pizza",
+        "op_plan",
+        "op_xavius",
+        "op_templeton",
+        "op_icelord",
+        "op_tosser"
+      ]
+    }
+  ],
+  "quests": {
+    "urcar_q_wax": {
+      "title": "Board Wax",
+      "summary": "Lieutenant Surf squeaks. Ca-Rell wants honeycomb to melt into wax with a Flare."
+    },
+    "urcar_q_board": {
+      "title": "Board Repairs",
+      "summary": "Ca-Rell used her surfboard as a Blockade shield. It needs driftwood and glue."
+    },
+    "urcar_q_insignia": {
+      "title": "Shell Insignia",
+      "summary": "Ca-Rell is promoting good waves and needs shells to scratch theta rank pins on."
+    },
+    "urcar_q_porcs": {
+      "title": "Porc Rations",
+      "summary": "Bill and Steve, her porcs, need fish yogurt. Sea weed and goat milk will do."
+    },
+    "urcar_q_surge": {
+      "title": "Lieutenant Surge II",
+      "summary": "Ca-Rell lost her lightning mace and wants lightning rods to make a new one."
+    },
+    "urcar_q_flare": {
+      "title": "Flare Fist Drills",
+      "summary": "Ca-Rell wants emergency flares to keep her Flare Fist sharp. The waves have it coming."
+    },
+    "urcar_q_pizza": {
+      "title": "Pissa and Beer",
+      "summary": "Theta Squad morale runs on pizza and ale, like the old Danevur bar."
+    },
+    "urcar_q_shiny": {
+      "title": "Shiny Tribute",
+      "summary": "Ca-Rell wants fine pearls to offer Poseidon. Shiny thing very, very pretty."
+    },
+    "urcar_q_medal": {
+      "title": "Cool the Medal",
+      "summary": "Her Veteran Spellblade Medal is overheating. Ice petals might cool it down."
+    },
+    "urcar_q_pledge": {
+      "title": "Chivalry Pledge",
+      "summary": "Her written life pledge got soggy. She'll rewrite it to the Grand Paladin on Scrolls of Light."
+    },
+    "urcar_q_credit": {
+      "title": "Templeton's Medal",
+      "summary": "Ca-Rell never promoted Templeton. She wants chocolate gold coins for a medal."
+    },
+    "urcar_q_goblin": {
+      "title": "Goblin Watch",
+      "summary": "Ca-Rell is sure goblins hide in the sand. She wants torches for a night watch."
+    },
+    "urcar_q_icelord": {
+      "title": "Private Ice Lord",
+      "summary": "A memorial for the frost elemental she promoted. Ca-Rell wants Scrolls of Ice."
+    }
+  },
+  "nodes": {
+    "first_meeting": {
+      "text": "HALT! State your name and rank! ...Civilian? On MY beach? Fine. Captain Ca-Rell of Danevur, Theta Squad. Retired. Un-retired. On vacation.",
+      "options": [
+        {
+          "id": "urcar_fm_name",
+          "text": "I'm {name}.",
+          "next": "fm_rank"
+        },
+        {
+          "id": "urcar_fm_salute",
+          "text": "*salutes*",
+          "next": "fm_rank"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urcar_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_rank": {
+      "text": "{name}. Good name. Strong vowels. By the power vested in me by nobody, I promote you to PRIVATE. Welcome to the Theta Surf Squad!",
+      "options": [
+        {
+          "id": "urcar_fm_yes",
+          "text": "Yes, Captain!",
+          "next": "fm_gift"
+        },
+        {
+          "id": "urcar_fm_huh",
+          "text": "I didn't sign up.",
+          "next": "fm_gift"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_gift": {
+      "text": "Too late, the paperwork's in the sand. Here, your first pay raise. It's shells. Pay raises are shells now. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urcar_fm_take",
+          "text": "Glory to... who?",
+          "next": "fm_gpo",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urcar_fm_skip",
+          "text": "Keep your shells.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "fm_gpo": {
+      "text": "The Grand Paladin! Monica! She saved us all when the universe went pop. Best commanding officer I've ever had. Never once asked me to stop promoting people.",
+      "options": [
+        {
+          "id": "urcar_fm_gpo_ok",
+          "text": "Sounds great.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "Private {name}! At ease. Not too at ease. The tide is coming in and Theta Squad stands ready. Mostly lying down, but ready.",
+      "options": [
+        {
+          "id": "urcar_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urcar_gr_surf",
+          "text": "Teach me to surf.",
+          "next": "surf"
+        },
+        {
+          "id": "urcar_gr_work",
+          "text": "Any orders, Captain?",
+          "next": "jobs"
+        }
+      ],
+      "alt": [
+        "{name}! Report! Any goblins? Any sharks? Any goblin sharks? ...Good. Carry on.",
+        "Ah, {name}, my finest Private. Well. Top five. More than five is a waste. What do you need?",
+        "Theta Squad, STRIKE! ...Sorry, reflex. Hello, {name}. The waves are good today. I punched three.",
+        "{name}! I just finished a speech to the ocean. It didn't clap. Tough crowd. What's up?",
+        "Glory to the Grand Paladin! *twitch* Hi, {name}. Lovely day for a beach landing."
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "topics": {
+      "text": "Ask away, Private. A good captain answers questions. A great captain answers them with a speech.",
+      "options": [
+        {
+          "id": "urcar_tp_me",
+          "text": "Who are you, really?",
+          "next": "about"
+        },
+        {
+          "id": "urcar_tp_beach",
+          "text": "Who's on this beach?",
+          "next": "crowd"
+        },
+        {
+          "id": "urcar_tp_more",
+          "text": "Other things.",
+          "next": "topics2"
+        }
+      ],
+      "alt": [
+        "Questions? Excellent. Questions mean morale. Or confusion. Same thing in Theta Squad."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "topics2": {
+      "text": "More questions! I love an inquisitive soldier. Elmar never asked anything. He just set things on fire.",
+      "options": [
+        {
+          "id": "urcar_tp2_gpo",
+          "text": "The Grand Paladin?",
+          "next": "gpo"
+        },
+        {
+          "id": "urcar_tp2_war",
+          "text": "This war I keep hearing about?",
+          "next": "war"
+        },
+        {
+          "id": "urcar_tp2_more",
+          "text": "Even more things.",
+          "next": "topics3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "about": {
+      "text": "Elf. Spellblade. Warrior. Former captain of Theta Squad, the laughing stock of the elven army. Then I punched a porc king and got a promotion.",
+      "options": [
+        {
+          "id": "urcar_ab_theta",
+          "text": "Theta Squad?",
+          "next": "theta"
+        },
+        {
+          "id": "urcar_ab_porc",
+          "text": "You punched a porc king?",
+          "next": "porbo"
+        },
+        {
+          "id": "urcar_ab_gear",
+          "text": "Nice armour.",
+          "next": "gear"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "theta": {
+      "text": "My squad. Elmar set fire to things, DeNada lay in a tent ordering pissa, and Templeton... was there. Nobody respected me. I had to bribe them with pay raises.",
+      "options": [
+        {
+          "id": "urcar_th_fix",
+          "text": "Did it work?",
+          "next": "theta2"
+        },
+        {
+          "id": "urcar_th_elmar",
+          "text": "Where are they now?",
+          "next": "theta_now"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "theta2": {
+      "text": "No! So I promoted them. Everyone. Even DeNada's ice elemental. Private Ice Lord. Best soldier I ever had. Never complained once. Couldn't talk.",
+      "options": [
+        {
+          "id": "urcar_th2_ice",
+          "text": "Private Ice Lord?",
+          "next": "icelord"
+        },
+        {
+          "id": "urcar_th2_back",
+          "text": "Classic leadership.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "theta_now": {
+      "text": "Elmar's captain now, wherever he is. DeNada... let's not. Templeton and little Phineas are on this very beach. Templeton still won't look me in the eye.",
+      "options": [
+        {
+          "id": "urcar_tn_temp",
+          "text": "Why not?",
+          "next": "templeton"
+        },
+        {
+          "id": "urcar_tn_phin",
+          "text": "And Phineas?",
+          "next": "phineas"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "porbo": {
+      "text": "Porbo! Biggest porc in the Danevur caves. I said 'take me to your leader', challenged him for the throne, and put a Flare in my fist. Lights out.",
+      "options": [
+        {
+          "id": "urcar_pb_then",
+          "text": "And then?",
+          "next": "porbo2"
+        },
+        {
+          "id": "urcar_pb_fist",
+          "text": "A Flare in your fist?",
+          "next": "flarefist"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "porbo2": {
+      "text": "Then the porcs called me New Porbo and I left the army to rule them. Defected, technically. I used to be very rebellious. *twitch* Not anymore! Glory!",
+      "options": [
+        {
+          "id": "urcar_pb2_porcs",
+          "text": "You still have porcs?",
+          "next": "porcs"
+        },
+        {
+          "id": "urcar_pb2_mirror",
+          "text": "What happened to Porbo?",
+          "next": "mirror"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "mirror": {
+      "text": "DeNada trapped him in a Bewitching Mirror and tossed it over his shoulder. Rolled a twenty doing it. Nobody knows what that means. I don't sleep well.",
+      "options": [
+        {
+          "id": "urcar_mi_ok",
+          "text": "Sweet dreams.",
+          "next": "greet"
+        },
+        {
+          "id": "urcar_mi_more",
+          "text": "Should I worry?",
+          "next": "mirror2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "mirror2": {
+      "text": "If a huge porc walks up the beach shouting that Porbo loves cute anime girls, don't laugh. Laughing is how he picks who to eat. Just salute and run.",
+      "options": [
+        {
+          "id": "urcar_mi2_ok",
+          "text": "Noted. Salute, run.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "flarefist": {
+      "text": "Flare: a ball of light, ninety-nine damage. I just don't throw it. I keep it in my glove and punch. Took out a Whisper Snake that way too.",
+      "options": [
+        {
+          "id": "urcar_ff_drill",
+          "text": "Can you teach me?",
+          "next": "q_flare"
+        },
+        {
+          "id": "urcar_ff_back",
+          "text": "Remind me not to annoy you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "gear": {
+      "text": "Spellplate! Custom battle-mage armour. Light as a feather. Not waterproof. If I go fully under, it gets VERY heavy. So I simply never fall off.",
+      "options": [
+        {
+          "id": "urcar_ge_fall",
+          "text": "You surf in it?",
+          "next": "spellplate"
+        },
+        {
+          "id": "urcar_ge_glove",
+          "text": "And the gauntlet?",
+          "next": "gauntlet"
+        },
+        {
+          "id": "urcar_ge_medal",
+          "text": "That medal looks hot.",
+          "next": "medal"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "spellplate": {
+      "text": "Of course! A soldier never takes off her armour. Xavius has fished me off the sea floor four times. He keeps saying 'just take it off'. Coward talk.",
+      "options": [
+        {
+          "id": "urcar_sp_xav",
+          "text": "Xavius the lifeguard?",
+          "next": "xavius"
+        },
+        {
+          "id": "urcar_sp_ok",
+          "text": "Respectfully, take it off.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "gauntlet": {
+      "text": "Elemental Mage Gauntlet. Every time I move, I may cast a spell. On land, great. Paddling? Every stroke is a spell. The fish hate me.",
+      "options": [
+        {
+          "id": "urcar_ga_lol",
+          "text": "Poor fish.",
+          "next": "greet"
+        },
+        {
+          "id": "urcar_ga_surge",
+          "text": "What did you use before?",
+          "next": "surge_story"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "surge_story": {
+      "text": "Lieutenant Surge! A mace with lightning in it. Found it in a lake after the Whisper Snake. I promoted MYSELF for finding it. Then I lost it.",
+      "options": [
+        {
+          "id": "urcar_ss_lost",
+          "text": "How do you lose a mace?",
+          "next": "q_surge"
+        },
+        {
+          "id": "urcar_ss_board",
+          "text": "So the surfboard...",
+          "next": "board_name"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "board_name": {
+      "text": "Meet Lieutenant Surf. Radical Surfboard, second in command. Took the old lieutenant's job. It's fast, it's loyal, and it floats. Unlike me.",
+      "options": [
+        {
+          "id": "urcar_bn_hi",
+          "text": "Hi, Lieutenant Surf.",
+          "next": "board_hi"
+        },
+        {
+          "id": "urcar_bn_back",
+          "text": "Very healthy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "board_hi": {
+      "text": "He says hello. He doesn't, it's a board. But in spirit. Lieutenant Surf, salute the Private! ...He's shy. Here, he wants you to have this.",
+      "options": [
+        {
+          "id": "urcar_bh_take",
+          "text": "Thanks, Lieutenant.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urcar_bh_no",
+          "text": "It's a board.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "medal": {
+      "text": "Veteran Spellblade Medal. Heats up every time I cast. Might explode if I overdo it. If I hold it and remember the elf it belonged to, it cools down.",
+      "options": [
+        {
+          "id": "urcar_md_who",
+          "text": "Who was the elf?",
+          "next": "medal_who"
+        },
+        {
+          "id": "urcar_md_cool",
+          "text": "Can I help cool it?",
+          "next": "q_medal"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "medal_who": {
+      "text": "That's the problem. I don't remember! Gerald? Geraldine? Some veteran. I keep guessing names and it keeps getting hotter. It's judging me.",
+      "options": [
+        {
+          "id": "urcar_mw_cool",
+          "text": "Let's cool it down.",
+          "next": "q_medal"
+        },
+        {
+          "id": "urcar_mw_lol",
+          "text": "Try 'Kevin'.",
+          "next": "medal_kevin"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "medal_kevin": {
+      "text": "Kevin... *hisss* Nope! Hotter! Definitely not Kevin. Don't say Kevin near the medal, {name}. That's an order.",
+      "options": [
+        {
+          "id": "urcar_mk_ok",
+          "text": "Sorry, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "icelord": {
+      "text": "A frost elemental DeNada summoned to cool some poor elf's... injury. Fought like a hero. Rammed apart by a skelephelk. Rebuilt. Melted by a fireball. Twice the hero.",
+      "options": [
+        {
+          "id": "urcar_il_memorial",
+          "text": "Does he have a memorial?",
+          "next": "q_icelord"
+        },
+        {
+          "id": "urcar_il_sad",
+          "text": "Rest well, Private.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "crowd": {
+      "text": "Twenty of us, all saved by the Grand Paladin, all sunburnt. I know the elves best. Half of them outrank me. That's fine. I promote myself to compensate.",
+      "options": [
+        {
+          "id": "urcar_cr_sun",
+          "text": "The Sunswords?",
+          "next": "sunswords"
+        },
+        {
+          "id": "urcar_cr_bar",
+          "text": "The Barringsters?",
+          "next": "barringsters"
+        },
+        {
+          "id": "urcar_cr_rest",
+          "text": "Everyone else?",
+          "next": "crowd2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "sunswords": {
+      "text": "Gwyneth Sunsword. My boss's boss's boss. Still gets called in to work on vacation. Virgo wants legal swammies. Galen wants Nisovins. Fox has six kids.",
+      "options": [
+        {
+          "id": "urcar_ss_gwyn",
+          "text": "You like Gwyneth?",
+          "next": "gwyneth"
+        },
+        {
+          "id": "urcar_ss_dave",
+          "text": "And Dave?",
+          "next": "dave"
+        },
+        {
+          "id": "urcar_ss_back",
+          "text": "Busy family.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "gwyneth": {
+      "text": "I RESPECT Gwyneth. Enormously. Professionally. If you happen to mention to her that Captain Ca-Rell surfs with impeccable form, I wouldn't stop you.",
+      "options": [
+        {
+          "id": "urcar_gw_will",
+          "text": "I'll put in a word.",
+          "next": "gwyneth2"
+        },
+        {
+          "id": "urcar_gw_back",
+          "text": "Smooth, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "gwyneth2": {
+      "text": "You're a good soldier, {name}. Say 'impeccable'. Not 'okay'. Not 'for a porc lady'. Impeccable. Here, a bribe. I mean a pay raise.",
+      "options": [
+        {
+          "id": "urcar_gw2_take",
+          "text": "Impeccable. Got it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "rep",
+              "min": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urcar_gw2_ok",
+          "text": "Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "dave": {
+      "text": "Dave. Alpha Squad. Corrected my rank in front of everyone. 'You can't promote yourself, Ca-Rell.' Now he goes around asking who should court Gwyneth.",
+      "options": [
+        {
+          "id": "urcar_dv_who",
+          "text": "Who should?",
+          "next": "dave2"
+        },
+        {
+          "id": "urcar_dv_back",
+          "text": "Petty, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "dave2": {
+      "text": "Not Dave. That's all I'll say. Someone with leadership. Someone with a surfboard. Someone who punched a porc king. I'm not saying who. Moving on!",
+      "options": [
+        {
+          "id": "urcar_dv2_lol",
+          "text": "Moving on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "barringsters": {
+      "text": "Templeton, Phineas, Xavius, Trandon, Jenathorn, a Templeton the Seventh. There are so many Barringsters, I think they're breeding in the sand.",
+      "options": [
+        {
+          "id": "urcar_ba_temp",
+          "text": "Templeton?",
+          "next": "templeton"
+        },
+        {
+          "id": "urcar_ba_phin",
+          "text": "Phineas?",
+          "next": "phineas"
+        },
+        {
+          "id": "urcar_ba_xav",
+          "text": "Xavius?",
+          "next": "xavius"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "templeton": {
+      "text": "I never promoted him. Not once. Everyone got a rank, even an ice cube, and not Templeton. Then I gave his kid brother a spot. He's still upset. Fair.",
+      "options": [
+        {
+          "id": "urcar_te_fix",
+          "text": "Make it right.",
+          "next": "q_credit"
+        },
+        {
+          "id": "urcar_te_why",
+          "text": "Why never him?",
+          "next": "templeton2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "templeton2": {
+      "text": "He never seemed to do anything! Turns out he did lots. Saved us with wind. I just didn't see it. He told me. Many times. Loudly. In a bowler hat.",
+      "options": [
+        {
+          "id": "urcar_te2_fix",
+          "text": "So fix it.",
+          "next": "q_credit"
+        },
+        {
+          "id": "urcar_te2_back",
+          "text": "Bowler hats are loud.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "phineas": {
+      "text": "Best recruit I ever found. Broke out of a porc jail alone at age eight. Now he collects cards that don't exist and Templeton chases him with medicine.",
+      "options": [
+        {
+          "id": "urcar_ph_cards",
+          "text": "Cards that don't exist?",
+          "next": "phineas2"
+        },
+        {
+          "id": "urcar_ph_back",
+          "text": "Kids grow up.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "phineas2": {
+      "text": "He showed me his rarest one. There was nothing in his hand. I said 'Wow, that's great.' It's what I say to Elmar's jokes too. Works on everyone.",
+      "options": [
+        {
+          "id": "urcar_ph2_ok",
+          "text": "Wow, that's great.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "xavius": {
+      "text": "The lifeguard. Very dramatic. Slow-motion running, whistle, the works. He keeps rescuing me. I keep telling him I was doing a tactical sink.",
+      "options": [
+        {
+          "id": "urcar_xa_tac",
+          "text": "A tactical sink?",
+          "next": "xavius2"
+        },
+        {
+          "id": "urcar_xa_back",
+          "text": "Sure you were.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "xavius2": {
+      "text": "Plan C. You sink, the enemy thinks you've drowned, you walk out of the sea behind them. Haven't got the walking-out part yet. Working on it.",
+      "options": [
+        {
+          "id": "urcar_xa2_ok",
+          "text": "Keep breathing.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "crowd2": {
+      "text": "Kallark and his boy Trusty throw frisbees at my head. Nisovin beeps at the sand with a metal stick. Coober knows trivia. Johnny Feo got arrested. Lovely bunch.",
+      "options": [
+        {
+          "id": "urcar_cr2_more",
+          "text": "Anyone else?",
+          "next": "crowd3"
+        },
+        {
+          "id": "urcar_cr2_back",
+          "text": "Lovely bunch.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "crowd3": {
+      "text": "Lann keeps warning about the Maelstrom. Cecilia hides from someone called Nathaniel behind a dodgeball. Trandon sells Pot Puppies. Don't buy two. Buy one.",
+      "options": [
+        {
+          "id": "urcar_cr3_why",
+          "text": "Why only one?",
+          "next": "crowd4"
+        },
+        {
+          "id": "urcar_cr3_back",
+          "text": "Good tips.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "crowd4": {
+      "text": "Because two Pot Puppies is a squad, and a squad needs a captain, and I am retired from captaining dogs. Long story. Involves a fire.",
+      "options": [
+        {
+          "id": "urcar_cr4_ok",
+          "text": "Elmar?",
+          "next": "crowd5"
+        },
+        {
+          "id": "urcar_cr4_back",
+          "text": "I'll buy one.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "crowd5": {
+      "text": "It's always Elmar. He said he was 'cold'. Burned down half a forest and made a fire spirit. A man of passion. And of arson.",
+      "options": [
+        {
+          "id": "urcar_cr5_ok",
+          "text": "Rest in fire, Elmar.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "gpo": {
+      "text": "The Grand Paladin Order! Monica pulled every one of us out of the collapsing universe. Nobody ever pulled me out of anything. Except Xavius. From the sea.",
+      "options": [
+        {
+          "id": "urcar_gp_loyal",
+          "text": "You're very loyal.",
+          "next": "gpo2"
+        },
+        {
+          "id": "urcar_gp_promo",
+          "text": "Has she promoted you?",
+          "next": "gpo_promo"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "gpo2": {
+      "text": "I used to defect from things. Armies, mostly. I tried to defect from beach volleyball yesterday and my arm saluted on its own. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urcar_gp2_weird",
+          "text": "That's... a bit odd.",
+          "next": "gpo3"
+        },
+        {
+          "id": "urcar_gp2_glory",
+          "text": "Glory to the Grand Paladin!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "gpo3": {
+      "text": "Odd? No. Discipline! Finally! Twenty years I tried to get soldiers to listen. Monica does it with a look. *twitch* I want to learn that look.",
+      "options": [
+        {
+          "id": "urcar_gp3_ok",
+          "text": "Me too, honestly.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "gpo_promo": {
+      "text": "Not yet! I've written her a report every day. Three hundred pages. Mostly about waves. I signed them 'Captain'. If she reads one, I'm a Major. Majorly.",
+      "options": [
+        {
+          "id": "urcar_gpp_pledge",
+          "text": "Maybe a pledge helps?",
+          "next": "q_pledge"
+        },
+        {
+          "id": "urcar_gpp_back",
+          "text": "Majorly.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "war": {
+      "text": "The great war! When the Grand Paladin calls, Theta Squad hits the beach first. Literally. We're already on it. Porcs left flank, surfers right, me on Lieutenant Surf.",
+      "options": [
+        {
+          "id": "urcar_wa_plan",
+          "text": "What's the plan?",
+          "next": "war2"
+        },
+        {
+          "id": "urcar_wa_porc",
+          "text": "Porcs in the army?",
+          "next": "porcs"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "war2": {
+      "text": "Plan A through F, like the old days. A: charge. B: charge harder. C: tactical sink. D: Elmar said something rude. E: Chilly Willy. F: flee. I crossed out F. Twice.",
+      "options": [
+        {
+          "id": "urcar_wa2_d",
+          "text": "What's in plan D?",
+          "next": "war3"
+        },
+        {
+          "id": "urcar_wa2_ok",
+          "text": "Solid planning.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "war3": {
+      "text": "We don't talk about plan D. It was a joke. Elmar laughed so hard he fell off a bridge. He can't swim. That was nearly plan G.",
+      "options": [
+        {
+          "id": "urcar_wa3_ok",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "thalassa": {
+      "text": "Thalassa! Pink sky, open sea, columns everywhere for no reason. The locals drink ouzo. The bar in Danevur served speed elixirs as water. This is calmer.",
+      "options": [
+        {
+          "id": "urcar_tl_sea",
+          "text": "And the sea?",
+          "next": "poseidon"
+        },
+        {
+          "id": "urcar_tl_olive",
+          "text": "Greek enough for you?",
+          "next": "thalassa2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "thalassa2": {
+      "text": "I wore a toga once. Got it stuck in my pauldron and Blinked into an olive tree. Took Nisovin's metal detector an hour to find me. Togas are not tactical.",
+      "options": [
+        {
+          "id": "urcar_tl2_ok",
+          "text": "Togas are not tactical.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "poseidon": {
+      "text": "I challenged the sea to single combat for leadership of the waves. Like Porbo. The sea did not respond. I'm counting that as a win. New Porbo of the Ocean.",
+      "options": [
+        {
+          "id": "urcar_po_god",
+          "text": "There might be a sea god.",
+          "next": "poseidon2"
+        },
+        {
+          "id": "urcar_po_ok",
+          "text": "All hail New Porbo.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "poseidon2": {
+      "text": "Poseidon? Then he can show up and fight me. Big beard, trident, I've seen the statues. I'll bring shiny things first. Diplomacy works on porcs. Why not gods?",
+      "options": [
+        {
+          "id": "urcar_po2_shiny",
+          "text": "Shiny things?",
+          "next": "q_shiny"
+        },
+        {
+          "id": "urcar_po2_back",
+          "text": "Good luck.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "porcs": {
+      "text": "Two of my porcs came on vacation. A Warrior and a Swashbuckler. They named themselves Bill and Steve. All porcs pick Bill, Steve or Harry. Harry stayed home.",
+      "options": [
+        {
+          "id": "urcar_pc_eat",
+          "text": "What do porcs eat?",
+          "next": "q_porcs"
+        },
+        {
+          "id": "urcar_pc_sleep",
+          "text": "What are they doing?",
+          "next": "porcs2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "porcs2": {
+      "text": "Sleeping. Porc leaders sleep for days, so they copy me. I napped once for an hour. They've been out for three days in solidarity. Very loyal boys.",
+      "options": [
+        {
+          "id": "urcar_pc2_song",
+          "text": "Do they do anything else?",
+          "next": "porcs3"
+        },
+        {
+          "id": "urcar_pc2_ok",
+          "text": "Let them sleep.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "porcs3": {
+      "text": "They sing! One song. A very rude song about kobolds. Every porc knows it. I've asked them to sing it quieter near the casino. They sing it ruder.",
+      "options": [
+        {
+          "id": "urcar_pc3_pig",
+          "text": "Where do porcs come from?",
+          "next": "porcs4"
+        },
+        {
+          "id": "urcar_pc3_ok",
+          "text": "Lovely boys.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "porcs4": {
+      "text": "You put a pig in purple porc ooze. Pop, porc. So please keep Bill and Steve away from the luau. And the piglets. And the purple punch. Especially the punch.",
+      "options": [
+        {
+          "id": "urcar_pc4_ok",
+          "text": "No purple punch. Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "surf": {
+      "text": "Lesson one: a surfer is just a soldier on a board. Lesson two: never fall off. Lesson three: if you fall off, punch the wave. Ready?",
+      "options": [
+        {
+          "id": "urcar_su_ready",
+          "text": "Ready, Captain!",
+          "next": "surf2"
+        },
+        {
+          "id": "urcar_su_wax",
+          "text": "What about board wax?",
+          "next": "q_wax"
+        },
+        {
+          "id": "urcar_su_board",
+          "text": "Your board is dinged.",
+          "next": "q_board"
+        }
+      ],
+      "alt": [
+        "Surf drill! Stand like a soldier, bend like a reed, scream like a porc. Ready?"
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "surf2": {
+      "text": "Good! I'll Toss you out past the break. My Tosser throws people five spaces. Five is the perfect number. Six is showing off.",
+      "options": [
+        {
+          "id": "urcar_su2_toss",
+          "text": "Wait, toss me?",
+          "next": "surf3"
+        },
+        {
+          "id": "urcar_su2_no",
+          "text": "Hard pass.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "surf3": {
+      "text": "*YEET* ...And you're back. Wet, but back. That's how I trained Templeton. He hasn't spoken to me since. Here, have a dry snack.",
+      "options": [
+        {
+          "id": "urcar_su3_snack",
+          "text": "Thanks... I think.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urcar_su3_ow",
+          "text": "Ow.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "jobs": {
+      "text": "Orders! Theta Surf Squad needs supplies, gear and morale. Mostly morale. Which needs pissa. Pick a front, Private.",
+      "options": [
+        {
+          "id": "urcar_jb_gear",
+          "text": "Surf gear.",
+          "next": "jobs_gear"
+        },
+        {
+          "id": "urcar_jb_squad",
+          "text": "The squad.",
+          "next": "jobs_squad"
+        },
+        {
+          "id": "urcar_jb_special",
+          "text": "Special missions.",
+          "next": "jobs_special"
+        }
+      ],
+      "alt": [
+        "Orders, orders! Gear, squad or special missions? All of them pay. In shells. Shells are money now."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "jobs_gear": {
+      "text": "Gear front. Lieutenant Surf needs care, I need lightning, and my fists need practice. Where do you report?",
+      "options": [
+        {
+          "id": "urcar_jg_wax",
+          "text": "Board wax.",
+          "next": "q_wax"
+        },
+        {
+          "id": "urcar_jg_board",
+          "text": "Board repairs.",
+          "next": "q_board"
+        },
+        {
+          "id": "urcar_jg_surge",
+          "text": "Lightning.",
+          "next": "q_surge"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "jobs_squad": {
+      "text": "Squad front. Bill and Steve are hungry, the squad wants pissa, and new ranks need insignia. Pick one.",
+      "options": [
+        {
+          "id": "urcar_js_porcs",
+          "text": "Feed the porcs.",
+          "next": "q_porcs"
+        },
+        {
+          "id": "urcar_js_pizza",
+          "text": "Pissa and beer.",
+          "next": "q_pizza"
+        },
+        {
+          "id": "urcar_js_ins",
+          "text": "Rank insignia.",
+          "next": "q_insignia"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "jobs_special": {
+      "text": "Special missions. Classified. Very classified. I'll tell you anyway.",
+      "options": [
+        {
+          "id": "urcar_jsp_a",
+          "text": "Old business.",
+          "next": "jobs_old"
+        },
+        {
+          "id": "urcar_jsp_b",
+          "text": "Beach security.",
+          "next": "jobs_sec"
+        },
+        {
+          "id": "urcar_jsp_c",
+          "text": "Diplomacy.",
+          "next": "q_shiny"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "jobs_old": {
+      "text": "Old business. A medal that's too hot, a pledge that got soggy, a brother-in-arms I wronged, and a fallen Private. Choose.",
+      "options": [
+        {
+          "id": "urcar_jo_medal",
+          "text": "The hot medal.",
+          "next": "q_medal"
+        },
+        {
+          "id": "urcar_jo_pledge",
+          "text": "The pledge.",
+          "next": "q_pledge"
+        },
+        {
+          "id": "urcar_jo_more",
+          "text": "The rest.",
+          "next": "jobs_old2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4790
+      }
+    },
+    "jobs_old2": {
+      "text": "Right. Templeton, or Private Ice Lord. Both deserve better than I gave them.",
+      "options": [
+        {
+          "id": "urcar_jo2_temp",
+          "text": "Templeton.",
+          "next": "q_credit"
+        },
+        {
+          "id": "urcar_jo2_ice",
+          "text": "Ice Lord.",
+          "next": "q_icelord"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7540
+      }
+    },
+    "jobs_sec": {
+      "text": "Beach security! Goblins. Hiding. In the sand. I can feel it. Also my fists need Flare drills in case the goblins are real.",
+      "options": [
+        {
+          "id": "urcar_jse_gob",
+          "text": "Goblin watch.",
+          "next": "q_goblin"
+        },
+        {
+          "id": "urcar_jse_flare",
+          "text": "Flare drills.",
+          "next": "q_flare"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5040
+      }
+    },
+    "q_wax": {
+      "text": "Lieutenant Surf squeaks when I turn. A squeaky board is a board the enemy can hear. Bring me 5 honeycomb. I'll melt it into wax with a Flare.",
+      "options": [
+        {
+          "id": "urcar_qwax_take",
+          "text": "I'm on it.",
+          "next": "q_wax_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_wax_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_wax_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_wax_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qwax_why",
+          "text": "Why, though?",
+          "next": "q_wax_why"
+        },
+        {
+          "id": "urcar_qwax_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "q_wax_ack": {
+      "text": "Five honeycomb. Mind the bees. Bees outrank you.",
+      "options": [
+        {
+          "id": "urcar_qwax_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "q_wax_why": {
+      "text": "Wax grips the feet. Without it I slide off, sink, and Xavius gives me that look. I hate that look. It's pity with a whistle.",
+      "options": [
+        {
+          "id": "urcar_qwax_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_wax_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_wax_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_wax_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_wax_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qwax_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "q_board": {
+      "text": "I used Lieutenant Surf as a shield. Blockade, you see. Blocked a frisbee, a seagull and Templeton. Needs fixing: 5 driftwood and 2 glue.",
+      "options": [
+        {
+          "id": "urcar_qboard_take",
+          "text": "I'm on it.",
+          "next": "q_board_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_board_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_board_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_board_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qboard_why",
+          "text": "Why, though?",
+          "next": "q_board_why"
+        },
+        {
+          "id": "urcar_qboard_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "q_board_ack": {
+      "text": "Five driftwood, two glue. Lieutenant Surf thanks you. Silently. With dignity.",
+      "options": [
+        {
+          "id": "urcar_qboard_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "q_board_why": {
+      "text": "A Warrior blocks for her team, whatever she holds. Last week it was a board. Before that, a pot of soup. Before that, Elmar. Don't ask.",
+      "options": [
+        {
+          "id": "urcar_qboard_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_board_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_board_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_board_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_board_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qboard_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "q_insignia": {
+      "text": "New ranks need insignia! I'm promoting all the good waves and the theta symbol must go on something. Bring me 10 sea shells. I'll scratch them.",
+      "options": [
+        {
+          "id": "urcar_qinsignia_take",
+          "text": "I'm on it.",
+          "next": "q_insignia_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_insignia_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_insignia_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_insignia_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qinsignia_why",
+          "text": "Why, though?",
+          "next": "q_insignia_why"
+        },
+        {
+          "id": "urcar_qinsignia_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4540
+      }
+    },
+    "q_insignia_ack": {
+      "text": "Ten shells. Pick the shiny ones. Promotions should sparkle.",
+      "options": [
+        {
+          "id": "urcar_qinsignia_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6540
+      }
+    },
+    "q_insignia_why": {
+      "text": "Rank keeps people motivated. I learned that the hard way. Give an elf a title and he'll fight a fire spirit. Give a wave a title and... we'll see.",
+      "options": [
+        {
+          "id": "urcar_qinsignia_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_insignia_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_insignia_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_insignia_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_insignia_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qinsignia_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6790
+      }
+    },
+    "q_porcs": {
+      "text": "Bill and Steve can't eat beach food. Porcs like things that feel like their own bile. Fish yogurt! Bring me 10 sea weed and 2 goat milk. I'll stir.",
+      "options": [
+        {
+          "id": "urcar_qporcs_take",
+          "text": "I'm on it.",
+          "next": "q_porcs_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_porcs_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_porcs_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_porcs_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qporcs_why",
+          "text": "Why, though?",
+          "next": "q_porcs_why"
+        },
+        {
+          "id": "urcar_qporcs_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "q_porcs_ack": {
+      "text": "Ten sea weed, two goat milk. Don't watch me mix it.",
+      "options": [
+        {
+          "id": "urcar_qporcs_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5540
+      }
+    },
+    "q_porcs_why": {
+      "text": "Porcs eat what they bring up. Anything that's already mushy saves them a step. Fish yogurt is a delicacy. You don't have to taste it. I insist.",
+      "options": [
+        {
+          "id": "urcar_qporcs_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_porcs_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_porcs_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_porcs_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_porcs_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qporcs_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5790
+      }
+    },
+    "q_surge": {
+      "text": "Lieutenant Surge went missing. Some pirate called Kinney Boots ended up with it. I want a new lightning mace. Bring me 3 lightning rods.",
+      "options": [
+        {
+          "id": "urcar_qsurge_take",
+          "text": "I'm on it.",
+          "next": "q_surge_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_surge_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_surge_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_surge_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qsurge_why",
+          "text": "Who's Kinney Boots?",
+          "next": "q_surge_why"
+        },
+        {
+          "id": "urcar_qsurge_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "q_surge_ack": {
+      "text": "Three lightning rods. Don't hold them up in a storm. Trust me.",
+      "options": [
+        {
+          "id": "urcar_qsurge_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "q_surge_why": {
+      "text": "A pirate. A kobold, I think. That's a story for when I have a new mace. It bounced lightning between enemies. Lieutenant Surf can't do lightning. I asked.",
+      "options": [
+        {
+          "id": "urcar_qsurge_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_surge_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_surge_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_surge_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_surge_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qsurge_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5290
+      }
+    },
+    "q_flare": {
+      "text": "Flare Fist drills. I must stay sharp for the war. Bring me 3 emergency flares and I'll practise on the waves. The waves have it coming.",
+      "options": [
+        {
+          "id": "urcar_qflare_take",
+          "text": "I'm on it.",
+          "next": "q_flare_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_flare_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_flare_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_flare_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qflare_why",
+          "text": "Why, though?",
+          "next": "q_flare_why"
+        },
+        {
+          "id": "urcar_qflare_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8040
+      }
+    },
+    "q_flare_ack": {
+      "text": "Three flares. Stand well back when I get them.",
+      "options": [
+        {
+          "id": "urcar_qflare_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 7290
+      }
+    },
+    "q_flare_why": {
+      "text": "Flare in the fist. That's how I knocked out Porbo, and a Whisper Snake. If my fist gets rusty, the porcs might pick a new leader. Like Bill.",
+      "options": [
+        {
+          "id": "urcar_qflare_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_flare_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_flare_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_flare_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_flare_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qflare_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 7540
+      }
+    },
+    "q_pizza": {
+      "text": "Morale is low. The squad wants pissa and beer, like the Danevur bar. Bring 5 pizza and 3 dwarven ale. Morale is food. Food is morale.",
+      "options": [
+        {
+          "id": "urcar_qpizza_take",
+          "text": "I'm on it.",
+          "next": "q_pizza_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_pizza_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_pizza_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_pizza_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qpizza_why",
+          "text": "Pizza Face?",
+          "next": "q_pizza_why"
+        },
+        {
+          "id": "urcar_qpizza_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4290
+      }
+    },
+    "q_pizza_ack": {
+      "text": "Five pizza, three ale. And don't call me Pizza Face. Unless the pizza's for me.",
+      "options": [
+        {
+          "id": "urcar_qpizza_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6040
+      }
+    },
+    "q_pizza_why": {
+      "text": "DeNada wouldn't move until his earthlords fetched beer and pissa. Old habit. Every soldier I know runs on it. Also, they keep calling me Pizza Face.",
+      "options": [
+        {
+          "id": "urcar_qpizza_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_pizza_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_pizza_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_pizza_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_pizza_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qpizza_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6290
+      }
+    },
+    "q_shiny": {
+      "text": "Diplomacy with the sea god. Porcs loved shiny things, so Poseidon will too. Bring me 3 fine pearls. Shiny thing very, very pretty.",
+      "options": [
+        {
+          "id": "urcar_qshiny_take",
+          "text": "I'm on it.",
+          "next": "q_shiny_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_shiny_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_shiny_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_shiny_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qshiny_why",
+          "text": "Why, though?",
+          "next": "q_shiny_why"
+        },
+        {
+          "id": "urcar_qshiny_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5290
+      }
+    },
+    "q_shiny_ack": {
+      "text": "Three fine pearls. Ooooh. Shiny thing. Ooooh.",
+      "options": [
+        {
+          "id": "urcar_qshiny_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8290
+      }
+    },
+    "q_shiny_why": {
+      "text": "With Porbo I offered 'tribute'. Turned out tribute meant us. This time I'll offer actual shiny things first. Learn from history, Private.",
+      "options": [
+        {
+          "id": "urcar_qshiny_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_shiny_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_shiny_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_shiny_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_shiny_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qshiny_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8540
+      }
+    },
+    "q_medal": {
+      "text": "My medal is too hot to hold and I can't remember the elf it belonged to. Bring me 3 ice petals. If memory won't cool it, flowers will.",
+      "options": [
+        {
+          "id": "urcar_qmedal_take",
+          "text": "I'm on it.",
+          "next": "q_medal_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_medal_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_medal_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_medal_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qmedal_why",
+          "text": "Why, though?",
+          "next": "q_medal_why"
+        },
+        {
+          "id": "urcar_qmedal_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7040
+      }
+    },
+    "q_medal_ack": {
+      "text": "Three ice petals. Quickly. It's making my pocket steam.",
+      "options": [
+        {
+          "id": "urcar_qmedal_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5540
+      }
+    },
+    "q_medal_why": {
+      "text": "It heats every time I cast. If it explodes on the beach, Gwyneth will get called in to work. Again. She'll blame me. She'd be right.",
+      "options": [
+        {
+          "id": "urcar_qmedal_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_medal_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_medal_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_medal_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_medal_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qmedal_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5790
+      }
+    },
+    "q_pledge": {
+      "text": "My Chivalry Pledge got soggy. I pledged my life in writing, it's the rules. Now I'll pledge it to the Grand Paladin. Bring 2 Scrolls of Light.",
+      "options": [
+        {
+          "id": "urcar_qpledge_take",
+          "text": "I'm on it.",
+          "next": "q_pledge_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_pledge_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_pledge_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_pledge_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qpledge_why",
+          "text": "Why, though?",
+          "next": "q_pledge_why"
+        },
+        {
+          "id": "urcar_qpledge_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7290
+      }
+    },
+    "q_pledge_ack": {
+      "text": "Two scrolls of Light. My handwriting is impeccable. Like my surfing.",
+      "options": [
+        {
+          "id": "urcar_qpledge_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6040
+      }
+    },
+    "q_pledge_why": {
+      "text": "A Warrior pledges her life to her party on paper. Then she jumps in front of every hit. I've jumped in front of a lot of waves for this beach.",
+      "options": [
+        {
+          "id": "urcar_qpledge_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_pledge_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_pledge_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_pledge_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_pledge_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qpledge_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6290
+      }
+    },
+    "q_credit": {
+      "text": "I want to make it up to Templeton. A real medal, in public. I can't afford gold. Bring me 3 chocolate gold coins. He'll never know. Maybe.",
+      "options": [
+        {
+          "id": "urcar_qcredit_take",
+          "text": "I'm on it.",
+          "next": "q_credit_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_credit_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_credit_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_credit_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qcredit_why",
+          "text": "Why chocolate?",
+          "next": "q_credit_why"
+        },
+        {
+          "id": "urcar_qcredit_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "q_credit_ack": {
+      "text": "Three chocolate coins. Shiny side up. Don't let Phineas eat them.",
+      "options": [
+        {
+          "id": "urcar_qcredit_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "q_credit_why": {
+      "text": "Gold is expensive, Private. And Templeton named every air sprite he summoned, so he'll name the coins too. He won't eat them. Probably.",
+      "options": [
+        {
+          "id": "urcar_qcredit_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_credit_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_credit_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_credit_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_credit_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qcredit_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "q_goblin": {
+      "text": "There are goblins on this beach. I can feel it. Little footprints. Giggling. Bring me 6 torches for the night watch. No goblin gets past me.",
+      "options": [
+        {
+          "id": "urcar_qgoblin_take",
+          "text": "I'm on it.",
+          "next": "q_goblin_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_goblin_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_goblin_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_goblin_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qgoblin_why",
+          "text": "Why, though?",
+          "next": "q_goblin_why"
+        },
+        {
+          "id": "urcar_qgoblin_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7790
+      }
+    },
+    "q_goblin_ack": {
+      "text": "Six torches. If you see a goblin, scream 'Theta'. I'll come running. Slowly. Armour.",
+      "options": [
+        {
+          "id": "urcar_qgoblin_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6790
+      }
+    },
+    "q_goblin_why": {
+      "text": "Goblins steal, cheat and throw smoke bombs. One stole our treasure on a bridge once. It ended badly. For him. Mostly because Elmar laughed.",
+      "options": [
+        {
+          "id": "urcar_qgoblin_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_goblin_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_goblin_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_goblin_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_goblin_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qgoblin_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 7040
+      }
+    },
+    "q_icelord": {
+      "text": "Private Ice Lord deserves a memorial. Ice, on a beach, under a pink sun. I know. Bring me 3 Scrolls of Ice anyway. He'd want to be remembered cold.",
+      "options": [
+        {
+          "id": "urcar_qicelord_take",
+          "text": "I'm on it.",
+          "next": "q_icelord_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_icelord_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_icelord_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_icelord_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qicelord_why",
+          "text": "Why, though?",
+          "next": "q_icelord_why"
+        },
+        {
+          "id": "urcar_qicelord_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6540
+      }
+    },
+    "q_icelord_ack": {
+      "text": "Three Scrolls of Ice. Salute when you hand them over.",
+      "options": [
+        {
+          "id": "urcar_qicelord_ack_ok",
+          "text": "Theta Squad, strike!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2540
+      }
+    },
+    "q_icelord_why": {
+      "text": "He came from a dirty frost spirit and became the finest Private in Theta Squad. Dave laughed at his rank. I will never forgive Dave.",
+      "options": [
+        {
+          "id": "urcar_qicelord_why_take",
+          "text": "Fine. I'll do it.",
+          "next": "q_icelord_ack",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcar_q_icelord_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_q_icelord_done"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_icelord_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcar_qicelord_why_back",
+          "text": "Back up a bit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2790
+      }
+    },
+    "kinney": {
+      "text": "Ha! The mace is back. Sort of. Funny story: a kobold pirate, Kinney Boots, wanted it so badly I traded it for a ship ride. Bill and Steve still sing the rude song at her.",
+      "options": [
+        {
+          "id": "urcar_kn_ok",
+          "text": "So you didn't lose it.",
+          "next": "kinney2"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urcar_kinney_heard"
+        }
+      ],
+      "once": true,
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "kinney2": {
+      "text": "Officially I lost it. Unofficially it got promoted. To Pirate. Don't tell Dave. He'll say I can't promote a mace. I can and I did.",
+      "options": [
+        {
+          "id": "urcar_kn2_ok",
+          "text": "My lips are sealed.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urcar_kn2_back",
+          "text": "Wow, that's great.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "rank": {
+      "text": "Your service record, Private {name}! Let's see if you've earned another stripe. I love this part. I love it too much.",
+      "options": [
+        {
+          "id": "urcar_rk_corp",
+          "text": "Promote me to Corporal!",
+          "next": "rank_corp",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcar_q_wax_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_board_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_rank_corp"
+            }
+          ]
+        },
+        {
+          "id": "urcar_rk_serg",
+          "text": "Promote me to Sergeant!",
+          "next": "rank_serg",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcar_rank_corp"
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_porcs_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_pizza_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_rank_serg"
+            }
+          ]
+        },
+        {
+          "id": "urcar_rk_lt",
+          "text": "Make me a Lieutenant!",
+          "next": "rank_lt",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcar_rank_serg"
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_surge_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_pledge_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcar_rank_lt"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "rank_corp": {
+      "text": "By the power vested in me by me: CORPORAL {name}! Elmar was my first Corporal. Try not to set anything on fire.",
+      "options": [
+        {
+          "id": "urcar_rc_ok",
+          "text": "Yes, Captain!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_rank_corp"
+            },
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "rank_serg": {
+      "text": "SERGEANT {name}! Higher than DeNada ever got. Higher than an ice elemental. Almost as high as my opinion of myself.",
+      "options": [
+        {
+          "id": "urcar_rs_ok",
+          "text": "Yes, Captain!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_rank_serg"
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4290
+      }
+    },
+    "rank_lt": {
+      "text": "Lieutenant {name}! Same rank as my old mace AND my surfboard. You're family now. Only one Captain on this beach, though. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urcar_rl_ok",
+          "text": "Glory to the Grand Paladin!",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcar_rank_lt"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4540
+      }
+    },
+    "brother": {
+      "text": "You've earned this, {name}. I have a brother. Khn'n-Rell. Far away. Bald, red eyes, bags under them. He went... bony. Sheds his skin. Cult stuff.",
+      "options": [
+        {
+          "id": "urcar_br_more",
+          "text": "The Cult of Bones?",
+          "next": "brother2"
+        },
+        {
+          "id": "urcar_br_sorry",
+          "text": "I'm sorry.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4790
+      }
+    },
+    "brother2": {
+      "text": "Shh! Not so loud. The Grand Paladin saved twenty of us. He wasn't one. Maybe that's for the best. If you see a skeleton in a prison shirt, say I said hi.",
+      "options": [
+        {
+          "id": "urcar_br2_ok",
+          "text": "I'll say hi.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-bone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urcar_br2_back",
+          "text": "Or run.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "love": {
+      "text": "Can I tell you something, {name}? My spirit can't be tamed. Rebellious. But if I ever fall in love, I'd be a different person. Literally. So I don't. Ever.",
+      "options": [
+        {
+          "id": "urcar_lv_who",
+          "text": "Not even a little?",
+          "next": "love2"
+        },
+        {
+          "id": "urcar_lv_ok",
+          "text": "Good call.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5040
+      }
+    },
+    "love2": {
+      "text": "...Gwyneth once nodded at me. In a hallway. I thought about that nod for a year. Then I punched a porc king. Coping. Forget I said anything. That's an order.",
+      "options": [
+        {
+          "id": "urcar_lv2_ok",
+          "text": "Said what?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "wipeout": {
+      "text": "*glub* Private! Don't look! Total wipeout. Armour filled with sea. Xavius dragged me out by the pauldron. This is a tactical drip. Carry on.",
+      "options": [
+        {
+          "id": "urcar_wo_ok",
+          "text": "You okay, Captain?",
+          "next": "wipeout2"
+        },
+        {
+          "id": "urcar_wo_lol",
+          "text": "Impeccable form.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "wipeout2": {
+      "text": "Fine! A wave hit me, so I hit it back. Soldier's reflex. I counterattack anything that hurts me. Took on the entire ocean. It's a draw. Here, I found this.",
+      "options": [
+        {
+          "id": "urcar_wo2_take",
+          "text": "Thanks, Captain.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urcar_wo2_ok",
+          "text": "Go dry off.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "flare_carry": {
+      "text": "Is that an emergency flare in your pocket? Give me that hand. No, not to take it. To show you the Flare Fist grip. Thumb out. Squeeze. Never throw.",
+      "options": [
+        {
+          "id": "urcar_fc_try",
+          "text": "*squeezes*",
+          "next": "flare_carry2"
+        },
+        {
+          "id": "urcar_fc_no",
+          "text": "I'll keep my fingers.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "flare_carry2": {
+      "text": "Good! Now punch. ...Gently. That was Bill. He's fine. He's asleep again. Porcs bounce. You've got the gift, {name}.",
+      "options": [
+        {
+          "id": "urcar_fc2_ok",
+          "text": "Sorry, Bill.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "op_wax": {
+      "text": "*squeak* *squeak* Hear that? Lieutenant Surf squeaks on every turn. The enemy will hear us coming from three islands away.",
+      "options": [
+        {
+          "id": "urcar_opw_fix",
+          "text": "Need wax?",
+          "next": "q_wax"
+        },
+        {
+          "id": "urcar_opw_back",
+          "text": "Maybe it's you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "op_porcs": {
+      "text": "Shh. Bill and Steve are asleep behind that column. Day three. They copy everything I do. I took one nap. One.",
+      "options": [
+        {
+          "id": "urcar_opp_who",
+          "text": "Your porcs?",
+          "next": "porcs"
+        },
+        {
+          "id": "urcar_opp_feed",
+          "text": "Should I feed them?",
+          "next": "q_porcs"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "op_poseidon": {
+      "text": "I challenged the ocean to a duel this morning. For leadership. It sent a wave. I punched it. I think I won? Hard to tell with oceans.",
+      "options": [
+        {
+          "id": "urcar_opo_more",
+          "text": "Tell me more.",
+          "next": "poseidon"
+        },
+        {
+          "id": "urcar_opo_back",
+          "text": "You punched the ocean.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_salute": {
+      "text": "Glory to the Grand Paladin! Glory to the Grand Paladin! *twitch* Sorry. That happens when I see a seagull. Seagulls look official.",
+      "options": [
+        {
+          "id": "urcar_ops_gpo",
+          "text": "Tell me about her.",
+          "next": "gpo"
+        },
+        {
+          "id": "urcar_ops_back",
+          "text": "Glory to the Grand Paladin.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_goblin": {
+      "text": "Footprints. Little ones. In the sand. Giggling at night. You know what that means, {name}. Goblins. Vile, despicable, scum of the beach.",
+      "options": [
+        {
+          "id": "urcar_opg_watch",
+          "text": "Set up a watch?",
+          "next": "q_goblin"
+        },
+        {
+          "id": "urcar_opg_kid",
+          "text": "Could be Trusty.",
+          "next": "op_goblin2"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_goblin2": {
+      "text": "Trusty? Kallark's boy? ...Possibly. He giggles. He's small. Hm. I'll watch him too. Everyone is a suspect. Except Lieutenant Surf.",
+      "options": [
+        {
+          "id": "urcar_opg2_ok",
+          "text": "Very fair.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_medal": {
+      "text": "Ow. Ow. Ow. My medal's hot again. I cast one little Blink to grab a coconut and now my pocket's on fire. Gerald? Geraldine? Bartholomew?",
+      "options": [
+        {
+          "id": "urcar_opm_cool",
+          "text": "Want help cooling it?",
+          "next": "q_medal"
+        },
+        {
+          "id": "urcar_opm_who",
+          "text": "Whose medal?",
+          "next": "medal_who"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_pizza": {
+      "text": "Someone wrote PIZZA FACE in the sand next to my towel. Again. I have a strong suspicion it was a Barringster. They're all suspects.",
+      "options": [
+        {
+          "id": "urcar_opz_why",
+          "text": "Why Pizza Face?",
+          "next": "q_pizza"
+        },
+        {
+          "id": "urcar_opz_back",
+          "text": "I'll keep an eye out.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_plan": {
+      "text": "I've drafted the war plans. Plan A through F. We've never been this prepared. A plan AND a backup plan! It's insane!",
+      "options": [
+        {
+          "id": "urcar_opl_hear",
+          "text": "Let's hear them.",
+          "next": "war2"
+        },
+        {
+          "id": "urcar_opl_back",
+          "text": "Very prepared.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_xavius": {
+      "text": "Xavius rescued me again. Whistle, slow-motion run, the works. I wasn't drowning, I was doing a tactical sink. He gave me a pamphlet on armour.",
+      "options": [
+        {
+          "id": "urcar_opx_sink",
+          "text": "A tactical sink?",
+          "next": "xavius2"
+        },
+        {
+          "id": "urcar_opx_gear",
+          "text": "Maybe lose the armour.",
+          "next": "spellplate"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_templeton": {
+      "text": "Templeton walked past and didn't look at me. Again. He did a little hat tip at Phineas though. I think I owe that man a medal.",
+      "options": [
+        {
+          "id": "urcar_opt_fix",
+          "text": "You do.",
+          "next": "q_credit"
+        },
+        {
+          "id": "urcar_opt_why",
+          "text": "What happened?",
+          "next": "templeton"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_icelord": {
+      "text": "Moment of silence, {name}. It's the anniversary of Private Ice Lord. Or close enough. I lose track of days on vacation.",
+      "options": [
+        {
+          "id": "urcar_opi_who",
+          "text": "Who was he?",
+          "next": "icelord"
+        },
+        {
+          "id": "urcar_opi_mem",
+          "text": "Let's honour him.",
+          "next": "q_icelord"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_tosser": {
+      "text": "I Tossed Dave five spaces into the sea for 'rank inspection'. He said I can't inspect a superior. I said the sea outranks us both.",
+      "options": [
+        {
+          "id": "urcar_opto_dave",
+          "text": "You don't like Dave.",
+          "next": "dave"
+        },
+        {
+          "id": "urcar_opto_surf",
+          "text": "Toss me next!",
+          "next": "surf2"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "topics3": {
+      "text": "Still going? Splendid. You'd have lasted a week in Theta Squad. That's a record.",
+      "options": [
+        {
+          "id": "urcar_tp3_place",
+          "text": "What is this place?",
+          "next": "thalassa"
+        },
+        {
+          "id": "urcar_tp3_rank",
+          "text": "My service record.",
+          "next": "rank"
+        },
+        {
+          "id": "urcar_tp3_secret",
+          "text": "Got any secrets?",
+          "next": "secrets"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "secrets": {
+      "text": "Secrets? A captain has many. Most are about Elmar. Which one do you want, {name}?",
+      "options": [
+        {
+          "id": "urcar_sc_brother",
+          "text": "Your family?",
+          "next": "brother",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
+        },
+        {
+          "id": "urcar_sc_love",
+          "text": "Your heart?",
+          "next": "love",
+          "if": [
+            {
+              "type": "rep",
+              "min": 10
+            }
+          ]
+        },
+        {
+          "id": "urcar_sc_none",
+          "text": "Never mind.",
+          "next": "secrets_none"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "secrets_none": {
+      "text": "Earn my trust first, Private. Run errands. Feed my porcs. Then we'll talk about the things that keep a captain up at night.",
+      "options": [
+        {
+          "id": "urcar_sn_ok",
+          "text": "Yes, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5290
+      }
+    },
+    "urcar_wax_tdone": {
+      "text": "*FWOOSH* Flare-melted wax! Smooth as a parade ground. No more squeak. Here, {name}.",
+      "options": [
+        {
+          "id": "urcar_q_wax_tdone_paid",
+          "text": "Smooth sailing.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honeycomb",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_wax_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "urcar_wax_tin": {
+      "text": "Is that honeycomb? Five of them? Lieutenant Surf, stand by for waxing!",
+      "options": [
+        {
+          "id": "urcar_q_wax_tin_give",
+          "text": "Five honeycomb.",
+          "next": "urcar_wax_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_wax_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urcar_board_tdone": {
+      "text": "Good as new. Better. He has battle scars now. Very distinguished. Take these, {name}.",
+      "options": [
+        {
+          "id": "urcar_q_board_tdone_paid",
+          "text": "Get well, Lieutenant.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_board_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "urcar_board_tin": {
+      "text": "Driftwood and glue! Lieutenant Surf, you're going to be fine. Hold still.",
+      "options": [
+        {
+          "id": "urcar_q_board_tin_give",
+          "text": "Patch him up.",
+          "next": "urcar_board_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_board_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urcar_insignia_tdone": {
+      "text": "Theta, theta, theta... There. Every good wave is a Corporal now. Here, {name}, pearls for the effort.",
+      "options": [
+        {
+          "id": "urcar_q_insignia_tdone_paid",
+          "text": "Long live the waves.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_insignia_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urcar_insignia_tin": {
+      "text": "Ten shells! Shiny ones! Rank pins for the bravest waves. And you, maybe.",
+      "options": [
+        {
+          "id": "urcar_q_insignia_tin_give",
+          "text": "Ten shells.",
+          "next": "urcar_insignia_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_insignia_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urcar_porcs_tdone": {
+      "text": "*stir stir* Smell that? No, don't. Bill opened one eye. That's love. Sushi for you, {name}, no yogurt.",
+      "options": [
+        {
+          "id": "urcar_q_porcs_tdone_paid",
+          "text": "Enjoy, boys.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 10
+            },
+            {
+              "type": "take",
+              "item": "item-goatmilk",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-sushiroll",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_porcs_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urcar_porcs_tin": {
+      "text": "Sea weed AND goat milk? Fish yogurt is on, boys! Wake up! ...They're not waking up.",
+      "options": [
+        {
+          "id": "urcar_q_porcs_tin_give",
+          "text": "Here, for Bill and Steve.",
+          "next": "urcar_porcs_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 10
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_porcs_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urcar_surge_tdone": {
+      "text": "*CRACKLE* It hums! It bounces! It hit a seagull! I promote it to Lieutenant on the spot. Here, {name}.",
+      "options": [
+        {
+          "id": "urcar_q_surge_tdone_paid",
+          "text": "Glory to the mace.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-lightning_rod",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-lightning_rod",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_surge_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urcar_surge_tin": {
+      "text": "Lightning rods! Three! Lieutenant Surge the Second is about to be born!",
+      "options": [
+        {
+          "id": "urcar_q_surge_tin_give",
+          "text": "Build the mace.",
+          "next": "urcar_surge_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-lightning_rod",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_surge_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urcar_flare_tdone": {
+      "text": "*BOOM* *BOOM* *BOOM* Three waves, knocked out cold. They'll wake up as ripples. Here, {name}.",
+      "options": [
+        {
+          "id": "urcar_q_flare_tdone_paid",
+          "text": "Remind me never to annoy you.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emergencyflare",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-emergencyflare",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-lightPetal",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_flare_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urcar_flare_tin": {
+      "text": "Emergency flares! Three! Stand back, Private. This is going to be beautiful.",
+      "options": [
+        {
+          "id": "urcar_q_flare_tin_give",
+          "text": "Three flares.",
+          "next": "urcar_flare_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emergencyflare",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_flare_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urcar_pizza_tdone": {
+      "text": "Just like Danevur. DeNada would have moved for this. Probably. Here, cookies, {name}. Elven-ish.",
+      "options": [
+        {
+          "id": "urcar_q_pizza_tdone_paid",
+          "text": "To Theta Squad!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pizza",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pizza",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-dwarvenale",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_pizza_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urcar_pizza_tin": {
+      "text": "Is that pissa? And BEER? Theta Squad, morale is restored!",
+      "options": [
+        {
+          "id": "urcar_q_pizza_tin_give",
+          "text": "Five pizza, three ale.",
+          "next": "urcar_pizza_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pizza",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_pizza_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urcar_shiny_tdone": {
+      "text": "I'll leave them on the shore with a polite note. Dear Poseidon, fight me. Love, New Porbo. Here, {name}.",
+      "options": [
+        {
+          "id": "urcar_q_shiny_tdone_paid",
+          "text": "Diplomacy!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-fine",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pearl-fine",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_shiny_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urcar_shiny_tin": {
+      "text": "Shiny! Shiny thing! Ooooh! Is it for Poseidon? It's for Poseidon.",
+      "options": [
+        {
+          "id": "urcar_q_shiny_tin_give",
+          "text": "For the sea god.",
+          "next": "urcar_shiny_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-fine",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_shiny_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urcar_medal_tdone": {
+      "text": "*tsss* Ahhh. Cool. It's quiet now. It still wants a name. I'll call it Gerald. It didn't explode. Here, {name}.",
+      "options": [
+        {
+          "id": "urcar_q_medal_tdone_paid",
+          "text": "Hi, Gerald.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icePetal",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-icePetal",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_medal_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urcar_medal_tin": {
+      "text": "Ice petals! Quick, my pocket is smoking. Hand them over!",
+      "options": [
+        {
+          "id": "urcar_q_medal_tin_give",
+          "text": "Three ice petals.",
+          "next": "urcar_medal_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icePetal",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_medal_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urcar_pledge_tdone": {
+      "text": "'I, Captain Ca-Rell, pledge my life to the Grand Paladin. Again.' Signed in triplicate. Here, {name}.",
+      "options": [
+        {
+          "id": "urcar_q_pledge_tdone_paid",
+          "text": "Glory to the Grand Paladin!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_pledge_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urcar_pledge_tin": {
+      "text": "Scrolls of Light! Perfect pledge paper! Hold my board, I'm writing.",
+      "options": [
+        {
+          "id": "urcar_q_pledge_tin_give",
+          "text": "Two scrolls.",
+          "next": "urcar_pledge_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_pledge_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urcar_credit_tdone": {
+      "text": "I pinned it on him in front of everyone. He cried. Then he ate it. Then he cried more. Progress! Here, {name}.",
+      "options": [
+        {
+          "id": "urcar_q_credit_tdone_paid",
+          "text": "Well done, Captain.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolategoldencoin",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-chocolategoldencoin",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-cola",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_credit_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urcar_credit_tin": {
+      "text": "Chocolate gold! Three coins! Templeton's medal ceremony is ON.",
+      "options": [
+        {
+          "id": "urcar_q_credit_tin_give",
+          "text": "For Templeton.",
+          "next": "urcar_credit_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolategoldencoin",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_credit_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urcar_goblin_tdone": {
+      "text": "Watch set. If it's just Trusty giggling, I'll apologise. Probably. Here's pissa for the night shift, {name}.",
+      "options": [
+        {
+          "id": "urcar_q_goblin_tdone_paid",
+          "text": "Stay sharp.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-boxedpizza",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_goblin_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urcar_goblin_tin": {
+      "text": "Torches! Six of them! Tonight no goblin crosses this beach without a light in his face.",
+      "options": [
+        {
+          "id": "urcar_q_goblin_tin_give",
+          "text": "Six torches.",
+          "next": "urcar_goblin_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_goblin_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urcar_icelord_tdone": {
+      "text": "There. A little frost on the sand. It'll melt by noon. So did he. Twice. Here, {name}. He'd want you to have this.",
+      "options": [
+        {
+          "id": "urcar_q_icelord_tdone_paid",
+          "text": "Rest, Private.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-ice",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-ice",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urcar_q_icelord_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urcar_icelord_tin": {
+      "text": "Scrolls of Ice. Salute, Private. For Private Ice Lord.",
+      "options": [
+        {
+          "id": "urcar_q_icelord_tin_give",
+          "text": "*salutes*",
+          "next": "urcar_icelord_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-ice",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcar_q_icelord_tin_later",
+          "text": "Not yet, Captain.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    }
+  }
+}

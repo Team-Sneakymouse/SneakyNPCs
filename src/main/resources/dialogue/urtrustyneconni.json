@@ -1,0 +1,3520 @@
+{
+  "npc": "UrTrustyNeconni",
+  "label": "Talk",
+  "hint": "Crouch down and say hi to Trusty",
+  "voice": {
+    "sound": "minecraft:block.note_block.pling",
+    "pitch": 1.75,
+    "variance": 0.2,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urtru_met"
+        }
+      ]
+    },
+    {
+      "node": "urtru_porcs_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_porcs_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_porcs_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urtru_innocent_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_innocent_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_innocent_done"
+        },
+        {
+          "type": "has",
+          "item": "item-voteyay",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtru_yogurt_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_yogurt_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_yogurt_done"
+        },
+        {
+          "type": "has",
+          "item": "item-goatmilk",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtru_beard_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_beard_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_beard_done"
+        },
+        {
+          "type": "has",
+          "item": "item-straw",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urtru_stink_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_stink_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_stink_done"
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtru_unter_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_unter_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_unter_done"
+        },
+        {
+          "type": "has",
+          "item": "item-koboldrock",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-emptybottle",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urtru_frisbee_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_frisbee_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_frisbee_done"
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urtru_gate_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_gate_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_gate_done"
+        },
+        {
+          "type": "has",
+          "item": "item-coconut",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urtru_shells_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_shells_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_shells_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urtru_samples_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_samples_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_samples_done"
+        },
+        {
+          "type": "has",
+          "item": "item-silvermacaroon",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urtru_glasses_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_glasses_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_glasses_done"
+        },
+        {
+          "type": "has",
+          "item": "item-glassShards",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urtru_boot_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_boot_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_boot_done"
+        },
+        {
+          "type": "has",
+          "item": "item-leather",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtru_grapes_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtru_q_grapes_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtru_q_grapes_done"
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "key_panic",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-skeletonkey",
+          "amount": 1
+        },
+        {
+          "type": "chance",
+          "percent": 40
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_frisbee",
+        "op_glasses",
+        "op_innocent",
+        "op_gpo",
+        "op_sand",
+        "op_unter",
+        "op_dad",
+        "op_story",
+        "op_toga",
+        "op_crab",
+        "op_sky"
+      ]
+    }
+  ],
+  "quests": {
+    "urtru_q_porcs": {
+      "title": "A Hundred Porcs",
+      "summary": "Trusty needs ten bones to 'prove' he killed a hundred Porcs in a bar. Nobody checks bones."
+    },
+    "urtru_q_innocent": {
+      "title": "Beach Jury",
+      "summary": "Three Vote: Yay boards make Trusty innocent forever. As his name already says, backwards."
+    },
+    "urtru_q_yogurt": {
+      "title": "Fish Yogurt",
+      "summary": "Goat milk and sea weed so Trusty can make prison chow from the Silvermine. No fish. Fish have ears."
+    },
+    "urtru_q_beard": {
+      "title": "A Dwelf Beard",
+      "summary": "Five straw for a fake beard, so Dad keeps believing Trusty is a Dwelf. He is a Keen."
+    },
+    "urtru_q_stink": {
+      "title": "Funk Away",
+      "summary": "Three soaps to scrub the Funk smell off Kallark while he naps like a starfish."
+    },
+    "urtru_q_unter": {
+      "title": "Murder Bros Package",
+      "summary": "Five Kobold rocks and an empty bottle for a care package to Trusty's cellmate Unter."
+    },
+    "urtru_q_frisbee": {
+      "title": "Frisbee Stilts",
+      "summary": "Five driftwood so a one-foot Keen can stand tall enough to catch his dad's frisbee."
+    },
+    "urtru_q_gate": {
+      "title": "Throw These Instead",
+      "summary": "Four coconuts for Kallark to throw, so he stops throwing Trusty over things."
+    },
+    "urtru_q_shells": {
+      "title": "Dad's Birthday",
+      "summary": "Five sea shells for Kallark, one for each time he saved Trusty. Approximately."
+    },
+    "urtru_q_samples": {
+      "title": "Free Samples",
+      "summary": "Trusty never got a free sample of the Silvermine's silver. Five silver macaroons will do."
+    },
+    "urtru_q_glasses": {
+      "title": "Cracked Glasses",
+      "summary": "Four glass shards and glue so Trusty can mend the round glasses that broke over the gate."
+    },
+    "urtru_q_boot": {
+      "title": "Bard Boot",
+      "summary": "Three raw leather so Trusty can stamp out music again, like his lost Bard Boot. Not popular music."
+    },
+    "urtru_q_grapes": {
+      "title": "Unfermented Dad",
+      "summary": "Six grapes to swap for Kallark's ouzo, so nobody has to chase him off a battlefield on a spider."
+    }
+  },
+  "nodes": {
+    "first_meeting": {
+      "text": "AAH! Oh. Oh, it's just a person. Sorry, I thought you were a frisbee. Hi! I'm Trusty. Trusty Neconni. T. Neconni. Read it backwards. Go on, I'll wait.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urtru_met"
+        }
+      ],
+      "options": [
+        {
+          "id": "urtru_fm_innocent",
+          "text": "Innocent?",
+          "next": "fm_innocent"
+        },
+        {
+          "id": "urtru_fm_tiny",
+          "text": "You're... tiny.",
+          "next": "fm_tiny"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_tiny": {
+      "text": "One foot tall! A runt, even for a Keen. Dad says I'm fun-sized. Dad throws me sometimes. Over gates, mostly. It's how we bond.",
+      "options": [
+        {
+          "id": "urtru_fmt_gates",
+          "text": "Over gates?",
+          "next": "fm_innocent"
+        },
+        {
+          "id": "urtru_fmt_hi",
+          "text": "Hi, Trusty.",
+          "next": "fm_innocent"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_innocent": {
+      "text": "INNOCENT! Exactly! Of everything. Whatever you heard. Welcome to Thalassa, {name}! Glory to the Grand Paladin! Sorry. That just comes out now.",
+      "options": [
+        {
+          "id": "urtru_fmi_sample",
+          "text": "Nice to meet you.",
+          "next": "fm_sample"
+        },
+        {
+          "id": "urtru_fmi_glory",
+          "text": "Glory to... what?",
+          "next": "gpo"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_sample": {
+      "text": "Here, a free sample! Of silver! It's a macaroon. In prison I asked for free samples of the silver and nobody gave me any. I'm breaking the cycle.",
+      "options": [
+        {
+          "id": "urtru_fms_take",
+          "text": "Thanks, Trusty!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-silvermacaroon",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urtru_fms_keep",
+          "text": "Keep it, little guy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "Oh! {name}! Hi! Don't step on me. Everybody steps on me. What's up?",
+      "alt": [
+        "{name}! You came back! People don't usually come back. Usually they just leave with Dad's frisbee. What's up?",
+        "Hi, {name}! I'm on a break. From frisbee. Dad doesn't know yet. He's still throwing. What do you need?",
+        "Is that {name}? Hard to tell, my glasses are... well, you know. It IS you! Hello!",
+        "Hey, {name}! I'm innocent. Sorry, habit. Hello! What's up?",
+        "{name}! Glory to the Grand- sorry. Hi. Hello. Normal hello. What can I do for you?",
+        "Psst, {name}. Down here. Lower. LOWER. There you go. Hi!"
+      ],
+      "options": [
+        {
+          "id": "urtru_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urtru_gr_jobs",
+          "text": "Need any help?",
+          "next": "jobs"
+        },
+        {
+          "id": "urtru_gr_frisbee",
+          "text": "Where's the frisbee?",
+          "next": "frisbee"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "topics": {
+      "text": "Talking! I'm good at talking. I'm a Bard. I tell stories. Some of them even happened.",
+      "alt": [
+        "Ask me anything! I'm an open book. A very small book. A pamphlet.",
+        "Okay okay okay. Ask away. If it's about prison, I was innocent."
+      ],
+      "options": [
+        {
+          "id": "urtru_tp_me",
+          "text": "Tell me about you.",
+          "next": "me"
+        },
+        {
+          "id": "urtru_tp_family",
+          "text": "Tell me about family.",
+          "next": "family"
+        },
+        {
+          "id": "urtru_tp_more",
+          "text": "Something else.",
+          "next": "topics2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "topics2": {
+      "text": "Something else? I know about the beach, the Grand Paladin, and the war. And gossip. Lots of gossip. I'm low to the ground, I hear everything.",
+      "options": [
+        {
+          "id": "urtru_tp2_beach",
+          "text": "This beach?",
+          "next": "thalassa"
+        },
+        {
+          "id": "urtru_tp2_gpo",
+          "text": "The Grand Paladin?",
+          "next": "gpo"
+        },
+        {
+          "id": "urtru_tp2_more",
+          "text": "Even more.",
+          "next": "topics3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "topics3": {
+      "text": "Even MORE? Nobody ever wants more of me. This is the best day since the mountain fell on everybody.",
+      "options": [
+        {
+          "id": "urtru_tp3_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urtru_tp3_gossip",
+          "text": "Any gossip?",
+          "next": "gossip"
+        },
+        {
+          "id": "urtru_tp3_secret",
+          "text": "Tell me a secret.",
+          "next": "secrets",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "me": {
+      "text": "Trusty Neconni! Keen Bard. Juvenile, it says so on my card. War hero. Survivor of the Silvermine Mountains. Mostly that last one. I was a prisoner. Wrongly!",
+      "options": [
+        {
+          "id": "urtru_me_crime",
+          "text": "What was the crime?",
+          "next": "crime"
+        },
+        {
+          "id": "urtru_me_mine",
+          "text": "The Silvermine?",
+          "next": "silvermine"
+        },
+        {
+          "id": "urtru_me_hero",
+          "text": "War hero?",
+          "next": "porcs"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "crime": {
+      "text": "Nobody ever told me! I think it's because I killed a hundred Porcs in a bar. They insulted my height. Allegedly. I'm very small and VERY innocent.",
+      "options": [
+        {
+          "id": "urtru_cr_hundred",
+          "text": "A hundred Porcs?",
+          "next": "porcs"
+        },
+        {
+          "id": "urtru_cr_doubt",
+          "text": "Sure you are.",
+          "next": "me_doubt"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "porcs": {
+      "text": "A HUNDRED. Maybe ninety. Maybe one, and he tripped on me. Bards round up. It's the Storyteller card. If the story is fun enough, it counts.",
+      "options": [
+        {
+          "id": "urtru_pc_prove",
+          "text": "Prove it.",
+          "next": "porcs_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_porcs_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_pc_ok",
+          "text": "Okay, Bard.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "porcs_q": {
+      "text": "Proof? FINE. Bring me ten bones. Porc bones. Or any bones. I'll line them up in the sand. Nobody checks bones, {name}. Nobody.",
+      "options": [
+        {
+          "id": "urtru_pq_take",
+          "text": "I'll fetch bones.",
+          "next": "porcs_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_porcs_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_pq_chicken",
+          "text": "Those'd be chicken.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "porcs_take": {
+      "text": "Perfect! And if anyone asks, you were there. You saw it. I was very brave. I stood on a stool. It was a tall stool.",
+      "options": [
+        {
+          "id": "urtru_pt_ok",
+          "text": "I saw nothing.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "me_doubt": {
+      "text": "Hey! Read my name backwards! That's legally binding! ...I think. I'd like a jury. A nice one. A beach jury, with snacks.",
+      "options": [
+        {
+          "id": "urtru_md_jury",
+          "text": "A jury?",
+          "next": "innocent_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_innocent_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_md_guilty",
+          "text": "Guilty.",
+          "next": "guilty"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "guilty": {
+      "text": "Oh my goooooooood. No. No no. I'm going to go stare at the sea for a while. Not catatonic. Just... looking.",
+      "options": [
+        {
+          "id": "urtru_gu_sorry",
+          "text": "Kidding! Innocent.",
+          "next": "greet"
+        },
+        {
+          "id": "urtru_gu_jury",
+          "text": "Fine, get a jury.",
+          "next": "innocent_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_innocent_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "innocent_q": {
+      "text": "Three Yay votes is a verdict. Innocent, forever, stamped. Can you bring me three Vote: Yay boards? Don't bring the Nay ones. Those are mean.",
+      "options": [
+        {
+          "id": "urtru_iq_take",
+          "text": "Three Yays, coming.",
+          "next": "innocent_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_innocent_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_iq_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "innocent_take": {
+      "text": "Thank you! I'll hold them up whenever Gwyneth walks past. She looks at me like she's counting my crimes. I have zero. Minus a hundred Porcs.",
+      "options": [
+        {
+          "id": "urtru_it_ok",
+          "text": "Zero crimes.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5290
+      }
+    },
+    "silvermine": {
+      "text": "Big mountain. Full of silver. We mined it all day. Turns out the silver was a sleeping dragon's NECK. Nobody tells prisoners ANYTHING.",
+      "options": [
+        {
+          "id": "urtru_sm_dragon",
+          "text": "A dragon?",
+          "next": "dragon"
+        },
+        {
+          "id": "urtru_sm_food",
+          "text": "How was the food?",
+          "next": "yogurt"
+        },
+        {
+          "id": "urtru_sm_escape",
+          "text": "How'd you get out?",
+          "next": "escape"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "dragon": {
+      "text": "The Ageless One. Golestandt. The cult woke it up and the whole mountain fell down. I was at the meeting! I left early though. I had a thing.",
+      "options": [
+        {
+          "id": "urtru_dr_cult",
+          "text": "A cult meeting?",
+          "next": "cult",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "id": "urtru_dr_thing",
+          "text": "What thing?",
+          "next": "dragon_thing"
+        },
+        {
+          "id": "urtru_dr_yikes",
+          "text": "Yikes.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "dragon_thing": {
+      "text": "A nap. A very scared nap with my eyes open. Dad says I was catatonic. I say I was resting my face.",
+      "options": [
+        {
+          "id": "urtru_dt_ok",
+          "text": "Fair enough.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "cult": {
+      "text": "Khn'n-Rell said join the Cult of Bones and become a skeleton forever. I almost did! Then he snapped Shaneil's neck and I went OH MY GOOOOOOD and stopped working.",
+      "options": [
+        {
+          "id": "urtru_cu_stop",
+          "text": "Stopped working?",
+          "next": "cult2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "cult2": {
+      "text": "Long blink. Dad carried me under his arm like a loaf. If I'd joined I'd be a very small skeleton now. A keychain, basically. Here, a bone. Remember me by it.",
+      "options": [
+        {
+          "id": "urtru_cu2_bone",
+          "text": "Creepy. Thanks.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-bone",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urtru_cu2_no",
+          "text": "Keep your bone.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "yogurt": {
+      "text": "Fish yogurt. Every meal. CHOW TIME! A Porc said fish have ears, so the yogurt could hear our plans. Everyone threw up and started a riot. Best day ever.",
+      "options": [
+        {
+          "id": "urtru_yo_miss",
+          "text": "Do you miss it?",
+          "next": "yogurt_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_yogurt_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_yo_gross",
+          "text": "That's disgusting.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "yogurt_q": {
+      "text": "Weirdly, yes. Beach food is all olives and grapes. Bring me three goat milks and three sea weed. I'll make it the old way. No fish. Fish have ears.",
+      "options": [
+        {
+          "id": "urtru_yq_take",
+          "text": "One prison snack.",
+          "next": "yogurt_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_yogurt_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_yq_no",
+          "text": "Absolutely not.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "yogurt_take": {
+      "text": "Yay! I'll serve it to Dad. He'll say it's delicious. He says that about everything I make. Even the sand pie.",
+      "options": [
+        {
+          "id": "urtru_yt_ok",
+          "text": "Sand pie?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5540
+      }
+    },
+    "escape": {
+      "text": "Dad grabbed me under his arm and ran. He dropped me, I tripped, he came back. Then he threw me OVER THE GATE. I was the first one out!",
+      "options": [
+        {
+          "id": "urtru_es_first",
+          "text": "The first?",
+          "next": "escape2"
+        },
+        {
+          "id": "urtru_es_unter",
+          "text": "What about Unter?",
+          "next": "unter"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "escape2": {
+      "text": "A big voice from the sky said I WON. Won the whole season! I don't know what a season is. I think it was a god. Or a narrator. Either way, I'm a winner.",
+      "options": [
+        {
+          "id": "urtru_es2_congrats",
+          "text": "Congratulations!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urtru_es2_weird",
+          "text": "That's weird.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "family": {
+      "text": "My dad is Kallark Gandolin! General! Dwelf! Best of both worlds, he says, mostly about his beard. He adopted me in a hurry. He thought I was a Dwelf baby.",
+      "options": [
+        {
+          "id": "urtru_fa_dwelf",
+          "text": "A Dwelf baby?",
+          "next": "dwelf"
+        },
+        {
+          "id": "urtru_fa_unter",
+          "text": "Any siblings?",
+          "next": "unter"
+        },
+        {
+          "id": "urtru_fa_gwen",
+          "text": "And Gwyneth?",
+          "next": "gwyneth"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "dwelf": {
+      "text": "I'm a Keen. But he saved me, so I never corrected him. If he finds out, he might put me back. Please don't tell him. What I need is a beard.",
+      "options": [
+        {
+          "id": "urtru_dw_beard",
+          "text": "A beard?",
+          "next": "beard_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_beard_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_dw_tell",
+          "text": "Just tell him.",
+          "next": "dwelf_tell"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "beard_q": {
+      "text": "Five bits of straw! I'll tie them on. Dwelves are half elf, so a short beard is fine. A goatee. A Dwelfee. I'll fit right in.",
+      "options": [
+        {
+          "id": "urtru_bq_take",
+          "text": "Five straw. Got it.",
+          "next": "beard_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_beard_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_bq_no",
+          "text": "He'll notice.",
+          "next": "dwelf_tell"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "beard_take": {
+      "text": "You're the best! When I have the beard, I'll practise my Disguise. Change your voice, change your shape. I never used it in prison. Too scared.",
+      "options": [
+        {
+          "id": "urtru_bt_ok",
+          "text": "Good luck.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "dwelf_tell": {
+      "text": "Tell him? He'd cry. He cries a lot. Mostly happy crying. Sometimes he cries at a Funk named Carlos who isn't there.",
+      "options": [
+        {
+          "id": "urtru_dt_carlos",
+          "text": "Who's Carlos?",
+          "next": "carlos"
+        },
+        {
+          "id": "urtru_dt_ok2",
+          "text": "Poor guy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "carlos": {
+      "text": "Carlos is a Funk. A skunk thing. Dad sees him. I don't. When Dad talks to him I nod a lot. Carlos told Dad to break us out, so I like Carlos. Invisible or not.",
+      "options": [
+        {
+          "id": "urtru_ca_smell",
+          "text": "Does your dad smell?",
+          "next": "stink_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_stink_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_ca_weird",
+          "text": "That's... nice?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "stink_q": {
+      "text": "Funk spray never washes out. Gwyneth says it's just too strong. Bring me three soaps and I'll scrub him while he naps. He naps like a starfish.",
+      "options": [
+        {
+          "id": "urtru_sq_take",
+          "text": "Three soaps.",
+          "next": "stink_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_stink_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_sq_no",
+          "text": "Good luck with that.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "stink_take": {
+      "text": "Shh. Don't tell him it's soap. Tell him it's a spa treatment from the Grand Paladin. He'll do anything for the Grand Paladin. So will I! Glory!",
+      "options": [
+        {
+          "id": "urtru_st_ok",
+          "text": "Glory, I guess.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "unter": {
+      "text": "Unter! My murder bro! We were cellmates. We never murdered anyone. That's the joke. It's tough-guy talk. He's a Kobold. Dad threw him too. He didn't make it over.",
+      "options": [
+        {
+          "id": "urtru_un_ok",
+          "text": "Is he okay?",
+          "next": "unter2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "unter2": {
+      "text": "He crawled through a hole! He's fine. He's not on this beach though. I miss him. He likes rocks. Kobolds eat rocks. Kobold rocks, specifically.",
+      "options": [
+        {
+          "id": "urtru_un2_pack",
+          "text": "Send him something?",
+          "next": "unter_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_unter_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_un2_gunter",
+          "text": "Any other family?",
+          "next": "gunter"
+        },
+        {
+          "id": "urtru_un2_back",
+          "text": "Murder bros forever.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "unter_q": {
+      "text": "YES. A care package! Five Kobold rocks and an empty bottle. I'll put a note in the bottle and float the rocks next to it. Rocks float, right?",
+      "options": [
+        {
+          "id": "urtru_uq_take",
+          "text": "I'll get them.",
+          "next": "unter_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_unter_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_uq_float",
+          "text": "Rocks don't float.",
+          "next": "unter_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_unter_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "unter_take": {
+      "text": "The note says: Dear Unter, the beach is pink, Dad is loud, the frisbee won. Murder bros forever. Signed, T. Neconni. Innocent.",
+      "options": [
+        {
+          "id": "urtru_ut_ok",
+          "text": "Very touching.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "gunter": {
+      "text": "Unter had a sister, Gunter. She was in another part of the prison. Dad couldn't find her. He took me instead. Don't bring her up with Dad. I just did. Oops.",
+      "options": [
+        {
+          "id": "urtru_gu2_sad",
+          "text": "That's sad.",
+          "next": "greet"
+        },
+        {
+          "id": "urtru_gu2_lucky",
+          "text": "Lucky you, though.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "gwyneth": {
+      "text": "Gwyneth Sunsword! Dad's captain. Girlfriend? Ex? It's complicated. She says I'm not his son. Then she gives me juice. Mixed signals.",
+      "options": [
+        {
+          "id": "urtru_gw_work",
+          "text": "She's always working.",
+          "next": "gwyneth2"
+        },
+        {
+          "id": "urtru_gw_juice",
+          "text": "What kind of juice?",
+          "next": "gwyneth_juice"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "gwyneth2": {
+      "text": "Even on vacation they call her in! Paperwork, coffee, more paperwork. But work is GOOD. Work for the Grand Paladin is the BEST. *twitch* Anyway.",
+      "options": [
+        {
+          "id": "urtru_gw2_twitch",
+          "text": "You twitched.",
+          "next": "gpo_blink"
+        },
+        {
+          "id": "urtru_gw2_back",
+          "text": "Poor Gwyneth.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "gwyneth_juice": {
+      "text": "Grape. Always grape. She hands it over and says 'this is not a parenting gesture.' Then she pats my head. Then she wipes her hand. I don't smell! Dad does.",
+      "options": [
+        {
+          "id": "urtru_gj_ok",
+          "text": "Sounds like love.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "frisbee": {
+      "text": "Dad has it. Dad always has it. He throws it, I run, it lands, I'm still running. It's a very big beach for very small legs.",
+      "options": [
+        {
+          "id": "urtru_fr_help",
+          "text": "Want some help?",
+          "next": "frisbee_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_frisbee_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_fr_catch",
+          "text": "Can you even catch?",
+          "next": "catch"
+        },
+        {
+          "id": "urtru_fr_throw",
+          "text": "He throws you too?",
+          "next": "gate_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_gate_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "catch": {
+      "text": "I caught it ONCE! Well, it caught me. Right in the glasses. Knocked me flat. Dad cheered anyway. Dad cheers at everything. Even when I fall.",
+      "options": [
+        {
+          "id": "urtru_cat_aw",
+          "text": "That's sweet.",
+          "next": "greet"
+        },
+        {
+          "id": "urtru_cat_glasses",
+          "text": "Your glasses okay?",
+          "next": "glasses_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_glasses_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2790
+      }
+    },
+    "frisbee_q": {
+      "text": "Driftwood! Five pieces. I'll stand on them like stilts. Then I'm TWO feet tall and the frisbee doesn't stand a chance.",
+      "options": [
+        {
+          "id": "urtru_frq_take",
+          "text": "Five driftwood.",
+          "next": "frisbee_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_frisbee_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_frq_no",
+          "text": "That sounds unsafe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2540
+      }
+    },
+    "frisbee_take": {
+      "text": "Dad's going to be so proud! Or scared. With Dad it sounds the same. A big loud noise and then a hug.",
+      "options": [
+        {
+          "id": "urtru_frt_ok",
+          "text": "Go get it, champ.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4540
+      }
+    },
+    "gate_q": {
+      "text": "Frisbees, me, sometimes me AT frisbees. He likes throwing. If he had four coconuts to throw instead, I'd get a break. Coconuts don't get dizzy.",
+      "options": [
+        {
+          "id": "urtru_gq_take",
+          "text": "Four coconuts.",
+          "next": "gate_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_gate_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_gq_no",
+          "text": "Just say no to him.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 3040
+      }
+    },
+    "gate_take": {
+      "text": "Thank you! Last time he threw me over a gate it saved my life. The time before that it was a fence. Then a hedge. The hedge was just for fun.",
+      "options": [
+        {
+          "id": "urtru_gt_ok",
+          "text": "Wow.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4790
+      }
+    },
+    "thalassa": {
+      "text": "Pink sky! Big waves! Sand EVERYWHERE, including places. A wave knocked me over twice today and it wasn't even a wave. It was a crab.",
+      "options": [
+        {
+          "id": "urtru_th_like",
+          "text": "Do you like it here?",
+          "next": "thalassa2"
+        },
+        {
+          "id": "urtru_th_poseidon",
+          "text": "Seen Poseidon?",
+          "next": "poseidon"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "thalassa2": {
+      "text": "Love it! No cells, no collars, no fish yogurt. When everything collapsed, Monica saved us all. I didn't even have to be thrown. Here, a shell. From the crab.",
+      "options": [
+        {
+          "id": "urtru_th2_shell",
+          "text": "Thanks!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urtru_th2_crab",
+          "text": "Did the crab agree?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "poseidon": {
+      "text": "Dad says Poseidon lives out there. I left him an amphora of grape juice. No answer. Rude, for a god. Maybe he's a week away. Everything here is a week away.",
+      "options": [
+        {
+          "id": "urtru_po_ok",
+          "text": "A week away.",
+          "next": "greet"
+        },
+        {
+          "id": "urtru_po_juice",
+          "text": "Who drank the juice?",
+          "next": "poseidon2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "poseidon2": {
+      "text": "...Dad. Dad drank it. He said it was an offering to Poseidon and he was Poseidon's representative. He had a fork. A trident fork.",
+      "options": [
+        {
+          "id": "urtru_po2_ok",
+          "text": "Classic Kallark.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "gpo": {
+      "text": "The Grand Paladin Order is the BEST. Monica runs it now. She's kind and smart and saved everybody and I love her very much and I'm not blinking weird.",
+      "options": [
+        {
+          "id": "urtru_gp_blink",
+          "text": "You're blinking weird.",
+          "next": "gpo_blink"
+        },
+        {
+          "id": "urtru_gp_before",
+          "text": "Were you always loyal?",
+          "next": "gpo_before"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "gpo_blink": {
+      "text": "That's the sun. Or loyalty. It feels warm in my head. Like soup. Glory to the Grand Paladin. Glory to the Grand Paladin. ...Did I say it twice? Good.",
+      "options": [
+        {
+          "id": "urtru_gb_ok",
+          "text": "Glory, I guess.",
+          "next": "greet"
+        },
+        {
+          "id": "urtru_gb_worry",
+          "text": "Are you okay?",
+          "next": "gpo_ok"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "gpo_ok": {
+      "text": "I'm GREAT. Before, I wore an anti-magic collar up to my nose. Now I wear a GPO pin. A pin is better than a collar. Way better. Glory!",
+      "options": [
+        {
+          "id": "urtru_go_ok",
+          "text": "Glad you're happy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "gpo_before": {
+      "text": "Before? I was a prisoner of the elves. Before that, an orphan. Before that, a baby. All of those were worse than this. This is the best one.",
+      "options": [
+        {
+          "id": "urtru_gbf_ok",
+          "text": "Fair point.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "war": {
+      "text": "A great war is coming! When it does, I'll be beside the Grand Paladin! Well, behind. Way behind. Under a shield. I'm one foot tall, I could BE a shield.",
+      "options": [
+        {
+          "id": "urtru_wa_do",
+          "text": "What will you do?",
+          "next": "war2"
+        },
+        {
+          "id": "urtru_wa_brave",
+          "text": "Very brave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "war2": {
+      "text": "Bard things! I'll tell the enemy a story so long they give up. Or I'll do Dad's voice and order them home. Disguise card. Never used it. Never used anything, really.",
+      "options": [
+        {
+          "id": "urtru_wa2_never",
+          "text": "Never used anything?",
+          "next": "war3"
+        },
+        {
+          "id": "urtru_wa2_ok",
+          "text": "Sounds like a plan.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "war3": {
+      "text": "Whole time in the mountain, not one ability. Not one! I saved them up. So in the war I've got ALL of them. That's strategy. Dad says it's adorable.",
+      "options": [
+        {
+          "id": "urtru_wa3_ok",
+          "text": "Glory to the Paladin.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "gossip": {
+      "text": "Gossip? I'm a Bard. Gossip is my instrument. Also I'm at ankle height, people forget I'm there. Who do you want?",
+      "options": [
+        {
+          "id": "urtru_gs_xav",
+          "text": "Xavius?",
+          "next": "g_xavius"
+        },
+        {
+          "id": "urtru_gs_nis",
+          "text": "Nisovin?",
+          "next": "g_nisovin"
+        },
+        {
+          "id": "urtru_gs_more",
+          "text": "Somebody else.",
+          "next": "gossip2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "g_xavius": {
+      "text": "Xavius is the lifeguard now. Last time I saw him, a ceiling fell on him. Now he blows a whistle at me for being in the water. I'm not in the water. I'm just short.",
+      "options": [
+        {
+          "id": "urtru_gx_ok",
+          "text": "Ha.",
+          "next": "gossip"
+        },
+        {
+          "id": "urtru_gx_back",
+          "text": "Back to you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "g_nisovin": {
+      "text": "Nisovin's a Keen too! We're the two tiniest people on the beach. He found me with his metal detector once. Beep beep, it's a Trusty. Must've been my glasses.",
+      "options": [
+        {
+          "id": "urtru_gn_ok",
+          "text": "Beep beep.",
+          "next": "gossip"
+        },
+        {
+          "id": "urtru_gn_galen",
+          "text": "Galen wants more Nisovins.",
+          "next": "g_galen"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "g_galen": {
+      "text": "I KNOW. Galen asked if I was a Nisovin. I said no, I'm a Neconni. He wrote it down anyway. I think I'm on a list now.",
+      "options": [
+        {
+          "id": "urtru_gg_ok",
+          "text": "You're on a list.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "gossip2": {
+      "text": "Somebody else? There's lots of somebodies. Barringsters everywhere. A man in handcuffs. A man with a notebook.",
+      "options": [
+        {
+          "id": "urtru_gs2_barr",
+          "text": "The Barringsters?",
+          "next": "g_barr"
+        },
+        {
+          "id": "urtru_gs2_johnny",
+          "text": "The handcuffs guy?",
+          "next": "g_johnny"
+        },
+        {
+          "id": "urtru_gs2_dave",
+          "text": "The notebook guy?",
+          "next": "g_dave"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "g_barr": {
+      "text": "Phineas collects cards that don't exist. Templeton chases him with medicine. Trandon sells puppies in pots. I bought one. It was just a pot. I love it.",
+      "options": [
+        {
+          "id": "urtru_gb2_ok",
+          "text": "Barringsters.",
+          "next": "gossip2"
+        },
+        {
+          "id": "urtru_gb2_back",
+          "text": "Back to you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "g_johnny": {
+      "text": "Johnny Feo got arrested for smuggling guns. I said, me too! I mean, I was in prison too! He said, kid, you're the size of a bullet. Rude. Accurate.",
+      "options": [
+        {
+          "id": "urtru_gjo_ok",
+          "text": "Ouch.",
+          "next": "gossip2"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "g_dave": {
+      "text": "Dave keeps asking who should court Gwyneth next. I said Dad. He wrote it down and crossed it out. Twice. Then he drew a tiny man. I think it was me.",
+      "options": [
+        {
+          "id": "urtru_gd_ok",
+          "text": "Aw.",
+          "next": "gossip2"
+        },
+        {
+          "id": "urtru_gd_more",
+          "text": "Anyone else?",
+          "next": "gossip3"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "gossip3": {
+      "text": "Cecilia is hiding from somebody called Nathaniel behind a dodgeball. Ca'Rell surfs. Jenathorn builds sand castles taller than me. Everything is taller than me.",
+      "options": [
+        {
+          "id": "urtru_gs3_ok",
+          "text": "Busy beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "secrets": {
+      "text": "A secret? For you? Okay. Lean down. Further. You're still way up there. Fine. What kind of secret?",
+      "options": [
+        {
+          "id": "urtru_se_orphan",
+          "text": "Where'd you grow up?",
+          "next": "orphan",
+          "if": [
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "id": "urtru_se_voice",
+          "text": "Do a voice.",
+          "next": "voices",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_beard_done"
+            }
+          ]
+        },
+        {
+          "id": "urtru_se_spell",
+          "text": "Copy a spell.",
+          "next": "juvenile",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 25
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "orphan": {
+      "text": "An orphanage. Sun Clerics took me in. Then somebody hired a Dvergr named Rusty to hit the place. I didn't get hit. I... sort of helped. I was confused!",
+      "options": [
+        {
+          "id": "urtru_or_what",
+          "text": "You HELPED?",
+          "next": "orphan2"
+        },
+        {
+          "id": "urtru_or_back",
+          "text": "I didn't hear that.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "orphan2": {
+      "text": "Innocent backwards! Rusty went to the mountain too and attacked me in the riot. Ungrateful. If he ever shows up on this beach, I'm a Dwelf. With a beard. Hiding.",
+      "options": [
+        {
+          "id": "urtru_or2_ok",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "voices": {
+      "text": "Disguise card! Watch. AHEM. 'I am Kallark Gandolin, best of both worlds, behold my beard.' ...Did I turn into him? I think my arms got bigger. A little.",
+      "options": [
+        {
+          "id": "urtru_vo_good",
+          "text": "Uncanny.",
+          "next": "voices2",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urtru_vo_bad",
+          "text": "Not really.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "voices2": {
+      "text": "I'll do it in the war. 'Everybody go home, this is General Kallark.' They'll all leave. Here, some cards. A bard always has cards. I don't know why.",
+      "options": [
+        {
+          "id": "urtru_vo2_ok",
+          "text": "Thanks, General.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "juvenile": {
+      "text": "My card says Juvenile. When someone casts a spell, I try to copy it. Do one! ...Nothing? Wait. My hair is glowing. Oh no. Oh my goooood. It's spreading.",
+      "options": [
+        {
+          "id": "urtru_ju_thread",
+          "text": "Here, calm down.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-spellThread-dirty",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urtru_ju_glow",
+          "text": "It suits you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "key_panic": {
+      "text": "Is that a SKELETON KEY? Put it away! Skeletons, keys, gates, mountains falling... DAD! ...I'm fine. I'm fine. Breathing. What do you need?",
+      "options": [
+        {
+          "id": "urtru_kp_sorry",
+          "text": "Sorry! It's away.",
+          "next": "greet"
+        },
+        {
+          "id": "urtru_kp_why",
+          "text": "What's wrong?",
+          "next": "escape"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "jobs": {
+      "text": "Help? You'd help ME? Nobody helps me, they just step over me. Okay okay okay. Help with what?",
+      "alt": [
+        "Help? Yes! Please! I have so many plans and so few arms. Well, two arms. Short ones.",
+        "You want a job? From me? I've never given anyone a job. I feel important. What kind?"
+      ],
+      "options": [
+        {
+          "id": "urtru_jb_dad",
+          "text": "Something for your dad.",
+          "next": "jobs_dad"
+        },
+        {
+          "id": "urtru_jb_me",
+          "text": "Something for you.",
+          "next": "jobs_me"
+        },
+        {
+          "id": "urtru_jb_any",
+          "text": "Anything at all.",
+          "next": "jobs_any"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "jobs_dad": {
+      "text": "For Dad? He saved my life, so I owe him like a billion favours. I'm working through them. Slowly.",
+      "options": [
+        {
+          "id": "urtru_jd_stink",
+          "text": "His smell?",
+          "next": "stink_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_stink_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_jd_gate",
+          "text": "His throwing arm?",
+          "next": "gate_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_gate_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_jd_shells",
+          "text": "A present?",
+          "next": "shells_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_shells_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "shells_q": {
+      "text": "His birthday's coming. A week away. It's always a week away. I want to give him five sea shells. One for every time he saved me. Approximately.",
+      "options": [
+        {
+          "id": "urtru_shq_take",
+          "text": "Five shells.",
+          "next": "shells_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_shq_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "shells_take": {
+      "text": "I'll line them up from smallest to biggest. Then I'll stand at the end. Smallest to biggest to smallest. It's art.",
+      "options": [
+        {
+          "id": "urtru_sht_ok",
+          "text": "Lovely.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "jobs_me": {
+      "text": "For ME? Wow. Okay. I want silver, I want to see, and I want to stamp. Not in that order. In any order.",
+      "options": [
+        {
+          "id": "urtru_jm_samples",
+          "text": "Silver?",
+          "next": "samples_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_samples_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_jm_glasses",
+          "text": "See?",
+          "next": "glasses_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_glasses_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_jm_boot",
+          "text": "Stamp?",
+          "next": "boot_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_boot_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "samples_q": {
+      "text": "I mined silver every day and never got a free sample. Not one! Bring me five silver macaroons. That's the closest thing. I'll finally get my sample.",
+      "options": [
+        {
+          "id": "urtru_saq_take",
+          "text": "Five macaroons.",
+          "next": "samples_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_samples_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_saq_no",
+          "text": "Sounds greedy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "samples_take": {
+      "text": "Thank you! I'll eat one. Then I'll keep four forever, as samples. That's how samples work. You keep them.",
+      "options": [
+        {
+          "id": "urtru_sat_ok",
+          "text": "That's not how...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "glasses_q": {
+      "text": "My glasses cracked when Dad threw me over the gate. Is that you or a palm tree? Bring four glass shards and some glue. I'll stick them back myself.",
+      "options": [
+        {
+          "id": "urtru_glq_take",
+          "text": "Shards and glue.",
+          "next": "glasses_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_glasses_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_glq_tree",
+          "text": "I'm a palm tree.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "glasses_take": {
+      "text": "Round frames. Very scholarly. Very Bard. With fixed glasses I can finally see the frisbee coming. And duck.",
+      "options": [
+        {
+          "id": "urtru_glt_ok",
+          "text": "Duck, Trusty.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "boot_q": {
+      "text": "I had a Bard Boot once. You stamp it and it makes music. Not popular music. The mountain ate it. Bring three raw leather and I'll strap my sandal. Stamp stamp.",
+      "options": [
+        {
+          "id": "urtru_boq_take",
+          "text": "Three leather.",
+          "next": "boot_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_boot_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_boq_no",
+          "text": "Please don't stamp.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "boot_take": {
+      "text": "I'll play Dad a song! It goes stamp. Then stamp. Then a big stamp. It's called Escape From The Mountain. It's very moving. Nobody moves.",
+      "options": [
+        {
+          "id": "urtru_bot_ok",
+          "text": "Can't wait.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "jobs_any": {
+      "text": "Anything? Wow. Okay, I have a list. It's written on my arm. It's a short arm, so it's a short list.",
+      "options": [
+        {
+          "id": "urtru_ja_innocent",
+          "text": "A jury?",
+          "next": "innocent_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_innocent_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_ja_yogurt",
+          "text": "A snack?",
+          "next": "yogurt_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_yogurt_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_ja_grapes",
+          "text": "Something about grapes?",
+          "next": "grapes_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_grapes_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "grapes_q": {
+      "text": "Dad once got drunk and rode a spider off a battlefield. Gwyneth had to chase him. I want to swap his ouzo for grapes. Six grapes. Unfermented Dad.",
+      "options": [
+        {
+          "id": "urtru_grq_take",
+          "text": "Six grapes.",
+          "next": "grapes_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtru_q_grapes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_grq_no",
+          "text": "Let him have fun.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4290
+      }
+    },
+    "grapes_take": {
+      "text": "He'll eat them and say 'these are weak.' Then he'll eat all of them. Then he'll throw me. Happy dad, flying son.",
+      "options": [
+        {
+          "id": "urtru_grt_ok",
+          "text": "Fly safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5790
+      }
+    },
+    "op_frisbee": {
+      "text": "INCOMING! Oh. False alarm. It was a seagull. I flinch at anything round in the sky. The sun is very stressful.",
+      "options": [
+        {
+          "id": "urtru_opf_why",
+          "text": "Why flinch?",
+          "next": "frisbee"
+        },
+        {
+          "id": "urtru_opf_back",
+          "text": "Hi, Trusty.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "op_glasses": {
+      "text": "{name}? Or a very tall seagull? Squinting. My glasses are cracked. Everything looks like two of you. Which is nice. Double friends.",
+      "options": [
+        {
+          "id": "urtru_opg_fix",
+          "text": "Let's fix them.",
+          "next": "glasses_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_glasses_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_opg_back",
+          "text": "It's me. Just one.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "op_innocent": {
+      "text": "Before you say anything: I didn't do it. Whatever it is. I was here. With witnesses. The witness is a crab. He'll back me up.",
+      "options": [
+        {
+          "id": "urtru_opi_what",
+          "text": "Do what?",
+          "next": "crime"
+        },
+        {
+          "id": "urtru_opi_back",
+          "text": "I believe you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_gpo": {
+      "text": "Glory to the Grand Paladin! Glory to the Grand Paladin! I'm practising. When the war comes I want to say it the fastest. Gloryto- see? Fast.",
+      "options": [
+        {
+          "id": "urtru_opgp_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urtru_opgp_back",
+          "text": "Very fast.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_sand": {
+      "text": "I dug a hole. Then I fell in the hole. Then Dad found me and called it a fort. I've lived in worse holes. I lived in a mountain.",
+      "options": [
+        {
+          "id": "urtru_ops_mine",
+          "text": "The mountain?",
+          "next": "silvermine"
+        },
+        {
+          "id": "urtru_ops_back",
+          "text": "Nice fort.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_unter": {
+      "text": "I wrote Unter a letter in the sand. The sea ate it. The sea eats everything here. It's like the yogurt, but wet.",
+      "options": [
+        {
+          "id": "urtru_opu_who",
+          "text": "Who's Unter?",
+          "next": "unter"
+        },
+        {
+          "id": "urtru_opu_back",
+          "text": "Write it again.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_dad": {
+      "text": "Dad just yelled 'GO LONG!' and I went long. I went so long I got lost behind a column. Is this still Thalassa?",
+      "options": [
+        {
+          "id": "urtru_opd_dad",
+          "text": "Tell me about him.",
+          "next": "family"
+        },
+        {
+          "id": "urtru_opd_back",
+          "text": "You're fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_story": {
+      "text": "Want to hear a story? It's true. Mostly. Once I killed a hundred Porcs in a bar. With one hand. The other hand was holding a juice.",
+      "options": [
+        {
+          "id": "urtru_opst_more",
+          "text": "A hundred?",
+          "next": "porcs"
+        },
+        {
+          "id": "urtru_opst_back",
+          "text": "Sure, Trusty.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_toga": {
+      "text": "Look! Dad made me a toga. It's a napkin. It's a big napkin for me. Very Greek. I'm a senator now. Senator Neconni. I vote innocent.",
+      "options": [
+        {
+          "id": "urtru_opt_jury",
+          "text": "Need more votes?",
+          "next": "innocent_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtru_q_innocent_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtru_opt_back",
+          "text": "Very dignified.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_crab": {
+      "text": "A crab pinched my toe and I screamed OH MY GOOOOD and everyone looked. Then Xavius blew his whistle at the crab. The crab won.",
+      "options": [
+        {
+          "id": "urtru_opc_xav",
+          "text": "Xavius?",
+          "next": "g_xavius"
+        },
+        {
+          "id": "urtru_opc_back",
+          "text": "Poor toe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_sky": {
+      "text": "The sky is pink here. In the mountain there was no sky. Just rock. And a dragon neck, as it turns out. Pink is better. Pink is SO much better.",
+      "options": [
+        {
+          "id": "urtru_opsk_beach",
+          "text": "Love the beach?",
+          "next": "thalassa"
+        },
+        {
+          "id": "urtru_opsk_back",
+          "text": "Pink is nice.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "urtru_porcs_tdone": {
+      "text": "Perfect! I'll line them up: one hundred Porcs, shown at a ratio of ten to one. Here, for being my witness, {name}.",
+      "options": [
+        {
+          "id": "urtru_q_porcs_tdone_paid",
+          "text": "I saw everything.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_porcs_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "urtru_porcs_tin": {
+      "text": "Are those BONES? Ten porc bones! Definitely porc. Don't sniff them. Quick, before anyone counts!",
+      "options": [
+        {
+          "id": "urtru_q_porcs_tin_give",
+          "text": "Ten porc bones.",
+          "next": "urtru_porcs_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_porcs_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "urtru_innocent_tdone": {
+      "text": "INNOCENT! The beach jury has spoken! It was you, but it counts. Glory to the Grand Paladin! Here, {name}.",
+      "options": [
+        {
+          "id": "urtru_q_innocent_tdone_paid",
+          "text": "Case closed.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-voteyay",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-silvermacaroon",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_innocent_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "urtru_innocent_tin": {
+      "text": "Three Yays! Is that a verdict? Is that MY verdict? Oh my gooood. Hand them over!",
+      "options": [
+        {
+          "id": "urtru_q_innocent_tin_give",
+          "text": "Innocent, Trusty.",
+          "next": "urtru_innocent_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_innocent_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urtru_yogurt_tdone": {
+      "text": "Smells exactly like the Silvermine. Wonderful. Terrible. Wonderful. Dad, come taste! Here, {name}.",
+      "options": [
+        {
+          "id": "urtru_q_yogurt_tdone_paid",
+          "text": "Enjoy. I guess.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-goatmilk",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-sushiroll",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_yogurt_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urtru_yogurt_tin": {
+      "text": "Goat milk and sea weed! It's prison chow time! CHOW TIME! Sorry. Old habits.",
+      "options": [
+        {
+          "id": "urtru_q_yogurt_tin_give",
+          "text": "Your chow, Trusty.",
+          "next": "urtru_yogurt_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_yogurt_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urtru_beard_tdone": {
+      "text": "How do I look? Very Dwelf? Dad patted my beard and said 'that's my boy.' It worked! Here, {name}.",
+      "options": [
+        {
+          "id": "urtru_q_beard_tdone_paid",
+          "text": "Very Dwelf.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-straw",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_beard_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urtru_beard_tin": {
+      "text": "Straw! Five whole bits! My Dwelfee is going to be magnificent. Best of both worlds!",
+      "options": [
+        {
+          "id": "urtru_q_beard_tin_give",
+          "text": "Beard straw.",
+          "next": "urtru_beard_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_beard_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urtru_stink_tdone": {
+      "text": "He smells like lavender! And a little bit like Funk. The Funk is forever. But he's mostly lavender now. Here.",
+      "options": [
+        {
+          "id": "urtru_q_stink_tdone_paid",
+          "text": "Lavender Kallark.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_stink_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urtru_stink_tin": {
+      "text": "Soap! Three jars! Dad's asleep right now, starfish style. This is our window, {name}!",
+      "options": [
+        {
+          "id": "urtru_q_stink_tin_give",
+          "text": "Scrub away.",
+          "next": "urtru_stink_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_stink_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urtru_unter_tdone": {
+      "text": "Note in the bottle, rocks beside it, into the sea! They sank. That's fine. Unter will dig. Murder bros! Here, {name}.",
+      "options": [
+        {
+          "id": "urtru_q_unter_tdone_paid",
+          "text": "Murder bros.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-koboldrock",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-emptybottle",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_unter_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urtru_unter_tin": {
+      "text": "Kobold rocks! And a bottle! The murder bros care package is GO.",
+      "options": [
+        {
+          "id": "urtru_q_unter_tin_give",
+          "text": "For Unter.",
+          "next": "urtru_unter_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_unter_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urtru_frisbee_tdone": {
+      "text": "I'm SO TALL. I can see over the sand castles! DAD! THROW IT! ...Ow. I caught it with my face again. Here.",
+      "options": [
+        {
+          "id": "urtru_q_frisbee_tdone_paid",
+          "text": "Nice catch.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_frisbee_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urtru_frisbee_tin": {
+      "text": "Driftwood! My stilts! Today I become two feet tall!",
+      "options": [
+        {
+          "id": "urtru_q_frisbee_tin_give",
+          "text": "Stilts, Trusty.",
+          "next": "urtru_frisbee_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_frisbee_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urtru_gate_tdone": {
+      "text": "He threw one over a column! He says it's not as fun as me, but close. I get a break! Here, {name}.",
+      "options": [
+        {
+          "id": "urtru_q_gate_tdone_paid",
+          "text": "Enjoy the break.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-coconut",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_gate_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urtru_gate_tin": {
+      "text": "Coconuts! Dad's going to love these. Coconuts don't scream when you throw them. Not like me.",
+      "options": [
+        {
+          "id": "urtru_q_gate_tin_give",
+          "text": "Four coconuts.",
+          "next": "urtru_gate_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_gate_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urtru_shells_tdone": {
+      "text": "Smallest to biggest to me. He cried. Happy crying. Then he told Carlos about it. Here, {name}.",
+      "options": [
+        {
+          "id": "urtru_q_shells_tdone_paid",
+          "text": "Happy birthday, Dad.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_shells_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urtru_shells_tin": {
+      "text": "Shells! Five! One for each rescue. Approximately. Dad's birthday is saved!",
+      "options": [
+        {
+          "id": "urtru_q_shells_tin_give",
+          "text": "Five shells.",
+          "next": "urtru_shells_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_shells_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urtru_samples_tdone": {
+      "text": "One for me, four for my sample collection. Finally. Someone gave me samples. Here, {name}, a sample of thanks.",
+      "options": [
+        {
+          "id": "urtru_q_samples_tdone_paid",
+          "text": "You earned it.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-silvermacaroon",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-silvermacaroon",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-chocolatecookie",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_samples_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urtru_samples_tin": {
+      "text": "SILVER! Five free samples! I've been waiting since the mountain for this!",
+      "options": [
+        {
+          "id": "urtru_q_samples_tin_give",
+          "text": "Your free samples.",
+          "next": "urtru_samples_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-silvermacaroon",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_samples_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urtru_glasses_tdone": {
+      "text": "Stick, stick, wobble, done! I can SEE. Wow, you're tall. And the frisbee is... INCOMING! Here, quick.",
+      "options": [
+        {
+          "id": "urtru_q_glasses_tdone_paid",
+          "text": "Duck, Trusty!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-glassShards",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_glasses_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urtru_glasses_tin": {
+      "text": "Glass and glue! I can almost see again! Is that you? It's you. Probably.",
+      "options": [
+        {
+          "id": "urtru_q_glasses_tin_give",
+          "text": "Mend your glasses.",
+          "next": "urtru_glasses_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_glasses_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urtru_boot_tdone": {
+      "text": "STAMP. Stamp. STAMP STAMP. That was Escape From The Mountain. Dad clapped. Nobody else did. Here, {name}.",
+      "options": [
+        {
+          "id": "urtru_q_boot_tdone_paid",
+          "text": "Very moving.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-leather",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-leather",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-mixtape-blank",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_boot_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urtru_boot_tin": {
+      "text": "Leather! Bard Boot time! Stand back, this song is loud and not popular.",
+      "options": [
+        {
+          "id": "urtru_q_boot_tin_give",
+          "text": "Stamp away.",
+          "next": "urtru_boot_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-leather",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_boot_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urtru_grapes_tdone": {
+      "text": "He said 'these are weak.' He ate them all. No spider rides tonight. Gwyneth gave me a thumbs up! Here.",
+      "options": [
+        {
+          "id": "urtru_q_grapes_tdone_paid",
+          "text": "Unfermented Dad.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtru_q_grapes_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urtru_grapes_tin": {
+      "text": "Grapes! The swap is ON. Ouzo out, grapes in. Shh, he's looking.",
+      "options": [
+        {
+          "id": "urtru_q_grapes_tin_give",
+          "text": "Six grapes.",
+          "next": "urtru_grapes_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urtru_q_grapes_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    }
+  }
+}

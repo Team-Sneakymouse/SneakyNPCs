@@ -1,0 +1,4419 @@
+{
+  "npc": "UrGwynethSunsword",
+  "label": "Talk",
+  "hint": "Report to the Commander (she's on break)",
+  "voice": {
+    "sound": "minecraft:block.note_block.bell",
+    "pitch": 1.15,
+    "variance": 0.1,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urgwy_met"
+        }
+      ]
+    },
+    {
+      "node": "ale_spot",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-dwarvenale",
+          "amount": 1
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_ale_seen"
+        }
+      ]
+    },
+    {
+      "node": "secret_dave_read",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_dave_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_dave_secret"
+        }
+      ]
+    },
+    {
+      "node": "secret_we",
+      "if": [
+        {
+          "type": "rep",
+          "min": 8
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_gwyn_seen"
+        }
+      ]
+    },
+    {
+      "node": "secret_key",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_key_done"
+        },
+        {
+          "type": "rep",
+          "min": 4
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_key_seen"
+        }
+      ]
+    },
+    {
+      "node": "ankh_gift",
+      "if": [
+        {
+          "type": "rep",
+          "min": 12
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_ankh_seen"
+        }
+      ]
+    },
+    {
+      "node": "urgwy_coffee_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_coffee_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_coffee_done"
+        },
+        {
+          "type": "has",
+          "item": "item-cola",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urgwy_paper_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_paper_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_paper_done"
+        },
+        {
+          "type": "has",
+          "item": "item-craftingnote",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urgwy_fenrus_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_fenrus_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_fenrus_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urgwy_plate_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_plate_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_plate_done"
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urgwy_tent_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_tent_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_tent_done"
+        },
+        {
+          "type": "has",
+          "item": "item-leather",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-straw",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urgwy_votes_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_votes_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_votes_done"
+        },
+        {
+          "type": "has",
+          "item": "item-voteyay",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urgwy_key_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_key_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_key_done"
+        },
+        {
+          "type": "has",
+          "item": "item-treasurekey",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urgwy_dave_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_dave_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_dave_done"
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urgwy_ouzo_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_ouzo_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_ouzo_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urgwy_lunch_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_lunch_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_lunch_done"
+        },
+        {
+          "type": "has",
+          "item": "item-burgerdwarven",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-sodapop",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urgwy_prison_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_prison_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_prison_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bread",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-emptybottle",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urgwy_balm_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_balm_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_balm_done"
+        },
+        {
+          "type": "has",
+          "item": "item-mintleaf",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urgwy_galen_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgwy_q_galen_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_q_galen_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emptybottle",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-craftingnote",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "snooze",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 8
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_snooze_seen"
+        }
+      ]
+    },
+    {
+      "node": "secret_alpha",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 10
+        },
+        {
+          "type": "noflag",
+          "flag": "urgwy_alpha_seen"
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_seagull",
+        "op_called",
+        "op_dad",
+        "op_galen",
+        "op_kallark",
+        "op_xavius",
+        "op_dave",
+        "op_fenrus",
+        "op_nisovin",
+        "op_tent",
+        "op_war",
+        "op_prisoner",
+        "op_party"
+      ]
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Halt. Name, rank, reason for being on our beach. Write it on the clipboard. No, the OTHER clipboard. That one is for complaints about the clipboard.",
+      "options": [
+        {
+          "id": "urgwy_fm_name",
+          "text": "I'm {name}.",
+          "next": "fm_2"
+        },
+        {
+          "id": "urgwy_fm_who",
+          "text": "Who are you?",
+          "next": "fm_2"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgwy_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_2": {
+      "text": "{name}. Noted. We are the Grand Paladin. Former. Retired. Ret-i-red. And yet they keep calling us in to work. On a beach. On VACATION.",
+      "options": [
+        {
+          "id": "urgwy_fm_we",
+          "text": "We?",
+          "next": "fm_we"
+        },
+        {
+          "id": "urgwy_fm_gwyn",
+          "text": "Aren't you Gwyneth?",
+          "next": "fm_gwyn"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_we": {
+      "text": "When you become Grand Paladin you merge with every Grand Paladin before you. Thor, Bruce Willakers, our father. All in here. All with opinions. So: we.",
+      "options": [
+        {
+          "id": "urgwy_fm_we_ok",
+          "text": "That sounds crowded.",
+          "next": "fm_3"
+        },
+        {
+          "id": "urgwy_fm_we_gwyn",
+          "text": "And Gwyneth?",
+          "next": "fm_gwyn"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "fm_gwyn": {
+      "text": "Do not call us Gwyneth. Gwyneth is on vacation. Gwyneth is the only one of us who GOT a vacation. The rest of us are holding the clipboard.",
+      "options": [
+        {
+          "id": "urgwy_fm_gwyn_ok",
+          "text": "Understood, Commander.",
+          "next": "fm_3"
+        },
+        {
+          "id": "urgwy_fm_gwyn_we",
+          "text": "Who's 'us'?",
+          "next": "fm_we"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "fm_3": {
+      "text": "Good. Monica saved us all when the universe collapsed, and now she runs the Order. Glory to the Grand Paladin. Here, a Holy Writ. Welcome paperwork.",
+      "options": [
+        {
+          "id": "urgwy_fm_writ",
+          "text": "Thanks, I guess.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "{name}. We are on break. This is what a break looks like now: coffee, clipboard, armour, sand in every joint. State your business.",
+      "options": [
+        {
+          "id": "urgwy_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urgwy_gr_work",
+          "text": "Need anything done?",
+          "next": "jobs"
+        },
+        {
+          "id": "urgwy_gr_glory",
+          "text": "Glory to the Grand Paladin!",
+          "next": "glory"
+        }
+      ],
+      "alt": [
+        "{name}. Monica's seagull dropped off three more forms this morning. On our head. What do you want?",
+        "Ah, {name}. We were just about to lie down. For the first time in eleven years. Go on, then. What is it?",
+        "{name}! At ease. We said AT EASE. Nobody on this beach knows how to stand at ease. Except Xavius. He only does ease.",
+        "Report, {name}. Not a real report. We get enough of those. Just talk. Slowly. We are on vacation.",
+        "{name}. The sky is pink, the sea is warm and someone has called us in to work again. Make it quick.",
+        "Sun's up, {name}. We hate that. We prefer night. Night is when nobody files anything. What do you need?"
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5290
+      }
+    },
+    "glory": {
+      "text": "Glory to the Grand Paladin glory to the Grand Paladin. Sorry. Reflex. Monica is a wonderful leader. Wonderful. Our eye only twitches a little.",
+      "options": [
+        {
+          "id": "urgwy_gl_twitch",
+          "text": "Your eye is twitching.",
+          "next": "glory_twitch"
+        },
+        {
+          "id": "urgwy_gl_monica",
+          "text": "Tell me about Monica.",
+          "next": "monica"
+        },
+        {
+          "id": "urgwy_gl_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5790
+      }
+    },
+    "glory_twitch": {
+      "text": "It does that when we think about complaining. We think about complaining. Twitch. Glory to the Grand Paladin. See? Fixed. Very healthy.",
+      "options": [
+        {
+          "id": "urgwy_glt_gift",
+          "text": "Have you tried resting?",
+          "next": "glory_rest",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urgwy_glt_back",
+          "text": "Very healthy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "glory_rest": {
+      "text": "Resting. Yes. We have heard of it. Thank you, {name}. Nobody asks. They just hand us forms. You are, provisionally, our favourite.",
+      "options": [
+        {
+          "id": "urgwy_glr_back",
+          "text": "Provisionally?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "monica": {
+      "text": "Monica pulled us out of the collapse like a kitten out of a well. Then she sat us on a beach. Then she handed us a clipboard. Generous. Efficient.",
+      "options": [
+        {
+          "id": "urgwy_mo_mind",
+          "text": "Does she control minds?",
+          "next": "monica_mind"
+        },
+        {
+          "id": "urgwy_mo_war",
+          "text": "And the war?",
+          "next": "war"
+        },
+        {
+          "id": "urgwy_mo_back",
+          "text": "Efficient indeed.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "monica_mind": {
+      "text": "Mind control? No. We love the Order of our own free will. We have always loved it. Even when we hated it. Twitch. Glory. Next question.",
+      "options": [
+        {
+          "id": "urgwy_mm_war",
+          "text": "What about the war?",
+          "next": "war"
+        },
+        {
+          "id": "urgwy_mm_back",
+          "text": "Next question.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "topics": {
+      "text": "Fine. Talk. We have four minutes of break left. Three, if Monica's seagull finds us. What do you want to know?",
+      "options": [
+        {
+          "id": "urgwy_tp_who",
+          "text": "Who are you, really?",
+          "next": "who"
+        },
+        {
+          "id": "urgwy_tp_family",
+          "text": "Your family's here?",
+          "next": "family"
+        },
+        {
+          "id": "urgwy_tp_more",
+          "text": "Something else.",
+          "next": "topics2"
+        }
+      ],
+      "alt": [
+        "Questions. Good. Questions we can answer. Questions are not forms. Ask.",
+        "Talk, {name}. We will pretend this counts as a meeting so nobody books another one."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
+    },
+    "topics2": {
+      "text": "Other subjects. We have a list. Of course we have a list. Pick one.",
+      "options": [
+        {
+          "id": "urgwy_tp2_gpo",
+          "text": "The Grand Paladin Order.",
+          "next": "gpo"
+        },
+        {
+          "id": "urgwy_tp2_exes",
+          "text": "Your love life?",
+          "next": "exes"
+        },
+        {
+          "id": "urgwy_tp2_more",
+          "text": "Even more.",
+          "next": "topics3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "topics3": {
+      "text": "Still here? Commendable. Most people leave once we produce the clipboard.",
+      "options": [
+        {
+          "id": "urgwy_tp3_beach",
+          "text": "What do you think of Thalassa?",
+          "next": "thalassa"
+        },
+        {
+          "id": "urgwy_tp3_gear",
+          "text": "What's with the armour?",
+          "next": "plate"
+        },
+        {
+          "id": "urgwy_tp3_war",
+          "text": "The war?",
+          "next": "war"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "who": {
+      "text": "Commander of the Sunblades. Suncleric. Noble Born elf. Grand Paladin, Sixth Of That Name, or Seventh. Thor counts weird. Now: on holiday. Allegedly.",
+      "options": [
+        {
+          "id": "urgwy_wh_past",
+          "text": "What did you do before?",
+          "next": "who_past"
+        },
+        {
+          "id": "urgwy_wh_called",
+          "text": "Allegedly?",
+          "next": "called_in"
+        },
+        {
+          "id": "urgwy_wh_back",
+          "text": "Impressive.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "who_past": {
+      "text": "Hunted thieves through the Monkey Fish Grotto. Escorted prisoners to the Silvermine Mountains. Lost the mountain. Lost a lot, actually. Ah well. Beach.",
+      "options": [
+        {
+          "id": "urgwy_whp_mtn",
+          "text": "Lost the mountain?",
+          "next": "silvermine"
+        },
+        {
+          "id": "urgwy_whp_thieves",
+          "text": "Thieves?",
+          "next": "thieves"
+        },
+        {
+          "id": "urgwy_whp_back",
+          "text": "Ah well. Beach.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "thieves": {
+      "text": "A band of gnomes and kobolds came for the key around our neck. One dressed as a little elf girl. We believed her. Dave believed her MORE.",
+      "options": [
+        {
+          "id": "urgwy_th_key",
+          "text": "The key around your neck?",
+          "next": "sunkey"
+        },
+        {
+          "id": "urgwy_th_dave",
+          "text": "Dave?",
+          "next": "dave"
+        },
+        {
+          "id": "urgwy_th_phil",
+          "text": "Did you catch them?",
+          "next": "philhipe"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "philhipe": {
+      "text": "We caught the kobold paladin, Philhipe. Locked him up for months awaiting execution. The paperwork is still open. We keep meaning to close it.",
+      "options": [
+        {
+          "id": "urgwy_ph_close",
+          "text": "Close it, then.",
+          "next": "philhipe_close"
+        },
+        {
+          "id": "urgwy_ph_back",
+          "text": "Months?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "philhipe_close": {
+      "text": "Close it? We need forty signatures. Thirty-nine of them are ours. The fortieth is Thor. He refuses to sign anything without a hammer present.",
+      "options": [
+        {
+          "id": "urgwy_phc_back",
+          "text": "Classic Thor.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "silvermine": {
+      "text": "The Cult of Bones woke the Ageless One under the Silvermine Mountains. The ceiling came down. Kallark punched open a gate and carried us out. Show-off.",
+      "options": [
+        {
+          "id": "urgwy_sm_kal",
+          "text": "Kallark saved you?",
+          "next": "kallark"
+        },
+        {
+          "id": "urgwy_sm_xav",
+          "text": "Who didn't make it?",
+          "next": "silvermine_lost"
+        },
+        {
+          "id": "urgwy_sm_back",
+          "text": "Show-off indeed.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "silvermine_lost": {
+      "text": "Xavius was crushed under a boulder. Chilly Wizzy told us to leave him. Monica pulled them back, of course. Xavius is a lifeguard now. That bothers us.",
+      "options": [
+        {
+          "id": "urgwy_sml_xav",
+          "text": "Why does it bother you?",
+          "next": "xavius"
+        },
+        {
+          "id": "urgwy_sml_back",
+          "text": "Lucky them.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "called_in": {
+      "text": "Every day. 'Commander, just one signature.' 'Commander, the kraken filed a grievance.' 'Commander, who approved the togas?' WE DID NOT APPROVE THE TOGAS.",
+      "options": [
+        {
+          "id": "urgwy_ci_togas",
+          "text": "Who did approve the togas?",
+          "next": "togas"
+        },
+        {
+          "id": "urgwy_ci_help",
+          "text": "Can I help?",
+          "next": "jobs"
+        },
+        {
+          "id": "urgwy_ci_back",
+          "text": "Poor Commander.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "togas": {
+      "text": "Phineas. Phineas approved the togas. He signed it 'Master Cabalist Phineas' and drew a card that does not exist on the back. It got approved anyway.",
+      "options": [
+        {
+          "id": "urgwy_tg_phin",
+          "text": "Phineas?",
+          "next": "phineas"
+        },
+        {
+          "id": "urgwy_tg_back",
+          "text": "Bureaucracy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "family": {
+      "text": "Our whole family is on this beach. Every single one. Our twin. Our father. Our sister and her six children. Monica saved everyone. Everyone.",
+      "options": [
+        {
+          "id": "urgwy_fa_galen",
+          "text": "Your twin?",
+          "next": "galen"
+        },
+        {
+          "id": "urgwy_fa_virgo",
+          "text": "Your father?",
+          "next": "virgo"
+        },
+        {
+          "id": "urgwy_fa_more",
+          "text": "Your sister?",
+          "next": "fox"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "galen": {
+      "text": "Galen. Our younger twin, by minutes. He was meant to be Grand Paladin. He handed it to us instead. Knowing what it does. We wrote him a letter.",
+      "options": [
+        {
+          "id": "urgwy_ga_letter",
+          "text": "What did it say?",
+          "next": "galen_letter"
+        },
+        {
+          "id": "urgwy_ga_now",
+          "text": "What is he doing now?",
+          "next": "galen_now"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "galen_letter": {
+      "text": "Coward. Liar. You killed me. Three pages. Double sided. We were very upset at the time. We are still a bit upset. Twitch. Glory. Mostly better.",
+      "options": [
+        {
+          "id": "urgwy_gal_fix",
+          "text": "Make up with him?",
+          "next": "galen_fix"
+        },
+        {
+          "id": "urgwy_gal_back",
+          "text": "Siblings.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "galen_fix": {
+      "text": "He is standing twelve metres away. We are not speaking to him directly. There is a protocol. A letter. In a bottle. Delivered by hand. By you.",
+      "options": [
+        {
+          "id": "urgwy_galf_q",
+          "text": "I can deliver a letter.",
+          "next": "q_galen",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_galen_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_galf_back",
+          "text": "Protocol is protocol.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "galen_now": {
+      "text": "Galen is asking everyone to find the 'remaining Nisovins'. Plural. Apparently there is more than one. We have one Nisovin and he is plenty.",
+      "options": [
+        {
+          "id": "urgwy_gan_nis",
+          "text": "What's wrong with Nisovin?",
+          "next": "nisovin"
+        },
+        {
+          "id": "urgwy_gan_back",
+          "text": "Plenty indeed.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "virgo": {
+      "text": "Virgo Sunsword. Former Grand Paladin. Dead, then saved, now sunburnt. Half his soul lives in our head and the other half wants legal swammies.",
+      "options": [
+        {
+          "id": "urgwy_vi_head",
+          "text": "Half his soul?",
+          "next": "virgo_head"
+        },
+        {
+          "id": "urgwy_vi_swam",
+          "text": "Legal swammies?",
+          "next": "virgo_swam"
+        },
+        {
+          "id": "urgwy_vi_back",
+          "text": "Families.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "virgo_head": {
+      "text": "When he died, his soul joined the Grand Paladin flame. Which is us. So he is on the beach AND in our head. Two of Dad. Twice the advice.",
+      "options": [
+        {
+          "id": "urgwy_vh_head",
+          "text": "His head hurts, he says.",
+          "next": "virgo_hurts"
+        },
+        {
+          "id": "urgwy_vh_back",
+          "text": "Twice the advice.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "virgo_hurts": {
+      "text": "Of course his head hurts. Half of it is in ours. We have told him: drink water, sit in shade, stop thinking about swammies so loudly.",
+      "options": [
+        {
+          "id": "urgwy_vhu_back",
+          "text": "Sound advice.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "virgo_swam": {
+      "text": "Floating arm bands. He insists they be LEGAL. He was Grand Paladin for decades. He will not float illegally. Ask him yourself, he is by the umbrella.",
+      "options": [
+        {
+          "id": "urgwy_vs_back",
+          "text": "I'll ask him.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "fox": {
+      "text": "Fox. Six children. Brightness, Sandra, Seychelle, Feels, Armistice and Cloves. Six! More than five is a waste, we told her. She did not laugh.",
+      "options": [
+        {
+          "id": "urgwy_fo_kids",
+          "text": "And your kids?",
+          "next": "kids"
+        },
+        {
+          "id": "urgwy_fo_phin",
+          "text": "Any other family?",
+          "next": "phineas"
+        },
+        {
+          "id": "urgwy_fo_back",
+          "text": "Six is a lot.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "kids": {
+      "text": "We... no. Not yet. Kallark has adopted a kobold, though. Trusty. They play frisbee all day. We watch from here. With the clipboard. It is fine.",
+      "options": [
+        {
+          "id": "urgwy_ki_kal",
+          "text": "Tell me about Kallark.",
+          "next": "kallark"
+        },
+        {
+          "id": "urgwy_ki_back",
+          "text": "It is fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "phineas": {
+      "text": "Phineas Barringster. Our god-brother. Collects cards that do not exist. Templeton chases him with medicine. Phineas once ate a goblin eye. Twice.",
+      "options": [
+        {
+          "id": "urgwy_phi_card",
+          "text": "Cards that don't exist?",
+          "next": "phineas_card"
+        },
+        {
+          "id": "urgwy_phi_back",
+          "text": "Twice?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "phineas_card": {
+      "text": "He showed us one. 'Legendary Beach Paladin.' Blank on both sides. He said it was us. We said nothing. We kept it. It is in the clipboard.",
+      "options": [
+        {
+          "id": "urgwy_phc2_back",
+          "text": "That's sweet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "gpo": {
+      "text": "The Grand Paladin Order. Keepers of the Light. Monica commands now. We used to. Now we do the admin. Holy Writs, mostly. Reports of people's deeds.",
+      "options": [
+        {
+          "id": "urgwy_gp_writ",
+          "text": "What's a Holy Writ?",
+          "next": "writ"
+        },
+        {
+          "id": "urgwy_gp_old",
+          "text": "What was it like leading?",
+          "next": "gpo_old"
+        },
+        {
+          "id": "urgwy_gp_war",
+          "text": "Is war coming?",
+          "next": "war"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "writ": {
+      "text": "A written report of your deeds and contributions to the Order. We write them. All of them. For everyone. Even the frisbee incident. Especially that.",
+      "options": [
+        {
+          "id": "urgwy_wr_give",
+          "text": "Can I have one?",
+          "next": "writ_give",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgwy_wr_back",
+          "text": "Riveting.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "writ_give": {
+      "text": "Two. For the record, {name} once stood near us without asking for anything for nearly ten seconds. Deed of the month.",
+      "options": [
+        {
+          "id": "urgwy_wrg_back",
+          "text": "I'm honoured.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "gpo_old": {
+      "text": "We cleared Bopen's whole crew in fifteen seconds, then jumped off his ship. That is the last thing we remember before Monica. Maybe we're still falling.",
+      "options": [
+        {
+          "id": "urgwy_go_bopen",
+          "text": "Who's Bopen?",
+          "next": "bopen"
+        },
+        {
+          "id": "urgwy_go_purge",
+          "text": "Anything you regret?",
+          "next": "purge"
+        },
+        {
+          "id": "urgwy_go_back",
+          "text": "Fifteen seconds?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "bopen": {
+      "text": "An ageless pirate king who ate gold. He ran rather than fight us. If he shows up on this beach we will clear the seagulls too. Ten seconds. Flat.",
+      "options": [
+        {
+          "id": "urgwy_bo_back",
+          "text": "Ten seconds.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "purge": {
+      "text": "We once ordered a purge. Not proud. Now we purge our inbox instead. Same energy. Fewer screams. Some screams. Mostly ours.",
+      "options": [
+        {
+          "id": "urgwy_pu_back",
+          "text": "Mostly yours.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "war": {
+      "text": "The great war is coming. We have already filed the paperwork for it. In triplicate. When it starts we stand at the Grand Paladin's right hand.",
+      "options": [
+        {
+          "id": "urgwy_wa_left",
+          "text": "Not the left?",
+          "next": "war_left"
+        },
+        {
+          "id": "urgwy_wa_ready",
+          "text": "Are you ready?",
+          "next": "war_ready"
+        },
+        {
+          "id": "urgwy_wa_back",
+          "text": "Triplicate.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "war_left": {
+      "text": "Kallark wants the left. He says it is the punching side. He is very insistent. He drew a diagram. In crayon. On a Holy Writ. We had to file it.",
+      "options": [
+        {
+          "id": "urgwy_wl_back",
+          "text": "Of course he did.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5290
+      }
+    },
+    "war_ready": {
+      "text": "Always. Plate polished, Duskblade sheathed, Fenrus fed. The only thing not ready is our vacation, which ends the second the horns blow. Glory.",
+      "options": [
+        {
+          "id": "urgwy_wr2_gift",
+          "text": "Need supplies?",
+          "next": "war_supply",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urgwy_wr2_back",
+          "text": "Glory.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5540
+      }
+    },
+    "war_supply": {
+      "text": "Here. A light scroll. Pray on it. We always do before battle. Mostly we pray the battle has fewer forms than the last one.",
+      "options": [
+        {
+          "id": "urgwy_ws_back",
+          "text": "Thanks, Commander.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6540
+      }
+    },
+    "exes": {
+      "text": "Our love life is a matter of public record. Dave made sure of that. Twelve volumes. Pick a name and we will tell you how it ended.",
+      "options": [
+        {
+          "id": "urgwy_ex_kal",
+          "text": "Kallark.",
+          "next": "kallark"
+        },
+        {
+          "id": "urgwy_ex_xav",
+          "text": "Xavius.",
+          "next": "xavius"
+        },
+        {
+          "id": "urgwy_ex_more",
+          "text": "There are more?",
+          "next": "exes2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "exes2": {
+      "text": "Yes. There are more. Do not make that face. We are a busy elf with a lot of history. Who else.",
+      "options": [
+        {
+          "id": "urgwy_ex2_bob",
+          "text": "Bob.",
+          "next": "bob"
+        },
+        {
+          "id": "urgwy_ex2_dave",
+          "text": "Dave?",
+          "next": "dave"
+        },
+        {
+          "id": "urgwy_ex2_other",
+          "text": "Anyone else?",
+          "next": "exes3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "exes3": {
+      "text": "Chilly Wizzy, briefly. Very good at putting out fires. And Ladrian Cobbler, who never noticed us at all. He had excellent family-raising potential.",
+      "options": [
+        {
+          "id": "urgwy_ex3_rufio",
+          "text": "What about Rufio?",
+          "next": "rufio"
+        },
+        {
+          "id": "urgwy_ex3_back",
+          "text": "Quite a list.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "rufio": {
+      "text": "Rufio is not invited to the beach. Monica checked. Twice. We checked a third time. Next subject, please, before our eye starts again.",
+      "options": [
+        {
+          "id": "urgwy_ru_back",
+          "text": "Next subject.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "kallark": {
+      "text": "Kallark Gandolin. Our boyfriend and second-hand. Half dwarf. We hate dwarves, but his hair cancels it out. Do not tell him. He already knows.",
+      "options": [
+        {
+          "id": "urgwy_ka_trust",
+          "text": "He's playing frisbee?",
+          "next": "kallark_frisbee"
+        },
+        {
+          "id": "urgwy_ka_ale",
+          "text": "Does he drink?",
+          "next": "kallark_ale"
+        },
+        {
+          "id": "urgwy_ka_back",
+          "text": "Great hair.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "kallark_frisbee": {
+      "text": "With Trusty, all day. He enlarges himself to catch it. He shouts 'best of both worlds' every throw. Our clipboard has a tally. Four hundred so far.",
+      "options": [
+        {
+          "id": "urgwy_kf_back",
+          "text": "Four hundred!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "kallark_ale": {
+      "text": "Last time Kallark drank, he rode a spider away from a battle while we were supposed to be choosing a Grand Paladin. Keep ale away from him. Please.",
+      "options": [
+        {
+          "id": "urgwy_kal_lunch",
+          "text": "I can bring him food.",
+          "next": "q_lunch",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_lunch_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_kal_back",
+          "text": "No ale. Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "xavius": {
+      "text": "Xavius Barringster. Ex. Then not ex. Then crushed. Then saved. Now a lifeguard, which is rich: he once used an unconscious recruit as a shield.",
+      "options": [
+        {
+          "id": "urgwy_xa_life",
+          "text": "Is he a good lifeguard?",
+          "next": "xavius_life"
+        },
+        {
+          "id": "urgwy_xa_back",
+          "text": "Yikes.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "xavius_life": {
+      "text": "He makes memes about it. 'Saved one guy, he was holding my sandwich.' We have filed nine complaints. He has framed four of them.",
+      "options": [
+        {
+          "id": "urgwy_xl_back",
+          "text": "Framed them?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "bob": {
+      "text": "Bob. Questionably an ex. He insisted for months the baby was his. It was not. He peeked into our tent once. For several minutes. We noticed. Hi, Bob.",
+      "options": [
+        {
+          "id": "urgwy_bob_back",
+          "text": "Hi, Bob.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "dave": {
+      "text": "Captain Davey Davidson. Fan fiction author. Wrote 'Boyfriend Quest', about us and every man who ever stood near us. It is very popular. It is very weird.",
+      "options": [
+        {
+          "id": "urgwy_da_court",
+          "text": "He asks who should court you.",
+          "next": "dave_court"
+        },
+        {
+          "id": "urgwy_da_read",
+          "text": "Have you read it?",
+          "next": "dave_read"
+        },
+        {
+          "id": "urgwy_da_back",
+          "text": "Very weird.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "dave_court": {
+      "text": "Yes. He polls the beach. 'Who should court Gwyneth next?' If he asks you: 'nobody, she is busy.' He will write 'Nobody' as a tall, dark stranger.",
+      "options": [
+        {
+          "id": "urgwy_dc_burn",
+          "text": "Want the books gone?",
+          "next": "q_dave",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_dave_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_dc_back",
+          "text": "Tall and dark.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "dave_read": {
+      "text": "Certainly not. We would never. Chapter nine was poorly paced. Hypothetically. If someone had read it. Which we did not.",
+      "options": [
+        {
+          "id": "urgwy_dr_back",
+          "text": "Hypothetically.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "thalassa": {
+      "text": "Pink sky, warm sea, olives on every tree, amphorae on every table. Lovely. We would enjoy it, if anyone let us. Also nobody here has heard of coffee.",
+      "options": [
+        {
+          "id": "urgwy_tl_coffee",
+          "text": "No coffee?",
+          "next": "coffee"
+        },
+        {
+          "id": "urgwy_tl_pos",
+          "text": "Seen Poseidon?",
+          "next": "poseidon"
+        },
+        {
+          "id": "urgwy_tl_back",
+          "text": "Lovely indeed.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "coffee": {
+      "text": "This mug has been empty since the universe collapsed. Monica says coffee is 'work juice' and this is a vacation world. We carry the mug out of principle.",
+      "options": [
+        {
+          "id": "urgwy_co_q",
+          "text": "I'll find you something.",
+          "next": "q_coffee",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_coffee_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_co_back",
+          "text": "Out of principle.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "poseidon": {
+      "text": "A man in a toga said he was Poseidon. We asked for his permit. He had none. He is now a man in a toga who is no longer allowed on the pier.",
+      "options": [
+        {
+          "id": "urgwy_po_back",
+          "text": "Permit denied.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4290
+      }
+    },
+    "plate": {
+      "text": "Heavy plate. Twenty extra stamina. We can take hits for anyone standing next to us. On a beach, that mostly means volleyballs. We take them all.",
+      "options": [
+        {
+          "id": "urgwy_pl_hot",
+          "text": "Isn't it hot?",
+          "next": "plate_hot"
+        },
+        {
+          "id": "urgwy_pl_blade",
+          "text": "And the sword?",
+          "next": "duskblade"
+        },
+        {
+          "id": "urgwy_pl_shield",
+          "text": "And the shield?",
+          "next": "shield"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "plate_hot": {
+      "text": "It is roughly the temperature of a dragon's mouth in there. We will not take it off. A Grand Paladin is always ready. Also the straps are rusted shut.",
+      "options": [
+        {
+          "id": "urgwy_ph_q",
+          "text": "I could fix the rust.",
+          "next": "q_plate",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_plate_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_ph2_back",
+          "text": "Rusted shut?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4540
+      }
+    },
+    "duskblade": {
+      "text": "The Duskblade. An oily blade that leaks dark magic. But our devotion to the Light forbids dark magic. So it just... drips. On the towel. Constantly.",
+      "options": [
+        {
+          "id": "urgwy_db_back",
+          "text": "Gross.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4790
+      }
+    },
+    "shield": {
+      "text": "Sunlaw Shield. Mass produced by a very wealthy elven family. Ours, actually. We get a discount. On the beach it makes an excellent snack tray.",
+      "options": [
+        {
+          "id": "urgwy_sh_back",
+          "text": "Practical.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5040
+      }
+    },
+    "sunkey": {
+      "text": "Our Sun Key. Tang coloured. One of eight that lock Dalfgan away. We wear it everywhere. Even here. ESPECIALLY here. Nisovin is here.",
+      "options": [
+        {
+          "id": "urgwy_sk_nis",
+          "text": "What's Nisovin doing?",
+          "next": "nisovin"
+        },
+        {
+          "id": "urgwy_sk_back",
+          "text": "Keep it safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "nisovin": {
+      "text": "He has a metal detector. He says he is looking for coins. He keeps sweeping it at chest height. Near our neck. Beeping. We see you, Nisovin.",
+      "options": [
+        {
+          "id": "urgwy_ni_q",
+          "text": "Need a decoy?",
+          "next": "q_key",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_key_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_ni_back",
+          "text": "We see you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "fenrus": {
+      "text": "Fenrus, our Sun Hound. Plays fetch with himself. Throws a stick, teleports, catches it. Every step turns the sand into Sun Tiles. Very hot tiles.",
+      "options": [
+        {
+          "id": "urgwy_fe_q",
+          "text": "Does he need anything?",
+          "next": "q_fenrus",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_fenrus_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_fe_pot",
+          "text": "Is he friendly?",
+          "next": "fenrus_pot"
+        },
+        {
+          "id": "urgwy_fe_back",
+          "text": "Good boy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "fenrus_pot": {
+      "text": "He once swallowed a Pot Puppy whole. Trandon is selling Pot Puppies down the beach. We have put Fenrus on a leash. A very long leash. It is a formality.",
+      "options": [
+        {
+          "id": "urgwy_fp_back",
+          "text": "A formality.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_seagull": {
+      "text": "A seagull just dropped a form on our head. 'Requisition: one sandcastle, Jenathorn Barringster.' We have to APPROVE sandcastles now, {name}.",
+      "options": [
+        {
+          "id": "urgwy_ops_help",
+          "text": "Need help with the forms?",
+          "next": "q_paper",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_paper_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_ops_called",
+          "text": "Don't you ever rest?",
+          "next": "called_in"
+        },
+        {
+          "id": "urgwy_ops_back",
+          "text": "Approved.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_called": {
+      "text": "Called in again. Third time today. The Mirror of Kaddoral lit up mid-nap. 'Commander, urgent.' The urgent thing was a font. A FONT, {name}.",
+      "options": [
+        {
+          "id": "urgwy_opc_more",
+          "text": "What else do they call about?",
+          "next": "called_in"
+        },
+        {
+          "id": "urgwy_opc_vote",
+          "text": "Ask for a real holiday?",
+          "next": "q_votes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_votes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_opc_back",
+          "text": "A font.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_dad": {
+      "text": "Father keeps shouting 'legal swammies' at the lifeguard tower. We hear it twice. Once with our ears and once from inside our skull. Hello, Father.",
+      "options": [
+        {
+          "id": "urgwy_opd_dad",
+          "text": "Inside your skull?",
+          "next": "virgo_head"
+        },
+        {
+          "id": "urgwy_opd_swam",
+          "text": "Legal swammies?",
+          "next": "virgo_swam"
+        },
+        {
+          "id": "urgwy_opd_back",
+          "text": "Hello, Virgo.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_galen": {
+      "text": "Galen waved at us. We did not wave back. We nodded. A diplomatic nod. Under protocol, a nod is worth half a wave. We are very fair.",
+      "options": [
+        {
+          "id": "urgwy_opg_why",
+          "text": "Why not wave?",
+          "next": "galen"
+        },
+        {
+          "id": "urgwy_opg_letter",
+          "text": "Send him a letter?",
+          "next": "q_galen",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_galen_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_opg_back",
+          "text": "Very fair.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_kallark": {
+      "text": "Kallark just caught the frisbee with his beard. Trusty cheered. We wrote it down. Tally: four hundred and one. He looked over to see if we saw. We saw.",
+      "options": [
+        {
+          "id": "urgwy_opk_kal",
+          "text": "Tell me about Kallark.",
+          "next": "kallark"
+        },
+        {
+          "id": "urgwy_opk_lunch",
+          "text": "Do they need lunch?",
+          "next": "q_lunch",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_lunch_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_opk_back",
+          "text": "Four hundred and one.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_xavius": {
+      "text": "Xavius blew his whistle at us. For 'swimming in plate'. We were not swimming. We were standing in ankle-deep water. Thinking. In plate.",
+      "options": [
+        {
+          "id": "urgwy_opx_xav",
+          "text": "You two dated?",
+          "next": "xavius"
+        },
+        {
+          "id": "urgwy_opx_plate",
+          "text": "Why wear plate here?",
+          "next": "plate"
+        },
+        {
+          "id": "urgwy_opx_back",
+          "text": "Thinking in plate.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_dave": {
+      "text": "Dave is going around with a quill asking everyone who we should court next. For the sequel. Boyfriend Quest Two: Beach Edition. Did he ask you?",
+      "options": [
+        {
+          "id": "urgwy_opdv_yes",
+          "text": "He did, actually.",
+          "next": "dave_court"
+        },
+        {
+          "id": "urgwy_opdv_burn",
+          "text": "Want the books gone?",
+          "next": "q_dave",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_dave_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_opdv_back",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_fenrus": {
+      "text": "Mind the Sun Tiles, {name}. Fenrus has been playing fetch with himself since dawn. Half the beach is glowing. The other half is the kraken's.",
+      "options": [
+        {
+          "id": "urgwy_opf_fen",
+          "text": "Who's Fenrus?",
+          "next": "fenrus"
+        },
+        {
+          "id": "urgwy_opf_back",
+          "text": "Minding them.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_nisovin": {
+      "text": "BEEP. BEEP. That is Nisovin's metal detector. Passing our neck. Again. He says he heard a coin. The only metal at that height is our Sun Key.",
+      "options": [
+        {
+          "id": "urgwy_opn_key",
+          "text": "Your Sun Key?",
+          "next": "sunkey"
+        },
+        {
+          "id": "urgwy_opn_decoy",
+          "text": "Want a decoy key?",
+          "next": "q_key",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_key_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_opn_back",
+          "text": "Suspicious.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_tent": {
+      "text": "Our Elven Warrior Tent is the only shade on this beach that does not belong to a crab. It has a hole now. The sun gets in. We hate the sun. Yes, we know.",
+      "options": [
+        {
+          "id": "urgwy_opt_q",
+          "text": "I can patch it.",
+          "next": "q_tent",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_tent_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_opt_sun",
+          "text": "A Suncleric hates the sun?",
+          "next": "sun_hate"
+        },
+        {
+          "id": "urgwy_opt_back",
+          "text": "Ironic.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "sun_hate": {
+      "text": "We wield the Light. We do not have to LIKE it. Favourite colour: green. Favourite time: night. Night is when no seagull can find us.",
+      "options": [
+        {
+          "id": "urgwy_sh2_sun",
+          "text": "Need sunscreen?",
+          "next": "q_balm",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_balm_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_sh2_back",
+          "text": "Fair.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "op_war": {
+      "text": "We dreamt of the great war last night. Horns, banners, the Grand Paladin at the front. We woke up smiling. Then we saw the inbox. Stopped smiling.",
+      "options": [
+        {
+          "id": "urgwy_opw_war",
+          "text": "Is the war close?",
+          "next": "war"
+        },
+        {
+          "id": "urgwy_opw_back",
+          "text": "Inbox ruins everything.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "op_prisoner": {
+      "text": "We are processing an arrest. Johnny Feo. Gun smuggling to Moonwell Pass. On VACATION. Who smuggles on vacation? The paperwork alone is a war crime.",
+      "options": [
+        {
+          "id": "urgwy_opp_q",
+          "text": "Does he need anything?",
+          "next": "q_prison",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_prison_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_opp_back",
+          "text": "Poor Johnny.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "op_party": {
+      "text": "Monica wants an officers' beach mixer by sundown. We are the officer. We are also the mixer. Nobody has brought a single amphora of anything.",
+      "options": [
+        {
+          "id": "urgwy_oppa_q",
+          "text": "I can bring drinks.",
+          "next": "q_ouzo",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_ouzo_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_oppa_back",
+          "text": "Good luck.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "jobs": {
+      "text": "Work? You WANT work? On a beach? Sit down before you fall over. We have a stack. Top of the pile first.",
+      "options": [
+        {
+          "id": "urgwy_jb_coffee",
+          "text": "Your empty mug?",
+          "next": "q_coffee",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_coffee_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb_paper",
+          "text": "The forms?",
+          "next": "q_paper",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_paper_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb_more",
+          "text": "Next in the pile.",
+          "next": "jobs2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5540
+      }
+    },
+    "jobs2": {
+      "text": "Next. These are ones the seagull has not eaten yet.",
+      "options": [
+        {
+          "id": "urgwy_jb2_fen",
+          "text": "Something for Fenrus?",
+          "next": "q_fenrus",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_fenrus_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb2_plate",
+          "text": "Your armour?",
+          "next": "q_plate",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_plate_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb2_more",
+          "text": "Next.",
+          "next": "jobs3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "jobs3": {
+      "text": "Further down. These are slightly damp.",
+      "options": [
+        {
+          "id": "urgwy_jb3_tent",
+          "text": "Your tent?",
+          "next": "q_tent",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_tent_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb3_votes",
+          "text": "A real holiday?",
+          "next": "q_votes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_votes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb3_more",
+          "text": "Next.",
+          "next": "jobs4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "jobs4": {
+      "text": "Deeper. This part of the pile has sand in it.",
+      "options": [
+        {
+          "id": "urgwy_jb4_key",
+          "text": "Nisovin trouble?",
+          "next": "q_key",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_key_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb4_dave",
+          "text": "Dave's books?",
+          "next": "q_dave",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_dave_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb4_more",
+          "text": "Next.",
+          "next": "jobs5"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "jobs5": {
+      "text": "Deeper still. We found a crab in this part. He has been promoted.",
+      "options": [
+        {
+          "id": "urgwy_jb5_ouzo",
+          "text": "The mixer?",
+          "next": "q_ouzo",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_ouzo_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb5_lunch",
+          "text": "Lunch for the boys?",
+          "next": "q_lunch",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_lunch_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb5_more",
+          "text": "Next.",
+          "next": "jobs6"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6290
+      }
+    },
+    "jobs6": {
+      "text": "The bottom of the pile. Nobody has ever reached the bottom of the pile. Well done.",
+      "options": [
+        {
+          "id": "urgwy_jb6_prison",
+          "text": "The prisoner?",
+          "next": "q_prison",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_prison_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb6_balm",
+          "text": "Sunburn trouble?",
+          "next": "q_balm",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_balm_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb6_more",
+          "text": "Anything else?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2290
+      }
+    },
+    "jobs7": {
+      "text": "There is one more. It is not on the pile. It is in our pocket. We keep moving it from pocket to pocket.",
+      "options": [
+        {
+          "id": "urgwy_jb7_galen",
+          "text": "A letter?",
+          "next": "q_galen",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgwy_q_galen_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_jb7_back",
+          "text": "That's all, then.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1290
+      }
+    },
+    "q_coffee": {
+      "text": "There is no coffee on Thalassa. But the cola here has a kick, and honey makes anything drinkable. Three cola, two honey. The mug has waited long enough.",
+      "options": [
+        {
+          "id": "urgwy_qcoffee_yes",
+          "text": "Three cola, two honey.",
+          "next": "q_coffee_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_coffee_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qcoffee_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "q_coffee_ok": {
+      "text": "Bless you. If anyone asks, it is not coffee. It is 'beach tea'. Monica cannot ban beach tea. We checked the regulations. Twice.",
+      "options": [
+        {
+          "id": "urgwy_qcoffee_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "q_paper": {
+      "text": "The seagull ate our blank forms. We need paper. Those Crafting Notes have scribbles on, but we can write over scribbles. Three of them.",
+      "options": [
+        {
+          "id": "urgwy_qpaper_yes",
+          "text": "I'll find three notes.",
+          "next": "q_paper_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_paper_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qpaper_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "q_paper_ok": {
+      "text": "Excellent. We will write sideways, between the lines. We once wrote a full battle plan on a goblin's receipt. This is luxury.",
+      "options": [
+        {
+          "id": "urgwy_qpaper_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "q_fenrus": {
+      "text": "Fenrus is bored of sticks. He wants bones. Five. He will throw them, teleport, catch them, and turn half the beach into Sun Tiles. He is very good.",
+      "options": [
+        {
+          "id": "urgwy_qfenrus_yes",
+          "text": "Five bones for Fenrus.",
+          "next": "q_fenrus_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_fenrus_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qfenrus_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "q_fenrus_ok": {
+      "text": "Good. Do not throw them yourself. He will throw YOU, then chase you. He did it to a kobold once. Tossed him all over the room. Happy times.",
+      "options": [
+        {
+          "id": "urgwy_qfenrus_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "q_plate": {
+      "text": "Salt air has rusted our straps shut. We have not taken this armour off in four days. Three oil to loosen it, two soap because... reasons. Four days.",
+      "options": [
+        {
+          "id": "urgwy_qplate_yes",
+          "text": "Oil and soap. Got it.",
+          "next": "q_plate_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_plate_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qplate_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "q_plate_ok": {
+      "text": "Thank you. Do not stand downwind until then. Fenrus has stopped sitting next to us. Fenrus. A dog. Who rolls in kraken.",
+      "options": [
+        {
+          "id": "urgwy_qplate_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "q_tent": {
+      "text": "Our Elven Warrior Tent. Enchanted with barriers of magic. Withstood sieges. Lost a fight with a crab. Three raw leather, five straw, and we have shade again.",
+      "options": [
+        {
+          "id": "urgwy_qtent_yes",
+          "text": "I'll patch it.",
+          "next": "q_tent_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_tent_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qtent_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "q_tent_ok": {
+      "text": "Good. The crab is still out there, {name}. If you see him, do not engage. He is small, but he has nothing to lose.",
+      "options": [
+        {
+          "id": "urgwy_qtent_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5290
+      }
+    },
+    "q_votes": {
+      "text": "We will petition Monica for a real holiday. By vote. All the Grand Paladins in our head get one: Thor, Bruce, Father and the rest. Five Yay boards.",
+      "options": [
+        {
+          "id": "urgwy_qvotes_yes",
+          "text": "Five Yay votes.",
+          "next": "q_votes_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_votes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qvotes_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "q_votes_ok": {
+      "text": "Five. Not six. More than five is a waste, and Thor always votes with his hammer anyway. Glory to the Grand Paladin. Who will surely say yes.",
+      "options": [
+        {
+          "id": "urgwy_qvotes_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5540
+      }
+    },
+    "q_key": {
+      "text": "We need a decoy. Bring us a Treasure Key. We will paint it tang, bury it down the beach, and let Nisovin's machine sing to it all afternoon.",
+      "options": [
+        {
+          "id": "urgwy_qkey_yes",
+          "text": "One decoy key.",
+          "next": "q_key_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_key_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qkey_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5790
+      }
+    },
+    "q_key_ok": {
+      "text": "Nisovin has tried to steal our key since before the Birth of Magic. Thieves, pirates, gnomes in disguise. Never once has he tried shovels. Until now.",
+      "options": [
+        {
+          "id": "urgwy_qkey_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "q_dave": {
+      "text": "Boyfriend Quest is on every towel on this beach. We want three torches. To burn them. Obviously to burn them. What else would we do with torches.",
+      "options": [
+        {
+          "id": "urgwy_qdave_yes",
+          "text": "Three torches.",
+          "next": "q_dave_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_dave_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qdave_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6040
+      }
+    },
+    "q_dave_ok": {
+      "text": "Good. Burning. Yes. Definitely burning. Do not tell Dave. And do not ask why we are mostly awake at night. Unrelated.",
+      "options": [
+        {
+          "id": "urgwy_qdave_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "q_ouzo": {
+      "text": "The officers' mixer. Monica expects amphorae. Full ones. Three wine, five grapes for the olive-less snack bowl. We are told grapes are close enough.",
+      "options": [
+        {
+          "id": "urgwy_qouzo_yes",
+          "text": "Wine and grapes, coming.",
+          "next": "q_ouzo_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_ouzo_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qouzo_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "q_ouzo_ok": {
+      "text": "Thank you. We will stand by the drinks table with the clipboard and make sure nobody has fun without filing it first. That is what a mixer is, yes?",
+      "options": [
+        {
+          "id": "urgwy_qouzo_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "q_lunch": {
+      "text": "Kallark and Trusty have played frisbee for six hours. They need lunch. Three Dwarven Burgers and two Soda Pop. NOT ale. Ale ends with Kallark on a spider.",
+      "options": [
+        {
+          "id": "urgwy_qlunch_yes",
+          "text": "Burgers, soda, no ale.",
+          "next": "q_lunch_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_lunch_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qlunch_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "q_lunch_ok": {
+      "text": "No ale. We cannot stress it enough. We once had to chase him across a battlefield. He was riding a spider. Singing. In the middle of a SUCCESSION.",
+      "options": [
+        {
+          "id": "urgwy_qlunch_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "q_prison": {
+      "text": "Johnny Feo is in our holding cell, which is a hole with a parasol. Prisoners get bread and water. We are not monsters. Three bread, three bottles.",
+      "options": [
+        {
+          "id": "urgwy_qprison_yes",
+          "text": "Bread and bottles.",
+          "next": "q_prison_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_prison_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qprison_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "q_prison_ok": {
+      "text": "And {name}: if he asks, there are no babies in the prison. Last time we ran a prison there were babies. We still do not know how. Are the prisoners having babies?",
+      "options": [
+        {
+          "id": "urgwy_qprison_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "q_balm": {
+      "text": "Pale elf, pink sky, full plate. We are sunburnt in the shape of our armour joints. Five mint leaves and two honey. Cooling balm. Do not laugh.",
+      "options": [
+        {
+          "id": "urgwy_qbalm_yes",
+          "text": "I'm not laughing.",
+          "next": "q_balm_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_balm_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qbalm_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 1040
+      }
+    },
+    "q_balm_ok": {
+      "text": "You are laughing on the inside. We can tell. We have the instincts of every Grand Paladin. Thor laughed at us too. Thor laughs at everything.",
+      "options": [
+        {
+          "id": "urgwy_qbalm_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "q_galen": {
+      "text": "We will write Galen a letter. A nicer one. Protocol says a letter between twins goes in a bottle. Bring an empty bottle and a Crafting Note to write on.",
+      "options": [
+        {
+          "id": "urgwy_qgalen_yes",
+          "text": "Bottle and note.",
+          "next": "q_galen_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgwy_q_galen_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgwy_qgalen_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "q_galen_ok": {
+      "text": "He is twelve metres away. We know. Protocol. Also we have rewritten the first line forty times. It currently says 'Dear Galen, hm.'",
+      "options": [
+        {
+          "id": "urgwy_qgalen_okb",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "secret_we": {
+      "text": "...Can we tell you something, {name}? Gwyneth is still in here. Small. Under Thor and Father. Sometimes she asks to be called Gwyn. Just once. Would you?",
+      "options": [
+        {
+          "id": "urgwy_sw_yes",
+          "text": "Of course. Hello, Gwyn.",
+          "next": "secret_we2",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-lightPetal",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgwy_sw_no",
+          "text": "I'll keep it secret.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgwy_gwyn_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "secret_we2": {
+      "text": "...Hello. Thank you. Here, petals from the Light. Do not tell the others. They will want a turn. Thor will want a turn. Thor ALWAYS wants a turn.",
+      "options": [
+        {
+          "id": "urgwy_sw2_back",
+          "text": "Our secret.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "secret_alpha": {
+      "text": "PROCLAMATION! {name} is secretly a gnome in a tall coat! We will now roll to see if this is true. ...Inconclusive. We remain suspicious.",
+      "options": [
+        {
+          "id": "urgwy_sa_ok",
+          "text": "I'm not a gnome.",
+          "next": "secret_alpha2",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgwy_sa_gnome",
+          "text": "Fine, I'm three gnomes.",
+          "next": "secret_alpha2"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgwy_alpha_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5040
+      }
+    },
+    "secret_alpha2": {
+      "text": "Old battle habit. We proclaim something about our foes, then find out if it was true. Usually it was. Have some skipstones. For the coat.",
+      "options": [
+        {
+          "id": "urgwy_sa2_back",
+          "text": "There is no coat.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "secret_key": {
+      "text": "You have earned this. Look: the Sun Key. Tang coloured. Warm, always. If Nisovin ever gets all eight, the Realm of Shadows opens. So. Help us mind it.",
+      "options": [
+        {
+          "id": "urgwy_sk2_promise",
+          "text": "I'll watch Nisovin.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-treasurekey",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urgwy_sk2_back",
+          "text": "It's warm.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgwy_key_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "secret_dave_read": {
+      "text": "...You know the torches were for reading. At night. Our favourite time. Chapter nine was poorly paced. Now tell us honestly. Who SHOULD court us next?",
+      "options": [
+        {
+          "id": "urgwy_sdr_kal",
+          "text": "Kallark, obviously.",
+          "next": "court_kal"
+        },
+        {
+          "id": "urgwy_sdr_xav",
+          "text": "Xavius?",
+          "next": "court_xav"
+        },
+        {
+          "id": "urgwy_sdr_nobody",
+          "text": "Nobody. You're busy.",
+          "next": "court_none"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgwy_dave_secret"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "court_kal": {
+      "text": "Correct answer. He will be insufferable if he hears. Do not let him hear. He is already insufferable at a frisbee level.",
+      "options": [
+        {
+          "id": "urgwy_ck_gift",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urgwy_ck_back",
+          "text": "Insufferable.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "court_xav": {
+      "text": "Xavius? He is only attracted to power, and we have lots of it. That is the problem. He would frame our complaints. Oh wait, he already does.",
+      "options": [
+        {
+          "id": "urgwy_cx_back",
+          "text": "Fair point.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "court_none": {
+      "text": "Nobody. Yes. Good. That is what we told Dave. He wrote 'Nobody' as a tall, brooding sea captain with a tragic past. Volume Thirteen. Ugh.",
+      "options": [
+        {
+          "id": "urgwy_cn_back",
+          "text": "Ugh indeed.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "ale_spot": {
+      "text": "Is that ALE in your pack, {name}? Hide it. Kallark is within smelling distance. Hand it here. We will pour it into the sea. For Poseidon. Who has no permit.",
+      "options": [
+        {
+          "id": "urgwy_as_give",
+          "text": "Here, take it.",
+          "next": "ale_poured",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dwarvenale",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urgwy_as_keep",
+          "text": "It's mine.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgwy_ale_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "ale_poured": {
+      "text": "Glug glug. Gone. Kallark looked up, sniffed, and went back to frisbee. Crisis averted. A Holy Writ for you: 'Saved the beach from a spider ride.'",
+      "options": [
+        {
+          "id": "urgwy_ap_back",
+          "text": "Glory.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "snooze": {
+      "text": "...zzz... ...you are going to regret that... ...zzz... Hm? We were not asleep. Grand Paladins rest one eye at a time. Both of ours were on break.",
+      "options": [
+        {
+          "id": "urgwy_sn_gift",
+          "text": "Sorry to wake you.",
+          "next": "snooze2",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-palabeans",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urgwy_sn_back",
+          "text": "You were snoring.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgwy_snooze_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
+    },
+    "snooze2": {
+      "text": "Do not be. Take these Pala Beans. Order-issued survival beans. The only thing on this beach that tastes like work. We miss work. Do NOT tell Monica.",
+      "options": [
+        {
+          "id": "urgwy_sn2_back",
+          "text": "Your secret's safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "ankh_gift": {
+      "text": "Since you keep helping... this is a sliver of the Ankh of Kallisto, the Sun Dragon. Once a fight, it can heal everyone. We have plenty of fights. Take a bloom.",
+      "options": [
+        {
+          "id": "urgwy_ag_take",
+          "text": "Thank you, Commander.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-manaBloom",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgwy_ankh_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urgwy_coffee_tdone": {
+      "text": "Mmm. Fizzy, sweet, faintly like work. The mug is happy. We are... content. Here, {name}, Order-issued beans.",
+      "options": [
+        {
+          "id": "urgwy_q_coffee_tdone_paid",
+          "text": "Enjoy your break.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-cola",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-palabeans",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_coffee_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urgwy_coffee_tin": {
+      "text": "Is that cola? And honey? Beach tea! Hand it over before Monica's seagull sees.",
+      "options": [
+        {
+          "id": "urgwy_q_coffee_tin_give",
+          "text": "Beach tea, served.",
+          "next": "urgwy_coffee_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-cola",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_coffee_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urgwy_paper_tdone": {
+      "text": "Forms, forms, forms. Look at us, writing between the lines like a cadet. Take some Holy Writs, {name}. You earned the paperwork.",
+      "options": [
+        {
+          "id": "urgwy_q_paper_tdone_paid",
+          "text": "More paperwork?",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-craftingnote",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-craftingnote",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_paper_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urgwy_paper_tin": {
+      "text": "Paper! Scribbled on, but paper. The seagull will not get these. We will sit on them.",
+      "options": [
+        {
+          "id": "urgwy_q_paper_tin_give",
+          "text": "Three notes.",
+          "next": "urgwy_paper_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-craftingnote",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_paper_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urgwy_fenrus_tdone": {
+      "text": "He threw one, teleported, caught it, buried it, dug it up, threw it again. Bliss. He left you these from the Sun Tiles, {name}.",
+      "options": [
+        {
+          "id": "urgwy_q_fenrus_tdone_paid",
+          "text": "Good boy.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-lightPetal",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_fenrus_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urgwy_fenrus_tin": {
+      "text": "Bones! Fenrus can smell them already. Look, he's glowing. Look at the sand. Hot. Very hot.",
+      "options": [
+        {
+          "id": "urgwy_q_fenrus_tin_give",
+          "text": "Five bones.",
+          "next": "urgwy_fenrus_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_fenrus_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urgwy_plate_tdone": {
+      "text": "Click. Click. The straps moved! We are not taking it off, of course. But we COULD. Freedom. A light scroll for you, {name}.",
+      "options": [
+        {
+          "id": "urgwy_q_plate_tdone_paid",
+          "text": "Smells better.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_plate_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urgwy_plate_tin": {
+      "text": "Oil and soap! Quickly. Our straps have fused into a new kind of metal. Possibly a new kind of elf.",
+      "options": [
+        {
+          "id": "urgwy_q_plate_tin_give",
+          "text": "Oil and soap.",
+          "next": "urgwy_plate_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_plate_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urgwy_tent_tdone": {
+      "text": "Shade. Real shade. Barrier enchantments humming. The crab glared at us. We glared back. Have a coconut, {name}. Two.",
+      "options": [
+        {
+          "id": "urgwy_q_tent_tdone_paid",
+          "text": "Beware the crab.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-leather",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-leather",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-straw",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_tent_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urgwy_tent_tin": {
+      "text": "Leather and straw! The tent lives! The crab will regret this day.",
+      "options": [
+        {
+          "id": "urgwy_q_tent_tin_give",
+          "text": "Patch it up.",
+          "next": "urgwy_tent_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-leather",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_tent_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urgwy_votes_tdone": {
+      "text": "Five yays. Unanimous. Petition filed. Monica said 'sure, after the war'. That is basically a yes. Glory. Here, {name}.",
+      "options": [
+        {
+          "id": "urgwy_q_votes_tdone_paid",
+          "text": "After the war.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-voteyay",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_votes_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urgwy_votes_tin": {
+      "text": "Five Yay boards! The council in our head is assembling. Thor brought his hammer. Of course he did.",
+      "options": [
+        {
+          "id": "urgwy_q_votes_tin_give",
+          "text": "Count the votes.",
+          "next": "urgwy_votes_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_votes_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urgwy_key_tdone": {
+      "text": "Buried. Listen. BEEP BEEP BEEP. He is digging. Fully committed. We may watch this until sundown. Pearls for you, {name}.",
+      "options": [
+        {
+          "id": "urgwy_q_key_tdone_paid",
+          "text": "Enjoy the show.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-treasurekey",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_key_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urgwy_key_tin": {
+      "text": "A key! Good. Tang paint, a quick burial, and Nisovin's machine will sing to it for hours.",
+      "options": [
+        {
+          "id": "urgwy_q_key_tin_give",
+          "text": "The decoy key.",
+          "next": "urgwy_key_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_key_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urgwy_dave_tdone": {
+      "text": "Perfect. We will burn every copy tonight. At night. Slowly. One page at a time. Here, mint leaves, {name}. Go away now.",
+      "options": [
+        {
+          "id": "urgwy_q_dave_tdone_paid",
+          "text": "Sure. Burning.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_dave_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urgwy_dave_tin": {
+      "text": "Torches. For burning. The books. Obviously. Hand them over. Quietly. Is Dave looking?",
+      "options": [
+        {
+          "id": "urgwy_q_dave_tin_give",
+          "text": "Three torches.",
+          "next": "urgwy_dave_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_dave_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urgwy_ouzo_tdone": {
+      "text": "The mixer is saved. Three officers came. One was a crab. We made him sign in. Here, a little mead, {name}.",
+      "options": [
+        {
+          "id": "urgwy_q_ouzo_tdone_paid",
+          "text": "Cheers, Commander.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_ouzo_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urgwy_ouzo_tin": {
+      "text": "Wine! Grapes! The amphorae will be full and the officers will be... mixed. Hand it over.",
+      "options": [
+        {
+          "id": "urgwy_q_ouzo_tin_give",
+          "text": "For the mixer.",
+          "next": "urgwy_ouzo_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_ouzo_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "urgwy_lunch_tdone": {
+      "text": "Kallark ate two burgers in one bite and shouted 'best of both worlds'. Trusty ate one. Nobody rode a spider. Cookies, {name}.",
+      "options": [
+        {
+          "id": "urgwy_q_lunch_tdone_paid",
+          "text": "No spiders.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-burgerdwarven",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-sodapop",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-burgerdwarven",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-sodapop",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_lunch_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urgwy_lunch_tin": {
+      "text": "Burgers and soda! No ale? Let us smell. No ale. Good. Good soldier.",
+      "options": [
+        {
+          "id": "urgwy_q_lunch_tin_give",
+          "text": "Lunch is served.",
+          "next": "urgwy_lunch_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-burgerdwarven",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-sodapop",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_lunch_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "urgwy_prison_tdone": {
+      "text": "Johnny thanks you. He also offered to sell us a crossbow. We arrested him again. Paperwork doubled. Here, {name}.",
+      "options": [
+        {
+          "id": "urgwy_q_prison_tdone_paid",
+          "text": "Busy day.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-emptybottle",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_prison_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urgwy_prison_tin": {
+      "text": "Bread and bottles. Johnny Feo will be fed and watered. We are firm, but we are fair.",
+      "options": [
+        {
+          "id": "urgwy_q_prison_tin_give",
+          "text": "Prison rations.",
+          "next": "urgwy_prison_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_prison_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "urgwy_balm_tdone": {
+      "text": "Ahh. Cold. Sticky. Glorious. We smell like a dessert, but a dessert with authority. Take this, {name}.",
+      "options": [
+        {
+          "id": "urgwy_q_balm_tdone_paid",
+          "text": "Stay out of the sun.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-mintleaf",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-lightPetal",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_balm_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "urgwy_balm_tin": {
+      "text": "Mint and honey! Cooling balm. Do not look at our elbows. They are a war zone.",
+      "options": [
+        {
+          "id": "urgwy_q_balm_tin_give",
+          "text": "For the burns.",
+          "next": "urgwy_balm_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_balm_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "urgwy_galen_tdone": {
+      "text": "'Dear Galen. You are forgiven. Mostly. Also you owe us one Grand Paladinship.' Sealed. Throw it to him, gently. Thank you, {name}.",
+      "options": [
+        {
+          "id": "urgwy_q_galen_tdone_paid",
+          "text": "Delivered.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-craftingnote",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-emptybottle",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urgwy_q_galen_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "urgwy_galen_tin": {
+      "text": "A bottle and a note. Good. We have the letter in our head. All forty drafts of it.",
+      "options": [
+        {
+          "id": "urgwy_q_galen_tin_give",
+          "text": "Write it.",
+          "next": "urgwy_galen_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-craftingnote",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urgwy_q_galen_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    }
+  },
+  "quests": {
+    "urgwy_q_coffee": {
+      "title": "Refill the Mug",
+      "summary": "Thalassa has no coffee. Bring the Commander 3 Cola and 2 Honey, the closest thing to work juice on the beach."
+    },
+    "urgwy_q_paper": {
+      "title": "Seagull Paperwork",
+      "summary": "Monica's seagull keeps eating the forms. Bring 3 Crafting Notes so the Commander has something to write on."
+    },
+    "urgwy_q_fenrus": {
+      "title": "Fetch for Fenrus",
+      "summary": "Fenrus the Sun Hound plays fetch with himself and is bored of sticks. Bring 5 Bones."
+    },
+    "urgwy_q_plate": {
+      "title": "Rusty Plate",
+      "summary": "Salt air rusted the Commander's heavy plate shut. Bring 3 Oil and 2 Soap to loosen the straps."
+    },
+    "urgwy_q_tent": {
+      "title": "Patch the War Tent",
+      "summary": "The Commander's Elven Warrior Tent has a hole and the sun gets in. Bring 3 Raw Leather and 5 Straw."
+    },
+    "urgwy_q_votes": {
+      "title": "Vote for a Holiday",
+      "summary": "The Commander wants to petition Monica for a real holiday. Bring 5 Vote: Yay! boards. More than five is a waste."
+    },
+    "urgwy_q_key": {
+      "title": "Decoy Sun Key",
+      "summary": "Nisovin keeps metal detecting near the Sun Key. Bring 1 Treasure Key to bury as a decoy."
+    },
+    "urgwy_q_dave": {
+      "title": "Boyfriend Quest",
+      "summary": "Dave's novel Boyfriend Quest is all over the beach. Bring the Commander 3 Torches to 'deal with' the copies."
+    },
+    "urgwy_q_ouzo": {
+      "title": "The Officers' Mixer",
+      "summary": "Monica wants an officers' beach mixer. Bring 3 Wine and 5 Grapes so the amphorae aren't empty."
+    },
+    "urgwy_q_lunch": {
+      "title": "Lunch for the Boys",
+      "summary": "Kallark and Trusty need lunch. Bring 3 Dwarven Burgers and 2 Soda Pop. NO ale. Ale means spiders."
+    },
+    "urgwy_q_prison": {
+      "title": "Prisoner Rations",
+      "summary": "Johnny Feo is under arrest on the beach. Prisoners get bread. Bring 3 Bread and 3 Empty Bottles for water."
+    },
+    "urgwy_q_balm": {
+      "title": "Sunburn Relief",
+      "summary": "The Commander is a pale elf who hates the sun. Bring 5 Mint Leaves and 2 Honey for a cooling balm."
+    },
+    "urgwy_q_galen": {
+      "title": "Letter to Galen",
+      "summary": "No talking to Galen directly. Bring 1 Empty Bottle and 1 Crafting Note for a message in a bottle."
+    }
+  }
+}

@@ -1,0 +1,3563 @@
+{
+  "npc": "UrJenathornBarringster",
+  "label": "Talk",
+  "hint": "Help Jenathorn with her sandcastle",
+  "voice": {
+    "sound": "minecraft:block.note_block.chime",
+    "pitch": 1.3,
+    "variance": 0.12,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urjen_met"
+        }
+      ]
+    },
+    {
+      "node": "exp_smell",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urjen_exp_heard"
+        },
+        {
+          "type": "has",
+          "item": "item-EXP",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urjen_sand_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_sand_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_sand_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-sand",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urjen_shells_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_shells_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_shells_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "node": "urjen_moat_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_moat_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_moat_done"
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urjen_flags_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_flags_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_flags_done"
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urjen_ale_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_ale_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_ale_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dwarvenale",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urjen_turtle_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_turtle_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_turtle_done"
+        },
+        {
+          "type": "has",
+          "item": "item-lettuce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urjen_blanket_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_blanket_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_blanket_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-black_wool",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urjen_cookies_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_cookies_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_cookies_done"
+        },
+        {
+          "type": "has",
+          "item": "item-chocolatecookie",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urjen_lunch_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_lunch_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_lunch_done"
+        },
+        {
+          "type": "has",
+          "item": "item-sushiroll",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urjen_lens_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_lens_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_lens_done"
+        },
+        {
+          "type": "has",
+          "item": "item-glassShards",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urjen_broom_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_broom_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_broom_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-arcane",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urjen_columns_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_columns_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_columns_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-sandstone",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urjen_keep_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urjen_q_keep_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urjen_q_keep_done"
+        },
+        {
+          "type": "has",
+          "item": "item-moonstone",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "turtle_day",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urjen_turtle_seen"
+        },
+        {
+          "type": "chance",
+          "percent": 6
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_sand",
+        "op_shells",
+        "op_moat",
+        "op_flags",
+        "op_ale",
+        "op_turtle",
+        "op_blanket",
+        "op_cookies",
+        "op_lunch",
+        "op_lens",
+        "op_broom",
+        "op_columns",
+        "op_war"
+      ]
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Mind the moat! That is a Barringster moat, dug by hand. Well, by broom. I am Jenathorn Barringster: Cabalist, Witch, mother, and architect of the finest sandcastle in Thalassa.",
+      "options": [
+        {
+          "id": "urjen_fm_name",
+          "text": "I'm {name}.",
+          "next": "fm_name"
+        },
+        {
+          "id": "urjen_fm_castle",
+          "text": "Nice castle.",
+          "next": "fm_castle"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urjen_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_name": {
+      "text": "{name}. A sturdy name. Not a Barringster name, but nobody is perfect. Every visitor gets a shell, and every visitor does not step on the keep.",
+      "options": [
+        {
+          "id": "urjen_fm_shell",
+          "text": "Thanks!",
+          "next": "fm_castle",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjen_fm_skip",
+          "text": "What is it?",
+          "next": "fm_castle"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_castle": {
+      "text": "It is Dundinborough, the dwarven keep. I watched the real one fall to the Ageless, so I am building it again. Properly. With a moat and no skeleton kings. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urjen_fmc_dun",
+          "text": "Dundinborough?",
+          "next": "dundin"
+        },
+        {
+          "id": "urjen_fmc_gpo",
+          "text": "Glory to... who?",
+          "next": "gpo"
+        },
+        {
+          "id": "urjen_fmc_ok",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "greet": {
+      "text": "Ah, {name}. Watch your feet, the west wall is still damp. What do you need?",
+      "options": [
+        {
+          "id": "urjen_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_gr_work",
+          "text": "Need a hand?",
+          "next": "jobs1"
+        },
+        {
+          "id": "urjen_gr_back",
+          "text": "Never mind.",
+          "next": "@hub"
+        }
+      ],
+      "alt": [
+        "{name}! Do not sneeze. The north tower is held up by hope and seaweed.",
+        "Back again, {name}? Good. My broom has done all the digging today and it is starting to sulk.",
+        "Glory to the Grand Paladin! Oh, it is only you, {name}. Glory to you too. Moderately.",
+        "Hello, {name}. No Ageless in the sand today. I check every bucket. Twice.",
+        "{name}, have you seen my son? Tall, blond, whistle, shouts 'no running' a lot? Never mind, I can hear him.",
+        "Careful, {name}. That lump is not a rock, it is the gatehouse. It was a gatehouse. Ca-Rell surfed past."
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "op_sand": {
+      "text": "My keep is sinking, {name}. Thalassa sand is lovely to lie on and dreadful to build with. Like a Sunsword's promises.",
+      "options": [
+        {
+          "id": "urjen_osand_go",
+          "text": "Sinking?",
+          "next": "q_sand"
+        },
+        {
+          "id": "urjen_osand_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_osand_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "op_shells": {
+      "text": "Crenellations, {name}. The little teeth on top of a wall. Mine are wet sand and they keep slumping, like Templeton after lunch.",
+      "options": [
+        {
+          "id": "urjen_oshells_go",
+          "text": "Teeth?",
+          "next": "q_shells"
+        },
+        {
+          "id": "urjen_oshells_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_oshells_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_moat": {
+      "text": "Something keeps swimming in my moat. A crab, I think. Or Trandon in disguise. With my family, one checks.",
+      "options": [
+        {
+          "id": "urjen_omoat_go",
+          "text": "A crab?",
+          "next": "q_moat"
+        },
+        {
+          "id": "urjen_omoat_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_omoat_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_flags": {
+      "text": "A castle without flagpoles is just a lump, {name}. A very proud lump. But a lump.",
+      "options": [
+        {
+          "id": "urjen_oflags_go",
+          "text": "Flagpoles?",
+          "next": "q_flags"
+        },
+        {
+          "id": "urjen_oflags_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_oflags_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_ale": {
+      "text": "The dwarves beat us in a tournament once. I was a turtle for half of it. I still owe them a toast.",
+      "options": [
+        {
+          "id": "urjen_oale_go",
+          "text": "A toast?",
+          "next": "q_ale"
+        },
+        {
+          "id": "urjen_oale_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_oale_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_turtle": {
+      "text": "Do you know what I did in Dundinborough, {name}? I punted a turtle. A catapult turtle. Across a vault. I still see its little face.",
+      "options": [
+        {
+          "id": "urjen_oturtle_go",
+          "text": "You punted it?",
+          "next": "q_turtle"
+        },
+        {
+          "id": "urjen_oturtle_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_oturtle_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_blanket": {
+      "text": "I made shade with Blanket of Darkness yesterday. Lovely shade. I lost my mind for an hour and woke up holding a crab.",
+      "options": [
+        {
+          "id": "urjen_oblanket_go",
+          "text": "Lost your mind?",
+          "next": "q_blanket"
+        },
+        {
+          "id": "urjen_oblanket_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_oblanket_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_cookies": {
+      "text": "Phineas once walked across half the realm to bring Xavius cookies. He is my nephew. He is also, gently, mad. I owe him.",
+      "options": [
+        {
+          "id": "urjen_ocookies_go",
+          "text": "Cookies?",
+          "next": "q_cookies"
+        },
+        {
+          "id": "urjen_ocookies_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_ocookies_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_lunch": {
+      "text": "My son guards this whole beach and eats nothing but whistle. A mother notices these things, {name}.",
+      "options": [
+        {
+          "id": "urjen_olunch_go",
+          "text": "Nothing at all?",
+          "next": "q_lunch"
+        },
+        {
+          "id": "urjen_olunch_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_olunch_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_lens": {
+      "text": "I invented Darkvision, you know. Not the Draughwins. Me. Thalassa sand deserves a closer look.",
+      "options": [
+        {
+          "id": "urjen_olens_go",
+          "text": "A closer look?",
+          "next": "q_lens"
+        },
+        {
+          "id": "urjen_olens_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_olens_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_broom": {
+      "text": "My Broomstaff has gone on strike. It says digging is beneath it. It is a broom. Everything is beneath it.",
+      "options": [
+        {
+          "id": "urjen_obroom_go",
+          "text": "On strike?",
+          "next": "q_broom"
+        },
+        {
+          "id": "urjen_obroom_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_obroom_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_columns": {
+      "text": "The keep needs a temple, I have decided. Thalassa style. Columns, steps, an olive or two. Poseidon will weep with envy.",
+      "options": [
+        {
+          "id": "urjen_ocolumns_go",
+          "text": "A temple?",
+          "next": "q_columns"
+        },
+        {
+          "id": "urjen_ocolumns_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_ocolumns_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_war": {
+      "text": "The great war is coming, {name}. When it does, I stand beside the Grand Paladin. Until then I rehearse sieges in sand. Very small sieges.",
+      "options": [
+        {
+          "id": "urjen_owar_go",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urjen_owar_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urjen_owar_back",
+          "text": "Carry on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "topics": {
+      "text": "Ask, then. I have opinions on everything, and correct ones on most.",
+      "options": [
+        {
+          "id": "urjen_tp_me",
+          "text": "About you.",
+          "next": "about"
+        },
+        {
+          "id": "urjen_tp_fam",
+          "text": "Your family?",
+          "next": "family"
+        },
+        {
+          "id": "urjen_tp_more",
+          "text": "More...",
+          "next": "topics2"
+        }
+      ],
+      "alt": [
+        "Sit. Not there, that is the stables. There. What do you want to know?",
+        "A conversation! Splendid. The broom is a poor listener."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "topics2": {
+      "text": "Go on.",
+      "options": [
+        {
+          "id": "urjen_tp2_tha",
+          "text": "This beach?",
+          "next": "thalassa"
+        },
+        {
+          "id": "urjen_tp2_gpo",
+          "text": "The Order?",
+          "next": "gpo"
+        },
+        {
+          "id": "urjen_tp2_more",
+          "text": "More...",
+          "next": "topics3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "topics3": {
+      "text": "Yes?",
+      "options": [
+        {
+          "id": "urjen_tp3_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urjen_tp3_dun",
+          "text": "Dundinborough?",
+          "next": "dundin"
+        },
+        {
+          "id": "urjen_tp3_gos",
+          "text": "Beach gossip?",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "about": {
+      "text": "Jenathorn Barringster. Elf, Cabalist and Witch, trained in the dark arts by the Draughwin family right after magic was born. Shadows, disease, a little arcane. Mostly sandcastles now.",
+      "options": [
+        {
+          "id": "urjen_ab_dark",
+          "text": "Dark arts?",
+          "next": "darkarts"
+        },
+        {
+          "id": "urjen_ab_dra",
+          "text": "Draughwins?",
+          "next": "draughwin"
+        },
+        {
+          "id": "urjen_ab_sec",
+          "text": "Any secrets?",
+          "next": "secret_xav",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "darkarts": {
+      "text": "Blanket of Darkness, Pestilence, Life Drain, Mindburn, Nearsight. Grand Raven's Claw, a big hand of shadow. Very useful for moving sand. Less useful near children.",
+      "options": [
+        {
+          "id": "urjen_da_claw",
+          "text": "Shadow hand?",
+          "next": "raven"
+        },
+        {
+          "id": "urjen_da_witch",
+          "text": "And witch stuff?",
+          "next": "witch"
+        },
+        {
+          "id": "urjen_da_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "raven": {
+      "text": "The Grand Raven lends me a claw of shadow. I swipe, things get hurt, or grabbed and stunned. Here I use it to scoop the moat. The crabs have filed complaints.",
+      "options": [
+        {
+          "id": "urjen_rv_witch",
+          "text": "And witch stuff?",
+          "next": "witch"
+        },
+        {
+          "id": "urjen_rv_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "witch": {
+      "text": "Arcane Bolts, Lotus Blast, Nova Flame, a good Sweeping Push. And Witching Hour, which freezes time. I rarely cast that one. It has side effects for believers.",
+      "options": [
+        {
+          "id": "urjen_wi_side",
+          "text": "Side effects?",
+          "next": "witching"
+        },
+        {
+          "id": "urjen_wi_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "witching": {
+      "text": "A believer who casts it vanishes into limbo, lost between moments. I was never a believer. I believe in the Grand Paladin. Wait. Does that count? I am not testing it.",
+      "options": [
+        {
+          "id": "urjen_wh_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "draughwin": {
+      "text": "The Draughwins are the experts in dark magic. They also make fireproof blankets, which tells you a lot about their parties. Perdita could drink a whole Order under the table.",
+      "options": [
+        {
+          "id": "urjen_dr_blanket",
+          "text": "Fireproof blankets?",
+          "next": "q_blanket"
+        },
+        {
+          "id": "urjen_dr_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "family": {
+      "text": "The Barringsters. Ancient elven house, sister family to the Sunswords. People call us pompous and uptight. We call them correct. Founder Trandon got bored and went mad.",
+      "options": [
+        {
+          "id": "urjen_fa_son",
+          "text": "Your son?",
+          "next": "xavius"
+        },
+        {
+          "id": "urjen_fa_nep",
+          "text": "Nephews?",
+          "next": "nephews"
+        },
+        {
+          "id": "urjen_fa_more",
+          "text": "More family?",
+          "next": "family2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "family2": {
+      "text": "Oh, there are dozens of us. Barringsters win Fighting Power more often than is polite. And some of us hold things we should not talk about.",
+      "options": [
+        {
+          "id": "urjen_fa2_tra",
+          "text": "Trandon?",
+          "next": "trandon"
+        },
+        {
+          "id": "urjen_fa2_key",
+          "text": "Things like what?",
+          "next": "secret_key",
+          "if": [
+            {
+              "type": "rep",
+              "min": 12
+            }
+          ]
+        },
+        {
+          "id": "urjen_fa2_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "xavius": {
+      "text": "Xavius. My boy. He served under Gwyneth Sunsword, then a rock fell on him in the Silvermine Mountains. Monica brought him back. Now he is a lifeguard. He takes rocks very seriously.",
+      "options": [
+        {
+          "id": "urjen_xa_gwy",
+          "text": "And Gwyneth?",
+          "next": "gwyneth"
+        },
+        {
+          "id": "urjen_xa_lunch",
+          "text": "Does he eat?",
+          "next": "q_lunch"
+        },
+        {
+          "id": "urjen_xa_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "gwyneth": {
+      "text": "They courted. It ended. Long distance, he says. Then Kallark. Then it was on again. I do not ask. A mother knows not to ask. A mother asks Dave instead.",
+      "options": [
+        {
+          "id": "urjen_gw_dave",
+          "text": "What does Dave say?",
+          "next": "dave"
+        },
+        {
+          "id": "urjen_gw_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "dave": {
+      "text": "Dave has a list of who should court Gwyneth next. My son is on it. So is a seagull. Dave is very thorough and very bad at lists.",
+      "options": [
+        {
+          "id": "urjen_dv_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "nephews": {
+      "text": "Phineas and Templeton. I taught Phineas Darkvision, to spot Ageless in disguise. He has spotted them everywhere since. Including in soup. Templeton keeps him on his medicine. Mostly.",
+      "options": [
+        {
+          "id": "urjen_ne_dv",
+          "text": "Darkvision?",
+          "next": "darkvision"
+        },
+        {
+          "id": "urjen_ne_cook",
+          "text": "Phineas likes cookies?",
+          "next": "q_cookies"
+        },
+        {
+          "id": "urjen_ne_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "darkvision": {
+      "text": "My own spell. It shows Ageless hiding inside other creatures. Every Barringster will tell you I made it, because I did. I check every crab twice.",
+      "options": [
+        {
+          "id": "urjen_dvs_teach",
+          "text": "Teach me?",
+          "next": "darkvision_teach",
+          "once": true,
+          "if": [
+            {
+              "type": "rep",
+              "min": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scroll-dark",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urjen_dvs_lens",
+          "text": "Check the sand too?",
+          "next": "q_lens"
+        },
+        {
+          "id": "urjen_dvs_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "darkvision_teach": {
+      "text": "Not the whole spell, you would go cross-eyed. Here, a scroll of dark inspiration. Read it at night, squint at a crab, and tell me if it squints back.",
+      "options": [
+        {
+          "id": "urjen_dvt_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "trandon": {
+      "text": "Our founder. He got bored of running the family and began impersonating people. He is on this beach selling Pot Puppies. Or he is that seagull. One never knows.",
+      "options": [
+        {
+          "id": "urjen_tr_moat",
+          "text": "The moat crab?",
+          "next": "q_moat"
+        },
+        {
+          "id": "urjen_tr_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "thalassa": {
+      "text": "Thalassa! Pink sky, warm sea, the softest sand in creation. Too soft. Monica saved every one of us when the universe fell apart and sent us here. Best holiday of my life. Possibly the only one.",
+      "options": [
+        {
+          "id": "urjen_th_like",
+          "text": "You like it here?",
+          "next": "thalassa2"
+        },
+        {
+          "id": "urjen_th_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "thalassa2": {
+      "text": "The olives are excellent, the ouzo is dangerous, and the waves keep eating my west wall. I suspect Poseidon. I have written to him. He has not replied.",
+      "options": [
+        {
+          "id": "urjen_th2_olive",
+          "text": "Can I try an olive?",
+          "next": "olive",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-grapes",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urjen_th2_temple",
+          "text": "Build him a temple?",
+          "next": "q_columns"
+        },
+        {
+          "id": "urjen_th2_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "olive": {
+      "text": "Here. They are grapes. We are calling them olives. Monica said everything here is Greek now, and I am not arguing with Monica.",
+      "options": [
+        {
+          "id": "urjen_ol_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "gpo": {
+      "text": "The Grand Paladin Order. I served in Virgo Sunsword's personal squad for years. Now Monica runs it, and it has never been better. Glory to the Grand Paladin. Glory. Glory.",
+      "options": [
+        {
+          "id": "urjen_gp_twitch",
+          "text": "You twitched.",
+          "next": "gpo_twitch"
+        },
+        {
+          "id": "urjen_gp_virgo",
+          "text": "Virgo?",
+          "next": "virgo"
+        },
+        {
+          "id": "urjen_gp_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "gpo_twitch": {
+      "text": "I did not twitch. Barringsters do not twitch. That was a sand fly. Glory to the Grand Paladin. See? Perfectly normal. Glorious, even.",
+      "options": [
+        {
+          "id": "urjen_tw_flags",
+          "text": "Fly her banners?",
+          "next": "q_flags"
+        },
+        {
+          "id": "urjen_tw_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "virgo": {
+      "text": "Virgo is down by the water, rubbing his head and asking everyone for legal swammies. He was a great commander. He still is. Between naps.",
+      "options": [
+        {
+          "id": "urjen_vi_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "war": {
+      "text": "The great war is coming. When the horns sound, I will blanket the enemy in darkness and swat them ten spaces with my broom. And this time I will not get stuck in my own blanket.",
+      "options": [
+        {
+          "id": "urjen_wa_stuck",
+          "text": "That happened?",
+          "next": "dundin_tourney"
+        },
+        {
+          "id": "urjen_wa_ready",
+          "text": "Glory to the Grand Paladin!",
+          "next": "war2"
+        },
+        {
+          "id": "urjen_wa_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "war2": {
+      "text": "Glory to the Grand Paladin! Ha! You see, {name}, it feels good. When the war comes, stand by my keep. It has a moat. Small, but motivated.",
+      "options": [
+        {
+          "id": "urjen_w2_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "dundin": {
+      "text": "Dundinborough. Virgo brought us to sign the Ironstone Accords. The king argued about the wording, so we fought his guards to settle it. We lost. Then the Ageless came by the thousand.",
+      "options": [
+        {
+          "id": "urjen_du_lost",
+          "text": "You lost?",
+          "next": "dundin_tourney"
+        },
+        {
+          "id": "urjen_du_fall",
+          "text": "The Ageless?",
+          "next": "dundin_fall"
+        },
+        {
+          "id": "urjen_du_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "dundin_tourney": {
+      "text": "I turned myself into a turtle. Tactically. Then I cast Blanket of Darkness and could not find my way out. Galen surrendered because Cecilia was covered in snakes. A low point.",
+      "options": [
+        {
+          "id": "urjen_dt_turtle",
+          "text": "A turtle?",
+          "next": "turtle_story"
+        },
+        {
+          "id": "urjen_dt_toast",
+          "text": "No hard feelings?",
+          "next": "q_ale"
+        },
+        {
+          "id": "urjen_dt_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "turtle_story": {
+      "text": "Witches get creative under pressure. Turtles are well armoured. Turtles are also slow, and I could not reach my broom. I have practised since. I am now a very fast turtle.",
+      "options": [
+        {
+          "id": "urjen_ts_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "dundin_fall": {
+      "text": "Galen, Ghana and I held the east side while Virgo and Cecilia took the west. Nobody knows what happened next. Then Monica scooped us all up. Here it gets a happier ending.",
+      "options": [
+        {
+          "id": "urjen_df_keep",
+          "text": "Let's finish the keep.",
+          "next": "q_keep",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_sand_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_shells_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_moat_done"
+            }
+          ]
+        },
+        {
+          "id": "urjen_df_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "gossip": {
+      "text": "Gwyneth still gets called in to work. On holiday. In paradise. The Order never sleeps, and neither does she.",
+      "options": [
+        {
+          "id": "urjen_go_more",
+          "text": "More gossip.",
+          "next": "gossip"
+        },
+        {
+          "id": "urjen_go_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "alt": [
+        "Kallark and little Trusty throw that frisbee all day. Trusty has hit my north tower twice. I have forgiven him once.",
+        "Nisovin waves a metal detector over my moat every morning. If he finds treasure in my castle, it is MY treasure.",
+        "Cecilia Briggs hides behind my keep whenever someone named Nathaniel walks by. She thinks I have not noticed. I notice everything.",
+        "Ca-Rell surfs past and the wake flattens my gatehouse. Every. Single. Time. It is personal now.",
+        "Johnny Feo got arrested again. Gun smuggling to Moonwell Pass. I told him my moat is not a hiding place.",
+        "Fox Sunsword asked if I had seen her six kids. I said I had seen six somethings. They were crabs. Probably.",
+        "Coober asked me a trivia question about Lords of Minecraft. I answered with a sandcastle. He gave me half a point.",
+        "Lann McRoberts keeps muttering about the Maelstrom and Empussa. I put a shell on his head. He calmed down."
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "turtle_day": {
+      "text": "A small turtle sits on the keep's steps, glaring with very judgemental elven eyes. A tiny sign in the sand reads: BACK IN AN HOUR. DO NOT STEP ON. - J.B.",
+      "options": [
+        {
+          "id": "urjen_td_pat",
+          "text": "Pat the turtle.",
+          "next": "turtle_pat"
+        },
+        {
+          "id": "urjen_td_leave",
+          "text": "Leave her be."
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "turtle_pat": {
+      "text": "The turtle nips your finger, then pops back into Jenathorn, sand in her hair. 'You saw nothing, {name}. Nothing. Here. This is a bribe, and a generous one.'",
+      "options": [
+        {
+          "id": "urjen_tp_bribe",
+          "text": "Saw nothing.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_turtle_seen"
+            }
+          ]
+        },
+        {
+          "id": "urjen_tp_tell",
+          "text": "I'm telling Xavius.",
+          "next": "turtle_tell"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "turtle_tell": {
+      "text": "You would not dare. He would make me wear armbands. Fine. Two pearls. And we never speak of this. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urjen_tt_deal",
+          "text": "Deal.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_turtle_seen"
+            }
+          ]
+        },
+        {
+          "id": "urjen_tt_no",
+          "text": "Still telling him.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "exp_smell": {
+      "text": "Is that E.X.P.? Put it away. Put it AWAY. The last time I drank that, in a dwarven vault, I punted a turtle and Cecilia lost her clothes.",
+      "options": [
+        {
+          "id": "urjen_ex_how",
+          "text": "How did that happen?",
+          "next": "exp_story"
+        },
+        {
+          "id": "urjen_ex_sip",
+          "text": "Want a sip?",
+          "next": "exp_sip"
+        },
+        {
+          "id": "urjen_ex_away",
+          "text": "Putting it away.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urjen_exp_heard"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "exp_story": {
+      "text": "E.X.X.X.P. Ale. Triple X. The Sunswords and I found a cask before the siege. Next I knew: a Golden Golem, a vault, a little prince, and me swinging my broom at anything with a shell.",
+      "options": [
+        {
+          "id": "urjen_es_sip",
+          "text": "Want a sip?",
+          "next": "exp_sip"
+        },
+        {
+          "id": "urjen_es_away",
+          "text": "Putting it away.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "exp_sip": {
+      "text": "...One sip. For the dwarves. ...Oh. Oh, that is the stuff. Take this before I do something regrettable with my broom.",
+      "options": [
+        {
+          "id": "urjen_ep_give",
+          "text": "Cheers!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-EXP",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urjen_ep_no",
+          "text": "On second thought...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "secret_xav": {
+      "text": "Fine. When the rock fell on Xavius, nobody told me for a month. I read it in a Fighting Power bracket: 'forfeit, crushed'. I built my first sandcastle that day. I have not stopped.",
+      "options": [
+        {
+          "id": "urjen_sx_sorry",
+          "text": "I'm sorry.",
+          "next": "secret_xav2"
+        },
+        {
+          "id": "urjen_sx_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urjen_secret_xav"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "secret_xav2": {
+      "text": "Do not be. He is back, he is loud, and he blows that whistle at me when I swim. Monica gave me my son back. That is why I will follow her into any war. Glory to the Grand Paladin. I mean it.",
+      "options": [
+        {
+          "id": "urjen_sx2_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "secret_key": {
+      "text": "Cousin Leopold holds one of the eight Sun Keys to the ogre Dalfgan's cell. Do not tell Galen I told you. Here, I carved a replica for the castle. Keep it. It opens nothing. Probably.",
+      "options": [
+        {
+          "id": "urjen_sk_take",
+          "text": "A replica key!",
+          "next": "topics",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-treasurekey",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_secret_key"
+            }
+          ]
+        },
+        {
+          "id": "urjen_sk_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "q_sand": {
+      "text": "Ten blocks of proper sand, {name}. Thalassa sand is pink fluff. The keep cannot stand on fluff. Neither could the real one, frankly.",
+      "options": [
+        {
+          "id": "urjen_sand_yes",
+          "text": "I'll fetch the sand.",
+          "next": "q_sand_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_sand_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_sand_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_sand_why",
+          "text": "Why build it here?",
+          "next": "fm_castle"
+        },
+        {
+          "id": "urjen_sand_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "q_sand_ok": {
+      "text": "Splendid. Proper sand, mind. If it is pink, it is fluff.",
+      "options": [
+        {
+          "id": "urjen_sand_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "q_shells": {
+      "text": "Eight sea shells for the battlements. Pressed into every wall, points up. Any gull who lands there will think twice. Gulls do not think once, so that is progress.",
+      "options": [
+        {
+          "id": "urjen_shells_yes",
+          "text": "I'll find shells.",
+          "next": "q_shells_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_shells_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_shells_why",
+          "text": "Gulls?",
+          "next": "gossip"
+        },
+        {
+          "id": "urjen_shells_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "q_shells_ok": {
+      "text": "Good. Pointy ones. The round ones look friendly, and this is a fortress.",
+      "options": [
+        {
+          "id": "urjen_shells_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "q_moat": {
+      "text": "Six strands of seaweed. Braided, they make a lovely drawbridge rope. And if the thing in my moat is Trandon, he can climb out with dignity.",
+      "options": [
+        {
+          "id": "urjen_moat_yes",
+          "text": "Seaweed, coming up.",
+          "next": "q_moat_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_moat_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_moat_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_moat_why",
+          "text": "Trandon?",
+          "next": "trandon"
+        },
+        {
+          "id": "urjen_moat_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "q_moat_ok": {
+      "text": "Thank you. If you meet a talking crab, do not buy any Pot Puppies from it.",
+      "options": [
+        {
+          "id": "urjen_moat_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "q_flags": {
+      "text": "Five pieces of driftwood for flagpoles. Every tower flies the Grand Paladin's colours. Monica deserves nothing less. Glory to the Grand Paladin. Sorry, it slips out.",
+      "options": [
+        {
+          "id": "urjen_flags_yes",
+          "text": "I'll get driftwood.",
+          "next": "q_flags_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_flags_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_flags_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_flags_why",
+          "text": "Slips out?",
+          "next": "gpo_twitch"
+        },
+        {
+          "id": "urjen_flags_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "q_flags_ok": {
+      "text": "Wonderful. Glory to the Grand Paladin. That one was on purpose.",
+      "options": [
+        {
+          "id": "urjen_flags_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "q_ale": {
+      "text": "Four dwarven ales. One for the king, one for the queen, one for the guards who beat us, and one for me. Mostly for me. Do not tell Galen.",
+      "options": [
+        {
+          "id": "urjen_ale_yes",
+          "text": "Four ales it is.",
+          "next": "q_ale_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_ale_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_ale_why",
+          "text": "Who beat you?",
+          "next": "dundin_tourney"
+        },
+        {
+          "id": "urjen_ale_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "q_ale_ok": {
+      "text": "Dwarven, mind. Elven ale is mostly flower water and pride.",
+      "options": [
+        {
+          "id": "urjen_ale_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "q_turtle": {
+      "text": "Three heads of lettuce. I will leave them by the moat for any turtle that wanders by. It will not be THE turtle. But it is a start. Turtles forgive slowly.",
+      "options": [
+        {
+          "id": "urjen_turtle_yes",
+          "text": "I'll bring lettuce.",
+          "next": "q_turtle_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_turtle_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_turtle_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_turtle_why",
+          "text": "THE turtle?",
+          "next": "turtle_why"
+        },
+        {
+          "id": "urjen_turtle_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "q_turtle_ok": {
+      "text": "Thank you. Somewhere, a catapult turtle is still flying. Probably landed by now.",
+      "options": [
+        {
+          "id": "urjen_turtle_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "q_blanket": {
+      "text": "Five black wool. I will knit a real beach blanket. Black, naturally, I have a reputation. One that does not trap me inside it and whisper about the void.",
+      "options": [
+        {
+          "id": "urjen_blanket_yes",
+          "text": "I'll find wool.",
+          "next": "q_blanket_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_blanket_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_blanket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_blanket_why",
+          "text": "Whisper?",
+          "next": "draughwin"
+        },
+        {
+          "id": "urjen_blanket_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "q_blanket_ok": {
+      "text": "Lovely. The Draughwins would make it fireproof. I will settle for void-proof.",
+      "options": [
+        {
+          "id": "urjen_blanket_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "q_cookies": {
+      "text": "Five chocolate cookies. For Phineas. He brought Xavius cookies across half the realm once. Templeton says the cookies must come with his medicine. Two birds.",
+      "options": [
+        {
+          "id": "urjen_cookies_yes",
+          "text": "Cookies, on it.",
+          "next": "q_cookies_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_cookies_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_cookies_why",
+          "text": "Phineas?",
+          "next": "nephews"
+        },
+        {
+          "id": "urjen_cookies_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "q_cookies_ok": {
+      "text": "Bless you. Chocolate. Phineas says oatmeal raisins are Ageless in disguise.",
+      "options": [
+        {
+          "id": "urjen_cookies_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "q_lunch": {
+      "text": "Two sushi rolls for Xavius. He will say he is not hungry. Then he will eat both in one bite while shouting at someone in the water.",
+      "options": [
+        {
+          "id": "urjen_lunch_yes",
+          "text": "I'll feed him.",
+          "next": "q_lunch_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_lunch_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_lunch_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_lunch_why",
+          "text": "Your son?",
+          "next": "xavius"
+        },
+        {
+          "id": "urjen_lunch_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "q_lunch_ok": {
+      "text": "Leave them on his tower. If he asks, they are from the GPO, not his mother.",
+      "options": [
+        {
+          "id": "urjen_lunch_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "q_lens": {
+      "text": "Four glass shards. I will grind them into Darkvision lenses and look at every grain on this beach. If the Ageless are hiding in my sandcastle, they are in for a moat.",
+      "options": [
+        {
+          "id": "urjen_lens_yes",
+          "text": "I'll find glass.",
+          "next": "q_lens_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_lens_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_lens_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_lens_why",
+          "text": "Darkvision?",
+          "next": "darkvision"
+        },
+        {
+          "id": "urjen_lens_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "q_lens_ok": {
+      "text": "Excellent. Careful with the shards. Xavius has a whole speech about shards.",
+      "options": [
+        {
+          "id": "urjen_lens_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "q_broom": {
+      "text": "Two arcane scrolls. I will read them to my broom until it remembers who is in charge. Witch magic is mostly persuasion. And swatting.",
+      "options": [
+        {
+          "id": "urjen_broom_yes",
+          "text": "I'll get scrolls.",
+          "next": "q_broom_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_broom_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_broom_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_broom_why",
+          "text": "Your broom?",
+          "next": "broom_lore"
+        },
+        {
+          "id": "urjen_broom_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "q_broom_ok": {
+      "text": "Thank you. Do not look the broom in the bristles. It is sulking.",
+      "options": [
+        {
+          "id": "urjen_broom_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "q_columns": {
+      "text": "Six sandstone. Columns for a little Thalassa temple beside the keep. Greek, white, slightly crooked. Like an elf after ouzo.",
+      "options": [
+        {
+          "id": "urjen_columns_yes",
+          "text": "Sandstone, then.",
+          "next": "q_columns_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_columns_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_columns_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_columns_why",
+          "text": "Poseidon?",
+          "next": "thalassa2"
+        },
+        {
+          "id": "urjen_columns_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "q_columns_ok": {
+      "text": "Perfect. Poseidon will be furious. Monica will love it. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urjen_columns_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "q_keep": {
+      "text": "The keep is nearly done, {name}. It needs a heart. One moonstone for the throne room, three shells for the crown. This time Dundinborough stands.",
+      "options": [
+        {
+          "id": "urjen_keep_yes",
+          "text": "I'll bring them.",
+          "next": "q_keep_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_keep_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_keep_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_keep_why",
+          "text": "Why does it matter?",
+          "next": "dundin_fall"
+        },
+        {
+          "id": "urjen_keep_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "q_keep_ok": {
+      "text": "Thank you, {name}. Truly. This time nobody falls. Not even the turtle.",
+      "options": [
+        {
+          "id": "urjen_keep_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "turtle_why": {
+      "text": "Dyson's grandfather's catapult turtle. It wandered into the vault while we fought a Golden Golem, and I, slightly drunk, swung my broom. It flew beautifully. Nobody has seen it since.",
+      "options": [
+        {
+          "id": "urjen_tw2_back",
+          "text": "Oh no.",
+          "next": "q_turtle"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "broom_lore": {
+      "text": "My Broomstaff is animated, strong as steel and obeys my every command. In theory. I mark a rune, snap my fingers, we swap places. Lately it swaps with the bucket and leaves me in the moat.",
+      "options": [
+        {
+          "id": "urjen_bl_back",
+          "text": "Poor broom.",
+          "next": "q_broom"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "jobs1": {
+      "text": "Work? A castle is never finished, {name}, only abandoned to the tide.",
+      "options": [
+        {
+          "id": "urjen_jb1_sand",
+          "text": "Sand for the keep?",
+          "next": "q_sand",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_sand_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb1_shells",
+          "text": "Shells for walls?",
+          "next": "q_shells",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb1_more",
+          "text": "Anything else?",
+          "next": "jobs2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "jobs2": {
+      "text": "There is always more. The tide sees to that.",
+      "options": [
+        {
+          "id": "urjen_jb2_moat",
+          "text": "A drawbridge?",
+          "next": "q_moat",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_moat_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb2_flags",
+          "text": "Flagpoles?",
+          "next": "q_flags",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_flags_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb2_more",
+          "text": "Anything else?",
+          "next": "jobs3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "jobs3": {
+      "text": "Next on the list, in my very neat handwriting:",
+      "options": [
+        {
+          "id": "urjen_jb3_ale",
+          "text": "A dwarven toast?",
+          "next": "q_ale",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb3_turtle",
+          "text": "Turtle trouble?",
+          "next": "q_turtle",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_turtle_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb3_more",
+          "text": "Anything else?",
+          "next": "jobs4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4290
+      }
+    },
+    "jobs4": {
+      "text": "Still here? Good. Barringsters respect stamina.",
+      "options": [
+        {
+          "id": "urjen_jb4_blanket",
+          "text": "A real blanket?",
+          "next": "q_blanket",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_blanket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb4_cookies",
+          "text": "Cookies?",
+          "next": "q_cookies",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb4_more",
+          "text": "Anything else?",
+          "next": "jobs5"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "jobs5": {
+      "text": "Two more pages. I write small.",
+      "options": [
+        {
+          "id": "urjen_jb5_lunch",
+          "text": "Xavius's lunch?",
+          "next": "q_lunch",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_lunch_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb5_lens",
+          "text": "Darkvision lenses?",
+          "next": "q_lens",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_lens_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb5_more",
+          "text": "Anything else?",
+          "next": "jobs6"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "jobs6": {
+      "text": "Last page of the ordinary jobs.",
+      "options": [
+        {
+          "id": "urjen_jb6_broom",
+          "text": "The broom strike?",
+          "next": "q_broom",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_broom_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb6_columns",
+          "text": "A temple?",
+          "next": "q_columns",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urjen_q_columns_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb6_more",
+          "text": "Anything else?",
+          "next": "jobs7"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "jobs7": {
+      "text": "That is everything. Once the sand, the shells and the moat are done, the keep itself needs finishing. Then the tide can do its worst.",
+      "options": [
+        {
+          "id": "urjen_jb7_keep",
+          "text": "Finish the keep?",
+          "next": "q_keep",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urjen_q_sand_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_shells_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_moat_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urjen_q_keep_taken"
+            }
+          ]
+        },
+        {
+          "id": "urjen_jb7_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "urjen_sand_tdone": {
+      "text": "The keep has stopped sinking. It may even be rising. Barringster engineering. Here, for your trouble, {name}.",
+      "options": [
+        {
+          "id": "urjen_q_sand_tdone_paid",
+          "text": "Build it tall.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sand",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-sand",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_sand_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urjen_sand_tin": {
+      "text": "Is that real sand? Grainy, golden, not a speck of pink fluff! Bring it here, {name}!",
+      "options": [
+        {
+          "id": "urjen_q_sand_tin_give",
+          "text": "Ten blocks of sand.",
+          "next": "urjen_sand_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sand",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_sand_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urjen_shells_tdone": {
+      "text": "Points up, every wall. A gull landed, screamed and left. Perfect. Take these scrolls, {name}.",
+      "options": [
+        {
+          "id": "urjen_q_shells_tdone_paid",
+          "text": "Down with gulls.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 8
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 8
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-dark",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_shells_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urjen_shells_tin": {
+      "text": "Shells! Pointy ones? Let me see. Oh, these are wonderfully hostile.",
+      "options": [
+        {
+          "id": "urjen_q_shells_tin_give",
+          "text": "Eight shells.",
+          "next": "urjen_shells_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_shells_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urjen_moat_tdone": {
+      "text": "Braided and raised! Something climbed out of the moat and bowed. I am fairly sure it was Trandon. Here, {name}.",
+      "options": [
+        {
+          "id": "urjen_q_moat_tdone_paid",
+          "text": "Hello, Trandon.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_moat_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urjen_moat_tin": {
+      "text": "Seaweed! Slimy, stringy, ideal. The drawbridge awaits, {name}.",
+      "options": [
+        {
+          "id": "urjen_q_moat_tin_give",
+          "text": "Six strands.",
+          "next": "urjen_moat_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_moat_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urjen_flags_tdone": {
+      "text": "Every tower flies her colours. Glory to the Grand Paladin! That one was on purpose. Coconuts, {name}?",
+      "options": [
+        {
+          "id": "urjen_q_flags_tdone_paid",
+          "text": "Glory!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_flags_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urjen_flags_tin": {
+      "text": "Driftwood! Straight enough for flagpoles, if you squint like a Barringster.",
+      "options": [
+        {
+          "id": "urjen_q_flags_tin_give",
+          "text": "Five flagpoles.",
+          "next": "urjen_flags_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_flags_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urjen_ale_tdone": {
+      "text": "To the king, the queen, the guards who beat us, and to me. Mostly me. Hic. Cheese, {name}? Dwarves love cheese.",
+      "options": [
+        {
+          "id": "urjen_q_ale_tdone_paid",
+          "text": "Cheers.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dwarvenale",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-cheese",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_ale_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urjen_ale_tin": {
+      "text": "Is that dwarven ale? I can smell the beard on it. Bring it here.",
+      "options": [
+        {
+          "id": "urjen_q_ale_tin_give",
+          "text": "Four ales.",
+          "next": "urjen_ale_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_ale_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urjen_turtle_tdone": {
+      "text": "A turtle came and ate it all. It looked at me. I said sorry. It blinked. I am choosing to call that forgiveness. Here.",
+      "options": [
+        {
+          "id": "urjen_q_turtle_tdone_paid",
+          "text": "Forgiven.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-lettuce",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-lettuce",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_turtle_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urjen_turtle_tin": {
+      "text": "Lettuce! For the turtles. Quick, before I lose my nerve.",
+      "options": [
+        {
+          "id": "urjen_q_turtle_tin_give",
+          "text": "Three lettuce.",
+          "next": "urjen_turtle_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-lettuce",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_turtle_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urjen_blanket_tdone": {
+      "text": "A blanket that is just a blanket. I lay on it an hour and kept my mind the whole time. Take these, {name}.",
+      "options": [
+        {
+          "id": "urjen_q_blanket_tdone_paid",
+          "text": "Sleep well.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-black_wool",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-black_wool",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-dark",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_blanket_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urjen_blanket_tin": {
+      "text": "Black wool! Soft, dark, and very unlikely to whisper. Hand it over.",
+      "options": [
+        {
+          "id": "urjen_q_blanket_tin_give",
+          "text": "Five black wool.",
+          "next": "urjen_blanket_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-black_wool",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_blanket_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urjen_cookies_tdone": {
+      "text": "Phineas ate them with his medicine and only saw two Ageless. Progress! He gave me these cards for you. They may not exist.",
+      "options": [
+        {
+          "id": "urjen_q_cookies_tdone_paid",
+          "text": "Thanks, Phineas.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolatecookie",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-chocolatecookie",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_cookies_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urjen_cookies_tin": {
+      "text": "Chocolate cookies! Not oatmeal raisin? Good. Phineas would have screamed.",
+      "options": [
+        {
+          "id": "urjen_q_cookies_tin_give",
+          "text": "Five cookies.",
+          "next": "urjen_cookies_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolatecookie",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_cookies_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urjen_lunch_tdone": {
+      "text": "He said he was not hungry. Then both went in one bite while he blew the whistle at Ca-Rell. A pearl for you, {name}.",
+      "options": [
+        {
+          "id": "urjen_q_lunch_tdone_paid",
+          "text": "Go Xavius.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sushiroll",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-sushiroll",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_lunch_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urjen_lunch_tin": {
+      "text": "Sushi! For my boy? You remembered! Give them here, quickly, before he sees.",
+      "options": [
+        {
+          "id": "urjen_q_lunch_tin_give",
+          "text": "Two sushi rolls.",
+          "next": "urjen_lunch_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sushiroll",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_lunch_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urjen_lens_tdone": {
+      "text": "Darkvision lenses! I see every grain. No Ageless. One crab is suspicious. Here, a little mana for your eyes, {name}.",
+      "options": [
+        {
+          "id": "urjen_q_lens_tdone_paid",
+          "text": "Watch that crab.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-glassShards",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_lens_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urjen_lens_tin": {
+      "text": "Glass shards! Mind your fingers, {name}. Hand them over carefully.",
+      "options": [
+        {
+          "id": "urjen_q_lens_tin_give",
+          "text": "Four shards.",
+          "next": "urjen_lens_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_lens_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urjen_broom_tdone": {
+      "text": "I read them aloud, twice. The broom is digging again, very sulkily. Witch magic: persuasion and swatting. Here, {name}.",
+      "options": [
+        {
+          "id": "urjen_q_broom_tdone_paid",
+          "text": "Good broom.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_broom_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urjen_broom_tin": {
+      "text": "Arcane scrolls! The broom just twitched. It knows what is coming.",
+      "options": [
+        {
+          "id": "urjen_q_broom_tin_give",
+          "text": "Two scrolls.",
+          "next": "urjen_broom_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_broom_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urjen_columns_tdone": {
+      "text": "A Thalassa temple! A wave hit it and it held. Take that, Poseidon. Grapes and wine for you, {name}. Very Greek.",
+      "options": [
+        {
+          "id": "urjen_q_columns_tdone_paid",
+          "text": "Opa!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sandstone",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-sandstone",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-grapes",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_columns_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urjen_columns_tin": {
+      "text": "Sandstone! Six pale little columns, ready to be crooked. Bring them here.",
+      "options": [
+        {
+          "id": "urjen_q_columns_tin_give",
+          "text": "Six sandstone.",
+          "next": "urjen_columns_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sandstone",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_columns_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urjen_keep_tdone": {
+      "text": "It stands. Dundinborough stands. Nobody falls this time. Thank you, {name}. Truly. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urjen_q_keep_tdone_paid",
+          "text": "It stands.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-moonstone",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-moonstone",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-dark",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "urjen_q_keep_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urjen_keep_tin": {
+      "text": "A moonstone and three shells. The heart and the crown of the keep. Oh, {name}. Give them here.",
+      "options": [
+        {
+          "id": "urjen_q_keep_tin_give",
+          "text": "For the keep.",
+          "next": "urjen_keep_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-moonstone",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urjen_q_keep_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    }
+  },
+  "quests": {
+    "urjen_q_sand": {
+      "title": "Foundation Sand",
+      "summary": "Jenathorn's keep is sinking into Thalassa's pink fluff. Bring 10 blocks of proper sand."
+    },
+    "urjen_q_shells": {
+      "title": "Shell Battlements",
+      "summary": "Her crenellations keep slumping. Bring 8 sea shells to press into the walls, points up."
+    },
+    "urjen_q_moat": {
+      "title": "Seaweed Drawbridge",
+      "summary": "The moat needs a drawbridge rope. Bring 6 sea weed. Something in the moat may be Trandon."
+    },
+    "urjen_q_flags": {
+      "title": "Flagpoles",
+      "summary": "Every tower must fly the Grand Paladin's colours. Bring 5 driftwood for flagpoles."
+    },
+    "urjen_q_ale": {
+      "title": "A Toast to Dwarves",
+      "summary": "Jenathorn owes the Dundinborough dwarves a toast for beating her squad. Bring 4 dwarven ale."
+    },
+    "urjen_q_turtle": {
+      "title": "Turtle Apology",
+      "summary": "She punted Dyson's catapult turtle across a vault and still feels awful. Bring 3 lettuce."
+    },
+    "urjen_q_blanket": {
+      "title": "A Real Blanket",
+      "summary": "Her Blanket of Darkness keeps trapping her. Bring 5 black wool for a plain beach blanket."
+    },
+    "urjen_q_cookies": {
+      "title": "Cookies for Phineas",
+      "summary": "Phineas once brought Xavius cookies. Jenathorn wants to return it. Bring 5 chocolate cookies."
+    },
+    "urjen_q_lunch": {
+      "title": "Lifeguard Lunch",
+      "summary": "Xavius guards the beach and eats nothing but whistle. Bring 2 sushi rolls for his lunch."
+    },
+    "urjen_q_lens": {
+      "title": "Darkvision Lenses",
+      "summary": "Jenathorn wants Darkvision lenses to spot Ageless in the sand. Bring 4 glass shards."
+    },
+    "urjen_q_broom": {
+      "title": "Broom Strike",
+      "summary": "Her Broomstaff refuses to dig. Bring 2 arcane scrolls so she can remind it who is in charge."
+    },
+    "urjen_q_columns": {
+      "title": "Thalassa Temple",
+      "summary": "A Greek temple beside the keep, to make Poseidon jealous. Bring 6 sandstone for columns."
+    },
+    "urjen_q_keep": {
+      "title": "The Unfallen Keep",
+      "summary": "Finish the sand Dundinborough: bring 1 moonstone for the throne room and 3 sea shells."
+    }
+  }
+}

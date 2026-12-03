@@ -1,0 +1,4363 @@
+{
+  "npc": "UrLannMcroberts",
+  "label": "Talk",
+  "hint": "Get a few words out of Lann",
+  "voice": {
+    "sound": "minecraft:block.note_block.guitar",
+    "pitch": 0.75,
+    "variance": 0.08,
+    "volume": 0.5,
+    "every": 3
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urlan_met"
+        }
+      ]
+    },
+    {
+      "node": "reveal",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_sand_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urlan_q_patch_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_reveal_heard"
+        }
+      ]
+    },
+    {
+      "node": "gem_panic",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-redgem",
+          "amount": 1
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_patch_taken"
+        }
+      ]
+    },
+    {
+      "node": "urlan_sand_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_sand_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_sand_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-sand",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urlan_coin_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_coin_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_coin_done"
+        },
+        {
+          "type": "has",
+          "item": "item-chocolategoldencoin",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urlan_scale_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_scale_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_scale_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dragondust",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urlan_ale_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_ale_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_ale_done"
+        },
+        {
+          "type": "has",
+          "item": "item-EXP",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urlan_dyn_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_dyn_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_dyn_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dynamite",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urlan_polish_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_polish_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_polish_done"
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urlan_armor_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_armor_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_armor_done"
+        },
+        {
+          "type": "has",
+          "item": "money-gold",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urlan_yodel_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_yodel_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_yodel_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urlan_pan_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_pan_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_pan_done"
+        },
+        {
+          "type": "has",
+          "item": "item-tincan",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urlan_surf_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_surf_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_surf_done"
+        },
+        {
+          "type": "has",
+          "item": "item-gear",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-screw",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urlan_chicken_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_chicken_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_chicken_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urlan_patch_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_patch_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_patch_done"
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-redgem",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urlan_johnny_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_q_johnny_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urlan_q_johnny_done"
+        },
+        {
+          "type": "has",
+          "item": "item-friedchicken",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "rhyme_night",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urlan_met"
+        },
+        {
+          "type": "chance",
+          "percent": 8
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_sand",
+        "op_coin",
+        "op_scale",
+        "op_ale",
+        "op_polish",
+        "op_armor",
+        "op_yodel",
+        "op_dyn",
+        "op_pan",
+        "op_surf",
+        "op_chicken",
+        "op_patch",
+        "op_johnny",
+        "op_twitch",
+        "op_silent",
+        "op_gulls"
+      ]
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "...\nHm. New face. Two eyes. Good.",
+      "options": [
+        {
+          "id": "urlan_fm_eyes",
+          "text": "Two eyes?",
+          "next": "fm_eyes"
+        },
+        {
+          "id": "urlan_fm_name",
+          "text": "I'm {name}.",
+          "next": "fm_name"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urlan_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_name": {
+      "text": "{name}. Good name. Short. I like short. Lann McRoberts. Sharpswordsman. On holiday. Mostly.",
+      "options": [
+        {
+          "id": "urlan_fmn_mostly",
+          "text": "Mostly?",
+          "next": "fm_eyes"
+        },
+        {
+          "id": "urlan_fmn_sharp",
+          "text": "Sharpswordsman?",
+          "next": "sharp"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_eyes": {
+      "text": "One-eyed folk are trouble. Maelstrom. Orvan Weiss. You have two. Keep it that way. Here. Beach welcome. From me.",
+      "options": [
+        {
+          "id": "urlan_fme_gift",
+          "text": "Thanks, Lann.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urlan_fme_who",
+          "text": "Who's Maelstrom?",
+          "next": "warn_mael"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "{name}. Good. You came. What is it?",
+      "options": [
+        {
+          "id": "urlan_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urlan_gr_jobs",
+          "text": "Need a hand?",
+          "next": "jobs"
+        },
+        {
+          "id": "urlan_gr_warn",
+          "text": "Any danger?",
+          "next": "warn"
+        }
+      ],
+      "alt": [
+        "{name}.",
+        "Hm. {name}. Sea's calm. Too calm.",
+        "{name}. Pink sky. No Vharks. Still checking.",
+        "Glory to the Grand Paladin. Hello, {name}.",
+        "{name}. Sit. Not on the sand. Sand listens.",
+        "{name}. I said nothing for an hour. Nice hour. What is it?"
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "topics": {
+      "text": "Talk. Fine. I'm good at everything. Except talking. Ask short.",
+      "options": [
+        {
+          "id": "urlan_tp_me",
+          "text": "Who are you?",
+          "next": "about"
+        },
+        {
+          "id": "urlan_tp_beach",
+          "text": "The other guests?",
+          "next": "beach"
+        },
+        {
+          "id": "urlan_tp_more",
+          "text": "Something else.",
+          "next": "topics2"
+        }
+      ],
+      "alt": [
+        "Talk. Hm. Go on. Short questions.",
+        "Ask. I'll answer. Probably in four words."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "topics2": {
+      "text": "More. Hm. Fine.",
+      "options": [
+        {
+          "id": "urlan_tp2_gpo",
+          "text": "The Grand Paladin?",
+          "next": "gpo"
+        },
+        {
+          "id": "urlan_tp2_stuff",
+          "text": "What's in your belt?",
+          "next": "stuff"
+        },
+        {
+          "id": "urlan_tp2_thal",
+          "text": "Like Thalassa?",
+          "next": "thalassa"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "about": {
+      "text": "Tall Dwarf. Long line of Sharpswordsmen. Father, grandfather, his father. All swords. No talkers.",
+      "options": [
+        {
+          "id": "urlan_ab_sharp",
+          "text": "Sharpswordsman?",
+          "next": "sharp"
+        },
+        {
+          "id": "urlan_ab_buck",
+          "text": "What did you do?",
+          "next": "buckeroos"
+        },
+        {
+          "id": "urlan_ab_monica",
+          "text": "How'd you get here?",
+          "next": "monica"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "sharp": {
+      "text": "A Swashbuckler, on paper. Paper's wrong. I'm a Sharpswordsman. Some god heard me say it once. Now it's a whole class.",
+      "options": [
+        {
+          "id": "urlan_sh_class",
+          "text": "A whole class?",
+          "next": "sharp_class"
+        },
+        {
+          "id": "urlan_sh_cutlass",
+          "text": "That's a cutlass.",
+          "next": "cutlass"
+        },
+        {
+          "id": "urlan_sh_back",
+          "text": "Impressive.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "sharp_class": {
+      "text": "Ancient elven fencing. Cards and all. My face on them. I didn't ask. Big Johnny got called a Sharpshooter. Same idea. Worse aim.",
+      "options": [
+        {
+          "id": "urlan_shc_johnny",
+          "text": "Big Johnny?",
+          "next": "johnny"
+        },
+        {
+          "id": "urlan_shc_back",
+          "text": "Fame suits you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "cutlass": {
+      "text": "Cheap. Pirates like them. The katana is for war. The cutlass is for the beach. Sand can't hurt it. Much.",
+      "options": [
+        {
+          "id": "urlan_cu_katana",
+          "text": "What katana?",
+          "next": "katana"
+        },
+        {
+          "id": "urlan_cu_back",
+          "text": "Makes sense.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "katana": {
+      "text": "Thornblade's Katana. Sallazar gave it to me. After the Vharks. His father's. Hit one, step, hit the next. Keep going till they run out.",
+      "options": [
+        {
+          "id": "urlan_ka_sall",
+          "text": "Sallazar?",
+          "next": "chicken_head"
+        },
+        {
+          "id": "urlan_ka_vhark",
+          "text": "Vharks?",
+          "next": "vharks"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "chicken_head": {
+      "text": "Sallazar Thornblade. Silverflats barkeep. Plays piano. Friends call him Chicken Head. Don't cluck at him. Orvan clucked. Bad night.",
+      "options": [
+        {
+          "id": "urlan_ch_quest",
+          "text": "Send him thanks?",
+          "next": "q_chicken"
+        },
+        {
+          "id": "urlan_ch_back",
+          "text": "No clucking.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "vharks": {
+      "text": "Big flying beaks. Lasers from the eyes. Made a tornado. Knocked me flat. I got up. Pink sky here. No Vharks. I check anyway.",
+      "options": [
+        {
+          "id": "urlan_vh_back",
+          "text": "Good habit.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "buckeroos": {
+      "text": "Murder Bros killed the Sheriff at Silverflats. Derailed a train. Jax hired me. Galen paid five thousand gold. Worth it.",
+      "options": [
+        {
+          "id": "urlan_bu_blood",
+          "text": "Was it bad?",
+          "next": "blood"
+        },
+        {
+          "id": "urlan_bu_mine",
+          "text": "Did you catch them?",
+          "next": "mine"
+        },
+        {
+          "id": "urlan_bu_ale",
+          "text": "Any drinks?",
+          "next": "exxxp"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "blood": {
+      "text": "Reno said he'd never seen so much blood. Jax said Mother of God. I said I have. They looked at me. I had.",
+      "options": [
+        {
+          "id": "urlan_bl_more",
+          "text": "...Where?",
+          "next": "blood_where"
+        },
+        {
+          "id": "urlan_bl_back",
+          "text": "Moving on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "blood_where": {
+      "text": "Family reunions. Sharpswordsmen settle things the old way. Then hug. Then settle again.",
+      "options": [
+        {
+          "id": "urlan_blw_back",
+          "text": "Lovely family.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "mine": {
+      "text": "Murder Mines. Dynamite through every wall. Caught almost all of them. Empusa ran. Orvan Weiss melted into the shadows. Still annoyed.",
+      "options": [
+        {
+          "id": "urlan_mi_emp",
+          "text": "Empusa?",
+          "next": "warn_emp"
+        },
+        {
+          "id": "urlan_mi_orv",
+          "text": "Orvan Weiss?",
+          "next": "warn_orvan"
+        },
+        {
+          "id": "urlan_mi_dyn",
+          "text": "Dynamite?",
+          "next": "q_dyn"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "exxxp": {
+      "text": "Sallazar spiked our ale. E.X.X.X.P. We fought a Super Bubs and a Mega Tubs. They weren't there. We lost anyway.",
+      "options": [
+        {
+          "id": "urlan_ex_quest",
+          "text": "Is it here too?",
+          "next": "q_ale"
+        },
+        {
+          "id": "urlan_ex_back",
+          "text": "Rough.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5790
+      }
+    },
+    "monica": {
+      "text": "Everything ended. Sky went out. Then a princess. Monica Rupert. Pulled us all out. Put us on a beach. I owe her a sword.",
+      "options": [
+        {
+          "id": "urlan_mo_gpo",
+          "text": "And the GPO?",
+          "next": "gpo"
+        },
+        {
+          "id": "urlan_mo_back",
+          "text": "Nice of her.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "gpo": {
+      "text": "Grand Paladin Order. Monica runs it now. Best order. Glory to the Grand Paladin. Glory to the Grand Paladin. ...Did I say it twice?",
+      "options": [
+        {
+          "id": "urlan_gp_twice",
+          "text": "You did.",
+          "next": "gpo_twice"
+        },
+        {
+          "id": "urlan_gp_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urlan_gp_galen",
+          "text": "Weren't you a Sunsword?",
+          "next": "sunsword"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "gpo_twice": {
+      "text": "Hm. Eye twitched. Happens. Means I'm loyal. Very loyal. My sword's loyal too. It twitches as well.",
+      "options": [
+        {
+          "id": "urlan_gt_back",
+          "text": "Totally normal.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "sunsword": {
+      "text": "Galen took me into the Sunswords Military. Gave us the Blessing of the Sunsword in a tavern. Now it's all the GPO. Same sun. More glory.",
+      "options": [
+        {
+          "id": "urlan_su_bless",
+          "text": "Can I get blessed?",
+          "next": "bless"
+        },
+        {
+          "id": "urlan_su_back",
+          "text": "Glory, then.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "bless": {
+      "text": "I can't bless. I'm not a cleric. I can give you this. Galen's scroll. Light. Read it before a fight.",
+      "options": [
+        {
+          "id": "urlan_bl_take",
+          "text": "Thank you.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urlan_bl_not",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "war": {
+      "text": "A great war's coming. I'll stand left of the Grand Paladin. Right side is taken. Also by a sword.",
+      "options": [
+        {
+          "id": "urlan_wa_who",
+          "text": "Against who?",
+          "next": "war_who"
+        },
+        {
+          "id": "urlan_wa_ready",
+          "text": "Are you ready?",
+          "next": "war_ready"
+        }
+      ],
+      "alt": [
+        "The war. Soon. When the Grand Paladin calls, I'm first in line. Second is my other sword.",
+        "War's coming. I sharpen every morning. Sharpening is half of Sharpswordsman."
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "war_who": {
+      "text": "Whoever the Grand Paladin points at. Maybe Maelstrom. He'd be a big one. I hope he's first. Short war.",
+      "options": [
+        {
+          "id": "urlan_ww_mael",
+          "text": "Who's Maelstrom?",
+          "next": "warn_mael"
+        },
+        {
+          "id": "urlan_ww_back",
+          "text": "Short is good.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "war_ready": {
+      "text": "Dwarven Fury. One of mine falls, I get twice the turns. So please fall near me. Not too hard.",
+      "options": [
+        {
+          "id": "urlan_wr_back",
+          "text": "I'll try.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "warn": {
+      "text": "Yes. Two names. Remember them. Maelstrom. Empusa. Kobolds. Brother and sister. Both want this beach to burn.",
+      "options": [
+        {
+          "id": "urlan_wn_mael",
+          "text": "Maelstrom?",
+          "next": "warn_mael"
+        },
+        {
+          "id": "urlan_wn_emp",
+          "text": "Empusa?",
+          "next": "warn_emp"
+        },
+        {
+          "id": "urlan_wn_signs",
+          "text": "How do I spot them?",
+          "next": "warn_signs"
+        }
+      ],
+      "alt": [
+        "Danger. Always. Maelstrom and Empusa. Kobold siblings. If you see either, find me. Then run.",
+        "Two kobolds. One with an eyepatch, one with a rifle. Maelstrom. Empusa. Watch the dunes."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "warn_mael": {
+      "text": "Kobold. One green eye. A red gem in the other, under a patch. Talks in rhymes. Became something divine. Wiped out the Sandbolds.",
+      "options": [
+        {
+          "id": "urlan_wm_sand",
+          "text": "Sandbolds?",
+          "next": "warn_sand"
+        },
+        {
+          "id": "urlan_wm_tongue",
+          "text": "Anything else?",
+          "next": "warn_tongue"
+        },
+        {
+          "id": "urlan_wm_god",
+          "text": "Divine?",
+          "next": "devout"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "warn_sand": {
+      "text": "He makes copies of himself out of sand. Slap one, it falls apart. This is a beach, {name}. It's ALL sand.",
+      "options": [
+        {
+          "id": "urlan_ws_quest",
+          "text": "So what do we do?",
+          "next": "q_sand"
+        },
+        {
+          "id": "urlan_ws_back",
+          "text": "That's terrifying.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "warn_tongue": {
+      "text": "Frog tongue. Catches gold coins out of the air. Swallows them. If you flip a coin and it doesn't land, run.",
+      "options": [
+        {
+          "id": "urlan_wt_quest",
+          "text": "Can we trap him?",
+          "next": "q_coin"
+        },
+        {
+          "id": "urlan_wt_eye",
+          "text": "And the eye?",
+          "next": "warn_eye"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "warn_eye": {
+      "text": "Don't look into it. Hurts. He hates when you mention it. Don't sing about kobolds near him either. Last crew who sang got hurt.",
+      "options": [
+        {
+          "id": "urlan_we_quest",
+          "text": "Could I fake one?",
+          "next": "q_patch"
+        },
+        {
+          "id": "urlan_we_back",
+          "text": "No singing.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "warn_emp": {
+      "text": "Empusa. Kobold. Cross-shaped scar under the eye. Hat, two belts, matchlock rifle. Led the Murder Bros. Got away from me in the mines.",
+      "options": [
+        {
+          "id": "urlan_we_old",
+          "text": "Anything else?",
+          "next": "warn_young"
+        },
+        {
+          "id": "urlan_we_bros",
+          "text": "Her family?",
+          "next": "warn_family"
+        },
+        {
+          "id": "urlan_we_bait",
+          "text": "Can we lure her?",
+          "next": "q_scale"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2790
+      }
+    },
+    "warn_young": {
+      "text": "She eats silver dragon scales. Gets young again. If you see an old kobold suddenly get young, don't wave. Run.",
+      "options": [
+        {
+          "id": "urlan_wy_back",
+          "text": "Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5290
+      }
+    },
+    "warn_family": {
+      "text": "Brother Chimera, Galen chained him up. Brother Maelstrom, divine now. Murder Bros is a family business. Bad family. Worse business.",
+      "options": [
+        {
+          "id": "urlan_wf_hard",
+          "text": "Who'd trust her?",
+          "next": "hardrock"
+        },
+        {
+          "id": "urlan_wf_back",
+          "text": "Yikes.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5540
+      }
+    },
+    "hardrock": {
+      "text": "Sheriff Hardrock. She wrapped him round her finger. Then her men shot the town. Love's dangerous. Kobold love doubly.",
+      "options": [
+        {
+          "id": "urlan_hr_back",
+          "text": "Poor Sheriff.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8790
+      }
+    },
+    "warn_orvan": {
+      "text": "Old elf. Older than the realms. Eyepatch, feather hat, magic pipe. Eats dragon scales too. Escaped into the shadows. Shadows here are thin. Good.",
+      "options": [
+        {
+          "id": "urlan_wo_back",
+          "text": "I'll watch.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "warn_signs": {
+      "text": "Eyepatches. Rhymes. Coins vanishing mid-flip. Old kobolds getting young. Sand that talks back. Smell of E.X.X.X.P. Tell me at once.",
+      "options": [
+        {
+          "id": "urlan_sg_ale",
+          "text": "E.X.X.X.P.?",
+          "next": "exxxp"
+        },
+        {
+          "id": "urlan_sg_back",
+          "text": "Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 3040
+      }
+    },
+    "devout": {
+      "text": "I believe in the Gods. The Dragon Aspects. Divine beings. Maelstrom became one. So now I pray to him. Then I stab him. That order.",
+      "options": [
+        {
+          "id": "urlan_dv_pray",
+          "text": "Does that work?",
+          "next": "devout2"
+        },
+        {
+          "id": "urlan_dv_back",
+          "text": "Fair.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "devout2": {
+      "text": "Don't know. Haven't seen him yet. My faith holds. My sword also holds. One of them will work.",
+      "options": [
+        {
+          "id": "urlan_dv2_back",
+          "text": "Good plan.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "beach": {
+      "text": "Lots of faces. Most from the old days. Saved by the Princess. All on holiday. I watch them. Nobody asked me to.",
+      "options": [
+        {
+          "id": "urlan_bc_galen",
+          "text": "Galen?",
+          "next": "g_galen"
+        },
+        {
+          "id": "urlan_bc_johnny",
+          "text": "The prisoner?",
+          "next": "johnny"
+        },
+        {
+          "id": "urlan_bc_more",
+          "text": "Who else?",
+          "next": "beach2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "beach2": {
+      "text": "Hm. Who else.",
+      "options": [
+        {
+          "id": "urlan_b2_sall",
+          "text": "The art collector?",
+          "next": "g_sallazhar"
+        },
+        {
+          "id": "urlan_b2_niso",
+          "text": "Metal detector guy?",
+          "next": "g_nisovin"
+        },
+        {
+          "id": "urlan_b2_more",
+          "text": "Anyone fun?",
+          "next": "beach3"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "beach3": {
+      "text": "Fun. Hm.",
+      "options": [
+        {
+          "id": "urlan_b3_surf",
+          "text": "The surfer?",
+          "next": "g_carell"
+        },
+        {
+          "id": "urlan_b3_castle",
+          "text": "The sandcastle girl?",
+          "next": "g_jen"
+        },
+        {
+          "id": "urlan_b3_puppy",
+          "text": "The puppy seller?",
+          "next": "g_trandon"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "g_galen": {
+      "text": "My commander. Hired me once for five thousand gold. Now he wants Nisovins found. I don't ask. I salute. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urlan_gg_back",
+          "text": "Glory.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "johnny": {
+      "text": "Big Johnny Feo. Kobold. Sharpshooter. Arrested again. Gun smuggling to Moonwell Pass. I arrested him the first time. We're... similar.",
+      "options": [
+        {
+          "id": "urlan_jo_sim",
+          "text": "Similar?",
+          "next": "johnny_sim"
+        },
+        {
+          "id": "urlan_jo_food",
+          "text": "Does he eat?",
+          "next": "q_johnny"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "johnny_sim": {
+      "text": "He shoots. I cut. He thinks he's handsome. I know I am. He checks his guns by pointing them at his head. I took them away.",
+      "options": [
+        {
+          "id": "urlan_js_back",
+          "text": "Smart move.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "g_sallazhar": {
+      "text": "Sallazhar. Paintings on a ship. Keeps asking about Douglass. Hm. Don't trust a man who collects things and asks questions.",
+      "options": [
+        {
+          "id": "urlan_gs_why",
+          "text": "Why not?",
+          "next": "g_sallazhar2"
+        },
+        {
+          "id": "urlan_gs_back",
+          "text": "Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "g_sallazhar2": {
+      "text": "Can't say. Not yet. Help me with the sand. And the eye. Then I'll tell you what I know.",
+      "options": [
+        {
+          "id": "urlan_gs2_back",
+          "text": "Deal.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "g_nisovin": {
+      "text": "Man with the metal detector. Every time he moves, I want to move. Every time he talks, I talk. Weird. Feels like he's... playing me.",
+      "options": [
+        {
+          "id": "urlan_gn_more",
+          "text": "Playing you?",
+          "next": "g_nisovin2"
+        },
+        {
+          "id": "urlan_gn_back",
+          "text": "Creepy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "g_nisovin2": {
+      "text": "Johnny gets it too. Same twitch. Hm. Maybe that's the Old Gods. Maybe that's sunstroke. Ouzo helps both.",
+      "options": [
+        {
+          "id": "urlan_gn2_back",
+          "text": "Ouzo it is.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "g_carell": {
+      "text": "Ca'Rell surfs. Real board. Wet. I had a Mechasurfer. Hovers over sand. Folds up. Broke on the first wave. Sea doesn't count as ground.",
+      "options": [
+        {
+          "id": "urlan_gc_fix",
+          "text": "Can it be fixed?",
+          "next": "q_surf"
+        },
+        {
+          "id": "urlan_gc_back",
+          "text": "Shame.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "g_jen": {
+      "text": "Jenathorn builds sandcastles. Big ones. Towers. Windows. I poke them with my cutlass. Just in case. She cries. I check anyway.",
+      "options": [
+        {
+          "id": "urlan_gj_why",
+          "text": "Why poke them?",
+          "next": "warn_sand"
+        },
+        {
+          "id": "urlan_gj_back",
+          "text": "Leave her be.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "g_trandon": {
+      "text": "Trandon sells Pot Puppies. I paid with fake gold coins. He gave me change in fake gold coins. We're even. Puppy's real. I think.",
+      "options": [
+        {
+          "id": "urlan_gt_coins",
+          "text": "Fake coins?",
+          "next": "fake_coins"
+        },
+        {
+          "id": "urlan_gt_back",
+          "text": "Cute.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "stuff": {
+      "text": "Utility belt. Many pockets. I hoard. Small things. Shiny things. Mostly swords.",
+      "options": [
+        {
+          "id": "urlan_st_coin",
+          "text": "A lucky coin?",
+          "next": "lucky_coin"
+        },
+        {
+          "id": "urlan_st_armor",
+          "text": "Nice gold armor.",
+          "next": "armor"
+        },
+        {
+          "id": "urlan_st_more",
+          "text": "What else?",
+          "next": "stuff2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "stuff2": {
+      "text": "More pockets.",
+      "options": [
+        {
+          "id": "urlan_st2_swords",
+          "text": "How many swords?",
+          "next": "swords"
+        },
+        {
+          "id": "urlan_st2_scale",
+          "text": "Is that a scale?",
+          "next": "dragon_scale"
+        },
+        {
+          "id": "urlan_st2_pan",
+          "text": "Frying pan?",
+          "next": "pan"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "lucky_coin": {
+      "text": "My lucky silver coin. Found it the day I first held a blade. Long story. I tell it. Every time. Sit.",
+      "options": [
+        {
+          "id": "urlan_lc_story",
+          "text": "Tell me.",
+          "next": "lucky_story"
+        },
+        {
+          "id": "urlan_lc_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "lucky_story": {
+      "text": "Age six. Rain. Father hands me a sword. I drop it. It spins. Lands point down. Next to it, this coin. Shining. Heads. I never dropped a sword again.",
+      "options": [
+        {
+          "id": "urlan_ls_more",
+          "text": "And then?",
+          "next": "lucky_story2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "lucky_story2": {
+      "text": "Then I picked up the coin. And the sword. Then I polished both. For nine hours. Best day of my life. ...That's the most I've talked in a year.",
+      "options": [
+        {
+          "id": "urlan_ls_gift",
+          "text": "Great story.",
+          "next": "lucky_gift"
+        },
+        {
+          "id": "urlan_ls_back",
+          "text": "Long story.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "lucky_gift": {
+      "text": "Hm. You listened. Nobody listens. Take a silver. Not my lucky one. A normal one. Still shiny.",
+      "options": [
+        {
+          "id": "urlan_lg_take",
+          "text": "Thanks, Lann.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "money-silver",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "fake_coins": {
+      "text": "A bag of ten thousand gold. Fake. Fools the untrained merchant. Trandon is untrained. So am I, apparently.",
+      "options": [
+        {
+          "id": "urlan_fc_gift",
+          "text": "Can I have one?",
+          "next": "fake_gift"
+        },
+        {
+          "id": "urlan_fc_back",
+          "text": "Sneaky.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "fake_gift": {
+      "text": "Real one's better. Here. Two golden coins. Chocolate inside. Don't spend them. Eat them.",
+      "options": [
+        {
+          "id": "urlan_fg_take",
+          "text": "Yum.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-chocolategoldencoin",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "armor": {
+      "text": "Gilded armor. Little protection. Lots of shine. Engraved with someone else's name. Found it like that. Still mine.",
+      "options": [
+        {
+          "id": "urlan_ar_who",
+          "text": "Whose name?",
+          "next": "armor_name"
+        },
+        {
+          "id": "urlan_ar_quest",
+          "text": "Re-engrave it?",
+          "next": "q_armor"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "armor_name": {
+      "text": "Not telling. Not yet. You need to know me better.",
+      "options": [
+        {
+          "id": "urlan_an_secret",
+          "text": "We're friends now.",
+          "next": "armor_secret",
+          "if": [
+            {
+              "type": "rep",
+              "min": 12
+            }
+          ]
+        },
+        {
+          "id": "urlan_an_back",
+          "text": "Fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "swords": {
+      "text": "Many. Shiny ones. Decorative. Regular ones. I lose count. Hoarding swords is not a problem. It's a lineage.",
+      "options": [
+        {
+          "id": "urlan_sw_polish",
+          "text": "They need polish?",
+          "next": "q_polish"
+        },
+        {
+          "id": "urlan_sw_back",
+          "text": "Sure.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "dragon_scale": {
+      "text": "Dragon scale. From the Murder Mines. Elves use them to stop aging. Kobolds go strange on them. Keep it away from Empusa.",
+      "options": [
+        {
+          "id": "urlan_ds_bait",
+          "text": "Use it as bait?",
+          "next": "q_scale"
+        },
+        {
+          "id": "urlan_ds_back",
+          "text": "Okay.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4290
+      }
+    },
+    "pan": {
+      "text": "Lost my Frying Pan of Holding. Opened into the realm of holding. Fell in the sea here. Now junk washes up from it. Every day.",
+      "options": [
+        {
+          "id": "urlan_pa_junk",
+          "text": "What junk?",
+          "next": "q_pan"
+        },
+        {
+          "id": "urlan_pa_back",
+          "text": "Weird.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4540
+      }
+    },
+    "thalassa": {
+      "text": "Pink sky. Warm sea. Olives. Columns everywhere, holding up nothing. They say a sea god lives here. Poseidon. Never met him.",
+      "options": [
+        {
+          "id": "urlan_th_pos",
+          "text": "Poseidon?",
+          "next": "poseidon"
+        },
+        {
+          "id": "urlan_th_ouzo",
+          "text": "Tried the ouzo?",
+          "next": "ouzo"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "poseidon": {
+      "text": "Big beard. Trident. Lives in the water. If he turns out to be a Sandbold, I'll slap him. Gods have been wrong before.",
+      "options": [
+        {
+          "id": "urlan_po_back",
+          "text": "Bold.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "ouzo": {
+      "text": "Tastes like liquorice and regret. Dwarven ale's better. Ouzo doesn't make you see Mega Tubs though. Point to ouzo.",
+      "options": [
+        {
+          "id": "urlan_ou_back",
+          "text": "Cheers.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "jobs": {
+      "text": "Work. Yes. Three kinds. Maelstrom work. Empusa work. Lann work.",
+      "options": [
+        {
+          "id": "urlan_jb_mael",
+          "text": "Maelstrom work.",
+          "next": "jobs_mael"
+        },
+        {
+          "id": "urlan_jb_emp",
+          "text": "Empusa work.",
+          "next": "jobs_emp"
+        },
+        {
+          "id": "urlan_jb_me",
+          "text": "Lann work.",
+          "next": "jobs_me"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "jobs_mael": {
+      "text": "He uses sand. He eats coins. He has a red eye. Pick one.",
+      "options": [
+        {
+          "id": "urlan_jm_sand",
+          "text": "The sand.",
+          "next": "q_sand"
+        },
+        {
+          "id": "urlan_jm_coin",
+          "text": "The coins.",
+          "next": "q_coin"
+        },
+        {
+          "id": "urlan_jm_eye",
+          "text": "The eye.",
+          "next": "q_patch"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "jobs_emp": {
+      "text": "Empusa wants scales. Her men drink E.X.X.X.P. She hides in caves. Pick one.",
+      "options": [
+        {
+          "id": "urlan_je_scale",
+          "text": "The scales.",
+          "next": "q_scale"
+        },
+        {
+          "id": "urlan_je_ale",
+          "text": "The ale.",
+          "next": "q_ale"
+        },
+        {
+          "id": "urlan_je_dyn",
+          "text": "The caves.",
+          "next": "q_dyn"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "jobs_me": {
+      "text": "Small things. Mine. Gear or friends?",
+      "options": [
+        {
+          "id": "urlan_jme_gear",
+          "text": "Your gear.",
+          "next": "jobs_gear"
+        },
+        {
+          "id": "urlan_jme_friends",
+          "text": "Your friends.",
+          "next": "jobs_friends"
+        },
+        {
+          "id": "urlan_jme_surf",
+          "text": "The surfboard.",
+          "next": "q_surf"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2540
+      }
+    },
+    "jobs_gear": {
+      "text": "Swords need oil. Armor needs a name. Pan's junk needs sorting.",
+      "options": [
+        {
+          "id": "urlan_jg_polish",
+          "text": "Swords.",
+          "next": "q_polish"
+        },
+        {
+          "id": "urlan_jg_armor",
+          "text": "Armor.",
+          "next": "q_armor"
+        },
+        {
+          "id": "urlan_jg_pan",
+          "text": "Pan junk.",
+          "next": "q_pan"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4540
+      }
+    },
+    "jobs_friends": {
+      "text": "Sallazar deserves thanks. Johnny needs food. My throat needs honey. For yodelling.",
+      "options": [
+        {
+          "id": "urlan_jf_chicken",
+          "text": "Sallazar.",
+          "next": "q_chicken"
+        },
+        {
+          "id": "urlan_jf_johnny",
+          "text": "Johnny.",
+          "next": "q_johnny"
+        },
+        {
+          "id": "urlan_jf_yodel",
+          "text": "Yodelling?",
+          "next": "q_yodel"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4790
+      }
+    },
+    "q_sand": {
+      "text": "Slap test. Bring me five piles of sand. I slap each. If it falls apart and screams, it was Maelstrom. If not, it was sand.",
+      "options": [
+        {
+          "id": "urlan_qsand_yes",
+          "text": "I'll do it.",
+          "next": "q_sand_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_sand_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_sand_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qsand_why",
+          "text": "Why?",
+          "next": "q_sand_why"
+        },
+        {
+          "id": "urlan_qsand_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "q_sand_why": {
+      "text": "His Sandbold copies crumble when slapped. Real sand just sits there. I need a sample. Science. With hands.",
+      "options": [
+        {
+          "id": "urlan_qsandw_yes",
+          "text": "I'll do it.",
+          "next": "q_sand_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_sand_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_sand_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qsandw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "q_sand_ok": {
+      "text": "Five piles of sand. Plain sand. Don't talk to it on the way.",
+      "options": [
+        {
+          "id": "urlan_qsandok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "q_coin": {
+      "text": "Bait. Maelstrom catches gold coins with his tongue. Five golden coins on a string. He bites. I pull. Simple.",
+      "options": [
+        {
+          "id": "urlan_qcoin_yes",
+          "text": "I'll do it.",
+          "next": "q_coin_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_coin_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_coin_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qcoin_why",
+          "text": "Why?",
+          "next": "q_coin_why"
+        },
+        {
+          "id": "urlan_qcoin_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "q_coin_why": {
+      "text": "Used all my fake coins on Trandon. Need five more golden coins. The chocolate ones are fine. He'll taste it too late.",
+      "options": [
+        {
+          "id": "urlan_qcoinw_yes",
+          "text": "I'll do it.",
+          "next": "q_coin_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_coin_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_coin_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qcoinw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5290
+      }
+    },
+    "q_coin_ok": {
+      "text": "Five golden coins. Chocolate's fine. Tongue doesn't check.",
+      "options": [
+        {
+          "id": "urlan_qcoinok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "q_scale": {
+      "text": "Empusa wants silver scales. Can't spare mine. Dragon dust might fool her nose. Three handfuls. We set a trap on the dunes.",
+      "options": [
+        {
+          "id": "urlan_qscale_yes",
+          "text": "I'll do it.",
+          "next": "q_scale_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_scale_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_scale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qscale_why",
+          "text": "Why?",
+          "next": "q_scale_why"
+        },
+        {
+          "id": "urlan_qscale_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "q_scale_why": {
+      "text": "Her gang grew up licking dragon scales. Can't stop now. Dust smells close. She sniffs, she comes, I'm waiting.",
+      "options": [
+        {
+          "id": "urlan_qscalew_yes",
+          "text": "I'll do it.",
+          "next": "q_scale_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_scale_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_scale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qscalew_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5790
+      }
+    },
+    "q_scale_ok": {
+      "text": "Three dragon dust. Don't sniff it yourself. Trust me.",
+      "options": [
+        {
+          "id": "urlan_qscaleok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5540
+      }
+    },
+    "q_ale": {
+      "text": "E.X.P. is on this beach. Someone's selling. Last time I drank the strong stuff I lost a fight to a pig who wasn't there. Bring me three. I confiscate.",
+      "options": [
+        {
+          "id": "urlan_qale_yes",
+          "text": "I'll do it.",
+          "next": "q_ale_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_ale_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qale_why",
+          "text": "Why?",
+          "next": "q_ale_why"
+        },
+        {
+          "id": "urlan_qale_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "q_ale_why": {
+      "text": "Empusa's men drink it before every raid. Sallazar spiked us with it once. Wavy drunk for a day. Not again. Not here.",
+      "options": [
+        {
+          "id": "urlan_qalew_yes",
+          "text": "I'll do it.",
+          "next": "q_ale_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_ale_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qalew_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6290
+      }
+    },
+    "q_ale_ok": {
+      "text": "Three E.X.P. Don't drink any. Not one sip. I'll know.",
+      "options": [
+        {
+          "id": "urlan_qaleok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6040
+      }
+    },
+    "q_dyn": {
+      "text": "Empusa hides in caves. Thalassa has sea caves. I solve caves with dynamite. Two sticks. Insurance.",
+      "options": [
+        {
+          "id": "urlan_qdyn_yes",
+          "text": "I'll do it.",
+          "next": "q_dyn_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_dyn_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_dyn_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qdyn_why",
+          "text": "Why?",
+          "next": "q_dyn_why"
+        },
+        {
+          "id": "urlan_qdyn_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4290
+      }
+    },
+    "q_dyn_why": {
+      "text": "In the Murder Mines every wall had a secret behind it. Dynamite found them all. Sea caves are just wet mines.",
+      "options": [
+        {
+          "id": "urlan_qdynw_yes",
+          "text": "I'll do it.",
+          "next": "q_dyn_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_dyn_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_dyn_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qdynw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6790
+      }
+    },
+    "q_dyn_ok": {
+      "text": "Two sticks of dynamite. Don't run with them. Walk fast.",
+      "options": [
+        {
+          "id": "urlan_qdynok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6540
+      }
+    },
+    "q_polish": {
+      "text": "My swords are dull. Sea air. Salt. Shame. Three flasks of oil, please. Shiny swords, happy Lann.",
+      "options": [
+        {
+          "id": "urlan_qpolish_yes",
+          "text": "I'll do it.",
+          "next": "q_polish_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_polish_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_polish_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qpolish_why",
+          "text": "Why?",
+          "next": "q_polish_why"
+        },
+        {
+          "id": "urlan_qpolish_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7040
+      }
+    },
+    "q_polish_why": {
+      "text": "A Sharpswordsman with a dull sword is just a man holding a stick. My family would rise from their graves. Then fight each other.",
+      "options": [
+        {
+          "id": "urlan_qpolishw_yes",
+          "text": "I'll do it.",
+          "next": "q_polish_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_polish_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_polish_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qpolishw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5040
+      }
+    },
+    "q_polish_ok": {
+      "text": "Three oil. The good stuff. I'll polish tonight. All night.",
+      "options": [
+        {
+          "id": "urlan_qpolishok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4790
+      }
+    },
+    "q_armor": {
+      "text": "My gilded armor has someone else's name. A smith in the agora can add mine below. She wants five gold coins.",
+      "options": [
+        {
+          "id": "urlan_qarmor_yes",
+          "text": "I'll do it.",
+          "next": "q_armor_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_armor_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_armor_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qarmor_why",
+          "text": "Why?",
+          "next": "q_armor_why"
+        },
+        {
+          "id": "urlan_qarmor_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7290
+      }
+    },
+    "q_armor_why": {
+      "text": "When I fall in battle, they'll read the name. Wrong name. Wrong funeral. Someone else gets my flowers.",
+      "options": [
+        {
+          "id": "urlan_qarmorw_yes",
+          "text": "I'll do it.",
+          "next": "q_armor_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_armor_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_armor_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qarmorw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5540
+      }
+    },
+    "q_armor_ok": {
+      "text": "Five gold coins. For the smith. Not for olives.",
+      "options": [
+        {
+          "id": "urlan_qarmorok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5290
+      }
+    },
+    "q_yodel": {
+      "text": "I have a Yodel scroll. If Maelstrom comes, I yodel. Whole beach hears it. Bounces off columns. My throat is rusty. Three honey.",
+      "options": [
+        {
+          "id": "urlan_qyodel_yes",
+          "text": "I'll do it.",
+          "next": "q_yodel_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_yodel_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_yodel_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qyodel_why",
+          "text": "Why?",
+          "next": "q_yodel_why"
+        },
+        {
+          "id": "urlan_qyodel_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8040
+      }
+    },
+    "q_yodel_why": {
+      "text": "Quiet dwarf. Big yodel. Haven't yodelled since the mountains. Honey keeps the pipes open.",
+      "options": [
+        {
+          "id": "urlan_qyodelw_yes",
+          "text": "I'll do it.",
+          "next": "q_yodel_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_yodel_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_yodel_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qyodelw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 7040
+      }
+    },
+    "q_yodel_ok": {
+      "text": "Three honey. When you hear the yodel, run toward me. Or away. Depends.",
+      "options": [
+        {
+          "id": "urlan_qyodelok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6790
+      }
+    },
+    "q_pan": {
+      "text": "My Frying Pan of Holding sank out there. Junk keeps washing up from it. Bring me three tin cans and five sea weed. I sort.",
+      "options": [
+        {
+          "id": "urlan_qpan_yes",
+          "text": "I'll do it.",
+          "next": "q_pan_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_pan_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_pan_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qpan_why",
+          "text": "Why?",
+          "next": "q_pan_why"
+        },
+        {
+          "id": "urlan_qpan_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7540
+      }
+    },
+    "q_pan_why": {
+      "text": "I'm a hoarder. Can't let junk wash away. It's mine. Sort of. The pan says so.",
+      "options": [
+        {
+          "id": "urlan_qpanw_yes",
+          "text": "I'll do it.",
+          "next": "q_pan_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_pan_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_pan_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qpanw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6040
+      }
+    },
+    "q_pan_ok": {
+      "text": "Three tin cans. Five sea weed. Wet is fine. I'm not fussy. I am a little.",
+      "options": [
+        {
+          "id": "urlan_qpanok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5790
+      }
+    },
+    "q_surf": {
+      "text": "My Mechasurfer. Hover board. Folds up. Broke on a wave. Three gears, five screws. I'll fix it. Then race Ca'Rell. On sand.",
+      "options": [
+        {
+          "id": "urlan_qsurf_yes",
+          "text": "I'll do it.",
+          "next": "q_surf_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_surf_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_surf_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qsurf_why",
+          "text": "Why?",
+          "next": "q_surf_why"
+        },
+        {
+          "id": "urlan_qsurf_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5040
+      }
+    },
+    "q_surf_why": {
+      "text": "It hovers when an ally moves. I keep up with anyone. Good for chasing kobolds. Bad for water.",
+      "options": [
+        {
+          "id": "urlan_qsurfw_yes",
+          "text": "I'll do it.",
+          "next": "q_surf_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_surf_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_surf_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qsurfw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8540
+      }
+    },
+    "q_surf_ok": {
+      "text": "Three gears. Five screws. Don't let Ca'Rell see. He'll want a go.",
+      "options": [
+        {
+          "id": "urlan_qsurfok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8290
+      }
+    },
+    "q_chicken": {
+      "text": "Sallazar gave me his father's katana. Never thanked him right. Three wines. I'll float them to Silverflats. In a crate. With a note.",
+      "options": [
+        {
+          "id": "urlan_qchicken_yes",
+          "text": "I'll do it.",
+          "next": "q_chicken_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_chicken_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_chicken_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qchicken_why",
+          "text": "Why?",
+          "next": "q_chicken_why"
+        },
+        {
+          "id": "urlan_qchicken_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7790
+      }
+    },
+    "q_chicken_why": {
+      "text": "He's in Silverflats. Or what's left of it. He plays piano for no one. Wine helps the piano. And the man.",
+      "options": [
+        {
+          "id": "urlan_qchickenw_yes",
+          "text": "I'll do it.",
+          "next": "q_chicken_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_chicken_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_chicken_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qchickenw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6540
+      }
+    },
+    "q_chicken_ok": {
+      "text": "Three wines. Good ones. Note says thanks. No chicken drawings.",
+      "options": [
+        {
+          "id": "urlan_qchickenok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6290
+      }
+    },
+    "q_patch": {
+      "text": "Plan. I dress up as Maelstrom. Eyepatch of sea weed. A red gem underneath. Empusa sees her brother. Comes close. I arrest her.",
+      "options": [
+        {
+          "id": "urlan_qpatch_yes",
+          "text": "I'll do it.",
+          "next": "q_patch_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_patch_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_patch_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qpatch_why",
+          "text": "Why?",
+          "next": "q_patch_why"
+        },
+        {
+          "id": "urlan_qpatch_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "q_patch_why": {
+      "text": "She'll want family. I'm short for a kobold. And tall for a dwarf. It evens out. Need three sea weed and one red gem.",
+      "options": [
+        {
+          "id": "urlan_qpatchw_yes",
+          "text": "I'll do it.",
+          "next": "q_patch_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_patch_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_patch_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qpatchw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "q_patch_ok": {
+      "text": "Three sea weed. One red gem. I'll practise rhyming. Badly.",
+      "options": [
+        {
+          "id": "urlan_qpatchok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "q_johnny": {
+      "text": "Johnny's locked up down the beach. Eats nothing they give him. Two fried chicken. Kobold rations. Don't tell him it's from me.",
+      "options": [
+        {
+          "id": "urlan_qjohnny_yes",
+          "text": "I'll do it.",
+          "next": "q_johnny_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_johnny_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_johnny_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qjohnny_why",
+          "text": "Why?",
+          "next": "q_johnny_why"
+        },
+        {
+          "id": "urlan_qjohnny_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "q_johnny_why": {
+      "text": "We were enemies. Now we're both loyal to the Grand Paladin. Hard to hate a man with the same twitch as you.",
+      "options": [
+        {
+          "id": "urlan_qjohnnyw_yes",
+          "text": "I'll do it.",
+          "next": "q_johnny_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urlan_q_johnny_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_q_johnny_taken"
+            }
+          ]
+        },
+        {
+          "id": "urlan_qjohnnyw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "q_johnny_ok": {
+      "text": "Two fried chicken. If he asks, it's from the guards. He'll know. Fine.",
+      "options": [
+        {
+          "id": "urlan_qjohnnyok_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "op_sand": {
+      "text": "Don't step there. Sand pile. Could be Maelstrom. Could be sand. Only one way to know.",
+      "options": [
+        {
+          "id": "urlan_opsand_go",
+          "text": "What way?",
+          "next": "q_sand"
+        },
+        {
+          "id": "urlan_opsand_back",
+          "text": "It's sand.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "op_coin": {
+      "text": "Flipped a coin this morning. It landed. Good. Means Maelstrom isn't here. Yet.",
+      "options": [
+        {
+          "id": "urlan_opcoin_go",
+          "text": "Why wouldn't it?",
+          "next": "warn_tongue"
+        },
+        {
+          "id": "urlan_opcoin_back",
+          "text": "Lucky you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "op_scale": {
+      "text": "Smelled silver on the wind. Could be Empusa. Could be the olive vendor's teeth.",
+      "options": [
+        {
+          "id": "urlan_opscale_go",
+          "text": "Empusa?",
+          "next": "warn_emp"
+        },
+        {
+          "id": "urlan_opscale_bait",
+          "text": "Trap her?",
+          "next": "q_scale"
+        },
+        {
+          "id": "urlan_opscale_back",
+          "text": "Probably teeth.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_ale": {
+      "text": "Someone on this beach sells E.X.P. I can smell it. Smells like speed and bad decisions.",
+      "options": [
+        {
+          "id": "urlan_opale_go",
+          "text": "Want it gone?",
+          "next": "q_ale"
+        },
+        {
+          "id": "urlan_opale_back",
+          "text": "Smells fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_polish": {
+      "text": "...\nSorry. Counting swords. Forty-one. No. Forty-two. One is a fork.",
+      "options": [
+        {
+          "id": "urlan_oppolish_go",
+          "text": "Need them polished?",
+          "next": "q_polish"
+        },
+        {
+          "id": "urlan_oppolish_back",
+          "text": "Nice fork.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_armor": {
+      "text": "Someone called me by the name on my armor today. I answered. Hm. Bad sign.",
+      "options": [
+        {
+          "id": "urlan_oparmor_go",
+          "text": "Fix the name?",
+          "next": "q_armor"
+        },
+        {
+          "id": "urlan_oparmor_who",
+          "text": "Whose name?",
+          "next": "armor_name"
+        },
+        {
+          "id": "urlan_oparmor_back",
+          "text": "Ha.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_yodel": {
+      "text": "If you hear a yodel, it's me. It means Maelstrom. Or that I stubbed a toe. Either way, come.",
+      "options": [
+        {
+          "id": "urlan_opyodel_go",
+          "text": "You yodel?",
+          "next": "q_yodel"
+        },
+        {
+          "id": "urlan_opyodel_back",
+          "text": "Will do.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_dyn": {
+      "text": "Saw a sea cave. Dark inside. Perfect place for Empusa. Also bats. Also me, with dynamite.",
+      "options": [
+        {
+          "id": "urlan_opdyn_go",
+          "text": "Need dynamite?",
+          "next": "q_dyn"
+        },
+        {
+          "id": "urlan_opdyn_back",
+          "text": "Bring a torch.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_pan": {
+      "text": "A tin can washed up. From my frying pan. Pan's gone. The junk keeps coming. Like a sad tide.",
+      "options": [
+        {
+          "id": "urlan_oppan_go",
+          "text": "Collect it?",
+          "next": "q_pan"
+        },
+        {
+          "id": "urlan_oppan_back",
+          "text": "Sad tide.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_surf": {
+      "text": "Ca'Rell rode a wave past me. Smiling. I don't trust smiling. Or waves.",
+      "options": [
+        {
+          "id": "urlan_opsurf_go",
+          "text": "Your surfboard?",
+          "next": "g_carell"
+        },
+        {
+          "id": "urlan_opsurf_back",
+          "text": "He's fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_chicken": {
+      "text": "Heard a piano in my sleep. Sallazar. He gave me his father's katana. I owe him.",
+      "options": [
+        {
+          "id": "urlan_opchicken_go",
+          "text": "Send him thanks?",
+          "next": "q_chicken"
+        },
+        {
+          "id": "urlan_opchicken_back",
+          "text": "Nice dream.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_patch": {
+      "text": "I tried an eyepatch today. To think like Maelstrom. Walked into a column. Twice.",
+      "options": [
+        {
+          "id": "urlan_oppatch_go",
+          "text": "Why the patch?",
+          "next": "q_patch"
+        },
+        {
+          "id": "urlan_oppatch_back",
+          "text": "Ow.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_johnny": {
+      "text": "Johnny Feo waved at me through the bars. With his whole hand. Means he's hungry.",
+      "options": [
+        {
+          "id": "urlan_opjohnny_go",
+          "text": "Feed him?",
+          "next": "q_johnny"
+        },
+        {
+          "id": "urlan_opjohnny_back",
+          "text": "Cute.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_twitch": {
+      "text": "Glory to the Grand Paladin. ...Sorry. It slips out. Like a sword from a sheath. Glory.",
+      "options": [
+        {
+          "id": "urlan_optwitch_go",
+          "text": "Glory!",
+          "next": "gpo"
+        },
+        {
+          "id": "urlan_optwitch_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urlan_optwitch_back",
+          "text": "Bless you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "op_silent": {
+      "text": "...\n...\n...Hm. Hello.",
+      "options": [
+        {
+          "id": "urlan_opsilent_go",
+          "text": "Quiet day?",
+          "next": "silent_day"
+        },
+        {
+          "id": "urlan_opsilent_back",
+          "text": "Hello.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "silent_day": {
+      "text": "Every day is quiet. Until it isn't. Then I'm loud. With a sword.",
+      "options": [
+        {
+          "id": "urlan_sd_back",
+          "text": "Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "op_gulls": {
+      "text": "The gulls here are Greek. Steal your olives. Then sit on a column and judge you. Like elves.",
+      "options": [
+        {
+          "id": "urlan_opgulls_go",
+          "text": "Like elves?",
+          "next": "thalassa"
+        },
+        {
+          "id": "urlan_opgulls_back",
+          "text": "Ha.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "gem_panic": {
+      "text": "Put that away. The red gem. That's what his eye looks like. ...Actually. Keep it. I have a plan.",
+      "options": [
+        {
+          "id": "urlan_gp_plan",
+          "text": "What plan?",
+          "next": "q_patch"
+        },
+        {
+          "id": "urlan_gp_back",
+          "text": "Sorry.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "rhyme_night": {
+      "text": "Heard rhymes from the surf last night. 'We meet again, yet still for the first time.' Then sand blew away. Tell no one. Tell everyone.",
+      "options": [
+        {
+          "id": "urlan_rn_mean",
+          "text": "What does it mean?",
+          "next": "rhyme_mean"
+        },
+        {
+          "id": "urlan_rn_back",
+          "text": "Creepy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "rhyme_mean": {
+      "text": "Maelstrom's rhyme. He spoke it once in a tavern. Through a sand copy. He knows the Old Gods watch. Maybe they're watching now.",
+      "options": [
+        {
+          "id": "urlan_rm_wave",
+          "text": "Should I wave?",
+          "next": "rhyme_wave"
+        },
+        {
+          "id": "urlan_rm_back",
+          "text": "Don't.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "rhyme_wave": {
+      "text": "Wave. Polite. Hm. Chat's crazy. ...Why did I say that? That's his line.",
+      "options": [
+        {
+          "id": "urlan_rw_back",
+          "text": "Uh oh.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "reveal": {
+      "text": "You slapped the sand. You built the eye. You're trusted. Listen. Maelstrom was seen meeting two men. Sallazhar the art thief. And Douglass Winechester.",
+      "options": [
+        {
+          "id": "urlan_rv_sall",
+          "text": "Sallazhar? Here?",
+          "next": "reveal2"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urlan_reveal_heard"
+        }
+      ],
+      "once": true,
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "reveal2": {
+      "text": "Same Sallazhar. Paints on the ship. Asks about Douglass. Maybe he wants to find him. Maybe he wants to warn him. Watch him for me.",
+      "options": [
+        {
+          "id": "urlan_rv_ok",
+          "text": "I'll watch him.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urlan_watch_sallazhar"
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urlan_rv_back",
+          "text": "Leave me out.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "armor_secret": {
+      "text": "You know me now. The armor says 'Sir Reginald'. I don't know a Reginald. If you find one, don't tell him.",
+      "options": [
+        {
+          "id": "urlan_as_back",
+          "text": "Your secret's safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "urlan_sand_tdone": {
+      "text": "...Nothing screamed. Real sand. Good. Bad. Both. The beach is safe. For now. Take these, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_sand_tdone_paid",
+          "text": "Glad it's sand.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sand",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-sand",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_sand_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urlan_sand_tin": {
+      "text": "Sand. Five piles. Hold still. I slap.",
+      "options": [
+        {
+          "id": "urlan_q_sand_tin_give",
+          "text": "Slap away.",
+          "next": "urlan_sand_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sand",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_sand_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urlan_coin_tdone": {
+      "text": "On a string. On the dunes. Now we wait. Here. Real silver. No chocolate, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_coin_tdone_paid",
+          "text": "Good luck.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolategoldencoin",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-chocolategoldencoin",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "money-silver",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_coin_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urlan_coin_tin": {
+      "text": "Golden coins. Five. Shiny enough for a tongue. Give.",
+      "options": [
+        {
+          "id": "urlan_q_coin_tin_give",
+          "text": "Here's the bait.",
+          "next": "urlan_coin_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-chocolategoldencoin",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_coin_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urlan_scale_tdone": {
+      "text": "Sprinkled on the dunes. She'll sniff it from Silverflats. Take this pearl, {name}. Fair trade.",
+      "options": [
+        {
+          "id": "urlan_q_scale_tdone_paid",
+          "text": "Happy hunting.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dragondust",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dragondust",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_scale_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urlan_scale_tin": {
+      "text": "You smell like dragon. Is that the dust? Three handfuls?",
+      "options": [
+        {
+          "id": "urlan_q_scale_tin_give",
+          "text": "Three dust.",
+          "next": "urlan_scale_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dragondust",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_scale_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urlan_ale_tdone": {
+      "text": "Confiscated. Into the sea. No. Into my belt. Evidence. Have real ale instead, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_ale_tdone_paid",
+          "text": "Real ale. Cheers.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-EXP",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-EXP",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-dwarvenale",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_ale_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urlan_ale_tin": {
+      "text": "That smell. E.X.P. Three bottles? Hand them over. Slowly.",
+      "options": [
+        {
+          "id": "urlan_q_ale_tin_give",
+          "text": "Confiscate them.",
+          "next": "urlan_ale_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-EXP",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_ale_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urlan_dyn_tdone": {
+      "text": "Insurance. If Empusa's in a cave, the cave isn't long for this world. Take these scrolls, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_dyn_tdone_paid",
+          "text": "Boom.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dynamite",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dynamite",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-fire",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_dyn_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urlan_dyn_tin": {
+      "text": "Two sticks. Dynamite. You walked here? Fast? Good.",
+      "options": [
+        {
+          "id": "urlan_q_dyn_tin_give",
+          "text": "Careful with it.",
+          "next": "urlan_dyn_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dynamite",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_dyn_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urlan_polish_tdone": {
+      "text": "Forty-two shiny swords. And one shiny fork. I may weep. Take these pearls, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_polish_tdone_paid",
+          "text": "Shine on.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_polish_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urlan_polish_tin": {
+      "text": "Oil. Three flasks. My swords can smell it. They're excited.",
+      "options": [
+        {
+          "id": "urlan_q_polish_tin_give",
+          "text": "Polish away.",
+          "next": "urlan_polish_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_polish_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urlan_armor_tdone": {
+      "text": "Lann McRoberts. Right under the other name. Correct funeral now. Take these writs, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_armor_tdone_paid",
+          "text": "Long live Lann.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "money-gold",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "money-gold",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_armor_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urlan_armor_tin": {
+      "text": "Five gold. For the smith? My name goes on the armor?",
+      "options": [
+        {
+          "id": "urlan_q_armor_tin_give",
+          "text": "For the smith.",
+          "next": "urlan_armor_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "money-gold",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_armor_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urlan_yodel_tdone": {
+      "text": "Mmm. Ahem. Yodel-ay-HEE. ...The gulls left. Good test. Have some coconuts, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_yodel_tdone_paid",
+          "text": "Ears ringing.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_yodel_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urlan_yodel_tin": {
+      "text": "Honey. Three jars. My throat says thank you. Quietly.",
+      "options": [
+        {
+          "id": "urlan_q_yodel_tin_give",
+          "text": "Oil those pipes.",
+          "next": "urlan_yodel_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_yodel_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urlan_pan_tdone": {
+      "text": "Sorted. Cans in pocket nine. Weed in pocket ten. Hoard complete. Here, a tacklebox, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_pan_tdone_paid",
+          "text": "Happy hoarding.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-tincan",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-tacklebox",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_pan_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urlan_pan_tin": {
+      "text": "Tin cans. Sea weed. Pan junk! You found it. Give.",
+      "options": [
+        {
+          "id": "urlan_q_pan_tin_give",
+          "text": "Your junk.",
+          "next": "urlan_pan_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_pan_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urlan_surf_tdone": {
+      "text": "Clicks. Whirs. It hovers. Over sand only. Still. Race you, Ca'Rell. Take these, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_surf_tdone_paid",
+          "text": "Ride on.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-gear",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-screw",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-gear",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-screw",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_surf_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urlan_surf_tin": {
+      "text": "Gears. Screws. Mechasurfer parts. Hand them over.",
+      "options": [
+        {
+          "id": "urlan_q_surf_tin_give",
+          "text": "Fix your board.",
+          "next": "urlan_surf_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-gear",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-screw",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_surf_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urlan_chicken_tdone": {
+      "text": "Crate's packed. Note says thanks. No chicken drawings. One small one. Take these, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_chicken_tdone_paid",
+          "text": "He'll love it.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-lightPetal",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_chicken_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urlan_chicken_tin": {
+      "text": "Three wines. For Sallazar? Good. He'll play a happy song.",
+      "options": [
+        {
+          "id": "urlan_q_chicken_tin_give",
+          "text": "For Chicken Head.",
+          "next": "urlan_chicken_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_chicken_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urlan_patch_tdone": {
+      "text": "Patch on. Gem under. I rhyme now. I'm Maelstrom, ow, a column. Hm. Practice. Take these potions, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_patch_tdone_paid",
+          "text": "Very convincing.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-redgem",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-redgem",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_patch_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urlan_patch_tin": {
+      "text": "Sea weed. A red gem. The eye. Give it here.",
+      "options": [
+        {
+          "id": "urlan_q_patch_tin_give",
+          "text": "Your new eye.",
+          "next": "urlan_patch_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-redgem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_patch_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "urlan_johnny_tdone": {
+      "text": "He ate both. Bones too. Then waved with one finger. Progress. He sent cards, {name}.",
+      "options": [
+        {
+          "id": "urlan_q_johnny_tdone_paid",
+          "text": "Glad he ate.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-friedchicken",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-friedchicken",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urlan_q_johnny_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urlan_johnny_tin": {
+      "text": "Fried chicken. Two. For Johnny? Smells like a peace treaty.",
+      "options": [
+        {
+          "id": "urlan_q_johnny_tin_give",
+          "text": "For Johnny.",
+          "next": "urlan_johnny_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-friedchicken",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urlan_q_johnny_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    }
+  },
+  "quests": {
+    "urlan_q_sand": {
+      "title": "Slap Test Sand",
+      "summary": "Lann thinks any sand pile could be a Maelstrom copy. Bring five sand so he can slap-test them."
+    },
+    "urlan_q_coin": {
+      "title": "Tongue Bait",
+      "summary": "Maelstrom snatches gold coins with his tongue. Bring Lann five golden coins for a trap."
+    },
+    "urlan_q_scale": {
+      "title": "Scale Bait",
+      "summary": "Empusa craves dragon scales. Bring three dragon dust to lure her onto the dunes."
+    },
+    "urlan_q_ale": {
+      "title": "No More E.X.X.X.P.",
+      "summary": "Someone sells E.X.P. on the beach. Bring Lann three so he can confiscate them."
+    },
+    "urlan_q_dyn": {
+      "title": "Sea Cave Insurance",
+      "summary": "Empusa hides in caves. Lann wants two sticks of dynamite, just in case."
+    },
+    "urlan_q_polish": {
+      "title": "Shiny Swords",
+      "summary": "Sea air dulled Lann's sword hoard. Bring three oil for an all-night polish."
+    },
+    "urlan_q_armor": {
+      "title": "Someone Else's Name",
+      "summary": "Lann's gilded armor bears another man's name. Bring five gold coins for the smith."
+    },
+    "urlan_q_yodel": {
+      "title": "Yodel Throat",
+      "summary": "Lann's alarm is a yodel scroll. Bring three honey to oil his rusty throat."
+    },
+    "urlan_q_pan": {
+      "title": "Pan of Holding Junk",
+      "summary": "Junk washes up from Lann's sunken frying pan. Bring three tin cans and five sea weed."
+    },
+    "urlan_q_surf": {
+      "title": "Mechasurfer Repairs",
+      "summary": "Lann's hover surfboard broke on a wave. Bring three gears and five screws."
+    },
+    "urlan_q_chicken": {
+      "title": "For Chicken Head",
+      "summary": "Lann wants to thank Sallazar for his father's katana. Bring three wines to float home."
+    },
+    "urlan_q_patch": {
+      "title": "Fake Red Eye",
+      "summary": "Lann will dress as Maelstrom to lure Empusa. Bring three sea weed and a red gem."
+    },
+    "urlan_q_johnny": {
+      "title": "Rations for Johnny",
+      "summary": "Johnny Feo won't eat prison food. Bring Lann two fried chicken for him."
+    }
+  }
+}

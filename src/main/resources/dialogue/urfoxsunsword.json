@@ -1,0 +1,3390 @@
+{
+  "npc": "UrFoxSunsword",
+  "label": "Talk",
+  "hint": "Help Fox Sunsword find her six kids",
+  "voice": {
+    "sound": "minecraft:block.note_block.bell",
+    "pitch": 1.25,
+    "variance": 0.12,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urfox_met"
+        }
+      ]
+    },
+    {
+      "node": "proud",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_bright_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urfox_q_sandra_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urfox_q_seych_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urfox_q_feels_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urfox_q_armi_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urfox_q_cloves_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_proud"
+        }
+      ]
+    },
+    {
+      "node": "skel_key",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-skeletonkey",
+          "amount": 1
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_skel_seen"
+        }
+      ]
+    },
+    {
+      "node": "urfox_bright_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_bright_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_bright_done"
+        },
+        {
+          "type": "has",
+          "item": "item-lightPetal",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urfox_sandra_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_sandra_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_sandra_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-sand",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urfox_seych_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_seych_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_seych_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "node": "urfox_feels_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_feels_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_feels_done"
+        },
+        {
+          "type": "has",
+          "item": "item-tears-peasant",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urfox_armi_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_armi_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_armi_done"
+        },
+        {
+          "type": "has",
+          "item": "item-voteyay",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urfox_cloves_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_cloves_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_cloves_done"
+        },
+        {
+          "type": "has",
+          "item": "clothes-brickbuster",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-mintleaf",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urfox_train_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_train_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_train_done"
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urfox_scrolls_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_scrolls_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_scrolls_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-light",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urfox_decoy_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_decoy_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_decoy_done"
+        },
+        {
+          "type": "has",
+          "item": "item-tincan",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urfox_worms_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_worms_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_worms_done"
+        },
+        {
+          "type": "has",
+          "item": "item-worms",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urfox_bones_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_bones_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_bones_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urfox_soap_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_soap_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_soap_done"
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urfox_water_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urfox_q_water_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urfox_q_water_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emptybottle",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_count",
+        "op_bone",
+        "op_nisovin",
+        "op_barr",
+        "op_war",
+        "op_sky",
+        "op_moley",
+        "op_boat",
+        "op_dad",
+        "op_glory"
+      ]
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "You there! Halt! Have you seen six small elves with sticks? About this high, this high, this high, this high, this high and... this high. They answer to Brightness, Sandra, Seychelle, Feels, Armistice and Cloves.",
+      "options": [
+        {
+          "id": "urfox_fm_no",
+          "text": "Six? No.",
+          "next": "fm_two"
+        },
+        {
+          "id": "urfox_fm_name",
+          "text": "I'm {name}. Hello?",
+          "next": "fm_two"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urfox_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_two": {
+      "text": "Fox Sunsword. Daughter of Virgo, holder of a Sun Key, veteran of the Ageless wars and mother of six warriors in training. Currently on holiday. Glory to the Grand Paladin. Sorry, it just comes out.",
+      "options": [
+        {
+          "id": "urfox_fm_six",
+          "text": "Six kids? On holiday?",
+          "next": "fm_three"
+        },
+        {
+          "id": "urfox_fm_glory",
+          "text": "Glory to who?",
+          "next": "fm_glory"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_glory": {
+      "text": "The Grand Paladin. Monica. She saved every one of us when the universe fell over, and now I love the Order with my whole heart. Both chambers. I counted. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urfox_fm_ok",
+          "text": "Right. Lovely.",
+          "next": "fm_three"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "fm_three": {
+      "text": "A Sunsword never rests. Even on a beach. ESPECIALLY on a beach. Sand is just a battlefield that hasn't happened yet. Here, the kids picked too many coconuts. Take one and keep an eye out for them.",
+      "options": [
+        {
+          "id": "urfox_fm_gift",
+          "text": "Thanks, Fox.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urfox_fm_bye",
+          "text": "I'll keep watch.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "{name}! Report. Have you seen my children? Any of them? I would settle for four.",
+      "options": [
+        {
+          "id": "urfox_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urfox_gr_work",
+          "text": "Need a hand?",
+          "next": "work"
+        },
+        {
+          "id": "urfox_gr_kids",
+          "text": "How are the kids?",
+          "next": "kids"
+        }
+      ],
+      "alt": [
+        "At ease, {name}. Not you, I was talking to my spine. It wanders off. What do you need?",
+        "{name}, you're back. Good. I have counted my children nine times today and got six only twice.",
+        "Ah, {name}. Beautiful day for a beach. Terrible day for a flanking manoeuvre. What brings you?",
+        "Sunsword greetings, {name}. If you see a small elf crying, that's Feels. Don't worry. He does that.",
+        "{name}! Glory to the Grand Paladin! Sorry. Hello. How can a Sunsword help?",
+        "You again, {name}. Excellent. Fall in. Or just stand there, I'm on holiday."
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "op_count": {
+      "text": "Brightness, Sandra, Seychelle, Feels, Armistice... Cloves? CLOVES! Oh. {name}. Sorry, I was doing a headcount. I keep getting five. Five is not enough. Five is a waste.",
+      "options": [
+        {
+          "id": "urfox_opc_help",
+          "text": "Want help looking?",
+          "next": "kids"
+        },
+        {
+          "id": "urfox_opc_hi",
+          "text": "Hi, Fox.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "op_bone": {
+      "text": "Don't look down. Don't look down! ...That's my finger in the sand. Ageless perks. It goes back on. Mostly. What can I do for you, {name}?",
+      "options": [
+        {
+          "id": "urfox_opb_ew",
+          "text": "You're Ageless?",
+          "next": "ageless"
+        },
+        {
+          "id": "urfox_opb_hi",
+          "text": "Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "op_nisovin": {
+      "text": "Do you hear that beeping? That's Nisovin's metal detector. He's been sweeping past my towel all morning. He says he's looking for bottle caps. I say he's a liar.",
+      "options": [
+        {
+          "id": "urfox_opn_why",
+          "text": "Why your towel?",
+          "next": "nisovin"
+        },
+        {
+          "id": "urfox_opn_hi",
+          "text": "Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "op_barr": {
+      "text": "I counted five Barringsters on this beach before lunch. Five! I'd rather kiss a jellyfish. I'd rather kiss Perdita again. And that's saying a lot.",
+      "options": [
+        {
+          "id": "urfox_opr_kiss",
+          "text": "Kiss Perdita?",
+          "next": "party"
+        },
+        {
+          "id": "urfox_opr_hi",
+          "text": "Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_war": {
+      "text": "I sharpened my sword three times today. The great war is coming, {name}. When the Grand Paladin calls, the Sunswords march. All seven of us. Six and a half if Feels is crying.",
+      "options": [
+        {
+          "id": "urfox_opw_war",
+          "text": "Tell me of the war.",
+          "next": "war"
+        },
+        {
+          "id": "urfox_opw_hi",
+          "text": "Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_sky": {
+      "text": "The sky is pink here. PINK. Back home a pink sky meant dragons or a Tarcial'Embeart party. Either way, somebody ended up on fire.",
+      "options": [
+        {
+          "id": "urfox_ops_tha",
+          "text": "You like Thalassa?",
+          "next": "thalassa"
+        },
+        {
+          "id": "urfox_ops_hi",
+          "text": "Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_moley": {
+      "text": "Shh. Moley the Second is sleeping in my sandal. He's a beach mole. Not as handsome as Darcy's mole, but he doesn't talk back. Darcy's mole talked back.",
+      "options": [
+        {
+          "id": "urfox_opm_mole",
+          "text": "Moley the Second?",
+          "next": "moley"
+        },
+        {
+          "id": "urfox_opm_hi",
+          "text": "Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_boat": {
+      "text": "Is that a boat? Out there? Tell me it's not coming closer. The last party boat I was on sank, exploded, filled with Ageless and turned me into one. In that order.",
+      "options": [
+        {
+          "id": "urfox_opt_boat",
+          "text": "What happened?",
+          "next": "lucida"
+        },
+        {
+          "id": "urfox_opt_hi",
+          "text": "Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_dad": {
+      "text": "Father keeps asking me for legal swammies. I don't know what those are. I don't think he does either. He says his head hurts. It's been hurting since he died.",
+      "options": [
+        {
+          "id": "urfox_opd_dad",
+          "text": "Since he died?",
+          "next": "virgo"
+        },
+        {
+          "id": "urfox_opd_hi",
+          "text": "Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_glory": {
+      "text": "Glory to the Grand Paladin! Glory to the Grand Paladin! ...Sorry. Twice means I'm happy. Three times means hide the children.",
+      "options": [
+        {
+          "id": "urfox_opg_gpo",
+          "text": "About the Paladin...",
+          "next": "gpo"
+        },
+        {
+          "id": "urfox_opg_hi",
+          "text": "Anyway...",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "topics": {
+      "text": "What do you want to know? Keep it short. One of the children could be drowning. They won't be. I taught them to swim in armour.",
+      "options": [
+        {
+          "id": "urfox_tp_you",
+          "text": "Tell me about you.",
+          "next": "about"
+        },
+        {
+          "id": "urfox_tp_beach",
+          "text": "Who's on the beach?",
+          "next": "beach"
+        },
+        {
+          "id": "urfox_tp_gpo",
+          "text": "The Grand Paladin?",
+          "next": "gpo"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "about": {
+      "text": "I am a Sunsword. We are an old elven family. Swords, sun, keys, more swords. I've fought the Ageless, become Ageless, and been saved from being Ageless. Busy century.",
+      "options": [
+        {
+          "id": "urfox_ab_key",
+          "text": "The Sun Key?",
+          "next": "sunkey"
+        },
+        {
+          "id": "urfox_ab_ageless",
+          "text": "You were Ageless?",
+          "next": "ageless"
+        },
+        {
+          "id": "urfox_ab_more",
+          "text": "Got more stories?",
+          "next": "about2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "about2": {
+      "text": "Stories. I have stories. Most of them end with something on fire or someone kissing a mole. Pick one.",
+      "options": [
+        {
+          "id": "urfox_ab2_party",
+          "text": "Perdita's party?",
+          "next": "party"
+        },
+        {
+          "id": "urfox_ab2_dagger",
+          "text": "Any treasures?",
+          "next": "dagger"
+        },
+        {
+          "id": "urfox_ab2_lucida",
+          "text": "Lucida's birthday?",
+          "next": "lucida"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "sunkey": {
+      "text": "Father made eight Sun Keys to lock away Dalfgan, a two-headed ogre with creation magic. One for him, one for each of his seven children. Mine has never once been stolen. Nisovin has tried. Nisovin always tries.",
+      "options": [
+        {
+          "id": "urfox_sk_where",
+          "text": "Where is it now?",
+          "next": "sunkey2"
+        },
+        {
+          "id": "urfox_sk_dal",
+          "text": "Two heads?",
+          "next": "dalfgan"
+        },
+        {
+          "id": "urfox_sk_back",
+          "text": "Back.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "dalfgan": {
+      "text": "Two heads. One for thinking, one for shouting. Same as my father, really, only he keeps both in the same skull. Don't tell him I said that. His head hurts enough.",
+      "options": [
+        {
+          "id": "urfox_dal_back",
+          "text": "Back.",
+          "next": "sunkey"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "sunkey2": {
+      "text": "Safe. Very safe. Safer than anyone could guess. Stop looking at my towel.",
+      "options": [
+        {
+          "id": "urfox_sk2_real",
+          "text": "Where, really?",
+          "next": "key_secret",
+          "if": [
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "id": "urfox_sk2_tow",
+          "text": "I'm not looking.",
+          "next": "sunkey2b"
+        },
+        {
+          "id": "urfox_sk2_back",
+          "text": "Back.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "sunkey2b": {
+      "text": "Good. Because there's nothing under it. Except sand. And three tin cans. Which are not decoys.",
+      "options": [
+        {
+          "id": "urfox_sk2b_decoy",
+          "text": "Decoys, eh?",
+          "next": "q_decoy"
+        },
+        {
+          "id": "urfox_sk2b_back",
+          "text": "Back.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "key_secret": {
+      "text": "...You've earned this, {name}. Being Ageless has one perk: a ribcage nobody wants to search. The key is in there, between rib four and rib five. That's why Nisovin's detector beeps every time I walk past. Tell no one.",
+      "options": [
+        {
+          "id": "urfox_ks_swear",
+          "text": "I swear it.",
+          "next": "about",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2,
+              "once": true
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_key_known"
+            }
+          ]
+        },
+        {
+          "id": "urfox_ks_back",
+          "text": "My lips are sealed.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "ageless": {
+      "text": "When Lucida's party boat sank, her staff threw a Blanket of Death over everyone left aboard. I woke up a thrall. Bones, hunger, no thoughts. Like a Barringster, but with better posture.",
+      "options": [
+        {
+          "id": "urfox_ag_now",
+          "text": "And now?",
+          "next": "ageless2"
+        },
+        {
+          "id": "urfox_ag_hurt",
+          "text": "Does it hurt?",
+          "next": "ageless_hurt"
+        },
+        {
+          "id": "urfox_ag_back",
+          "text": "Back.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "ageless2": {
+      "text": "Now the Grand Paladin's will fills my head instead of Ladrian Cobbler's. Much nicer. Smells like candy. I still don't age, which is useful with six children. They'll never see me cry.",
+      "options": [
+        {
+          "id": "urfox_ag2_back",
+          "text": "Back.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "ageless_hurt": {
+      "text": "No. But things fall off. A finger. A toe. Yesterday a seagull took a rib and I had to fight it. I won. The seagull is now my rib. If you find spare bones, I'll take them.",
+      "options": [
+        {
+          "id": "urfox_agh_bones",
+          "text": "Spare bones?",
+          "next": "q_bones"
+        },
+        {
+          "id": "urfox_agh_back",
+          "text": "Back.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "party": {
+      "text": "Perdita Draughwin's party. All the good elven families. I found Darcy Tarcial'Embeart's mole very interesting. We are equals, Darcy and I. Then someone started Spin the Bottle.",
+      "options": [
+        {
+          "id": "urfox_pa_spin",
+          "text": "And?",
+          "next": "party2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "party2": {
+      "text": "I kissed Perdita. And Darcy. Both on the same spin, which shouldn't even be possible. It was worse than kissing a Barringster. So I left. Nobody noticed. Nobody ever notices.",
+      "options": [
+        {
+          "id": "urfox_pa_barr",
+          "text": "Worse than a Barringster?",
+          "next": "barr_kiss"
+        },
+        {
+          "id": "urfox_pa_mole",
+          "text": "The mole?",
+          "next": "moley"
+        },
+        {
+          "id": "urfox_pa_back",
+          "text": "Back.",
+          "next": "about2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "barr_kiss": {
+      "text": "Much worse. And now there are FIVE Barringsters on this beach, and one of them winked at me. I need to scrub my whole face just from the memory.",
+      "options": [
+        {
+          "id": "urfox_bk_soap",
+          "text": "Need soap?",
+          "next": "q_soap"
+        },
+        {
+          "id": "urfox_bk_back",
+          "text": "Back.",
+          "next": "about2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "dagger": {
+      "text": "After the war, a shady dealer selling actual junk had Janah Barringster's family blade. I confiscated it. A Sunsword doesn't haggle. He said Ladrian was still at the graveyard. He was right.",
+      "options": [
+        {
+          "id": "urfox_dg_janah",
+          "text": "Where's Janah?",
+          "next": "janah"
+        },
+        {
+          "id": "urfox_dg_dealer",
+          "text": "Who was the dealer?",
+          "next": "dealer"
+        },
+        {
+          "id": "urfox_dg_back",
+          "text": "Back.",
+          "next": "about2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "dealer": {
+      "text": "Strange fellow. Swirly. Knew too much. Lann McRoberts keeps muttering about someone called Maelstrom and stares at me like I'd know. I don't. I just bought a sword. Fine, I took a sword.",
+      "options": [
+        {
+          "id": "urfox_de_back",
+          "text": "Back.",
+          "next": "dagger"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "janah": {
+      "text": "Nobody knows. She charged the Ageless in Hallow's Graveyard and missed. Then she was gone. I keep her blade polished in case she comes back for it.",
+      "options": [
+        {
+          "id": "urfox_ja_paint",
+          "text": "Any rumours?",
+          "next": "janah_paint",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 20
+            }
+          ]
+        },
+        {
+          "id": "urfox_ja_back",
+          "text": "Back.",
+          "next": "about2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "janah_paint": {
+      "text": "...Don't laugh. Sallazhar Sintour showed me his ship of paintings. In one of them, a girl in a graveyard. She looked like Janah. And I swear, {name}, she blinked. I'm not going back on that ship.",
+      "options": [
+        {
+          "id": "urfox_jp_ok",
+          "text": "I believe you.",
+          "next": "about2",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_janah_paint"
+            }
+          ]
+        },
+        {
+          "id": "urfox_jp_back",
+          "text": "Creepy.",
+          "next": "about2"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "lucida": {
+      "text": "Lucida Azveltara's birthday. I brought her a bottle of crystalline water. Very tasteful. Then a Mana Bomb went off, the Ageless climbed aboard, and Lucida's staff killed everyone. Including Lucida.",
+      "options": [
+        {
+          "id": "urfox_lu_gift",
+          "text": "Crystalline water?",
+          "next": "q_water"
+        },
+        {
+          "id": "urfox_lu_back",
+          "text": "Back.",
+          "next": "about2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "beach": {
+      "text": "Half my family and most of the Barringsters. The Grand Paladin brought everyone. Thalassa is very crowded for a paradise.",
+      "options": [
+        {
+          "id": "urfox_be_fam",
+          "text": "Your family?",
+          "next": "family"
+        },
+        {
+          "id": "urfox_be_oth",
+          "text": "Who else?",
+          "next": "beach2"
+        },
+        {
+          "id": "urfox_be_tha",
+          "text": "What's Thalassa?",
+          "next": "thalassa"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "family": {
+      "text": "Father, Gwyneth and Galen are all here. Kolvar, Merith, Sierra and Leopold are... elsewhere. Leopold calls himself a Barringster now. We don't talk about Leopold.",
+      "options": [
+        {
+          "id": "urfox_fa_virgo",
+          "text": "Your father?",
+          "next": "virgo"
+        },
+        {
+          "id": "urfox_fa_gwyn",
+          "text": "Gwyneth?",
+          "next": "gwyneth"
+        },
+        {
+          "id": "urfox_fa_galen",
+          "text": "Galen?",
+          "next": "galen"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "virgo": {
+      "text": "Virgo Sunsword. Hero, general, grandfather of six. Pirates killed him on his own ship. The Grand Paladin brought him back. His head has hurt ever since and he keeps asking for legal swammies.",
+      "options": [
+        {
+          "id": "urfox_vi_sw",
+          "text": "Legal swammies?",
+          "next": "virgo2"
+        },
+        {
+          "id": "urfox_vi_back",
+          "text": "Back.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "virgo2": {
+      "text": "I think it's swimwear. Or a contract. Or a sandwich. Just nod. He's very proud of the grandchildren. He calls them all Brightness. Even the boys.",
+      "options": [
+        {
+          "id": "urfox_vi2_back",
+          "text": "Back.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "gwyneth": {
+      "text": "My sister is on holiday and still gets called in to work. Every day. A runner comes, she sighs, she goes. I told her: have six children. Nobody calls you in. They can't find you.",
+      "options": [
+        {
+          "id": "urfox_gw_back",
+          "text": "Back.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "galen": {
+      "text": "Galen wants everyone to find the remaining Nisovins. How many Nisovins are there? One is too many. I went shopping with Quintara once. She had his diary. I said nothing. I'm a good sister.",
+      "options": [
+        {
+          "id": "urfox_ga_diary",
+          "text": "What was in it?",
+          "next": "galen2"
+        },
+        {
+          "id": "urfox_ga_back",
+          "text": "Back.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "galen2": {
+      "text": "Feelings. Pages of them. Feels would love it. Maybe that's where he gets it from. Not from me. Sunswords don't have feelings. We have strategies.",
+      "options": [
+        {
+          "id": "urfox_ga2_back",
+          "text": "Back.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "beach2": {
+      "text": "Barringsters, a Nisovin with a beeping stick, and the rest. Everyone is very loyal to the Order now. Even the ones who used to hate it. We don't talk about that either.",
+      "options": [
+        {
+          "id": "urfox_b2_barr",
+          "text": "The Barringsters?",
+          "next": "barringsters"
+        },
+        {
+          "id": "urfox_b2_nis",
+          "text": "Nisovin?",
+          "next": "nisovin"
+        },
+        {
+          "id": "urfox_b2_rest",
+          "text": "Anyone else?",
+          "next": "others"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "barringsters": {
+      "text": "Xavius blows a whistle at waves. Trandon sells puppies out of a pot. Phineas collects cards that don't exist. Templeton chases Phineas with medicine. Jenathorn builds sandcastles. My Sandra wants to knock them down. Strategically.",
+      "options": [
+        {
+          "id": "urfox_ba_kiss",
+          "text": "Ever kiss one?",
+          "next": "barr_kiss"
+        },
+        {
+          "id": "urfox_ba_back",
+          "text": "Back.",
+          "next": "beach2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "nisovin": {
+      "text": "Nisovin has tried to steal Sun Keys for years. Mine was always the hardest. Father said so. Now he waves a metal detector near my towel and says 'bottle caps'. Bottle caps! Nobody believes that.",
+      "options": [
+        {
+          "id": "urfox_ni_plan",
+          "text": "Got a plan?",
+          "next": "q_decoy"
+        },
+        {
+          "id": "urfox_ni_back",
+          "text": "Back.",
+          "next": "beach2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "others": {
+      "text": "Lann warns everyone about some Maelstrom. Coober quizzes people. Cecilia is hiding from a Nathaniel behind a dodgeball. Kallark and Trusty throw a frisbee. Ca'Rell surfs. It's a big family. Mostly not mine.",
+      "options": [
+        {
+          "id": "urfox_ot_back",
+          "text": "Back.",
+          "next": "beach2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "thalassa": {
+      "text": "Pink sky, warm sea, columns everywhere for some reason, olives the size of my fist. Someone keeps offering me ouzo. I said a Sunsword drinks only water and the blood of her enemies.",
+      "options": [
+        {
+          "id": "urfox_th_mole",
+          "text": "Any pets?",
+          "next": "moley"
+        },
+        {
+          "id": "urfox_th_pos",
+          "text": "And Poseidon?",
+          "next": "poseidon"
+        },
+        {
+          "id": "urfox_th_back",
+          "text": "Back.",
+          "next": "beach"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "poseidon": {
+      "text": "There's a statue of a man with a fork in the water. Armistice tried to negotiate with it for an hour. It didn't answer. He called it a draw.",
+      "options": [
+        {
+          "id": "urfox_po_back",
+          "text": "Back.",
+          "next": "thalassa"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "moley": {
+      "text": "Moley the Second. A beach mole. I named him after Darcy's mole, which came alive at that party after a potion hit it. Mine was alive already. Less exciting. Better manners. Always hungry.",
+      "options": [
+        {
+          "id": "urfox_mo_feed",
+          "text": "Hungry for what?",
+          "next": "q_worms"
+        },
+        {
+          "id": "urfox_mo_back",
+          "text": "Back.",
+          "next": "thalassa"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "gpo": {
+      "text": "The Grand Paladin Order. My Order. Our Order. Monica's Order. I'd die for it. I already died once, so I know I'm good at it.",
+      "options": [
+        {
+          "id": "urfox_gp_love",
+          "text": "You love the Order?",
+          "next": "gpo_love"
+        },
+        {
+          "id": "urfox_gp_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urfox_gp_saved",
+          "text": "Monica saved you?",
+          "next": "saved"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "gpo_love": {
+      "text": "With every bone. And I have more bones on display than most. Glory to the Grand Paladin! Say it with me, {name}.",
+      "options": [
+        {
+          "id": "urfox_gl_say",
+          "text": "Glory to the Grand Paladin!",
+          "next": "gpo_love2",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urfox_gl_no",
+          "text": "Maybe later.",
+          "next": "gpo"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "gpo_love2": {
+      "text": "Beautiful. Your form is good. Your salute needs work. Elbow higher. Feels can do it better, and Feels salutes crying.",
+      "options": [
+        {
+          "id": "urfox_gl2_back",
+          "text": "Back.",
+          "next": "gpo"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "war": {
+      "text": "The great war is coming. Everyone feels it. When the Grand Paladin draws her sword, I'll be at her side, with six small warriors behind me. Seven, if the seagull counts.",
+      "options": [
+        {
+          "id": "urfox_wa_ready",
+          "text": "Are they ready?",
+          "next": "war2"
+        },
+        {
+          "id": "urfox_wa_back",
+          "text": "Back.",
+          "next": "gpo"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "war2": {
+      "text": "Almost. They need spells. A Dwelf named Mia sold me spells once, between asking about the children. She asked about them a lot. Everyone does. They're very askable children.",
+      "options": [
+        {
+          "id": "urfox_wa2_scroll",
+          "text": "I can find spells.",
+          "next": "q_scrolls"
+        },
+        {
+          "id": "urfox_wa2_back",
+          "text": "Back.",
+          "next": "gpo"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "saved": {
+      "text": "When the universe collapsed, I was a thrall at the bottom of the sea. Then a light, a voice, and a princess with a very firm grip. Next thing I knew, I was on a towel with a drink. Glory to her.",
+      "options": [
+        {
+          "id": "urfox_sa_kids",
+          "text": "And the kids?",
+          "next": "saved2"
+        },
+        {
+          "id": "urfox_sa_back",
+          "text": "Back.",
+          "next": "gpo"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "saved2": {
+      "text": "She saved them too. All six. She even remembered their names. Which is more than I do some days. Was it Clothes? Cloves? She knew. She knew instantly.",
+      "options": [
+        {
+          "id": "urfox_sa2_back",
+          "text": "Back.",
+          "next": "gpo"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "kids": {
+      "text": "Six. Brightness, Sandra, Seychelle, Feels, Armistice and Cloves. Possibly Clothes. Possibly Sachelle. The names were chosen during a war. I'm training them all to be warriors.",
+      "options": [
+        {
+          "id": "urfox_ki_tell",
+          "text": "Tell me about them.",
+          "next": "kids2"
+        },
+        {
+          "id": "urfox_ki_help",
+          "text": "Can I help them?",
+          "next": "kidswork"
+        },
+        {
+          "id": "urfox_ki_lot",
+          "text": "Six is a lot.",
+          "next": "kids_lot"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "kids_lot": {
+      "text": "Six is exactly right. Five would be a waste. Seven would be showing off. Six is a squad.",
+      "options": [
+        {
+          "id": "urfox_kl_ok",
+          "text": "A squad. Sure.",
+          "next": "kids",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urfox_kl_back",
+          "text": "Fair enough.",
+          "next": "kids"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2540
+      }
+    },
+    "kids2": {
+      "text": "Three daughters, three sons. Each one trained in sword, shield and standing very still for a portrait.",
+      "options": [
+        {
+          "id": "urfox_k2_girls",
+          "text": "The girls?",
+          "next": "girls"
+        },
+        {
+          "id": "urfox_k2_boys",
+          "text": "The boys?",
+          "next": "boys"
+        },
+        {
+          "id": "urfox_k2_back",
+          "text": "Back.",
+          "next": "kids"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "girls": {
+      "text": "Brightness glows when she's angry. Sandra builds forts out of anything. Seychelle was named after some islands I've never visited. She collects shells to make up for it.",
+      "options": [
+        {
+          "id": "urfox_gi_back",
+          "text": "Back.",
+          "next": "kids2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "boys": {
+      "text": "Feels cries. A lot. At sunsets, at swords, at soup. Armistice negotiates peace between his siblings every hour. Cloves is... Clothes? He answers to both. Smart boy.",
+      "options": [
+        {
+          "id": "urfox_bo_back",
+          "text": "Back.",
+          "next": "kids2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "kidswork": {
+      "text": "You'd help the children? Bless you. Pick a side of the family: the girls or the boys. Don't tell them I said side. Armistice will call a summit.",
+      "options": [
+        {
+          "id": "urfox_kw_girls",
+          "text": "The girls.",
+          "next": "kidsg"
+        },
+        {
+          "id": "urfox_kw_boys",
+          "text": "The boys.",
+          "next": "kidsb"
+        },
+        {
+          "id": "urfox_kw_back",
+          "text": "Back.",
+          "next": "kids"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "kidsg": {
+      "text": "Brightness, Sandra or Seychelle?",
+      "options": [
+        {
+          "id": "urfox_kg_b",
+          "text": "Brightness.",
+          "next": "q_bright",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_bright_done"
+            }
+          ]
+        },
+        {
+          "id": "urfox_kg_s",
+          "text": "Sandra.",
+          "next": "q_sandra",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_sandra_done"
+            }
+          ]
+        },
+        {
+          "id": "urfox_kg_y",
+          "text": "Seychelle.",
+          "next": "q_seych",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_seych_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "kidsb": {
+      "text": "Feels, Armistice or Cloves?",
+      "options": [
+        {
+          "id": "urfox_kb_f",
+          "text": "Feels.",
+          "next": "q_feels",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_feels_done"
+            }
+          ]
+        },
+        {
+          "id": "urfox_kb_a",
+          "text": "Armistice.",
+          "next": "q_armi",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_armi_done"
+            }
+          ]
+        },
+        {
+          "id": "urfox_kb_c",
+          "text": "Cloves.",
+          "next": "q_cloves",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_cloves_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4290
+      }
+    },
+    "work": {
+      "text": "Work? Excellent. A soldier who asks for work is worth ten who ask for lunch. What kind?",
+      "options": [
+        {
+          "id": "urfox_wk_train",
+          "text": "Training gear?",
+          "next": "q_train",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_train_done"
+            }
+          ]
+        },
+        {
+          "id": "urfox_wk_gpo",
+          "text": "Order business?",
+          "next": "q_scrolls",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_scrolls_done"
+            }
+          ]
+        },
+        {
+          "id": "urfox_wk_more",
+          "text": "Something else?",
+          "next": "work2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "work2": {
+      "text": "Something else. Let me think. I have a key to protect, a mole to feed and a sea to bottle.",
+      "options": [
+        {
+          "id": "urfox_w2_key",
+          "text": "The key.",
+          "next": "q_decoy",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_decoy_done"
+            }
+          ]
+        },
+        {
+          "id": "urfox_w2_mole",
+          "text": "The mole.",
+          "next": "q_worms",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_worms_done"
+            }
+          ]
+        },
+        {
+          "id": "urfox_w2_more",
+          "text": "Anything else?",
+          "next": "work3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "work3": {
+      "text": "Fine. You asked. My bones, my face, and a present for the Grand Paladin.",
+      "options": [
+        {
+          "id": "urfox_w3_bones",
+          "text": "Your bones.",
+          "next": "q_bones",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_bones_done"
+            }
+          ]
+        },
+        {
+          "id": "urfox_w3_face",
+          "text": "Your face.",
+          "next": "q_soap",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_soap_done"
+            }
+          ]
+        },
+        {
+          "id": "urfox_w3_gift",
+          "text": "A present.",
+          "next": "q_water",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_water_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "q_bright": {
+      "text": "Brightness wants to glow like the Sun Sword itself. She practises by staring at the sun. I've told her to stop. Light petals would help. Five should do it. Five is plenty.",
+      "options": [
+        {
+          "id": "urfox_bright_ok",
+          "text": "I'll bring 5 petals.",
+          "next": "q_bright_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_bright_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_bright_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_bright_back",
+          "text": "Not right now.",
+          "next": "kidsg"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5790
+      }
+    },
+    "q_bright_yes": {
+      "text": "Good. If she starts glowing in the dark, that's normal. Mostly.",
+      "options": [
+        {
+          "id": "urfox_bright_yb",
+          "text": "On it.",
+          "next": "kidsg"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "q_sandra": {
+      "text": "Sandra is building a fortress to besiege Jenathorn Barringster's sandcastles. Strategically. She's run out of the good sand. Bring her ten blocks.",
+      "options": [
+        {
+          "id": "urfox_sandra_ok",
+          "text": "Ten sand, coming up.",
+          "next": "q_sandra_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_sandra_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_sandra_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_sandra_back",
+          "text": "Not right now.",
+          "next": "kidsg"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6040
+      }
+    },
+    "q_sandra_yes": {
+      "text": "Excellent. Jenathorn won't know what hit him. It'll be sand. Sand hit him.",
+      "options": [
+        {
+          "id": "urfox_sandra_yb",
+          "text": "On it.",
+          "next": "kidsg"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "q_seych": {
+      "text": "Seychelle was named after some islands. Or Sachelle, after a bag. Nobody's sure. She collects shells to feel closer to the islands. Eight shells would make her day.",
+      "options": [
+        {
+          "id": "urfox_seych_ok",
+          "text": "Eight shells.",
+          "next": "q_seych_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_seych_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_seych_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_seych_back",
+          "text": "Not right now.",
+          "next": "kidsg"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6290
+      }
+    },
+    "q_seych_yes": {
+      "text": "Thank you. She'll hold each one to her ear and hear the islands. Or the sea. Same thing.",
+      "options": [
+        {
+          "id": "urfox_seych_yb",
+          "text": "On it.",
+          "next": "kidsg"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "q_feels": {
+      "text": "Feels cried at breakfast. At a crab. At the word crab. I want him to know other people cry too. Bring me three bottles of peasant tears. I'll tell him they're from heroes.",
+      "options": [
+        {
+          "id": "urfox_feels_ok",
+          "text": "Three tears it is.",
+          "next": "q_feels_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_feels_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_feels_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_feels_back",
+          "text": "Not right now.",
+          "next": "kidsb"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6540
+      }
+    },
+    "q_feels_yes": {
+      "text": "He'll cry when he sees them. Happy tears, I hope. With Feels it's hard to tell.",
+      "options": [
+        {
+          "id": "urfox_feels_yb",
+          "text": "On it.",
+          "next": "kidsb"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "q_armi": {
+      "text": "Armistice calls a peace summit between his siblings every hour. Today it's over a bucket. He needs six ballots that say yay. One per sibling. Nobody votes nay in this family.",
+      "options": [
+        {
+          "id": "urfox_armi_ok",
+          "text": "Six yay votes.",
+          "next": "q_armi_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_armi_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_armi_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_armi_back",
+          "text": "Not right now.",
+          "next": "kidsb"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6790
+      }
+    },
+    "q_armi_yes": {
+      "text": "Democracy! Ruthless, beautiful democracy. He'll be thrilled. The bucket goes to Sandra.",
+      "options": [
+        {
+          "id": "urfox_armi_yb",
+          "text": "On it.",
+          "next": "kidsb"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "q_cloves": {
+      "text": "My youngest. Cloves. Or Clothes. The scribe smudged it. I want a gift that works either way. Bring a uniform for Clothes and three mint leaves for Cloves. Close enough to a spice.",
+      "options": [
+        {
+          "id": "urfox_cloves_ok",
+          "text": "Both. Got it.",
+          "next": "q_cloves_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_cloves_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_cloves_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_cloves_back",
+          "text": "Not right now.",
+          "next": "kidsb"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7040
+      }
+    },
+    "q_cloves_yes": {
+      "text": "Perfect. If he's Clothes, he wears it. If he's Cloves, he smells nice. Either way, a warrior.",
+      "options": [
+        {
+          "id": "urfox_cloves_yb",
+          "text": "On it.",
+          "next": "kidsb"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "q_train": {
+      "text": "The children break a practice sword a day. Each. Driftwood is perfect: light, splintery, character building. Bring me ten pieces.",
+      "options": [
+        {
+          "id": "urfox_train_ok",
+          "text": "Ten driftwood.",
+          "next": "q_train_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_train_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_train_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_train_back",
+          "text": "Not right now.",
+          "next": "work"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "q_train_yes": {
+      "text": "Good. Drills at dawn. And at noon. And whenever Feels stops crying.",
+      "options": [
+        {
+          "id": "urfox_train_yb",
+          "text": "On it.",
+          "next": "work"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "q_scrolls": {
+      "text": "Mia sold me spells once. Now I need more, for the war. Light scrolls. Two of them. The Grand Paladin's enemies won't know what blinded them.",
+      "options": [
+        {
+          "id": "urfox_scrolls_ok",
+          "text": "Two light scrolls.",
+          "next": "q_scrolls_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_scrolls_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_scrolls_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_scrolls_back",
+          "text": "Not right now.",
+          "next": "work"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "q_scrolls_yes": {
+      "text": "For the Order! The children will be glowing, and not just Brightness.",
+      "options": [
+        {
+          "id": "urfox_scrolls_yb",
+          "text": "On it.",
+          "next": "work"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "q_decoy": {
+      "text": "Nisovin's detector keeps beeping near my towel. I want him digging all day for nothing. Bring six tin cans. I'll bury them everywhere. He'll find bottle caps after all. Sort of.",
+      "options": [
+        {
+          "id": "urfox_decoy_ok",
+          "text": "Six tin cans.",
+          "next": "q_decoy_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_decoy_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_decoy_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_decoy_back",
+          "text": "Not right now.",
+          "next": "work2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "q_decoy_yes": {
+      "text": "Ha! Let him dig. Let him dig to the bottom of the sea. I'll wave.",
+      "options": [
+        {
+          "id": "urfox_decoy_yb",
+          "text": "On it.",
+          "next": "work2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "q_worms": {
+      "text": "Moley the Second eats more than all six children. Worms. Five should keep him quiet till sunset.",
+      "options": [
+        {
+          "id": "urfox_worms_ok",
+          "text": "Five worms.",
+          "next": "q_worms_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_worms_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_worms_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_worms_back",
+          "text": "Not right now.",
+          "next": "work2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "q_worms_yes": {
+      "text": "He'll love you. He won't show it. He's a mole. They're very private.",
+      "options": [
+        {
+          "id": "urfox_worms_yb",
+          "text": "On it.",
+          "next": "work2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "q_bones": {
+      "text": "Being Ageless, I lose a piece now and then. The seagulls know it. Bring me four bones as spares. I'm not fussy whose. I mean, I'm a little fussy.",
+      "options": [
+        {
+          "id": "urfox_bones_ok",
+          "text": "Four bones.",
+          "next": "q_bones_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_bones_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_bones_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_bones_back",
+          "text": "Not right now.",
+          "next": "work3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "q_bones_yes": {
+      "text": "Wonderful. If I find a fifth arm, I'll name it after you.",
+      "options": [
+        {
+          "id": "urfox_bones_yb",
+          "text": "On it.",
+          "next": "work3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "q_soap": {
+      "text": "A Barringster winked at me. I need to scrub. Not my face. My memory. Soap won't do that, but three bars will make me feel better.",
+      "options": [
+        {
+          "id": "urfox_soap_ok",
+          "text": "Three soap bars.",
+          "next": "q_soap_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_soap_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_soap_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_soap_back",
+          "text": "Not right now.",
+          "next": "work3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5290
+      }
+    },
+    "q_soap_yes": {
+      "text": "Thank you. Don't tell me which one winked. I don't want to know. It was Trandon.",
+      "options": [
+        {
+          "id": "urfox_soap_yb",
+          "text": "On it.",
+          "next": "work3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "q_water": {
+      "text": "I gave Lucida crystalline water for her birthday. Then her boat sank. This time I'll bottle the sea of Thalassa for the Grand Paladin. Nothing will sink. Bring five empty bottles.",
+      "options": [
+        {
+          "id": "urfox_water_ok",
+          "text": "Five bottles.",
+          "next": "q_water_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urfox_q_water_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urfox_q_water_taken"
+            }
+          ]
+        },
+        {
+          "id": "urfox_water_back",
+          "text": "Not right now.",
+          "next": "work3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5540
+      }
+    },
+    "q_water_yes": {
+      "text": "Glory to the Grand Paladin! This gift will go very well. Probably no explosions.",
+      "options": [
+        {
+          "id": "urfox_water_yb",
+          "text": "On it.",
+          "next": "work3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "skel_key": {
+      "text": "Is that a skeleton key? On YOU? ...Did Nisovin send you? Or worse, are you a Barringster? Show me your face. No wink. Good.",
+      "options": [
+        {
+          "id": "urfox_sx_no",
+          "text": "Nobody sent me.",
+          "next": "skel_key2"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urfox_skel_seen"
+        }
+      ],
+      "once": true,
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "skel_key2": {
+      "text": "Fine. I'll tell you something. Father said Nisovin could steal Merith's key and Leopold's, but never mine or Kolvar's. Kolvar's is hidden in a cake. Don't ask how I know.",
+      "options": [
+        {
+          "id": "urfox_sx2_cake",
+          "text": "A cake?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urfox_sx2_ok",
+          "text": "Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "proud": {
+      "text": "{name}. Come here. All six of my children have something of yours now. Brightness glows, Sandra's fort stands, Seychelle hears islands, Feels cried happy, Armistice won a vote, and Cloves smells of mint. You're practically their aunt. Or uncle. Take this.",
+      "options": [
+        {
+          "id": "urfox_pr_take",
+          "text": "Thank you, Fox.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3,
+              "once": true
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_proud"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "urfox_bright_tdone": {
+      "text": "She's already glowing. Slightly too much. That's the Sunsword way. Here, {name}.",
+      "options": [
+        {
+          "id": "urfox_q_bright_tdone_paid",
+          "text": "Shine on.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-lightPetal",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-lightPetal",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_bright_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "urfox_bright_tin": {
+      "text": "Light petals! Five of them! Brightness will glow so hard the seagulls salute.",
+      "options": [
+        {
+          "id": "urfox_q_bright_tin_give",
+          "text": "For Brightness.",
+          "next": "urfox_bright_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-lightPetal",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_bright_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urfox_sandra_tdone": {
+      "text": "The fort is up. Jenathorn's castles tremble. Glory to the Grand Paladin. Here, {name}.",
+      "options": [
+        {
+          "id": "urfox_q_sandra_tdone_paid",
+          "text": "Siege away.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sand",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-sand",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_sandra_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "urfox_sandra_tin": {
+      "text": "Is that sand? The good sand? Sandra's siege engines will be unstoppable.",
+      "options": [
+        {
+          "id": "urfox_q_sandra_tin_give",
+          "text": "Ten sand.",
+          "next": "urfox_sandra_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sand",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_sandra_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urfox_seych_tdone": {
+      "text": "She's holding them all to her ears at once. She looks ridiculous. I'm so proud. Here.",
+      "options": [
+        {
+          "id": "urfox_q_seych_tdone_paid",
+          "text": "Lovely.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 8
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 8
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_seych_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urfox_seych_tin": {
+      "text": "Shells! Eight of them! Seychelle can hear the islands now. Or Sachelle can.",
+      "options": [
+        {
+          "id": "urfox_q_seych_tin_give",
+          "text": "For Seychelle.",
+          "next": "urfox_seych_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_seych_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urfox_feels_tdone": {
+      "text": "He cried. Then he laughed. Then he cried about laughing. Progress. Here, {name}.",
+      "options": [
+        {
+          "id": "urfox_q_feels_tdone_paid",
+          "text": "Bless him.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tears-peasant",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-tears-peasant",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_feels_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urfox_feels_tin": {
+      "text": "Are those tears? Real tears? Feels will be so moved. He'll make more.",
+      "options": [
+        {
+          "id": "urfox_q_feels_tin_give",
+          "text": "For Feels.",
+          "next": "urfox_feels_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tears-peasant",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_feels_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urfox_armi_tdone": {
+      "text": "Unanimous! Six to nothing. Sandra gets the bucket. Peace in our time. Here, {name}.",
+      "options": [
+        {
+          "id": "urfox_q_armi_tdone_paid",
+          "text": "Peace!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-voteyay",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_armi_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urfox_armi_tin": {
+      "text": "Six yay votes! Armistice's summit can begin. The bucket question will be settled.",
+      "options": [
+        {
+          "id": "urfox_q_armi_tin_give",
+          "text": "Six votes.",
+          "next": "urfox_armi_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_armi_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urfox_cloves_tdone": {
+      "text": "He's wearing the uniform and chewing the mint. He says his name is Clothes today. Here.",
+      "options": [
+        {
+          "id": "urfox_q_cloves_tdone_paid",
+          "text": "Hi, Clothes.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "clothes-brickbuster",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "clothes-brickbuster",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_cloves_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urfox_cloves_tin": {
+      "text": "A uniform AND mint! Clothes and Cloves, both covered. Brilliant.",
+      "options": [
+        {
+          "id": "urfox_q_cloves_tin_give",
+          "text": "For whoever he is.",
+          "next": "urfox_cloves_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "clothes-brickbuster",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_cloves_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urfox_train_tdone": {
+      "text": "Drills at dawn! Feels already has a splinter and a reason to cry. Here, {name}.",
+      "options": [
+        {
+          "id": "urfox_q_train_tdone_paid",
+          "text": "Train hard.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_train_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urfox_train_tin": {
+      "text": "Driftwood! Splintery, salty, perfect practice swords. The children will suffer nicely.",
+      "options": [
+        {
+          "id": "urfox_q_train_tin_give",
+          "text": "Ten driftwood.",
+          "next": "urfox_train_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_train_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urfox_scrolls_tdone": {
+      "text": "When the war comes, the Sunswords will shine. Literally. Glory to the Grand Paladin! Here.",
+      "options": [
+        {
+          "id": "urfox_q_scrolls_tdone_paid",
+          "text": "For the Order.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_scrolls_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urfox_scrolls_tin": {
+      "text": "Light scrolls! For the war! The Grand Paladin's enemies are going to squint.",
+      "options": [
+        {
+          "id": "urfox_q_scrolls_tin_give",
+          "text": "Two scrolls.",
+          "next": "urfox_scrolls_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_scrolls_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urfox_decoy_tdone": {
+      "text": "Buried! He's already digging. He found one and said 'bottle cap' very sadly. Here.",
+      "options": [
+        {
+          "id": "urfox_q_decoy_tdone_paid",
+          "text": "Dig, Nisovin.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-tincan",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_decoy_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urfox_decoy_tin": {
+      "text": "Tin cans! Six shiny decoys! Nisovin's detector is going to sing all day.",
+      "options": [
+        {
+          "id": "urfox_q_decoy_tin_give",
+          "text": "Six tin cans.",
+          "next": "urfox_decoy_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tincan",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_decoy_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urfox_worms_tdone": {
+      "text": "He ate all five and went back to sleep. That's mole for thank you. Here, {name}.",
+      "options": [
+        {
+          "id": "urfox_q_worms_tdone_paid",
+          "text": "Sleep well, Moley.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-worms",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_worms_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urfox_worms_tin": {
+      "text": "Worms! Moley the Second just stuck his nose out of my sandal. He smells them.",
+      "options": [
+        {
+          "id": "urfox_q_worms_tin_give",
+          "text": "Five worms.",
+          "next": "urfox_worms_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_worms_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urfox_bones_tdone": {
+      "text": "Click. Click. Click. And one spare for the seagull. I feel whole again. Here, {name}.",
+      "options": [
+        {
+          "id": "urfox_q_bones_tdone_paid",
+          "text": "Hold together.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_bones_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urfox_bones_tin": {
+      "text": "Bones! Four of them! I'm missing two and a half right now, so perfect timing.",
+      "options": [
+        {
+          "id": "urfox_q_bones_tin_give",
+          "text": "Four bones.",
+          "next": "urfox_bones_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_bones_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urfox_soap_tdone": {
+      "text": "Scrubbed. Twice. My face is clean and my memory is only slightly haunted. Here, {name}.",
+      "options": [
+        {
+          "id": "urfox_q_soap_tdone_paid",
+          "text": "Squeaky clean.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_soap_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urfox_soap_tin": {
+      "text": "Soap! Three bars! I can feel the Barringster wink leaving my soul already.",
+      "options": [
+        {
+          "id": "urfox_q_soap_tin_give",
+          "text": "Three soaps.",
+          "next": "urfox_soap_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_soap_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "urfox_water_tdone": {
+      "text": "Crystalline sea water, five bottles. Nothing exploded. A Sunsword record. Here.",
+      "options": [
+        {
+          "id": "urfox_q_water_tdone_paid",
+          "text": "Glory to her.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-emptybottle",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urfox_q_water_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urfox_water_tin": {
+      "text": "Empty bottles! Five! Time to bottle the sea of Thalassa for the Grand Paladin.",
+      "options": [
+        {
+          "id": "urfox_q_water_tin_give",
+          "text": "Five bottles.",
+          "next": "urfox_water_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urfox_q_water_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    }
+  },
+  "quests": {
+    "urfox_q_bright": {
+      "title": "Brightness Glows",
+      "summary": "Brightness wants to shine like a true Sunsword. Fox wants 5 Light Petals for her."
+    },
+    "urfox_q_sandra": {
+      "title": "Sandra's Fort",
+      "summary": "Sandra is building a sand fortress to besiege Jenathorn's castles. She needs 10 Sand."
+    },
+    "urfox_q_seych": {
+      "title": "Seychelle's Shells",
+      "summary": "Seychelle was named after islands she's never seen. Bring 8 Sea Shells for her."
+    },
+    "urfox_q_feels": {
+      "title": "Feels' Tears",
+      "summary": "Feels cries at everything. Bring 3 Peasant Tears so he knows others cry too."
+    },
+    "urfox_q_armi": {
+      "title": "Armistice Summit",
+      "summary": "Armistice is calling a peace vote between his siblings. He needs 6 Vote: Yay! slips."
+    },
+    "urfox_q_cloves": {
+      "title": "Clothes Or Cloves",
+      "summary": "Is he Clothes or Cloves? Cover both: a BrickBuster Uniform and 3 Mint Leaves."
+    },
+    "urfox_q_train": {
+      "title": "Practice Swords",
+      "summary": "Six kids, six practice swords and spares. Fox wants 10 Driftwood to drill with."
+    },
+    "urfox_q_scrolls": {
+      "title": "Spells For The War",
+      "summary": "The great war is coming. Fox wants 2 Light Scrolls of Inspiration for the kids."
+    },
+    "urfox_q_decoy": {
+      "title": "Decoy Keys",
+      "summary": "Nisovin's metal detector keeps beeping by Fox's towel. Bury 6 Tin Cans as decoys."
+    },
+    "urfox_q_worms": {
+      "title": "Feed Moley II",
+      "summary": "Moley the Second, Fox's beach mole, is always hungry. Bring 5 Worms."
+    },
+    "urfox_q_bones": {
+      "title": "Spare Parts",
+      "summary": "Fox is Ageless and things fall off. Bring 4 Bones as spares before the seagulls do."
+    },
+    "urfox_q_soap": {
+      "title": "Barringster Scrub",
+      "summary": "A Barringster winked at Fox. She needs 3 Soap to scrub the memory off her face."
+    },
+    "urfox_q_water": {
+      "title": "Crystalline Water",
+      "summary": "Fox wants to bottle Thalassa's sea as a gift for the Grand Paladin. Bring 5 Empty Bottles."
+    }
+  }
+}

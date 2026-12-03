@@ -1,0 +1,3792 @@
+{
+  "npc": "UrFriarVeseran",
+  "label": "Talk",
+  "hint": "Get blessed and sprayed by the beach friar",
+  "voice": {
+    "sound": "minecraft:block.note_block.bell",
+    "pitch": 0.9,
+    "variance": 0.12,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urves_met"
+        }
+      ]
+    },
+    {
+      "node": "scope_reveal",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_eye_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_scope_seen"
+        }
+      ]
+    },
+    {
+      "node": "urves_sunscreen_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_sunscreen_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_sunscreen_done"
+        },
+        {
+          "type": "has",
+          "item": "item-coconut",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-mintleaf",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urves_spiders_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_spiders_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_spiders_done"
+        },
+        {
+          "type": "has",
+          "item": "item-worms",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urves_stash_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_stash_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_stash_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emptybottle",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-flask",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urves_eye_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_eye_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_eye_done"
+        },
+        {
+          "type": "has",
+          "item": "item-glassShards",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-pearl-raw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urves_hush_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_hush_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_hush_done"
+        },
+        {
+          "type": "has",
+          "item": "item-hushpuppies",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urves_law_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_law_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_law_done"
+        },
+        {
+          "type": "has",
+          "item": "item-voteyay",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urves_cartel_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_cartel_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_cartel_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pizza",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urves_quiset_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_quiset_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_quiset_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urves_carp_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_carp_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_carp_done"
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urves_pasta_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_pasta_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_pasta_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bread",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-butter",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urves_fortune_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_fortune_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_fortune_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-truffle",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urves_writ_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urves_q_writ_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urves_q_writ_done"
+        },
+        {
+          "type": "has",
+          "item": "item-guano",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-light",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "dose_secret",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 7
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_sun",
+        "op_dose",
+        "op_spider",
+        "op_stash",
+        "op_coober",
+        "op_law",
+        "op_cartel",
+        "op_quiset",
+        "op_harlin",
+        "op_pasta",
+        "op_fortune",
+        "op_eye",
+        "op_writ"
+      ]
+    }
+  ],
+  "quests": {
+    "urves_q_sunscreen": {
+      "title": "SPF Pew Forty",
+      "summary": "Veseran needs coconuts and mint to brew sunscreen for his potion launcher. Pew."
+    },
+    "urves_q_spiders": {
+      "title": "Beach Spiders",
+      "summary": "No spiders on Thalassa. Veseran will settle for worms, the leg-free beach spider."
+    },
+    "urves_q_stash": {
+      "title": "Secret Stash",
+      "summary": "Refill Veseran's very secret stash in the Realm of Holding with bottles and flasks."
+    },
+    "urves_q_eye": {
+      "title": "New Scopeye Lens",
+      "summary": "Glass shards and a raw pearl to grind a new lens for Veseran's broken Gnomish Scopeye."
+    },
+    "urves_q_hush": {
+      "title": "Hush Coober",
+      "summary": "Veseran wants hush puppies to quiet Coober's endless trivia. For holy peace."
+    },
+    "urves_q_law": {
+      "title": "Law of the Land",
+      "summary": "Veseran's beach law needs three Yay votes: nobody says pew louder than him."
+    },
+    "urves_q_cartel": {
+      "title": "Cartel Catering",
+      "summary": "Veseran's cartel minions are on holiday in swim trunks and want pizza."
+    },
+    "urves_q_quiset": {
+      "title": "Quiset's Crabs",
+      "summary": "Sea shells for Quiset's very scientific book about how beach crabs court."
+    },
+    "urves_q_carp": {
+      "title": "Harlin's Carp",
+      "summary": "Sea weed for a holy carp bed, so Harlin can say goodbye to his royal carp."
+    },
+    "urves_q_pasta": {
+      "title": "Elven Pasta Bread",
+      "summary": "Bread and butter so Veseran can recreate the meal he found on Tower floor 36."
+    },
+    "urves_q_fortune": {
+      "title": "Fortune Potion",
+      "summary": "Honey and a truffle to brew a yellow Fortune Potion for a worthy student. Himself."
+    },
+    "urves_q_writ": {
+      "title": "Ink For Writs",
+      "summary": "Guano for ink and light scrolls for paper, for Veseran's many Holy Writs."
+    }
+  },
+  "nodes": {
+    "first_meeting": {
+      "text": "Hm? Oh! I was not asleep. Elves dose, like cats. One eye open. The eye that works. Friar Veseran: alchemist, teacher, finest adventurer of all time. Hold your applause.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urves_met"
+        }
+      ],
+      "options": [
+        {
+          "id": "urves_fm_name",
+          "text": "I'm {name}.",
+          "next": "fm_name"
+        },
+        {
+          "id": "urves_fm_finest",
+          "text": "Finest of all time?",
+          "next": "fm_finest"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_name": {
+      "text": "{name}. I shall write it down. Every deed on this beach goes in a Holy Writ for the Grand Paladin. Glory to the Grand Paladin. Sorry, my eye twitches when I say it.",
+      "options": [
+        {
+          "id": "urves_fmn_writ",
+          "text": "Why the writs?",
+          "next": "fm_writ"
+        },
+        {
+          "id": "urves_fmn_eye",
+          "text": "Your eye?",
+          "next": "eye_story"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_finest": {
+      "text": "Obviously. I climbed the Tower of Ultimate Wizardry. Floors thirty-two to forty. Then my own bag ate me. Long story. Monica pulled me out. Longer story.",
+      "options": [
+        {
+          "id": "urves_fmf_bag",
+          "text": "Your bag ate you?",
+          "next": "bag_story"
+        },
+        {
+          "id": "urves_fmf_writ",
+          "text": "What do you do here?",
+          "next": "fm_writ"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_writ": {
+      "text": "I am the beach friar. I bless sunbathers, launch sunscreen at the pink ones, and record every deed for the Order. Pew. You did not hear that.",
+      "options": [
+        {
+          "id": "urves_fmw_pew",
+          "text": "Did you say pew?",
+          "next": "pew"
+        },
+        {
+          "id": "urves_fmw_hi",
+          "text": "Nice to meet you.",
+          "next": "fm_gift"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "fm_gift": {
+      "text": "Of course it is. Here, your very first Holy Writ. It says: Met Friar Veseran. Best day of my life. I wrote it in advance. Saves time.",
+      "options": [
+        {
+          "id": "urves_fmg_take",
+          "text": "Thanks, Friar.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urves_fmg_no",
+          "text": "Very humble.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "greet": {
+      "text": "Ah, {name}. Back to bask in my presence? Understandable. What do you need?",
+      "options": [
+        {
+          "id": "urves_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urves_gr_work",
+          "text": "Got work for me?",
+          "next": "work1"
+        },
+        {
+          "id": "urves_gr_writ",
+          "text": "Write me a Writ.",
+          "next": "writ_ask"
+        }
+      ],
+      "alt": [
+        "{name}! I was dosing. One eye open. I saw you coming from the dunes. What can the friar do for you?",
+        "Blessings of the sea, {name}, and of the Grand Paladin. Mostly the Grand Paladin. What brings you?",
+        "Mind the sunscreen, {name}, the launcher is loaded. What can I do for you?",
+        "{name}. I have written eleven Holy Writs today. Nine were about me. What do you need?",
+        "Ah, the second best adventurer on Thalassa. After me. Hello, {name}.",
+        "Peace, olives and sunscreen, {name}. Sit. Lean on a column. Everyone else does."
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "op_sun": {
+      "text": "Sunscreen check! Hold still, {name}. Pew. ...Did that hit you? No? My aim is perfect, so the wind must be lying.",
+      "options": [
+        {
+          "id": "urves_ops_what",
+          "text": "What was that?",
+          "next": "q_sunscreen"
+        },
+        {
+          "id": "urves_ops_miss",
+          "text": "You missed me.",
+          "next": "op_sun_miss"
+        },
+        {
+          "id": "urves_ops_hi",
+          "text": "Hello to you too.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "op_sun_miss": {
+      "text": "I never miss. My Scopeye once doubled my range. Now it is broken, so I aim with confidence instead. Same result.",
+      "options": [
+        {
+          "id": "urves_opsm_eye",
+          "text": "Broken how?",
+          "next": "eye_story"
+        },
+        {
+          "id": "urves_opsm_ok",
+          "text": "Sure it is.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_dose": {
+      "text": "Mm? I am awake. Elves dose. Half asleep, half watching. Like a cat in a robe. A very holy cat.",
+      "options": [
+        {
+          "id": "urves_opd_cat",
+          "text": "A holy cat?",
+          "next": "dose"
+        },
+        {
+          "id": "urves_opd_work",
+          "text": "Got any work?",
+          "next": "work1"
+        },
+        {
+          "id": "urves_opd_sleep",
+          "text": "Back to sleep.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_spider": {
+      "text": "Have you seen a single spider on this beach? Not one! Thalassa is paradise for everyone except a man who eats spiders.",
+      "options": [
+        {
+          "id": "urves_opsp_eat",
+          "text": "You eat spiders?",
+          "next": "q_spiders"
+        },
+        {
+          "id": "urves_opsp_no",
+          "text": "Glad, honestly.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_stash": {
+      "text": "My secret stash is in the Realm of Holding. Very secret. I have just told you about it. Please forget.",
+      "options": [
+        {
+          "id": "urves_opst_cant",
+          "text": "Can't unhear it.",
+          "next": "q_stash"
+        },
+        {
+          "id": "urves_opst_ok",
+          "text": "Forgotten.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_coober": {
+      "text": "Coober asked me forty trivia questions today. I got all forty right. He says I got three. Gnomes cannot count.",
+      "options": [
+        {
+          "id": "urves_opc_hush",
+          "text": "Want him quiet?",
+          "next": "q_hush"
+        },
+        {
+          "id": "urves_opc_who",
+          "text": "Who's Coober?",
+          "next": "g_coober"
+        },
+        {
+          "id": "urves_opc_wow",
+          "text": "Forty, wow.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_law": {
+      "text": "New law of the land, {name}: nobody may say pew louder than me. Breaking it costs fifteen damage. Paladin rules.",
+      "options": [
+        {
+          "id": "urves_opl_law",
+          "text": "Says who?",
+          "next": "q_law"
+        },
+        {
+          "id": "urves_opl_pew",
+          "text": "PEW!",
+          "next": "law_pew"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "law_pew": {
+      "text": "...That was louder than me. I would shoot you, but you are on my list of nice people. Barely. Do not do it again.",
+      "options": [
+        {
+          "id": "urves_lp_sorry",
+          "text": "Sorry, Friar.",
+          "next": "greet"
+        },
+        {
+          "id": "urves_lp_law",
+          "text": "Is it a real law?",
+          "next": "q_law"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_cartel": {
+      "text": "I whistled for my cartel this morning. They came out of portals in swim trunks. Even minions need a holiday.",
+      "options": [
+        {
+          "id": "urves_opca_what",
+          "text": "Your cartel?",
+          "next": "q_cartel"
+        },
+        {
+          "id": "urves_opca_ok",
+          "text": "Cute.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_quiset": {
+      "text": "My sister Quiset is writing a book about beach crabs. She says it is science. I read chapter one. It is not science.",
+      "options": [
+        {
+          "id": "urves_opq_need",
+          "text": "What does she need?",
+          "next": "q_quiset"
+        },
+        {
+          "id": "urves_opq_sis",
+          "text": "Your sister?",
+          "next": "family"
+        },
+        {
+          "id": "urves_opq_ok",
+          "text": "Oh dear.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_harlin": {
+      "text": "Harlin Hardbody keeps shouting at the sea for his carp. The carp are gone, Harlin. Still, a holy man listens.",
+      "options": [
+        {
+          "id": "urves_oph_carp",
+          "text": "What carp?",
+          "next": "q_carp"
+        },
+        {
+          "id": "urves_oph_ok",
+          "text": "Poor Harlin.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_pasta": {
+      "text": "I dreamt of Elven Pasta Bread again. On floor thirty-six we found one on a pressure plate under a pile of junk. Best meal of my life.",
+      "options": [
+        {
+          "id": "urves_opp_more",
+          "text": "Under junk?",
+          "next": "q_pasta"
+        },
+        {
+          "id": "urves_opp_ok",
+          "text": "Sounds awful.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_fortune": {
+      "text": "Lyn gave each of us a Fortune Potion before the Tower. I drank mine for luck. At cards. Against Phineas. His cards don't exist. I lost anyway.",
+      "options": [
+        {
+          "id": "urves_opf_more",
+          "text": "Make another?",
+          "next": "q_fortune"
+        },
+        {
+          "id": "urves_opf_ok",
+          "text": "Tough luck.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "op_eye": {
+      "text": "Squint with me, {name}. Out there. A gull or a dragon? My eye says dragon. My eye is broken, though.",
+      "options": [
+        {
+          "id": "urves_ope_fix",
+          "text": "Can it be fixed?",
+          "next": "q_eye"
+        },
+        {
+          "id": "urves_ope_how",
+          "text": "How'd it break?",
+          "next": "eye_story"
+        },
+        {
+          "id": "urves_ope_gull",
+          "text": "It's a gull.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "op_writ": {
+      "text": "Writ number two hundred: Veseran blessed the tide, and the tide obeyed. Beautiful. I could weep. I am weeping.",
+      "options": [
+        {
+          "id": "urves_opw_ink",
+          "text": "Running out of ink?",
+          "next": "q_writ"
+        },
+        {
+          "id": "urves_opw_what",
+          "text": "What's a Writ?",
+          "next": "writ_ask"
+        },
+        {
+          "id": "urves_opw_ok",
+          "text": "There, there.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "topics": {
+      "text": "Ask, child. I know everything. Except where gnomes come from. Nobody knows that.",
+      "options": [
+        {
+          "id": "urves_tp_me",
+          "text": "About you.",
+          "next": "about"
+        },
+        {
+          "id": "urves_tp_beach",
+          "text": "The beach crowd.",
+          "next": "gossip1"
+        },
+        {
+          "id": "urves_tp_more",
+          "text": "Other things.",
+          "next": "topics2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "topics2": {
+      "text": "Go on, then. A friar is a well of answers. A slightly sunburnt well.",
+      "options": [
+        {
+          "id": "urves_tp2_gpo",
+          "text": "The Grand Paladin.",
+          "next": "gpo"
+        },
+        {
+          "id": "urves_tp2_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urves_tp2_more",
+          "text": "Something else.",
+          "next": "topics3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "topics3": {
+      "text": "Still curious? Good. Curiosity is a virtue. Second only to listening to me.",
+      "options": [
+        {
+          "id": "urves_tp3_th",
+          "text": "Thalassa.",
+          "next": "thalassa"
+        },
+        {
+          "id": "urves_tp3_tw",
+          "text": "The Tower.",
+          "next": "tower"
+        },
+        {
+          "id": "urves_tp3_fam",
+          "text": "Your family.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "about": {
+      "text": "Elf. Alchemist. Friar. Teacher of the Dragon Aspects for the Azveltara family. Born before the Birth of Magic. Handsome before, during and after.",
+      "options": [
+        {
+          "id": "urves_ab_eye",
+          "text": "Before Magic?",
+          "next": "eye_story"
+        },
+        {
+          "id": "urves_ab_teach",
+          "text": "Teacher of what?",
+          "next": "teacher"
+        },
+        {
+          "id": "urves_ab_more",
+          "text": "Tell me more.",
+          "next": "about2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "about2": {
+      "text": "More? Gladly. I eat spiders, I dose instead of sleeping, and I wear Kingfisher Cloth. Spellcloth. It gets stronger the more spells I know. So, very strong.",
+      "options": [
+        {
+          "id": "urves_ab2_friar",
+          "text": "Why a friar?",
+          "next": "friar"
+        },
+        {
+          "id": "urves_ab2_bag",
+          "text": "Your bag ate you?",
+          "next": "bag_story"
+        },
+        {
+          "id": "urves_ab2_sec",
+          "text": "Any secrets?",
+          "next": "secrets"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "eye_story": {
+      "text": "When magic was born, everything went bang. I lost an eye. Others would heal it. I upgraded it. A Gnomish Scopeye. Doubled the range of everything I do.",
+      "options": [
+        {
+          "id": "urves_es_what",
+          "text": "What happened?",
+          "next": "eye_broke"
+        },
+        {
+          "id": "urves_es_ok",
+          "text": "Neat.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "eye_broke": {
+      "text": "I extended it too far. Wanted to see the top of the Tower. It went pop. I bolted the bits onto my potion launcher. The Modded PL Mark-3. Pew.",
+      "options": [
+        {
+          "id": "urves_eb_pew",
+          "text": "Pew?",
+          "next": "pew"
+        },
+        {
+          "id": "urves_eb_fix",
+          "text": "Can it be fixed?",
+          "next": "q_eye"
+        },
+        {
+          "id": "urves_eb_ok",
+          "text": "Clever.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "pew": {
+      "text": "I say pew when I fire. Nobody ever hears it. You heard it. So you are either very perceptive, or I am getting louder.",
+      "options": [
+        {
+          "id": "urves_pew_per",
+          "text": "Perceptive.",
+          "next": "pew_rep",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urves_pew_loud",
+          "text": "Louder.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "pew_rep": {
+      "text": "Ha! I like you. Perceptive people are rare. I will mention you in a Writ. Page nine. Small print, but it counts.",
+      "options": [
+        {
+          "id": "urves_pewr_ok",
+          "text": "Page nine!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "teacher": {
+      "text": "I taught young Azveltaras the Dragon Aspects. Quintara Lotus of the Arcane. Phanto, the Sun. Now I teach that the Grand Paladin outshines them all. Twitch.",
+      "options": [
+        {
+          "id": "urves_te_tw",
+          "text": "Twitch?",
+          "next": "gpo_twitch"
+        },
+        {
+          "id": "urves_te_ok",
+          "text": "Fascinating.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "friar": {
+      "text": "Raised in a temple, schooled in every divine of the realm. Turns out only one mattered: Monica. Glory to the Grand Paladin. Gloryto. Grand.",
+      "options": [
+        {
+          "id": "urves_fr_fast",
+          "text": "Bit fast there.",
+          "next": "gpo_twitch"
+        },
+        {
+          "id": "urves_fr_amen",
+          "text": "Amen.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "dose": {
+      "text": "Elves do not sleep, nor stay awake. We dose. I hear everything. Like Davey Dave plotting another courtship for Gwyneth.",
+      "options": [
+        {
+          "id": "urves_do_dave",
+          "text": "Tell me more.",
+          "next": "g_dave"
+        },
+        {
+          "id": "urves_do_creepy",
+          "text": "Creepy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "bag_story": {
+      "text": "Floor forty. Lava. I reached into my Bag of Holding to whistle up the cartel. But the Tower sits in the Realm of Holding. The bag folded in on itself. With me inside.",
+      "options": [
+        {
+          "id": "urves_bs_then",
+          "text": "Then what?",
+          "next": "bag2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "bag2": {
+      "text": "Dark. Very dark. Many lost socks. Then a hand reached in. Monica. She pulled me out by the beard and said one word: vacation. I have been here since.",
+      "options": [
+        {
+          "id": "urves_b2_mon",
+          "text": "Monica saved you?",
+          "next": "monica"
+        },
+        {
+          "id": "urves_b2_socks",
+          "text": "Socks?",
+          "next": "socks"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "socks": {
+      "text": "Every sock ever lost in a Bag of Holding ends up there. I counted nine thousand. I kept five. More than five is a waste.",
+      "options": [
+        {
+          "id": "urves_sk_ok",
+          "text": "Fair.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "monica": {
+      "text": "Monica Rupert saved every one of us when the universe collapsed. Now she leads the Grand Paladin Order and I love it very much. Very, very much. Do I not?",
+      "options": [
+        {
+          "id": "urves_mo_do",
+          "text": "Do you?",
+          "next": "gpo_twitch"
+        },
+        {
+          "id": "urves_mo_yes",
+          "text": "Seems so.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "gpo": {
+      "text": "The Grand Paladin Order is the light of all realms. I file Holy Writs for it. Every good deed on this beach, written in my lovely hand.",
+      "options": [
+        {
+          "id": "urves_gp_deed",
+          "text": "Every deed?",
+          "next": "writ_ask"
+        },
+        {
+          "id": "urves_gp_light",
+          "text": "The light, huh?",
+          "next": "gpo_twitch"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "gpo_twitch": {
+      "text": "Before? I was a friar of many divines. Now? Glory to the Grand Paladin. Glorytothegrandpaladin. Sorry. The eye whirs. All is well.",
+      "options": [
+        {
+          "id": "urves_gt_ok",
+          "text": "Are you okay?",
+          "next": "gpo_ok"
+        },
+        {
+          "id": "urves_gt_well",
+          "text": "All is well.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "gpo_ok": {
+      "text": "I am wonderful. Monica says so, and Monica is never wrong. That is Writ number one. I wrote it myself, after she suggested it. Strongly. Into my head.",
+      "options": [
+        {
+          "id": "urves_go_huh",
+          "text": "Huh.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "war": {
+      "text": "The great war is coming, {name}. When it does, I stand beside the Grand Paladin. Well. Behind. Far behind. Back line. Very important back line.",
+      "options": [
+        {
+          "id": "urves_wa_why",
+          "text": "Why the back?",
+          "next": "war2"
+        },
+        {
+          "id": "urves_wa_me",
+          "text": "I'll be there too.",
+          "next": "war_me"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "war2": {
+      "text": "Range! My launcher hits from the dunes. Pew. Healing potions for friends, Hush Puppies for loud enemies. I take credit for every kill, of course.",
+      "options": [
+        {
+          "id": "urves_w2_ok",
+          "text": "Of course.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "war_me": {
+      "text": "Excellent. I will write you a glowing Writ. Second most glowing; mine comes first. Here, a little blessing for the front line.",
+      "options": [
+        {
+          "id": "urves_wm_take",
+          "text": "Thanks, Friar.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urves_wm_no",
+          "text": "Keep it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "thalassa": {
+      "text": "Pink sky, warm sea, columns for leaning on. The locals drink ouzo. I distilled some into a potion. It is now a potion of extreme confidence.",
+      "options": [
+        {
+          "id": "urves_th_ouzo",
+          "text": "Sounds dangerous.",
+          "next": "ouzo"
+        },
+        {
+          "id": "urves_th_ok",
+          "text": "Lovely.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "ouzo": {
+      "text": "Not for me; I was already confident. But Xavius drank one and tried to lifeguard a whale.",
+      "options": [
+        {
+          "id": "urves_ou_save",
+          "text": "Did he save it?",
+          "next": "ouzo2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "ouzo2": {
+      "text": "The whale saved him. Lovely creature. I wrote it a Writ. Poseidon himself would have wept. I wept for him, to save him the trouble.",
+      "options": [
+        {
+          "id": "urves_ou2_ok",
+          "text": "Ha.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "tower": {
+      "text": "The Tower of Ultimate Wizardry. Floors thirty-two to forty with Lyn, Quiset and a very hairy man named Harlin. Ice, dolls, flesh, junk, glass, fish, rocks, lava.",
+      "options": [
+        {
+          "id": "urves_tw_doll",
+          "text": "Dolls?",
+          "next": "tower_dolls"
+        },
+        {
+          "id": "urves_tw_fish",
+          "text": "Fish?",
+          "next": "tower_monkey"
+        },
+        {
+          "id": "urves_tw_rock",
+          "text": "Rocks?",
+          "next": "tower_ytt"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "tower_dolls": {
+      "text": "A giant baby named James played with us. The trick was to sit still and act like a doll. I was born for it. I dosed through the whole floor.",
+      "options": [
+        {
+          "id": "urves_td_more",
+          "text": "Other floors?",
+          "next": "tower"
+        },
+        {
+          "id": "urves_td_ok",
+          "text": "Ha!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "tower_monkey": {
+      "text": "Floor thirty-eight. An endless river full of Monkey Fish, and no teleporting allowed. I swam. Gracefully. Harlin bit one.",
+      "options": [
+        {
+          "id": "urves_tm_more",
+          "text": "Other floors?",
+          "next": "tower"
+        },
+        {
+          "id": "urves_tm_ok",
+          "text": "Poor fish.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "tower_ytt": {
+      "text": "Ytts. Rock creatures that copy you. Four merged into an Omega Meta Ytt and copied me. Most handsome monster I ever fought.",
+      "options": [
+        {
+          "id": "urves_ty_more",
+          "text": "Other floors?",
+          "next": "tower"
+        },
+        {
+          "id": "urves_ty_ok",
+          "text": "Of course.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "family": {
+      "text": "The Azveltara family. Lyn adopted us all, orphan elves with no family. I was the teacher. Quiset writes books. Lyn does... lots of things. Lots.",
+      "options": [
+        {
+          "id": "urves_fa_lyn",
+          "text": "Where's Lyn?",
+          "next": "fam_lyn"
+        },
+        {
+          "id": "urves_fa_qui",
+          "text": "Quiset writes?",
+          "next": "fam_quiset"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "fam_lyn": {
+      "text": "Not on this beach. Probably assassinating someone, tastefully. If you see her, tell her the friar is fine. And very tanned.",
+      "options": [
+        {
+          "id": "urves_fl_ok",
+          "text": "Will do.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "fam_quiset": {
+      "text": "Books about creatures and their... habits. Very detailed. Very popular. I bless every copy before I hide it from children.",
+      "options": [
+        {
+          "id": "urves_fq_need",
+          "text": "Need anything?",
+          "next": "q_quiset"
+        },
+        {
+          "id": "urves_fq_ok",
+          "text": "Oh my.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "gossip1": {
+      "text": "Who shall I gossip about? Not gossip. Pastoral concern.",
+      "options": [
+        {
+          "id": "urves_go_sun",
+          "text": "The Sunswords.",
+          "next": "g_sun"
+        },
+        {
+          "id": "urves_go_barr",
+          "text": "The Barringsters.",
+          "next": "g_barr"
+        },
+        {
+          "id": "urves_go_more",
+          "text": "Others.",
+          "next": "gossip2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "g_sun": {
+      "text": "Gwyneth still gets called in to work. On vacation! Galen hunts Nisovins. Virgo has a headache, Fox counts six kids. I bless them as a set. Discount.",
+      "options": [
+        {
+          "id": "urves_gs_more",
+          "text": "Who else?",
+          "next": "gossip1"
+        },
+        {
+          "id": "urves_gs_ok",
+          "text": "Busy family.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "g_barr": {
+      "text": "So many Barringsters. Xavius lifeguards. Trandon sells Pot Puppies. Templeton chases Phineas with medicine. Jenathorn lets me bless his sandcastles.",
+      "options": [
+        {
+          "id": "urves_gb_pot",
+          "text": "Pot Puppies?",
+          "next": "g_pot"
+        },
+        {
+          "id": "urves_gb_more",
+          "text": "Who else?",
+          "next": "gossip1"
+        },
+        {
+          "id": "urves_gb_ok",
+          "text": "Big family.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "g_pot": {
+      "text": "That Tower was full of Pot Puppies. A Great Pot Puppy Master built whole floors about them. Trandon sells them now. I bought one. It stares at me. I stare back.",
+      "options": [
+        {
+          "id": "urves_gpt_ok",
+          "text": "Who blinks first?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "gossip2": {
+      "text": "Ah, the rest of the flock.",
+      "options": [
+        {
+          "id": "urves_go2_nis",
+          "text": "Nisovin.",
+          "next": "g_nis"
+        },
+        {
+          "id": "urves_go2_coo",
+          "text": "Coober.",
+          "next": "g_coober"
+        },
+        {
+          "id": "urves_go2_joh",
+          "text": "Johnny Feo.",
+          "next": "g_johnny"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "g_nis": {
+      "text": "The wizard with the metal detector? Odd fellow. Have you noticed he and I are never in the same place at once? Coincidence. Surely.",
+      "options": [
+        {
+          "id": "urves_gn_sus",
+          "text": "Suspicious.",
+          "next": "g_nis2"
+        },
+        {
+          "id": "urves_gn_co",
+          "text": "Coincidence.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "g_nis2": {
+      "text": "When he wanders off, I feel... quieter. As if someone stopped playing me. Nonsense, of course. Pew.",
+      "options": [
+        {
+          "id": "urves_gn2_ok",
+          "text": "Of course.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "g_coober": {
+      "text": "The trivia gnome. Nobody knows where gnomes come from, so I asked Coober. He asked me a trivia question back. Infuriating little man.",
+      "options": [
+        {
+          "id": "urves_gc_hush",
+          "text": "Quiet him down?",
+          "next": "q_hush"
+        },
+        {
+          "id": "urves_gc_ok",
+          "text": "Ha.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "g_johnny": {
+      "text": "Johnny Feo got arrested smuggling guns to Moonwell Pass. I wrote him a Writ anyway: Johnny tried his best. At smuggling, mostly.",
+      "options": [
+        {
+          "id": "urves_gj_ok",
+          "text": "Kind of you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "g_dave": {
+      "text": "Davey Dave asks who should court Gwyneth next. I suggested me. He said friars can't. I said watch me. Then I dosed off mid-sentence.",
+      "options": [
+        {
+          "id": "urves_gd_ok",
+          "text": "Smooth.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "writ_ask": {
+      "text": "A Holy Writ records your deeds for the Grand Paladin. Do great things on this beach and I will write you up. In smaller letters than mine.",
+      "options": [
+        {
+          "id": "urves_wr_great",
+          "text": "What counts as great?",
+          "next": "writ_great"
+        },
+        {
+          "id": "urves_wr_read",
+          "text": "Read mine aloud!",
+          "next": "writ_read",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-holyWrit",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urves_wr_ok",
+          "text": "Okay.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "writ_great": {
+      "text": "Bring me what I need. Help my friends. Do not steal my glory. That last one is the hard part.",
+      "options": [
+        {
+          "id": "urves_wg_work",
+          "text": "Got work?",
+          "next": "work1"
+        },
+        {
+          "id": "urves_wg_ok",
+          "text": "Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "writ_read": {
+      "text": "Ooh, a stack! On this day, {name} did... a deed. Riveting. And was very brave. I would have been braver. Still. Well done. Have a blessing.",
+      "options": [
+        {
+          "id": "urves_wrr_take",
+          "text": "Thanks!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urves_wrr_no",
+          "text": "Just the reading.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2540
+      }
+    },
+    "secrets": {
+      "text": "Secrets? A friar keeps many. Most are other people's. A few are mine. Which kind do you deserve?",
+      "options": [
+        {
+          "id": "urves_se_mirror",
+          "text": "Your secret floor.",
+          "next": "sec_mirror",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
+        },
+        {
+          "id": "urves_se_growth",
+          "text": "You seem different.",
+          "next": "sec_growth",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_hush_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_quiset_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_carp_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_se_none",
+          "text": "None, then.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "sec_mirror": {
+      "text": "Each master who reaches the Tower top builds a floor. I never reached it. I designed mine anyway: a hall of mirrors, all me. The exit opens if you compliment me sincerely.",
+      "options": [
+        {
+          "id": "urves_sm_nice",
+          "text": "You're wonderful.",
+          "next": "sec_mirror2",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urves_sm_no",
+          "text": "I'd be stuck forever.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "sec_mirror2": {
+      "text": "Sincere! The door opens! Take this pearl. I polished it until I could see myself in it. Which was the point.",
+      "options": [
+        {
+          "id": "urves_sm2_ok",
+          "text": "Lovely.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "sec_growth": {
+      "text": "I noticed something. I quieted Coober, helped Quiset, mourned carp with Harlin. And I took no credit. I feel odd. Warm. Is this... growth? Disgusting.",
+      "options": [
+        {
+          "id": "urves_sg_yes",
+          "text": "It's growth.",
+          "next": "sec_growth2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "sec_growth2": {
+      "text": "Then I will grow all the way. This Writ is about YOU, {name}. Not me. Not even a footnote of me. ...One footnote. Take it before I change my mind.",
+      "options": [
+        {
+          "id": "urves_sg2_take",
+          "text": "Thank you, Friar.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urves_sg2_no",
+          "text": "Keep it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "dose_secret": {
+      "text": "Zzz... pew... zzz... no, Quintara, I am the ultimate wizard... zzz... the socks... so many socks...",
+      "options": [
+        {
+          "id": "urves_ds_poke",
+          "text": "Poke him.",
+          "next": "dose_wake"
+        },
+        {
+          "id": "urves_ds_let",
+          "text": "Let him dose."
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "dose_wake": {
+      "text": "I was awake! Totally awake. I was testing you. You passed. Here, a token of my silence. And yours. Do not tell Quiset I talk in my dose.",
+      "options": [
+        {
+          "id": "urves_dw_take",
+          "text": "My lips are sealed.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urves_dw_ok",
+          "text": "No promises.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "scope_reveal": {
+      "text": "{name}! The new lens works! I can see the horizon... there. Far out to sea, a fleet. Black sails. The war is closer than a week away. Or exactly a week. Tell the Grand Paladin!",
+      "options": [
+        {
+          "id": "urves_sr_tell",
+          "text": "I'll tell her.",
+          "next": "scope2",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_scope_seen"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urves_sr_gull",
+          "text": "Those are gulls.",
+          "next": "scope_gull",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_scope_seen"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "scope2": {
+      "text": "Good. Here, Writs for the messenger. I would go myself, but the back line needs me. The back line is here. On my towel.",
+      "options": [
+        {
+          "id": "urves_s2_ok",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "scope_gull": {
+      "text": "...Gulls. With black sails. Very organised gulls. I am writing this down regardless. Better safe than unglorious.",
+      "options": [
+        {
+          "id": "urves_sgl_ok",
+          "text": "Sure.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "q_sunscreen": {
+      "text": "Sunscreen! I brew it and launch it at the pink tourists. I need coconuts for the oil and mint leaves for the cool. Three of each. Pew.",
+      "options": [
+        {
+          "id": "urves_sunscreen_take",
+          "text": "I'll get them.",
+          "next": "a_sunscreen",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_sunscreen_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_sunscreen_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_sunscreen_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_sunscreen_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_sunscreen_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_sunscreen_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "a_sunscreen": {
+      "text": "Bless you. The sunburnt will thank you. Loudly. With their skin intact.",
+      "options": [
+        {
+          "id": "urves_asunscreen_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "q_spiders": {
+      "text": "Spider Eater, that is me. Immune to poison, thanks to a lifelong crunchy diet. No spiders here, though. Worms will do. Five. They are beach spiders without the legs.",
+      "options": [
+        {
+          "id": "urves_spiders_take",
+          "text": "Five worms, fine.",
+          "next": "a_spiders",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_spiders_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_spiders_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_spiders_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_spiders_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_spiders_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_spiders_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "a_spiders": {
+      "text": "Splendid. I shall close my eyes and pretend they have legs.",
+      "options": [
+        {
+          "id": "urves_aspiders_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "q_stash": {
+      "text": "My secret stash is running dry. Empty bottles and flasks, so I can fill them with potions and push them through to the Realm of Holding. Five bottles, two flasks.",
+      "options": [
+        {
+          "id": "urves_stash_take",
+          "text": "I'll find them.",
+          "next": "a_stash",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_stash_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_stash_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_stash_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_stash_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_stash_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_stash_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "a_stash": {
+      "text": "Discreetly, {name}. Very discreetly. Pretend you are carrying normal bottles.",
+      "options": [
+        {
+          "id": "urves_astash_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "q_eye": {
+      "text": "The Scopeye lens is shattered. Bring me five glass shards and one raw pearl, and I will grind a new lens. Then I will see everything. Again.",
+      "options": [
+        {
+          "id": "urves_eye_take",
+          "text": "Shards and a pearl.",
+          "next": "a_eye",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_eye_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_eye_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_eye_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_eye_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_eye_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_eye_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "a_eye": {
+      "text": "Careful with the shards. Bad luck, they say. I make my own luck. And potions.",
+      "options": [
+        {
+          "id": "urves_aeye_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "q_hush": {
+      "text": "I once owned a Hush Puppy potion. One splash and the target stops talking. Long gone. The Whisper Bar sells hush puppies. Two baskets might do for Coober.",
+      "options": [
+        {
+          "id": "urves_hush_take",
+          "text": "Two baskets.",
+          "next": "a_hush",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_hush_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_hush_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_hush_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_hush_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_hush_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_hush_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "a_hush": {
+      "text": "Quiet at last. Holy, blessed quiet. Go with speed.",
+      "options": [
+        {
+          "id": "urves_ahush_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "q_law": {
+      "text": "As acting sheriff of the sand, I may pass a Law of the Land. But the Order likes votes. Bring three Yay votes and the pew law is official.",
+      "options": [
+        {
+          "id": "urves_law_take",
+          "text": "I'll get the votes.",
+          "next": "a_law",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_law_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_law_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_law_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_law_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_law_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_law_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "a_law": {
+      "text": "Democracy! The Grand Paladin will be thrilled. She loves it when we agree with her.",
+      "options": [
+        {
+          "id": "urves_alaw_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "q_cartel": {
+      "text": "My cartel minions are on holiday from the Realm of Holding, and they are hungry. Five slices of pizza and they will guard my towel forever.",
+      "options": [
+        {
+          "id": "urves_cartel_take",
+          "text": "Pizza for minions.",
+          "next": "a_cartel",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_cartel_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_cartel_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_cartel_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_cartel_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_cartel_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_cartel_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "a_cartel": {
+      "text": "They will whistle your name. Well, my name. But they will think of you.",
+      "options": [
+        {
+          "id": "urves_acartel_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "q_quiset": {
+      "text": "Quiset needs five sea shells to study how beach crabs court each other. For science. I am told it is science. Please do not ask her to read aloud.",
+      "options": [
+        {
+          "id": "urves_quiset_take",
+          "text": "Five shells.",
+          "next": "a_quiset",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_quiset_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_quiset_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_quiset_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_quiset_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_quiset_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_quiset_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "a_quiset": {
+      "text": "Bless you. Now never speak of this book. Not even to me.",
+      "options": [
+        {
+          "id": "urves_aquiset_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "q_carp": {
+      "text": "Harlin carried a royal school of carp up the Tower. They died. He still believes they are going home. Ten sea weed for a holy carp bed, so he can say goodbye.",
+      "options": [
+        {
+          "id": "urves_carp_take",
+          "text": "Ten sea weed.",
+          "next": "a_carp",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_carp_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_carp_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_carp_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_carp_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_carp_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_carp_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "a_carp": {
+      "text": "Kind of you. Harlin will shout OKAY very warmly.",
+      "options": [
+        {
+          "id": "urves_acarp_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "q_pasta": {
+      "text": "Elven Pasta Bread! We lifted one off a pressure plate on floor thirty-six and the exit opened. I ate it afterwards. Bring three bread and a butter and I will recreate it.",
+      "options": [
+        {
+          "id": "urves_pasta_take",
+          "text": "Bread and butter.",
+          "next": "a_pasta",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_pasta_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_pasta_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_pasta_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_pasta_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_pasta_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_pasta_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "a_pasta": {
+      "text": "Do not step on any pressure plates on the way back. Just in case.",
+      "options": [
+        {
+          "id": "urves_apasta_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "q_fortune": {
+      "text": "A Fortune Potion is yellow, rare, and passed from mentor to student. I am a mentor! Three honey and one truffle, and I will brew one for a worthy student. Me.",
+      "options": [
+        {
+          "id": "urves_fortune_take",
+          "text": "Honey and truffle.",
+          "next": "a_fortune",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_fortune_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_fortune_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_fortune_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_fortune_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_fortune_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_fortune_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "a_fortune": {
+      "text": "Splendid. Fortune favours the bold. And the handsome. I am both.",
+      "options": [
+        {
+          "id": "urves_afortune_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "q_writ": {
+      "text": "All these Holy Writs need ink and paper. Guano makes a lovely ink, do not ask. Three guano, two Scrolls of Inspiration: Light.",
+      "options": [
+        {
+          "id": "urves_writ_take",
+          "text": "Ink and paper.",
+          "next": "a_writ",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_writ_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urves_q_writ_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_writ_onit",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urves_q_writ_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urves_q_writ_done"
+            }
+          ]
+        },
+        {
+          "id": "urves_writ_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "a_writ": {
+      "text": "Wonderful. Writ two hundred and one shall be about how wonderful I am for writing two hundred.",
+      "options": [
+        {
+          "id": "urves_awrit_ok",
+          "text": "On my way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "work1": {
+      "text": "Work! The Order loves a doer. Here is what the friar needs:",
+      "options": [
+        {
+          "id": "urves_work1_sunscreen",
+          "text": "Sunscreen?",
+          "next": "q_sunscreen",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_sunscreen_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work1_spiders",
+          "text": "Spider snacks?",
+          "next": "q_spiders",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_spiders_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work1_more",
+          "text": "Anything else?",
+          "next": "work2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "work2": {
+      "text": "More? Look at you, collecting deeds like seashells.",
+      "options": [
+        {
+          "id": "urves_work2_stash",
+          "text": "Your stash?",
+          "next": "q_stash",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_stash_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work2_eye",
+          "text": "Your eye?",
+          "next": "q_eye",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_eye_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work2_more",
+          "text": "Anything else?",
+          "next": "work3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "work3": {
+      "text": "Still hungry for glory? Mine, technically. But we share.",
+      "options": [
+        {
+          "id": "urves_work3_hush",
+          "text": "Quiet Coober?",
+          "next": "q_hush",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_hush_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work3_law",
+          "text": "The pew law?",
+          "next": "q_law",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_law_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work3_more",
+          "text": "Anything else?",
+          "next": "work4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "work4": {
+      "text": "Ah, the social jobs.",
+      "options": [
+        {
+          "id": "urves_work4_cartel",
+          "text": "Feed the cartel?",
+          "next": "q_cartel",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_cartel_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work4_quiset",
+          "text": "Help Quiset?",
+          "next": "q_quiset",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_quiset_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work4_more",
+          "text": "Anything else?",
+          "next": "work5"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "work5": {
+      "text": "The tender jobs. A friar has a soft heart under the robes.",
+      "options": [
+        {
+          "id": "urves_work5_carp",
+          "text": "Harlin's carp?",
+          "next": "q_carp",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_carp_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work5_pasta",
+          "text": "Pasta bread?",
+          "next": "q_pasta",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_pasta_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work5_more",
+          "text": "Anything else?",
+          "next": "work6"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "work6": {
+      "text": "The last two. The holiest two.",
+      "options": [
+        {
+          "id": "urves_work6_fortune",
+          "text": "Fortune potion?",
+          "next": "q_fortune",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_fortune_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work6_writ",
+          "text": "Writ supplies?",
+          "next": "q_writ",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urves_q_writ_taken"
+            }
+          ]
+        },
+        {
+          "id": "urves_work6_end",
+          "text": "That's all?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "urves_sunscreen_tdone": {
+      "text": "Mixed, corked, loaded. Pew! Direct hit on a Barringster. Here, {name}, a Writ of your fine deed.",
+      "options": [
+        {
+          "id": "urves_q_sunscreen_tdone_paid",
+          "text": "Pew to you too.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-coconut",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_sunscreen_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urves_sunscreen_tin": {
+      "text": "Coconuts and mint! I smell sunscreen. Hand them over before a tourist turns lobster.",
+      "options": [
+        {
+          "id": "urves_q_sunscreen_tin_give",
+          "text": "Brew away.",
+          "next": "urves_sunscreen_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urves_q_sunscreen_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urves_spiders_tdone": {
+      "text": "Crunch. Hm. Chewier than spiders. Still poison-proof. Take these scrolls, {name}. I wrote them while chewing.",
+      "options": [
+        {
+          "id": "urves_q_spiders_tdone_paid",
+          "text": "Gross. Thanks.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-worms",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_spiders_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urves_spiders_tin": {
+      "text": "Are those worms? Five wriggly beach spiders! Quick, before I lose my nerve.",
+      "options": [
+        {
+          "id": "urves_q_spiders_tin_give",
+          "text": "Bon appetit.",
+          "next": "urves_spiders_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-worms",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urves_q_spiders_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urves_stash_tdone": {
+      "text": "Filled and pushed through to the Realm of Holding. Nobody saw. Here, one for you, from the stash.",
+      "options": [
+        {
+          "id": "urves_q_stash_tdone_paid",
+          "text": "Our secret.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-flask",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-emptybottle",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-flask",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_stash_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urves_stash_tin": {
+      "text": "Bottles and flasks! Shh. Act natural. Pass them under the towel.",
+      "options": [
+        {
+          "id": "urves_q_stash_tin_give",
+          "text": "Under the towel.",
+          "next": "urves_stash_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-flask",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urves_q_stash_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urves_eye_tdone": {
+      "text": "Click. Whirr. I can SEE! Every grain of sand! Every flaw on everyone but me! Take this moonstone, {name}.",
+      "options": [
+        {
+          "id": "urves_q_eye_tdone_paid",
+          "text": "Enjoy the view.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-pearl-raw",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-glassShards",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-pearl-raw",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-moonstone",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_eye_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urves_eye_tin": {
+      "text": "Shards and a pearl! Give them here, I will grind the lens right now. Squinting is beneath me.",
+      "options": [
+        {
+          "id": "urves_q_eye_tin_give",
+          "text": "Grind away.",
+          "next": "urves_eye_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-pearl-raw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urves_q_eye_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urves_hush_tdone": {
+      "text": "He is chewing. He is silent. Peace on Thalassa at last. A Writ for the bringer of quiet, {name}.",
+      "options": [
+        {
+          "id": "urves_q_hush_tdone_paid",
+          "text": "Shh.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hushpuppies",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-hushpuppies",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_hush_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urves_hush_tin": {
+      "text": "Hush puppies! Two baskets! Coober is mid-question. Hurry!",
+      "options": [
+        {
+          "id": "urves_q_hush_tin_give",
+          "text": "Feed the gnome.",
+          "next": "urves_hush_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hushpuppies",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urves_q_hush_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urves_law_tdone": {
+      "text": "By order of the friar and the Grand Paladin, nobody says pew louder than me. Here, {name}. Writs for the voter.",
+      "options": [
+        {
+          "id": "urves_q_law_tdone_paid",
+          "text": "Pew. Quietly.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-voteyay",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_law_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urves_law_tin": {
+      "text": "Three Yay votes! The people have spoken. Mostly you, but you count as people.",
+      "options": [
+        {
+          "id": "urves_q_law_tin_give",
+          "text": "Make it law.",
+          "next": "urves_law_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urves_q_law_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urves_cartel_tdone": {
+      "text": "They ate it in their swim trunks and swore to guard my towel. And yours. Here, they found these, {name}.",
+      "options": [
+        {
+          "id": "urves_q_cartel_tdone_paid",
+          "text": "Good minions.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pizza",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pizza",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_cartel_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urves_cartel_tin": {
+      "text": "Pizza! The cartel can smell it from the portal. Stand back, they whistle when excited.",
+      "options": [
+        {
+          "id": "urves_q_cartel_tin_give",
+          "text": "Feed the minions.",
+          "next": "urves_cartel_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pizza",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urves_q_cartel_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urves_quiset_tdone": {
+      "text": "Quiset says thank you, and that chapter two is dedicated to you. I am so sorry. Take these pearls, {name}.",
+      "options": [
+        {
+          "id": "urves_q_quiset_tdone_paid",
+          "text": "Oh no.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_quiset_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urves_quiset_tin": {
+      "text": "Shells for Quiset! Give them here and look away. She is taking notes on those crabs again.",
+      "options": [
+        {
+          "id": "urves_q_quiset_tin_give",
+          "text": "For science.",
+          "next": "urves_quiset_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urves_q_quiset_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urves_carp_tdone": {
+      "text": "We laid the bed. Harlin shouted OKAY and wept. I blessed every strand. Take these, {name}. Skip one for the carp.",
+      "options": [
+        {
+          "id": "urves_q_carp_tdone_paid",
+          "text": "Rest well, carp.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_carp_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urves_carp_tin": {
+      "text": "Sea weed for Harlin's carp bed. Bless you. He has been shouting at the waves all morning.",
+      "options": [
+        {
+          "id": "urves_q_carp_tin_give",
+          "text": "For the carp.",
+          "next": "urves_carp_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urves_q_carp_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urves_pasta_tdone": {
+      "text": "Floor thirty-six, reborn! I put it on a towel instead of a pressure plate. Nothing opened. Delicious. Wine, {name}?",
+      "options": [
+        {
+          "id": "urves_q_pasta_tdone_paid",
+          "text": "Cheers.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-butter",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-butter",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_pasta_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urves_pasta_tin": {
+      "text": "Bread and butter! The sacred ingredients of Elven Pasta Bread. My mouth is watering. Holily.",
+      "options": [
+        {
+          "id": "urves_q_pasta_tin_give",
+          "text": "Bake it.",
+          "next": "urves_pasta_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-butter",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urves_q_pasta_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urves_fortune_tdone": {
+      "text": "A Fortune Potion! I will drink it before cards with Phineas. No, I will save it. No. Here, {name}, Writs for your fortune.",
+      "options": [
+        {
+          "id": "urves_q_fortune_tdone_paid",
+          "text": "Good luck.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-truffle",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-truffle",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_fortune_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urves_fortune_tin": {
+      "text": "Honey and a truffle! Yellow, earthy, lucky. Let me brew before the luck wears off.",
+      "options": [
+        {
+          "id": "urves_q_fortune_tin_give",
+          "text": "Brew it.",
+          "next": "urves_fortune_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-truffle",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urves_q_fortune_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urves_writ_tdone": {
+      "text": "Writ two hundred and one: Veseran is wonderful. Writ two hundred and two: {name} helped, a bit. Take these.",
+      "options": [
+        {
+          "id": "urves_q_writ_tdone_paid",
+          "text": "A bit?",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-guano",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-guano",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 4
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urves_q_writ_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urves_writ_tin": {
+      "text": "Ink and paper! I feel a Writ coming on. A long one. About me.",
+      "options": [
+        {
+          "id": "urves_q_writ_tin_give",
+          "text": "Write away.",
+          "next": "urves_writ_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-guano",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urves_q_writ_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    }
+  }
+}

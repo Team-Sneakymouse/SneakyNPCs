@@ -1,0 +1,4495 @@
+{
+  "npc": "UrDaveyDaveDavidson",
+  "label": "Talk",
+  "hint": "Help Dave plot Boyfriend Quest II",
+  "voice": {
+    "sound": "minecraft:block.note_block.harp",
+    "pitch": 1.25,
+    "variance": 0.12,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urdav_met"
+        }
+      ]
+    },
+    {
+      "node": "urdav_inspire_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_inspire_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_inspire_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-light",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urdav_ballot_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_ballot_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_ballot_done"
+        },
+        {
+          "type": "has",
+          "item": "item-playingcard",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urdav_tears_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_tears_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_tears_done"
+        },
+        {
+          "type": "has",
+          "item": "item-tears-peasant",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urdav_symp_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_symp_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_symp_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urdav_critic_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_critic_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_critic_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scootcookie",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urdav_stone_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_stone_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_stone_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urdav_beard_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_beard_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_beard_done"
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urdav_silver_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_silver_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_silver_done"
+        },
+        {
+          "type": "has",
+          "item": "money-silver",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urdav_chest_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_chest_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_chest_done"
+        },
+        {
+          "type": "has",
+          "item": "item-treasurekey",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urdav_sand_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_sand_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_sand_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-sand",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urdav_plum_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_plum_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_plum_done"
+        },
+        {
+          "type": "has",
+          "item": "item-plumrock",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urdav_staff_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_staff_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_staff_done"
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urdav_dani_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urdav_q_dani_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urdav_q_dani_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-sea_lantern",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_neck",
+        "op_forums",
+        "op_beard",
+        "op_phineas",
+        "op_galen",
+        "op_daves",
+        "op_war",
+        "op_stone",
+        "op_chest",
+        "op_rufio",
+        "op_ogre",
+        "op_tears",
+        "op_symp",
+        "op_thanks"
+      ]
+    }
+  ],
+  "quests": {
+    "urdav_q_ballot": {
+      "title": "Ballot Box",
+      "summary": "Phineas took Dave's ballot cards for his collection. Bring 5 Playing Cards as new ballots."
+    },
+    "urdav_q_beard": {
+      "title": "Beard Trouble",
+      "summary": "Dave bearded a sandcastle and the beard spread to him. Bring 3 Soap to scrub it off."
+    },
+    "urdav_q_chest": {
+      "title": "Chest of Stories",
+      "summary": "Dave lost the key to his chest of manuscripts. Bring 1 Treasure Key so he never runs back for it again."
+    },
+    "urdav_q_critic": {
+      "title": "Bribe a Critic",
+      "summary": "Phineas calls Dave's books stupid. Bring 5 Scoot Cookies to sweeten the little critic."
+    },
+    "urdav_q_dani": {
+      "title": "A Light for Dani",
+      "summary": "Dave wants to float a light on the sea for his daughter Dani. Bring him 1 Sea Lantern."
+    },
+    "urdav_q_inspire": {
+      "title": "Bright Ideas",
+      "summary": "Dave writes a chapter a day before the Forums wipe it. He needs 3 Light Scrolls of Inspiration."
+    },
+    "urdav_q_plum": {
+      "title": "Lovers Rock",
+      "summary": "Every chapter ends with a gift. Bring Dave 1 Plumrock, the lovers rock, for your chosen suitor."
+    },
+    "urdav_q_sand": {
+      "title": "Respect Jar",
+      "summary": "Galen poured elven sand on Dave's corpse. Dave wants 5 Sand to fill a respect jar for Galen."
+    },
+    "urdav_q_silver": {
+      "title": "Missing Silver",
+      "summary": "Dave lost a GPO silver shipment when his train derailed. Bring 5 Silver Coins to fix the ledger."
+    },
+    "urdav_q_staff": {
+      "title": "Heartoak Splinters",
+      "summary": "Splinters of Dave's smashed love staff wash up like driftwood. Bring 5 Driftwood to check and burn."
+    },
+    "urdav_q_stone": {
+      "title": "Believer Stone",
+      "summary": "Dave's Believer Stone turned into a sea shell and stayed one. Bring 5 Sea Shells so he can find it."
+    },
+    "urdav_q_symp": {
+      "title": "Symposium",
+      "summary": "Dave's throwing a Greek reading party. Bring 3 Wine and 5 Grapes for the guests."
+    },
+    "urdav_q_tears": {
+      "title": "Real Tears",
+      "summary": "Readers say chapter eight lacks emotion. Dave wants 3 Peasant Tears to dab on the pages."
+    }
+  },
+  "nodes": {
+    "first_meeting": {
+      "text": "Oh! A new reader? No, wait, you're a person. Sorry. Captain Davey Davidson, Sunsword Military. Most people call me Dave. Everyone, really.",
+      "options": [
+        {
+          "id": "urdav_fm_hi",
+          "text": "Nice to meet you, Dave.",
+          "next": "fm_book"
+        },
+        {
+          "id": "urdav_fm_what",
+          "text": "What are you writing?",
+          "next": "fm_book"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urdav_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_book": {
+      "text": "This? Boyfriend Quest II. The sequel to the romance that swept the Magic Forums. Elves wept. A demon read it. And I need your help.",
+      "options": [
+        {
+          "id": "urdav_fmb_help",
+          "text": "My help?",
+          "next": "fm_help"
+        },
+        {
+          "id": "urdav_fmb_demon",
+          "text": "A demon?",
+          "next": "dalfgan"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_help": {
+      "text": "Gwyneth Sunsword is on this very beach. Every chapter needs a new suitor for her. So tell me, {name}: who should court Gwyneth next?",
+      "options": [
+        {
+          "id": "urdav_fmh_cands",
+          "text": "Show me the candidates.",
+          "next": "vote_pages"
+        },
+        {
+          "id": "urdav_fmh_think",
+          "text": "Let me think on it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "{name}! Perfect timing. I'm stuck on chapter nine. Gwyneth just turned down a dolphin. What do I write next?",
+      "options": [
+        {
+          "id": "urdav_gr_vote",
+          "text": "Who's courting Gwyneth?",
+          "next": "vote_hub"
+        },
+        {
+          "id": "urdav_gr_chat",
+          "text": "Let's chat.",
+          "next": "topics"
+        },
+        {
+          "id": "urdav_gr_jobs",
+          "text": "Any work for me?",
+          "next": "jobs"
+        }
+      ],
+      "alt": [
+        "Ah, {name}. Pull up some sand. Mind the quill, it's golden and I'm very attached to it.",
+        "{name}! My favourite reader. Well, top five. More than five would be a waste.",
+        "Hello again, {name}. The Magic Forums wiped my pages at midnight. Again. Talk to me, I need material.",
+        "Glory to the Grand Paladin! Oh, it's you, {name}. Sorry. Reflex. What can I do for you?",
+        "{name}, hold still. I'm describing you for a background character. Rugged. Mysterious. Slightly sunburnt.",
+        "Welcome back, {name}. I'm gonna note this down. You arrived. Good stuff. What do you need?"
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "topics": {
+      "text": "What's on your mind? I know a lot about elves, war, romance and the correct way to search a kobold.",
+      "options": [
+        {
+          "id": "urdav_tp_book",
+          "text": "Your book.",
+          "next": "t_book"
+        },
+        {
+          "id": "urdav_tp_beach",
+          "text": "The beach crowd.",
+          "next": "t_beach"
+        },
+        {
+          "id": "urdav_tp_more",
+          "text": "More...",
+          "next": "topics2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "topics2": {
+      "text": "Go on, ask. I'm a captain. I've been asked worse things by worse people.",
+      "options": [
+        {
+          "id": "urdav_tp2_gpo",
+          "text": "The GPO.",
+          "next": "t_gpo"
+        },
+        {
+          "id": "urdav_tp2_past",
+          "text": "Your past.",
+          "next": "t_past"
+        },
+        {
+          "id": "urdav_tp2_more",
+          "text": "More...",
+          "next": "topics3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "topics3": {
+      "text": "Anything else? I've got all afternoon. The sun never sets on a good draft.",
+      "options": [
+        {
+          "id": "urdav_tp3_thal",
+          "text": "Thalassa.",
+          "next": "t_thal"
+        },
+        {
+          "id": "urdav_tp3_war",
+          "text": "The war.",
+          "next": "t_war"
+        },
+        {
+          "id": "urdav_tp3_gift",
+          "text": "Spare anything?",
+          "next": "gifts"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "gifts": {
+      "text": "Spare anything? I have spare drafts! And snacks. Rule of the Sunsword Military: share rations. Pick one.",
+      "options": [
+        {
+          "id": "urdav_gf_note",
+          "text": "A page of notes.",
+          "next": "gift_thx",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urdav_gf_shell",
+          "text": "A couple of shells.",
+          "next": "gift_thx",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urdav_gf_cookie",
+          "text": "A cookie, please.",
+          "next": "gift_thx",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scootcookie",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6540
+      }
+    },
+    "gift_thx": {
+      "text": "There you go. If anyone asks, you earned it in a heroic chapter. Chapter twelve. You fought a crab.",
+      "options": [
+        {
+          "id": "urdav_gft_back",
+          "text": "Thanks, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4540
+      }
+    },
+    "vote_hub": {
+      "text": "Readers vote on Gwyneth's next suitor. You're a reader. Possibly the only one on this beach who can read. Cast a vote?",
+      "options": [
+        {
+          "id": "urdav_vh_vote",
+          "text": "Cast a vote.",
+          "next": "vote_pages"
+        },
+        {
+          "id": "urdav_vh_draft",
+          "text": "Read the draft.",
+          "next": "draft",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_voted"
+            }
+          ]
+        },
+        {
+          "id": "urdav_vh_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "vote_pages": {
+      "text": "Pick a page. I've sorted them like a proper captain: old flames, fresh faces and wild cards.",
+      "options": [
+        {
+          "id": "urdav_vp_old",
+          "text": "Old flames.",
+          "next": "vote1"
+        },
+        {
+          "id": "urdav_vp_new",
+          "text": "Fresh faces.",
+          "next": "vote2"
+        },
+        {
+          "id": "urdav_vp_wild",
+          "text": "Wild cards.",
+          "next": "vote3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "vote1": {
+      "text": "The classics. Readers love a reunion. Choose wisely, Gwyneth carries a sword.",
+      "options": [
+        {
+          "id": "urdav_v1_kal",
+          "text": "Kallark.",
+          "next": "v_kallark"
+        },
+        {
+          "id": "urdav_v1_xav",
+          "text": "Xavius.",
+          "next": "v_xavius"
+        },
+        {
+          "id": "urdav_v1_bob",
+          "text": "Bob.",
+          "next": "v_bob"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "vote2": {
+      "text": "New blood! Nobody on this list has been frozen, stabbed or kissed by Phineas. Yet.",
+      "options": [
+        {
+          "id": "urdav_v2_nis",
+          "text": "Nisovin.",
+          "next": "v_nisovin"
+        },
+        {
+          "id": "urdav_v2_ves",
+          "text": "Friar Veseran.",
+          "next": "v_veseran"
+        },
+        {
+          "id": "urdav_v2_joh",
+          "text": "Johnny Feo.",
+          "next": "v_johnny"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "vote3": {
+      "text": "Wild cards. These are risky. The Forums either love them or set my book on fire.",
+      "options": [
+        {
+          "id": "urdav_v3_gal",
+          "text": "Galen.",
+          "next": "v_galen"
+        },
+        {
+          "id": "urdav_v3_me",
+          "text": "Me, {name}.",
+          "next": "v_player"
+        },
+        {
+          "id": "urdav_v3_more",
+          "text": "More...",
+          "next": "vote4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "vote4": {
+      "text": "Even wilder. I'm sweating. Elves don't sweat. It's sea spray.",
+      "options": [
+        {
+          "id": "urdav_v4_dave",
+          "text": "You, Dave.",
+          "next": "v_dave"
+        },
+        {
+          "id": "urdav_v4_gp",
+          "text": "The Grand Paladin.",
+          "next": "v_gp"
+        },
+        {
+          "id": "urdav_v4_coob",
+          "text": "Coober.",
+          "next": "v_coober"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "v_kallark": {
+      "text": "Kallark Gandolin! She said his hair cancels out her hate for dwarves. That's practically a sonnet. He's busy throwing frisbees with Trusty, though.",
+      "options": [
+        {
+          "id": "urdav_vc_kallark_yes",
+          "text": "Final answer.",
+          "next": "v_done",
+          "do": [
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_xavius"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_bob"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_nisovin"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_veseran"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_johnny"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_player"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_coober"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_vote_kallark"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_voted"
+            }
+          ]
+        },
+        {
+          "id": "urdav_vc_kallark_no",
+          "text": "Let me rethink.",
+          "next": "vote_pages"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "v_xavius": {
+      "text": "Xavius! They got back together at the end of the Sunswords. Then a rock fell on him. Monica fixed that. Now he's a lifeguard. Readers love lifeguards.",
+      "options": [
+        {
+          "id": "urdav_vc_xavius_yes",
+          "text": "Final answer.",
+          "next": "v_done",
+          "do": [
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_kallark"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_bob"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_nisovin"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_veseran"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_johnny"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_player"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_coober"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_vote_xavius"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_voted"
+            }
+          ]
+        },
+        {
+          "id": "urdav_vc_xavius_no",
+          "text": "Let me rethink.",
+          "next": "vote_pages"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "v_bob": {
+      "text": "Bob. Questionably an ex. Nobody is sure they dated, including Bob. He also kissed Phineas once. My staff's fault. Long story.",
+      "options": [
+        {
+          "id": "urdav_vc_bob_yes",
+          "text": "Final answer.",
+          "next": "v_done",
+          "do": [
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_kallark"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_xavius"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_nisovin"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_veseran"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_johnny"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_player"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_coober"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_vote_bob"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_voted"
+            }
+          ]
+        },
+        {
+          "id": "urdav_vc_bob_no",
+          "text": "Let me rethink.",
+          "next": "vote_pages"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "v_nisovin": {
+      "text": "Nisovin! The great wizard who hands out Believer Stones as party favours. A man who brings favours on a date? Bold pick.",
+      "options": [
+        {
+          "id": "urdav_vc_nisovin_yes",
+          "text": "Final answer.",
+          "next": "v_done",
+          "do": [
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_kallark"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_xavius"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_bob"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_veseran"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_johnny"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_player"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_coober"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_vote_nisovin"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_voted"
+            }
+          ]
+        },
+        {
+          "id": "urdav_vc_nisovin_no",
+          "text": "Let me rethink.",
+          "next": "vote_pages"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "v_veseran": {
+      "text": "Friar Veseran? A man of the cloth? On a beach? Courting? I would have to write very, very carefully.",
+      "options": [
+        {
+          "id": "urdav_vc_veseran_yes",
+          "text": "Final answer.",
+          "next": "v_done",
+          "do": [
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_kallark"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_xavius"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_bob"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_nisovin"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_johnny"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_player"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_coober"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_vote_veseran"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_voted"
+            }
+          ]
+        },
+        {
+          "id": "urdav_vc_veseran_no",
+          "text": "Let me rethink.",
+          "next": "vote_pages"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "v_johnny": {
+      "text": "Johnny Feo is under arrest. Gun smuggling to Moonwell Pass. Gwyneth would arrest him personally. Actually... that's a meet-cute.",
+      "options": [
+        {
+          "id": "urdav_vc_johnny_yes",
+          "text": "Final answer.",
+          "next": "v_done",
+          "do": [
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_kallark"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_xavius"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_bob"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_nisovin"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_veseran"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_player"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_coober"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_vote_johnny"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_voted"
+            }
+          ]
+        },
+        {
+          "id": "urdav_vc_johnny_no",
+          "text": "Let me rethink.",
+          "next": "vote_pages"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "v_player": {
+      "text": "You? Oh, this is good. A self-insert! The Forums go wild for those. I'll describe your jawline. Don't argue.",
+      "options": [
+        {
+          "id": "urdav_vc_player_yes",
+          "text": "Final answer.",
+          "next": "v_done",
+          "do": [
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_kallark"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_xavius"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_bob"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_nisovin"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_veseran"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_johnny"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_coober"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_vote_player"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_voted"
+            }
+          ]
+        },
+        {
+          "id": "urdav_vc_player_no",
+          "text": "Let me rethink.",
+          "next": "vote_pages"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "v_coober": {
+      "text": "Coober? He only flirts in trivia. 'What has two hearts and one sword?' Hmm. Actually, that's not bad.",
+      "options": [
+        {
+          "id": "urdav_vc_coober_yes",
+          "text": "Final answer.",
+          "next": "v_done",
+          "do": [
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_kallark"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_xavius"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_bob"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_nisovin"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_veseran"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_johnny"
+            },
+            {
+              "type": "unflag",
+              "flag": "urdav_vote_player"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_vote_coober"
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_voted"
+            }
+          ]
+        },
+        {
+          "id": "urdav_vc_coober_no",
+          "text": "Let me rethink.",
+          "next": "vote_pages"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "v_done": {
+      "text": "Noted! In golden ink, so it's official. Chapter nine is going to be steamy. Well. Sandy.",
+      "options": [
+        {
+          "id": "urdav_vd_read",
+          "text": "Read me the draft.",
+          "next": "draft"
+        },
+        {
+          "id": "urdav_vd_gift",
+          "text": "Need a gift for them?",
+          "next": "off_plum",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_plum_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_vd_back",
+          "text": "Glad to help.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "v_galen": {
+      "text": "Galen is her TWIN BROTHER, {name}. I write romance, not whatever that would be. Next.",
+      "options": [
+        {
+          "id": "urdav_vg_back",
+          "text": "Fair. Pick again.",
+          "next": "vote_pages"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "v_gp": {
+      "text": "The Grand Pal... GLORY TO THE GRAND PALADIN. Sorry. My quill won't write that. It refuses. It goes stiff. Pick someone else.",
+      "options": [
+        {
+          "id": "urdav_vgp_back",
+          "text": "Alright, alright.",
+          "next": "vote_pages"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "v_dave": {
+      "text": "Me? Ha. No. I was the only elf on the Sunswords quest who never dated her. It's my brand. I'm the narrator.",
+      "options": [
+        {
+          "id": "urdav_vdv_sure",
+          "text": "Are you sure?",
+          "next": "dave_secret",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "id": "urdav_vdv_fine",
+          "text": "Fine.",
+          "next": "vote_pages"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "dave_secret": {
+      "text": "...Sometimes I write a chapter where the narrator gets one line. Just one. Then I burn it with a Fireball. Don't tell the Forums.",
+      "options": [
+        {
+          "id": "urdav_ds_safe",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urdav_ds_line",
+          "text": "Write the line!",
+          "next": "dave_line"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "dave_line": {
+      "text": "'She looked at the narrator, and the narrator looked away, because he had a deadline.' There. Happy? I'm blushing. No. Sunburn.",
+      "options": [
+        {
+          "id": "urdav_dl_back",
+          "text": "Very romantic.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "draft": {
+      "text": "Chapter nine, working draft. It changes every time someone votes. Which page?",
+      "options": [
+        {
+          "id": "urdav_dr_kallark",
+          "text": "Kallark's page.",
+          "next": "dr_kallark",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_vote_kallark"
+            }
+          ]
+        },
+        {
+          "id": "urdav_dr_xavius",
+          "text": "Xavius's page.",
+          "next": "dr_xavius",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_vote_xavius"
+            }
+          ]
+        },
+        {
+          "id": "urdav_dr_more",
+          "text": "Turn the page.",
+          "next": "draft2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "dr_kallark": {
+      "text": "'Gwyneth ran a hand through his beard. A puppy fell out. It was named Annihilus. She sighed. This was love.'",
+      "options": [
+        {
+          "id": "urdav_drc_kallark",
+          "text": "More, Dave!",
+          "next": "draft_end"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "dr_xavius": {
+      "text": "'He blew his lifeguard whistle. She blew hers back. They had been whistling for six hours. Neither would stop first.'",
+      "options": [
+        {
+          "id": "urdav_drc_xavius",
+          "text": "More, Dave!",
+          "next": "draft_end"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "dr_bob": {
+      "text": "'Bob spoke in his tough guy voice. Then his soft voice. Gwyneth did not know which Bob to love. Neither did Bob.'",
+      "options": [
+        {
+          "id": "urdav_drc_bob",
+          "text": "More, Dave!",
+          "next": "draft_end"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "dr_nisovin": {
+      "text": "'He gave her a Believer Stone. It turned into a sword. Then a fish. Then back. She had never felt so believed in.'",
+      "options": [
+        {
+          "id": "urdav_drc_nisovin",
+          "text": "More, Dave!",
+          "next": "draft_end"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "dr_veseran": {
+      "text": "'The Friar blessed her sandcastle. She blessed his. Things got very holy. Chapter ends here for legal reasons.'",
+      "options": [
+        {
+          "id": "urdav_drc_veseran",
+          "text": "More, Dave!",
+          "next": "draft_end"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "dr_johnny": {
+      "text": "'She cuffed him. He winked. Somewhere a crate of rifles floated toward Moonwell Pass. Neither of them cared.'",
+      "options": [
+        {
+          "id": "urdav_drc_johnny",
+          "text": "More, Dave!",
+          "next": "draft_end"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "dr_player": {
+      "text": "'{name} walked onto the beach. Gwyneth dropped her sword. The pink sky got pinker. Even the crabs clapped.'",
+      "options": [
+        {
+          "id": "urdav_drc_player",
+          "text": "More, Dave!",
+          "next": "draft_end"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "dr_coober": {
+      "text": "'Coober asked her a riddle. She answered with her sword. He said that was technically correct. Sparks flew.'",
+      "options": [
+        {
+          "id": "urdav_drc_coober",
+          "text": "More, Dave!",
+          "next": "draft_end"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "draft_end": {
+      "text": "That's all I have. The Forums wipe it at midnight anyway. Writing is suffering. Beautiful, sandy suffering.",
+      "options": [
+        {
+          "id": "urdav_de_back",
+          "text": "Keep writing.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "draft2": {
+      "text": "Flip, flip. Sand in the binding. Keep going?",
+      "options": [
+        {
+          "id": "urdav_dr2_bob",
+          "text": "Bob's page.",
+          "next": "dr_bob",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_vote_bob"
+            }
+          ]
+        },
+        {
+          "id": "urdav_dr2_nis",
+          "text": "Nisovin's page.",
+          "next": "dr_nisovin",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_vote_nisovin"
+            }
+          ]
+        },
+        {
+          "id": "urdav_dr2_more",
+          "text": "Turn the page.",
+          "next": "draft3"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "draft3": {
+      "text": "These pages smell of olives. Everything here does.",
+      "options": [
+        {
+          "id": "urdav_dr3_ves",
+          "text": "Veseran's page.",
+          "next": "dr_veseran",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_vote_veseran"
+            }
+          ]
+        },
+        {
+          "id": "urdav_dr3_joh",
+          "text": "Johnny's page.",
+          "next": "dr_johnny",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_vote_johnny"
+            }
+          ]
+        },
+        {
+          "id": "urdav_dr3_more",
+          "text": "Turn the page.",
+          "next": "draft4"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "draft4": {
+      "text": "Last pages. The good stuff is always at the back.",
+      "options": [
+        {
+          "id": "urdav_dr4_me",
+          "text": "My page.",
+          "next": "dr_player",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_vote_player"
+            }
+          ]
+        },
+        {
+          "id": "urdav_dr4_coob",
+          "text": "Coober's page.",
+          "next": "dr_coober",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urdav_vote_coober"
+            }
+          ]
+        },
+        {
+          "id": "urdav_dr4_back",
+          "text": "Close the book.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "jobs": {
+      "text": "Work? A writer always needs research. Pick a chapter and I'll tell you what I need.",
+      "options": [
+        {
+          "id": "urdav_jb_story",
+          "text": "Story jobs.",
+          "next": "jobs_story"
+        },
+        {
+          "id": "urdav_jb_beach",
+          "text": "Beach jobs.",
+          "next": "jobs_beach"
+        },
+        {
+          "id": "urdav_jb_pers",
+          "text": "Personal jobs.",
+          "next": "jobs_pers"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "jobs_story": {
+      "text": "Story jobs. The Forums are hungry and I'm the only cook.",
+      "options": [
+        {
+          "id": "urdav_js_insp",
+          "text": "Ideas.",
+          "next": "off_inspire",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_inspire_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_js_ball",
+          "text": "Ballots.",
+          "next": "off_ballot",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_ballot_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_js_tears",
+          "text": "Emotion.",
+          "next": "off_tears",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_tears_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "jobs_beach": {
+      "text": "Beach jobs. Thalassa is full of material. And sand. Mostly sand.",
+      "options": [
+        {
+          "id": "urdav_jbb_symp",
+          "text": "A party.",
+          "next": "off_symp",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_symp_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jbb_crit",
+          "text": "A critic.",
+          "next": "off_critic",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_critic_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jbb_stone",
+          "text": "A lost stone.",
+          "next": "off_stone",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_stone_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "jobs_pers": {
+      "text": "Personal jobs. Between us. Captain's honour.",
+      "options": [
+        {
+          "id": "urdav_jp_beard",
+          "text": "Your beard.",
+          "next": "off_beard",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_beard_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jp_silver",
+          "text": "Some silver.",
+          "next": "off_silver",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_silver_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_jp_chest",
+          "text": "Your chest.",
+          "next": "off_chest",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_chest_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "off_inspire": {
+      "text": "The Forums wipe my pages every midnight, so I write a chapter a day. I'm out of ideas. Scrolls of Inspiration would help. Light ones. Three.",
+      "options": [
+        {
+          "id": "urdav_of_inspire_yes",
+          "text": "I'll find them.",
+          "next": "acc_inspire",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_inspire_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_inspire_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_inspire_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4290
+      }
+    },
+    "acc_inspire": {
+      "text": "Bright ones, please. Gwyneth chapters need sunlight. Dark ones turn into Rufio chapters.",
+      "options": [
+        {
+          "id": "urdav_ac_inspire_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6790
+      }
+    },
+    "off_ballot": {
+      "text": "Readers vote with ballot cards. Phineas took them all for his collection of cards that don't exist, he says. They existed! Five Playing Cards, please.",
+      "options": [
+        {
+          "id": "urdav_of_ballot_yes",
+          "text": "I'll find them.",
+          "next": "acc_ballot",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_ballot_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_ballot_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_ballot_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4540
+      }
+    },
+    "acc_ballot": {
+      "text": "Real cards. Ones that exist. Phineas can't argue with those. He will try.",
+      "options": [
+        {
+          "id": "urdav_ac_ballot_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7040
+      }
+    },
+    "off_tears": {
+      "text": "Readers want real emotion. So: real tears. Three vials of Peasant Tears. I'll dab them on the pages. Authenticity!",
+      "options": [
+        {
+          "id": "urdav_of_tears_yes",
+          "text": "I'll get tears.",
+          "next": "acc_tears",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_tears_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_tears_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_tears_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4790
+      }
+    },
+    "acc_tears": {
+      "text": "Don't make anyone cry for me. Buy them. Ethically sourced sadness only.",
+      "options": [
+        {
+          "id": "urdav_ac_tears_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7290
+      }
+    },
+    "off_symp": {
+      "text": "A symposium! Greek for a party where someone reads aloud. That's me. Everyone else drinks. I need three Wine and five Grapes.",
+      "options": [
+        {
+          "id": "urdav_of_symp_yes",
+          "text": "I'll stock it.",
+          "next": "acc_symp",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_symp_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_symp_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_symp_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5040
+      }
+    },
+    "acc_symp": {
+      "text": "Togas optional. Cushions recommended. Chapter one is long.",
+      "options": [
+        {
+          "id": "urdav_ac_symp_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7540
+      }
+    },
+    "off_critic": {
+      "text": "Phineas says my books are stupid. He only likes his mother's elven sugar cookies. We can't get those here, so five Scoot Cookies. He's a child. He won't know.",
+      "options": [
+        {
+          "id": "urdav_of_critic_yes",
+          "text": "I'll get cookies.",
+          "next": "acc_critic",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_critic_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_critic_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_critic_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5290
+      }
+    },
+    "acc_critic": {
+      "text": "If he asks, they're elven. From his mother. Who loves my books.",
+      "options": [
+        {
+          "id": "urdav_ac_critic_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 7790
+      }
+    },
+    "off_stone": {
+      "text": "My Believer Stone turns into a random treasure in a fight. In a crab fight it became a shell. It never changed back. Bring me five Sea Shells. One might be it.",
+      "options": [
+        {
+          "id": "urdav_of_stone_yes",
+          "text": "I'll find shells.",
+          "next": "acc_stone",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_stone_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_stone_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_stone_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5540
+      }
+    },
+    "acc_stone": {
+      "text": "It hums a little when it's happy. Nisovin made it. Everything Nisovin makes hums.",
+      "options": [
+        {
+          "id": "urdav_ac_stone_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8040
+      }
+    },
+    "off_beard": {
+      "text": "I cast the Spell of Bearding on a sandcastle to give it character. It spread. To me. Three jars of Soap, please. The Spell of Shaving is just Fireball and I like my face.",
+      "options": [
+        {
+          "id": "urdav_of_beard_yes",
+          "text": "I'll get soap.",
+          "next": "acc_beard",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_beard_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_beard_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_beard_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5790
+      }
+    },
+    "acc_beard": {
+      "text": "Hurry. It's reached my eyebrows. I look like Kallark's cousin.",
+      "options": [
+        {
+          "id": "urdav_ac_beard_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8290
+      }
+    },
+    "off_silver": {
+      "text": "Before Monica saved us, I escorted a train of elven silver. It derailed. Bandits. Kobolds. My head came off. The GPO says the shipment is still short. Five Silver Coins?",
+      "options": [
+        {
+          "id": "urdav_of_silver_yes",
+          "text": "I'll find silver.",
+          "next": "acc_silver",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_silver_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_silver_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_silver_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 6040
+      }
+    },
+    "acc_silver": {
+      "text": "I signed for it, so it's on me. Rules are rules. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urdav_ac_silver_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8540
+      }
+    },
+    "off_chest": {
+      "text": "Twice I ran back for my chest of stories mid-fight. Once it cost me the fight. Once it cost me my head. I lost the key. Bring me one Treasure Key.",
+      "options": [
+        {
+          "id": "urdav_of_chest_yes",
+          "text": "I'll find a key.",
+          "next": "acc_chest",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_chest_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_chest_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_chest_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 6290
+      }
+    },
+    "acc_chest": {
+      "text": "This time the key stays in my pocket. Next to my head. Which also stays on.",
+      "options": [
+        {
+          "id": "urdav_ac_chest_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 8790
+      }
+    },
+    "off_sand": {
+      "text": "Galen poured a Jar of Elven Brown Sand on my body once. Highest respect! Now I want to return it while he's alive. Five Sand, please. Pink sand counts.",
+      "options": [
+        {
+          "id": "urdav_of_sand_yes",
+          "text": "I'll bring sand.",
+          "next": "acc_sand",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_sand_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_sand_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_sand_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "acc_sand": {
+      "text": "I'll label it 'Thanks for the corpse sand.' Too much? It's too much.",
+      "options": [
+        {
+          "id": "urdav_ac_sand_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "off_plum": {
+      "text": "Every chapter ends with a gift. The Plumrock is the lovers rock, it calms the soul. Bring one, and I'll give it to your suitor. In the book. Maybe for real.",
+      "options": [
+        {
+          "id": "urdav_of_plum_yes",
+          "text": "I'll get one.",
+          "next": "acc_plum",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_plum_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_plum_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_plum_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "acc_plum": {
+      "text": "Gwyneth could use some calm. So could whoever courts her.",
+      "options": [
+        {
+          "id": "urdav_ac_plum_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "off_staff": {
+      "text": "Splinters of the staff wash up here. They look just like driftwood. Bring me five pieces of Driftwood. I'll check them. And burn the bad one. Probably.",
+      "options": [
+        {
+          "id": "urdav_of_staff_yes",
+          "text": "I'll bring some.",
+          "next": "acc_staff",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_staff_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_staff_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_staff_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "acc_staff": {
+      "text": "If any piece makes you feel warm and fond of me, drop it. That's the staff talking.",
+      "options": [
+        {
+          "id": "urdav_ac_staff_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "off_dani": {
+      "text": "One day I'd like to float a light on the sea for her. Thalassa's sea goes everywhere, they say. Even where she is. Would you bring me a Sea Lantern?",
+      "options": [
+        {
+          "id": "urdav_of_dani_yes",
+          "text": "I'll bring a light.",
+          "next": "acc_dani",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_dani_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urdav_q_dani_taken"
+            }
+          ]
+        },
+        {
+          "id": "urdav_of_dani_no",
+          "text": "Not right now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "acc_dani": {
+      "text": "Thank you, {name}. No rush. She was always patient.",
+      "options": [
+        {
+          "id": "urdav_ac_dani_back",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "op_neck": {
+      "text": "Do me a favour, {name}, stand on my right. My neck. Monica sewed my head back on after Chimera. Slightly crooked. I write leaning.",
+      "options": [
+        {
+          "id": "urdav_opn_chim",
+          "text": "Chimera?",
+          "next": "t_chimera"
+        },
+        {
+          "id": "urdav_opn_see",
+          "text": "Can I see?",
+          "next": "neck_secret",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 15
+            }
+          ]
+        },
+        {
+          "id": "urdav_opn_fine",
+          "text": "Looks fine to me.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "neck_secret": {
+      "text": "Fine. Look. See the stitches? Monica embroidered a tiny GPO crest into them. I'm a walking banner. Glory to the Grand Paladin. Ow.",
+      "options": [
+        {
+          "id": "urdav_ns_back",
+          "text": "Very patriotic.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_forums": {
+      "text": "Midnight again, and poof! The Forums wiped my whole book. But everyone with a linked book saw chapter eight first. Nine upvotes!",
+      "options": [
+        {
+          "id": "urdav_opf_what",
+          "text": "The Magic Forums?",
+          "next": "t_forums"
+        },
+        {
+          "id": "urdav_opf_insp",
+          "text": "Need ideas?",
+          "next": "off_inspire",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_inspire_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_opf_back",
+          "text": "Congrats, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_beard": {
+      "text": "I cast the Spell of Bearding on a sandcastle to give it character. Now it has a beard. And it's spreading. To me.",
+      "options": [
+        {
+          "id": "urdav_opb_help",
+          "text": "Need help?",
+          "next": "off_beard",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_beard_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_opb_nice",
+          "text": "Looks good on you.",
+          "next": "beard_nice"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "beard_nice": {
+      "text": "You're kind. Kallark used to mock elves who need magic to grow a beard. Now look at me. A man. A bearded, itchy man.",
+      "options": [
+        {
+          "id": "urdav_bn_back",
+          "text": "Very manly.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_phineas": {
+      "text": "Phineas told me my books are stupid. Again. He's over there collecting cards that don't exist. He has opinions on literature?",
+      "options": [
+        {
+          "id": "urdav_opp_win",
+          "text": "Win him over?",
+          "next": "off_critic",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_critic_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_opp_why",
+          "text": "Why does he hate you?",
+          "next": "phin_why"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "phin_why": {
+      "text": "Once, he was our leader for about ten minutes. He said 'I hate Dave.' So I used my staff and made him love Bob instead. He kissed Bob. We don't talk about it.",
+      "options": [
+        {
+          "id": "urdav_pw_back",
+          "text": "Fair enough.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_galen": {
+      "text": "Galen Sunsword nodded at me today. Last time we met I was a corpse and he poured sand on me. Respectful! But awkward.",
+      "options": [
+        {
+          "id": "urdav_opg_sand",
+          "text": "Sand on you?",
+          "next": "off_sand",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_sand_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_opg_awk",
+          "text": "Awkward indeed.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_daves": {
+      "text": "A soldier called me Dave today. Correct! But Theta Squad calls every elf Dave. There are many Daves. I'm THE Dave.",
+      "options": [
+        {
+          "id": "urdav_opd_theta",
+          "text": "Theta Squad?",
+          "next": "t_theta"
+        },
+        {
+          "id": "urdav_opd_hi",
+          "text": "Hello, THE Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_war": {
+      "text": "When the great war comes I'll stand beside the Grand Paladin. Bow in one hand, quill in the other. Somebody has to write it down.",
+      "options": [
+        {
+          "id": "urdav_opw_war",
+          "text": "Tell me of the war.",
+          "next": "t_war"
+        },
+        {
+          "id": "urdav_opw_glory",
+          "text": "Glory to her.",
+          "next": "war_glory"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "war_glory": {
+      "text": "Glory to the Grand Paladin! See, you get it. Most people just back away slowly.",
+      "options": [
+        {
+          "id": "urdav_wg_back",
+          "text": "Glory!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "op_stone": {
+      "text": "My Believer Stone turned into a sea shell during a crab fight and never changed back. Now I can't tell it from the other shells.",
+      "options": [
+        {
+          "id": "urdav_ops_find",
+          "text": "I'll help.",
+          "next": "off_stone",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_stone_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_ops_crab",
+          "text": "A crab fight?",
+          "next": "crab"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "crab": {
+      "text": "A crab tried to steal my quill. I cast Seismic Slam and suplexed it over my head. A thin elf suplexing a crab. Write that down. I did.",
+      "options": [
+        {
+          "id": "urdav_cr_back",
+          "text": "Heroic.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "op_chest": {
+      "text": "Writer's rule: never leave your chest behind. I went back for mine twice. Once it cost me a fight. Once it cost me my head.",
+      "options": [
+        {
+          "id": "urdav_opc_help",
+          "text": "Your chest?",
+          "next": "off_chest",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_chest_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_opc_grim",
+          "text": "Grim, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "op_rufio": {
+      "text": "Fan mail from the Silvermine. Rufio again. Upvoted every chapter. Signed it 'future husband of G.' I buried it in the sand.",
+      "options": [
+        {
+          "id": "urdav_opr_who",
+          "text": "Who's Rufio?",
+          "next": "t_rufio"
+        },
+        {
+          "id": "urdav_opr_burn",
+          "text": "Burn it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "op_ogre": {
+      "text": "Do ogres read? I once made a dwelf fall in love with an ogre's left head. I feel I owe ogres a happy ending.",
+      "options": [
+        {
+          "id": "urdav_opo_what",
+          "text": "You did what?",
+          "next": "t_staff"
+        },
+        {
+          "id": "urdav_opo_no",
+          "text": "Ogres can't read.",
+          "next": "ogre_no"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "ogre_no": {
+      "text": "That ogre had a seizure and fell in a river. Floated, though. I'll write it a sequel where it learns to read. And swim.",
+      "options": [
+        {
+          "id": "urdav_on_back",
+          "text": "Bless that ogre.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "op_tears": {
+      "text": "Readers say chapter eight lacks emotion. Emotion! I wrote a man crying into a puppy. They want REAL tears.",
+      "options": [
+        {
+          "id": "urdav_opt_real",
+          "text": "Real tears?",
+          "next": "off_tears",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_tears_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_opt_sad",
+          "text": "Write sadder.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "op_symp": {
+      "text": "I'm planning a symposium. Greek for a party where someone reads aloud. That someone is me. Everyone else drinks.",
+      "options": [
+        {
+          "id": "urdav_opy_need",
+          "text": "Need supplies?",
+          "next": "off_symp",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_symp_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_opy_dull",
+          "text": "Sounds dull.",
+          "next": "symp_dull"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "symp_dull": {
+      "text": "Dull? There will be wine. And me, in a toga, doing voices. I do a very good Kallark. Deep. Confused. Looking for Carlos.",
+      "options": [
+        {
+          "id": "urdav_sd_back",
+          "text": "I'll be there.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "op_thanks": {
+      "text": "People keep waiting for me to say 'thank you' in some foreign tongue. Gracias, merci, danke. I don't know why. My name's just Dave.",
+      "options": [
+        {
+          "id": "urdav_opk_odd",
+          "text": "Very odd.",
+          "next": "greet"
+        },
+        {
+          "id": "urdav_opk_why",
+          "text": "Not a pun?",
+          "next": "thanks_why"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
+      }
+    },
+    "thanks_why": {
+      "text": "Not a pun! Just Dave. Davey Davidson. Okay, that one's a little bit of a pun. But a dignified one.",
+      "options": [
+        {
+          "id": "urdav_tw_back",
+          "text": "Very dignified.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12250,
+        "y": 40
+      }
+    },
+    "t_book": {
+      "text": "Boyfriend Quest! Short love stories inspired by my work in the Sunsword Military. A hit with elves all over the realm.",
+      "options": [
+        {
+          "id": "urdav_tb_start",
+          "text": "How did it start?",
+          "next": "t_book2"
+        },
+        {
+          "id": "urdav_tb_read",
+          "text": "Who reads it?",
+          "next": "readers"
+        },
+        {
+          "id": "urdav_tb_idea",
+          "text": "I have an idea.",
+          "next": "idea",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "idea": {
+      "text": "Is that a Scroll of Inspiration? Light! I can smell it from here. Keep it, keep it. Just knowing it's near is enough. Ooh, chapter ten.",
+      "options": [
+        {
+          "id": "urdav_id_back",
+          "text": "Happy to help.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "t_book2": {
+      "text": "On a prison escort to the Silvermine Mountains. Gwyneth, her boyfriend, two exes, and me. The plot wrote itself. I held the quill.",
+      "options": [
+        {
+          "id": "urdav_tb2_exes",
+          "text": "Two exes?",
+          "next": "t_exes"
+        },
+        {
+          "id": "urdav_tb2_gw",
+          "text": "Did she read it?",
+          "next": "t_gwynread"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "t_exes": {
+      "text": "Kallark was current. Xavius and Bob were exes. Rufio wanted in. I was the only elf there who wasn't, hadn't, or didn't want to. Restful.",
+      "options": [
+        {
+          "id": "urdav_tx_back",
+          "text": "Sounds exhausting.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "t_gwynread": {
+      "text": "She read it in her tent! Then called it 'quite weird.' From Gwyneth that's a rave review. I put it on the cover.",
+      "options": [
+        {
+          "id": "urdav_tg_back",
+          "text": "Bold marketing.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "readers": {
+      "text": "Everyone! Sergio Fabioso gave a copy to Morgana Marie. Quinn Vemtari owns one. Bob's encyclopedia quotes it. And a demon.",
+      "options": [
+        {
+          "id": "urdav_rd_demon",
+          "text": "A demon?",
+          "next": "dalfgan"
+        },
+        {
+          "id": "urdav_rd_back",
+          "text": "Impressive.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "dalfgan": {
+      "text": "Dalfgan! Locked in a barrier, reading my book, minding his business. Then a student named Thomas spoiled the ending. Monstrous. Thomas, not the demon.",
+      "options": [
+        {
+          "id": "urdav_dg_end",
+          "text": "What's the ending?",
+          "next": "spoiler"
+        },
+        {
+          "id": "urdav_dg_beg",
+          "text": "Please, the ending!",
+          "next": "spoiler_real",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 10
+            }
+          ]
+        },
+        {
+          "id": "urdav_dg_back",
+          "text": "Poor demon.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "spoiler": {
+      "text": "Nice try. I'm not spoiling it. You'll have to read it. Or find a demon who will tell you.",
+      "options": [
+        {
+          "id": "urdav_sp_back",
+          "text": "Worth a shot.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "spoiler_real": {
+      "text": "...Fine. Everyone ends up single and Gwyneth adopts a funk named Carlos. Don't tell Thomas I told you. He'd be insufferable.",
+      "options": [
+        {
+          "id": "urdav_spr_back",
+          "text": "My lips are sealed.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "t_forums": {
+      "text": "A magic book linked to the Forums. Write in it and every linked book sees it. At midnight, the pages wipe clean. There are upvotes.",
+      "options": [
+        {
+          "id": "urdav_tf_rt",
+          "text": "And retweets?",
+          "next": "retweet"
+        },
+        {
+          "id": "urdav_tf_back",
+          "text": "Neat.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 12620,
+        "y": 40
+      }
+    },
+    "retweet": {
+      "text": "Rufio found the retweet. Nobody knows how it works. He pressed something, and now a goat in Goat Town has my whole chapter.",
+      "options": [
+        {
+          "id": "urdav_rt_back",
+          "text": "Lucky goat.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 12990,
+        "y": 40
+      }
+    },
+    "t_beach": {
+      "text": "The beach crowd! Half of them are in my book. Who do you want gossip on?",
+      "options": [
+        {
+          "id": "urdav_tbe_gw",
+          "text": "Gwyneth.",
+          "next": "g_gwyn"
+        },
+        {
+          "id": "urdav_tbe_barr",
+          "text": "The Barringsters.",
+          "next": "g_barr"
+        },
+        {
+          "id": "urdav_tbe_more",
+          "text": "Others...",
+          "next": "t_beach2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "t_beach2": {
+      "text": "Ooh, more gossip. My favourite kind of research.",
+      "options": [
+        {
+          "id": "urdav_tbe2_kal",
+          "text": "Kallark and Trusty.",
+          "next": "g_kallark"
+        },
+        {
+          "id": "urdav_tbe2_ca",
+          "text": "Ca-Rell.",
+          "next": "g_carell"
+        },
+        {
+          "id": "urdav_tbe2_more",
+          "text": "Others...",
+          "next": "t_beach3"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "t_beach3": {
+      "text": "Last page of gossip. Then it's just crabs.",
+      "options": [
+        {
+          "id": "urdav_tbe3_nis",
+          "text": "Nisovin.",
+          "next": "g_nisovin"
+        },
+        {
+          "id": "urdav_tbe3_sun",
+          "text": "The Sunswords.",
+          "next": "g_sunswords"
+        },
+        {
+          "id": "urdav_tbe3_cec",
+          "text": "Cecilia.",
+          "next": "g_cecilia"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "g_gwyn": {
+      "text": "She complains she still gets called in to work. On vacation! I offered to write her a sick note. She threatened me with a Duskblade.",
+      "options": [
+        {
+          "id": "urdav_ggw_back",
+          "text": "Classic Gwyneth.",
+          "next": "t_beach"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "g_barr": {
+      "text": "Xavius says I'm good people. Phineas says I'm horrible at writing. Templeton is chasing Phineas with medicine. Trandon sells Pot Puppies.",
+      "options": [
+        {
+          "id": "urdav_gba_back",
+          "text": "Busy family.",
+          "next": "t_beach"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "g_kallark": {
+      "text": "Kallark and his son Trusty play frisbee all day. Once, with my staff, I made Kallark love an ogre. He forgave me. He throws hard at me, though.",
+      "options": [
+        {
+          "id": "urdav_gka_back",
+          "text": "Duck, Dave.",
+          "next": "t_beach2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "g_carell": {
+      "text": "Ca-Rell promoted herself after beating some goblins. I explained elven military rank. Three times. Now she surfs and pretends not to see me.",
+      "options": [
+        {
+          "id": "urdav_gca_back",
+          "text": "Rank matters.",
+          "next": "t_beach2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "g_nisovin": {
+      "text": "Nisovin sweeps the sand with a metal detector. I asked if he made my Believer Stones. He said 'of course' and asked for one back. No.",
+      "options": [
+        {
+          "id": "urdav_gni_back",
+          "text": "Hold onto it.",
+          "next": "t_beach3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "g_sunswords": {
+      "text": "Virgo wants legal swimming trunks and has a headache. Galen wants every Nisovin found. Fox asks about her six kids. The Sunswords never rest.",
+      "options": [
+        {
+          "id": "urdav_gsu_back",
+          "text": "Not even here.",
+          "next": "t_beach3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "g_cecilia": {
+      "text": "Cecilia Briggs hides behind my parasol whenever Nathaniel walks past. Then she plays dodgeball. Hiding and dodging. She's very consistent.",
+      "options": [
+        {
+          "id": "urdav_gce_back",
+          "text": "Good strategy.",
+          "next": "t_beach3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "t_gpo": {
+      "text": "The Grand Paladin Order! Monica runs it now. Glory to the Grand Paladin. I say that a lot. Not sure when I started. Doesn't matter. Glory!",
+      "options": [
+        {
+          "id": "urdav_tgp_ok",
+          "text": "Are you alright?",
+          "next": "gpo_twitch"
+        },
+        {
+          "id": "urdav_tgp_shield",
+          "text": "Your Sunshield?",
+          "next": "t_shield"
+        },
+        {
+          "id": "urdav_tgp_beans",
+          "text": "Want Pala Beans?",
+          "next": "beans",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-palabeans",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "gpo_twitch": {
+      "text": "Perfectly fine. My eye does this now. Twitch. That's loyalty. Writers notice things, and I notice I love the GPO. Very much. Next question.",
+      "options": [
+        {
+          "id": "urdav_gt_writ",
+          "text": "Any GPO perks?",
+          "next": "gpo_writ",
+          "once": true,
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urdav_gt_back",
+          "text": "Next question.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "gpo_writ": {
+      "text": "A Holy Writ! I wrote you a glowing report. Glowing. I may have exaggerated. It's my cornerstone. Hand it in, they love my prose.",
+      "options": [
+        {
+          "id": "urdav_gw_back",
+          "text": "Glory!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "beans": {
+      "text": "Pala Beans! GPO issue! Keep them, they're yours. I just like looking at them. Glory to... sorry. Ahem. Lovely beans.",
+      "options": [
+        {
+          "id": "urdav_bs_back",
+          "text": "Lovely beans.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "t_shield": {
+      "text": "My Sunshield was enchanted by the Grand Paladin Order itself. When I raise it, my spells cost nothing. Like writing, but with explosions.",
+      "options": [
+        {
+          "id": "urdav_ts_bow",
+          "text": "And the bow?",
+          "next": "t_bow"
+        },
+        {
+          "id": "urdav_ts_back",
+          "text": "Handy.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "t_bow": {
+      "text": "Dragonskin Bow. Made of dragon silver from the scales of a Dragon Aspect. Crits hit three times as hard. I named it 'Plot Twist.'",
+      "options": [
+        {
+          "id": "urdav_tbw_back",
+          "text": "Fitting.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "t_past": {
+      "text": "My past? Captain, Sunsword Military. Born after the Birth of Magic. Suncleric, wizard on weekends. Which part?",
+      "options": [
+        {
+          "id": "urdav_tpa_fam",
+          "text": "Your family.",
+          "next": "t_family"
+        },
+        {
+          "id": "urdav_tpa_chim",
+          "text": "Chimera.",
+          "next": "t_chimera"
+        },
+        {
+          "id": "urdav_tpa_fr",
+          "text": "Old friends.",
+          "next": "t_friends"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "t_family": {
+      "text": "The Davidsons are writers. My cornerstone says I exaggerate my upbringing. I was raised by forty bards in a library made of quills. See?",
+      "options": [
+        {
+          "id": "urdav_tfa_kids",
+          "text": "Any children?",
+          "next": "dani",
+          "if": [
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "id": "urdav_tfa_bards",
+          "text": "Forty bards?",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5290
+      }
+    },
+    "dani": {
+      "text": "...A daughter. Dani. We lost her in the fight with Yumi's band, back at the Sunclerics' town. I write her into every book. Always the hero.",
+      "options": [
+        {
+          "id": "urdav_dn_brave",
+          "text": "She sounds brave.",
+          "next": "off_dani"
+        },
+        {
+          "id": "urdav_dn_sorry",
+          "text": "I'm sorry, Dave.",
+          "next": "off_dani"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "t_chimera": {
+      "text": "Chimera. Greatest criminal of the lands. I escorted that kobold twice. The second time, the train derailed, I ran for my chest, and... snip.",
+      "options": [
+        {
+          "id": "urdav_tch_snip",
+          "text": "Snip?",
+          "next": "chim2"
+        },
+        {
+          "id": "urdav_tch_back",
+          "text": "Moving on.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5540
+      }
+    },
+    "chim2": {
+      "text": "Windfury blades. Head off. Then the universe collapsed, Monica scooped us all up and stitched me back together. Best editor I ever had.",
+      "options": [
+        {
+          "id": "urdav_ch2_back",
+          "text": "Glad you're whole.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "t_friends": {
+      "text": "Elmar! Chilly Wizzy, my college pal. Drives an ice cream truck. Wonderful friend. Terrible game. The one with the ice block.",
+      "options": [
+        {
+          "id": "urdav_tfr_game",
+          "text": "What game?",
+          "next": "chilly"
+        },
+        {
+          "id": "urdav_tfr_more",
+          "text": "Who else?",
+          "next": "t_friends2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5790
+      }
+    },
+    "chilly": {
+      "text": "Absolutely not. There are children on this beach. It involves ice, pride, and nobody winning. 'I got a nine, you got a four, do I win?' We all lost.",
+      "options": [
+        {
+          "id": "urdav_cw_back",
+          "text": "Say no more.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "t_friends2": {
+      "text": "Fizzy Wizzy, scared of fire, only knew Fireball. Ian Bates, new recruit, didn't make it. I promised Ian a special part in my book. He got chapter four.",
+      "options": [
+        {
+          "id": "urdav_tf2_back",
+          "text": "Rest well, Ian.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "t_theta": {
+      "text": "Theta Squad. Ca-Rell, Elmar, DeNada, Templeton. They helped me catch Chimera. I searched his butt for treasure. Found something only an earthlord would want.",
+      "options": [
+        {
+          "id": "urdav_tth_back",
+          "text": "Ew, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13360,
+        "y": 40
+      }
+    },
+    "t_rufio": {
+      "text": "My biggest fan. Upvoted everything. Then he stabbed Gwyneth over my fiction. I took his love away with the staff. It grew back. Like a beard.",
+      "options": [
+        {
+          "id": "urdav_tru_dark",
+          "text": "That's dark.",
+          "next": "rufio2"
+        },
+        {
+          "id": "urdav_tru_back",
+          "text": "Moving on.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 13730,
+        "y": 40
+      }
+    },
+    "rufio2": {
+      "text": "I know. Now page one says: 'This is fiction. Do not stab.' Sales dropped a little. Worth it. He's not invited to the beach, by the way.",
+      "options": [
+        {
+          "id": "urdav_ru2_back",
+          "text": "Good call.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 14100,
+        "y": 40
+      }
+    },
+    "t_staff": {
+      "text": "The Leader's Heartoak Staff. Whoever held it led the heart of their leader. I made people love children, ogres, puppies, Bob. Then I smashed it.",
+      "options": [
+        {
+          "id": "urdav_tst_sm",
+          "text": "You smashed it?",
+          "next": "staff_secret",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
+        },
+        {
+          "id": "urdav_tst_good",
+          "text": "Good call.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 14470,
+        "y": 40
+      }
+    },
+    "staff_secret": {
+      "text": "Mostly smashed. Too much power for a writer. Every story would end the way I wanted. That's not a story, that's a wish.",
+      "options": [
+        {
+          "id": "urdav_ss_left",
+          "text": "Any pieces left?",
+          "next": "off_staff",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urdav_q_staff_done"
+            }
+          ]
+        },
+        {
+          "id": "urdav_ss_back",
+          "text": "Very wise.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 14840,
+        "y": 40
+      }
+    },
+    "t_thal": {
+      "text": "Thalassa! Pink sky, open sea, olives in everything. The waves write poetry in the sand. Bad poetry. I edit it.",
+      "options": [
+        {
+          "id": "urdav_tth2_gr",
+          "text": "Greek stuff?",
+          "next": "thal2"
+        },
+        {
+          "id": "urdav_tth2_back",
+          "text": "Lovely.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6040
+      }
+    },
+    "thal2": {
+      "text": "Togas, columns, amphorae. I tried Greek style. Every chapter ends in tragedy and someone turns into a dolphin. Readers loved it.",
+      "options": [
+        {
+          "id": "urdav_th2_pos",
+          "text": "And Poseidon?",
+          "next": "poseidon"
+        },
+        {
+          "id": "urdav_th2_back",
+          "text": "Classic.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "poseidon": {
+      "text": "I wrote Poseidon into chapter six. He courted Gwyneth with a trident. She said, 'I have a sword, it's the same thing.' He left. Wet.",
+      "options": [
+        {
+          "id": "urdav_ps_back",
+          "text": "Ha!",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "t_war": {
+      "text": "The great war is coming. When it does, I'm ready. Sunshield up, Dragonskin Bow, Aurora Borealis for the allies. And a fresh page.",
+      "options": [
+        {
+          "id": "urdav_tw_fight",
+          "text": "You'll fight?",
+          "next": "war2"
+        },
+        {
+          "id": "urdav_tw_back",
+          "text": "Glory.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6290
+      }
+    },
+    "war2": {
+      "text": "Beside the Grand Paladin, to the end. I've died once. It's overrated. Paladins have a spell called Martyr. I learned it. Just in case.",
+      "options": [
+        {
+          "id": "urdav_w2_back",
+          "text": "Don't you dare.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4290
+      }
+    },
+    "urdav_inspire_tdone": {
+      "text": "Gwyneth meets a shy lighthouse keeper. She is not shy. Brilliant! Here, {name}, some of my notes.",
+      "options": [
+        {
+          "id": "urdav_q_inspire_tdone_paid",
+          "text": "Happy writing.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-light",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_inspire_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "urdav_inspire_tin": {
+      "text": "Is that inspiration I smell? Three Light scrolls! Chapter ten just wrote itself in my head.",
+      "options": [
+        {
+          "id": "urdav_q_inspire_tin_give",
+          "text": "Three bright ideas.",
+          "next": "urdav_inspire_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_inspire_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "urdav_ballot_tdone": {
+      "text": "The vote is open again! Democracy, romance and a locked box. Thank you, {name}. Have a pearl.",
+      "options": [
+        {
+          "id": "urdav_q_ballot_tdone_paid",
+          "text": "Vote early.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-playingcard",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_ballot_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "urdav_ballot_tin": {
+      "text": "Playing cards! Five fresh ballots. Phineas can't collect these. They exist. I checked.",
+      "options": [
+        {
+          "id": "urdav_q_ballot_tin_give",
+          "text": "Five ballots.",
+          "next": "urdav_ballot_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_ballot_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urdav_tears_tdone": {
+      "text": "Dab, dab, dab. Look how the page wrinkles. That's literature. Here, a glowing report for the GPO.",
+      "options": [
+        {
+          "id": "urdav_q_tears_tdone_paid",
+          "text": "Don't cry, Dave.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tears-peasant",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-tears-peasant",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_tears_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "urdav_tears_tin": {
+      "text": "Are those tears? Real Peasant Tears? Oh, chapter eight is about to get so wet.",
+      "options": [
+        {
+          "id": "urdav_q_tears_tin_give",
+          "text": "Three vials of sad.",
+          "next": "urdav_tears_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tears-peasant",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_tears_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urdav_symp_tdone": {
+      "text": "Togas at sundown! I'll read chapter one. All of it. Take these macaroons for your patience, {name}.",
+      "options": [
+        {
+          "id": "urdav_q_symp_tdone_paid",
+          "text": "Save me a cushion.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-silvermacaroon",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_symp_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urdav_symp_tin": {
+      "text": "Wine AND grapes? The symposium lives! Is that a toga under your armour? No? Pity.",
+      "options": [
+        {
+          "id": "urdav_q_symp_tin_give",
+          "text": "Party supplies.",
+          "next": "urdav_symp_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_symp_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urdav_critic_tdone": {
+      "text": "He ate one and said my books are 'slightly less stupid.' A five star review! Thank you, {name}.",
+      "options": [
+        {
+          "id": "urdav_q_critic_tdone_paid",
+          "text": "Frame that.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scootcookie",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scootcookie",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_critic_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urdav_critic_tin": {
+      "text": "Cookies! Five of them. Elven sugar cookies, from his mother. Wink. Hand them over.",
+      "options": [
+        {
+          "id": "urdav_q_critic_tin_give",
+          "text": "Five 'elven' cookies.",
+          "next": "urdav_critic_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scootcookie",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_critic_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urdav_stone_tdone": {
+      "text": "Shell, shell, shell... this one hums! Welcome back, old friend. Nisovin would be proud. Pearls for you.",
+      "options": [
+        {
+          "id": "urdav_q_stone_tdone_paid",
+          "text": "Keep it safe.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_stone_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urdav_stone_tin": {
+      "text": "Shells! Five of them. One of these might be my Believer Stone. Let me listen to them.",
+      "options": [
+        {
+          "id": "urdav_q_stone_tin_give",
+          "text": "Five shells.",
+          "next": "urdav_stone_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_stone_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urdav_beard_tdone": {
+      "text": "Lather, rinse... smooth as an elf should be! The sandcastle keeps its beard. It earned it. Here, mint.",
+      "options": [
+        {
+          "id": "urdav_q_beard_tdone_paid",
+          "text": "Stay smooth.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_beard_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urdav_beard_tin": {
+      "text": "Soap! Quick, before the beard reaches my ears. Three jars? Bless you, {name}.",
+      "options": [
+        {
+          "id": "urdav_q_beard_tin_give",
+          "text": "Three jars of soap.",
+          "next": "urdav_beard_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_beard_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urdav_silver_tdone": {
+      "text": "The ledger balances! The train still owes the Mountains a ton of silver. Rounding error. Two writs, {name}.",
+      "options": [
+        {
+          "id": "urdav_q_silver_tdone_paid",
+          "text": "Glory to her.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "money-silver",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "money-silver",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_silver_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urdav_silver_tin": {
+      "text": "Silver coins! Five of them. The ledger may yet balance. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urdav_q_silver_tin_give",
+          "text": "Five silver coins.",
+          "next": "urdav_silver_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "money-silver",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_silver_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urdav_chest_tdone": {
+      "text": "Click! My manuscripts. And a recipe for elven kidneys. Don't ask. Here, notes and a pearl.",
+      "options": [
+        {
+          "id": "urdav_q_chest_tdone_paid",
+          "text": "Lock it tight.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-treasurekey",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-craftingnote",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_chest_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urdav_chest_tin": {
+      "text": "Is that a Treasure Key? My chest! My stories! My head stays on this time!",
+      "options": [
+        {
+          "id": "urdav_q_chest_tin_give",
+          "text": "One key.",
+          "next": "urdav_chest_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_chest_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urdav_sand_tdone": {
+      "text": "Label: 'Thanks for the corpse sand.' Galen will weep. Or arrest me. Either way, here's two writs.",
+      "options": [
+        {
+          "id": "urdav_q_sand_tdone_paid",
+          "text": "Good luck.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sand",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-sand",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_sand_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urdav_sand_tin": {
+      "text": "Sand! Five whole blocks. Pinkish, but respect is respect. Galen's jar is nearly ready.",
+      "options": [
+        {
+          "id": "urdav_q_sand_tin_give",
+          "text": "Five blocks of sand.",
+          "next": "urdav_sand_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sand",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_sand_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urdav_plum_tdone": {
+      "text": "Chapter nine ends with a gift and a blush. The Forums will melt. Honey for you, {name}.",
+      "options": [
+        {
+          "id": "urdav_q_plum_tdone_paid",
+          "text": "So romantic.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-plumrock",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-plumrock",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_plum_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urdav_plum_tin": {
+      "text": "A Plumrock! The lovers rock. Your suitor is going to be so calm. Hand it over.",
+      "options": [
+        {
+          "id": "urdav_q_plum_tin_give",
+          "text": "One lovers rock.",
+          "next": "urdav_plum_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-plumrock",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_plum_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urdav_staff_tdone": {
+      "text": "Wood, wood... this one is warm. I loved you for a second there. Into the fire! The rest was just wood.",
+      "options": [
+        {
+          "id": "urdav_q_staff_tdone_paid",
+          "text": "Burn it well.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_staff_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urdav_staff_tin": {
+      "text": "Driftwood! Five pieces. Careful how you hold it. Does any of it make you love me?",
+      "options": [
+        {
+          "id": "urdav_q_staff_tin_give",
+          "text": "Five pieces.",
+          "next": "urdav_staff_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_staff_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urdav_dani_tdone": {
+      "text": "I'll float it tonight, when the sky goes from pink to gold. Thank you, {name}. Truly.",
+      "options": [
+        {
+          "id": "urdav_q_dani_tdone_paid",
+          "text": "She'd love it.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sea_lantern",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-sea_lantern",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "urdav_q_dani_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urdav_dani_tin": {
+      "text": "You brought a light. A sea lantern. It glows like our town did at dusk. Can I have it?",
+      "options": [
+        {
+          "id": "urdav_q_dani_tin_give",
+          "text": "For Dani.",
+          "next": "urdav_dani_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-sea_lantern",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urdav_q_dani_tin_later",
+          "text": "Not yet, Dave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    }
+  }
+}

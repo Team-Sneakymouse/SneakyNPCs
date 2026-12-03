@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent
 ART = ROOT / "npc2_art"
 # NPC skins from the knowledge base (lom-knowledge world/reference/npc-skins, pulled from Citizens saves.yml)
 SKINS = ROOT.parents[2] / "knowledge/world/reference/npc-skins"
+UR_SKINS = ROOT.parents[2] / "skins/out/npc"  # UR beach NPC skins + mineskin.json (slim/classic)
 WIDTHS = ROOT.parent / "src/main/resources/npc3_font.txt"
 TEXT_TTF = "C:/Windows/Fonts/LiberationSansNarrow-Bold.ttf"
 S = 4  # texels per GUI px
@@ -431,6 +432,11 @@ def portraits():
         if npc_id is None:
             out[name] = portrait_default()
             continue
+        if isinstance(npc_id, str) and npc_id.startswith("ur:"):
+            slug = npc_id[3:]
+            slim = json.loads((UR_SKINS / "mineskin.json").read_text(encoding="utf-8"))[slug]["variant"] == "slim"
+            out[name] = ImageOps.mirror(portrait_from_skin(UR_SKINS / f"{slug}.png", background=portrait_bg(), slim=slim))
+            continue
         npc = npcs[npc_id]
         out[name] = ImageOps.mirror(portrait_from_skin(SKINS / npc["file"], background=portrait_bg(), slim=npc["slim"]))
     return out
@@ -458,6 +464,27 @@ PORTRAITS = {
     "default": None, "carl": 16, "mrchapeau": 10, "rina": 11, "valerian": 14, "lyra": 12, "willow": 13, "nadiya": 15,
     "cindilyn": 17, "valeree": 18, "lionel": 19, "cynthia": 20, "talon": 21, "john": 22, "jimmy": 23, "vivian": 69,
     "darrius": 5, "minotaur": 7,
+    # UR beach NPCs (Citizens 420-439): skins from skins/out/npc/<slug>.png in the workspace, not the knowledge base
+    "ur_sallazhar_sintour": "ur:sallazhar_sintour",
+    "ur_gwyneth_sunsword": "ur:gwyneth_sunsword",
+    "ur_kallark_gandolin": "ur:kallark_gandolin",
+    "ur_trusty_neconni": "ur:trusty_neconni",
+    "ur_davey_dave_davidson": "ur:davey_dave_davidson",
+    "ur_xavius_barringster": "ur:xavius_barringster",
+    "ur_galen_sunsword": "ur:galen_sunsword",
+    "ur_lann_mcroberts": "ur:lann_mcroberts",
+    "ur_johnny_feo": "ur:johnny_feo",
+    "ur_nisovin": "ur:nisovin",
+    "ur_friar_veseran": "ur:friar_veseran",
+    "ur_coober": "ur:coober",
+    "ur_trandon_barringster": "ur:trandon_barringster",
+    "ur_phinease_barringster": "ur:phinease_barringster",
+    "ur_ca_rell": "ur:ca_rell",
+    "ur_templeton_barringster_vii": "ur:templeton_barringster_vii",
+    "ur_virgo_sunsword": "ur:virgo_sunsword",
+    "ur_jenathorn_barringster": "ur:jenathorn_barringster",
+    "ur_cecilia_briggs": "ur:cecilia_briggs",
+    "ur_fox_sunsword": "ur:fox_sunsword",
 }
 PORTRAIT_ORDER = list(PORTRAITS)  # Npc3Portraits
 

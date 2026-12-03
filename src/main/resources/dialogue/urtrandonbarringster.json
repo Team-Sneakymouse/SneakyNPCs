@@ -1,0 +1,3566 @@
+{
+  "npc": "UrTrandonBarringster",
+  "label": "Talk",
+  "hint": "Haggle with Trandon over Pot Puppies",
+  "voice": {
+    "sound": "minecraft:block.note_block.guitar",
+    "pitch": 0.9,
+    "variance": 0.22,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urtra_met"
+        }
+      ]
+    },
+    {
+      "node": "moley_grudge",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_moley"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_moley_ok"
+        }
+      ]
+    },
+    {
+      "node": "dust_seen",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urtra_dust_seen"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_lie_taken"
+        },
+        {
+          "type": "has",
+          "item": "item-dragondust",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urtra_soil_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_soil_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_soil_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-rooted_dirt",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-block-flower_pot",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtra_treats_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_treats_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_treats_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urtra_hush_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_hush_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_hush_done"
+        },
+        {
+          "type": "has",
+          "item": "item-hushpuppies",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urtra_daphne_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_daphne_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_daphne_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-flower_pot",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urtra_egg_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_egg_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_egg_done"
+        },
+        {
+          "type": "has",
+          "item": "item-egg",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urtra_lie_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_lie_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_lie_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dragondust",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtra_pencils_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_pencils_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_pencils_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-arcane",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtra_key_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_key_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_key_done"
+        },
+        {
+          "type": "has",
+          "item": "item-skeletonkey",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urtra_quiz_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_quiz_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_quiz_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-light",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urtra_party_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_party_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_party_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urtra_hotdog_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_hotdog_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_hotdog_done"
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "node": "urtra_mole_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_mole_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_mole_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-butter",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urtra_glasses_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_glasses_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_q_glasses_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-glass_pane",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "sprout",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtra_q_daphne_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtra_sprout"
+        },
+        {
+          "type": "chance",
+          "percent": 30
+        }
+      ]
+    },
+    {
+      "node": "happy",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 8
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_sun",
+        "op_crab",
+        "op_seed",
+        "op_glasses",
+        "op_anson",
+        "op_walk",
+        "op_glory",
+        "op_ouzo",
+        "op_poseidon",
+        "op_jimmy",
+        "op_xavius",
+        "op_key",
+        "op_ticket"
+      ]
+    }
+  ],
+  "quests": {
+    "urtra_q_daphne": {
+      "title": "Daphne's Pot",
+      "summary": "Trandon wants a memorial pot for Daphne, the puppy lost in the Tower: a flower pot and shells."
+    },
+    "urtra_q_egg": {
+      "title": "Egg Camouflage",
+      "summary": "Trandon wants six eggs so his stolen dragon egg can hide among them."
+    },
+    "urtra_q_glasses": {
+      "title": "Fake Glasses",
+      "summary": "Trandon wants glass panes for a new pair of nonprescription glasses for his next identity."
+    },
+    "urtra_q_hotdog": {
+      "title": "Hot Dog",
+      "summary": "Anson rolled into a bonfire and turned into a hellhound. Trandon needs wet seaweed to smother him."
+    },
+    "urtra_q_hush": {
+      "title": "Hush Puppy Spy",
+      "summary": "Someone sells Hush Puppies at the Whisper Bar. Trandon wants two to study the competition."
+    },
+    "urtra_q_key": {
+      "title": "Lost Skeleton Key",
+      "summary": "Trandon lost his Bandito skeleton key somewhere. He wants a skeleton key back."
+    },
+    "urtra_q_lie": {
+      "title": "Dragon Evidence",
+      "summary": "Joaquim still doubts the dragon story. Trandon wants dragon dust to sprinkle as evidence."
+    },
+    "urtra_q_mole": {
+      "title": "Mole Pomade",
+      "summary": "Trandon's single mole hair needs conditioning in the sea air. Honey and butter, he says."
+    },
+    "urtra_q_party": {
+      "title": "Toga Party",
+      "summary": "Trandon is enrolling in yet another college under a fake name. He needs wine for the toga party."
+    },
+    "urtra_q_pencils": {
+      "title": "Draw Me a Door",
+      "summary": "Trandon's stolen colored pencils ran dry. He wants arcane scrolls of inspiration to draw doors again."
+    },
+    "urtra_q_quiz": {
+      "title": "Coober Rematch",
+      "summary": "Trandon got one point at Coober's quiz. He wants scrolls to study for a rematch on the beach."
+    },
+    "urtra_q_soil": {
+      "title": "Puppy Patch",
+      "summary": "Trandon needs soil and pots to plant a fresh batch of Pot Puppy seeds for his beach stall."
+    },
+    "urtra_q_treats": {
+      "title": "Puppy Boot Camp",
+      "summary": "Trandon is training his Pot Puppies for the great war and needs bones as rewards."
+    }
+  },
+  "nodes": {
+    "first_meeting": {
+      "text": "Halt! A customer! You look like someone who has never owned a puppy that grew out of the ground. Trandon Barringster. Founder of a noble line, seller of Pot Puppies, definitely not ancient.",
+      "options": [
+        {
+          "id": "urtra_fm_pup",
+          "text": "Pot Puppies?",
+          "next": "fm_puppies"
+        },
+        {
+          "id": "urtra_fm_old",
+          "text": "Definitely not ancient?",
+          "next": "fm_ancient"
+        },
+        {
+          "id": "urtra_fm_name",
+          "text": "I'm {name}.",
+          "next": "fm_name"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urtra_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_puppies": {
+      "text": "Puppies that grow from seeds! Plant, water, wait, and out pops a loyal little friend. They sell for a dime a dozen. I sell them for a dime a puppy. Business genius.",
+      "options": [
+        {
+          "id": "urtra_fmp_math",
+          "text": "That costs more.",
+          "next": "fm_math"
+        },
+        {
+          "id": "urtra_fmp_ok",
+          "text": "Nice to meet you.",
+          "next": "fm_gift"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_math": {
+      "text": "It's called margins, {name}. I've lived a very long time. Not ancient. Just long. Like a hallway.",
+      "options": [
+        {
+          "id": "urtra_fmm_ok",
+          "text": "Like a hallway.",
+          "next": "fm_gift"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "fm_ancient": {
+      "text": "I am a youthful elf of... twenty-two. I am enrolled at college. Several colleges. Under several names. Stop squinting at me, my birth certificate is in Old Elvish.",
+      "options": [
+        {
+          "id": "urtra_fma_ok",
+          "text": "Sure, twenty-two.",
+          "next": "fm_gift"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_name": {
+      "text": "{name}. Good name. I've used it. Twice, I think, back in the second Age. Kept it for one semester, then got expelled.",
+      "options": [
+        {
+          "id": "urtra_fmn_ok",
+          "text": "Expelled for what?",
+          "next": "fm_gift"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "fm_gift": {
+      "text": "Never mind that. Here, a free sample. Not a puppy, a bone. The puppy comes later, once you prove you can keep a bone alive. And whatever you do, don't look at the mole. You're looking at the mole.",
+      "options": [
+        {
+          "id": "urtra_fmg_take",
+          "text": "Thanks. I think.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-bone",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urtra_fmg_mole",
+          "text": "What mole?",
+          "next": "mole_nice_first"
+        },
+        {
+          "id": "urtra_fmg_no",
+          "text": "Keep your bone.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "mole_nice_first": {
+      "text": "Ha! What mole, indeed. You're a diplomat, {name}. The Grand Paladin would be proud. Glory to the Grand Paladin. Sorry. That just comes out now.",
+      "options": [
+        {
+          "id": "urtra_mnf_ok",
+          "text": "Glory to the... who?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "Pot Puppies! Get your Pot Puppies! Oh, it's you, {name}. What do you want, a puppy or a lecture?",
+      "options": [
+        {
+          "id": "urtra_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urtra_gr_shop",
+          "text": "Sell me a puppy.",
+          "next": "shop"
+        },
+        {
+          "id": "urtra_gr_wares",
+          "text": "Show me your wares.",
+          "next": "@hub"
+        }
+      ],
+      "alt": [
+        "Step right up, {name}! Puppies grown fresh this morning. Still a bit muddy. Adds character.",
+        "{name}! Glory to the Grand Paladin. Sorry, that just comes out now. Puppy?",
+        "Ah, {name}. Anson says hi. Anson is the one licking your boot. Buy something.",
+        "Welcome back, {name}. Weeks on this beach and I've only lied to eleven people. Personal record. Twelve now.",
+        "Ahoy, {name}. Ignore the singed smell. Someone lit a bonfire near the stock again. What'll it be?",
+        "{name}! My favourite customer. You're my only customer today. The crab doesn't count."
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    },
+    "op_sun": {
+      "text": "The sun is making my mole sweat, {name}. Moles shouldn't sweat. It's undignified. Do you have something cool? Not a puppy, I have plenty.",
+      "options": [
+        {
+          "id": "urtra_ops_mole",
+          "text": "Your mole?",
+          "next": "mole"
+        },
+        {
+          "id": "urtra_ops_back",
+          "text": "Stay in the shade.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "op_crab": {
+      "text": "A crab tried to steal a puppy this morning. I respect that. Then I kicked it into the sea. Respectfully. It came back with friends. Now we have a business arrangement.",
+      "options": [
+        {
+          "id": "urtra_opc_deal",
+          "text": "What arrangement?",
+          "next": "sales"
+        },
+        {
+          "id": "urtra_opc_back",
+          "text": "Good luck with that.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_seed": {
+      "text": "Look at this seed, {name}. Tiny. Brown. In a week, a puppy. A week away. Everything good is always a week away.",
+      "options": [
+        {
+          "id": "urtra_opd_buy",
+          "text": "I'll buy one.",
+          "next": "shop"
+        },
+        {
+          "id": "urtra_opd_back",
+          "text": "A week, sure.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_glasses": {
+      "text": "These glasses? No prescription. Just glass. I see perfectly. They're for the look. Scholarly. Trustworthy. People believe anything said through glasses.",
+      "options": [
+        {
+          "id": "urtra_to_glasses",
+          "text": "Need new ones?",
+          "next": "q_glasses",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_glasses_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_opg_back",
+          "text": "Very convincing.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_anson": {
+      "text": "Anson picked a lever once in the Tower. Nothing happened. Today Anson picked this spot on the beach. Also nothing happened. Anson is consistent. I respect consistency.",
+      "options": [
+        {
+          "id": "urtra_opa_who",
+          "text": "Who is Anson?",
+          "next": "anson"
+        },
+        {
+          "id": "urtra_opa_back",
+          "text": "Good boy, Anson.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_walk": {
+      "text": "A man ran his cart straight through my stall and yelled I'm walking here. I said, so are my puppies. He bought three. Guilt is a fine salesman.",
+      "options": [
+        {
+          "id": "urtra_opw_sales",
+          "text": "How are sales?",
+          "next": "sales"
+        },
+        {
+          "id": "urtra_opw_back",
+          "text": "Nice recovery.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_glory": {
+      "text": "Glory to the Grand Paladin! Sorry. Reflex. Somebody said Paladin over there and my mole hair stood straight up. It does that now. Puppy?",
+      "options": [
+        {
+          "id": "urtra_opgl_gpo",
+          "text": "Your mole hair?",
+          "next": "gpo_love"
+        },
+        {
+          "id": "urtra_opgl_back",
+          "text": "No puppy, thanks.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_ouzo": {
+      "text": "Someone gave me ouzo. Greek fire water, tastes of liquorice. I gave a sip to a puppy. Instant hellhound. Ten minutes of chaos. Best ten minutes all week.",
+      "options": [
+        {
+          "id": "urtra_opo_hh",
+          "text": "Hellhound?",
+          "next": "hellhound"
+        },
+        {
+          "id": "urtra_opo_back",
+          "text": "Please don't.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_poseidon": {
+      "text": "I tried to sell a puppy to Poseidon. Stood at the water and shouted offers for an hour. He didn't buy. Gods are cheap. Also wet.",
+      "options": [
+        {
+          "id": "urtra_opp_beach",
+          "text": "Tell me about Thalassa.",
+          "next": "t_beach"
+        },
+        {
+          "id": "urtra_opp_back",
+          "text": "Maybe next tide.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_jimmy": {
+      "text": "A fellow named Jimmy bought a puppy and named it Jimmy. Then another Jimmy came. I sold five puppies to five Jimmies. The sixth said more than five is a waste and left.",
+      "options": [
+        {
+          "id": "urtra_opj_shop",
+          "text": "Sell me one too.",
+          "next": "shop"
+        },
+        {
+          "id": "urtra_opj_back",
+          "text": "Classic Jimmies.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_xavius": {
+      "text": "Xavius keeps blowing his lifeguard whistle at me. I'm his ancestor. Many greats. He doesn't know. Next time I'm going to whistle back. Louder.",
+      "options": [
+        {
+          "id": "urtra_opx_fam",
+          "text": "His ancestor?",
+          "next": "fam_beach"
+        },
+        {
+          "id": "urtra_opx_back",
+          "text": "Whistle war. Nice.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_key": {
+      "text": "Have you seen my skeleton key? Bandito make. Opens anything. I had it a minute ago. Or a decade ago. Hard to tell at my age. My youthful age.",
+      "options": [
+        {
+          "id": "urtra_to_key",
+          "text": "I'll look for it.",
+          "next": "q_key",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_key_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_opk_back",
+          "text": "Haven't seen it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_ticket": {
+      "text": "Hold this ticket for me. No, wait, give it back. Xavius is looking. Tambok's Special Friend Show. Very rare. Very breakable. Very mine.",
+      "options": [
+        {
+          "id": "urtra_opt_what",
+          "text": "Tambok's what?",
+          "next": "tambok"
+        },
+        {
+          "id": "urtra_opt_back",
+          "text": "I didn't touch it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "shop": {
+      "text": "One Pot Puppy seed packet: twenty-five seeds. Smallest size they make. More than five is a waste, people say. Those people never had twenty-five puppies.",
+      "options": [
+        {
+          "id": "urtra_sh_care",
+          "text": "What do they need?",
+          "next": "shop_care"
+        },
+        {
+          "id": "urtra_sh_guar",
+          "text": "Any guarantees?",
+          "next": "shop_guarantee"
+        },
+        {
+          "id": "urtra_sh_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
+    },
+    "shop_care": {
+      "text": "Soil, water, love. Mostly soil. Pots optional, legally speaking. Keep them away from fire. Fire turns them into hellhounds and voids the warranty.",
+      "options": [
+        {
+          "id": "urtra_to_soil",
+          "text": "Need help with stock?",
+          "next": "q_soil",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_soil_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_shc_hh",
+          "text": "Hellhounds?",
+          "next": "hellhound"
+        },
+        {
+          "id": "urtra_shc_back",
+          "text": "Back.",
+          "next": "shop"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "shop_guarantee": {
+      "text": "Each puppy lives a full year. Phineas told me that, so it is either true or a hallucination. Then it turns into mulch and seeds. Recyclable! Very green.",
+      "options": [
+        {
+          "id": "urtra_shg_sad",
+          "text": "That's sad.",
+          "next": "shop_sad"
+        },
+        {
+          "id": "urtra_shg_back",
+          "text": "Back.",
+          "next": "shop"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "shop_sad": {
+      "text": "Sad? It's a subscription. Buy one puppy, get puppies forever. I invented that. I invent most things. Ask anyone. Don't ask Rhed.",
+      "options": [
+        {
+          "id": "urtra_shs_rhed",
+          "text": "Who is Rhed?",
+          "next": "rhed"
+        },
+        {
+          "id": "urtra_shs_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "sales": {
+      "text": "Sales are booming. I sold one puppy to a crab. The crab paid in sand. I accept sand. I also accept shells, olives and promises. Mostly promises.",
+      "options": [
+        {
+          "id": "urtra_to_hush",
+          "text": "Any competition?",
+          "next": "q_hush",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_hush_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_sa_beach",
+          "text": "Who else is here?",
+          "next": "gossip"
+        },
+        {
+          "id": "urtra_sa_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "hellhound": {
+      "text": "Pot Puppies are immune to fire. They turn into hellhounds instead and breathe fire. Put the fire out and you get your puppy back. No tricks. Totally no tricks.",
+      "options": [
+        {
+          "id": "urtra_to_hotdog",
+          "text": "Anson looks warm.",
+          "next": "q_hotdog",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_hotdog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_hh_kal",
+          "text": "Seen one tamed?",
+          "next": "kallark"
+        },
+        {
+          "id": "urtra_hh_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "anson": {
+      "text": "Anson! Best of my four. He climbed the Tower of Ultimate Wizardry in my arms. Picked a lever. Survived pot puppy chess. Now he sunbathes. He's earned it.",
+      "options": [
+        {
+          "id": "urtra_an_four",
+          "text": "Only four?",
+          "next": "daphne"
+        },
+        {
+          "id": "urtra_an_pet",
+          "text": "Can I pet him?",
+          "next": "anson_pet"
+        },
+        {
+          "id": "urtra_an_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "anson_pet": {
+      "text": "Gently. He rolls over if you scratch the left ear. That's his trick. Roll Over. He also does Beg. Here, he wants you to have this. He dug it up.",
+      "options": [
+        {
+          "id": "urtra_anp_take",
+          "text": "Thanks, Anson.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urtra_anp_back",
+          "text": "Good boy.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "topics": {
+      "text": "Talk? Fine. I have centuries of material. Pick a century. Or a subject.",
+      "options": [
+        {
+          "id": "urtra_tp_me",
+          "text": "About you.",
+          "next": "t_me"
+        },
+        {
+          "id": "urtra_tp_beach",
+          "text": "About the beach.",
+          "next": "t_beach"
+        },
+        {
+          "id": "urtra_tp_gpo",
+          "text": "The Grand Paladin.",
+          "next": "t_gpo"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "t_me": {
+      "text": "Me! My favourite subject. Founder of the Barringsters, climber of the Tower, owner of the finest mole in the Realms. Where shall we start?",
+      "options": [
+        {
+          "id": "urtra_tm_fam",
+          "text": "The Barringsters.",
+          "next": "fam"
+        },
+        {
+          "id": "urtra_tm_tower",
+          "text": "The Tower.",
+          "next": "tower"
+        },
+        {
+          "id": "urtra_tm_mole",
+          "text": "The mole.",
+          "next": "mole"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "fam": {
+      "text": "I started the Barringster line before magic was even born. Gave them a name, a rank, a crest. Then I got bored and left. Like a good father.",
+      "options": [
+        {
+          "id": "urtra_fa_beach",
+          "text": "Your family is here?",
+          "next": "fam_beach"
+        },
+        {
+          "id": "urtra_fa_bored",
+          "text": "Bored?",
+          "next": "fam_bored"
+        },
+        {
+          "id": "urtra_fa_back",
+          "text": "Back.",
+          "next": "t_me"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "fam_bored": {
+      "text": "Do you know how long a noble dinner lasts? Centuries. So I changed my face and my name and went to college. Over and over. Kept the mole, obviously. You don't hide art.",
+      "options": [
+        {
+          "id": "urtra_fb_col",
+          "text": "Many colleges?",
+          "next": "college"
+        },
+        {
+          "id": "urtra_fb_back",
+          "text": "Back.",
+          "next": "fam"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "college": {
+      "text": "Dozens. Heavy drinking, light studying. I met Rhed at one. He helped me hide a body. Lovely boy. We don't talk about the body.",
+      "options": [
+        {
+          "id": "urtra_co_body",
+          "text": "A body?!",
+          "next": "body",
+          "if": [
+            {
+              "type": "rep",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "id": "urtra_co_rhed",
+          "text": "Who is Rhed?",
+          "next": "rhed"
+        },
+        {
+          "id": "urtra_to_party",
+          "text": "Miss the parties?",
+          "next": "q_party",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_party_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "body": {
+      "text": "Did I say body? I meant a very large bag of laundry. That screamed. Briefly. Anyway it was surely an enemy of the Grand Paladin. Glory to the Grand Paladin. Next question.",
+      "options": [
+        {
+          "id": "urtra_bo_ok",
+          "text": "...Right.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_body_known"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "rhed": {
+      "text": "Rhedmun Kriel. Witch pirate. My best friend and loyal assistant. He'd do anything I say. I once told him to soil himself for an alibi. He did. True friendship.",
+      "options": [
+        {
+          "id": "urtra_rh_awful",
+          "text": "That's awful.",
+          "next": "rhed2"
+        },
+        {
+          "id": "urtra_rh_where",
+          "text": "Where is he now?",
+          "next": "rhed_where"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "rhed2": {
+      "text": "Awful? He solved half the Tower and let me take the credit. That's teamwork. When a pipe split him into three, I painted a 2 on the real one. Very caring.",
+      "options": [
+        {
+          "id": "urtra_rh2_back",
+          "text": "Very caring.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "rhed_where": {
+      "text": "Not on this beach. Probably standing in a corner somewhere, being creepy. Creepy guy in the corner, Reesi called him. I miss him. Don't tell him.",
+      "options": [
+        {
+          "id": "urtra_rhw_reesi",
+          "text": "Who is Reesi?",
+          "next": "reesi"
+        },
+        {
+          "id": "urtra_rhw_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "fam_beach": {
+      "text": "Half this beach is my descendants. Templeton, Xavius, Phineas, Jenathorn. They don't know I'm their great-great-many-greats grandfather. Here I go by Trent.",
+      "options": [
+        {
+          "id": "urtra_fbe_kids",
+          "text": "Tell me about them.",
+          "next": "fam_kids"
+        },
+        {
+          "id": "urtra_fbe_hide",
+          "text": "Why hide it?",
+          "next": "fam_hide"
+        },
+        {
+          "id": "urtra_fbe_back",
+          "text": "Back.",
+          "next": "fam"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "fam_kids": {
+      "text": "Xavius is the lifeguard, which is funny, because a boulder squashed him once. Jenathorn builds sandcastles. Phineas collects cards that don't exist. Templeton chases Phineas with medicine.",
+      "options": [
+        {
+          "id": "urtra_fk_phin",
+          "text": "Phineas?",
+          "next": "phin"
+        },
+        {
+          "id": "urtra_fk_xav",
+          "text": "Xavius?",
+          "next": "xav"
+        },
+        {
+          "id": "urtra_fk_jen",
+          "text": "Jenathorn?",
+          "next": "jen"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "phin": {
+      "text": "Phineas got my madness. They all got a little, but Phineas got the deluxe package. The family insanity, polished and gift wrapped. I'm very proud. Don't tell Templeton.",
+      "options": [
+        {
+          "id": "urtra_ph_tem",
+          "text": "Templeton?",
+          "next": "tem"
+        },
+        {
+          "id": "urtra_ph_back",
+          "text": "Back.",
+          "next": "fam_kids"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "tem": {
+      "text": "Templeton Barringster the Seventh. Bowler hat. Military. Ca-Rell's squad. He's the sensible one. Every family needs one, like a fire bucket. I keep handing him puppies to slow him down.",
+      "options": [
+        {
+          "id": "urtra_te_back",
+          "text": "Back.",
+          "next": "fam_kids"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "xav": {
+      "text": "Xavius froze a man with a Ray of Frost to steal a Tambok Ticket. A true Barringster. I have a Tambok Ticket too. He keeps looking at it. I sleep with one eye open.",
+      "options": [
+        {
+          "id": "urtra_xa_tam",
+          "text": "Tambok Ticket?",
+          "next": "tambok"
+        },
+        {
+          "id": "urtra_xa_back",
+          "text": "Back.",
+          "next": "fam_kids"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "jen": {
+      "text": "Jenathorn builds sandcastles. I told her I once owned a real castle. She asked which one. I said all of them, in order. She built me a little one. Two puppies live in it now.",
+      "options": [
+        {
+          "id": "urtra_je_back",
+          "text": "Adorable.",
+          "next": "fam_kids"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "fam_hide": {
+      "text": "If they knew, they'd want an inheritance. I have four puppies, a stolen egg and some colored pencils. That's the inheritance. Wait, don't write that down.",
+      "options": [
+        {
+          "id": "urtra_fh_egg",
+          "text": "A stolen egg?",
+          "next": "egg"
+        },
+        {
+          "id": "urtra_fh_back",
+          "text": "Back.",
+          "next": "fam_beach"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "tambok": {
+      "text": "A ticket to Tambok's Special Friend Show. Won it on Coober's quiz floor. Second place. Nobody knows what the show really is. I plan to enter Anson. He's very special. And friendly.",
+      "options": [
+        {
+          "id": "urtra_ta_coob",
+          "text": "Coober's quiz?",
+          "next": "coober"
+        },
+        {
+          "id": "urtra_ta_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "tower": {
+      "text": "The Tower of Ultimate Wizardry! I wanted it gone, back to the grassy field I remembered. So I brought old classmates and started climbing. Some of us came back.",
+      "options": [
+        {
+          "id": "urtra_to_reesi",
+          "text": "Some of you?",
+          "next": "reesi"
+        },
+        {
+          "id": "urtra_to_floors",
+          "text": "Best floor?",
+          "next": "floors"
+        },
+        {
+          "id": "urtra_to_back",
+          "text": "Back.",
+          "next": "t_me"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "reesi": {
+      "text": "Reesi Gandolin. Eaten by a dragon. Very sad. Huge dragon. I have its egg to prove it. It was definitely not because she jumped into lava. Dragon.",
+      "options": [
+        {
+          "id": "urtra_re_lie",
+          "text": "You're lying.",
+          "next": "reesi_deny",
+          "if": [
+            {
+              "type": "rep",
+              "max": 7
+            }
+          ]
+        },
+        {
+          "id": "urtra_re_truth",
+          "text": "Tell me the truth.",
+          "next": "reesi_truth",
+          "if": [
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "id": "urtra_to_lie",
+          "text": "Need evidence?",
+          "next": "q_lie",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_lie_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "reesi_deny": {
+      "text": "I never lie. I creatively narrate. Come back when we're closer and I might narrate less creatively.",
+      "options": [
+        {
+          "id": "urtra_rd_back",
+          "text": "Fair enough.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "reesi_truth": {
+      "text": "...Fine. Lava. One tricky jump, she said, the rest are fine. She called me Ancient, I called her TnA, she slapped me. I miss the slaps. Don't tell Joaquim.",
+      "options": [
+        {
+          "id": "urtra_rt_buf",
+          "text": "And Buford?",
+          "next": "buford_secret"
+        },
+        {
+          "id": "urtra_rt_ok",
+          "text": "Your secret's safe.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urtra_reesi_truth"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "buford_secret": {
+      "text": "Buford and Reesi had a secret fling. Rhed walked in on them. I knew too, and I kept it from everyone. I can keep secrets! Except just now. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urtra_bs_ok",
+          "text": "Lips sealed.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "floors": {
+      "text": "Floor four: clouds and colored pencils. I drew a door and it opened. Genius. Stole the pencils. Floor nine: chess with pot puppies. The puppies did most of the winning.",
+      "options": [
+        {
+          "id": "urtra_to_pencils",
+          "text": "Draw a door?",
+          "next": "q_pencils",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_pencils_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_fl_chess",
+          "text": "Puppy chess?",
+          "next": "chess"
+        },
+        {
+          "id": "urtra_fl_back",
+          "text": "Back.",
+          "next": "tower"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "chess": {
+      "text": "The Great Pot Puppy Master Douglas Oggo. Pupper Doggo, for short. Pawns that reach the far end become special dogs. Kings that death roll you. I took notes. For the war.",
+      "options": [
+        {
+          "id": "urtra_ch_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urtra_ch_back",
+          "text": "Back.",
+          "next": "tower"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "egg": {
+      "text": "Stole it from Vlaurunga on the fourth floor. A real dragon egg. It's in my satchel, sunbathing. If a large angry dragon asks, you've never seen an egg.",
+      "options": [
+        {
+          "id": "urtra_to_egg",
+          "text": "Hide it better?",
+          "next": "q_egg",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_egg_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_eg_back",
+          "text": "What egg?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "mole": {
+      "text": "My mole is not hideous. It is distinguished. It has a single hair. One hair, {name}. Do you know how hard it is to grow just one?",
+      "options": [
+        {
+          "id": "urtra_mo_nice",
+          "text": "It's lovely.",
+          "next": "mole_nice"
+        },
+        {
+          "id": "urtra_mo_moley",
+          "text": "Okay, Moley.",
+          "next": "moley"
+        },
+        {
+          "id": "urtra_to_mole",
+          "text": "Need mole care?",
+          "next": "q_mole",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_mole_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "mole_nice": {
+      "text": "Finally, someone with taste. The hair thanks you. It's waving. Do you see it waving? It only waves for friends.",
+      "options": [
+        {
+          "id": "urtra_mn_ok",
+          "text": "I see it.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "moley": {
+      "text": "WHAT did you call me? Nobody calls me that. Buford called me Old Moley once and I threw him toward the lava. Briefly. He was fine. Mostly.",
+      "options": [
+        {
+          "id": "urtra_ml_sorry",
+          "text": "Sorry!",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "rep",
+          "amount": -2
+        },
+        {
+          "type": "flag",
+          "flag": "urtra_moley"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "moley_grudge": {
+      "text": "Oh. It's the one who said the M word. I've forgiven you. Completely. My puppies haven't. Anson, stop growling. Anson.",
+      "options": [
+        {
+          "id": "urtra_mg_sorry",
+          "text": "Truly sorry.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_moley_ok"
+            }
+          ]
+        },
+        {
+          "id": "urtra_mg_again",
+          "text": "Moley.",
+          "next": "moley_again"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "moley_again": {
+      "text": "Twice. You've said it twice. I'm writing your name in my book, {name}. Very small letters. The book is mostly names. Most of them are crossed out.",
+      "options": [
+        {
+          "id": "urtra_mga_sorry",
+          "text": "Okay, okay, sorry.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": -1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_moley_ok"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "t_beach": {
+      "text": "Thalassa! Pink sky, warm sea, olives everywhere, columns nobody needed. The waves never stop. I tried to sell the sea a puppy. It said nothing. Rude.",
+      "options": [
+        {
+          "id": "urtra_tb_who",
+          "text": "Who's here?",
+          "next": "gossip"
+        },
+        {
+          "id": "urtra_tb_sales",
+          "text": "Selling well?",
+          "next": "sales"
+        },
+        {
+          "id": "urtra_tb_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "gossip": {
+      "text": "Kallark has a pot puppy called Annihilus. Dave set it on fire once. Coober runs trivia. He gave me one point in the Tower. One. I'm still mad.",
+      "options": [
+        {
+          "id": "urtra_go_kal",
+          "text": "Kallark?",
+          "next": "kallark"
+        },
+        {
+          "id": "urtra_go_coob",
+          "text": "Coober?",
+          "next": "coober"
+        },
+        {
+          "id": "urtra_go_more",
+          "text": "More gossip.",
+          "next": "gossip2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "kallark": {
+      "text": "Annihilus the Living Death That Walks. Best puppy name in history. Dave's fireball made him a hellhound and he puffed himself back out alone. Kallark plays frisbee with Trusty now. Wholesome. Gross.",
+      "options": [
+        {
+          "id": "urtra_ka_hh",
+          "text": "Hellhounds?",
+          "next": "hellhound"
+        },
+        {
+          "id": "urtra_ka_back",
+          "text": "Back.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "coober": {
+      "text": "Coober's quiz! Rhed got three points and a legendary spoon. I got one point and a Tambok Ticket. So I won, obviously. He still owes me a rematch.",
+      "options": [
+        {
+          "id": "urtra_to_quiz",
+          "text": "Want a rematch?",
+          "next": "q_quiz",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_quiz_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_cb_tam",
+          "text": "Tambok Ticket?",
+          "next": "tambok"
+        },
+        {
+          "id": "urtra_cb_back",
+          "text": "Back.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "gossip2": {
+      "text": "Virgo Sunsword fought a ship steered by a pot puppy named Cooper. Ca-Rell surfs. Cecilia hides from someone. Gwyneth dated Xavius. I hide from Joaquim. We all hide from something.",
+      "options": [
+        {
+          "id": "urtra_g2_joa",
+          "text": "Why Joaquim?",
+          "next": "reesi"
+        },
+        {
+          "id": "urtra_g2_back",
+          "text": "Back.",
+          "next": "gossip"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "t_gpo": {
+      "text": "The Grand Paladin Order! Glory to the Grand Paladin! I've loved the GPO for always. Since forever. Since I woke up on this beach. Same thing.",
+      "options": [
+        {
+          "id": "urtra_tg_love",
+          "text": "You love the GPO?",
+          "next": "gpo_love"
+        },
+        {
+          "id": "urtra_tg_war",
+          "text": "About the war.",
+          "next": "war"
+        },
+        {
+          "id": "urtra_tg_mon",
+          "text": "About Monica.",
+          "next": "monica"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "gpo_love": {
+      "text": "A thousand years I hated every order, guild and crown. Then Monica smiled at me, and now my mole hair stands up whenever anyone says Grand Paladin. Watch. Grand Paladin. See?",
+      "options": [
+        {
+          "id": "urtra_gl_moved",
+          "text": "It moved!",
+          "next": "gpo_hair"
+        },
+        {
+          "id": "urtra_gl_back",
+          "text": "Back.",
+          "next": "t_gpo"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "gpo_hair": {
+      "text": "Salutes every time. Very patriotic hair. I'd give you a lock of it as a souvenir, but I only have the one. Have a cookie instead. A paladin cookie. It's just a cookie.",
+      "options": [
+        {
+          "id": "urtra_gh_take",
+          "text": "Thanks.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urtra_gh_back",
+          "text": "Back.",
+          "next": "t_gpo"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "monica": {
+      "text": "Monica Rupert pulled us all out of the collapse. Me, my puppies, my egg. I hadn't felt happy in centuries. Then, Thalassa. Now I'm happy. Very happy. Suspiciously happy.",
+      "options": [
+        {
+          "id": "urtra_mon_sus",
+          "text": "Suspiciously?",
+          "next": "monica2"
+        },
+        {
+          "id": "urtra_mon_back",
+          "text": "Back.",
+          "next": "t_gpo"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "monica2": {
+      "text": "No. Not suspicious. Happy. Glory to the Grand Paladin. What were we talking about? Puppies. Buy puppies.",
+      "options": [
+        {
+          "id": "urtra_mo2_back",
+          "text": "...Puppies.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "war": {
+      "text": "The great war is coming. When the Grand Paladin calls, I'll march with eight hundred Pot Puppies. Then I'll throw them all in a fire. Eight hundred hellhounds. Checkmate.",
+      "options": [
+        {
+          "id": "urtra_wa_horr",
+          "text": "That's horrible.",
+          "next": "war2"
+        },
+        {
+          "id": "urtra_to_treats",
+          "text": "Can I help?",
+          "next": "q_treats",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_treats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_wa_back",
+          "text": "Back.",
+          "next": "t_gpo"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "war2": {
+      "text": "It's tactics, {name}. Pupper Doggo taught me. Pawns reach the far end and become special dogs. And they come back as seeds anyway. Nobody really dies. Except Daphne.",
+      "options": [
+        {
+          "id": "urtra_w2_daph",
+          "text": "Daphne?",
+          "next": "daphne"
+        },
+        {
+          "id": "urtra_w2_back",
+          "text": "Back.",
+          "next": "t_gpo"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "daphne": {
+      "text": "Daphne. One of my puppies. She didn't make it out of the Tower. I went back down a whole floor looking for her. Found a dragon egg instead. Not the same.",
+      "options": [
+        {
+          "id": "urtra_to_daphne",
+          "text": "Remember her?",
+          "next": "q_daphne",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtra_q_daphne_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_da_back",
+          "text": "I'm sorry.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "dust_seen": {
+      "text": "Is that dragon dust on you? Put it away! If Vlaurunga smells it she'll come looking for the egg. Actually, wait. Don't put it away. I have an idea. A lie, really. Same thing.",
+      "options": [
+        {
+          "id": "urtra_ds_lie",
+          "text": "A lie?",
+          "next": "reesi"
+        },
+        {
+          "id": "urtra_ds_back",
+          "text": "I'll hide it.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urtra_dust_seen"
+        }
+      ],
+      "once": true,
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "sprout": {
+      "text": "{name}! Look at Daphne's pot! A sprout! Pot Puppies turn back into seeds, you know. It could be Daphne. It could be a weed. I'm calling it Daphne either way.",
+      "options": [
+        {
+          "id": "urtra_sp_yes",
+          "text": "Welcome back, Daphne.",
+          "next": "sprout2",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_sprout"
+            }
+          ]
+        },
+        {
+          "id": "urtra_sp_weed",
+          "text": "Looks like a weed.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "sprout2": {
+      "text": "She sneezed! Weeds don't sneeze! Here, take something, I'm emotional. Don't tell anyone I was emotional. Glory to the Grand Paladin, for bringing everyone back.",
+      "options": [
+        {
+          "id": "urtra_sp2_take",
+          "text": "Glory to Daphne.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-earthPetal",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "happy": {
+      "text": "{name}. Can I tell you something? I haven't felt happy in centuries. Then I came here. Now I'm happy every minute. Every single minute. Is that normal? Is that allowed?",
+      "options": [
+        {
+          "id": "urtra_hp_ok",
+          "text": "Are you okay?",
+          "next": "happy2"
+        },
+        {
+          "id": "urtra_hp_back",
+          "text": "Enjoy it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "happy2": {
+      "text": "Never better. Glory to the Grand Paladin. Hm? Did I just twitch? Puppies don't notice twitching. Buy a puppy.",
+      "options": [
+        {
+          "id": "urtra_hp2_back",
+          "text": "Sure, Trandon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "q_soil": {
+      "text": "Sand is no good for puppies. They come up crunchy. Bring me five clumps of rooted dirt and three flower pots and I'll plant a whole new litter. Pots are optional, but they look professional.",
+      "options": [
+        {
+          "id": "urtra_qsoil_yes",
+          "text": "I'll do it.",
+          "next": "q_soil_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_soil_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qsoil_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "q_soil_ok": {
+      "text": "Splendid. Dirt and pots. Pots and dirt. The puppies will grow up rooted. Literally.",
+      "options": [
+        {
+          "id": "urtra_qsoil_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "q_treats": {
+      "text": "An army marches on its stomach. A puppy army marches on bones. Bring me ten bones and I'll drill them until they can sit, stay and death roll on command.",
+      "options": [
+        {
+          "id": "urtra_qtreats_yes",
+          "text": "I'll do it.",
+          "next": "q_treats_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_treats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qtreats_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "q_treats_ok": {
+      "text": "Ten bones. For the Grand Paladin. And for Anson, who will eat at least four.",
+      "options": [
+        {
+          "id": "urtra_qtreats_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "q_hush": {
+      "text": "There's a rival selling Hush Puppies at some Whisper Bar. Silent puppies! Brilliant! Terrifying! Bring me two so I can study them. Don't let them see you.",
+      "options": [
+        {
+          "id": "urtra_qhush_yes",
+          "text": "I'll do it.",
+          "next": "q_hush_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_hush_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qhush_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "q_hush_ok": {
+      "text": "Be quiet about it. They're hush puppies. They'll hear you coming. Or not, actually.",
+      "options": [
+        {
+          "id": "urtra_qhush_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "q_daphne": {
+      "text": "I want a little memorial for Daphne. One flower pot, five sea shells around the rim. Puppies come back as seeds, you know. Maybe she'll find the pot. Don't make it weird.",
+      "options": [
+        {
+          "id": "urtra_qdaphne_yes",
+          "text": "For Daphne.",
+          "next": "q_daphne_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_daphne_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qdaphne_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 2040
+      }
+    },
+    "q_daphne_ok": {
+      "text": "Thank you. I'm not crying. The sun is in my glasses. They don't even have lenses.",
+      "options": [
+        {
+          "id": "urtra_qdaphne_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "q_egg": {
+      "text": "Where do you hide a stolen dragon egg? Among other eggs! Bring me six eggs. Ordinary ones. If Vlaurunga comes, she'll have to guess. Seven eggs. Cup and ball, dragon edition.",
+      "options": [
+        {
+          "id": "urtra_qegg_yes",
+          "text": "I'll do it.",
+          "next": "q_egg_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_egg_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qegg_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "q_egg_ok": {
+      "text": "Six eggs. Not seven. Seven would be suspicious. Six is a breakfast.",
+      "options": [
+        {
+          "id": "urtra_qegg_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "q_lie": {
+      "text": "Joaquim keeps asking questions. A lie needs props, {name}. Bring me three pinches of dragon dust. I'll sprinkle it on Reesi's old hat. Instant dragon crime scene.",
+      "options": [
+        {
+          "id": "urtra_qlie_yes",
+          "text": "I'll do it.",
+          "next": "q_lie_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_lie_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qlie_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "q_lie_ok": {
+      "text": "Three pinches. Rhed used to do these jobs. He'd also cry about it. You're much better.",
+      "options": [
+        {
+          "id": "urtra_qlie_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "q_pencils": {
+      "text": "On floor four I drew a door and it opened. These pencils have gone dry since. Bring three arcane Scrolls of Inspiration and I'll draw a door to anywhere. Probably a pantry.",
+      "options": [
+        {
+          "id": "urtra_qpencils_yes",
+          "text": "I'll do it.",
+          "next": "q_pencils_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_pencils_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qpencils_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "q_pencils_ok": {
+      "text": "Three scrolls. I'll draw a door to the Grand Paladin's office. To say hello. And glory.",
+      "options": [
+        {
+          "id": "urtra_qpencils_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "q_key": {
+      "text": "Find me a skeleton key, {name}. Any skeleton key. Mine opened anything. I've checked everywhere except my pockets. Pockets are for amateurs.",
+      "options": [
+        {
+          "id": "urtra_qkey_yes",
+          "text": "I'll do it.",
+          "next": "q_key_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_key_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qkey_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "q_key_ok": {
+      "text": "Excellent. I'll check the sand. And the puppies. And the crab. Not my pockets.",
+      "options": [
+        {
+          "id": "urtra_qkey_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "q_quiz": {
+      "text": "Coober's doing trivia on the beach again. One point, last time. One! Bring me four light Scrolls of Inspiration to study from. This time I'll get two points.",
+      "options": [
+        {
+          "id": "urtra_qquiz_yes",
+          "text": "I'll do it.",
+          "next": "q_quiz_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_quiz_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qquiz_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "q_quiz_ok": {
+      "text": "Four scrolls. I'll memorise them. Or eat them. One of those helps.",
+      "options": [
+        {
+          "id": "urtra_qquiz_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "q_party": {
+      "text": "I've enrolled in a new college. Thalassa Polytechnic. Name: Trent. Age: twenty-two. There's a toga party. Bring five bottles of wine. Nobody makes friends sober.",
+      "options": [
+        {
+          "id": "urtra_qparty_yes",
+          "text": "I'll do it.",
+          "next": "q_party_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_party_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qparty_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "q_party_ok": {
+      "text": "Five wines. I'll tell them I'm a freshman. My mole will tell them I'm a sophomore.",
+      "options": [
+        {
+          "id": "urtra_qparty_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "q_hotdog": {
+      "text": "Anson rolled into a bonfire. He's a hellhound again. Breathing fire at the gulls. Bring me eight sea weed, nice and wet. I'll wrap him up like a sushi roll and he'll puff out.",
+      "options": [
+        {
+          "id": "urtra_qhotdog_yes",
+          "text": "I'll do it.",
+          "next": "q_hotdog_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_hotdog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qhotdog_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "q_hotdog_ok": {
+      "text": "Hurry. He just set a beach towel on fire. It was Gwyneth's. She's calling it work.",
+      "options": [
+        {
+          "id": "urtra_qhotdog_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "q_mole": {
+      "text": "The salt air is drying my mole hair. Its shine is slipping. Bring me two honey and one butter. My own pomade recipe. Ancient recipe. Youthful, I mean. Youthful recipe.",
+      "options": [
+        {
+          "id": "urtra_qmole_yes",
+          "text": "I'll do it.",
+          "next": "q_mole_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_mole_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qmole_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "q_mole_ok": {
+      "text": "Wonderful. Remember, it's distinguished. Not hideous. Distinguished. Say it with me.",
+      "options": [
+        {
+          "id": "urtra_qmole_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "q_glasses": {
+      "text": "My next identity needs new glasses. Bigger ones. No prescription, just glass. Bring me two glass panes. Nobody suspects a man in big glasses. Except Templeton.",
+      "options": [
+        {
+          "id": "urtra_qglasses_yes",
+          "text": "I'll do it.",
+          "next": "q_glasses_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtra_q_glasses_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtra_qglasses_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "q_glasses_ok": {
+      "text": "Two panes. I'll be unrecognisable. The mole stays, of course. It's the whole look.",
+      "options": [
+        {
+          "id": "urtra_qglasses_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "urtra_soil_tdone": {
+      "text": "Planted! In a week, twenty-five puppies. A week away. Here, take a cut of future profits, {name}.",
+      "options": [
+        {
+          "id": "urtra_q_soil_tdone_paid",
+          "text": "Pleasure doing business.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-rooted_dirt",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-block-flower_pot",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-rooted_dirt",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-block-flower_pot",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "money-silver",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_soil_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urtra_soil_tin": {
+      "text": "Is that dirt? Real dirt? And pots! You beautiful gardener. Hand it over before a crab buries it.",
+      "options": [
+        {
+          "id": "urtra_q_soil_tin_give",
+          "text": "Dirt and pots.",
+          "next": "urtra_soil_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-rooted_dirt",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-block-flower_pot",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_soil_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urtra_treats_tdone": {
+      "text": "Sit! Stay! Death roll! They did two of three. Glory to the Grand Paladin. Here, {name}.",
+      "options": [
+        {
+          "id": "urtra_q_treats_tdone_paid",
+          "text": "For the war.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_treats_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urtra_treats_tin": {
+      "text": "Bones! Ten of them! The troops are drooling. Anson is drooling the most. Is that for us?",
+      "options": [
+        {
+          "id": "urtra_q_treats_tin_give",
+          "text": "Ten bones.",
+          "next": "urtra_treats_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_treats_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urtra_hush_tdone": {
+      "text": "They're... fried dough. Not puppies. I've been worried for nothing. Delicious nothing. Here, {name}.",
+      "options": [
+        {
+          "id": "urtra_q_hush_tdone_paid",
+          "text": "Enjoy the snack.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hushpuppies",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-hushpuppies",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "money-silver",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_hush_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urtra_hush_tin": {
+      "text": "Is that them? The Hush Puppies? Quick, before they bark. Or don't bark. Hand them over.",
+      "options": [
+        {
+          "id": "urtra_q_hush_tin_give",
+          "text": "Two hush puppies.",
+          "next": "urtra_hush_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-hushpuppies",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_hush_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urtra_daphne_tdone": {
+      "text": "There. Shells around the rim, sea view. She'd have liked it. Thank you, {name}. Truly.",
+      "options": [
+        {
+          "id": "urtra_q_daphne_tdone_paid",
+          "text": "Rest well, Daphne.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-flower_pot",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-flower_pot",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-earthPetal",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_daphne_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urtra_daphne_tin": {
+      "text": "A pot and shells. For Daphne. You remembered. Is that it?",
+      "options": [
+        {
+          "id": "urtra_q_daphne_tin_give",
+          "text": "For Daphne.",
+          "next": "urtra_daphne_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-flower_pot",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_daphne_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urtra_egg_tdone": {
+      "text": "Shuffled! Now even I don't know which is the dragon. That's a problem for later. Here, {name}.",
+      "options": [
+        {
+          "id": "urtra_q_egg_tdone_paid",
+          "text": "Good luck, Vlaurunga.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-egg",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_egg_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urtra_egg_tin": {
+      "text": "Eggs! Six of them! Quick, stand in front of me while I shuffle. Is that all six?",
+      "options": [
+        {
+          "id": "urtra_q_egg_tin_give",
+          "text": "Six eggs.",
+          "next": "urtra_egg_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_egg_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urtra_lie_tdone": {
+      "text": "Sprinkled. It looks so dragony. Joaquim cried and hugged me. Lying works, {name}. Take this.",
+      "options": [
+        {
+          "id": "urtra_q_lie_tdone_paid",
+          "text": "I saw nothing.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dragondust",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dragondust",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_lie_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urtra_lie_tin": {
+      "text": "Dragon dust! Three pinches! Evidence! Joaquim will have to believe me now. Is that for me?",
+      "options": [
+        {
+          "id": "urtra_q_lie_tin_give",
+          "text": "Here's your evidence.",
+          "next": "urtra_lie_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dragondust",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_lie_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urtra_pencils_tdone": {
+      "text": "I drew a door. It opened onto a pantry. Told you. Free olives! Here, have some light reading, {name}.",
+      "options": [
+        {
+          "id": "urtra_q_pencils_tdone_paid",
+          "text": "Nice door.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-arcane",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-arcane",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_pencils_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urtra_pencils_tin": {
+      "text": "Arcane scrolls! The pencils are already twitching. Are those for my door?",
+      "options": [
+        {
+          "id": "urtra_q_pencils_tin_give",
+          "text": "Three scrolls.",
+          "next": "urtra_pencils_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-arcane",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_pencils_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urtra_key_tdone": {
+      "text": "Found mine. Right where J.J. said, in my pocket under the glasses. Now I have two. Here, for your honesty.",
+      "options": [
+        {
+          "id": "urtra_q_key_tdone_paid",
+          "text": "Check pockets first.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-skeletonkey",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-skeletonkey",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-treasurekey",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_key_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urtra_key_tin": {
+      "text": "A skeleton key! Wait. Let me check my pocket first. Under the glasses. Oh no. Is that one for me?",
+      "options": [
+        {
+          "id": "urtra_q_key_tin_give",
+          "text": "Take it anyway.",
+          "next": "urtra_key_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-skeletonkey",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_key_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urtra_quiz_tdone": {
+      "text": "I studied all night. Coober asked what a puppy is. I said a seed with ambition. Two points! Here, {name}.",
+      "options": [
+        {
+          "id": "urtra_q_quiz_tdone_paid",
+          "text": "Champion.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-light",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_quiz_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urtra_quiz_tin": {
+      "text": "Study scrolls! Four of them! Coober is going down. Are those mine?",
+      "options": [
+        {
+          "id": "urtra_q_quiz_tin_give",
+          "text": "Four scrolls.",
+          "next": "urtra_quiz_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_quiz_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urtra_party_tdone": {
+      "text": "Trent is very popular now. Trent was elected class president. Trent will be expelled by Friday. Here.",
+      "options": [
+        {
+          "id": "urtra_q_party_tdone_paid",
+          "text": "Go, Trent.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_party_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urtra_party_tin": {
+      "text": "Wine! Five bottles! I can hear the toga party already. Is that for Trent?",
+      "options": [
+        {
+          "id": "urtra_q_party_tin_give",
+          "text": "Party on, Trent.",
+          "next": "urtra_party_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_party_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urtra_hotdog_tdone": {
+      "text": "Fsssh. Puppy again. Smells of kelp and regret. Anson thanks you. Here, a hot dog. Too soon?",
+      "options": [
+        {
+          "id": "urtra_q_hotdog_tdone_paid",
+          "text": "Too soon.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 8
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 8
+            },
+            {
+              "type": "item",
+              "item": "item-hotdog",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_hotdog_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urtra_hotdog_tin": {
+      "text": "Seaweed! Wet seaweed! Quick, he's chasing a gull. Is that for Anson?",
+      "options": [
+        {
+          "id": "urtra_q_hotdog_tin_give",
+          "text": "Wrap him up.",
+          "next": "urtra_hotdog_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_hotdog_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urtra_mole_tdone": {
+      "text": "Look at it shine. Distinguished. Gulls are landing on it. That's admiration. Here, {name}.",
+      "options": [
+        {
+          "id": "urtra_q_mole_tdone_paid",
+          "text": "Very distinguished.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-butter",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-butter",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_mole_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urtra_mole_tin": {
+      "text": "Honey and butter! My pomade! The hair is already reaching for it. Is that for me?",
+      "options": [
+        {
+          "id": "urtra_q_mole_tin_give",
+          "text": "For the hair.",
+          "next": "urtra_mole_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-butter",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_mole_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "urtra_glasses_tdone": {
+      "text": "How do I look? Like a stranger? Perfect. I'm Trent now. I was Trent before. Here, {name}.",
+      "options": [
+        {
+          "id": "urtra_q_glasses_tdone_paid",
+          "text": "Hello, Trent.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-glass_pane",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-glass_pane",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtra_q_glasses_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "urtra_glasses_tin": {
+      "text": "Glass panes! Big ones! My next face is going to be so convincing. Are those for me?",
+      "options": [
+        {
+          "id": "urtra_q_glasses_tin_give",
+          "text": "Two glass panes.",
+          "next": "urtra_glasses_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-glass_pane",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urtra_q_glasses_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    }
+  }
+}

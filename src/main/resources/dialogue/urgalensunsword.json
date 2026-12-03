@@ -1,0 +1,3919 @@
+{
+  "npc": "UrGalenSunsword",
+  "label": "Talk",
+  "hint": "Report to Captain Galen Sunsword",
+  "voice": {
+    "sound": "minecraft:block.note_block.guitar",
+    "pitch": 0.85,
+    "variance": 0.1,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urgal_met"
+        }
+      ]
+    },
+    {
+      "node": "census_ready",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_ashes_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urgal_q_specs_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urgal_q_pearl_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urgal_q_mirror_done"
+        },
+        {
+          "type": "flag",
+          "flag": "urgal_q_keys_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_census_taken"
+        }
+      ]
+    },
+    {
+      "node": "census_after",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_census_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_census_heard"
+        }
+      ]
+    },
+    {
+      "node": "s_exp",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-EXP",
+          "amount": 1
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_frat"
+        }
+      ]
+    },
+    {
+      "node": "urgal_ashes_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_ashes_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_ashes_done"
+        },
+        {
+          "type": "has",
+          "item": "item-ashes",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urgal_specs_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_specs_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_specs_done"
+        },
+        {
+          "type": "has",
+          "item": "item-glassShards",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urgal_pearl_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_pearl_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_pearl_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pearl-raw",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urgal_mirror_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_mirror_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_mirror_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-glass_pane",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urgal_keys_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_keys_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_keys_done"
+        },
+        {
+          "type": "has",
+          "item": "item-treasurekey",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urgal_census_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_census_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_census_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-pearl-exquisite",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urgal_ale_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_ale_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_ale_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dwarvenale",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urgal_moose_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_moose_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_moose_done"
+        },
+        {
+          "type": "has",
+          "item": "item-lettuce",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-carrot",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urgal_dog_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_dog_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_dog_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urgal_forgery_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_forgery_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_forgery_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urgal_sister_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_sister_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_sister_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-cherry",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urgal_lotus_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_lotus_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_lotus_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dragondust",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urgal_chains_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urgal_q_chains_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_q_chains_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-chain",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "s_whisper",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 8
+        },
+        {
+          "type": "noflag",
+          "flag": "urgal_whisper"
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_spyglass",
+        "op_coat",
+        "op_count",
+        "op_lawyers",
+        "op_recruit",
+        "op_oldgods",
+        "op_moose",
+        "op_gwyn",
+        "op_ouzo",
+        "op_crimedog",
+        "op_war"
+      ]
+    }
+  ],
+  "quests": {
+    "urgal_q_ashes": {
+      "title": "Puffs of Smoke",
+      "summary": "Galen thinks dead book-people Nisovins leave ash piles. Bring 5 Ashes as evidence."
+    },
+    "urgal_q_specs": {
+      "title": "Goggle Glass",
+      "summary": "Someone keeps breaking Nisovin's Gnomish Spectacles. Bring 6 Glass Shards from the beach."
+    },
+    "urgal_q_pearl": {
+      "title": "Pearl of Hindsight",
+      "summary": "One of these may be Nisovin's Pearl of Hindsight. Bring Galen 4 Raw Pearls."
+    },
+    "urgal_q_mirror": {
+      "title": "Mirror Images",
+      "summary": "Some Nisovins may be reflections. Bring 6 Glass Panes for Galen's mirror trap."
+    },
+    "urgal_q_keys": {
+      "title": "Bait the Wizard",
+      "summary": "Nisovin can't resist a key. Bring 2 Treasure Keys for Galen to dangle off the pier."
+    },
+    "urgal_q_census": {
+      "title": "The Nisovin Census",
+      "summary": "Final proof for the Grand Paladin: 5 Sea Shells and 1 Exquisite Pearl to match Nisovin's dig holes."
+    },
+    "urgal_q_ale": {
+      "title": "Squad Reunion",
+      "summary": "Galen wants a milder reunion with his old squad. Bring 5 Dwarven Ales. No E.X.X.X.P."
+    },
+    "urgal_q_moose": {
+      "title": "Tarandos Snacks",
+      "summary": "Galen's elk is off his feed. Olives don't agree with him. Bring 5 Lettuce and 5 Carrots."
+    },
+    "urgal_q_dog": {
+      "title": "Crime Dog Treats",
+      "summary": "Crime Dog the Pot Puppy is sulking under a pier. Bring 6 Bones to lure her out."
+    },
+    "urgal_q_forgery": {
+      "title": "Peace for Sallazhar",
+      "summary": "Galen's lawyer got Sallazhar arrested once. Bring 3 Wines as a peace offering."
+    },
+    "urgal_q_sister": {
+      "title": "Sweets for Gwyneth",
+      "summary": "Galen wants to make up with his twin. Bring 3 Honey and 3 Cherries, like old times."
+    },
+    "urgal_q_lotus": {
+      "title": "Dear Quintara",
+      "summary": "Galen is returning Quintara's dragon gifts, firmly. Bring 3 Dragon Dust."
+    },
+    "urgal_q_chains": {
+      "title": "Honor Chains",
+      "summary": "Johnny Feo's arrested again and Galen misses chaining people. Bring 5 Chains."
+    }
+  },
+  "nodes": {
+    "first_meeting": {
+      "text": "Halt! Captain Galen Sunsword, Blade of the Realm, private investigator, on vacation. Mostly. You are not a Nisovin. Good. Name?",
+      "options": [
+        {
+          "id": "urgal_fm_name",
+          "text": "I'm {name}.",
+          "next": "fm_name"
+        },
+        {
+          "id": "urgal_fm_nis",
+          "text": "What's a Nisovin?",
+          "next": "fm_nis"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgal_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_name": {
+      "text": "{name}. Noted. Filed. Cross-referenced. Forgive the spyglass. I am counting wizards on the horizon. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urgal_fmn_wiz",
+          "text": "Counting wizards?",
+          "next": "fm_nis"
+        },
+        {
+          "id": "urgal_fmn_coat",
+          "text": "Aren't you hot?",
+          "next": "fm_coat"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_coat": {
+      "text": "In a fur winter coat and full plate, on a beach, under a pink sun? Yes. Extremely. A Sunsword does not remove his coat. Ever. It has a crest.",
+      "options": [
+        {
+          "id": "urgal_fmc_nis",
+          "text": "So, wizards?",
+          "next": "fm_nis"
+        },
+        {
+          "id": "urgal_fmc_bye",
+          "text": "Stay hydrated.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "fm_nis": {
+      "text": "Nisovin. Keen wizard, white beard, swirly moustache, rainbow wand. He once wrote so many books about himself that a whole village of book people BECAME him.",
+      "options": [
+        {
+          "id": "urgal_fmi_more",
+          "text": "Go on.",
+          "next": "fm_nis2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_nis2": {
+      "text": "Monica saved everyone when the universe fell. Everyone. Including every last Nisovin. One is on this beach with a metal detector. The rest? Unaccounted for.",
+      "options": [
+        {
+          "id": "urgal_fmi2_help",
+          "text": "I could help.",
+          "next": "case"
+        },
+        {
+          "id": "urgal_fmi2_later",
+          "text": "Sounds like a you problem.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "greet": {
+      "text": "{name}. Report. Seen any wizards with swirly moustaches? No? Then what brings you to my stretch of sand?",
+      "options": [
+        {
+          "id": "urgal_gr_case",
+          "text": "Any leads?",
+          "next": "case"
+        },
+        {
+          "id": "urgal_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urgal_gr_work",
+          "text": "Need a hand?",
+          "next": "jobs"
+        }
+      ],
+      "alt": [
+        "Ah, {name}. I was just glaring at the sea. It glared back. Stalemate. What do you need?",
+        "{name}! At ease. I'm on vacation, technically. Technically I am also on a case. What is it?",
+        "Sunsword at your service, {name}. Sweating, but at your service. Glory to the Grand Paladin. Speak.",
+        "{name}. The sun is pink, the coat is hot, and somewhere out there a Nisovin is plotting. What brings you?",
+        "Halt! Oh, it's you, {name}. Sorry. I halt everybody. Old habit. What can the Blade of the Realm do for you?"
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
+    },
+    "op_spyglass": {
+      "text": "Shh. Look through here. Left of the third wave. Is that a pointy blue hat or a very confident jellyfish?",
+      "options": [
+        {
+          "id": "urgal_ops_hat",
+          "text": "It's a jellyfish.",
+          "next": "op_spyglass_jelly"
+        },
+        {
+          "id": "urgal_ops_wiz",
+          "text": "That's a Nisovin!",
+          "next": "op_spyglass_wiz"
+        },
+        {
+          "id": "urgal_ops_back",
+          "text": "Can we talk?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_spyglass_jelly": {
+      "text": "Hm. A jellyfish. That's what a Nisovin would WANT us to think. I'm writing it down anyway. Jellyfish, suspicious.",
+      "options": [
+        {
+          "id": "urgal_opsj_case",
+          "text": "About the case...",
+          "next": "case"
+        },
+        {
+          "id": "urgal_opsj_back",
+          "text": "Right.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_spyglass_wiz": {
+      "text": "I knew it! ...And it's gone. Blinked. They always blink. Mirror Image, Blink, Invisibility. Hardest suspect in the realms.",
+      "options": [
+        {
+          "id": "urgal_opsw_case",
+          "text": "How can I help?",
+          "next": "case_jobs"
+        },
+        {
+          "id": "urgal_opsw_back",
+          "text": "Bad luck.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_coat": {
+      "text": "Before you ask: no. The coat stays. The plate stays. Father trained me in the snows of Kaddoral. Sweat is just weakness leaving in buckets.",
+      "options": [
+        {
+          "id": "urgal_opc_take",
+          "text": "Just take it off.",
+          "next": "op_coat_no"
+        },
+        {
+          "id": "urgal_opc_back",
+          "text": "Respect.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_coat_no": {
+      "text": "And let the Barringsters see my elbows? They'd sue. Somehow. Somebody would. Everyone on this beach has a lawyer, or IS one.",
+      "options": [
+        {
+          "id": "urgal_opcn_law",
+          "text": "Lawyers?",
+          "next": "t_lawyers"
+        },
+        {
+          "id": "urgal_opcn_back",
+          "text": "Fair.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_count": {
+      "text": "I made a list of every Nisovin I've confirmed. It says: one. He has a metal detector. I've crossed him out twice and put him back.",
+      "options": [
+        {
+          "id": "urgal_opn_why",
+          "text": "Why cross him out?",
+          "next": "op_count_why"
+        },
+        {
+          "id": "urgal_opn_help",
+          "text": "I'll find more.",
+          "next": "case_jobs"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_count_why": {
+      "text": "Because he's either THE Nisovin, or a book person who believes he is. Believers can't question themselves. Neither can he. Neither can I, lately.",
+      "options": [
+        {
+          "id": "urgal_opnw_case",
+          "text": "About that case...",
+          "next": "case"
+        },
+        {
+          "id": "urgal_opnw_back",
+          "text": "Deep.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_lawyers": {
+      "text": "Three lawyers. That is what they gave me on my last case. Three lawyers, a vigilante, a random man off the street, and a dog. I solved it anyway.",
+      "options": [
+        {
+          "id": "urgal_opl_law",
+          "text": "Tell me more.",
+          "next": "t_pi"
+        },
+        {
+          "id": "urgal_opl_dog",
+          "text": "A dog?",
+          "next": "t_crimedog"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_recruit": {
+      "text": "{name}, you've got the look. Strong jaw. Questionable footwear. Ever thought of joining the Sunsword Military? I ask everyone. Lann said no. Jax said no.",
+      "options": [
+        {
+          "id": "urgal_opr_yes",
+          "text": "Sign me up.",
+          "next": "op_recruit_yes",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_recruit"
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urgal_opr_no",
+          "text": "I'll pass.",
+          "next": "op_recruit_no"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "op_recruit_yes": {
+      "text": "Splendid! Here's a Holy Writ, your enlistment bonus. Report to the Grand Paladin when the war comes. You'll know. Everyone will know.",
+      "options": [
+        {
+          "id": "urgal_opry_war",
+          "text": "The war?",
+          "next": "t_war"
+        },
+        {
+          "id": "urgal_opry_back",
+          "text": "Yes sir.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_recruit_no": {
+      "text": "That's what Reno said. He didn't believe in gods either. Offer stands. It always stands. It's the only thing on this beach that does.",
+      "options": [
+        {
+          "id": "urgal_oprn_back",
+          "text": "Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_oldgods": {
+      "text": "Since my Sin, I hear the Old Gods sometimes. Caprikel once whispered a code in my ear and saved my life. Today he whispered: more sunscreen.",
+      "options": [
+        {
+          "id": "urgal_opo_sin",
+          "text": "Your Sin?",
+          "next": "t_sin"
+        },
+        {
+          "id": "urgal_opo_back",
+          "text": "Good advice.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "op_moose": {
+      "text": "I miss my Tarandos. Big elk, beautiful antlers. I rode him into the Silverflats once. Here he'd sink in the sand. Also he's in a toga. Long story.",
+      "options": [
+        {
+          "id": "urgal_opm_feed",
+          "text": "Does he need food?",
+          "next": "q_moose_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_moose_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_opm_race",
+          "text": "Toga?",
+          "next": "op_moose_race"
+        },
+        {
+          "id": "urgal_opm_back",
+          "text": "Majestic.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "op_moose_race": {
+      "text": "Monica's people dressed him for the Thalassa games. Olive wreath and all. He won a race once, at a casino in Than'drellfal. Beat a Catapult Turtle.",
+      "options": [
+        {
+          "id": "urgal_opmr_back",
+          "text": "Champion.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "op_gwyn": {
+      "text": "My sister's down the beach complaining she still gets called in to work. I wave. She glares. It's progress. Last time she wrote me a letter.",
+      "options": [
+        {
+          "id": "urgal_opg_more",
+          "text": "A letter?",
+          "next": "t_gwyn"
+        },
+        {
+          "id": "urgal_opg_back",
+          "text": "Families.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "op_ouzo": {
+      "text": "A Thalassan offered me ouzo. Tastes like licorice and regret. Reminds me of E.X.X.X.P. Ale. Last time I drank that I fought a golden golem. Badly.",
+      "options": [
+        {
+          "id": "urgal_opu_ale",
+          "text": "E.X.X.X.P.?",
+          "next": "t_dund"
+        },
+        {
+          "id": "urgal_opu_wine",
+          "text": "Got anything for me?",
+          "next": "op_ouzo_gift",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urgal_opu_back",
+          "text": "Cheers.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "op_ouzo_gift": {
+      "text": "Here. Wine. Far gentler. Don't let Jenathorn near it, she turns into a turtle when she's had a few. Or when she hasn't. Hard to tell.",
+      "options": [
+        {
+          "id": "urgal_opug_back",
+          "text": "Thanks.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "op_crimedog": {
+      "text": "Have you seen a Pot Puppy? Little flowerpot dog, female, answers to Crime Dog. Douglas Oggo gave her to me. I hated her. Then I didn't.",
+      "options": [
+        {
+          "id": "urgal_opd_more",
+          "text": "Crime Dog?",
+          "next": "t_crimedog"
+        },
+        {
+          "id": "urgal_opd_help",
+          "text": "I'll keep an eye out.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "op_war": {
+      "text": "Big war coming, {name}. I can feel it in my plate. When the Grand Paladin calls, I'll be at her side. Hers. Monica's. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urgal_opw_war",
+          "text": "Tell me more.",
+          "next": "t_war"
+        },
+        {
+          "id": "urgal_opw_back",
+          "text": "Glory.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "case": {
+      "text": "The case: every Nisovin Monica saved came here to Thalassa. One is accounted for. The Grand Paladin wants a census. I want a nap. Census first.",
+      "options": [
+        {
+          "id": "urgal_cs_count",
+          "text": "How many are there?",
+          "next": "case_count"
+        },
+        {
+          "id": "urgal_cs_jobs",
+          "text": "Where do I start?",
+          "next": "case_jobs"
+        },
+        {
+          "id": "urgal_cs_back",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "case_count": {
+      "text": "Nisovin printed bibliographies about himself, by the crate. Every book person who read one became a Nisovin. Could be five. Could be fifty.",
+      "options": [
+        {
+          "id": "urgal_cc_five",
+          "text": "More than five's a waste.",
+          "next": "case_five"
+        },
+        {
+          "id": "urgal_cc_how",
+          "text": "How do I spot one?",
+          "next": "case_spot"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "case_five": {
+      "text": "That is EXACTLY what the Grand Paladin said. Word for word. Bit fast. More than five is a waste. So we find them all and keep the best five.",
+      "options": [
+        {
+          "id": "urgal_c5_jobs",
+          "text": "Where do I start?",
+          "next": "case_jobs"
+        },
+        {
+          "id": "urgal_c5_back",
+          "text": "Brutal.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "case_spot": {
+      "text": "Clues: goggle glass, pearls, keys they can't resist. And when a book person dies, it goes poof. Smoke, ashes, and the book. No body. Very tidy.",
+      "options": [
+        {
+          "id": "urgal_csp_jobs",
+          "text": "Give me a lead.",
+          "next": "case_jobs"
+        },
+        {
+          "id": "urgal_csp_back",
+          "text": "Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "case_jobs": {
+      "text": "Pick a lead, investigator. I'll stay here and look important.",
+      "options": [
+        {
+          "id": "urgal_cj_ashes",
+          "text": "The ashes.",
+          "next": "q_ashes_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_ashes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_cj_specs",
+          "text": "The goggle glass.",
+          "next": "q_specs_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_specs_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_cj_more",
+          "text": "Other leads?",
+          "next": "case_jobs2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "case_jobs2": {
+      "text": "Two more threads to pull. Wizards love two things: shiny keys and their own reflection.",
+      "options": [
+        {
+          "id": "urgal_cj2_pearl",
+          "text": "The pearl.",
+          "next": "q_pearl_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_pearl_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_cj2_mirror",
+          "text": "Reflections.",
+          "next": "q_mirror_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_mirror_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_cj2_keys",
+          "text": "Keys.",
+          "next": "q_keys_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_keys_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "q_ashes_offer": {
+      "text": "When a book person dies: poof. Ashes. I've seen little grey piles all over Thalassa. Bring me five piles of Ashes. Evidence of fallen Nisovins.",
+      "options": [
+        {
+          "id": "urgal_qo_ashes_yes",
+          "text": "I'm on it.",
+          "next": "q_ashes_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_ashes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_ashes_no",
+          "text": "Not now.",
+          "next": "case_jobs"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "q_ashes_take": {
+      "text": "Five piles. Bag them separately. No, don't bag them, just bring them. Don't sneeze.",
+      "options": [
+        {
+          "id": "urgal_qt_ashes_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "q_specs_offer": {
+      "text": "Nisovin wears Gnomish Spectacles on his hat. Colour Blinding Goggles. Somebody's been breaking them. Bring me six Glass Shards from the beach.",
+      "options": [
+        {
+          "id": "urgal_qo_specs_yes",
+          "text": "I'm on it.",
+          "next": "q_specs_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_specs_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_specs_no",
+          "text": "Not now.",
+          "next": "case_jobs"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "q_specs_take": {
+      "text": "Six shards. If they glow teal, that's goggle glass. If they don't, that's still glass. Bring it.",
+      "options": [
+        {
+          "id": "urgal_qt_specs_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "q_pearl_offer": {
+      "text": "Nisovin carries a Pearl of Hindsight. Lets him see what went wrong after it went wrong. Very wizard. Bring four Raw Pearls. One might be his.",
+      "options": [
+        {
+          "id": "urgal_qo_pearl_yes",
+          "text": "I'm on it.",
+          "next": "q_pearl_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_pearl_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_pearl_no",
+          "text": "Not now.",
+          "next": "case_jobs"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "q_pearl_take": {
+      "text": "Four pearls. If one of them shows you your past mistakes, don't look too long. I did.",
+      "options": [
+        {
+          "id": "urgal_qt_pearl_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "q_mirror_offer": {
+      "text": "Mirror Image. Nisovin had it twice. Some of these Nisovins may just be reflections of reflections. Bring six Glass Panes. I'll set a mirror trap.",
+      "options": [
+        {
+          "id": "urgal_qo_mirror_yes",
+          "text": "I'm on it.",
+          "next": "q_mirror_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_mirror_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_mirror_no",
+          "text": "Not now.",
+          "next": "case_jobs2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "q_mirror_take": {
+      "text": "Six panes. A real man blinks at his reflection. A Nisovin winks. I'll catch the winkers.",
+      "options": [
+        {
+          "id": "urgal_qt_mirror_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "q_keys_offer": {
+      "text": "Nisovin hired three different crews to steal my family's Sun Keys. Twice from Gwyneth. He can't resist a key. Bring two Treasure Keys. Bait.",
+      "options": [
+        {
+          "id": "urgal_qo_keys_yes",
+          "text": "I'm on it.",
+          "next": "q_keys_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_keys_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_keys_no",
+          "text": "Not now.",
+          "next": "case_jobs2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "q_keys_take": {
+      "text": "Two keys. I'll dangle them off the pier. Then we wait. Patiently. In plate. In the sun.",
+      "options": [
+        {
+          "id": "urgal_qt_keys_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "census_ready": {
+      "text": "{name}! The ashes, the glass, the pearls, the mirrors, the keys. It all points one way. I've cracked it. Nearly. One last piece. Sit. No, stand.",
+      "options": [
+        {
+          "id": "urgal_cr_go",
+          "text": "Tell me.",
+          "next": "census_reveal"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "census_reveal": {
+      "text": "Every clue was found within forty paces of ONE man: Nisovin. With his metal detector. He's been burying his own copies' things so nobody counts them.",
+      "options": [
+        {
+          "id": "urgal_crv_why",
+          "text": "Why would he?",
+          "next": "census_reveal2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "census_reveal2": {
+      "text": "Because he wants to be the only one. Or because he's a copy hiding the original. Either way, I need hard proof for the Grand Paladin.",
+      "options": [
+        {
+          "id": "urgal_crv2_yes",
+          "text": "What proof?",
+          "next": "q_census_offer"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "q_census_offer": {
+      "text": "His detector beeps at everything, but he only keeps shells. Bring me five Sea Shells and one Exquisite Pearl. I'll match them to his dig holes.",
+      "options": [
+        {
+          "id": "urgal_qo_census_yes",
+          "text": "Case file it is.",
+          "next": "q_census_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_census_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_census_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "q_census_take": {
+      "text": "Good. Bring them here, not to him. And if he asks, you're just a tourist looking for shells. Which, technically, you are.",
+      "options": [
+        {
+          "id": "urgal_qt_census_back",
+          "text": "Undercover.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "census_after": {
+      "text": "Final count of Nisovins on Thalassa: six. One too many. More than five is a waste. I've sent the report. The Grand Paladin said 'good'. Just 'good'.",
+      "options": [
+        {
+          "id": "urgal_ca_which",
+          "text": "Which one goes?",
+          "next": "census_after2"
+        },
+        {
+          "id": "urgal_ca_back",
+          "text": "Case closed.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgal_census_heard"
+        }
+      ],
+      "once": true,
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "census_after2": {
+      "text": "That's above my rank. I just find them. Though if I were the one with the metal detector, I'd start detecting a way off this island.",
+      "options": [
+        {
+          "id": "urgal_ca2_back",
+          "text": "Grim.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "jobs": {
+      "text": "Work? On vacation? You sound like Gwyneth's boss. I have errands. Small ones. A Sunsword never asks for help. He assigns it.",
+      "options": [
+        {
+          "id": "urgal_jb_ale",
+          "text": "For your old squad?",
+          "next": "q_ale_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_jb_moose",
+          "text": "For your Tarandos?",
+          "next": "q_moose_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_moose_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_jb_more",
+          "text": "Anything else?",
+          "next": "jobs2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
+    },
+    "jobs2": {
+      "text": "More? Fine. I keep a list. It's in the coat. Everything is in the coat.",
+      "options": [
+        {
+          "id": "urgal_jb2_dog",
+          "text": "Crime Dog?",
+          "next": "q_dog_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_dog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_jb2_sall",
+          "text": "Sallazhar?",
+          "next": "q_forgery_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_forgery_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_jb2_more",
+          "text": "Even more?",
+          "next": "jobs3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2540
+      }
+    },
+    "jobs3": {
+      "text": "The personal ones. Don't tell anyone. Especially not a lawyer.",
+      "options": [
+        {
+          "id": "urgal_jb3_gwyn",
+          "text": "Your sister?",
+          "next": "q_sister_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_sister_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_jb3_quin",
+          "text": "Quintara?",
+          "next": "q_lotus_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_lotus_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_jb3_chain",
+          "text": "Johnny Feo?",
+          "next": "q_chains_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_chains_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4790
+      }
+    },
+    "q_ale_offer": {
+      "text": "Cecilia, Jenathorn and I served in Father's squad. Last reunion we got hammered on E.X.X.X.P. Ale. This time, something milder. Five Dwarven Ales.",
+      "options": [
+        {
+          "id": "urgal_qo_ale_yes",
+          "text": "I'm on it.",
+          "next": "q_ale_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_ale_no",
+          "text": "Not now.",
+          "next": "jobs"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "q_ale_take": {
+      "text": "Five ales. Dwarven, out of respect for Dundinborough. They won that tournament fair and square. Mostly because of the donkey.",
+      "options": [
+        {
+          "id": "urgal_qt_ale_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "q_moose_offer": {
+      "text": "My Tarandos is off his feed. Thalassan olives don't agree with him. Bring five Lettuce and five Carrots. He's an elk, not a philosopher.",
+      "options": [
+        {
+          "id": "urgal_qo_moose_yes",
+          "text": "I'm on it.",
+          "next": "q_moose_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_moose_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_moose_no",
+          "text": "Not now.",
+          "next": "jobs"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "q_moose_take": {
+      "text": "Five and five. If he tries to eat your hat, let him. He's earned it.",
+      "options": [
+        {
+          "id": "urgal_qt_moose_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "q_dog_offer": {
+      "text": "Crime Dog's hiding under a pier and won't come out. Pot Puppies love chewing bones. Bring six Bones and she'll follow you anywhere.",
+      "options": [
+        {
+          "id": "urgal_qo_dog_yes",
+          "text": "I'm on it.",
+          "next": "q_dog_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_dog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_dog_no",
+          "text": "Not now.",
+          "next": "jobs2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4290
+      }
+    },
+    "q_dog_take": {
+      "text": "Six bones. Trandon sells Pot Puppies down the beach. Don't buy one. One is plenty.",
+      "options": [
+        {
+          "id": "urgal_qt_dog_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5790
+      }
+    },
+    "q_forgery_offer": {
+      "text": "Sallazhar and I were old friends. Then my lawyer called the guards on him. He's on a ship full of paintings, sulking. Three Wines, as a peace offering.",
+      "options": [
+        {
+          "id": "urgal_qo_forgery_yes",
+          "text": "I'm on it.",
+          "next": "q_forgery_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_forgery_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_forgery_no",
+          "text": "Not now.",
+          "next": "jobs2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4540
+      }
+    },
+    "q_forgery_take": {
+      "text": "Three wines. Real ones. If he hands you a painting, it's forged. They are all forged. Except the one that isn't.",
+      "options": [
+        {
+          "id": "urgal_qt_forgery_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6040
+      }
+    },
+    "q_sister_offer": {
+      "text": "Gwyneth and I used to steal cherries and honey from the Kaddoral kitchens. I want to bring her some. Three of each. Maybe she'll stop glaring.",
+      "options": [
+        {
+          "id": "urgal_qo_sister_yes",
+          "text": "I'm on it.",
+          "next": "q_sister_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_sister_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_sister_no",
+          "text": "Not now.",
+          "next": "jobs3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6290
+      }
+    },
+    "q_sister_take": {
+      "text": "Three honey, three cherries. If she asks, it was your idea. No. Tell her it was mine. ...Tell her it was yours.",
+      "options": [
+        {
+          "id": "urgal_qt_sister_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "q_lotus_offer": {
+      "text": "I broke up with Quintara Lotus by messenger. She thinks we're not over. She's a Dragon Aspect. Bring three Dragon Dust. I'll send it back. Firmly.",
+      "options": [
+        {
+          "id": "urgal_qo_lotus_yes",
+          "text": "I'm on it.",
+          "next": "q_lotus_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_lotus_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_lotus_no",
+          "text": "Not now.",
+          "next": "jobs3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6540
+      }
+    },
+    "q_lotus_take": {
+      "text": "Three dust. Then I write the letter, and you... well. You won't deliver it. I'll find another messenger. Cowardice is a strategy.",
+      "options": [
+        {
+          "id": "urgal_qt_lotus_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "q_chains_offer": {
+      "text": "Johnny Feo's under arrest again. Gun smuggling to Moonwell Pass. I chained his whole gang once in the Silverflats. Bring five Chains. Habit.",
+      "options": [
+        {
+          "id": "urgal_qo_chains_yes",
+          "text": "I'm on it.",
+          "next": "q_chains_take",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urgal_q_chains_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_qo_chains_no",
+          "text": "Not now.",
+          "next": "jobs3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6790
+      }
+    },
+    "q_chains_take": {
+      "text": "Five chains. Honor Chains would be better but they're in storage. With my warhammer. Vacation rules.",
+      "options": [
+        {
+          "id": "urgal_qt_chains_back",
+          "text": "Understood.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4290
+      }
+    },
+    "topics": {
+      "text": "Talk? Fine. Ask quickly. Questions make me sweat more and I'm already at capacity.",
+      "options": [
+        {
+          "id": "urgal_tp_past",
+          "text": "Your story.",
+          "next": "t_past"
+        },
+        {
+          "id": "urgal_tp_crowd",
+          "text": "The beach crowd.",
+          "next": "t_crowd"
+        },
+        {
+          "id": "urgal_tp_order",
+          "text": "Thalassa and the Order.",
+          "next": "t_order"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
+    },
+    "t_past": {
+      "text": "Youngest son of Virgo Sunsword. Born just after my twin, just before the Birth of Magic. Trained my whole life. Paladin, Suncleric, Warrior. Pick one.",
+      "options": [
+        {
+          "id": "urgal_tpa_buck",
+          "text": "The Silverflats.",
+          "next": "t_buck"
+        },
+        {
+          "id": "urgal_tpa_dund",
+          "text": "Dundinborough.",
+          "next": "t_dund"
+        },
+        {
+          "id": "urgal_tpa_more",
+          "text": "And later?",
+          "next": "t_past2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "t_past2": {
+      "text": "Later I was supposed to become Grand Paladin. I didn't. Then I became a private investigator. Briefly. Then the universe ended. Busy decade.",
+      "options": [
+        {
+          "id": "urgal_tpb_pi",
+          "text": "Private investigator?",
+          "next": "t_pi"
+        },
+        {
+          "id": "urgal_tpb_gp",
+          "text": "Why not Grand Paladin?",
+          "next": "t_gp"
+        },
+        {
+          "id": "urgal_tpb_wife",
+          "text": "Were you married?",
+          "next": "t_wife",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "t_buck": {
+      "text": "The Murder Bros. Bandits in the Silverflats, selling dragon scales. I rode in on my Tarandos with the Law: Jax, Lann, Reno, Deputy Sly. Good men. Odd hats.",
+      "options": [
+        {
+          "id": "urgal_tbu_end",
+          "text": "What happened?",
+          "next": "t_buck2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "t_buck2": {
+      "text": "I fought their boss, Chimera, one on one, and chained him. Arrested the lot. Johnny Feo too. He's on this beach now. Arrested AGAIN. Some men never learn.",
+      "options": [
+        {
+          "id": "urgal_tbu2_chain",
+          "text": "Need chains?",
+          "next": "q_chains_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_chains_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tbu2_ale",
+          "text": "Any regrets?",
+          "next": "t_buck3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "t_buck3": {
+      "text": "The barkeep spiked our drinks with E.X.X.X.P. Ale. My allies fought imaginary super-porcs. I didn't drink. A Sunsword stays sober on duty. Off duty, see Dundinborough.",
+      "options": [
+        {
+          "id": "urgal_tbu3_dund",
+          "text": "Dundinborough?",
+          "next": "t_dund"
+        },
+        {
+          "id": "urgal_tbu3_back",
+          "text": "Ha.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "t_dund": {
+      "text": "Father took us to Dundinborough for the Ironstone Accords. The dwarf king said they were equal. We settled it with a fight. I conceded. Celia was covered in snakes.",
+      "options": [
+        {
+          "id": "urgal_tdu_more",
+          "text": "And then?",
+          "next": "t_dund2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "t_dund2": {
+      "text": "Then we found the E.X.X.X.P. Ale. I don't remember the golden golem. I'm told I tried to arm-wrestle it. Then the Ageless came and it stopped being funny.",
+      "options": [
+        {
+          "id": "urgal_tdu2_squad",
+          "text": "Your old squad?",
+          "next": "t_squad"
+        },
+        {
+          "id": "urgal_tdu2_ale",
+          "text": "Reunion?",
+          "next": "q_ale_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tdu2_back",
+          "text": "Sorry.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "t_pi": {
+      "text": "Quintara Lotus asked me to solve a murder in Than'drellfal. Elf enchantress, killed with a divine spell. My team: three lawyers, a vigilante, a stranger, and a dog.",
+      "options": [
+        {
+          "id": "urgal_tpi_who",
+          "text": "Who did it?",
+          "next": "t_pi2"
+        },
+        {
+          "id": "urgal_tpi_team",
+          "text": "The team?",
+          "next": "t_team"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "t_pi2": {
+      "text": "The victim did it. Swapped into her husband's body with Final Gift. Then a lawyer pulled a mana bomb on us. An Old God whispered the code. And it was all FAKE.",
+      "options": [
+        {
+          "id": "urgal_tpi2_fake",
+          "text": "Fake?",
+          "next": "t_pi3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "t_pi3": {
+      "text": "Quintara set the whole thing up for fun. For me. A murder mystery date. That's dragons for you. I broke up with her by messenger. Very brave of me.",
+      "options": [
+        {
+          "id": "urgal_tpi3_lotus",
+          "text": "Want to fix that?",
+          "next": "q_lotus_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_lotus_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tpi3_back",
+          "text": "Romantic.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "t_team": {
+      "text": "Zeddicus Daniels, rules lawyer. Xenthrill Barringster, criminal lawyer, died, I revived him. Folshe, the traitor. Charley the Whip, most functioning drunk I ever met.",
+      "options": [
+        {
+          "id": "urgal_tte_grungle",
+          "text": "And the stranger?",
+          "next": "t_team2"
+        },
+        {
+          "id": "urgal_tte_dog",
+          "text": "And the dog?",
+          "next": "t_crimedog"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "t_team2": {
+      "text": "Grungle Numpston. Dwarf. Tree lawyer. Walked in off the street with a ramster he called Paralegal. I never learned why he was there. Neither did he.",
+      "options": [
+        {
+          "id": "urgal_tte2_back",
+          "text": "Tree law is real.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "t_crimedog": {
+      "text": "Crime Dog. A Pot Puppy, a dog that lives in a flowerpot. Douglas Oggo, the Great Pupper, gave her to me. I was against it. Now I'd die for her. She bites.",
+      "options": [
+        {
+          "id": "urgal_tcd_help",
+          "text": "Where is she?",
+          "next": "q_dog_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_dog_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tcd_back",
+          "text": "Good girl.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "t_gp": {
+      "text": "Lance Willakers said I'd be the next Grand Paladin. Then the spiders came. Afterwards, Gwyneth was chosen. People ask why I chose her.",
+      "options": [
+        {
+          "id": "urgal_tgp_why",
+          "text": "Why did you?",
+          "next": "t_gp2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "t_gp2": {
+      "text": "I didn't.",
+      "options": [
+        {
+          "id": "urgal_tgp2_what",
+          "text": "...What?",
+          "next": "t_gp3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "t_gp3": {
+      "text": "The choice was made for me. By someone above me. Ask the Old Gods. Anyway! The Grand Paladin is Monica now and she's wonderful. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urgal_tgp3_secret",
+          "text": "Who chose?",
+          "next": "t_truth",
+          "if": [
+            {
+              "type": "rep",
+              "min": 12
+            }
+          ]
+        },
+        {
+          "id": "urgal_tgp3_back",
+          "text": "Glory.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "t_sin": {
+      "text": "In Kaddoral I cast Greater Lay on Hands and brought Heathera Stonemason back from the dead. The Old Gods noticed. My sister screamed. I got a Sin.",
+      "options": [
+        {
+          "id": "urgal_tsn_more",
+          "text": "What does it do?",
+          "next": "t_sin2"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "t_sin2": {
+      "text": "I can hear them now. The Old Gods. Caprikel saved me once. The others doomed my sister. Some days I'm grateful. Some days I polish the warhammer angrily.",
+      "options": [
+        {
+          "id": "urgal_tsn2_back",
+          "text": "Heavy.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "t_wife": {
+      "text": "I was married. She died. I don't talk about it. Deputy Sly lost his wife too. We drank to them in the Silverflats. That's all you get, {name}. Thank you for asking.",
+      "options": [
+        {
+          "id": "urgal_twf_ok",
+          "text": "I'm sorry.",
+          "next": "t_wife2",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "t_wife2": {
+      "text": "Don't be. She'd laugh at this coat. She always said I'd wear it to my own funeral. Close enough. I'm wearing it to a beach.",
+      "options": [
+        {
+          "id": "urgal_twf2_back",
+          "text": "She sounds great.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "t_truth": {
+      "text": "You've earned this. It was the Old Gods. A vote, they call it. A Divine Decision. They chose Gwyneth, and I let my mouth say it. She thinks I'm a coward.",
+      "options": [
+        {
+          "id": "urgal_ttr_more",
+          "text": "Are you?",
+          "next": "t_truth2"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "t_truth2": {
+      "text": "Maybe. Here. My Sun Key. Father gave one to each of us seven. Tang coloured. Every Nisovin alive wants one. Keep it safe for me. Tell no one.",
+      "options": [
+        {
+          "id": "urgal_ttr2_take",
+          "text": "I'll guard it.",
+          "next": "t_truth3",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-treasurekey",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_sunkey"
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ],
+          "once": true
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "t_truth3": {
+      "text": "...That's actually a Treasure Key. I painted it orange. The real one's in the coat. You understand. Trust no one. Not even me. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urgal_ttr3_back",
+          "text": "Smooth.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "t_crowd": {
+      "text": "This beach is my whole life story in swimwear. Family, old comrades, criminals I arrested, lawyers I tolerated. Who do you want to know about?",
+      "options": [
+        {
+          "id": "urgal_tcr_fam",
+          "text": "Your family.",
+          "next": "t_fam"
+        },
+        {
+          "id": "urgal_tcr_com",
+          "text": "Old comrades.",
+          "next": "t_comrades"
+        },
+        {
+          "id": "urgal_tcr_oth",
+          "text": "Everyone else.",
+          "next": "t_others"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "t_fam": {
+      "text": "The Sunswords. Father had seven children. Three of us made it to this beach. Plus Father. Who was dead. Now he isn't. Monica does that.",
+      "options": [
+        {
+          "id": "urgal_tfa_gwyn",
+          "text": "Gwyneth.",
+          "next": "t_gwyn"
+        },
+        {
+          "id": "urgal_tfa_virgo",
+          "text": "Your father.",
+          "next": "t_virgo"
+        },
+        {
+          "id": "urgal_tfa_fox",
+          "text": "Fox.",
+          "next": "t_fox"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "t_gwyn": {
+      "text": "My twin. Older by minutes, she never lets me forget. She's the Grand Paladin. Was. Is? Now she complains she still gets called in to work on vacation.",
+      "options": [
+        {
+          "id": "urgal_tgw_letter",
+          "text": "The letter?",
+          "next": "t_gwyn2"
+        },
+        {
+          "id": "urgal_tgw_gift",
+          "text": "Make it up to her.",
+          "next": "q_sister_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_sister_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tgw_back",
+          "text": "Twins.",
+          "next": "t_fam"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "t_gwyn2": {
+      "text": "Before the Grand Paladin spirit took her, she wrote me a letter. Coward, liar, you killed me. Bit harsh. Accurate in places. I have it in the coat.",
+      "options": [
+        {
+          "id": "urgal_tgw2_kall",
+          "text": "Does she have anyone?",
+          "next": "t_kall"
+        },
+        {
+          "id": "urgal_tgw2_back",
+          "text": "Oof.",
+          "next": "t_fam"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "t_virgo": {
+      "text": "Grand Paladin Virgo Sunsword. Trained me in every weapon for decades. Died a hero. Came back on a beach asking for legal swim trunks. His head hurts. Mine too.",
+      "options": [
+        {
+          "id": "urgal_tvi_swim",
+          "text": "Legal swim trunks?",
+          "next": "t_virgo2"
+        },
+        {
+          "id": "urgal_tvi_back",
+          "text": "Dads.",
+          "next": "t_fam"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "t_virgo2": {
+      "text": "Something about Barringster lawyers and indecency. I didn't ask. A son does not ask his father about his swammies. That's in the Paladin code. Page one.",
+      "options": [
+        {
+          "id": "urgal_tvi2_back",
+          "text": "Fair.",
+          "next": "t_fam"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "t_fox": {
+      "text": "My sister Fox. Six children: Brightness, Sandra, Seychelle, Feels, Armistice and Cloves. I'm their uncle. They call me Uncle Coat. She'll ask you about them.",
+      "options": [
+        {
+          "id": "urgal_tfo_six",
+          "text": "Six is a lot.",
+          "next": "t_fox2"
+        },
+        {
+          "id": "urgal_tfo_back",
+          "text": "Cute.",
+          "next": "t_fam"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "t_fox2": {
+      "text": "Six. One more than five. You know what they say about more than five. Don't say it to Fox. She'll make you babysit. All six. In the sea.",
+      "options": [
+        {
+          "id": "urgal_tfo2_back",
+          "text": "I won't.",
+          "next": "t_fam"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "t_comrades": {
+      "text": "Soldiers I trusted and outlaws I respected. A lot of them are here, frying gently.",
+      "options": [
+        {
+          "id": "urgal_tco_squad",
+          "text": "Cecilia & Jenathorn.",
+          "next": "t_squad"
+        },
+        {
+          "id": "urgal_tco_lann",
+          "text": "Lann.",
+          "next": "t_lann"
+        },
+        {
+          "id": "urgal_tco_john",
+          "text": "Johnny Feo.",
+          "next": "t_johnny"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "t_squad": {
+      "text": "Father's squad: Cecilia Briggs, Jenathorn Barringster, Ghana Ens Sin and me. We lost to dwarves and a donkey. Celia's dodging somebody called Nathaniel. Jenathorn builds sandcastles.",
+      "options": [
+        {
+          "id": "urgal_tsq_ale",
+          "text": "Reunion drinks?",
+          "next": "q_ale_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tsq_back",
+          "text": "Good times.",
+          "next": "t_comrades"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "t_lann": {
+      "text": "Lann McRoberts. The Legendary Sharp Swordsman. I asked him to join the Sunsword Military. He said no. Now he paces the shore muttering about Maelstrom and Empussa.",
+      "options": [
+        {
+          "id": "urgal_tla_emp",
+          "text": "Empussa?",
+          "next": "t_lann2"
+        },
+        {
+          "id": "urgal_tla_back",
+          "text": "Respect.",
+          "next": "t_comrades"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "t_lann2": {
+      "text": "We found her bloody note on a carriage in the Silverflats. If Lann says she's coming, believe him. He's seen more blood than any of us. He told me so. Twice.",
+      "options": [
+        {
+          "id": "urgal_tla2_back",
+          "text": "Noted.",
+          "next": "t_comrades"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "t_johnny": {
+      "text": "Johnny Feo. Murder Bro. Shot himself with his own projectiles once thanks to a paint bomb. Now arrested for running guns to Moonwell Pass. On VACATION. Impressive.",
+      "options": [
+        {
+          "id": "urgal_tjo_chain",
+          "text": "Need chains?",
+          "next": "q_chains_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_chains_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tjo_back",
+          "text": "Criminals.",
+          "next": "t_comrades"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "t_others": {
+      "text": "The rest of the beach. Artists, lawyers and a man who throws frisbees with his son. Pick your poison.",
+      "options": [
+        {
+          "id": "urgal_tot_sall",
+          "text": "Sallazhar.",
+          "next": "t_sall"
+        },
+        {
+          "id": "urgal_tot_barr",
+          "text": "The Barringsters.",
+          "next": "t_lawyers"
+        },
+        {
+          "id": "urgal_tot_kall",
+          "text": "Kallark & Trusty.",
+          "next": "t_kall"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "t_sall": {
+      "text": "Sallazhar Sintour. Art forger. Old friend from before the Birth of Magic. I used to look the other way. He jumped into a painting of a sexy kobold to escape me.",
+      "options": [
+        {
+          "id": "urgal_tsa_now",
+          "text": "And now?",
+          "next": "t_sall2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "t_sall2": {
+      "text": "He's on a ship full of paintings, asking everyone about Douglass, his old bodyguard. He still owes me a fair game of spot the forgery. He never plays fair.",
+      "options": [
+        {
+          "id": "urgal_tsa2_peace",
+          "text": "Make peace?",
+          "next": "q_forgery_offer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urgal_q_forgery_taken"
+            }
+          ]
+        },
+        {
+          "id": "urgal_tsa2_game",
+          "text": "Spot the forgery?",
+          "next": "t_forgery_game"
+        },
+        {
+          "id": "urgal_tsa2_back",
+          "text": "Artists.",
+          "next": "t_others"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "t_forgery_game": {
+      "text": "Quick test, detective. Four paintings: a sunset, a kobold, a bowl of olives, and Sallazhar himself. Which one is real?",
+      "options": [
+        {
+          "id": "urgal_tfg_kob",
+          "text": "The kobold.",
+          "next": "t_forgery_right"
+        },
+        {
+          "id": "urgal_tfg_sun",
+          "text": "The sunset.",
+          "next": "t_forgery_wrong"
+        },
+        {
+          "id": "urgal_tfg_self",
+          "text": "His self-portrait.",
+          "next": "t_forgery_wrong"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "t_forgery_right": {
+      "text": "Correct! The kobold is the only one he loved enough to paint honestly. He escaped through it, after all. You'd make a fine Sunsword investigator.",
+      "options": [
+        {
+          "id": "urgal_tfr_prize",
+          "text": "Do I get a prize?",
+          "next": "t_forgery_prize",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urgal_tfr_back",
+          "text": "Elementary.",
+          "next": "t_others"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "t_forgery_prize": {
+      "text": "Two playing cards. From the Pony Casino. I bet on the Tarandos and won. Charley bet on everything and won more. Don't tell Zeddicus, it's evidence.",
+      "options": [
+        {
+          "id": "urgal_tfp_back",
+          "text": "My lips are sealed.",
+          "next": "t_others"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 290
+      }
+    },
+    "t_forgery_wrong": {
+      "text": "Wrong. It's a forgery. They're ALL forgeries except the kobold. Don't feel bad, Zeddicus got it wrong too. Then he called the guards.",
+      "options": [
+        {
+          "id": "urgal_tfw_again",
+          "text": "Let me try again.",
+          "next": "t_forgery_game"
+        },
+        {
+          "id": "urgal_tfw_back",
+          "text": "Ugh.",
+          "next": "t_others"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "t_lawyers": {
+      "text": "Barringsters. Everywhere. Xavius the lifeguard, Trandon with the Pot Puppies, Templeton chasing Phineas with pills. I revived one once. Xenthrill. He's never thanked me.",
+      "options": [
+        {
+          "id": "urgal_tlw_zed",
+          "text": "Any good lawyers?",
+          "next": "t_lawyers2"
+        },
+        {
+          "id": "urgal_tlw_back",
+          "text": "Lawyers.",
+          "next": "t_others"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "t_lawyers2": {
+      "text": "Zeddicus Daniels of Daniel, Daniels, Danielson. Followed every rule. Every single one. Stopped me doing anything fun. Best lawyer I ever had. Worst week of my life.",
+      "options": [
+        {
+          "id": "urgal_tlw2_back",
+          "text": "Ha.",
+          "next": "t_others"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "t_kall": {
+      "text": "Kallark Gandolin. Gwyneth's man. Now he plays frisbee with his adopted son Trusty all day. And Davey Dave keeps asking who should court her next. Nobody asks ME.",
+      "options": [
+        {
+          "id": "urgal_tka_who",
+          "text": "Who should?",
+          "next": "t_kall2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "t_kall2": {
+      "text": "Somebody who can take a punch from the combined spirits of every Grand Paladin. So: Kallark. Or a very brave golem. Don't tell Davey I said that.",
+      "options": [
+        {
+          "id": "urgal_tka2_back",
+          "text": "I won't.",
+          "next": "t_others"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "t_order": {
+      "text": "Thalassa. Pink sky, warm sea, columns everywhere, olives in everything. And the Grand Paladin Order, under Monica, finally run properly. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urgal_tor_mon",
+          "text": "Monica?",
+          "next": "t_monica"
+        },
+        {
+          "id": "urgal_tor_war",
+          "text": "The war?",
+          "next": "t_war"
+        },
+        {
+          "id": "urgal_tor_thal",
+          "text": "Thalassa?",
+          "next": "t_thal"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "t_monica": {
+      "text": "Monica Rupert saved every one of us when the universe collapsed. She runs the Order now. I used to have doubts about the Order. I don't remember what they were. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urgal_tmo_odd",
+          "text": "That's odd.",
+          "next": "t_monica2"
+        },
+        {
+          "id": "urgal_tmo_back",
+          "text": "Glory.",
+          "next": "t_order"
+        }
+      ],
+      "alt": [
+        "Monica runs the Grand Paladin Order now. Best thing that ever happened to it. To me. To my thoughts. Gloryto theGrandPaladin. Sorry. Hiccup."
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "t_monica2": {
+      "text": "Odd? No. Nothing is odd. My eye isn't twitching. That's sweat. Sweat in the eye. Glory to the Grand Paladin. Did I say that already? Glory.",
+      "options": [
+        {
+          "id": "urgal_tmo2_back",
+          "text": "...Glory.",
+          "next": "t_order"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "t_war": {
+      "text": "A great war is coming. Monica says so, so it's true. When the horn sounds I'll put down the spyglass, pick up the warhammer, and stand beside the Grand Paladin.",
+      "options": [
+        {
+          "id": "urgal_twa_who",
+          "text": "Against who?",
+          "next": "t_war2"
+        },
+        {
+          "id": "urgal_twa_back",
+          "text": "I'll be there.",
+          "next": "t_order"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "t_war2": {
+      "text": "Doesn't matter. I fought the Ageless, spiders, the Murder Bros and a fake mana bomb. Whoever it is, I'll Righteous Fury them. Then Lay on Hands. Then more Fury.",
+      "options": [
+        {
+          "id": "urgal_twa2_back",
+          "text": "Glory.",
+          "next": "t_order"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5290
+      }
+    },
+    "t_thal": {
+      "text": "It's lovely. Too lovely. A detective gets nervous when nobody's committed a crime in a week. Apart from Johnny. And Sallazhar. And probably the Nisovins.",
+      "options": [
+        {
+          "id": "urgal_tth_pos",
+          "text": "Met Poseidon?",
+          "next": "t_thal2"
+        },
+        {
+          "id": "urgal_tth_back",
+          "text": "Relax.",
+          "next": "t_order"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "t_thal2": {
+      "text": "A large wet man in a crown said he was Poseidon. I asked for identification. He got huffy and made a wave. Not a crime. Rude, though. I wrote it down.",
+      "options": [
+        {
+          "id": "urgal_tth2_back",
+          "text": "Classic.",
+          "next": "t_order"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5540
+      }
+    },
+    "s_exp": {
+      "text": "Is that... E.X.X.X.P.? Ohhh no. Oh yes. {name}, you beautiful menace. Dundinborough memories. Hand it over and I'll show you a REAL Sunsword.",
+      "options": [
+        {
+          "id": "urgal_sx_give",
+          "text": "Here, have it.",
+          "next": "s_exp2",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-EXP",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_frat"
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urgal_sx_no",
+          "text": "Absolutely not.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "s_exp2": {
+      "text": "WOOOO! SUNSWORDS! Who wants to arm-wrestle a golem?! Here, mead, take it, I'm not allowed mead anymore. Tell Gwyneth NOTHING. Bros before Grand Paladins!",
+      "options": [
+        {
+          "id": "urgal_sx2_back",
+          "text": "Bros before GPs.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "s_whisper": {
+      "text": "...Shh. Hear that? An Old God. Caprikel, I think. He's whispering numbers. Four. One. Six. ...Oh, that's a lottery ticket. He wants me to give you this.",
+      "options": [
+        {
+          "id": "urgal_sw_take",
+          "text": "For me?",
+          "next": "s_whisper2",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-lightPetal",
+              "amount": 2
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urgal_sw_no",
+          "text": "Creepy.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urgal_whisper"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "s_whisper2": {
+      "text": "Light Petals. Suncleric flowers. I used to cast Sunrise with these, before the Paladin life. Don't tell the other Old Gods. They get jealous.",
+      "options": [
+        {
+          "id": "urgal_sw2_back",
+          "text": "Thanks, Caprikel.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "urgal_ashes_tdone": {
+      "text": "Evidence logged. Five fallen Nisovins. I'll say a word for them. Wormhole. That was their word. Here, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_ashes_tdone_paid",
+          "text": "Rest in smoke.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ashes",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-ashes",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_ashes_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urgal_ashes_tin": {
+      "text": "Ashes! Five little grey piles. Each one a Nisovin who went poof. Hand them over, carefully.",
+      "options": [
+        {
+          "id": "urgal_q_ashes_tin_give",
+          "text": "Five piles of ash.",
+          "next": "urgal_ashes_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ashes",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_ashes_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urgal_specs_tdone": {
+      "text": "Gnomish Spectacles, smashed on purpose. Someone doesn't want to be seen. Take these pearls, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_specs_tdone_paid",
+          "text": "Careful, sharp.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-glassShards",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_specs_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urgal_specs_tin": {
+      "text": "Is that glass? Six shards! Let me see. One is faintly teal. Goggle glass. I knew it.",
+      "options": [
+        {
+          "id": "urgal_q_specs_tin_give",
+          "text": "Six shards.",
+          "next": "urgal_specs_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glassShards",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_specs_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urgal_pearl_tdone": {
+      "text": "Ugh. This one showed me the time I chose not to choose. It's his. Pearl of Hindsight. Here, a potion, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_pearl_tdone_paid",
+          "text": "Don't look back.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-raw",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pearl-raw",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_pearl_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urgal_pearl_tin": {
+      "text": "Pearls! Four of them. Don't look into them too long. One might show you your mistakes.",
+      "options": [
+        {
+          "id": "urgal_q_pearl_tin_give",
+          "text": "Four pearls.",
+          "next": "urgal_pearl_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-raw",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_pearl_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urgal_mirror_tdone": {
+      "text": "Trap set. Already caught two winkers. One was Xavius. He just winks at everyone. Here, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_mirror_tdone_paid",
+          "text": "Wink wink.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-glass_pane",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-glass_pane",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_mirror_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urgal_mirror_tin": {
+      "text": "Glass panes! Six! Perfect for a mirror trap. Real men blink, Nisovins wink.",
+      "options": [
+        {
+          "id": "urgal_q_mirror_tin_give",
+          "text": "Six panes.",
+          "next": "urgal_mirror_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-glass_pane",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_mirror_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urgal_keys_tdone": {
+      "text": "I dangled them off the pier. Three blue hats surfaced at once. Then blinked away. Progress! Petals for you, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_keys_tdone_paid",
+          "text": "Glory.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-treasurekey",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-lightPetal",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_keys_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urgal_keys_tin": {
+      "text": "Treasure Keys! Two of them. Nisovin hired whole crews for less. Let's go fishing for wizards.",
+      "options": [
+        {
+          "id": "urgal_q_keys_tin_give",
+          "text": "Two keys.",
+          "next": "urgal_keys_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_keys_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urgal_census_tdone": {
+      "text": "They match his dig holes exactly. Six Nisovins, counted. Case closed. Glory to the Grand Paladin. You earned this, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_census_tdone_paid",
+          "text": "Case closed.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_census_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urgal_census_tin": {
+      "text": "The shells and the pearl! The final proof. Quick, before a metal detector beeps at us.",
+      "options": [
+        {
+          "id": "urgal_q_census_tin_give",
+          "text": "Case file, sir.",
+          "next": "urgal_census_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_census_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urgal_ale_tdone": {
+      "text": "To Father's squad. To Dundinborough. To the donkey. Not one drop of E.X.X.X.P. I'm almost proud. Coconuts for you, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_ale_tdone_paid",
+          "text": "Cheers.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dwarvenale",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_ale_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urgal_ale_tin": {
+      "text": "Dwarven Ale! Five! Cecilia, Jenathorn, look alive! Reunion's on!",
+      "options": [
+        {
+          "id": "urgal_q_ale_tin_give",
+          "text": "Five ales.",
+          "next": "urgal_ale_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_ale_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urgal_moose_tdone": {
+      "text": "He ate it all, then the bag, then nearly my coat. He's himself again. Thank you, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_moose_tdone_paid",
+          "text": "Good elk.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-lettuce",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-carrot",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-lettuce",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-carrot",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-driftwood",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_moose_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urgal_moose_tin": {
+      "text": "Lettuce and carrots! My Tarandos will weep. He weeps a lot. It's the toga.",
+      "options": [
+        {
+          "id": "urgal_q_moose_tin_give",
+          "text": "Snacks for him.",
+          "next": "urgal_moose_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-lettuce",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-carrot",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_moose_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urgal_dog_tdone": {
+      "text": "She came out. Bit me. Sat on my foot. That means love, in Pot Puppy. Cookies for you, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_dog_tdone_paid",
+          "text": "Good girl.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-scootcookie",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_dog_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urgal_dog_tin": {
+      "text": "Bones! Six! Crime Dog, here girl! Out from under the pier!",
+      "options": [
+        {
+          "id": "urgal_q_dog_tin_give",
+          "text": "Six bones.",
+          "next": "urgal_dog_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_dog_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urgal_forgery_tdone": {
+      "text": "He accepted. Then sent back a painting of me in my coat, sweating. It's a forgery. Of me. Here, cards, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_forgery_tdone_paid",
+          "text": "Nice painting.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_forgery_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urgal_forgery_tin": {
+      "text": "Wine! Three bottles. Real ones? Let me check. ...Real. Sallazhar will hate that.",
+      "options": [
+        {
+          "id": "urgal_q_forgery_tin_give",
+          "text": "Three wines.",
+          "next": "urgal_forgery_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_forgery_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urgal_sister_tdone": {
+      "text": "She took them. Didn't say thanks. Didn't throw them at me either. That's a twin hug. Here, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_sister_tdone_paid",
+          "text": "Progress.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-cherry",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-cherry",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-lightPetal",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_sister_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urgal_sister_tin": {
+      "text": "Honey and cherries! Just like the Kaddoral kitchens. Gwyneth might actually smile.",
+      "options": [
+        {
+          "id": "urgal_q_sister_tin_give",
+          "text": "For your sister.",
+          "next": "urgal_sister_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-cherry",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_sister_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "urgal_lotus_tdone": {
+      "text": "Packed with a firm note. Sent by messenger. Again. She'll love that. Cookies, {name}. For the nerves.",
+      "options": [
+        {
+          "id": "urgal_q_lotus_tdone_paid",
+          "text": "Good luck.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dragondust",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dragondust",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_lotus_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urgal_lotus_tin": {
+      "text": "Dragon Dust. Three. That smells like Quintara. Quick, give it here before she smells it back.",
+      "options": [
+        {
+          "id": "urgal_q_lotus_tin_give",
+          "text": "Three dust.",
+          "next": "urgal_lotus_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dragondust",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_lotus_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "urgal_chains_tdone": {
+      "text": "Johnny's chained to a column. A Greek column. Very scenic. Justice and tourism. Here, {name}.",
+      "options": [
+        {
+          "id": "urgal_q_chains_tdone_paid",
+          "text": "Justice.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-chain",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-chain",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urgal_q_chains_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "urgal_chains_tin": {
+      "text": "Chains! Five! The cold clink of justice. Johnny, you'd better behave.",
+      "options": [
+        {
+          "id": "urgal_q_chains_tin_give",
+          "text": "Five chains.",
+          "next": "urgal_chains_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-chain",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urgal_q_chains_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    }
+  }
+}

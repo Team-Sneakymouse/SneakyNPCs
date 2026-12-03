@@ -1,0 +1,3579 @@
+{
+  "npc": "UrVirgoSunsword",
+  "label": "Talk",
+  "hint": "Report to the former Grand Paladin",
+  "voice": {
+    "sound": "minecraft:block.note_block.didgeridoo",
+    "pitch": 0.85,
+    "variance": 0.1,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urvir_met"
+        }
+      ]
+    },
+    {
+      "node": "urvir_swim_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_swim_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_swim_done"
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-ducttape",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urvir_legal_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_legal_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_legal_done"
+        },
+        {
+          "type": "has",
+          "item": "item-voteyay",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urvir_head_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_head_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_head_done"
+        },
+        {
+          "type": "has",
+          "item": "item-mintleaf",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urvir_skull_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_skull_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_skull_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urvir_eye_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_eye_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_eye_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pearl-fine",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urvir_keys_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_keys_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_keys_done"
+        },
+        {
+          "type": "has",
+          "item": "item-treasurekey",
+          "amount": 7
+        }
+      ]
+    },
+    {
+      "node": "urvir_ale_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_ale_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_ale_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dwarvenale",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urvir_coco_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_coco_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_coco_done"
+        },
+        {
+          "type": "has",
+          "item": "item-coconut",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urvir_shells_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_shells_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_shells_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urvir_soap_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_soap_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_soap_done"
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urvir_kids_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_kids_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_kids_done"
+        },
+        {
+          "type": "has",
+          "item": "item-vanillacupcake",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urvir_carrot_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_carrot_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_carrot_done"
+        },
+        {
+          "type": "has",
+          "item": "item-carrot",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urvir_flame_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urvir_q_flame_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_q_flame_done"
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "v_bone_scare",
+      "if": [
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 1
+        },
+        {
+          "type": "noflag",
+          "flag": "urvir_bone_seen"
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "v_op_swim",
+        "v_op_head",
+        "v_op_eye",
+        "v_op_nisovin",
+        "v_op_coco",
+        "v_op_phin",
+        "v_op_cec",
+        "v_op_ale",
+        "v_op_fox",
+        "v_op_flame",
+        "v_op_slam",
+        "v_op_hope",
+        "v_op_shell"
+      ]
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "HALT! State your name, rank and business! ...Oh. Sand. Waves. Pink sky. Right. Vacation. At ease, civilian.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urvir_met"
+        }
+      ],
+      "options": [
+        {
+          "id": "urvir_fm_name",
+          "text": "I'm {name}.",
+          "next": "v_fm2"
+        },
+        {
+          "id": "urvir_fm_who",
+          "text": "And you are?",
+          "next": "v_fm2"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "v_fm2": {
+      "text": "Virgo Sunsword. Blade of the Realm. Patriarch of the Sunswords. Former Grand Paladin, current Grand FAN of the Grand Paladin. Glory to the Grand Paladin. Do you have swammies?",
+      "options": [
+        {
+          "id": "urvir_fm2_swam",
+          "text": "Swammies?",
+          "next": "v_fm3"
+        },
+        {
+          "id": "urvir_fm2_glory",
+          "text": "Glory to the Grand Paladin!",
+          "next": "v_fm_glory"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "v_fm_glory": {
+      "text": "GLORY! Ha! Good lungs. I like you, {name}. You may stand within ten paces of me. That is an honour. Ask Phineas.",
+      "options": [
+        {
+          "id": "urvir_fm_gl_ok",
+          "text": "An honour indeed.",
+          "next": "v_fm3",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "v_fm3": {
+      "text": "Arm floaters. Water wings. I do not remove my Heavy Plate. A paladin is ALWAYS ready. Unfortunately, the sea disagrees. I sink like a dwarf in a well.",
+      "options": [
+        {
+          "id": "urvir_fm3_off",
+          "text": "Take the armour off?",
+          "next": "v_fm_off"
+        },
+        {
+          "id": "urvir_fm3_help",
+          "text": "I can help with that.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "v_fm_off": {
+      "text": "And be caught by Ageless in my BATHING TUNIC? Never. Last time I relaxed, a skeleton took my head. Literally. We'll get to that. My head hurts.",
+      "options": [
+        {
+          "id": "urvir_fm_off_ok",
+          "text": "Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "{name}! Report! Anything to report? No? Good. Neither do I. The sea is still wet. My head still hurts.",
+      "options": [
+        {
+          "id": "urvir_gr_talk",
+          "text": "Let's talk.",
+          "next": "v_topics"
+        },
+        {
+          "id": "urvir_gr_head",
+          "text": "How's the head?",
+          "next": "v_head"
+        },
+        {
+          "id": "urvir_gr_jobs",
+          "text": "Need anything done?",
+          "next": "v_jobs"
+        }
+      ],
+      "alt": [
+        "At ease, {name}. I am guarding this umbrella. Nobody has attacked it. My vigilance is working.",
+        "{name}. Good. A familiar face. With skin on. You'd be amazed how rare that is in my memories.",
+        "Ah, {name}. The Light gives us strength, courage and hope. Thalassa gives us sunburn. What is it?",
+        "Report, {name}! Hm. You walk like a recruit. That is a compliment. Recruits walk briskly. What do you need?",
+        "Glory to the Grand Paladin! Sorry. It comes out on its own now. Like a sneeze. Hello, {name}."
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "v_op_swim": {
+      "text": "I went in up to my ankles today, {name}. Ankles! A Grand Paladin should command the tide. Instead the tide commands my plate. To the bottom.",
+      "options": [
+        {
+          "id": "urvir_swim_ask",
+          "text": "You need swammies.",
+          "next": "v_swim",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_swim_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_ops_back",
+          "text": "The plate stays on?",
+          "next": "v_fm_off"
+        },
+        {
+          "id": "urvir_ops_hub",
+          "text": "Carry on, sir.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "v_op_head": {
+      "text": "Ugh. My head. Some days it feels like it is not entirely mine. Probably because for a while it was not. Long story. Skeleton story.",
+      "options": [
+        {
+          "id": "urvir_oph_story",
+          "text": "Skeleton story?",
+          "next": "v_bopen"
+        },
+        {
+          "id": "urvir_head_ask",
+          "text": "Can I get you something?",
+          "next": "v_headq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_head_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_oph_hub",
+          "text": "Rest up.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "v_op_eye": {
+      "text": "Do not mind the twitching, {name}. The scarred eye does that whenever someone mentions the Grand Paladin. Glory to the- see? There it goes.",
+      "options": [
+        {
+          "id": "urvir_ope_eye",
+          "text": "What happened to it?",
+          "next": "v_eye_story"
+        },
+        {
+          "id": "urvir_ope_gpo",
+          "text": "Glory to the Grand Paladin.",
+          "next": "v_gpo"
+        },
+        {
+          "id": "urvir_ope_hub",
+          "text": "Spooky.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "v_op_nisovin": {
+      "text": "That Nisovin is waving his metal detector near my towel AGAIN. He thinks I don't know what he's sniffing for. Tang coloured. Key shaped.",
+      "options": [
+        {
+          "id": "urvir_opn_keys",
+          "text": "What keys?",
+          "next": "v_keys_story"
+        },
+        {
+          "id": "urvir_keys_ask",
+          "text": "Want to fool him?",
+          "next": "v_keysq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_keys_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_opn_hub",
+          "text": "Let him dig.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "v_op_coco": {
+      "text": "Forty-one coconuts, {name}. I have practised Lay on Hands on forty-one coconuts. Forty-one were cracked. Gently. Very gently. Mostly gently.",
+      "options": [
+        {
+          "id": "urvir_opc_why",
+          "text": "Why practise on coconuts?",
+          "next": "v_simon"
+        },
+        {
+          "id": "urvir_coco_ask",
+          "text": "Need more coconuts?",
+          "next": "v_cocoq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_coco_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_opc_hub",
+          "text": "Keep at it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "v_op_phin": {
+      "text": "My godson Phineas just hugged a skeleton crab and called it Grandpapi. He sees everyone as bones. He once hugged the skeleton that killed me. Same name.",
+      "options": [
+        {
+          "id": "urvir_opp_more",
+          "text": "Tell me about Phineas.",
+          "next": "v_phineas"
+        },
+        {
+          "id": "urvir_carrot_ask",
+          "text": "Can he be helped?",
+          "next": "v_carrotq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_carrot_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_opp_hub",
+          "text": "Sweet, in a way.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "v_op_cec": {
+      "text": "I saw Cecilia by the dodgeball court earlier. We nodded. Nothing happened. Nothing has ever happened. Why would you think something happened?",
+      "options": [
+        {
+          "id": "urvir_opce_who",
+          "text": "Who's Cecilia?",
+          "next": "v_cecilia"
+        },
+        {
+          "id": "urvir_soap_ask",
+          "text": "You look nervous.",
+          "next": "v_soapq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_soap_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_opce_hub",
+          "text": "I didn't say anything.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "v_op_ale": {
+      "text": "Galen asked if I remember the E.X.X.X.P. Ale at Dundinborough. I remember the first mug. Ghana says there were nine. Ghana sees the past. Annoying.",
+      "options": [
+        {
+          "id": "urvir_opa_dun",
+          "text": "Dundinborough?",
+          "next": "v_dundin"
+        },
+        {
+          "id": "urvir_ale_ask",
+          "text": "Fancy another round?",
+          "next": "v_aleq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_opa_hub",
+          "text": "Nine is a lot.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "v_op_fox": {
+      "text": "Fox brought the grandchildren. Brightness, Sandra, Seychelle, Feels, Armistice and Cloves. Six. A paladin can guard five. More than five is a waste.",
+      "options": [
+        {
+          "id": "urvir_opf_fox",
+          "text": "Tell me about Fox.",
+          "next": "v_fox"
+        },
+        {
+          "id": "urvir_kids_ask",
+          "text": "Want to spoil them?",
+          "next": "v_kidsq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_kids_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_opf_hub",
+          "text": "Six is a lot.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "v_op_flame": {
+      "text": "I lit a little fire on the sand tonight for Bruce Willakers. Old friend. My soul is tied to his and the Eternal Flame. It warms the heart. And the plate. Ow.",
+      "options": [
+        {
+          "id": "urvir_opfl_bruce",
+          "text": "Who was Bruce?",
+          "next": "v_bruce"
+        },
+        {
+          "id": "urvir_flame_ask",
+          "text": "Keep the flame going?",
+          "next": "v_flameq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_flame_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_opfl_hub",
+          "text": "That's lovely.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "v_op_slam": {
+      "text": "See that crater by the volleyball net? Seismic Slam. A crab pinched me. I overreacted. The crab is fine. The volleyball net is in orbit.",
+      "options": [
+        {
+          "id": "urvir_ops2_war",
+          "text": "Save it for the war.",
+          "next": "v_war"
+        },
+        {
+          "id": "urvir_ops2_lol",
+          "text": "Poor net.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "v_op_hope": {
+      "text": "The Light gives us strength. The Light gives us courage. But most of all, the Light gives us hope! ...And sunscreen. The Light should give sunscreen.",
+      "options": [
+        {
+          "id": "urvir_oph2_light",
+          "text": "Bless me, then.",
+          "next": "v_light"
+        },
+        {
+          "id": "urvir_oph2_hub",
+          "text": "Amen.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "v_op_shell": {
+      "text": "The Bocoe pirates raided my summer manor at Laeyuleaugh. Stole a key, killed my gnomes, scuffed the shell mosaic. I can forgive murder. Not mosaics.",
+      "options": [
+        {
+          "id": "urvir_opsh_more",
+          "text": "Who raided it?",
+          "next": "v_bocoe"
+        },
+        {
+          "id": "urvir_shells_ask",
+          "text": "Want shells to fix it?",
+          "next": "v_shellsq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_opsh_hub",
+          "text": "Priorities.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "v_topics": {
+      "text": "Talk? Very well. Briefly. A soldier speaks briefly. Ghana says I don't. Ghana can see the past. He has heard all my speeches. Twice.",
+      "options": [
+        {
+          "id": "urvir_tp_you",
+          "text": "Tell me about yourself.",
+          "next": "v_about"
+        },
+        {
+          "id": "urvir_tp_fam",
+          "text": "Tell me about your family.",
+          "next": "v_family"
+        },
+        {
+          "id": "urvir_tp_more",
+          "text": "Other things.",
+          "next": "v_topics2"
+        }
+      ],
+      "alt": [
+        "Speak, {name}. I have nowhere to be. That is the curse of a vacation. And of death. Same thing, really."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "v_topics2": {
+      "text": "More? You are thorough. Good. Thorough soldiers live. Mostly. What else?",
+      "options": [
+        {
+          "id": "urvir_tp2_gpo",
+          "text": "The Grand Paladin Order.",
+          "next": "v_gpo"
+        },
+        {
+          "id": "urvir_tp2_war",
+          "text": "The coming war.",
+          "next": "v_war"
+        },
+        {
+          "id": "urvir_tp2_more",
+          "text": "The beach and its people.",
+          "next": "v_topics3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "v_topics3": {
+      "text": "The beach. Thalassa. Too many columns, not enough walls. And everyone I ever knew is lying on it. In togas.",
+      "options": [
+        {
+          "id": "urvir_tp3_thal",
+          "text": "What do you think of Thalassa?",
+          "next": "v_thal"
+        },
+        {
+          "id": "urvir_tp3_goss",
+          "text": "Any gossip?",
+          "next": "v_gossip"
+        },
+        {
+          "id": "urvir_tp3_back",
+          "text": "Back to the start.",
+          "next": "v_topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "v_about": {
+      "text": "Noble Born elf. Paladin. Elves grow STRONGER with age, and I have been alive since before the Birth of Magic. Do the maths. I am very strong.",
+      "options": [
+        {
+          "id": "urvir_ab_ageless",
+          "text": "What did you fight?",
+          "next": "v_ageless"
+        },
+        {
+          "id": "urvir_ab_young",
+          "text": "Were you always strong?",
+          "next": "v_young"
+        },
+        {
+          "id": "urvir_ab_book",
+          "text": "Is it true you're in a book?",
+          "next": "v_book",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 30
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "v_ageless": {
+      "text": "The Cult of Bones. Ageless. Immune to nearly everything. I found what they were NOT immune to. Me. Then I put their god to sleep and stacked mountains on him.",
+      "options": [
+        {
+          "id": "urvir_ag_mtn",
+          "text": "You stacked mountains?",
+          "next": "v_silvermine"
+        },
+        {
+          "id": "urvir_ag_back",
+          "text": "Impressive.",
+          "next": "v_about"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "v_silvermine": {
+      "text": "The Silvermine Mountains. I ordered them built on top of the Ageless One. Then I sent prisoners there to mine it. Very efficient. Very hush-hush. Forget I said it.",
+      "options": [
+        {
+          "id": "urvir_sm_forget",
+          "text": "Said what?",
+          "next": "v_about"
+        },
+        {
+          "id": "urvir_sm_secret",
+          "text": "Your secret's safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "v_young": {
+      "text": "Ha! In my youth I wore glasses and preferred the pen to the sword. I was a Berserker who read books. Two Duskblades and a library card.",
+      "options": [
+        {
+          "id": "urvir_yg_nerd",
+          "text": "A nerd berserker?",
+          "next": "v_young2"
+        },
+        {
+          "id": "urvir_yg_back",
+          "text": "Glasses suit you.",
+          "next": "v_about"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "v_young2": {
+      "text": "The most dangerous kind, {name}. I knew exactly which bone to hit, and its Latin name. Mind Fist. Look it up. Then duck.",
+      "options": [
+        {
+          "id": "urvir_yg2_ok",
+          "text": "Ducking.",
+          "next": "v_about"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "v_book": {
+      "text": "The Dungeoneer Encyclopedia? About ten percent of it is facts about me. The other ninety is filler. Rick Snot reads it aloud at parties. Here, a page.",
+      "options": [
+        {
+          "id": "urvir_bk_take",
+          "text": "Sign it for me?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urvir_bk_ten",
+          "text": "Only ten percent?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "v_family": {
+      "text": "Seven children, {name}. Gwyneth, Galen, Fox, Sierra, Kolvar, Merith, and Leopold, who goes by Barringster now. Each holds a tang-coloured key. I held the eighth.",
+      "options": [
+        {
+          "id": "urvir_fa_gwyn",
+          "text": "Gwyneth?",
+          "next": "v_gwyneth"
+        },
+        {
+          "id": "urvir_fa_galen",
+          "text": "Galen?",
+          "next": "v_galen"
+        },
+        {
+          "id": "urvir_fa_more",
+          "text": "The others?",
+          "next": "v_family2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "v_gwyneth": {
+      "text": "My daughter. She took up the Grand Paladin mantle after my, ah, decapitation. She absorbed my soul. So technically I'm in her. And here. My head hurts.",
+      "options": [
+        {
+          "id": "urvir_gw_work",
+          "text": "She's still working?",
+          "next": "v_gwyneth2"
+        },
+        {
+          "id": "urvir_gw_back",
+          "text": "Confusing.",
+          "next": "v_family"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "v_gwyneth2": {
+      "text": "She complains they keep calling her in. Vacation, she says! I told her: a Sunsword does not vacation, a Sunsword is merely between battles. She threw a sandal.",
+      "options": [
+        {
+          "id": "urvir_gw2_dave",
+          "text": "Is anyone courting her?",
+          "next": "v_dave"
+        },
+        {
+          "id": "urvir_gw2_back",
+          "text": "Fair throw.",
+          "next": "v_family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "v_dave": {
+      "text": "That Davey Dave Davidson keeps asking who should court her next. I said: whoever survives a Seismic Slam. He has stopped asking me. He asks others now.",
+      "options": [
+        {
+          "id": "urvir_dv_back",
+          "text": "Wise of him.",
+          "next": "v_family"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "v_galen": {
+      "text": "My youngest son, born just after his twin Gwyneth. I trained him in every fighting style I know. Now he spends his vacation hunting Nisovins. There are several.",
+      "options": [
+        {
+          "id": "urvir_ga_nis",
+          "text": "Several Nisovins?",
+          "next": "v_nisovins"
+        },
+        {
+          "id": "urvir_ga_back",
+          "text": "A good son.",
+          "next": "v_family"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "v_nisovins": {
+      "text": "Do not ask me how. One Nisovin was too many. Galen wants them all found. I told him: if you find one, hit it with a hammer and see if it multiplies.",
+      "options": [
+        {
+          "id": "urvir_ni_back",
+          "text": "Scientific.",
+          "next": "v_family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "v_family2": {
+      "text": "Sierra, Kolvar and Merith are off guarding things. Leopold changed his name to Barringster. Fox is here with her six. And I have a godson. Phineas.",
+      "options": [
+        {
+          "id": "urvir_f2_fox",
+          "text": "Fox?",
+          "next": "v_fox"
+        },
+        {
+          "id": "urvir_f2_phin",
+          "text": "Phineas?",
+          "next": "v_phineas"
+        },
+        {
+          "id": "urvir_f2_back",
+          "text": "Big family.",
+          "next": "v_family"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "v_fox": {
+      "text": "Fox! My fiercest child. Nisovin would need an army to take her key, and Kolvar's. Six children and she still keeps it on a chain around her neck.",
+      "options": [
+        {
+          "id": "urvir_kids_ask",
+          "text": "Can I help with the kids?",
+          "next": "v_kidsq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_kids_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_fx_back",
+          "text": "Fierce indeed.",
+          "next": "v_family2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "v_phineas": {
+      "text": "My godson. Calls himself Master Cabalist. Calls me Grandpapi. Sees people as bones. Once fell off my ship mid-battle. I punched him once. He deserved it. He knows.",
+      "options": [
+        {
+          "id": "urvir_carrot_ask",
+          "text": "Can he be helped?",
+          "next": "v_carrotq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_carrot_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_ph_temp",
+          "text": "Who looks after him?",
+          "next": "v_templeton"
+        },
+        {
+          "id": "urvir_ph_back",
+          "text": "Poor lad.",
+          "next": "v_family2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "v_templeton": {
+      "text": "His brother Templeton chases him with medicine every afternoon. Phineas hides behind me. I let him. Then I hand him to Templeton. Tough love.",
+      "options": [
+        {
+          "id": "urvir_tm_back",
+          "text": "Very tough.",
+          "next": "v_family2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "v_gpo": {
+      "text": "I led the Grand Paladin Order. I took the mantle from Bruce Willakers himself. And now the great Monica Rupert leads it, and I have never been happier. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urvir_gp_monica",
+          "text": "Truly happy?",
+          "next": "v_monica"
+        },
+        {
+          "id": "urvir_gp_incant",
+          "text": "Can anyone read the incantation?",
+          "next": "v_incant",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_keys_done"
+            }
+          ]
+        },
+        {
+          "id": "urvir_gp_back",
+          "text": "Glory!",
+          "next": "v_topics2"
+        }
+      ],
+      "alt": [
+        "The Order! The Light! The Grand Paladin Monica Rupert, who saved us all from the collapse! Glory to the Grand Paladin! My eye is twitching. Pay it no mind."
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "v_monica": {
+      "text": "Completely. Utterly. Totally. When the universe fell apart she caught us all like fireflies in a jar. A nice jar. With a beach. Gloryto- Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urvir_mo_twitch",
+          "text": "Your eye is twitching.",
+          "next": "v_monica2"
+        },
+        {
+          "id": "urvir_mo_back",
+          "text": "Glory!",
+          "next": "v_topics2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "v_monica2": {
+      "text": "That is my loyalty eye. It twitches with loyalty. Very loyal eye. Nothing else is going on in there. I checked. Ghana checked. Monica checked. Twice.",
+      "options": [
+        {
+          "id": "urvir_mo2_ok",
+          "text": "Sure.",
+          "next": "v_topics2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "v_incant": {
+      "text": "Hm. The eight Sun Keys open the Realm of Shadows. But someone must read the incantation, and Nisovin would have to mind control ME to do it. Ha! Impossible! Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urvir_inc_wait",
+          "text": "Wait. Mind control?",
+          "next": "v_incant2"
+        },
+        {
+          "id": "urvir_inc_back",
+          "text": "Impossible indeed.",
+          "next": "v_topics2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "v_incant2": {
+      "text": "...Huh. Interesting point. I'll think about that later. Or never. Monica says thinking gives me headaches. She is right. Here, take this. Don't tell anyone we talked.",
+      "options": [
+        {
+          "id": "urvir_inc2_take",
+          "text": "My lips are sealed.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "v_war": {
+      "text": "There is a great war coming, {name}. I can feel it in my scar. When it comes I will stand beside the Grand Paladin, Warhammer in hand, and Seismic Slam the front line flat.",
+      "options": [
+        {
+          "id": "urvir_wa_swim",
+          "text": "Even at sea?",
+          "next": "v_war2"
+        },
+        {
+          "id": "urvir_wa_me",
+          "text": "I'll be there.",
+          "next": "v_war3"
+        }
+      ],
+      "alt": [
+        "The war! Soon! I sharpen my Warhammer every morning. It is a hammer. It does not get sharper. That is not the point. The point is readiness."
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "v_war2": {
+      "text": "Especially at sea! I once leapt from my ship onto a pirate deck in one bound. That is why I need swammies. For the landing. In case I miss.",
+      "options": [
+        {
+          "id": "urvir_swim_ask",
+          "text": "I'll find you swammies.",
+          "next": "v_swim",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_swim_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_wa2_back",
+          "text": "Good plan.",
+          "next": "v_topics2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "v_war3": {
+      "text": "Good! Bring a hammer. Or a big rock. Or Phineas, he can blind the enemy with darkness. He blinds us too, but it's the thought that counts.",
+      "options": [
+        {
+          "id": "urvir_wa3_back",
+          "text": "For the Grand Paladin!",
+          "next": "v_topics2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "v_thal": {
+      "text": "Pink sky. Warm sea. Columns everywhere, holding up nothing. The olives are excellent. The ouzo is suspicious. Poseidon keeps winking at me from a statue. I wink back. Diplomacy.",
+      "options": [
+        {
+          "id": "urvir_th_pos",
+          "text": "Poseidon winks?",
+          "next": "v_poseidon"
+        },
+        {
+          "id": "urvir_th_back",
+          "text": "Sounds nice.",
+          "next": "v_topics3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "v_poseidon": {
+      "text": "Every morning. A stone god with a fork, winking. I do not trust anyone who eats soup with a fork. But he rules the sea, and I need the sea to not drown me.",
+      "options": [
+        {
+          "id": "urvir_swim_ask",
+          "text": "Swammies would help.",
+          "next": "v_swim",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_swim_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_po_back",
+          "text": "Politics.",
+          "next": "v_topics3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "v_gossip": {
+      "text": "Gossip? A paladin does not gossip. A paladin issues reports. Here is my report on the beach. Pick a subject.",
+      "options": [
+        {
+          "id": "urvir_go_bar",
+          "text": "The Barringsters?",
+          "next": "v_barr"
+        },
+        {
+          "id": "urvir_go_others",
+          "text": "Everyone else.",
+          "next": "v_gossip2"
+        },
+        {
+          "id": "urvir_go_cec",
+          "text": "About Cecilia...",
+          "next": "v_nothing",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 25
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "v_barr": {
+      "text": "There are more Barringsters on this beach than shells. Xavius is a lifeguard and keeps whistling at me. Trandon sells Pot Puppies. Jenathorn builds sandcastles. She served in my squad. Excellent castles.",
+      "options": [
+        {
+          "id": "urvir_ba_pot",
+          "text": "Pot Puppies?",
+          "next": "v_potpup"
+        },
+        {
+          "id": "urvir_ba_back",
+          "text": "So many.",
+          "next": "v_gossip"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "v_potpup": {
+      "text": "Little dogs in pots. The Bocoe pirates stole pot puppies too. I have not asked Trandon where his come from. I have decided not to know. That is a paladin skill.",
+      "options": [
+        {
+          "id": "urvir_pp_back",
+          "text": "Very wise.",
+          "next": "v_gossip"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "v_gossip2": {
+      "text": "Lann McRoberts keeps warning everyone about Maelstrom. Johnny Feo is under arrest, rightly. Kallark plays frisbee with his son. Coober asks trivia. I answer everything with Seismic Slam.",
+      "options": [
+        {
+          "id": "urvir_g2_coober",
+          "text": "Is that ever right?",
+          "next": "v_coober"
+        },
+        {
+          "id": "urvir_g2_back",
+          "text": "Busy beach.",
+          "next": "v_gossip"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "v_coober": {
+      "text": "Twice! How do you open a coconut? Seismic Slam. How do you stop a pirate ship? Seismic Slam. He has stopped giving me points. Rigged.",
+      "options": [
+        {
+          "id": "urvir_co_back",
+          "text": "Totally rigged.",
+          "next": "v_gossip"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "v_nothing": {
+      "text": "Cecilia? Briggs? Granger? Nothing happened. She was in my squad, we were close, then... the Ageless... then I... nothing happened. Nathaniel is a fine soldier. Nothing happened.",
+      "options": [
+        {
+          "id": "urvir_no_sure",
+          "text": "You said that three times.",
+          "next": "v_nothing2"
+        },
+        {
+          "id": "urvir_no_back",
+          "text": "Of course.",
+          "next": "v_gossip"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "v_nothing2": {
+      "text": "Four. I am counting too. Listen, {name}. If Nathaniel asks, you heard nothing, because nothing happened. Here. For your silence about the nothing.",
+      "options": [
+        {
+          "id": "urvir_no2_take",
+          "text": "What nothing?",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "v_head": {
+      "text": "It throbs. Monica put me back together after the universe collapsed, and she did a fine job, but my skull spent some time on someone else's neck. It remembers.",
+      "options": [
+        {
+          "id": "urvir_hd_whose",
+          "text": "Whose neck?",
+          "next": "v_bopen"
+        },
+        {
+          "id": "urvir_head_ask",
+          "text": "Can I get you something?",
+          "next": "v_headq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_head_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_hd_hands",
+          "text": "Lay on Hands yourself?",
+          "next": "v_selfheal"
+        }
+      ],
+      "alt": [
+        "Still throbbing, {name}. Like a drum at a dwarf wedding. Thank you for asking. Nobody asks. They just stare at my neck."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "v_bopen": {
+      "text": "Bopen. The Skeleton King. We duelled on my ship. I suplexed him and crushed his skull! Victory! Then I heard cackling. He took my head, charred it, and wore it. As his own.",
+      "options": [
+        {
+          "id": "urvir_bp_wore",
+          "text": "He WORE your head?",
+          "next": "v_bopen2"
+        },
+        {
+          "id": "urvir_bp_back",
+          "text": "Ouch.",
+          "next": "v_head"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "v_bopen2": {
+      "text": "Like a hat! A hat made of me! And that ogre Krungor punched me mid-duel, so Bopen took HIS head too. A skeleton with manners. Sort of. I still hate him.",
+      "options": [
+        {
+          "id": "urvir_skull_ask",
+          "text": "Want a spare skull?",
+          "next": "v_skullq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_skull_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_bp2_back",
+          "text": "That explains a lot.",
+          "next": "v_head"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "v_selfheal": {
+      "text": "Lay on Hands on my own head? I tried. I slipped. I gave myself a concussion with a healing spell. That is a first, even for a Sunsword. Here, let me heal YOU instead.",
+      "options": [
+        {
+          "id": "urvir_sh_ok",
+          "text": "Gently, please.",
+          "next": "v_heal"
+        },
+        {
+          "id": "urvir_sh_no",
+          "text": "I'm fine, thanks.",
+          "next": "v_head"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "v_heal": {
+      "text": "Hold still. Hands on. The Light flows. GENTLY. Gently... there! You still have a neck. Excellent. That is better than my last patient. Take this for later.",
+      "options": [
+        {
+          "id": "urvir_heal_take",
+          "text": "Thank you, sir.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urvir_heal_neck",
+          "text": "Last patient?",
+          "next": "v_simon"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "v_simon": {
+      "text": "A mute squire named Simon. I tried to heal his voice so he could talk. I... overhealed. His neck went the wrong way. Hence the coconuts. Gentleness training.",
+      "options": [
+        {
+          "id": "urvir_coco_ask",
+          "text": "Need more coconuts?",
+          "next": "v_cocoq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_coco_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_sim_back",
+          "text": "Oh no.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "v_eye_story": {
+      "text": "I lost the eye fighting a dragon beside Bruce Willakers. Virendra, his wife, who became a dragon. Long story, big cave. We pinned her to the ceiling. She took my eye as a souvenir.",
+      "options": [
+        {
+          "id": "urvir_es_glass",
+          "text": "Do you have a glass eye?",
+          "next": "v_pearl",
+          "if": [
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "id": "urvir_eye_ask",
+          "text": "Can I help with the eye?",
+          "next": "v_eyeq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_eye_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_es_back",
+          "text": "Brave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "v_pearl": {
+      "text": "...Only Ghana knows this. My glass eye is the Pearl of Hindsight. Ghana keeps it for me. It shows the past. I keep looking into it backwards. It shows me the back of Ghana.",
+      "options": [
+        {
+          "id": "urvir_pe_take",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urvir_pe_lol",
+          "text": "Backwards?",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "v_keys_story": {
+      "text": "The Sun Keys. Eight of them, one for me and each child. Together they open the Realm of Shadows and let out Dalfgan. Nisovin wants them. Badly. Several Nisovins want them.",
+      "options": [
+        {
+          "id": "urvir_keys_ask",
+          "text": "Let's give him fakes.",
+          "next": "v_keysq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_keys_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_ks_back",
+          "text": "Keep them safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "v_dundin": {
+      "text": "Dundinborough. I went to get the dwarf king to sign the Ironstone Accords. He wanted a tournament. His men beat mine. They had an elf on their side. Cheating. Then we drank.",
+      "options": [
+        {
+          "id": "urvir_ale_ask",
+          "text": "Want to drink again?",
+          "next": "v_aleq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_du_back",
+          "text": "Who won the drinking?",
+          "next": "v_dundin2"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "v_dundin2": {
+      "text": "Ghana says Galen. Galen says Jenathorn. Jenathorn says Cecilia. Cecilia says nothing, because nothing happened. I say me. I am the Grand Paladin. Was. Glory to the current one.",
+      "options": [
+        {
+          "id": "urvir_du2_back",
+          "text": "Glory!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "v_cecilia": {
+      "text": "A member of my old squad. She avoids Nathaniel on the dodgeball court. Nathaniel thinks she's a cloud. Long story. Nothing happened. I must go stare at the sea now.",
+      "options": [
+        {
+          "id": "urvir_soap_ask",
+          "text": "Want to clear your head?",
+          "next": "v_soapq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_soap_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_ce_truth",
+          "text": "What really happened?",
+          "next": "v_truth",
+          "if": [
+            {
+              "type": "rep",
+              "min": 15
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_soap_done"
+            }
+          ]
+        },
+        {
+          "id": "urvir_ce_back",
+          "text": "Nothing happened.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "v_truth": {
+      "text": "...She was my consort, {name}. The Ageless took her and turned her. Years later I found her, married, hiding. I had to do it. She forgives me. Nathaniel must never know. Ever.",
+      "options": [
+        {
+          "id": "urvir_tr_promise",
+          "text": "I promise.",
+          "next": "v_truth2"
+        },
+        {
+          "id": "urvir_tr_harsh",
+          "text": "That's harsh.",
+          "next": "v_truth2"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "v_truth2": {
+      "text": "It was. Paladins carry heavy plate and heavier things. Thank you for listening. Here, drink with me. To Cecilia. And to nothing happening.",
+      "options": [
+        {
+          "id": "urvir_tr2_take",
+          "text": "To nothing.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "v_bruce": {
+      "text": "The Grand Paladin before me. I admired the Light in him. We slew his dragon wife together, which was awkward, but they made up, sort of. When he died I tied my soul to his.",
+      "options": [
+        {
+          "id": "urvir_flame_ask",
+          "text": "Keep his flame lit?",
+          "next": "v_flameq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_flame_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_br_back",
+          "text": "True friends.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "v_bocoe": {
+      "text": "The Crew of the Bocoe! A Porc captain, Merci, and a dog that steered the ship. I caught them, leapt aboard, spat on a big Porc. Then Bopen showed up. Bad day overall.",
+      "options": [
+        {
+          "id": "urvir_shells_ask",
+          "text": "Want the mosaic fixed?",
+          "next": "v_shellsq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_bo_back",
+          "text": "Very bad day.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "v_light": {
+      "text": "Kneel. Er, no, the sand is hot. Stand. By the Light, I bless you, {name}. May your plate never rust and your head stay on. Take these. Read them when hope runs low.",
+      "options": [
+        {
+          "id": "urvir_li_take",
+          "text": "Thank you.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urvir_li_back",
+          "text": "Amen.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "v_bone_scare": {
+      "text": "Is that a BONE you're carrying? Put it away! Slowly! ...Sorry. Skeletons. Bad history. You understand. One took my head. Bones make my neck itch.",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urvir_bone_seen"
+        }
+      ],
+      "options": [
+        {
+          "id": "urvir_skull_ask",
+          "text": "Actually, need bones?",
+          "next": "v_skullq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_skull_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_bs_sorry",
+          "text": "Sorry, sir.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "v_jobs": {
+      "text": "A task? Excellent. Idle hands are the Ageless's playground. I have several needs. Military needs. Mostly floatation.",
+      "options": [
+        {
+          "id": "urvir_swim_ask",
+          "text": "Swammies.",
+          "next": "v_swim",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_swim_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_jb_head",
+          "text": "Your head.",
+          "next": "v_jobs_head"
+        },
+        {
+          "id": "urvir_jb_more",
+          "text": "Anything else?",
+          "next": "v_jobs2"
+        }
+      ],
+      "alt": [
+        "Work! Good. Pick a mission, soldier."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "v_jobs_head": {
+      "text": "My head has two problems. It hurts, and it has been borrowed before. Help with either.",
+      "options": [
+        {
+          "id": "urvir_head_ask",
+          "text": "The hurting.",
+          "next": "v_headq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_head_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_skull_ask",
+          "text": "The borrowing.",
+          "next": "v_skullq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_skull_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_eye_ask",
+          "text": "Your eye, too?",
+          "next": "v_eyeq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_eye_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2540
+      }
+    },
+    "v_jobs2": {
+      "text": "Other missions. Choose wisely. Or quickly. Quickly is also fine.",
+      "options": [
+        {
+          "id": "urvir_keys_ask",
+          "text": "Nisovin trouble?",
+          "next": "v_keysq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_keys_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_ale_ask",
+          "text": "A drink?",
+          "next": "v_aleq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_jb2_more",
+          "text": "More.",
+          "next": "v_jobs3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2790
+      }
+    },
+    "v_jobs3": {
+      "text": "Still here? Diligent. I like diligent.",
+      "options": [
+        {
+          "id": "urvir_coco_ask",
+          "text": "Coconuts?",
+          "next": "v_cocoq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_coco_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_shells_ask",
+          "text": "The summer manor?",
+          "next": "v_shellsq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_jb3_more",
+          "text": "More.",
+          "next": "v_jobs4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "v_jobs4": {
+      "text": "The last of my missions. Personal ones. Do not tell Ghana.",
+      "options": [
+        {
+          "id": "urvir_soap_ask",
+          "text": "Something to wash with?",
+          "next": "v_soapq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_soap_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_kids_ask",
+          "text": "The grandchildren?",
+          "next": "v_kidsq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_kids_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_jb4_more",
+          "text": "More.",
+          "next": "v_jobs5"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "v_jobs5": {
+      "text": "Truly the last ones. Family and old friends.",
+      "options": [
+        {
+          "id": "urvir_carrot_ask",
+          "text": "Phineas?",
+          "next": "v_carrotq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_carrot_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_flame_ask",
+          "text": "Bruce's flame?",
+          "next": "v_flameq",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urvir_q_flame_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_jb5_legal",
+          "text": "The swammies again?",
+          "next": "v_legal",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_swim_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urvir_q_legal_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "v_accepted": {
+      "text": "Good. Dismissed! Report back when it's done. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urvir_acc_hub",
+          "text": "Glory!",
+          "next": "greet"
+        }
+      ],
+      "alt": [
+        "Excellent. Off you go, soldier. Briskly.",
+        "Hah! That's the spirit. Bring it here when you have it. I will be right here. Guarding this umbrella."
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "v_swim": {
+      "text": "Swammies! Arm floaters strong enough to hold an elf in Heavy Plate. Driftwood, five pieces. Duct tape, two rolls. I will bind them to my pauldrons myself.",
+      "options": [
+        {
+          "id": "urvir_swim_take",
+          "text": "I'll get them.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_swim_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_sw_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "v_legal": {
+      "text": "The swammies work! But Xavius the lifeguard says they're not legal. Unlicensed floatation. Fine. Get three Yay votes and I'll pass them into law. I have done stranger.",
+      "options": [
+        {
+          "id": "urvir_legal_take",
+          "text": "Three Yay votes.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_legal_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_lg_no",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "v_headq": {
+      "text": "Something for the throbbing. Mint leaves, five, for my temples. One honey, for my throat, from all the shouting. Glory to the Grand Paladin. See? Shouting.",
+      "options": [
+        {
+          "id": "urvir_head_take",
+          "text": "Mint and honey, coming up.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_head_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_hq_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "v_skullq": {
+      "text": "Ten bones. If anyone ever borrows my head again, I want spares. I will build a decoy Virgo skull. Bopen can wear THAT one. Ha!",
+      "options": [
+        {
+          "id": "urvir_skull_take",
+          "text": "Ten bones it is.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_skull_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_sq_no",
+          "text": "That's grim.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "v_eyeq": {
+      "text": "The Pearl of Hindsight only shows the past. I want one that shows the FUTURE. Three fine pearls. I'll stare at them until one blinks. Then that's the one.",
+      "options": [
+        {
+          "id": "urvir_eye_take",
+          "text": "Three fine pearls.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_eye_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_eq_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "v_keysq": {
+      "text": "Decoys, {name}! Seven fake keys, one per child. We bury them where Nisovin swings his metal detector. He digs, he finds, he despairs. Seven Treasure Keys.",
+      "options": [
+        {
+          "id": "urvir_keys_take",
+          "text": "Seven keys.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_keys_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_kq_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "v_aleq": {
+      "text": "There's no E.X.X.X.P. Ale on Thalassa. Five Dwarven Ales will do. Galen, Ghana, Jenathorn and I will toast Dundinborough. And Cecilia. Nothing happened.",
+      "options": [
+        {
+          "id": "urvir_ale_take",
+          "text": "Five ales.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_ale_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_aq_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "v_cocoq": {
+      "text": "Five more coconuts. Gentleness requires practice. When I can heal a coconut without cracking it, I'll be ready for necks. Your neck, maybe. If you're brave.",
+      "options": [
+        {
+          "id": "urvir_coco_take",
+          "text": "Five coconuts.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_coco_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_cq_no",
+          "text": "Keep away from my neck.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "v_shellsq": {
+      "text": "Ten sea shells. I'll redo the mosaic in my Laeyuleaugh manor. A sunsword, a key, and a pirate being punched. Tasteful.",
+      "options": [
+        {
+          "id": "urvir_shells_take",
+          "text": "Ten shells.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_shq_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "v_soapq": {
+      "text": "Soap. Two bars. I want to wash my hands of something. Not because anything happened. Hands get sandy. That is all. Two bars.",
+      "options": [
+        {
+          "id": "urvir_soap_take",
+          "text": "Two bars of soap.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_soap_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_soq_no",
+          "text": "Uh huh.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "v_kidsq": {
+      "text": "Six vanilla cupcakes. One per grandchild. If I bring five, one of them riots. Feels already bit Armistice over a seashell. Six. Not five. Six.",
+      "options": [
+        {
+          "id": "urvir_kids_take",
+          "text": "Six cupcakes.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_kids_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_kq2_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "v_carrotq": {
+      "text": "Carrots are good for the eyes. Five carrots. Maybe then Phineas will see my face instead of my skull. Or at least stop hugging skeletons.",
+      "options": [
+        {
+          "id": "urvir_carrot_take",
+          "text": "Five carrots.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_carrot_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_crq_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "v_flameq": {
+      "text": "Five torches. I'll ring my towel with fire for Bruce. The Eternal Flame deserves better than one sad little beach fire. Also it keeps the crabs away.",
+      "options": [
+        {
+          "id": "urvir_flame_take",
+          "text": "Five torches.",
+          "next": "v_accepted",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urvir_q_flame_taken"
+            }
+          ]
+        },
+        {
+          "id": "urvir_flq_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "urvir_swim_tdone": {
+      "text": "Strapped on! I float! Barely! Like a heroic cork! Xavius is blowing his whistle at me. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_swim_tdone_paid",
+          "text": "Float on, sir.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-ducttape",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_swim_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "urvir_swim_tin": {
+      "text": "Driftwood and duct tape! Soldier, you have just saved a Grand Paladin from the sea floor.",
+      "options": [
+        {
+          "id": "urvir_q_swim_tin_give",
+          "text": "Swammies kit.",
+          "next": "urvir_swim_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_swim_tin_later",
+          "text": "Not yet, sir.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urvir_legal_tdone": {
+      "text": "Passed, three to nothing! Xavius may whistle all he likes, the swammies are LAW. Take these, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_legal_tdone_paid",
+          "text": "Long live the Act.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-voteyay",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_legal_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "urvir_legal_tin": {
+      "text": "Three Yay votes! The Swammie Act shall pass! Democracy, by force if needed.",
+      "options": [
+        {
+          "id": "urvir_q_legal_tin_give",
+          "text": "Pass the law.",
+          "next": "urvir_legal_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-voteyay",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_legal_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urvir_head_tdone": {
+      "text": "Mint on the temples, honey down the hatch. The throbbing is merely a thump now. Thank you, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_head_tdone_paid",
+          "text": "Feel better.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-mintleaf",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_head_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urvir_head_tin": {
+      "text": "Is that mint? And honey? My temples are singing already. Quietly, please.",
+      "options": [
+        {
+          "id": "urvir_q_head_tin_give",
+          "text": "For your head.",
+          "next": "urvir_head_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_head_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urvir_skull_tdone": {
+      "text": "A decoy Virgo skull! Ugly. Charred-looking. Perfect. If Bopen comes, he gets this one. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_skull_tdone_paid",
+          "text": "Ha! Take that, Bopen.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_skull_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urvir_skull_tin": {
+      "text": "Bones! Ten of them! Hold them away from me. Yes, I asked for them. Still.",
+      "options": [
+        {
+          "id": "urvir_q_skull_tin_give",
+          "text": "Ten bones.",
+          "next": "urvir_skull_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_skull_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urvir_eye_tdone": {
+      "text": "This one blinked! Or I did. It shows the future: me, on this beach, holding a pearl. Accurate. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_eye_tdone_paid",
+          "text": "Very prophetic.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-fine",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pearl-fine",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_eye_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urvir_eye_tin": {
+      "text": "Fine pearls! Three! Let me stare at them. Hard. Harder.",
+      "options": [
+        {
+          "id": "urvir_q_eye_tin_give",
+          "text": "Three pearls.",
+          "next": "urvir_eye_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-fine",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_eye_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urvir_keys_tdone": {
+      "text": "Buried. He's already beeping over the first one. Look at his little face. Glorious. Take these, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_keys_tdone_paid",
+          "text": "Happy digging, Nisovin.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 7
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-treasurekey",
+              "amount": 7
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_keys_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urvir_keys_tin": {
+      "text": "Seven keys! Hide them, hide them! Nisovin is three towels away and listening.",
+      "options": [
+        {
+          "id": "urvir_q_keys_tin_give",
+          "text": "Seven decoys.",
+          "next": "urvir_keys_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 7
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_keys_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urvir_ale_tdone": {
+      "text": "To Dundinborough! To the Accords! To Cecilia, nothing happened! Ghana says this is mug nine. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_ale_tdone_paid",
+          "text": "Cheers, sir.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dwarvenale",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_ale_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urvir_ale_tin": {
+      "text": "Dwarven Ale! Five mugs! The old squad rides again. Sits again. Drinks again.",
+      "options": [
+        {
+          "id": "urvir_q_ale_tin_give",
+          "text": "Five ales.",
+          "next": "urvir_ale_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_ale_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urvir_coco_tdone": {
+      "text": "Four cracked. ONE survived! Healed and whole! I am ready for necks. Not yours. Not yet. Here, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_coco_tdone_paid",
+          "text": "Progress!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-coconut",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "money-gold",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_coco_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urvir_coco_tin": {
+      "text": "Coconuts! Five fresh patients. Stand back. Gentleness can be explosive.",
+      "options": [
+        {
+          "id": "urvir_q_coco_tin_give",
+          "text": "Five coconuts.",
+          "next": "urvir_coco_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_coco_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urvir_shells_tdone": {
+      "text": "A sunsword, a key, and a Porc being punched in the snout. Art. Here, a pearl for your trouble, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_shells_tdone_paid",
+          "text": "Lovely art.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_shells_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urvir_shells_tin": {
+      "text": "Ten shells! The Laeyuleaugh mosaic shall rise again. With extra punching.",
+      "options": [
+        {
+          "id": "urvir_q_shells_tin_give",
+          "text": "Ten shells.",
+          "next": "urvir_shells_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_shells_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urvir_soap_tdone": {
+      "text": "Scrubbed. Clean hands, clear conscience. Nothing happened, and now there is no evidence of the nothing. Here.",
+      "options": [
+        {
+          "id": "urvir_q_soap_tdone_paid",
+          "text": "What nothing?",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_soap_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urvir_soap_tin": {
+      "text": "Soap. Good. Hand it over quietly. Nathaniel is right over there.",
+      "options": [
+        {
+          "id": "urvir_q_soap_tin_give",
+          "text": "Two bars.",
+          "next": "urvir_soap_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_soap_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urvir_kids_tdone": {
+      "text": "Brightness, Sandra, Seychelle, Feels, Armistice, Cloves. Six cupcakes, zero riots. A miracle of the Light. Here.",
+      "options": [
+        {
+          "id": "urvir_q_kids_tdone_paid",
+          "text": "Grandpapi wins.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-vanillacupcake",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-vanillacupcake",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_kids_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urvir_kids_tin": {
+      "text": "Six cupcakes! Not five! I could weep. A paladin does not weep. Something in my eye.",
+      "options": [
+        {
+          "id": "urvir_q_kids_tin_give",
+          "text": "Six cupcakes.",
+          "next": "urvir_kids_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-vanillacupcake",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_kids_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urvir_carrot_tdone": {
+      "text": "He says I have a face! Then he hugged a crab and called it Templeton. Progress. Take this, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_carrot_tdone_paid",
+          "text": "Baby steps.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-carrot",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-carrot",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_carrot_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urvir_carrot_tin": {
+      "text": "Carrots! Phineas, come here! Eat these. Then look at me. Do I have a face?",
+      "options": [
+        {
+          "id": "urvir_q_carrot_tin_give",
+          "text": "Five carrots.",
+          "next": "urvir_carrot_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-carrot",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_carrot_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urvir_flame_tdone": {
+      "text": "A ring of flame on the sand. Somewhere, Bruce is grinning. And the crabs are furious. Thank you, {name}.",
+      "options": [
+        {
+          "id": "urvir_q_flame_tdone_paid",
+          "text": "For Bruce.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urvir_q_flame_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urvir_flame_tin": {
+      "text": "Torches! Five! Bruce would have liked this. He liked fire. And wrestling his wife.",
+      "options": [
+        {
+          "id": "urvir_q_flame_tin_give",
+          "text": "Five torches.",
+          "next": "urvir_flame_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urvir_q_flame_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    }
+  },
+  "quests": {
+    "urvir_q_swim": {
+      "title": "Heavy Plate Swammies",
+      "summary": "Virgo won't take off his Heavy Plate and sinks. Bring driftwood and duct tape for arm floaters."
+    },
+    "urvir_q_legal": {
+      "title": "Legal Swammies",
+      "summary": "Xavius says the swammies are unlicensed. Bring three Yay votes so Virgo can pass them into law."
+    },
+    "urvir_q_head": {
+      "title": "Phantom Headache",
+      "summary": "Bopen once wore Virgo's skull. It still throbs. Bring mint leaves and honey."
+    },
+    "urvir_q_skull": {
+      "title": "Spare Skull",
+      "summary": "In case anyone borrows his head again, Virgo wants ten bones for a decoy skull."
+    },
+    "urvir_q_eye": {
+      "title": "Pearl of Foresight",
+      "summary": "The Pearl of Hindsight only shows the past. Bring three fine pearls; one may show the future."
+    },
+    "urvir_q_keys": {
+      "title": "Decoy Sun Keys",
+      "summary": "Seven fake keys to bury where Nisovin swings his metal detector."
+    },
+    "urvir_q_ale": {
+      "title": "Dundinborough Toast",
+      "summary": "No E.X.X.X.P. Ale on Thalassa. Five Dwarven Ales for a toast with the old squad."
+    },
+    "urvir_q_coco": {
+      "title": "Gentle Hands",
+      "summary": "Virgo practises Lay on Hands on coconuts so he stops snapping necks. Bring five more."
+    },
+    "urvir_q_shells": {
+      "title": "Summer Manor Mosaic",
+      "summary": "The Bocoe pirates scuffed his Laeyuleaugh mosaic. Bring ten sea shells to redo it."
+    },
+    "urvir_q_soap": {
+      "title": "Nothing Happened",
+      "summary": "Virgo wants two bars of soap to wash his hands. Not because anything happened."
+    },
+    "urvir_q_kids": {
+      "title": "Six Grandkids",
+      "summary": "Fox brought all six children. Bring six vanilla cupcakes. Five would start a riot."
+    },
+    "urvir_q_carrot": {
+      "title": "Carrots for Phineas",
+      "summary": "Phineas sees everyone as bones. Five carrots, good for the eyes, might help."
+    },
+    "urvir_q_flame": {
+      "title": "Eternal Flame",
+      "summary": "Five torches to ring Virgo's towel with fire in memory of Bruce Willakers."
+    }
+  }
+}

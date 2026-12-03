@@ -1,0 +1,3531 @@
+{
+  "npc": "UrSallazharSintour",
+  "label": "Talk",
+  "hint": "Admire Sallazhar's wet canvas",
+  "voice": {
+    "sound": "minecraft:block.note_block.guitar",
+    "pitch": 0.95,
+    "variance": 0.12,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "ursal_met"
+        }
+      ]
+    },
+    {
+      "node": "ursal_douglass_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_douglass_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_douglass_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dwarvenale",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "ursal_frames_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_frames_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_frames_done"
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "node": "ursal_pink_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_pink_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_pink_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-pink_concrete_powder",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "ursal_kobold_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_kobold_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_kobold_done"
+        },
+        {
+          "type": "has",
+          "item": "item-koboldrock",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "ursal_cards_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_cards_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_cards_done"
+        },
+        {
+          "type": "has",
+          "item": "item-playingcard",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "ursal_pearl_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_pearl_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_pearl_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pearl-fine",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "ursal_amphora_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_amphora_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_amphora_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "ursal_scrolls_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_scrolls_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_scrolls_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-light",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "ursal_retainer_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_retainer_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_retainer_done"
+        },
+        {
+          "type": "has",
+          "item": "money-silver",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "ursal_plaques_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_plaques_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_plaques_done"
+        },
+        {
+          "type": "has",
+          "item": "item-sprucesign",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "ursal_varnish_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_varnish_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_varnish_done"
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-honeycomb",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "ursal_blood_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_blood_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_blood_done"
+        },
+        {
+          "type": "has",
+          "item": "item-blood",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "ursal_janah_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "ursal_q_janah_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "ursal_q_janah_done"
+        },
+        {
+          "type": "has",
+          "item": "item-torch",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "peek",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 4
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_douglass",
+        "op_frames",
+        "op_pink",
+        "op_kobold",
+        "op_cards",
+        "op_pearl",
+        "op_amphora",
+        "op_scrolls",
+        "op_retainer",
+        "op_plaques",
+        "op_varnish"
+      ]
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Ah! A visitor. Do not touch the canvas, it is wet. Sallazhar Sintour, collector, painter, and entirely legal citizen of Thalassa. And you are...?",
+      "options": [
+        {
+          "id": "ursal_fm_name",
+          "text": "I'm {name}.",
+          "next": "fm_two"
+        },
+        {
+          "id": "ursal_fm_thief",
+          "text": "The art thief?",
+          "next": "fm_thief"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "ursal_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_two": {
+      "text": "{name}. A good name. It would look lovely in small letters under a portrait. Tell me, {name}, have you seen a dwarf? Short, loud, beard, voice like a kettle. Douglass.",
+      "options": [
+        {
+          "id": "ursal_fm_no",
+          "text": "Haven't seen him.",
+          "next": "fm_gift"
+        },
+        {
+          "id": "ursal_fm_who",
+          "text": "Who is Douglass?",
+          "next": "doug_who"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_thief": {
+      "text": "Thief! Such an ugly word. I am a curator of things that were badly guarded. Besides, the Grand Paladin pardoned me. Glory to the Grand Paladin. *twitch* Where was I?",
+      "options": [
+        {
+          "id": "ursal_fm_t_name",
+          "text": "I'm {name}.",
+          "next": "fm_two"
+        },
+        {
+          "id": "ursal_fm_t_glory",
+          "text": "Glory to her!",
+          "next": "fm_two"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_gift": {
+      "text": "Pity. Here, a welcome gift. A sea shell. I painted it. It was already that colour, but now it is signed. Come back, {name}. My ship is just there, the one full of paintings.",
+      "options": [
+        {
+          "id": "ursal_fm_shell",
+          "text": "Thanks!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "ursal_fm_ship",
+          "text": "Your ship?",
+          "next": "ship"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "{name}! Mind the easel. I am painting the sea. The sea keeps moving. Very rude of it. What can I do for you?",
+      "options": [
+        {
+          "id": "ursal_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "ursal_gr_work",
+          "text": "Need anything?",
+          "next": "work1"
+        },
+        {
+          "id": "ursal_gr_doug",
+          "text": "Seen Douglass?",
+          "next": "doug"
+        }
+      ],
+      "alt": [
+        "Ah, {name}. Stand there, no, there. The light hits you like a minor saint. What is it?",
+        "{name}! Back again. Either you like art or you are casing my ship. Both are flattering.",
+        "Welcome, {name}. Do not tell the Barringsters I am here. They invoice by the word. What do you need?",
+        "{name}, come, look. A pink sky, a wet canvas, and not one lawyer in sight. Paradise. What brings you?",
+        "Glory to the Grand Paladin, {name}. *twitch* Lovely day for it. What can Sallazhar do for you?",
+        "Oh, it's you, {name}. For a moment I thought you were a dwarf. Sadly not. What is it?"
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "topics": {
+      "text": "Ask, ask. I have known everyone worth knowing since before the Birth of Magic. And most of them owe me money.",
+      "options": [
+        {
+          "id": "ursal_tp_me",
+          "text": "Tell me about you.",
+          "next": "about"
+        },
+        {
+          "id": "ursal_tp_beach",
+          "text": "Who's on the beach?",
+          "next": "beach"
+        },
+        {
+          "id": "ursal_tp_more",
+          "text": "Something else.",
+          "next": "topics2"
+        }
+      ],
+      "alt": [
+        "Conversation! The second finest art, after forgery. What shall we discuss?"
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "topics2": {
+      "text": "Something else? The war, the Order, my gallery, my terrible bodyguard... pick a subject.",
+      "options": [
+        {
+          "id": "ursal_tp_war",
+          "text": "The coming war.",
+          "next": "war"
+        },
+        {
+          "id": "ursal_tp_gpo",
+          "text": "The Grand Paladin.",
+          "next": "gpo"
+        },
+        {
+          "id": "ursal_tp_more2",
+          "text": "Even more.",
+          "next": "topics3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "topics3": {
+      "text": "You are thorough. Galen would like you. Galen likes anyone who asks too many questions.",
+      "options": [
+        {
+          "id": "ursal_tp_game",
+          "text": "Play a game?",
+          "next": "game",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_game_won"
+            }
+          ]
+        },
+        {
+          "id": "ursal_tp_dream",
+          "text": "You seem troubled.",
+          "next": "dream",
+          "if": [
+            {
+              "type": "rep",
+              "min": 10
+            }
+          ]
+        },
+        {
+          "id": "ursal_tp_blood",
+          "text": "Any special work?",
+          "next": "blood",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            },
+            {
+              "type": "noflag",
+              "flag": "ursal_q_blood_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "about": {
+      "text": "I walk into paintings. Truly. One step into a canvas and I step out of any other canvas in the Realms. Museums hate this one simple trick.",
+      "options": [
+        {
+          "id": "ursal_ab_how",
+          "text": "How does it work?",
+          "next": "about_how"
+        },
+        {
+          "id": "ursal_ab_world",
+          "text": "Where are you from?",
+          "next": "about_world"
+        },
+        {
+          "id": "ursal_ab_back",
+          "text": "Neat.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "about_how": {
+      "text": "A spell. Very rare, very illegal, very mine. The trick is a good frame. A bad frame and you come out of a portrait of somebody's aunt. Twice that happened. Same aunt.",
+      "options": [
+        {
+          "id": "ursal_abh_aunt",
+          "text": "Whose aunt?",
+          "next": "about_aunt"
+        },
+        {
+          "id": "ursal_abh_back",
+          "text": "Back.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "about_aunt": {
+      "text": "A Barringster aunt, naturally. She screamed, I screamed, the portrait screamed. She still sends me a bill for the visit. Every Midsummer.",
+      "options": [
+        {
+          "id": "ursal_aba_back",
+          "text": "Ha. Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "about_world": {
+      "text": "Between us? Douglass and I came from another world. More skeletons, fewer beaches, everyone wanted to eat you. We stepped through a painting and never went back.",
+      "options": [
+        {
+          "id": "ursal_abw_miss",
+          "text": "Miss it?",
+          "next": "about_miss"
+        },
+        {
+          "id": "ursal_abw_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "about_miss": {
+      "text": "Miss it? Here there is ouzo, olives, a pink sky and the Grand Paladin keeping us all safe. *twitch* Safe and happy. Very happy. Next question.",
+      "options": [
+        {
+          "id": "ursal_abm_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "ship": {
+      "text": "The Gilded Trireme, anchored off the point. Three decks of paintings. Some I bought. Some I borrowed. Some I borrowed permanently.",
+      "options": [
+        {
+          "id": "ursal_sh_visit",
+          "text": "Can I visit?",
+          "next": "ship_visit"
+        },
+        {
+          "id": "ursal_sh_fav",
+          "text": "Your favourite?",
+          "next": "kobold_talk"
+        },
+        {
+          "id": "ursal_sh_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "ship_visit": {
+      "text": "Ha! No. The last person who visited was a lawyer, and I had to leave through a seascape and swim back. Poseidon laughed at me. I heard it.",
+      "options": [
+        {
+          "id": "ursal_shv_zed",
+          "text": "A lawyer?",
+          "next": "zed"
+        },
+        {
+          "id": "ursal_shv_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "kobold_talk": {
+      "text": "The Sexy Kobold. Oil on canvas, scandalous, priceless. It once hung in a museum with gold hidden behind it. Now it hangs on my ship with me hidden behind it.",
+      "options": [
+        {
+          "id": "ursal_kt_esc",
+          "text": "You hid in it?",
+          "next": "kobold_esc"
+        },
+        {
+          "id": "ursal_kt_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "kobold_esc": {
+      "text": "I leapt into it to escape a lawyer named Zeddicus. Very undignified. Then he grabbed my leg as I tried the next painting. Half of me was in a meadow. Cold meadow.",
+      "options": [
+        {
+          "id": "ursal_ke_zed",
+          "text": "Who's Zeddicus?",
+          "next": "zed"
+        },
+        {
+          "id": "ursal_ke_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "zed": {
+      "text": "Zeddicus Daniels. Daniel, Daniels and Danielson. Law, law, law. He never let one crime slide. Not one! Exhausting man. Thank the Grand Paladin he is not on this beach.",
+      "options": [
+        {
+          "id": "ursal_zd_law",
+          "text": "Law is good though.",
+          "next": "zed_law"
+        },
+        {
+          "id": "ursal_zd_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "zed_law": {
+      "text": "The law is... beautiful. The Order is the law. The Order is beautiful. *twitch* There. I said it. Happy? I feel strange. Hand me that brush.",
+      "options": [
+        {
+          "id": "ursal_zl_gift",
+          "text": "Here you go.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scroll-light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "ursal_zl_back",
+          "text": "Paint on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "doug": {
+      "text": "Douglass! My bodyguard. He went to fetch ice for the drinks. A week ago. He is a Theurgist. He can MAKE ice. With his hands. And still, he went to fetch it.",
+      "options": [
+        {
+          "id": "ursal_dg_seen",
+          "text": "I saw a dwarf...",
+          "next": "doug_seen"
+        },
+        {
+          "id": "ursal_dg_help",
+          "text": "I'll find him.",
+          "next": "q_douglass",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_douglass_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_dg_who",
+          "text": "Who is he?",
+          "next": "doug_who"
+        }
+      ],
+      "alt": [
+        "Have you seen Douglass? Dwarf, loud, voice like a kettle full of bees. He went for ice. A week ago. A week away, he said. I thought he meant the distance."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "doug_who": {
+      "text": "Douglass Winechester. Dwarf, Theurgist, my bodyguard for years. Strong as an ox. Smart as a smaller ox. He follows every order. Just not correctly.",
+      "options": [
+        {
+          "id": "ursal_dw_why",
+          "text": "Why keep him?",
+          "next": "doug_why"
+        },
+        {
+          "id": "ursal_dw_story",
+          "text": "Any stories?",
+          "next": "doug_story"
+        },
+        {
+          "id": "ursal_dw_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "doug_why": {
+      "text": "Because he is loyal. And when I said, if the warehouse falls, move all my paintings, he moved them. All of them. Into the sea. Paintings float, he said. They do not.",
+      "options": [
+        {
+          "id": "ursal_dy_back",
+          "text": "Oh no.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "doug_story": {
+      "text": "Once a lawyer cornered us and I told Douglass, take care of them. He recognised the paladin with them, said hello, and stood down. Took care of them with a hug.",
+      "options": [
+        {
+          "id": "ursal_ds_more",
+          "text": "Another one.",
+          "next": "doug_story2"
+        },
+        {
+          "id": "ursal_ds_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "doug_story2": {
+      "text": "We saved a baby from a dragon once. Little Lance Willakers. Through a painting, very heroic. Then Douglass sang him a lullaby about his own death. The baby cried. I cried.",
+      "options": [
+        {
+          "id": "ursal_ds2_song",
+          "text": "How did it go?",
+          "next": "doug_song"
+        },
+        {
+          "id": "ursal_ds2_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "doug_song": {
+      "text": "Goodnight little Lance, may your dreams be filled with Chance... then something about a Skeleton King. I will not sing the rest. It rhymes Lord of Light with keep the fight.",
+      "options": [
+        {
+          "id": "ursal_dso_back",
+          "text": "Ouch.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "doug_seen": {
+      "text": "You did? Where? In a city full of men called Jimmy? That would be him. He likes places where nobody asks him hard questions. Like his name.",
+      "options": [
+        {
+          "id": "ursal_dse_city",
+          "text": "Yes, in the city!",
+          "next": "doug_city"
+        },
+        {
+          "id": "ursal_dse_no",
+          "text": "Wrong dwarf maybe.",
+          "next": "doug_wrong"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "doug_city": {
+      "text": "Of course. He has another job. He always has another job when this one isn't going well. Last time it was a pony casino. Tell him to bring the ice. And come home.",
+      "options": [
+        {
+          "id": "ursal_dc_back",
+          "text": "I'll tell him.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_doug_seen"
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "ursal_dc_back2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "doug_wrong": {
+      "text": "There is only one wrong dwarf, and he is mine. I sold a scroll to a Douglas once. Wrong Douglas. It is always the wrong Douglas. Keep looking, {name}.",
+      "options": [
+        {
+          "id": "ursal_dwr_back",
+          "text": "Will do.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4290
+      }
+    },
+    "beach": {
+      "text": "Everyone the Grand Paladin saved. Paladins, Barringsters, a friar, a pot puppy dealer. I can't throw a shell without hitting a Barringster. One of them will bill me for it.",
+      "options": [
+        {
+          "id": "ursal_bc_galen",
+          "text": "Galen Sunsword?",
+          "next": "galen"
+        },
+        {
+          "id": "ursal_bc_barr",
+          "text": "The Barringsters?",
+          "next": "barr"
+        },
+        {
+          "id": "ursal_bc_more",
+          "text": "Who else?",
+          "next": "beach2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "galen": {
+      "text": "Galen! My oldest friend. I've known him since before the Birth of Magic. He used to look the other way for me. Then he brought lawyers to my warehouse. Lawyers, {name}!",
+      "options": [
+        {
+          "id": "ursal_gl_now",
+          "text": "Are you friends now?",
+          "next": "galen_now"
+        },
+        {
+          "id": "ursal_gl_back",
+          "text": "Back.",
+          "next": "beach"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "galen_now": {
+      "text": "Of course. He's hunting Nisovins now, very busy. I still test him with forgeries. He still spots them. He says my games are too easy. Too EASY. I am wounded.",
+      "options": [
+        {
+          "id": "ursal_gn_back",
+          "text": "Back.",
+          "next": "beach"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "barr": {
+      "text": "Xenthrill Barringster was my attorney. Represents every criminal in Than'drellfal. Here we have Trandon, Phineas, Templeton, Jenathorn, Xavius. A Barringster per square yard.",
+      "options": [
+        {
+          "id": "ursal_br_ph",
+          "text": "And Phineas?",
+          "next": "phineas"
+        },
+        {
+          "id": "ursal_br_janah",
+          "text": "Any you miss?",
+          "next": "janah_talk"
+        },
+        {
+          "id": "ursal_br_back",
+          "text": "Back.",
+          "next": "beach"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "ursal_heard_barr"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "phineas": {
+      "text": "Phineas collects cards that don't exist. I paint cards that don't exist. We are a perfect market. Templeton keeps trying to give him medicine. I keep giving him cards.",
+      "options": [
+        {
+          "id": "ursal_phx_back",
+          "text": "Back.",
+          "next": "beach"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "janah_talk": {
+      "text": "Miss? No. Well. There was Janah. A graveyard, ageless everywhere, she was dying. I pulled her into a painting. Saved her. Sort of. It is a dark painting.",
+      "options": [
+        {
+          "id": "ursal_jt_where",
+          "text": "Where is she now?",
+          "next": "janah_where",
+          "if": [
+            {
+              "type": "rep",
+              "min": 4
+            },
+            {
+              "type": "noflag",
+              "flag": "ursal_q_janah_done"
+            }
+          ]
+        },
+        {
+          "id": "ursal_jt_free",
+          "text": "How's Janah now?",
+          "next": "janah_free",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_janah_done"
+            }
+          ]
+        },
+        {
+          "id": "ursal_jt_back",
+          "text": "That's grim.",
+          "next": "beach"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "ursal_janah_known"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "janah_where": {
+      "text": "Still inside. Still Life With Catacomb. Lovely brushwork, terrible lighting. She knocks on the canvas sometimes. I knock back. It is our little game.",
+      "options": [
+        {
+          "id": "ursal_jw_help",
+          "text": "Let's get her out!",
+          "next": "janah_q",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_janah_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_jw_back",
+          "text": "Poor Janah.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "janah_free": {
+      "text": "Out and furious. She sued me. Through Xenthrill. Who is also MY lawyer. He billed us both. Barringsters, {name}. They always win.",
+      "options": [
+        {
+          "id": "ursal_jf_back",
+          "text": "Ha. Back.",
+          "next": "beach"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "beach2": {
+      "text": "Gwyneth complains about work. Kallark throws a frisbee at his son. Cecilia hides from someone. Fox counts her six children. Daily. She gets seven sometimes.",
+      "options": [
+        {
+          "id": "ursal_b2_more",
+          "text": "Anyone else?",
+          "next": "beach3"
+        },
+        {
+          "id": "ursal_b2_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "beach3": {
+      "text": "Lann won't stop shouting about Maelstrom. I met Maelstrom once, with Douglass. We discussed something very important. I forget what. I think it was catering.",
+      "options": [
+        {
+          "id": "ursal_b3_mael",
+          "text": "Maelstrom?!",
+          "next": "maelstrom"
+        },
+        {
+          "id": "ursal_b3_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "maelstrom": {
+      "text": "Calm, {name}. He was charming. Glowing a bit, ascending a bit. He liked my work. Said one day I'd paint with blood from the gods above. I said, oil is fine, thank you.",
+      "options": [
+        {
+          "id": "ursal_ml_back",
+          "text": "Creepy.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "gpo": {
+      "text": "Monica, the Grand Paladin. She saved us all when everything fell apart. I have painted her forty-one times. Forty-two. One is a forgery and she can never tell which.",
+      "options": [
+        {
+          "id": "ursal_gp_love",
+          "text": "You love the GPO?",
+          "next": "gpo_love"
+        },
+        {
+          "id": "ursal_gp_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "gpo_love": {
+      "text": "I adore the Grand Paladin Order. Once I hated rules. Now I think rules are delicious. Glory to the Grand Paladin. *twitch* Isn't it odd how often I say that? No? Good.",
+      "options": [
+        {
+          "id": "ursal_gl2_odd",
+          "text": "It's a bit odd.",
+          "next": "gpo_odd"
+        },
+        {
+          "id": "ursal_gl2_glory",
+          "text": "Glory to her!",
+          "next": "gpo_toast"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "gpo_odd": {
+      "text": "Odd? Nothing odd. Lovely day. Pink sky. Glory, glory. Look, a gull! Did you see the gull, {name}? Let's talk about the gull.",
+      "options": [
+        {
+          "id": "ursal_go_back",
+          "text": "...Nice gull.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "war": {
+      "text": "The great war is coming. When it does, I will open a painting behind every enemy line. Paladins pouring out of portraits. A gallery of doom. I've been sketching it.",
+      "options": [
+        {
+          "id": "ursal_wr_role",
+          "text": "And you'll fight?",
+          "next": "war_fight"
+        },
+        {
+          "id": "ursal_wr_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "war_fight": {
+      "text": "Fight? I'll stand beside the Grand Paladin and hold the frame. Someone has to hold the frame. Douglass will fight. If he is back. With the ice.",
+      "options": [
+        {
+          "id": "ursal_wf_back",
+          "text": "Back.",
+          "next": "topics"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "gpo_toast": {
+      "text": "Glory to her! Ha! A fellow believer. Here, a toast. Real wine, not painted. I checked twice. Raise it high so she can see.",
+      "options": [
+        {
+          "id": "ursal_gt_wine",
+          "text": "To the Grand Paladin!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "ursal_gt_back",
+          "text": "Glory!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "game": {
+      "text": "My little game. Four paintings: a sunset, a kobold, the Grand Paladin, and a gull. Three are forgeries I made. Which one is real?",
+      "options": [
+        {
+          "id": "ursal_gm_kob",
+          "text": "The kobold.",
+          "next": "game_wrong"
+        },
+        {
+          "id": "ursal_gm_none",
+          "text": "None are real.",
+          "next": "game_win"
+        },
+        {
+          "id": "ursal_gm_easy",
+          "text": "This is too easy.",
+          "next": "game_easy"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "game_wrong": {
+      "text": "Wrong! I painted that one on Tuesday. The real kobold is on my ship with gold behind it. Try again another time, {name}.",
+      "options": [
+        {
+          "id": "ursal_gw_back",
+          "text": "Rats.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "game_easy": {
+      "text": "Too EASY? That is what Galen said! Do you know how long these take? I am offended. Deeply. Pick one or leave.",
+      "options": [
+        {
+          "id": "ursal_ge_none",
+          "text": "None are real.",
+          "next": "game_win"
+        },
+        {
+          "id": "ursal_ge_back",
+          "text": "I'll leave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "game_win": {
+      "text": "...None. Correct. All four are mine. The only real painting is the one I am holding. Hmph. You have Galen's eye. Take this, before I change my mind.",
+      "options": [
+        {
+          "id": "ursal_gwn_prize",
+          "text": "Thanks, Sallazhar.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2,
+              "once": true
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_game_won"
+            }
+          ]
+        },
+        {
+          "id": "ursal_gwn_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "dream": {
+      "text": "You notice things. I dream I'm older. Signing my name backwards. Sintour Sallazhar. Writing letters to gods who watch us from above, painting with the blood they give.",
+      "options": [
+        {
+          "id": "ursal_dr_gods",
+          "text": "Gods above?",
+          "next": "dream_gods"
+        },
+        {
+          "id": "ursal_dr_back",
+          "text": "Just a dream.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "dream_gods": {
+      "text": "Old Gods. They watch. They clap when we suffer. Hello, Old Gods. Lovely to be watched. Anyway! Never mind me. Have a pearl. Speak of this to no one.",
+      "options": [
+        {
+          "id": "ursal_dg_pearl",
+          "text": "My lips are sealed.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "ursal_dg_back2",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "peek": {
+      "text": "*Only Sallazhar's legs stick out of a painting on the sand. They wiggle. A muffled voice:* Is that you, {name}? I'm stuck between a seascape and a bowl of fruit!",
+      "options": [
+        {
+          "id": "ursal_pk_pull",
+          "text": "Pull him out.",
+          "next": "peek_out"
+        },
+        {
+          "id": "ursal_pk_leave",
+          "text": "Leave him."
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "peek_out": {
+      "text": "*Pop!* Thank you. Never enter a painting with a full stomach. Here, I grabbed this from the fruit bowl. Painted grapes taste exactly like real ones. Mostly.",
+      "options": [
+        {
+          "id": "ursal_po_take",
+          "text": "Thanks.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-grapes",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "ursal_po_back",
+          "text": "Back to it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "op_douglass": {
+      "text": "If you smelled dwarven ale on the breeze, would you follow it? Douglass would. Douglass would follow it into a volcano.",
+      "options": [
+        {
+          "id": "ursal_op_douglass_y",
+          "text": "Tell me more.",
+          "next": "q_douglass",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_douglass_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_op_douglass_n",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "q_douglass": {
+      "text": "Bring me five dwarven ales. I'll set them out by the easel. If Douglass is anywhere on Thalassa, he'll come waddling. Probably singing.",
+      "options": [
+        {
+          "id": "ursal_q_douglass_take",
+          "text": "I'll get them.",
+          "next": "q_douglass_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_douglass_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_douglass_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_douglass_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "q_douglass_take": {
+      "text": "Splendid. Five ales. If he doesn't come, I'll drink them myself and paint something sad.",
+      "options": [
+        {
+          "id": "ursal_q_douglass_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "op_frames": {
+      "text": "A painting is a door, {name}. A frame is the hinge. I'm out of hinges.",
+      "options": [
+        {
+          "id": "ursal_op_frames_y",
+          "text": "Tell me more.",
+          "next": "q_frames",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_frames_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_op_frames_n",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "q_frames": {
+      "text": "Eight pieces of driftwood. Sea-worn wood makes the best frames for travel. Step through a cheap frame and you come out of a portrait of a stranger's aunt.",
+      "options": [
+        {
+          "id": "ursal_q_frames_take",
+          "text": "I'll get them.",
+          "next": "q_frames_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_frames_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_frames_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_frames_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "q_frames_take": {
+      "text": "Eight pieces. Nice and salty. Thank you, {name}.",
+      "options": [
+        {
+          "id": "ursal_q_frames_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "op_pink": {
+      "text": "Look at that sky. Pink! Pinker than pink. I've run out of pink trying to paint it. The sky is mocking me.",
+      "options": [
+        {
+          "id": "ursal_op_pink_y",
+          "text": "Tell me more.",
+          "next": "q_pink",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_pink_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_op_pink_n",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "q_pink": {
+      "text": "Five pink concrete powder. I'll grind it with oil. Nobody needs to know my sunset is technically a building material.",
+      "options": [
+        {
+          "id": "ursal_q_pink_take",
+          "text": "I'll get them.",
+          "next": "q_pink_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_pink_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_pink_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_pink_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "q_pink_take": {
+      "text": "Five pinks! The sky won't know what hit it.",
+      "options": [
+        {
+          "id": "ursal_q_pink_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "op_kobold": {
+      "text": "Every masterpiece deserves a sequel. The Sexy Kobold Returns. I just need a kobold to pose. Or something kobold-shaped.",
+      "options": [
+        {
+          "id": "ursal_op_kobold_y",
+          "text": "Tell me more.",
+          "next": "q_kobold",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_kobold_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_op_kobold_n",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "q_kobold": {
+      "text": "Kobolds refuse to sit still, so bring six kobold rocks. I'll stack them in a seductive pose. Tasteful. Mostly.",
+      "options": [
+        {
+          "id": "ursal_q_kobold_take",
+          "text": "I'll get them.",
+          "next": "q_kobold_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_kobold_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_kobold_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_kobold_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "q_kobold_take": {
+      "text": "Six rocks, posed tastefully. Art history will thank you.",
+      "options": [
+        {
+          "id": "ursal_q_kobold_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "op_cards": {
+      "text": "Phineas came by again asking for the Golden Gull of Midnight. It doesn't exist. Yet.",
+      "options": [
+        {
+          "id": "ursal_op_cards_y",
+          "text": "Tell me more.",
+          "next": "q_cards",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_cards_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_op_cards_n",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "q_cards": {
+      "text": "Five playing cards. I paint over them, he gets cards that don't exist, everyone is happy. Except Templeton, but he's never happy.",
+      "options": [
+        {
+          "id": "ursal_q_cards_take",
+          "text": "I'll get them.",
+          "next": "q_cards_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_cards_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_cards_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_cards_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "q_cards_take": {
+      "text": "Five cards. Phineas will cry with joy. Or because of his medicine.",
+      "options": [
+        {
+          "id": "ursal_q_cards_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "op_pearl": {
+      "text": "My forty-third portrait of the Grand Paladin needs something. A pearl earring, I think. Glory to her. *twitch*",
+      "options": [
+        {
+          "id": "ursal_op_pearl_y",
+          "text": "Tell me more.",
+          "next": "q_pearl",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_pearl_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_op_pearl_n",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "q_pearl": {
+      "text": "Three fine pearls. I'll grind one into the highlights and glue two to the frame. She will glow. She always glows. *twitch*",
+      "options": [
+        {
+          "id": "ursal_q_pearl_take",
+          "text": "For the Grand Paladin.",
+          "next": "q_pearl_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_pearl_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_pearl_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_pearl_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "q_pearl_take": {
+      "text": "Three pearls for the Grand Paladin. Glory to her! It's coming out faster now.",
+      "options": [
+        {
+          "id": "ursal_q_pearl_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "op_amphora": {
+      "text": "A proper Thalassa still life: amphora, wine, grapes. My last set of props was eaten by a Barringster.",
+      "options": [
+        {
+          "id": "ursal_op_amphora_y",
+          "text": "Tell me more.",
+          "next": "q_amphora",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_amphora_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_op_amphora_n",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "q_amphora": {
+      "text": "Bring three wines and five grapes. I'll arrange them on a column. Douglass's family made wine, you know. Winechester. He hates grapes.",
+      "options": [
+        {
+          "id": "ursal_q_amphora_take",
+          "text": "I'll get them.",
+          "next": "q_amphora_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_amphora_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_amphora_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_amphora_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "q_amphora_take": {
+      "text": "Three wine, five grapes. Do not drink the wine. I've seen your face. You'd drink the wine.",
+      "options": [
+        {
+          "id": "ursal_q_amphora_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "op_scrolls": {
+      "text": "I used to sell spell scrolls. Very rare ones. A Greater Lay on Hands once, to a Douglas. Wrong Douglas. Now I only read inspiring ones.",
+      "options": [
+        {
+          "id": "ursal_op_scrolls_y",
+          "text": "Tell me more.",
+          "next": "q_scrolls",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_scrolls_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_op_scrolls_n",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "q_scrolls": {
+      "text": "Three Scrolls of Inspiration, Light flavour. Approved by the Grand Paladin Order. I need my muse back, legally.",
+      "options": [
+        {
+          "id": "ursal_q_scrolls_take",
+          "text": "I'll get them.",
+          "next": "q_scrolls_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_scrolls_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_scrolls_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_scrolls_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "q_scrolls_take": {
+      "text": "Light scrolls, perfectly legal. Look at me being legal.",
+      "options": [
+        {
+          "id": "ursal_q_scrolls_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "op_retainer": {
+      "text": "A gull dropped a letter on me. An invoice. From Barringster and Barringster. On a beach. In paradise.",
+      "options": [
+        {
+          "id": "ursal_op_retainer_y",
+          "text": "Tell me more.",
+          "next": "q_retainer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_retainer_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_op_retainer_n",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "q_retainer": {
+      "text": "Xenthrill was my attorney and somehow still is. Bring me ten silver coins for the retainer. Cheaper than another trial.",
+      "options": [
+        {
+          "id": "ursal_q_retainer_take",
+          "text": "I'll get them.",
+          "next": "q_retainer_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_retainer_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_retainer_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_retainer_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1290
+      }
+    },
+    "q_retainer_take": {
+      "text": "Ten silver. Lawyers. Even the end of the universe didn't stop the billing.",
+      "options": [
+        {
+          "id": "ursal_q_retainer_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "op_plaques": {
+      "text": "Galen says my games are too easy. I'm designing a harder one. I need museum plaques. Fake ones, naturally.",
+      "options": [
+        {
+          "id": "ursal_op_plaques_y",
+          "text": "Tell me more.",
+          "next": "q_plaques",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_plaques_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_op_plaques_n",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "q_plaques": {
+      "text": "Two spruce signs. I'll carve GENUINE on one and VERY GENUINE on the other. Galen will never suspect a thing.",
+      "options": [
+        {
+          "id": "ursal_q_plaques_take",
+          "text": "I'll get them.",
+          "next": "q_plaques_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_plaques_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_plaques_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_plaques_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1540
+      }
+    },
+    "q_plaques_take": {
+      "text": "Two signs. Galen is going down. Gently. He's a friend.",
+      "options": [
+        {
+          "id": "ursal_q_plaques_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 540
+      }
+    },
+    "op_varnish": {
+      "text": "The sea air is eating my varnish. My Grand Paladin portraits are getting salty. That's treason, practically.",
+      "options": [
+        {
+          "id": "ursal_op_varnish_y",
+          "text": "Tell me more.",
+          "next": "q_varnish",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_varnish_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_op_varnish_n",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "q_varnish": {
+      "text": "Three oil and three honeycomb. Honey varnish shines and it keeps out the salt. Also the bees love it. Bit of a downside.",
+      "options": [
+        {
+          "id": "ursal_q_varnish_take",
+          "text": "I'll get them.",
+          "next": "q_varnish_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_varnish_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_varnish_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_varnish_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1790
+      }
+    },
+    "q_varnish_take": {
+      "text": "Oil and honeycomb. Sticky, glossy, salt-proof.",
+      "options": [
+        {
+          "id": "ursal_q_varnish_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 790
+      }
+    },
+    "q_blood": {
+      "text": "Five blood. For the red. Only for the red. Strictly artistic. Don't look at me like that. I heard it from a god, once.",
+      "options": [
+        {
+          "id": "ursal_q_blood_take",
+          "text": "I'll get them.",
+          "next": "q_blood_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_blood_taken"
+            },
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_blood_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_blood_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "q_blood_take": {
+      "text": "Five blood. For the red. Let's not tell the paladins. Glory to them.",
+      "options": [
+        {
+          "id": "ursal_q_blood_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "q_janah": {
+      "text": "Five torches. I'll toss them into Still Life With Catacomb. If she can see the frame, she can climb out. Probably.",
+      "options": [
+        {
+          "id": "ursal_q_janah_take",
+          "text": "I'll get them.",
+          "next": "q_janah_take",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_janah_taken"
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_janah_known"
+            },
+            {
+              "type": "rep",
+              "min": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "ursal_q_janah_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_janah_no",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "q_janah_take": {
+      "text": "Five torches. Hold on, Janah.",
+      "options": [
+        {
+          "id": "ursal_q_janah_ok",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "work1": {
+      "text": "Work? I have plenty. Collecting, framing, mild forgery. Which sounds good?",
+      "options": [
+        {
+          "id": "ursal_w1_doug",
+          "text": "Finding Douglass.",
+          "next": "q_douglass",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_douglass_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_w1_frames",
+          "text": "Frames?",
+          "next": "q_frames",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_frames_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_w1_more",
+          "text": "What else?",
+          "next": "work2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "work2": {
+      "text": "Then there's the colour problem and the kobold problem.",
+      "options": [
+        {
+          "id": "ursal_w2_pink",
+          "text": "The colour problem.",
+          "next": "q_pink",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_pink_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_w2_kob",
+          "text": "The kobold problem.",
+          "next": "q_kobold",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_kobold_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_w2_more",
+          "text": "What else?",
+          "next": "work3"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "work3": {
+      "text": "Cards for Phineas, a portrait for the Grand Paladin. Both urgent. One is more urgent. *twitch*",
+      "options": [
+        {
+          "id": "ursal_w3_cards",
+          "text": "Cards?",
+          "next": "q_cards",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_cards_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_w3_pearl",
+          "text": "The portrait.",
+          "next": "q_pearl",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_pearl_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_w3_more",
+          "text": "What else?",
+          "next": "work4"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "work4": {
+      "text": "A still life. A stack of inspiring reading. Pick one.",
+      "options": [
+        {
+          "id": "ursal_w4_amph",
+          "text": "Still life.",
+          "next": "q_amphora",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_amphora_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_w4_scr",
+          "text": "Reading.",
+          "next": "q_scrolls",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_scrolls_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_w4_more",
+          "text": "What else?",
+          "next": "work5"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "work5": {
+      "text": "Lawyers, Galen, and salt. My three enemies.",
+      "options": [
+        {
+          "id": "ursal_w5_ret",
+          "text": "Lawyers.",
+          "next": "q_retainer",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_retainer_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_w5_pl",
+          "text": "Galen.",
+          "next": "q_plaques",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_plaques_taken"
+            }
+          ]
+        },
+        {
+          "id": "ursal_w5_var",
+          "text": "Salt.",
+          "next": "q_varnish",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "ursal_q_varnish_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4290
+      }
+    },
+    "blood": {
+      "text": "Special work? You've earned a little trust. Very little. A thimble. Come closer.",
+      "options": [
+        {
+          "id": "ursal_bl_go",
+          "text": "I'm listening.",
+          "next": "q_blood"
+        },
+        {
+          "id": "ursal_bl_no",
+          "text": "Never mind.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "janah_q": {
+      "text": "You'd help? She's a Barringster, you know. She'll probably bill us. Still.",
+      "options": [
+        {
+          "id": "ursal_jq_go",
+          "text": "Still. Let's do it.",
+          "next": "q_janah"
+        },
+        {
+          "id": "ursal_jq_no",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "ursal_douglass_tdone": {
+      "text": "Nothing. Not a squeak. He must be very far away, or working another job. I'll drink one in his honour. Take these, {name}.",
+      "options": [
+        {
+          "id": "ursal_q_douglass_tdone_paid",
+          "text": "Cheers to Douglass.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dwarvenale",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_douglass_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "ursal_douglass_tin": {
+      "text": "Is that dwarven ale I smell? Quick, set it by the easel. If Douglass is on this island, he'll smell it.",
+      "options": [
+        {
+          "id": "ursal_q_douglass_tin_give",
+          "text": "Five ales. Bait set.",
+          "next": "ursal_douglass_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_douglass_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "ursal_frames_tdone": {
+      "text": "Lovely hinges for lovely doors. I'll step through one tonight and see where it lands. Not an aunt, I hope. Here.",
+      "options": [
+        {
+          "id": "ursal_q_frames_tdone_paid",
+          "text": "Mind the aunts.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 8
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 8
+            },
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_frames_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "ursal_frames_tin": {
+      "text": "Driftwood! Salty, sea-worn, perfect for frames. Are those for me?",
+      "options": [
+        {
+          "id": "ursal_q_frames_tin_give",
+          "text": "Eight pieces.",
+          "next": "ursal_frames_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_frames_tin_later",
+          "text": "Still collecting.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "ursal_pink_tdone": {
+      "text": "Ground with oil, it's perfect. The sky looks almost jealous. Take these skipstones, {name}. Skip one at the horizon for me.",
+      "options": [
+        {
+          "id": "ursal_q_pink_tdone_paid",
+          "text": "Take that, sky.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-pink_concrete_powder",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-pink_concrete_powder",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_pink_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "ursal_pink_tin": {
+      "text": "Pink powder! Is that my pink? The sky is watching. Hand it over before it notices.",
+      "options": [
+        {
+          "id": "ursal_q_pink_tin_give",
+          "text": "Five pinks.",
+          "next": "ursal_pink_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-pink_concrete_powder",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_pink_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "ursal_kobold_tdone": {
+      "text": "Look at that pose. Sultry. Rocky. The Sexy Kobold Returns is going to cause a scandal. Here, wine for the premiere.",
+      "options": [
+        {
+          "id": "ursal_q_kobold_tdone_paid",
+          "text": "Very tasteful.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-koboldrock",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_kobold_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "ursal_kobold_tin": {
+      "text": "Kobold rocks! My muse has arrived. Six of them? Don't be shy, pile them up.",
+      "options": [
+        {
+          "id": "ursal_q_kobold_tin_give",
+          "text": "Six rocks.",
+          "next": "ursal_kobold_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-koboldrock",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_kobold_tin_later",
+          "text": "Still looking.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "ursal_cards_tdone": {
+      "text": "The Golden Gull of Midnight, the Kobold of Spades, the Seven of Douglass. Phineas will weep. Take these scrolls, {name}.",
+      "options": [
+        {
+          "id": "ursal_q_cards_tdone_paid",
+          "text": "Happy collecting.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-playingcard",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_cards_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "ursal_cards_tin": {
+      "text": "Playing cards! Blank-ish ones, perfect. Phineas will never know they used to exist.",
+      "options": [
+        {
+          "id": "ursal_q_cards_tin_give",
+          "text": "Five cards.",
+          "next": "ursal_cards_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_cards_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "ursal_pearl_tdone": {
+      "text": "She glows. She always glows. Forty-three portraits and this is the best. Take this paint. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "ursal_q_pearl_tdone_paid",
+          "text": "Glory to her!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-fine",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pearl-fine",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-bluepaint",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_pearl_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "ursal_pearl_tin": {
+      "text": "Pearls! For the Grand Paladin's portrait? Glory to her. *twitch* Hand them over, gently.",
+      "options": [
+        {
+          "id": "ursal_q_pearl_tin_give",
+          "text": "Three pearls.",
+          "next": "ursal_pearl_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-fine",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_pearl_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "ursal_amphora_tdone": {
+      "text": "Amphora, grapes, a column, a pink sky. Thalassa in one canvas. Have some cheese, the painting needs room.",
+      "options": [
+        {
+          "id": "ursal_q_amphora_tdone_paid",
+          "text": "Lovely still life.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-cheese",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_amphora_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "ursal_amphora_tin": {
+      "text": "Wine and grapes! And you didn't drink any? I'm counting. Three, five. Remarkable restraint.",
+      "options": [
+        {
+          "id": "ursal_q_amphora_tin_give",
+          "text": "Props, untouched.",
+          "next": "ursal_amphora_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_amphora_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "ursal_scrolls_tdone": {
+      "text": "Inspired! Legally inspired. I could paint a lawyer now and not even sneer. Almost. Here, a little pick-me-up.",
+      "options": [
+        {
+          "id": "ursal_q_scrolls_tdone_paid",
+          "text": "Stay legal.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-light",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_scrolls_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "ursal_scrolls_tin": {
+      "text": "Light scrolls! Legal ones? Look at me, being handed legal goods. I feel... wholesome.",
+      "options": [
+        {
+          "id": "ursal_q_scrolls_tin_give",
+          "text": "Three scrolls.",
+          "next": "ursal_scrolls_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-light",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_scrolls_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "ursal_retainer_tdone": {
+      "text": "Sent by gull. Xenthrill will be thrilled, as much as he can be. Take this key; I found it in a painting.",
+      "options": [
+        {
+          "id": "ursal_q_retainer_tdone_paid",
+          "text": "Thanks, Sallazhar.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "money-silver",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "money-silver",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-treasurekey",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_retainer_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "ursal_retainer_tin": {
+      "text": "Silver coins. Is that the retainer? Ugh. Fine. Give it here before a Barringster smells it.",
+      "options": [
+        {
+          "id": "ursal_q_retainer_tin_give",
+          "text": "Ten silver.",
+          "next": "ursal_retainer_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "money-silver",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_retainer_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "ursal_plaques_tdone": {
+      "text": "Carved. Hung. Galen took one look and said too easy. TOO EASY! Fine, have this mead. I need to sit down.",
+      "options": [
+        {
+          "id": "ursal_q_plaques_tdone_paid",
+          "text": "Next time.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sprucesign",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-sprucesign",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_plaques_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "ursal_plaques_tin": {
+      "text": "Spruce signs! GENUINE and VERY GENUINE. Galen will never see it coming.",
+      "options": [
+        {
+          "id": "ursal_q_plaques_tin_give",
+          "text": "Two signs.",
+          "next": "ursal_plaques_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sprucesign",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_plaques_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "ursal_varnish_tdone": {
+      "text": "Glossy and salt-proof. A bee has already moved into the Grand Paladin's hair. It's fine. Here, raw pearls.",
+      "options": [
+        {
+          "id": "ursal_q_varnish_tdone_paid",
+          "text": "Shoo, bee.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-honeycomb",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_varnish_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "ursal_varnish_tin": {
+      "text": "Oil and honeycomb! My poor salty portraits are saved. Bring it here.",
+      "options": [
+        {
+          "id": "ursal_q_varnish_tin_give",
+          "text": "Glaze time.",
+          "next": "ursal_varnish_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-honeycomb",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_varnish_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "ursal_blood_tdone": {
+      "text": "Strictly the red. It dries beautifully. Somewhere an old god just clapped. Don't tell the paladins. Take this dust.",
+      "options": [
+        {
+          "id": "ursal_q_blood_tdone_paid",
+          "text": "Our secret.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-blood",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-dragondust",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_blood_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "ursal_blood_tin": {
+      "text": "*Sallazhar glances around.* Is that the red? Quietly, {name}. Quietly.",
+      "options": [
+        {
+          "id": "ursal_q_blood_tin_give",
+          "text": "Five blood.",
+          "next": "ursal_blood_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-blood",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_blood_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "ursal_janah_tdone": {
+      "text": "In they go. Light! Knocking! A hand on the frame... she climbed out, swore at me, and went to find the other Barringsters. Take this.",
+      "options": [
+        {
+          "id": "ursal_q_janah_tdone_paid",
+          "text": "Welcome back, Janah.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-torch",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "ursal_q_janah_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "ursal_janah_tin": {
+      "text": "Torches! For Janah? Quick, before the painting gets any darker.",
+      "options": [
+        {
+          "id": "ursal_q_janah_tin_give",
+          "text": "Five torches.",
+          "next": "ursal_janah_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-torch",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "ursal_q_janah_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    }
+  },
+  "quests": {
+    "ursal_q_douglass": {
+      "title": "Bait for Douglass",
+      "summary": "Douglass went for ice a week ago. Bring 5 Dwarven Ale; a dwarf always follows the smell."
+    },
+    "ursal_q_frames": {
+      "title": "Driftwood Frames",
+      "summary": "Sallazhar needs 8 driftwood for frames. A bad frame drops you into somebody's aunt."
+    },
+    "ursal_q_pink": {
+      "title": "Pink for the Sky",
+      "summary": "The Thalassa sky is too pink for his palette. Bring 5 Pink Concrete Powder to grind into paint."
+    },
+    "ursal_q_kobold": {
+      "title": "A Kobold Muse",
+      "summary": "To paint a sequel to the Sexy Kobold, Sallazhar needs 6 Kobold Rocks to pose as a model."
+    },
+    "ursal_q_cards": {
+      "title": "Cards for Phineas",
+      "summary": "Phineas collects cards that don't exist. Bring 5 playing cards to paint over into new ones."
+    },
+    "ursal_q_pearl": {
+      "title": "Paladin Portrait",
+      "summary": "A portrait of the Grand Paladin with a pearl earring. Bring 3 Fine Pearls for the shine."
+    },
+    "ursal_q_amphora": {
+      "title": "Still Life, Amphora",
+      "summary": "A Thalassa still life needs props. Bring 3 Wine and 5 Grapes, and don't drink any."
+    },
+    "ursal_q_scrolls": {
+      "title": "Inspiring Scrolls",
+      "summary": "He used to sell black market scrolls. Now he reads 3 Scrolls of Inspiration: Light, GPO-approved."
+    },
+    "ursal_q_retainer": {
+      "title": "Lawyer's Retainer",
+      "summary": "Xenthrill Barringster still bills him. Bring 10 Silver Coins to pay the retainer."
+    },
+    "ursal_q_plaques": {
+      "title": "Fool Galen Again",
+      "summary": "To test Galen with a new forgery, Sallazhar needs 2 Spruce Signs as fake museum plaques."
+    },
+    "ursal_q_varnish": {
+      "title": "Varnish and Honey",
+      "summary": "Sea air ruins varnish. Bring 3 Oil and 3 Honeycomb for a sticky, salt-proof glaze."
+    },
+    "ursal_q_blood": {
+      "title": "Strictly the Red",
+      "summary": "For a dark masterpiece, Sallazhar wants 5 Blood. Strictly artistic. Strictly."
+    },
+    "ursal_q_janah": {
+      "title": "Light in the Catacomb",
+      "summary": "Janah is stuck inside a dark painting. Bring 5 Torches so she can find the way out."
+    }
+  }
+}

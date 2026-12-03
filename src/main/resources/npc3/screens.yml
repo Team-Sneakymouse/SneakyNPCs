@@ -98,3 +98,25 @@ vivianazveltara:
   name: Vivian Azveltara
   portrait: vivian
   title: Powerplant Supervisor
+
+# UR beach NPCs (Citizens 420-439), on holiday in Thalassa; portraits from the workspace skins/out/npc. 2026-12-03
+UrSallazharSintour: { name: "Sallazhar Sintour", title: "Art Thief", portrait: ur_sallazhar_sintour }
+UrGwynethSunsword: { name: "Gwyneth Sunsword", title: "Grand Paladin, Retired", portrait: ur_gwyneth_sunsword }
+UrKallarkGandolin: { name: "Kallark Gandolin", title: "Frisbee Dad", portrait: ur_kallark_gandolin }
+UrTrustyNeconni: { name: "Trusty Neconni", title: "Keen Bard", portrait: ur_trusty_neconni }
+UrDaveyDaveDavidson: { name: "Davey Dave Davidson", title: "Romance Novelist", portrait: ur_davey_dave_davidson }
+UrXaviusBarringster: { name: "Xavius Barringster", title: "Head Lifeguard", portrait: ur_xavius_barringster }
+UrGalenSunsword: { name: "Galen Sunsword", title: "Private Investigator", portrait: ur_galen_sunsword }
+UrLannMcroberts: { name: "Lann McRoberts", title: "Sand Watch", portrait: ur_lann_mcroberts }
+UrJohnnyFeo: { name: "Johnny Feo", title: "Murder Bro, Arrested", portrait: ur_johnny_feo }
+UrNisovin: { name: "Nisovin", title: "Treasure Hunter", portrait: ur_nisovin }
+UrFriarVeseran: { name: "Friar Veseran", title: "Beach Friar", portrait: ur_friar_veseran }
+UrCoober: { name: "Coober", title: "Quizmaster", portrait: ur_coober }
+UrTrandonBarringster: { name: "Trandon Barringster", title: "Pot Puppy Seller", portrait: ur_trandon_barringster }
+UrPhineaseBarringster: { name: "Phinease Barringster", title: "Card Collector", portrait: ur_phinease_barringster }
+UrCaRell: { name: "Ca-Rell", title: "Surf Squad Captain", portrait: ur_ca_rell }
+UrTempletonBarringsterVii: { name: "Templeton Barringster VII", title: "Big Brother", portrait: ur_templeton_barringster_vii }
+UrVirgoSunsword: { name: "Virgo Sunsword", title: "Former Grand Paladin", portrait: ur_virgo_sunsword }
+UrJenathornBarringster: { name: "Jenathorn Barringster", title: "Sandcastle Architect", portrait: ur_jenathorn_barringster }
+UrCeciliaBriggs: { name: "Cecilia Briggs", title: "Dodgeball Champion", portrait: ur_cecilia_briggs }
+UrFoxSunsword: { name: "Fox Sunsword", title: "Mother of Six", portrait: ur_fox_sunsword }

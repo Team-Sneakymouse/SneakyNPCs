@@ -1,0 +1,3799 @@
+{
+  "npc": "UrCeciliaBriggs",
+  "label": "Talk",
+  "hint": "Duck in for a chat with Cece",
+  "voice": {
+    "sound": "minecraft:block.note_block.chime",
+    "pitch": 1.25,
+    "variance": 0.2,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urcec_met"
+        }
+      ]
+    },
+    {
+      "node": "bnc",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urcec_bnc_seen"
+        },
+        {
+          "type": "has",
+          "item": "item-ballandchain",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urcec_balls_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_balls_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_balls_done"
+        },
+        {
+          "type": "has",
+          "item": "item-coconut",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urcec_disguise_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_disguise_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_disguise_done"
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 8
+        },
+        {
+          "type": "has",
+          "item": "item-straw",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcec_exp_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_exp_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_exp_done"
+        },
+        {
+          "type": "has",
+          "item": "item-EXP",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urcec_frost_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_frost_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_frost_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scroll-ice",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urcec_sword_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_sword_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_sword_done"
+        },
+        {
+          "type": "has",
+          "item": "item-oil",
+          "amount": 3
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urcec_armor_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_armor_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_armor_done"
+        },
+        {
+          "type": "has",
+          "item": "item-leather",
+          "amount": 4
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urcec_ravens_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_ravens_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_ravens_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bread",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urcec_hair_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_hair_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_hair_done"
+        },
+        {
+          "type": "has",
+          "item": "item-coconut",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urcec_virgo_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_virgo_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_virgo_done"
+        },
+        {
+          "type": "has",
+          "item": "item-mintleaf",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urcec_snakes_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_snakes_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_snakes_done"
+        },
+        {
+          "type": "has",
+          "item": "item-egg",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urcec_donkey_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_donkey_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_donkey_done"
+        },
+        {
+          "type": "has",
+          "item": "item-carrot",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urcec_cloud_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_cloud_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_cloud_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-white_wool",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "node": "urcec_war_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_war_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_war_done"
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urcec_ouzo_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urcec_q_ouzo_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urcec_q_ouzo_done"
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 8
+        },
+        {
+          "type": "has",
+          "item": "item-emptybottle",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "nath_close",
+      "if": [
+        {
+          "type": "chance",
+          "percent": 12
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_ping",
+        "op_score",
+        "op_virgo",
+        "op_crab",
+        "op_ravens",
+        "op_toga",
+        "op_war",
+        "op_hair",
+        "op_jen",
+        "op_xav"
+      ]
+    }
+  ],
+  "quests": {
+    "urcec_q_balls": {
+      "title": "Spare Dodgeballs",
+      "summary": "Cecilia popped her last dodgeball on Galen's head. Coconuts are rounder than you'd think."
+    },
+    "urcec_q_disguise": {
+      "title": "Nathaniel Disguise",
+      "summary": "Cecilia wants a seaweed wig and a straw beard so Nathaniel walks right past her."
+    },
+    "urcec_q_exp": {
+      "title": "E.X.X.X.P. Reunion",
+      "summary": "A squad reunion with Galen and Jenathorn needs E.X.P. Clothes will stay ON this time. Mostly."
+    },
+    "urcec_q_frost": {
+      "title": "Letter to Frosty",
+      "summary": "Cecilia wants to write the Frost Elemental who once followed her. She needs Ice scrolls for inspiration."
+    },
+    "urcec_q_sword": {
+      "title": "Greatsword Polish",
+      "summary": "Cecilia's greatsword is crusty with salt. For the war she needs oil and soap to make it shine."
+    },
+    "urcec_q_armor": {
+      "title": "Sunburnt Leather",
+      "summary": "Cecilia's leather armor cracked in the sun. Bring raw leather and glue to patch it."
+    },
+    "urcec_q_ravens": {
+      "title": "Pier Ravens",
+      "summary": "The ravens Cecilia lost after a Flock of Ravens spell live on the pier. Bring bread to win them back."
+    },
+    "urcec_q_hair": {
+      "title": "Cloud Curls",
+      "summary": "Sea air frizzed Cecilia's famous curls. Coconut and honey will tame them, she swears."
+    },
+    "urcec_q_virgo": {
+      "title": "Swammies for Virgo",
+      "summary": "Virgo's head hurts. Cecilia can't be seen near him, so bring mint for a cool compress she can sneak over."
+    },
+    "urcec_q_snakes": {
+      "title": "Snake Trail",
+      "summary": "Thalassa has sea snakes and Cecilia hates snakes. Bring eggs to lay a trail far away from her."
+    },
+    "urcec_q_donkey": {
+      "title": "Dodgeball Mascot",
+      "summary": "Cecilia wants a beach donkey as her team's mascot, like the one thrown in at Dundinborough. Carrots, please."
+    },
+    "urcec_q_cloud": {
+      "title": "Fluffy Pillow",
+      "summary": "Cecilia misses sleeping as a cloud. Six white wool will make her the fluffiest pillow on Thalassa."
+    },
+    "urcec_q_war": {
+      "title": "War Drill Shields",
+      "summary": "For war practice Cecilia wants driftwood shields to throw at. Train for the Grand Paladin!"
+    },
+    "urcec_q_ouzo": {
+      "title": "Beach Ouzo",
+      "summary": "Cecilia wants to make ouzo for the whole dodgeball team. She needs grapes and empty bottles."
+    }
+  },
+  "nodes": {
+    "first_meeting": {
+      "text": "DUCK! ...Oh. You're not Nathaniel. Phew. Hi! Sorry. I'm Cecilia. Cece. Cecilia BRIGGS. Definitely Briggs. Have you seen a Dwelf with a lot of animals?",
+      "options": [
+        {
+          "id": "urcec_fm_name",
+          "text": "I'm {name}.",
+          "next": "fm_name"
+        },
+        {
+          "id": "urcec_fm_who",
+          "text": "Who's Nathaniel?",
+          "next": "fm_nath"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urcec_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_nath": {
+      "text": "My husband. Technically. We're on a break. A long one. He just doesn't know about it yet, so I hide behind dodgeballs.",
+      "options": [
+        {
+          "id": "urcec_fmn_name",
+          "text": "I'm {name}, by the way.",
+          "next": "fm_name"
+        },
+        {
+          "id": "urcec_fmn_why",
+          "text": "Why hide?",
+          "next": "nath_why"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_name": {
+      "text": "Nice to meet you, {name}! Welcome to Thalassa. Pink sky, warm sea, dodgeball every afternoon. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urcec_fmm_glory",
+          "text": "Glory to... who?",
+          "next": "fm_glory"
+        },
+        {
+          "id": "urcec_fmm_dodge",
+          "text": "Dodgeball?",
+          "next": "dodge"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_glory": {
+      "text": "Monica Rupert! She caught us all when the universe fell apart, and she gave me a BODY back. Arms! Knees! Here, a coconut. I can hold things now!",
+      "options": [
+        {
+          "id": "urcec_fmg_coco",
+          "text": "Thanks, Cece!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urcec_fmg_body",
+          "text": "You had no body?",
+          "next": "cloud"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "{name}! Quick, stand a bit to the left. Perfect, now you're my cover. What's up?",
+      "options": [
+        {
+          "id": "urcec_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urcec_gr_jobs",
+          "text": "Need a hand?",
+          "next": "jobs"
+        },
+        {
+          "id": "urcec_gr_dodge",
+          "text": "Teach me dodgeball.",
+          "next": "dodge"
+        }
+      ],
+      "alt": [
+        "Hey {name}! Is the coast clear? No Dwelves? No elaphelks? Okay. Hi!",
+        "{name}! Glory to the Grand Paladin! Sorry, it just comes out. What do you need?",
+        "Oh good, it's you, {name}. I thought you were a Dwelf in a hat. What's up?",
+        "{name}! Want to play? We're short one player. Galen got hit in the face again.",
+        "Pssst, {name}. Talk normal. Pretend we're discussing seashells. What is it?"
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
+    },
+    "op_ping": {
+      "text": "Did you hear that? Someone shouting CECE across the bay? No? Good. Must be the gulls. The gulls are called Nathaniel.",
+      "options": [
+        {
+          "id": "urcec_opp_who",
+          "text": "Nathaniel again?",
+          "next": "nath_why"
+        },
+        {
+          "id": "urcec_opp_hide",
+          "text": "Want me to look out?",
+          "next": "jobs"
+        },
+        {
+          "id": "urcec_opp_back",
+          "text": "Just the gulls.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "op_score": {
+      "text": "Today's score: Cloudbusters 12, Barringster Ballers 3. Phineas threw his ball at a card that doesn't exist. Twice.",
+      "options": [
+        {
+          "id": "urcec_ops_rules",
+          "text": "How do you play?",
+          "next": "dodge"
+        },
+        {
+          "id": "urcec_ops_crowd",
+          "text": "Who's playing?",
+          "next": "crowd2"
+        },
+        {
+          "id": "urcec_ops_back",
+          "text": "Nice score.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "op_virgo": {
+      "text": "Virgo walked past holding his head and asking for legal swammies. We waved. Normally. Like two people where nothing happened.",
+      "options": [
+        {
+          "id": "urcec_opv_what",
+          "text": "Nothing happened?",
+          "next": "nothing"
+        },
+        {
+          "id": "urcec_opv_help",
+          "text": "Can we help him?",
+          "next": "virgo"
+        },
+        {
+          "id": "urcec_opv_back",
+          "text": "Sure, Cece.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "op_crab": {
+      "text": "Nathaniel made friends with a crab. He named it Cece. He talks to it at sunset. I can't compete with a crab, {name}.",
+      "options": [
+        {
+          "id": "urcec_opc_where",
+          "text": "Where is he now?",
+          "next": "nath_where"
+        },
+        {
+          "id": "urcec_opc_disg",
+          "text": "You need a disguise.",
+          "next": "q_disguise"
+        },
+        {
+          "id": "urcec_opc_back",
+          "text": "Poor crab.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_ravens": {
+      "text": "Some of my ravens never came back after I turned into a flock. They live on the pier now and judge me. Loudly.",
+      "options": [
+        {
+          "id": "urcec_opr_feed",
+          "text": "Feed them?",
+          "next": "q_ravens"
+        },
+        {
+          "id": "urcec_opr_how",
+          "text": "You turn into ravens?",
+          "next": "magic"
+        },
+        {
+          "id": "urcec_opr_back",
+          "text": "Rude birds.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_toga": {
+      "text": "Somebody told me togas are just bedsheets with confidence. I've been wearing my bedsheet for three days. I feel very Greek.",
+      "options": [
+        {
+          "id": "urcec_opt_thal",
+          "text": "Tell me about Thalassa.",
+          "next": "thal"
+        },
+        {
+          "id": "urcec_opt_ouzo",
+          "text": "Need ouzo with that?",
+          "next": "q_ouzo"
+        },
+        {
+          "id": "urcec_opt_back",
+          "text": "Very Greek.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_war": {
+      "text": "I did two hundred throws this morning. When the great war comes, I want my arm ready. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urcec_opw_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urcec_opw_train",
+          "text": "Train with you?",
+          "next": "q_war"
+        },
+        {
+          "id": "urcec_opw_back",
+          "text": "Strong arm.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_hair": {
+      "text": "The sea breeze is murder on my curls. They were made to be fluffy, you know. Cloud fluffy. Now they're just... large.",
+      "options": [
+        {
+          "id": "urcec_oph_fix",
+          "text": "Can I help?",
+          "next": "q_hair"
+        },
+        {
+          "id": "urcec_oph_cloud",
+          "text": "Cloud fluffy?",
+          "next": "cloud"
+        },
+        {
+          "id": "urcec_oph_back",
+          "text": "Large is nice.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_jen": {
+      "text": "Jenathorn built a sandcastle shaped like Dundinborough. Then a wave came. Very accurate, honestly. Too soon, but accurate.",
+      "options": [
+        {
+          "id": "urcec_opj_dund",
+          "text": "Dundinborough?",
+          "next": "dund"
+        },
+        {
+          "id": "urcec_opj_squad",
+          "text": "You know her?",
+          "next": "squad"
+        },
+        {
+          "id": "urcec_opj_back",
+          "text": "Too soon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_xav": {
+      "text": "Xavius blew his whistle at my dodgeball game. Said throwing at swimmers is not a sport. I say it's the BEST sport.",
+      "options": [
+        {
+          "id": "urcec_opx_crowd",
+          "text": "Who else is here?",
+          "next": "crowd2"
+        },
+        {
+          "id": "urcec_opx_dodge",
+          "text": "Teach me!",
+          "next": "dodge"
+        },
+        {
+          "id": "urcec_opx_back",
+          "text": "Fair point, Xavius.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "topics": {
+      "text": "Sure! Keep your voice down though, sound carries over water. What about?",
+      "options": [
+        {
+          "id": "urcec_tp_you",
+          "text": "About you.",
+          "next": "about"
+        },
+        {
+          "id": "urcec_tp_crowd",
+          "text": "The beach crowd.",
+          "next": "crowd"
+        },
+        {
+          "id": "urcec_tp_more",
+          "text": "Something else.",
+          "next": "topics2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "topics2": {
+      "text": "Ooh, the big stuff. Go on.",
+      "options": [
+        {
+          "id": "urcec_tp2_gpo",
+          "text": "The GPO.",
+          "next": "gpo"
+        },
+        {
+          "id": "urcec_tp2_war",
+          "text": "The war.",
+          "next": "war"
+        },
+        {
+          "id": "urcec_tp2_thal",
+          "text": "Thalassa.",
+          "next": "thal"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "about": {
+      "text": "Me? Elf. Warrior. A bit of a Magician. A bit dead for a while. Loveable, they say. What do you want to know?",
+      "options": [
+        {
+          "id": "urcec_ab_past",
+          "text": "Your past.",
+          "next": "past"
+        },
+        {
+          "id": "urcec_ab_nath",
+          "text": "Nathaniel.",
+          "next": "nath_why"
+        },
+        {
+          "id": "urcec_ab_truth",
+          "text": "Tell me the truth, Cece.",
+          "next": "truth",
+          "if": [
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "past": {
+      "text": "I was in Virgo Sunsword's personal squad. Sunswords Military, Elven elite. Very shiny armor. Well, leather. Shiny leather.",
+      "options": [
+        {
+          "id": "urcec_pa_squad",
+          "text": "The squad?",
+          "next": "squad"
+        },
+        {
+          "id": "urcec_pa_dund",
+          "text": "Any big missions?",
+          "next": "dund"
+        },
+        {
+          "id": "urcec_pa_cloud",
+          "text": "And after?",
+          "next": "cloud"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "squad": {
+      "text": "Me, Galen, Jenathorn, Ghana Ens Sin and Virgo himself. Ghana's a relative of mine, actually. Briggs blood gets around.",
+      "options": [
+        {
+          "id": "urcec_sq_virgo",
+          "text": "And you and Virgo?",
+          "next": "nothing"
+        },
+        {
+          "id": "urcec_sq_gal",
+          "text": "Galen and Jenathorn?",
+          "next": "gal"
+        },
+        {
+          "id": "urcec_sq_fam",
+          "text": "Briggs blood?",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "family": {
+      "text": "Uncle James guarded the Dundinborough royals. Blind, loves snakes, thinks his hat gives him snake powers. Cousin Lance sings. Badly.",
+      "options": [
+        {
+          "id": "urcec_fa_snake",
+          "text": "Snakes?",
+          "next": "dund"
+        },
+        {
+          "id": "urcec_fa_lance",
+          "text": "How badly?",
+          "next": "lance"
+        },
+        {
+          "id": "urcec_fa_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "lance": {
+      "text": "They call him Tone Deaf Briggs. His left leg itches before it rains. More accurate than his singing. More accurate than anything.",
+      "options": [
+        {
+          "id": "urcec_la_rain",
+          "text": "Does it rain here?",
+          "next": "thal"
+        },
+        {
+          "id": "urcec_la_back",
+          "text": "Ha!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "nothing": {
+      "text": "NOTHING happened. Nothinghappened. Ask anyone. Ask Virgo. Do NOT ask Nathaniel. Glory to the Grand Paladin. Next question.",
+      "options": [
+        {
+          "id": "urcec_no_sure",
+          "text": "That was fast.",
+          "next": "nothing2"
+        },
+        {
+          "id": "urcec_no_virgo",
+          "text": "How is Virgo?",
+          "next": "virgo"
+        },
+        {
+          "id": "urcec_no_back",
+          "text": "Okay, okay.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "nothing2": {
+      "text": "It's a well-practiced sentence! You practice something for years, it gets fast. Like dodging. Speaking of which: DUCK.",
+      "options": [
+        {
+          "id": "urcec_no2_duck",
+          "text": "*ducks*",
+          "next": "greet"
+        },
+        {
+          "id": "urcec_no2_dodge",
+          "text": "Teach me to dodge.",
+          "next": "dodge"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "dund": {
+      "text": "Dundinborough! We went for the Ironstone Accords. The king wanted a fight to prove Dwarves are equal. We lost. I was eaten by snakes. Mostly.",
+      "options": [
+        {
+          "id": "urcec_du_snake",
+          "text": "Eaten by snakes?",
+          "next": "snakes"
+        },
+        {
+          "id": "urcec_du_after",
+          "text": "What then?",
+          "next": "dund2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "snakes": {
+      "text": "Uncle James was puppeting them! Family! Galen surrendered so I'd stop screaming. I still hate snakes. Thalassa has SEA snakes, {name}.",
+      "options": [
+        {
+          "id": "urcec_sn_help",
+          "text": "Can I help?",
+          "next": "q_snakes"
+        },
+        {
+          "id": "urcec_sn_after",
+          "text": "What happened next?",
+          "next": "dund2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "dund2": {
+      "text": "Then we found E.X.X.X.P. Ale. Then a Golden Golem. Then I lost my clothes. Not in that order. In every order.",
+      "options": [
+        {
+          "id": "urcec_du2_exp",
+          "text": "Want more ale?",
+          "next": "q_exp"
+        },
+        {
+          "id": "urcec_du2_donk",
+          "text": "Anything else?",
+          "next": "dund3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "dund3": {
+      "text": "Someone in the crowd threw a donkey into the tournament. A whole donkey. A Dwarf rode it. Best thing I ever saw. I miss that donkey.",
+      "options": [
+        {
+          "id": "urcec_du3_donk",
+          "text": "Find you a donkey?",
+          "next": "q_donkey"
+        },
+        {
+          "id": "urcec_du3_back",
+          "text": "Only in Dundinborough.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "gal": {
+      "text": "Galen's hunting Nisovins. Jenathorn builds sandcastles. Last time we were all together we got drunk and fought a golem in a vault.",
+      "options": [
+        {
+          "id": "urcec_ga_reun",
+          "text": "Have a reunion!",
+          "next": "q_exp"
+        },
+        {
+          "id": "urcec_ga_jen",
+          "text": "Jenathorn?",
+          "next": "jen"
+        },
+        {
+          "id": "urcec_ga_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "jen": {
+      "text": "She turned herself into a turtle in the tournament. Got stuck in her own Blanket of Darkness. Now she builds sand forts. Growth!",
+      "options": [
+        {
+          "id": "urcec_je_squad",
+          "text": "Back to the squad.",
+          "next": "squad"
+        },
+        {
+          "id": "urcec_je_back",
+          "text": "Go Jenathorn.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "nath_why": {
+      "text": "Monica gave me a body. No body, no telepathy. So now Nathaniel has to talk to me. Out loud. About FEELINGS. With his ANIMALS listening.",
+      "options": [
+        {
+          "id": "urcec_nw_more",
+          "text": "That's not so bad.",
+          "next": "nath2"
+        },
+        {
+          "id": "urcec_nw_where",
+          "text": "Where is he?",
+          "next": "nath_where"
+        },
+        {
+          "id": "urcec_nw_disg",
+          "text": "How's the disguise?",
+          "next": "nath_disg",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_disguise_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "nath2": {
+      "text": "When I was a cloud, he dated whoever he liked. If I so much as drifted near a ghost man: unfaithful! Now I've got legs, and I'm using them to run.",
+      "options": [
+        {
+          "id": "urcec_n2_disg",
+          "text": "You need a disguise.",
+          "next": "q_disguise"
+        },
+        {
+          "id": "urcec_n2_cloud",
+          "text": "Tell me about the cloud.",
+          "next": "cloud"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "nath_where": {
+      "text": "Somewhere on the island collecting animals. Pelicans, a goat, that crab. If you see a Dwelf with a zoo, I'm in Moonbay. I'm in ANY bay.",
+      "options": [
+        {
+          "id": "urcec_nwh_disg",
+          "text": "You need a disguise.",
+          "next": "q_disguise"
+        },
+        {
+          "id": "urcec_nwh_back",
+          "text": "Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "nath_disg": {
+      "text": "Brilliant! He walked right past me and said Good morning, sir. Then he patted the seaweed. He thought I was a very small hedge.",
+      "options": [
+        {
+          "id": "urcec_nd_more",
+          "text": "A hedge?",
+          "next": "greet"
+        },
+        {
+          "id": "urcec_nd_back",
+          "text": "Perfect cover.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "cloud": {
+      "text": "After I died, Nathaniel fused his soul with mine with Earth Magic. I came back as a Nimbus. A cloud, {name}. A fluffy, damp cloud.",
+      "options": [
+        {
+          "id": "urcec_cl_life",
+          "text": "What was that like?",
+          "next": "cloud2"
+        },
+        {
+          "id": "urcec_cl_miss",
+          "text": "Do you miss it?",
+          "next": "cloud3"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "cloud2": {
+      "text": "Only Nathaniel could hear me. I teleported things, kept lookout. Only one ghostly man ever noticed me: a Frost Elemental on a frozen lake.",
+      "options": [
+        {
+          "id": "urcec_cl2_frost",
+          "text": "A Frost Elemental?",
+          "next": "q_frost"
+        },
+        {
+          "id": "urcec_cl2_miss",
+          "text": "Do you miss it?",
+          "next": "cloud3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "cloud3": {
+      "text": "A bit? Clouds never get sunburn. And you can rain on people you don't like. Sixelona made my hair fluffy for it. My pillow is NOT fluffy.",
+      "options": [
+        {
+          "id": "urcec_cl3_wool",
+          "text": "Fluffier pillow?",
+          "next": "q_cloud"
+        },
+        {
+          "id": "urcec_cl3_hair",
+          "text": "About that hair...",
+          "next": "q_hair"
+        },
+        {
+          "id": "urcec_cl3_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "crowd": {
+      "text": "Everyone's here! Monica saved the whole lot of us. Who do you want gossip on?",
+      "options": [
+        {
+          "id": "urcec_cr_virgo",
+          "text": "Virgo.",
+          "next": "virgo"
+        },
+        {
+          "id": "urcec_cr_gal",
+          "text": "Galen and Jenathorn.",
+          "next": "gal"
+        },
+        {
+          "id": "urcec_cr_more",
+          "text": "Everyone else.",
+          "next": "crowd2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "virgo": {
+      "text": "His head hurts. He's asking everyone for legal swammies. I'd help, but if Nathaniel sees me within ten paces of Virgo... well.",
+      "options": [
+        {
+          "id": "urcec_vi_mint",
+          "text": "I could bring him something.",
+          "next": "q_virgo"
+        },
+        {
+          "id": "urcec_vi_why",
+          "text": "Why ten paces?",
+          "next": "nothing"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "crowd2": {
+      "text": "Xavius is the lifeguard and memes at swimmers. Kallark and Trusty play frisbee on MY court. Davey Dave asks who should court Gwyneth.",
+      "options": [
+        {
+          "id": "urcec_cr2_dave",
+          "text": "Who should court her?",
+          "next": "dave"
+        },
+        {
+          "id": "urcec_cr2_more",
+          "text": "Who else?",
+          "next": "crowd3"
+        },
+        {
+          "id": "urcec_cr2_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "dave": {
+      "text": "I told him: someone who dodges well. Gwyneth gets called in to work every five minutes. You need reflexes to catch her between shifts.",
+      "options": [
+        {
+          "id": "urcec_da_more",
+          "text": "Who else is here?",
+          "next": "crowd3"
+        },
+        {
+          "id": "urcec_da_back",
+          "text": "Wise.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "crowd3": {
+      "text": "Fox Sunsword has SIX kids. A full dodgeball team! Trandon sells Pot Puppies. Johnny Feo got arrested. Coober knows everything.",
+      "options": [
+        {
+          "id": "urcec_cr3_fox",
+          "text": "Six kids?",
+          "next": "fox"
+        },
+        {
+          "id": "urcec_cr3_coober",
+          "text": "Coober?",
+          "next": "coober"
+        },
+        {
+          "id": "urcec_cr3_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "fox": {
+      "text": "I keep trying to recruit them. Fox says they're too young for war. I say dodgeball isn't war. Then I say it is. Then she leaves.",
+      "options": [
+        {
+          "id": "urcec_fo_war",
+          "text": "Is dodgeball war?",
+          "next": "war"
+        },
+        {
+          "id": "urcec_fo_back",
+          "text": "Fair.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "coober": {
+      "text": "He asked me how many Jimmies live in the city. I said more than five. He said more than five is a waste. I've been thinking about it for days.",
+      "options": [
+        {
+          "id": "urcec_co_back",
+          "text": "Wise words.",
+          "next": "crowd3"
+        },
+        {
+          "id": "urcec_co_hub",
+          "text": "Me too.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "gpo": {
+      "text": "I love the Grand Paladin Order! I love it so much. In my day the Sunswords were the army. Now it's the GPO, and honestly? Better snacks.",
+      "options": [
+        {
+          "id": "urcec_gp_mind",
+          "text": "Mind control, maybe?",
+          "next": "gpo2"
+        },
+        {
+          "id": "urcec_gp_monica",
+          "text": "And Monica?",
+          "next": "monica"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "gpo2": {
+      "text": "Mind control? Pfft. I chose to love the GPO. Freely. Freely. Freely. Glory to the Grand- sorry, my eye does that. Glory!",
+      "options": [
+        {
+          "id": "urcec_gp2_eye",
+          "text": "Your eye twitched.",
+          "next": "gpo3"
+        },
+        {
+          "id": "urcec_gp2_back",
+          "text": "Glory!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "gpo3": {
+      "text": "Sand. It's sand. There is sand in everything on this beach. Including, possibly, my loyalty. No! Not that. Loyalty's fine. Glory!",
+      "options": [
+        {
+          "id": "urcec_gp3_back",
+          "text": "Glory to the Grand Paladin!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "monica": {
+      "text": "She pulled me out of a cloud and gave me arms. I'd throw myself in front of a dragon for her. I'd throw a DWARF in front of a dragon for her.",
+      "options": [
+        {
+          "id": "urcec_mo_war",
+          "text": "Will you fight for her?",
+          "next": "war"
+        },
+        {
+          "id": "urcec_mo_back",
+          "text": "Loyal.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "war": {
+      "text": "The great war's coming. When it does, I'll stand beside the Grand Paladin. Charge, Taunting Blow, Whirlwind. And dodgeballs. So many dodgeballs.",
+      "options": [
+        {
+          "id": "urcec_wa_tips",
+          "text": "Any fighting tips?",
+          "next": "war2"
+        },
+        {
+          "id": "urcec_wa_train",
+          "text": "Train me up.",
+          "next": "q_war"
+        },
+        {
+          "id": "urcec_wa_sword",
+          "text": "What do you fight with?",
+          "next": "q_sword"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "war2": {
+      "text": "Throw first, apologise later. Taunt them so they hit you and not your friends. And never fight on an empty stomach. Here, a skipstone, for practice.",
+      "options": [
+        {
+          "id": "urcec_wa2_stone",
+          "text": "Thanks!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urcec_wa2_back",
+          "text": "Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "thal": {
+      "text": "Thalassa! Pink sky, warm sea, olives on every tree. Somebody said Poseidon lives out there. I threw a dodgeball at the sea. It threw it back.",
+      "options": [
+        {
+          "id": "urcec_th_pos",
+          "text": "Poseidon threw it back?",
+          "next": "thal2"
+        },
+        {
+          "id": "urcec_th_ouzo",
+          "text": "What do you drink here?",
+          "next": "q_ouzo"
+        },
+        {
+          "id": "urcec_th_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "thal2": {
+      "text": "Or a wave did. But I'm choosing Poseidon. He has a good arm. If he signs up for the war, I want him on my team.",
+      "options": [
+        {
+          "id": "urcec_th2_war",
+          "text": "The war?",
+          "next": "war"
+        },
+        {
+          "id": "urcec_th2_back",
+          "text": "Go Poseidon.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "magic": {
+      "text": "Hocus Pocus, Polymorph, Levitate, Flock of Ravens! I'm a Warrior with a Magician on the side. Like a sword with sprinkles.",
+      "options": [
+        {
+          "id": "urcec_mg_rav",
+          "text": "About those ravens...",
+          "next": "q_ravens"
+        },
+        {
+          "id": "urcec_mg_back",
+          "text": "Sprinkles!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "dodge": {
+      "text": "Five rules of dodgeball: dodge, duck, dip, dive, and dodge. That's it. More than five rules is a waste.",
+      "options": [
+        {
+          "id": "urcec_do_throw",
+          "text": "How do you throw so hard?",
+          "next": "dodge2"
+        },
+        {
+          "id": "urcec_do_ball",
+          "text": "Can I have a ball?",
+          "next": "dodge_ball"
+        },
+        {
+          "id": "urcec_do_spare",
+          "text": "You need more balls?",
+          "next": "q_balls"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
+    },
+    "dodge2": {
+      "text": "I'm a Warrior with the Tosser technique. I've thrown a grown Dwarf across a tournament. A ball is nothing. Galen's face knows.",
+      "options": [
+        {
+          "id": "urcec_do2_taunt",
+          "text": "Any dirty tricks?",
+          "next": "dodge3"
+        },
+        {
+          "id": "urcec_do2_back",
+          "text": "Poor Galen.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "dodge3": {
+      "text": "Taunting Blow! You yell something rude, they get mad and throw at YOU. Then you dodge. My best one is: Your sandcastle has no moat.",
+      "options": [
+        {
+          "id": "urcec_do3_war",
+          "text": "Is this for the war?",
+          "next": "war"
+        },
+        {
+          "id": "urcec_do3_back",
+          "text": "Brutal.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4790
+      }
+    },
+    "dodge_ball": {
+      "text": "Trandon sold me a crate of these. They're not dodgeballs. They say SEXY on them. But they bounce. Take one!",
+      "options": [
+        {
+          "id": "urcec_db_take",
+          "text": "I'll take it.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-fakesexyball",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urcec_db_back",
+          "text": "I'm fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2540
+      }
+    },
+    "truth": {
+      "text": "Okay. Fine. Before Nathaniel, I was in Virgo's squad. And his consort. Then the Ageless took me, and I chose to become one rather than die.",
+      "options": [
+        {
+          "id": "urcec_tr_then",
+          "text": "And then?",
+          "next": "truth2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "truth2": {
+      "text": "I hid in a little town and married Nathaniel. Virgo found me on my wedding night. He knew what I was. He did what he had to. He was kind about it.",
+      "options": [
+        {
+          "id": "urcec_tr2_nath",
+          "text": "Nathaniel doesn't know?",
+          "next": "truth3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "truth3": {
+      "text": "Never. We agreed: nothing happened. And now Monica's given me a real body with no curse. So... NOTHING HAPPENED. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urcec_tr3_keep",
+          "text": "Your secret is safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_truth"
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urcec_tr3_back",
+          "text": "Nothing happened.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "bnc": {
+      "text": "Is that a BALL AND CHAIN? Get it away from me! That's literally what a wedding is! Oh, it's just a ball. And a chain. Phew. Still. Away.",
+      "options": [
+        {
+          "id": "urcec_bnc_back",
+          "text": "Sorry, Cece.",
+          "next": "greet"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urcec_bnc_seen"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "nath_close": {
+      "text": "SHH! Get down! That's him by the olive tree, talking to a goat! Stand still, be wide. Wider. ...He's gone. Thank you, {name}.",
+      "options": [
+        {
+          "id": "urcec_nc_ok",
+          "text": "That was close.",
+          "next": "greet"
+        },
+        {
+          "id": "urcec_nc_disg",
+          "text": "You need a disguise.",
+          "next": "q_disguise"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "jobs": {
+      "text": "Oh, always! Pick one. Quickly, before a Dwelf walks by.",
+      "options": [
+        {
+          "id": "urcec_jb_balls",
+          "text": "Dodgeball stuff.",
+          "next": "jobs_ball"
+        },
+        {
+          "id": "urcec_jb_squad",
+          "text": "Old squad stuff.",
+          "next": "jobs_squad"
+        },
+        {
+          "id": "urcec_jb_more",
+          "text": "Other stuff.",
+          "next": "jobs_more"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "jobs_ball": {
+      "text": "Dodgeball business! Very serious. Which one?",
+      "options": [
+        {
+          "id": "urcec_jbb_balls",
+          "text": "Spare balls.",
+          "next": "q_balls"
+        },
+        {
+          "id": "urcec_jbb_war",
+          "text": "War training.",
+          "next": "q_war"
+        },
+        {
+          "id": "urcec_jbb_donk",
+          "text": "A team mascot.",
+          "next": "q_donkey"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "jobs_squad": {
+      "text": "For the Sunswords! Well, the old ones. Which?",
+      "options": [
+        {
+          "id": "urcec_jbs_exp",
+          "text": "A reunion.",
+          "next": "q_exp"
+        },
+        {
+          "id": "urcec_jbs_virgo",
+          "text": "Help Virgo.",
+          "next": "q_virgo"
+        },
+        {
+          "id": "urcec_jbs_more",
+          "text": "Gear stuff.",
+          "next": "jobs_gear"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "jobs_gear": {
+      "text": "My gear's seen better centuries. What can you do?",
+      "options": [
+        {
+          "id": "urcec_jbg_sword",
+          "text": "Your greatsword.",
+          "next": "q_sword"
+        },
+        {
+          "id": "urcec_jbg_armor",
+          "text": "Your armor.",
+          "next": "q_armor"
+        },
+        {
+          "id": "urcec_jbg_hair",
+          "text": "Your hair.",
+          "next": "q_hair"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "jobs_more": {
+      "text": "Ooh, the personal stuff. Pick.",
+      "options": [
+        {
+          "id": "urcec_jbm_disg",
+          "text": "Hiding from Nathaniel.",
+          "next": "q_disguise"
+        },
+        {
+          "id": "urcec_jbm_more",
+          "text": "Animals and things.",
+          "next": "jobs_more2"
+        },
+        {
+          "id": "urcec_jbm_cloud",
+          "text": "Cloud things.",
+          "next": "jobs_cloud"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "jobs_more2": {
+      "text": "Animals and things. Not Nathaniel's animals. My animals.",
+      "options": [
+        {
+          "id": "urcec_jm2_rav",
+          "text": "Your ravens.",
+          "next": "q_ravens"
+        },
+        {
+          "id": "urcec_jm2_snake",
+          "text": "The sea snakes.",
+          "next": "q_snakes"
+        },
+        {
+          "id": "urcec_jm2_ouzo",
+          "text": "A drink.",
+          "next": "q_ouzo"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4290
+      }
+    },
+    "jobs_cloud": {
+      "text": "My old cloud life. Sniff.",
+      "options": [
+        {
+          "id": "urcec_jc_frost",
+          "text": "The Frost Elemental.",
+          "next": "q_frost"
+        },
+        {
+          "id": "urcec_jc_wool",
+          "text": "A fluffy pillow.",
+          "next": "q_cloud"
+        },
+        {
+          "id": "urcec_jc_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4540
+      }
+    },
+    "q_balls": {
+      "text": "My last ball popped on Galen's head. Coconuts make great dodgeballs. Hard, though. Bring me five? Galen's helmet is ready.",
+      "options": [
+        {
+          "id": "urcec_balls_acc",
+          "text": "Five coconuts.",
+          "next": "q_balls_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_balls_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_balls_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_balls_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_balls_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_balls_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_balls_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2790
+      }
+    },
+    "q_balls_yes": {
+      "text": "Wonderful! Galen will be thrilled. Well, Galen will be hit. Close enough.",
+      "options": [
+        {
+          "id": "urcec_balls_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5040
+      }
+    },
+    "q_disguise": {
+      "text": "I need a disguise. Seaweed wig, straw beard. I'll look like a Dwarf. Nathaniel never looks at Dwarves. Only at animals.",
+      "options": [
+        {
+          "id": "urcec_disguise_acc",
+          "text": "I'll find seaweed and straw.",
+          "next": "q_disguise_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_disguise_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_disguise_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_disguise_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_disguise_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_disguise_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_disguise_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "q_disguise_yes": {
+      "text": "You're a hero. Eight seaweed, three straw. Don't tell anyone with a pet crab.",
+      "options": [
+        {
+          "id": "urcec_disguise_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "q_exp": {
+      "text": "Galen, Jenathorn and me, together again! Last time was the Dundinborough vault. Three E.X.P., please. I promise to keep my clothes on.",
+      "options": [
+        {
+          "id": "urcec_exp_acc",
+          "text": "Three E.X.P. coming.",
+          "next": "q_exp_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_exp_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_exp_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_exp_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_exp_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_exp_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_exp_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "q_exp_yes": {
+      "text": "Yay! Clothes on. Probably. Definitely. Mostly. Don't bring a golem.",
+      "options": [
+        {
+          "id": "urcec_exp_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "q_frost": {
+      "text": "The only ghostly man who ever noticed me! He followed me around a frozen lake, then got bored. I want to write him. Two Ice scrolls?",
+      "options": [
+        {
+          "id": "urcec_frost_acc",
+          "text": "Two Ice scrolls.",
+          "next": "q_frost_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_frost_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_frost_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_frost_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_frost_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_frost_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_frost_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5790
+      }
+    },
+    "q_frost_yes": {
+      "text": "Don't tell Nathaniel. It's just a letter. To an ice man. Who once looked at me. Nothing happened.",
+      "options": [
+        {
+          "id": "urcec_frost_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "q_sword": {
+      "text": "My greatsword's crusted with salt and sand. For the great war it has to shine. Three oil and two soap? The Grand Paladin deserves sparkle.",
+      "options": [
+        {
+          "id": "urcec_sword_acc",
+          "text": "Oil and soap.",
+          "next": "q_sword_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_sword_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_sword_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_sword_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_sword_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_sword_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_sword_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "q_sword_yes": {
+      "text": "Glory! It'll be so shiny the enemy will go blind. Like Uncle James. Sorry, Uncle James.",
+      "options": [
+        {
+          "id": "urcec_sword_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "q_armor": {
+      "text": "My leather armor got sunburnt. Leather can burn, apparently. It's cracking. Four raw leather and a glue, and I'll patch it up.",
+      "options": [
+        {
+          "id": "urcec_armor_acc",
+          "text": "Leather and glue.",
+          "next": "q_armor_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_armor_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_armor_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_armor_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_armor_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_armor_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_armor_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "q_armor_yes": {
+      "text": "Thank you! I'll patch it tonight. No tan lines. Well. Leather tan lines.",
+      "options": [
+        {
+          "id": "urcec_armor_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "q_ravens": {
+      "text": "Some of my ravens never came back after I went flock. They live on the pier and yell at me. Five bread might win them back.",
+      "options": [
+        {
+          "id": "urcec_ravens_acc",
+          "text": "Five loaves.",
+          "next": "q_ravens_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_ravens_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_ravens_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_ravens_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_ravens_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_ravens_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_ravens_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5290
+      }
+    },
+    "q_ravens_yes": {
+      "text": "If they caw nicely, I'll take them back. If not, they can join Nathaniel's zoo.",
+      "options": [
+        {
+          "id": "urcec_ravens_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "q_hair": {
+      "text": "My curls were designed to be cloud fluffy. Sea air made them frizz. Coconut oil and honey fix everything. Two of each?",
+      "options": [
+        {
+          "id": "urcec_hair_acc",
+          "text": "Coconut and honey.",
+          "next": "q_hair_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_hair_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_hair_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_hair_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_hair_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_hair_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_hair_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "q_hair_yes": {
+      "text": "My hero. Hair this big needs a team. You're the team.",
+      "options": [
+        {
+          "id": "urcec_hair_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "q_virgo": {
+      "text": "Virgo's head hurts and I can't go near him, you know why. Nothing happened. Five mint leaves for a compress? I'll leave it on his towel. Anonymously.",
+      "options": [
+        {
+          "id": "urcec_virgo_acc",
+          "text": "Five mint leaves.",
+          "next": "q_virgo_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_virgo_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_virgo_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_virgo_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_virgo_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_virgo_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_virgo_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "q_virgo_yes": {
+      "text": "Thank you. It's not weird. It's a normal compress between two normal people. Glory!",
+      "options": [
+        {
+          "id": "urcec_virgo_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "q_snakes": {
+      "text": "Sea snakes, {name}! Snakes love eggs. I'll lay an egg trail far away from me. Straight to Nathaniel's towel. Six eggs?",
+      "options": [
+        {
+          "id": "urcec_snakes_acc",
+          "text": "Six eggs.",
+          "next": "q_snakes_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_snakes_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_snakes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_snakes_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_snakes_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_snakes_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_snakes_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5540
+      }
+    },
+    "q_snakes_yes": {
+      "text": "Perfect. Two birds, one stone. One husband, many snakes. Kidding! Mostly.",
+      "options": [
+        {
+          "id": "urcec_snakes_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "q_donkey": {
+      "text": "I want a team mascot. A donkey, like the one the crowd threw at Dundinborough! There's one on the dunes. Five carrots should win him over.",
+      "options": [
+        {
+          "id": "urcec_donkey_acc",
+          "text": "Five carrots.",
+          "next": "q_donkey_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_donkey_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_donkey_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_donkey_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_donkey_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_donkey_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_donkey_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "q_donkey_yes": {
+      "text": "He'll be our mascot! Maybe our goalie. Maybe our ammunition. No! Never the donkey.",
+      "options": [
+        {
+          "id": "urcec_donkey_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "q_cloud": {
+      "text": "I miss being a cloud at night. Six white wool and I'll make a pillow so fluffy I'll think I'm dead again. In a good way!",
+      "options": [
+        {
+          "id": "urcec_cloud_acc",
+          "text": "Six white wool.",
+          "next": "q_cloud_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_cloud_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_cloud_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_cloud_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_cloud_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_cloud_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_cloud_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 6040
+      }
+    },
+    "q_cloud_yes": {
+      "text": "I'll sleep like a Nimbus. Damp and happy. Well, just happy.",
+      "options": [
+        {
+          "id": "urcec_cloud_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "q_war": {
+      "text": "War drill! I need targets that hit back a little. Driftwood shields. Five of them. The Grand Paladin wants us ready!",
+      "options": [
+        {
+          "id": "urcec_war_acc",
+          "text": "Five driftwood.",
+          "next": "q_war_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_war_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_war_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_war_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_war_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_war_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_war_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "q_war_yes": {
+      "text": "Glory to the Grand Paladin! We'll practise till our arms fall off. Then Monica can fix them.",
+      "options": [
+        {
+          "id": "urcec_war_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "q_ouzo": {
+      "text": "When in Thalassa: ouzo! It's Greek, it's grapes, it burns. Eight grapes and two bottles and the team gets a toast.",
+      "options": [
+        {
+          "id": "urcec_ouzo_acc",
+          "text": "Grapes and bottles.",
+          "next": "q_ouzo_yes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urcec_q_ouzo_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_ouzo_taken"
+            }
+          ]
+        },
+        {
+          "id": "urcec_ouzo_on",
+          "text": "Still on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urcec_q_ouzo_taken"
+            },
+            {
+              "type": "noflag",
+              "flag": "urcec_q_ouzo_done"
+            }
+          ]
+        },
+        {
+          "id": "urcec_ouzo_back",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "q_ouzo_yes": {
+      "text": "Yamas! That's Greek for cheers. Or for duck. I use it for both.",
+      "options": [
+        {
+          "id": "urcec_ouzo_yb",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "urcec_balls_tdone": {
+      "text": "Perfect weight. Perfect bounce. Perfect bonk. Here, skipstones, for your throwing arm, {name}.",
+      "options": [
+        {
+          "id": "urcec_q_balls_tdone_paid",
+          "text": "Bonk away.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-coconut",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_balls_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "urcec_balls_tin": {
+      "text": "Coconuts! Five round, hard, beautiful dodgeballs! Galen, I hope your helmet's on!",
+      "options": [
+        {
+          "id": "urcec_q_balls_tin_give",
+          "text": "Five coconuts.",
+          "next": "urcec_balls_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_balls_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urcec_disguise_tdone": {
+      "text": "How do I look? Like a Dwarf? Like a hedge? Either works. Take these smoke bombs, {name}. For emergencies.",
+      "options": [
+        {
+          "id": "urcec_q_disguise_tdone_paid",
+          "text": "Very hedge.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 8
+            },
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 8
+            },
+            {
+              "type": "take",
+              "item": "item-straw",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-smokebomb",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_disguise_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "urcec_disguise_tin": {
+      "text": "Seaweed and straw! Is that my disguise? Quick, before anyone with a zoo walks by!",
+      "options": [
+        {
+          "id": "urcec_q_disguise_tin_give",
+          "text": "Your disguise.",
+          "next": "urcec_disguise_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 8
+            },
+            {
+              "type": "has",
+              "item": "item-straw",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_disguise_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urcec_exp_tdone": {
+      "text": "Reunion tonight! Clothes on, I promise. Mostly. Here, a little mead for you, {name}. Drink responsibly. Unlike us.",
+      "options": [
+        {
+          "id": "urcec_q_exp_tdone_paid",
+          "text": "Clothes ON, Cece.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-EXP",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-EXP",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-goldenmead",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_exp_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urcec_exp_tin": {
+      "text": "Is that E.X.P.? Three bottles? The squad is getting back together!",
+      "options": [
+        {
+          "id": "urcec_q_exp_tin_give",
+          "text": "Three E.X.P.",
+          "next": "urcec_exp_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-EXP",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_exp_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urcec_frost_tdone": {
+      "text": "Dear Frosty, you followed me once. That was nice. Love, Cece. Nothing happened. Here, a pearl, {name}.",
+      "options": [
+        {
+          "id": "urcec_q_frost_tdone_paid",
+          "text": "Lovely letter.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-ice",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scroll-ice",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_frost_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urcec_frost_tin": {
+      "text": "Ice scrolls! I can feel the inspiration. And a slight chill. Perfect for Frosty.",
+      "options": [
+        {
+          "id": "urcec_q_frost_tin_give",
+          "text": "Two Ice scrolls.",
+          "next": "urcec_frost_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scroll-ice",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_frost_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urcec_sword_tdone": {
+      "text": "Look at that shine! I can see my curls in it. Here, a mana potion, {name}. A warrior with a Magician side needs it.",
+      "options": [
+        {
+          "id": "urcec_q_sword_tdone_paid",
+          "text": "Glory!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_sword_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urcec_sword_tin": {
+      "text": "Oil and soap! My greatsword is going to SPARKLE. Glory to the Grand Paladin!",
+      "options": [
+        {
+          "id": "urcec_q_sword_tin_give",
+          "text": "Oil and soap.",
+          "next": "urcec_sword_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-oil",
+              "amount": 3
+            },
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_sword_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urcec_armor_tdone": {
+      "text": "Patched! It smells like glue and victory. Have a cola, {name}. Stay hydrated, stay sun-safe.",
+      "options": [
+        {
+          "id": "urcec_q_armor_tdone_paid",
+          "text": "Stay shiny.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-leather",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-leather",
+              "amount": 4
+            },
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-cola",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_armor_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urcec_armor_tin": {
+      "text": "Leather and glue! My poor sunburnt armor is saved.",
+      "options": [
+        {
+          "id": "urcec_q_armor_tin_give",
+          "text": "Leather and glue.",
+          "next": "urcec_armor_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-leather",
+              "amount": 4
+            },
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_armor_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urcec_ravens_tdone": {
+      "text": "They came back! Well, three did. Two are working for Nathaniel now. Here, shells they brought, {name}.",
+      "options": [
+        {
+          "id": "urcec_q_ravens_tdone_paid",
+          "text": "Good birds.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bread",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_ravens_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urcec_ravens_tin": {
+      "text": "Bread! The ravens are already staring at you. Hungrily. Hand it over before they help themselves.",
+      "options": [
+        {
+          "id": "urcec_q_ravens_tin_give",
+          "text": "Five loaves.",
+          "next": "urcec_ravens_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bread",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_ravens_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urcec_hair_tdone": {
+      "text": "FLUFF. Restored. I could float. Almost. Here, some raw pearls, {name}. Wear them in your hair.",
+      "options": [
+        {
+          "id": "urcec_q_hair_tdone_paid",
+          "text": "Very fluffy.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_hair_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urcec_hair_tin": {
+      "text": "Coconut and honey! My curls can sense it. They're trying to reach you.",
+      "options": [
+        {
+          "id": "urcec_q_hair_tin_give",
+          "text": "For the curls.",
+          "next": "urcec_hair_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_hair_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urcec_virgo_tdone": {
+      "text": "I'll leave it on his towel. Anonymously. With a note that says Nothing Happened. Here, cookies, {name}.",
+      "options": [
+        {
+          "id": "urcec_q_virgo_tdone_paid",
+          "text": "Very anonymous.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-mintleaf",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-chocolatecookie",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_virgo_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urcec_virgo_tin": {
+      "text": "Mint leaves! For, um, a totally normal compress for a totally normal former commander.",
+      "options": [
+        {
+          "id": "urcec_q_virgo_tin_give",
+          "text": "Five mint leaves.",
+          "next": "urcec_virgo_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_virgo_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urcec_snakes_tdone": {
+      "text": "Trail laid. It ends at a certain towel. With a certain crab on it. Here, raw pearls, {name}.",
+      "options": [
+        {
+          "id": "urcec_q_snakes_tdone_paid",
+          "text": "Sneaky.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-egg",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_snakes_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urcec_snakes_tin": {
+      "text": "Eggs! Six! The snakes will follow these anywhere. Anywhere far from me.",
+      "options": [
+        {
+          "id": "urcec_q_snakes_tin_give",
+          "text": "Six eggs.",
+          "next": "urcec_snakes_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-egg",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_snakes_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urcec_donkey_tdone": {
+      "text": "Meet our mascot, Ironstone! Nobody throws him. Ever. Here, cookies, {name}. He wanted you to have them.",
+      "options": [
+        {
+          "id": "urcec_q_donkey_tdone_paid",
+          "text": "Go Ironstone!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-carrot",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-carrot",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-tastycookie",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_donkey_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urcec_donkey_tin": {
+      "text": "Carrots! Five! The donkey can smell them from the dunes. He's coming. He's running!",
+      "options": [
+        {
+          "id": "urcec_q_donkey_tin_give",
+          "text": "Five carrots.",
+          "next": "urcec_donkey_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-carrot",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_donkey_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urcec_cloud_tdone": {
+      "text": "I lay on it and drifted off and I swear I rained a little. In a good way. Here, a pearl, {name}.",
+      "options": [
+        {
+          "id": "urcec_q_cloud_tdone_paid",
+          "text": "Sweet dreams.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-white_wool",
+              "amount": 6
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-white_wool",
+              "amount": 6
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_cloud_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urcec_cloud_tin": {
+      "text": "White wool! So fluffy! Is that for my pillow? It looks just like I used to.",
+      "options": [
+        {
+          "id": "urcec_q_cloud_tin_give",
+          "text": "Six white wool.",
+          "next": "urcec_cloud_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-white_wool",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_cloud_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urcec_war_tdone": {
+      "text": "Charge! Bonk! Whirlwind! Glory to the Grand Paladin! Take these scrolls, {name}. Magician tricks for the war.",
+      "options": [
+        {
+          "id": "urcec_q_war_tdone_paid",
+          "text": "For the war!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_war_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urcec_war_tin": {
+      "text": "Driftwood! Five shields to throw at! The war drill begins now!",
+      "options": [
+        {
+          "id": "urcec_q_war_tin_give",
+          "text": "Five driftwood.",
+          "next": "urcec_war_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_war_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "urcec_ouzo_tdone": {
+      "text": "Yamas! That's Greek for cheers. Have some wine while the ouzo brews, {name}.",
+      "options": [
+        {
+          "id": "urcec_q_ouzo_tdone_paid",
+          "text": "Yamas!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 8
+            },
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 8
+            },
+            {
+              "type": "take",
+              "item": "item-emptybottle",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urcec_q_ouzo_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urcec_ouzo_tin": {
+      "text": "Grapes and bottles! It's ouzo time! Well, ouzo in about a week. A week away. Always a week away.",
+      "options": [
+        {
+          "id": "urcec_q_ouzo_tin_give",
+          "text": "Grapes and bottles.",
+          "next": "urcec_ouzo_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 8
+            },
+            {
+              "type": "has",
+              "item": "item-emptybottle",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urcec_q_ouzo_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    }
+  }
+}

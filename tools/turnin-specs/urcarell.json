@@ -1,0 +1,287 @@
+[
+ {
+  "quest": "urcar_q_wax",
+  "items": [
+   [
+    "item-honeycomb",
+    5
+   ]
+  ],
+  "notice": "Is that honeycomb? Five of them? Lieutenant Surf, stand by for waxing!",
+  "give": "Five honeycomb.",
+  "later": "Not yet, Captain.",
+  "done": "*FWOOSH* Flare-melted wax! Smooth as a parade ground. No more squeak. Here, {name}.",
+  "thanks": "Smooth sailing.",
+  "reward": [
+   [
+    "item-skipstone",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urcar_q_board",
+  "items": [
+   [
+    "item-driftwood",
+    5
+   ],
+   [
+    "item-glue",
+    2
+   ]
+  ],
+  "notice": "Driftwood and glue! Lieutenant Surf, you're going to be fine. Hold still.",
+  "give": "Patch him up.",
+  "later": "Not yet, Captain.",
+  "done": "Good as new. Better. He has battle scars now. Very distinguished. Take these, {name}.",
+  "thanks": "Get well, Lieutenant.",
+  "reward": [
+   [
+    "item-coconut",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urcar_q_insignia",
+  "items": [
+   [
+    "item-shell",
+    10
+   ]
+  ],
+  "notice": "Ten shells! Shiny ones! Rank pins for the bravest waves. And you, maybe.",
+  "give": "Ten shells.",
+  "later": "Not yet, Captain.",
+  "done": "Theta, theta, theta... There. Every good wave is a Corporal now. Here, {name}, pearls for the effort.",
+  "thanks": "Long live the waves.",
+  "reward": [
+   [
+    "item-pearl-raw",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urcar_q_porcs",
+  "items": [
+   [
+    "item-seaweed",
+    10
+   ],
+   [
+    "item-goatmilk",
+    2
+   ]
+  ],
+  "notice": "Sea weed AND goat milk? Fish yogurt is on, boys! Wake up! ...They're not waking up.",
+  "give": "Here, for Bill and Steve.",
+  "later": "Not yet, Captain.",
+  "done": "*stir stir* Smell that? No, don't. Bill opened one eye. That's love. Sushi for you, {name}, no yogurt.",
+  "thanks": "Enjoy, boys.",
+  "reward": [
+   [
+    "item-sushiroll",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urcar_q_surge",
+  "items": [
+   [
+    "item-block-lightning_rod",
+    3
+   ]
+  ],
+  "notice": "Lightning rods! Three! Lieutenant Surge the Second is about to be born!",
+  "give": "Build the mace.",
+  "later": "Not yet, Captain.",
+  "done": "*CRACKLE* It hums! It bounces! It hit a seagull! I promote it to Lieutenant on the spot. Here, {name}.",
+  "thanks": "Glory to the mace.",
+  "reward": [
+   [
+    "item-smallManaPotion",
+    2
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urcar_q_flare",
+  "items": [
+   [
+    "item-emergencyflare",
+    3
+   ]
+  ],
+  "notice": "Emergency flares! Three! Stand back, Private. This is going to be beautiful.",
+  "give": "Three flares.",
+  "later": "Not yet, Captain.",
+  "done": "*BOOM* *BOOM* *BOOM* Three waves, knocked out cold. They'll wake up as ripples. Here, {name}.",
+  "thanks": "Remind me never to annoy you.",
+  "reward": [
+   [
+    "item-lightPetal",
+    3
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urcar_q_pizza",
+  "items": [
+   [
+    "item-pizza",
+    5
+   ],
+   [
+    "item-dwarvenale",
+    3
+   ]
+  ],
+  "notice": "Is that pissa? And BEER? Theta Squad, morale is restored!",
+  "give": "Five pizza, three ale.",
+  "later": "Not yet, Captain.",
+  "done": "Just like Danevur. DeNada would have moved for this. Probably. Here, cookies, {name}. Elven-ish.",
+  "thanks": "To Theta Squad!",
+  "reward": [
+   [
+    "item-tastycookie",
+    3
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urcar_q_shiny",
+  "items": [
+   [
+    "item-pearl-fine",
+    3
+   ]
+  ],
+  "notice": "Shiny! Shiny thing! Ooooh! Is it for Poseidon? It's for Poseidon.",
+  "give": "For the sea god.",
+  "later": "Not yet, Captain.",
+  "done": "I'll leave them on the shore with a polite note. Dear Poseidon, fight me. Love, New Porbo. Here, {name}.",
+  "thanks": "Diplomacy!",
+  "reward": [
+   [
+    "item-wine",
+    2
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urcar_q_medal",
+  "items": [
+   [
+    "item-icePetal",
+    3
+   ]
+  ],
+  "notice": "Ice petals! Quick, my pocket is smoking. Hand them over!",
+  "give": "Three ice petals.",
+  "later": "Not yet, Captain.",
+  "done": "*tsss* Ahhh. Cool. It's quiet now. It still wants a name. I'll call it Gerald. It didn't explode. Here, {name}.",
+  "thanks": "Hi, Gerald.",
+  "reward": [
+   [
+    "item-holyWrit",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urcar_q_pledge",
+  "items": [
+   [
+    "item-scroll-light",
+    2
+   ]
+  ],
+  "notice": "Scrolls of Light! Perfect pledge paper! Hold my board, I'm writing.",
+  "give": "Two scrolls.",
+  "later": "Not yet, Captain.",
+  "done": "'I, Captain Ca-Rell, pledge my life to the Grand Paladin. Again.' Signed in triplicate. Here, {name}.",
+  "thanks": "Glory to the Grand Paladin!",
+  "reward": [
+   [
+    "item-holyWrit",
+    3
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urcar_q_credit",
+  "items": [
+   [
+    "item-chocolategoldencoin",
+    3
+   ]
+  ],
+  "notice": "Chocolate gold! Three coins! Templeton's medal ceremony is ON.",
+  "give": "For Templeton.",
+  "later": "Not yet, Captain.",
+  "done": "I pinned it on him in front of everyone. He cried. Then he ate it. Then he cried more. Progress! Here, {name}.",
+  "thanks": "Well done, Captain.",
+  "reward": [
+   [
+    "item-cola",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urcar_q_goblin",
+  "items": [
+   [
+    "item-torch",
+    6
+   ]
+  ],
+  "notice": "Torches! Six of them! Tonight no goblin crosses this beach without a light in his face.",
+  "give": "Six torches.",
+  "later": "Not yet, Captain.",
+  "done": "Watch set. If it's just Trusty giggling, I'll apologise. Probably. Here's pissa for the night shift, {name}.",
+  "thanks": "Stay sharp.",
+  "reward": [
+   [
+    "item-boxedpizza",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urcar_q_icelord",
+  "items": [
+   [
+    "item-scroll-ice",
+    3
+   ]
+  ],
+  "notice": "Scrolls of Ice. Salute, Private. For Private Ice Lord.",
+  "give": "*salutes*",
+  "later": "Not yet, Captain.",
+  "done": "There. A little frost on the sand. It'll melt by noon. So did he. Twice. Here, {name}. He'd want you to have this.",
+  "thanks": "Rest, Private.",
+  "reward": [
+   [
+    "item-pearl-fine",
+    1
+   ]
+  ],
+  "rep": 2
+ }
+]

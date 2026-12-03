@@ -28,6 +28,12 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 
 - Carl the Kobold (small example).
 - All 11 Jimmys (102-138 nodes each, 16-21 once-only item rewards each, 12-15 random openers each and several alternate greeting lines), written from the Jimmy quest sheet. They gossip about each other, and five rivalry groups share `jfeud_*` flags for multi-step arcs across two NPCs, each with a double-cross: Brickton / Slums / Royal, Darkvale / Magic School, Dwarven / Grove, Moonbay / Southshire, Goat Town / Sticky. Every Jimmy sets `jimmy_met_<district>` the first time you talk; Goat Town Jimmy's Great Jimmy Census rewards sets of five met Jimmys ("more than five is a waste").
+- The 20 UR beach NPCs (Citizens 420-439, ids `Ur<Name>`, 2026-12-03): Unforgotten Realms characters on holiday in
+  Thalassa, loyal to Monica's Grand Paladin Order; 12-14 quests and 118-169 nodes each, written from deep lore research on
+  Rob's UR wiki. Research notes per character in the workspace `skins/quests/<slug>/lore.md`, overview
+  `skins/quests/overview.html` (`build_overview.py`). Registered by talk-only `npc/Ur*.yml` on dev (`rootMenu: custom`),
+  bound to their Citizens NPCs by `/npcsync apply ur_beach` (SneakyHoldover `click` key). Some files read each other's
+  flags (Galen's Nisovin census, Templeton/Phinease medicine, Lann watching Sallazhar).
 - `python tools/dialogue-check.py src/main/resources/dialogue/*.json [--layout]` checks every file (links, answers, page fit, unreachable nodes, once ids across files, item ids against `tools/dialogue-editor/known-items.txt`, takes without has, repeatable +rep, quests that can't be turned in) and can lay the trees out for the editor.
 - The editor's playtest has a **Carrying** box (`item-goo x3, item-bowl`) for `has` checks; `take` removes from it. Actions have a **once** box.
 

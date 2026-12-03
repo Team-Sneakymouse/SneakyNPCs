@@ -1,0 +1,3269 @@
+{
+  "npc": "UrXaviusBarringster",
+  "label": "Talk",
+  "hint": "Chat with the lifeguard (he'll blow the whistle)",
+  "voice": {
+    "sound": "minecraft:block.note_block.guitar",
+    "pitch": 0.95,
+    "variance": 0.12,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urxav_met"
+        }
+      ]
+    },
+    {
+      "node": "keys_reveal",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_keys_done"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_keys_told"
+        }
+      ]
+    },
+    {
+      "node": "grapes_scene",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urxav_grapes_told"
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urxav_cookie_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_cookie_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_cookie_done"
+        },
+        {
+          "type": "has",
+          "item": "item-tastycookie",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urxav_beard_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_beard_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_beard_done"
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urxav_frost_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_frost_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_frost_done"
+        },
+        {
+          "type": "has",
+          "item": "item-icePetal",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urxav_ticket_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_ticket_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_ticket_done"
+        },
+        {
+          "type": "has",
+          "item": "item-glue",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-ducttape",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urxav_rescue_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_rescue_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_rescue_done"
+        },
+        {
+          "type": "has",
+          "item": "item-emergencyflare",
+          "amount": 2
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urxav_chum_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_chum_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_chum_done"
+        },
+        {
+          "type": "has",
+          "item": "item-meat",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urxav_rocks_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_rocks_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_rocks_done"
+        },
+        {
+          "type": "has",
+          "item": "item-stone",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urxav_keys_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_keys_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_keys_done"
+        },
+        {
+          "type": "has",
+          "item": "item-treasurekey",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urxav_condo_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_condo_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_condo_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "node": "urxav_gwyn_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_gwyn_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_gwyn_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-lightPetal",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urxav_yogurt_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_yogurt_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_yogurt_done"
+        },
+        {
+          "type": "has",
+          "item": "item-salmonsushi",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urxav_silver_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_silver_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_silver_done"
+        },
+        {
+          "type": "has",
+          "item": "item-silvermacaroon",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urxav_float_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urxav_q_float_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urxav_q_float_done"
+        },
+        {
+          "type": "has",
+          "item": "item-ducttape",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_cookie",
+        "op_beard",
+        "op_frost",
+        "op_ticket",
+        "op_rescue",
+        "op_chum",
+        "op_rocks",
+        "op_keys",
+        "op_condo",
+        "op_gwyn",
+        "op_yogurt",
+        "op_silver",
+        "op_float",
+        "op_slowmo",
+        "op_walk",
+        "op_kallark",
+        "op_glory"
+      ]
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "FWEEEET! You! Yes, you. Walking on MY beach. Xavius Barringster, Thane, elf, Sunsword, and head lifeguard of Thalassa. Swim between the flags or I blow this again.",
+      "options": [
+        {
+          "id": "urxav_fm_hi",
+          "text": "Hi, I'm {name}.",
+          "next": "fm_name"
+        },
+        {
+          "id": "urxav_fm_walk",
+          "text": "I'm walking here!",
+          "next": "fm_walking"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urxav_met"
+        },
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.flute",
+          "pitch": 2.0,
+          "volume": 0.6
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_walking": {
+      "text": "Walking is allowed. Running is not. Running is MY job. In slow motion. With the float. You'll see it one day and you'll never be the same.",
+      "options": [
+        {
+          "id": "urxav_fmw_name",
+          "text": "I'm {name}, by the way.",
+          "next": "fm_name"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_name": {
+      "text": "{name}. Good name. Strong. Floats well, probably. Here, a soda. I froze it myself. Ray of Frost. Lifeguard perk.",
+      "options": [
+        {
+          "id": "urxav_fmn_take",
+          "text": "Thanks, Xavius.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-orangesoda",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urxav_fmn_frost",
+          "text": "You froze a soda?",
+          "next": "frost_talk"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "{name}! Lifeguard on duty. Nobody's drowned today. Well. Nobody important. What do you need?",
+      "options": [
+        {
+          "id": "urxav_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urxav_gr_rescue",
+          "text": "Saved anyone today?",
+          "next": "rescues"
+        },
+        {
+          "id": "urxav_gr_bye",
+          "text": "Just passing.",
+          "next": "@hub"
+        }
+      ],
+      "alt": [
+        "FWEET! Oh, it's you, {name}. Sorry. Reflex. The whistle has a mind of its own. What's up?",
+        "Swim at your own risk, {name}. Talk at your own risk too. I'm very charming. What is it?",
+        "{name}. Stand back, you're in my sightline. Good. Now we can talk. Glory to the Grand Paladin.",
+        "Ah, {name}. Sun's out, sea's flat, Kallark's losing at frisbee. Perfect day. What do you need?",
+        "Hey, {name}. Mind the cliffs. Rocks fall. I'm not scared of rocks. I just watch them. Closely."
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
+    },
+    "topics": {
+      "text": "Pull up a towel. Not that one, that's Gwyneth's. She's at work. Again. Ask away.",
+      "options": [
+        {
+          "id": "urxav_tp_me",
+          "text": "Tell me about you.",
+          "next": "about"
+        },
+        {
+          "id": "urxav_tp_crowd",
+          "text": "Who's on the beach?",
+          "next": "crowd"
+        },
+        {
+          "id": "urxav_tp_big",
+          "text": "Thalassa, GPO, war?",
+          "next": "big"
+        }
+      ],
+      "alt": [
+        "Talk? Sure. Eyes on the water while I do, though. Lifeguard rules. What's on your mind?"
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "about": {
+      "text": "Elf. Thane. Thunder, lightning, hammers, beards. The ladies love the beard. Well, one lady. Sometimes.",
+      "options": [
+        {
+          "id": "urxav_ab_beard",
+          "text": "The beard?",
+          "next": "beard"
+        },
+        {
+          "id": "urxav_ab_thane",
+          "text": "Thunder and lightning?",
+          "next": "thane"
+        },
+        {
+          "id": "urxav_ab_ticket",
+          "text": "What's in your pocket?",
+          "next": "ticket"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "beard": {
+      "text": "Spell of Bearding. One cast and BOOM, beard. I grew one to win Gwyneth back. It grew over my whole face like a mask. I could still breathe though. Notable attribute.",
+      "options": [
+        {
+          "id": "urxav_bd_shave",
+          "text": "How'd you get rid of it?",
+          "next": "beard_shave"
+        },
+        {
+          "id": "urxav_bd_cast",
+          "text": "Cast it on me!",
+          "next": "beard_cast"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "beard_shave": {
+      "text": "Dave. The Spell of Shaving. Which is a Fireball. Dave says it's a shaving spell. It's a Fireball. My chin has never been smoother or more on fire.",
+      "options": [
+        {
+          "id": "urxav_bs_back",
+          "text": "Ouch.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "beard_cast": {
+      "text": "Hold still. Bearding is a family spell. My cousin Phineas begged me to cast it so he could roll a die at someone. He was nine. Here, have a little frost to cool the itch.",
+      "options": [
+        {
+          "id": "urxav_bc_take",
+          "text": "Itchy. Thanks.",
+          "next": "about",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-icePetal",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urxav_bc_no",
+          "text": "Never mind!",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "thane": {
+      "text": "Draggin Lightning pulls people to me. Thunderous Roar knocks them back. Call Mjollnir drops a hammer from the sky. Perfect for lifeguarding. Mostly.",
+      "options": [
+        {
+          "id": "urxav_th_drag",
+          "text": "Draggin Lightning?",
+          "next": "drag"
+        },
+        {
+          "id": "urxav_th_hammer",
+          "text": "A hammer from the sky?",
+          "next": "hammer"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "drag": {
+      "text": "I pull swimmers out of the water with lightning. Wet people and lightning. Fine. It's FINE. Everyone comes out a bit crispy but alive. Mostly alive.",
+      "options": [
+        {
+          "id": "urxav_dr_ian",
+          "text": "Mostly?",
+          "next": "rescues"
+        },
+        {
+          "id": "urxav_dr_back",
+          "text": "Very reassuring.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "hammer": {
+      "text": "Mjollnir. I used to have two Siffiran Silver Hammers too. And a Dwarven Runeblade. I threw that at a Flame Spooky by accident. It's still in a barn somewhere.",
+      "options": [
+        {
+          "id": "urxav_hm_back",
+          "text": "Smooth.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "ticket": {
+      "text": "This? A Tambok Ticket. Tambok's Special Friend Show. Very rare. Very fragile. Does absolutely nothing. I would die before giving it up. I nearly did, actually.",
+      "options": [
+        {
+          "id": "urxav_tk_why",
+          "text": "Why keep it?",
+          "next": "ticket_why"
+        },
+        {
+          "id": "urxav_tk_show",
+          "text": "What's the show?",
+          "next": "ticket_show"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "ticket_why": {
+      "text": "An ogre wanted one to let us cross a bridge. Kallark had one, I had one. So I froze Kallark solid to take his. Ray of Frost. Natural twenty.",
+      "options": [
+        {
+          "id": "urxav_tw_problem",
+          "text": "And then?",
+          "next": "ticket_problem"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "ticket_problem": {
+      "text": "And then everyone cheered, and I said: you're not seeing the bigger problem. Frozen ticket. Shattered. Kallark thawed out. The ticket didn't. I still have mine though.",
+      "options": [
+        {
+          "id": "urxav_tp_back",
+          "text": "Classic Xavius.",
+          "next": "about"
+        },
+        {
+          "id": "urxav_tp_secret",
+          "text": "Show me the ticket.",
+          "next": "ticket_secret",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 15
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "ticket_show": {
+      "text": "Twenty characters get nominated and then the show's true purpose is revealed. Tambok is a giant elven frog. That's all anyone knows. I'm hoping for a buffet.",
+      "options": [
+        {
+          "id": "urxav_ts_back",
+          "text": "A frog buffet.",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "ticket_secret": {
+      "text": "Fine. Look, but don't breathe on it. See the back? Somebody wrote my name in frog. Little ribbit letters. I'm on the list, {name}. Don't tell Kallark.",
+      "options": [
+        {
+          "id": "urxav_tsc_ok",
+          "text": "Your secret's safe.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_ticket_seen"
+            }
+          ]
+        },
+        {
+          "id": "urxav_tsc_back",
+          "text": "Is that a frog?",
+          "next": "about"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "rescues": {
+      "text": "Rescues? Plenty. I run in slow motion, I blow the whistle, I wave the float. People feel very rescued. Whether they are is another question.",
+      "options": [
+        {
+          "id": "urxav_rs_log",
+          "text": "How many, exactly?",
+          "next": "rescue_log"
+        },
+        {
+          "id": "urxav_rs_rules",
+          "text": "Any beach rules?",
+          "next": "rules"
+        },
+        {
+          "id": "urxav_rs_back",
+          "text": "Impressive.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "rescue_log": {
+      "text": "Let me check the log. Rescues: one. Meat shields: also one. Same guy. Net result: zero. Look, the log doesn't capture the vibe.",
+      "options": [
+        {
+          "id": "urxav_rl_who",
+          "text": "Same guy?",
+          "next": "ian",
+          "if": [
+            {
+              "type": "rep",
+              "min": 6
+            }
+          ]
+        },
+        {
+          "id": "urxav_rl_huh",
+          "text": "Same guy?!",
+          "next": "ian_no"
+        },
+        {
+          "id": "urxav_rl_back",
+          "text": "Moving on.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "ian_no": {
+      "text": "Never mind the same guy. Look at the sea. Look how blue. Is that a shark? FWEEET! No. Seaweed. You're welcome.",
+      "options": [
+        {
+          "id": "urxav_in_back",
+          "text": "Nice deflection.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "ian": {
+      "text": "Ian Bates. New recruit. I saved him from a boulder with Draggin Lightning. Then an arrow came at me and he was right there. Unconscious. Very shield-shaped.",
+      "options": [
+        {
+          "id": "urxav_ia_more",
+          "text": "Xavius...",
+          "next": "ian_secret"
+        },
+        {
+          "id": "urxav_ia_back",
+          "text": "I'll go now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "ian_secret": {
+      "text": "I buried him under a boulder. Four feet down. Every morning I blow the whistle once. For Ian. Don't make it weird. Here. Say a word for him at the Order.",
+      "options": [
+        {
+          "id": "urxav_is_take",
+          "text": "I will. For Ian.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_ian_told"
+            }
+          ]
+        },
+        {
+          "id": "urxav_is_back",
+          "text": "He'd forgive you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "rules": {
+      "text": "Beach rules. One: swim between the flags. Two: no running, only I run. Three: wait thirty minutes after eating. Four: if you see a boulder, tell me.",
+      "options": [
+        {
+          "id": "urxav_ru_boulder",
+          "text": "Why boulders?",
+          "next": "boulders"
+        },
+        {
+          "id": "urxav_ru_run",
+          "text": "Show me the run.",
+          "next": "slowmo"
+        },
+        {
+          "id": "urxav_ru_back",
+          "text": "Got it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "boulders": {
+      "text": "No reason. Rocks just fall sometimes. From ceilings. When you're running back for someone. I'm not scared of boulders. I simply keep a list of every one I've met.",
+      "options": [
+        {
+          "id": "urxav_bo_back",
+          "text": "That's... specific.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "slowmo": {
+      "text": "Okay. Imagine music. I'm going. Here I go. Hair flowing. Float raised. Leg. Other leg. Still going. ... There. That took nine minutes. People DROWN watching it.",
+      "options": [
+        {
+          "id": "urxav_sm_wow",
+          "text": "Breathtaking.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urxav_sm_slow",
+          "text": "That was too slow.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "crowd": {
+      "text": "Everybody Monica saved is here. Sunswords, Barringsters, Kallark. Ugh. Kallark. Who do you want dirt on?",
+      "options": [
+        {
+          "id": "urxav_cr_gwyn",
+          "text": "Gwyneth.",
+          "next": "gwyneth"
+        },
+        {
+          "id": "urxav_cr_kall",
+          "text": "Kallark.",
+          "next": "kallark"
+        },
+        {
+          "id": "urxav_cr_fam",
+          "text": "Your family.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "gwyneth": {
+      "text": "Gwyneth Sunsword. Commander. My ex. My girlfriend. My ex again? Depends on the day. Right now she's at work. On a beach holiday. They keep calling her in.",
+      "options": [
+        {
+          "id": "urxav_gw_love",
+          "text": "You still love her?",
+          "next": "gwyn_love"
+        },
+        {
+          "id": "urxav_gw_dave",
+          "text": "Dave's asking who's next.",
+          "next": "dave"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "gwyn_love": {
+      "text": "Love her? I grew a face beard for her. I rubbed her back in a collapsing prison. Long distance killed us the first time. Bad letters. I'm working on it.",
+      "options": [
+        {
+          "id": "urxav_gl_help",
+          "text": "Can I help?",
+          "next": "op_gwyn"
+        },
+        {
+          "id": "urxav_gl_back",
+          "text": "Good luck.",
+          "next": "crowd"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "dave": {
+      "text": "Dave wants to know who courts Gwyneth next. Me. Obviously me. Write that down, Dave. Dave is good people. Terrible writer. Good people.",
+      "options": [
+        {
+          "id": "urxav_dv_back",
+          "text": "I'll tell him.",
+          "next": "crowd"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "kallark": {
+      "text": "Kallark Gandolin. Dwelf. Big beard, bigger feelings. He's over there playing frisbee with his son Trusty. His throw is weak. Like a baby's fist.",
+      "options": [
+        {
+          "id": "urxav_ka_frozen",
+          "text": "You froze him once?",
+          "next": "ticket_why"
+        },
+        {
+          "id": "urxav_ka_rival",
+          "text": "Why the rivalry?",
+          "next": "kallark_rival"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "kallark_rival": {
+      "text": "He dated Gwyneth while I was right there. Then he got enchanted and tried to give me a present behind a carriage. Half naked. We don't talk about the carriage.",
+      "options": [
+        {
+          "id": "urxav_kr_back",
+          "text": "Noted.",
+          "next": "crowd"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "family": {
+      "text": "Barringsters! My cousins Phineas and Templeton, my mother Jenathorn, and our great great great ancestor Trandon, who is somehow here, selling puppies.",
+      "options": [
+        {
+          "id": "urxav_fa_phin",
+          "text": "Phineas?",
+          "next": "phineas"
+        },
+        {
+          "id": "urxav_fa_temp",
+          "text": "Templeton?",
+          "next": "templeton"
+        },
+        {
+          "id": "urxav_fa_mom",
+          "text": "Your mother?",
+          "next": "mother"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "phineas": {
+      "text": "Little Phin! Best cousin. He brought me cookies once and joined my prison escort. Ate a goblin eye. We eat kidneys, not eyes. We're not savages.",
+      "options": [
+        {
+          "id": "urxav_ph_cards",
+          "text": "He collects cards?",
+          "next": "phin_cards"
+        },
+        {
+          "id": "urxav_ph_back",
+          "text": "Kidneys. Right.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "phin_cards": {
+      "text": "Cards that don't exist. He swears they do. I just nod. He once warned me about a paradox. I said what's a paradox. He said nothing. Still don't know.",
+      "options": [
+        {
+          "id": "urxav_pc_back",
+          "text": "Sweet kid.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "templeton": {
+      "text": "Templeton. Seventh of his name. Stuck up. Tight. He names his air sprites. One's called Xavier. Not after me. He says. He's chasing Phin with medicine right now.",
+      "options": [
+        {
+          "id": "urxav_tm_back",
+          "text": "Family, huh.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "mother": {
+      "text": "Mum studied dark magic with the Draughwins. Now she builds sandcastles. Very dark sandcastles. One of them looked at me. She says hi. Take this, she insists.",
+      "options": [
+        {
+          "id": "urxav_mo_take",
+          "text": "Thank you, Mrs B.",
+          "next": "family",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-scroll-dark",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urxav_mo_trandon",
+          "text": "And Trandon?",
+          "next": "trandon"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "trandon": {
+      "text": "Trandon Barringster. Our ancestor. Sells Pot Puppies by the dunes. I don't ask how he's alive. I don't ask how I'M alive. Monica. Glory to her. Glory.",
+      "options": [
+        {
+          "id": "urxav_tr_back",
+          "text": "Glory indeed.",
+          "next": "family"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "big": {
+      "text": "The big stuff. Paradise, the Order, and the war. Monica saved us when everything fell apart. Now we tan. And train. Mostly tan.",
+      "options": [
+        {
+          "id": "urxav_bg_thal",
+          "text": "Tell me about Thalassa.",
+          "next": "thalassa"
+        },
+        {
+          "id": "urxav_bg_gpo",
+          "text": "The Grand Paladin Order?",
+          "next": "gpo"
+        },
+        {
+          "id": "urxav_bg_war",
+          "text": "The war?",
+          "next": "war"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "thalassa": {
+      "text": "Pink sky, warm sea, olives, ouzo, columns everywhere. Poseidon hasn't shown up to complain yet. If he does, I'll blow the whistle at him.",
+      "options": [
+        {
+          "id": "urxav_tl_ouzo",
+          "text": "Ouzo?",
+          "next": "ouzo"
+        },
+        {
+          "id": "urxav_tl_silver",
+          "text": "Any downsides?",
+          "next": "silver"
+        },
+        {
+          "id": "urxav_tl_back",
+          "text": "Sounds perfect.",
+          "next": "big"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "ouzo": {
+      "text": "Tastes like liquorice and bad decisions. I chill it with Ray of Frost. Gwyneth says I'm conceited. I say I'm well chilled. Take a cup.",
+      "options": [
+        {
+          "id": "urxav_ou_take",
+          "text": "Cheers!",
+          "next": "big",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urxav_ou_no",
+          "text": "I'll pass.",
+          "next": "big"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "silver": {
+      "text": "One. The Silvermine Mountains are gone. That silver made us elves live long. What if I start aging? What if I get a wrinkle? On THIS face?",
+      "options": [
+        {
+          "id": "urxav_sv_help",
+          "text": "Can I help?",
+          "next": "op_silver"
+        },
+        {
+          "id": "urxav_sv_back",
+          "text": "You'll be fine.",
+          "next": "big"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "gpo": {
+      "text": "The Grand Paladin Order is the greatest thing that has ever happened to me. Glory to the Grand Paladin. GlorytotheGrandPaladin. Sorry. Eye twitch. Sunburn.",
+      "options": [
+        {
+          "id": "urxav_gp_twitch",
+          "text": "Are you okay?",
+          "next": "gpo_twitch"
+        },
+        {
+          "id": "urxav_gp_back",
+          "text": "Glory!",
+          "next": "big",
+          "once": true,
+          "do": [
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "gpo_twitch": {
+      "text": "I'm GREAT. I used to only care about the Sunswords. Now I love the Order. Totally my own idea. Monica didn't touch my brain at all. Glory.",
+      "options": [
+        {
+          "id": "urxav_gt_back",
+          "text": "Totally your idea.",
+          "next": "big"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "war": {
+      "text": "There's a great war coming. When the Grand Paladin calls, I'll drop Mjollnir on whatever she points at. Then I'll roar. Thunderously.",
+      "options": [
+        {
+          "id": "urxav_wa_more",
+          "text": "Will you be ready?",
+          "next": "war_more"
+        },
+        {
+          "id": "urxav_wa_back",
+          "text": "Count me in.",
+          "next": "big"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "war_more": {
+      "text": "Ready? I'm a lifeguard. I watch everything. Every wave, every swimmer, every boulder. Nobody sneaks up on Thalassa. Except boulders. I'm keeping a list.",
+      "options": [
+        {
+          "id": "urxav_wm_back",
+          "text": "Glory to the Order.",
+          "next": "big"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "frost_talk": {
+      "text": "Ray of Frost. Companion ability. Keeps the sodas cold, keeps rivals frozen. Only once, that last bit. Kallark thawed fine. Mostly.",
+      "options": [
+        {
+          "id": "urxav_ft_back",
+          "text": "Mostly again.",
+          "next": "fm_name"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "keys_reveal": {
+      "text": "Got a minute, {name}? Those keys you brought. When the mountain fell, Gwyneth gave me the gate keys. I ran back for her. The ceiling had other plans.",
+      "options": [
+        {
+          "id": "urxav_kr_more",
+          "text": "And the keys?",
+          "next": "keys_reveal2"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urxav_keys_told"
+        }
+      ],
+      "once": true,
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "keys_reveal2": {
+      "text": "Kallark got to the gate and asked her for the keys. She said: Xavius has them. I had them under a boulder. Now I carry spares. Always. Thanks for that.",
+      "options": [
+        {
+          "id": "urxav_kr2_take",
+          "text": "Anytime, Xavius.",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-lightPetal",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "grapes_scene": {
+      "text": "Are those GRAPES in your bag? Get them away. My aunt puts grapes in her elven sugar cookies. And oatmeal. In SUGAR cookies. I still have nightmares.",
+      "options": [
+        {
+          "id": "urxav_gs_sorry",
+          "text": "Sorry! Hiding them.",
+          "next": "grapes_more"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urxav_grapes_told"
+        }
+      ],
+      "once": true,
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "grapes_more": {
+      "text": "Thank you. Phineas eats them in battle for the magic. I'd rather take an arrow. I almost did. Twice. If you ever find real cookies, come see me.",
+      "options": [
+        {
+          "id": "urxav_gm_ok",
+          "text": "Real cookies. Got it.",
+          "next": "op_cookie"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "op_cookie": {
+      "text": "My aunt sent another tin of cookies. Oatmeal. Grapes. Sugar. In that order of crime. I need a cover story.",
+      "options": [
+        {
+          "id": "urxav_opcookie_yes",
+          "text": "A cover story?",
+          "next": "q_cookie"
+        },
+        {
+          "id": "urxav_opcookie_no",
+          "text": "Eat them, coward.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "q_cookie": {
+      "text": "If I'm seen eating REAL cookies, she'll stop sending hers. Bring me five tasty ones. Not oatmeal. Not grapes. Just cookies, like the gods intended.",
+      "options": [
+        {
+          "id": "urxav_qcookie_take",
+          "text": "Five tasty cookies.",
+          "next": "q_cookie_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_cookie_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_cookie_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qcookie_busy",
+          "text": "Not my family.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "q_cookie_ok": {
+      "text": "Bless you. If she asks, I've been eating hers. Every one. Delicious. Glory.",
+      "options": [
+        {
+          "id": "urxav_qcookie_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "op_beard": {
+      "text": "Humidity is bad for beards, {name}. I cast Bearding this morning and it's already past my knees.",
+      "options": [
+        {
+          "id": "urxav_opbeard_yes",
+          "text": "Need a hand?",
+          "next": "q_beard"
+        },
+        {
+          "id": "urxav_opbeard_no",
+          "text": "Shave it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "q_beard": {
+      "text": "Don't say shave. Dave's shaving spell is a Fireball. Three bars of soap and I can wash it into a respectable lifeguard beard.",
+      "options": [
+        {
+          "id": "urxav_qbeard_take",
+          "text": "Three soaps, coming.",
+          "next": "q_beard_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_beard_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_beard_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qbeard_busy",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "q_beard_ok": {
+      "text": "Quickly. I think something is nesting in it. Possibly a crab. Possibly Phineas.",
+      "options": [
+        {
+          "id": "urxav_qbeard_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_frost": {
+      "text": "Bad news. My Ray of Frost is running low. The sodas are getting warm. This is a lifeguard emergency.",
+      "options": [
+        {
+          "id": "urxav_opfrost_yes",
+          "text": "How do I help?",
+          "next": "q_frost"
+        },
+        {
+          "id": "urxav_opfrost_no",
+          "text": "Warm soda's fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "q_frost": {
+      "text": "Ice petals. Three of them. I chew them, I frost things. Do NOT tell Kallark I need a refill. He'll gloat in that dwarf voice.",
+      "options": [
+        {
+          "id": "urxav_qfrost_take",
+          "text": "Three ice petals.",
+          "next": "q_frost_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_frost_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_frost_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qfrost_busy",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "q_frost_ok": {
+      "text": "Hurry. The ouzo is approaching room temperature. Thalassa can't take it.",
+      "options": [
+        {
+          "id": "urxav_qfrost_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_ticket": {
+      "text": "Sea spray, {name}. Sea spray everywhere. My Tambok Ticket is getting damp. It's the only thing I own that does nothing.",
+      "options": [
+        {
+          "id": "urxav_opticket_yes",
+          "text": "Protect it?",
+          "next": "q_ticket"
+        },
+        {
+          "id": "urxav_opticket_no",
+          "text": "Throw it away.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "q_ticket": {
+      "text": "Two glue and one duct tape. I'll laminate it. Elf-style. Kallark's ticket shattered. Mine will outlive the sun.",
+      "options": [
+        {
+          "id": "urxav_qticket_take",
+          "text": "Glue and tape it is.",
+          "next": "q_ticket_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_ticket_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_ticket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qticket_busy",
+          "text": "Not my ticket.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "q_ticket_ok": {
+      "text": "Careful who sees you buying glue. Frogs are everywhere. Tambok has ears.",
+      "options": [
+        {
+          "id": "urxav_qticket_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_rescue": {
+      "text": "Inspection tomorrow. GPO beach safety. I need a proper rescue kit and all I have is a whistle and this float.",
+      "options": [
+        {
+          "id": "urxav_oprescue_yes",
+          "text": "What do you need?",
+          "next": "q_rescue"
+        },
+        {
+          "id": "urxav_oprescue_no",
+          "text": "You'll wing it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "q_rescue": {
+      "text": "Two emergency flares and three driftwood. Flares to signal, driftwood to throw. Not at people. Near people. Mostly near.",
+      "options": [
+        {
+          "id": "urxav_qrescue_take",
+          "text": "Flares and driftwood.",
+          "next": "q_rescue_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_rescue_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_rescue_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qrescue_busy",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "q_rescue_ok": {
+      "text": "Thank you. If the inspector asks, I have rescued thousands. Back me up.",
+      "options": [
+        {
+          "id": "urxav_qrescue_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "op_chum": {
+      "text": "Small problem. My whistle is a shark whistle. I thought it scared them off. It calls them. I've been blowing it all week.",
+      "options": [
+        {
+          "id": "urxav_opchum_yes",
+          "text": "Oh no.",
+          "next": "q_chum"
+        },
+        {
+          "id": "urxav_opchum_no",
+          "text": "Stop blowing it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "q_chum": {
+      "text": "Five raw meat. I'll throw it way out past the flags, the sharks go there, swimmers stay here. Smart, right? Gwyneth would be proud.",
+      "options": [
+        {
+          "id": "urxav_qchum_take",
+          "text": "Five raw meat.",
+          "next": "q_chum_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_chum_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_chum_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qchum_busy",
+          "text": "Not today.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "q_chum_ok": {
+      "text": "Quickly. I just saw a fin. Could be a dolphin. FWEEET! Oh no. I did it again.",
+      "options": [
+        {
+          "id": "urxav_qchum_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8180,
+        "y": 40
+      }
+    },
+    "op_rocks": {
+      "text": "I'm running a census. Every rock on Thalassa. Where it is, what it's planning. Just in case.",
+      "options": [
+        {
+          "id": "urxav_oprocks_yes",
+          "text": "A rock census?",
+          "next": "q_rocks"
+        },
+        {
+          "id": "urxav_oprocks_no",
+          "text": "That's paranoid.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8550,
+        "y": 40
+      }
+    },
+    "q_rocks": {
+      "text": "Ten raw stones. I'll keep them where I can see them. A rock you can see can't fall on you. That's science, {name}.",
+      "options": [
+        {
+          "id": "urxav_qrocks_take",
+          "text": "Ten stones.",
+          "next": "q_rocks_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_rocks_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_rocks_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qrocks_busy",
+          "text": "Maybe later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 8920,
+        "y": 40
+      }
+    },
+    "q_rocks_ok": {
+      "text": "Thank you. Not because I'm scared. Because I'm thorough. Different thing.",
+      "options": [
+        {
+          "id": "urxav_qrocks_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9290,
+        "y": 40
+      }
+    },
+    "op_keys": {
+      "text": "Do you have any keys, {name}? Any at all? I don't like being the only one with keys. Long story.",
+      "options": [
+        {
+          "id": "urxav_opkeys_yes",
+          "text": "Short version?",
+          "next": "q_keys"
+        },
+        {
+          "id": "urxav_opkeys_no",
+          "text": "Keys? No.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 9660,
+        "y": 40
+      }
+    },
+    "q_keys": {
+      "text": "Two treasure keys. One for me, one for whoever's running behind me. If anything falls on me, someone still gets out. Hypothetically.",
+      "options": [
+        {
+          "id": "urxav_qkeys_take",
+          "text": "Two keys.",
+          "next": "q_keys_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_keys_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_keys_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qkeys_busy",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10030,
+        "y": 40
+      }
+    },
+    "q_keys_ok": {
+      "text": "Thank you. Really. Keys are important. Gates are important. Ceilings are... we'll talk.",
+      "options": [
+        {
+          "id": "urxav_qkeys_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10400,
+        "y": 40
+      }
+    },
+    "op_condo": {
+      "text": "Remember Zack? He sold me a beachfront condo. I just saw it. It's a sandcastle. Mum built it. It's dark.",
+      "options": [
+        {
+          "id": "urxav_opcondo_yes",
+          "text": "Can we fix it?",
+          "next": "q_condo"
+        },
+        {
+          "id": "urxav_opcondo_no",
+          "text": "You got scammed.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 10770,
+        "y": 40
+      }
+    },
+    "q_condo": {
+      "text": "Ten sea shells. Make it pretty. Make it worth the down payment. Zack has a can-do attitude. Now I need a shell-do attitude.",
+      "options": [
+        {
+          "id": "urxav_qcondo_take",
+          "text": "Ten shells.",
+          "next": "q_condo_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_condo_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_condo_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qcondo_busy",
+          "text": "Not my condo.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11140,
+        "y": 40
+      }
+    },
+    "q_condo_ok": {
+      "text": "If the tide comes in before you're back, I'm moving in with Phineas. Hurry.",
+      "options": [
+        {
+          "id": "urxav_qcondo_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11510,
+        "y": 40
+      }
+    },
+    "op_gwyn": {
+      "text": "Gwyneth's working late again. Poor thing. Perfect chance for a romantic gesture. Better than a face beard.",
+      "options": [
+        {
+          "id": "urxav_opgwyn_yes",
+          "text": "Romantic gesture?",
+          "next": "q_gwyn"
+        },
+        {
+          "id": "urxav_opgwyn_no",
+          "text": "Leave her be.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "q_gwyn": {
+      "text": "A bottle of wine and three light petals. Sunsword colours. She'll come back to the towel, see it, and remember I'm amazing.",
+      "options": [
+        {
+          "id": "urxav_qgwyn_take",
+          "text": "Wine and petals.",
+          "next": "q_gwyn_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_gwyn_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_gwyn_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qgwyn_busy",
+          "text": "Not my business.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "q_gwyn_ok": {
+      "text": "Don't tell Kallark. Don't tell Rufio. Definitely don't tell Dave, he'll write it down.",
+      "options": [
+        {
+          "id": "urxav_qgwyn_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "op_yogurt": {
+      "text": "Someone suggested fish yogurt for the beach buffet. FISH. YOGURT. We served that in Silvermine. It started a riot.",
+      "options": [
+        {
+          "id": "urxav_opyogurt_yes",
+          "text": "Need a better dish?",
+          "next": "q_yogurt"
+        },
+        {
+          "id": "urxav_opyogurt_no",
+          "text": "I like fish yogurt.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 11880,
+        "y": 40
+      }
+    },
+    "q_yogurt": {
+      "text": "Three salmon sushi. Fish, but civilised. I'll put them on the buffet before anyone gets ideas. The yogurt can hear plans, you know.",
+      "options": [
+        {
+          "id": "urxav_qyogurt_take",
+          "text": "Three salmon sushi.",
+          "next": "q_yogurt_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_yogurt_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_yogurt_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qyogurt_busy",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12250,
+        "y": 40
+      }
+    },
+    "q_yogurt_ok": {
+      "text": "Thank you. If anything summons a Fish Yogurt Elemental on my beach, I'm blaming you.",
+      "options": [
+        {
+          "id": "urxav_qyogurt_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12620,
+        "y": 40
+      }
+    },
+    "op_silver": {
+      "text": "{name}. Look at my face. Closer. Is that a wrinkle? The Silvermine silver kept us young and now it's gone.",
+      "options": [
+        {
+          "id": "urxav_opsilver_yes",
+          "text": "Silver, you say?",
+          "next": "q_silver"
+        },
+        {
+          "id": "urxav_opsilver_no",
+          "text": "Looks fine to me.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "q_silver": {
+      "text": "Silver macaroons. Three of them. They have silver in the name. That has to count for something. Don't look at me like that.",
+      "options": [
+        {
+          "id": "urxav_qsilver_take",
+          "text": "Three macaroons.",
+          "next": "q_silver_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_silver_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_silver_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qsilver_busy",
+          "text": "That's not how it works.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "q_silver_ok": {
+      "text": "Quickly. I feel a laugh line forming. I haven't even laughed. That's how serious this is.",
+      "options": [
+        {
+          "id": "urxav_qsilver_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 290
+      }
+    },
+    "op_float": {
+      "text": "My float has a leak. I hear it whistling. Or that's the shark whistle. Hard to tell. Either way, flat float.",
+      "options": [
+        {
+          "id": "urxav_opfloat_yes",
+          "text": "Patch it up?",
+          "next": "q_float"
+        },
+        {
+          "id": "urxav_opfloat_no",
+          "text": "Buy a new one.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 12990,
+        "y": 40
+      }
+    },
+    "q_float": {
+      "text": "Two rolls of duct tape. A lifeguard without a float is just an elf standing on sand. Very handsome, but still.",
+      "options": [
+        {
+          "id": "urxav_qfloat_take",
+          "text": "Two duct tapes.",
+          "next": "q_float_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urxav_q_float_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urxav_q_float_taken"
+            }
+          ]
+        },
+        {
+          "id": "urxav_qfloat_busy",
+          "text": "Later.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13360,
+        "y": 40
+      }
+    },
+    "q_float_ok": {
+      "text": "I'll hold it over my head while you're gone. Keeps it dry. Looks heroic too.",
+      "options": [
+        {
+          "id": "urxav_qfloat_bye",
+          "text": "On it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 13730,
+        "y": 40
+      }
+    },
+    "op_slowmo": {
+      "text": "Did you see that? I just ran down the whole beach in slow motion. Nobody was drowning. Practice. You can't rush slow motion.",
+      "options": [
+        {
+          "id": "urxav_osm_again",
+          "text": "Do it again.",
+          "next": "slowmo"
+        },
+        {
+          "id": "urxav_osm_back",
+          "text": "Very dramatic.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 14100,
+        "y": 40
+      }
+    },
+    "op_walk": {
+      "text": "Hey! No running on the beach! ... Oh, you were walking. Carry on. Walk proudly. You're walking here.",
+      "options": [
+        {
+          "id": "urxav_owk_rules",
+          "text": "What are the rules?",
+          "next": "rules"
+        },
+        {
+          "id": "urxav_owk_back",
+          "text": "I'm walking here!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 14470,
+        "y": 40
+      }
+    },
+    "op_kallark": {
+      "text": "Kallark threw the frisbee into the sea. Again. Trusty swam after it. I did NOT rescue him. Kallark did. I was going to. Slowly.",
+      "options": [
+        {
+          "id": "urxav_okl_more",
+          "text": "Tell me about Kallark.",
+          "next": "kallark"
+        },
+        {
+          "id": "urxav_okl_back",
+          "text": "Next time.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 14840,
+        "y": 40
+      }
+    },
+    "op_glory": {
+      "text": "Glory to the Grand Paladin! Sorry, it just comes out. Like a sneeze. A loyal sneeze. Did you need something?",
+      "options": [
+        {
+          "id": "urxav_ogl_gpo",
+          "text": "About the Order...",
+          "next": "gpo"
+        },
+        {
+          "id": "urxav_ogl_back",
+          "text": "Bless you.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 15210,
+        "y": 40
+      }
+    },
+    "urxav_cookie_tdone": {
+      "text": "Mmm. Sugar. Just sugar. Like the gods intended. Aunt will never know. Here, some honey for you.",
+      "options": [
+        {
+          "id": "urxav_q_cookie_tdone_paid",
+          "text": "Enjoy, Xavius.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tastycookie",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-tastycookie",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-honey",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_cookie_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urxav_cookie_tin": {
+      "text": "Are those cookies? Real ones? No oatmeal? No grapes? {name}, you beautiful elf-friend.",
+      "options": [
+        {
+          "id": "urxav_q_cookie_tin_give",
+          "text": "Five real cookies.",
+          "next": "urxav_cookie_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-tastycookie",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_cookie_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urxav_beard_tdone": {
+      "text": "Lather, rinse, majestic. Found a crab in there. Not Phineas. Here, mint for that fresh beard feeling.",
+      "options": [
+        {
+          "id": "urxav_q_beard_tdone_paid",
+          "text": "Very majestic.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_beard_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urxav_beard_tin": {
+      "text": "Soap! Three bars! Quick, before the beard reaches the water. It can swim now.",
+      "options": [
+        {
+          "id": "urxav_q_beard_tin_give",
+          "text": "Three soaps.",
+          "next": "urxav_beard_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_beard_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urxav_frost_tdone": {
+      "text": "Crunch. Brr. RAY OF FROST! Ah. Every soda on Thalassa just went cold. Have two, on the house.",
+      "options": [
+        {
+          "id": "urxav_q_frost_tdone_paid",
+          "text": "Ice cold. Thanks.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icePetal",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-icePetal",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-orangesoda",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_frost_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urxav_frost_tin": {
+      "text": "Ice petals! Three! Hand them over, the ouzo is sweating.",
+      "options": [
+        {
+          "id": "urxav_q_frost_tin_give",
+          "text": "Three ice petals.",
+          "next": "urxav_frost_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-icePetal",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_frost_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urxav_ticket_tdone": {
+      "text": "There. Laminated. Taped. Glued. It still does nothing, but it does nothing FOREVER now. Take these cards.",
+      "options": [
+        {
+          "id": "urxav_q_ticket_tdone_paid",
+          "text": "Long live the ticket.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-glue",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-ducttape",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_ticket_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urxav_ticket_tin": {
+      "text": "Glue and tape! My ticket is saved! Don't move fast, it can sense fear.",
+      "options": [
+        {
+          "id": "urxav_q_ticket_tin_give",
+          "text": "Glue and tape.",
+          "next": "urxav_ticket_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-glue",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_ticket_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urxav_rescue_tdone": {
+      "text": "Perfect. Flare up, wood out, whistle, slow motion run. Thousands rescued. Here, for emergencies.",
+      "options": [
+        {
+          "id": "urxav_q_rescue_tdone_paid",
+          "text": "Stay safe.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emergencyflare",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-emergencyflare",
+              "amount": 2
+            },
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_rescue_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urxav_rescue_tin": {
+      "text": "Flares and driftwood! A real rescue kit! The inspector is going to weep.",
+      "options": [
+        {
+          "id": "urxav_q_rescue_tin_give",
+          "text": "Your rescue kit.",
+          "next": "urxav_rescue_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-emergencyflare",
+              "amount": 2
+            },
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_rescue_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urxav_chum_tdone": {
+      "text": "Way out past the flags... THROW! And the sharks follow. Genius. Found these pearls in one's teeth.",
+      "options": [
+        {
+          "id": "urxav_q_chum_tdone_paid",
+          "text": "Nice arm.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-meat",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_chum_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urxav_chum_tin": {
+      "text": "Meat! Five chunks! Give them here, there's a fin doing laps by the flags.",
+      "options": [
+        {
+          "id": "urxav_q_chum_tin_give",
+          "text": "Five raw meat.",
+          "next": "urxav_chum_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-meat",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_chum_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urxav_rocks_tdone": {
+      "text": "One, two... ten. All accounted for. None of you are falling today. Here, these ones skip. I trust them.",
+      "options": [
+        {
+          "id": "urxav_q_rocks_tdone_paid",
+          "text": "Census complete.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-stone",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-stone",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_rocks_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urxav_rocks_tin": {
+      "text": "Stones! Ten of them! Hand them over slowly. Don't drop any. Especially not on me.",
+      "options": [
+        {
+          "id": "urxav_q_rocks_tin_give",
+          "text": "Ten stones.",
+          "next": "urxav_rocks_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-stone",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_rocks_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urxav_keys_tdone": {
+      "text": "One on my belt, one in my beard. If anything falls, the gate still opens. Thank you. Truly. Moonstone.",
+      "options": [
+        {
+          "id": "urxav_q_keys_tdone_paid",
+          "text": "Keep them safe.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-treasurekey",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-moonstone",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_keys_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urxav_keys_tin": {
+      "text": "Keys! Two keys! {name}, do you know what this means? Nobody gets locked in. Ever.",
+      "options": [
+        {
+          "id": "urxav_q_keys_tin_give",
+          "text": "Two keys.",
+          "next": "urxav_keys_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-treasurekey",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_keys_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urxav_condo_tdone": {
+      "text": "Beautiful. Mum added a moat of shadows. Zack says the value went up. Zack says that about everything. A pearl.",
+      "options": [
+        {
+          "id": "urxav_q_condo_tdone_paid",
+          "text": "Nice condo.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 10
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 10
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_condo_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urxav_condo_tin": {
+      "text": "Shells! Ten! My condo is going to be the envy of the beach. Well. Of the sand.",
+      "options": [
+        {
+          "id": "urxav_q_condo_tin_give",
+          "text": "Ten shells.",
+          "next": "urxav_condo_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_condo_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urxav_gwyn_tdone": {
+      "text": "Set it up on her towel. She came by, smiled, got called back to work. Progress! Take these, I'm too nervous to eat.",
+      "options": [
+        {
+          "id": "urxav_q_gwyn_tdone_paid",
+          "text": "She smiled!",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-lightPetal",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-lightPetal",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-chocolatecookie",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_gwyn_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urxav_gwyn_tin": {
+      "text": "Wine and light petals! Sunsword gold! She's going to forget Kallark ever existed.",
+      "options": [
+        {
+          "id": "urxav_q_gwyn_tin_give",
+          "text": "Wine and petals.",
+          "next": "urxav_gwyn_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-lightPetal",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_gwyn_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urxav_yogurt_tdone": {
+      "text": "On the buffet. Gorgeous. Somebody tried to sneak yogurt next to it. I froze it. Here, real dessert.",
+      "options": [
+        {
+          "id": "urxav_q_yogurt_tdone_paid",
+          "text": "Down with yogurt.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-salmonsushi",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-salmonsushi",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-icecreamsammy",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_yogurt_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urxav_yogurt_tin": {
+      "text": "Salmon sushi! Civilised fish! The yogurt's days are numbered.",
+      "options": [
+        {
+          "id": "urxav_q_yogurt_tin_give",
+          "text": "Three sushi.",
+          "next": "urxav_yogurt_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-salmonsushi",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_yogurt_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urxav_silver_tdone": {
+      "text": "Crunch. Mmm. Do I look younger? Don't answer. I feel younger. That's what counts. Have a potion.",
+      "options": [
+        {
+          "id": "urxav_q_silver_tdone_paid",
+          "text": "Ageless, truly.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-silvermacaroon",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-silvermacaroon",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-largeManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_silver_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urxav_silver_tin": {
+      "text": "Silver macaroons! Give them here. My laugh line is getting worse.",
+      "options": [
+        {
+          "id": "urxav_q_silver_tin_give",
+          "text": "Three macaroons.",
+          "next": "urxav_silver_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-silvermacaroon",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_silver_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    },
+    "urxav_float_tdone": {
+      "text": "Patched. Silver tape, very fashionable. Let me test it. *slow motion run* It floats! Coconuts, for you.",
+      "options": [
+        {
+          "id": "urxav_q_float_tdone_paid",
+          "text": "Looking heroic.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-ducttape",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urxav_q_float_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "urxav_float_tin": {
+      "text": "Duct tape! Two rolls! My float lives again!",
+      "options": [
+        {
+          "id": "urxav_q_float_tin_give",
+          "text": "Two duct tapes.",
+          "next": "urxav_float_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-ducttape",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urxav_q_float_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    }
+  },
+  "quests": {
+    "urxav_q_cookie": {
+      "title": "Real Cookies",
+      "summary": "Xavius wants five tasty cookies, so he never has to eat his aunt's oatmeal grape sugar cookies again."
+    },
+    "urxav_q_beard": {
+      "title": "Beard Wash",
+      "summary": "The sea air made Xavius's bearding spell go wild again. Bring three bars of soap."
+    },
+    "urxav_q_frost": {
+      "title": "Frost Refill",
+      "summary": "Xavius's Ray of Frost keeps sodas and ouzo cold. He needs three ice petals to top it up."
+    },
+    "urxav_q_ticket": {
+      "title": "Ticket Armour",
+      "summary": "Xavius's Tambok Ticket is very fragile. Bring two glue and a roll of duct tape to protect it."
+    },
+    "urxav_q_rescue": {
+      "title": "Rescue Kit",
+      "summary": "Every good lifeguard needs a kit. Xavius wants two emergency flares and three driftwood."
+    },
+    "urxav_q_chum": {
+      "title": "Shark Distraction",
+      "summary": "Xavius blew his shark whistle too often. Now sharks come. Bring five raw meat to lure them off."
+    },
+    "urxav_q_rocks": {
+      "title": "Boulder Census",
+      "summary": "Xavius wants ten raw stones to count and lock up, so no rock on Thalassa takes him by surprise."
+    },
+    "urxav_q_keys": {
+      "title": "Spare Keys",
+      "summary": "Xavius never wants to be the one holding the only key again. Bring two treasure keys."
+    },
+    "urxav_q_condo": {
+      "title": "Zack's Condo",
+      "summary": "Zack sold Xavius a beach condo. It's a sandcastle. Bring ten sea shells to decorate it."
+    },
+    "urxav_q_gwyn": {
+      "title": "Win Her Back",
+      "summary": "Xavius wants to woo Gwyneth when she gets off work. Bring a bottle of wine and three light petals."
+    },
+    "urxav_q_yogurt": {
+      "title": "No Fish Yogurt",
+      "summary": "Xavius wants three salmon sushi to prove Thalassa needs no fish yogurt like Silvermine prison."
+    },
+    "urxav_q_silver": {
+      "title": "Longevity Silver",
+      "summary": "The Silvermine is gone. Xavius fears wrinkles. Bring three silver macaroons, just in case."
+    },
+    "urxav_q_float": {
+      "title": "Float Patch",
+      "summary": "Xavius's beach float sprang a leak during a slow motion run. Bring two rolls of duct tape."
+    }
+  }
+}

@@ -146,6 +146,26 @@ internal object Npc3Layout {
     private val portraits = listOf(
         "default", "carl", "mrchapeau", "rina", "valerian", "lyra", "willow", "nadiya", "cindilyn", "valeree", "lionel",
         "cynthia", "talon", "john", "jimmy", "vivian", "darrius", "minotaur",
+        "ur_sallazhar_sintour",
+        "ur_gwyneth_sunsword",
+        "ur_kallark_gandolin",
+        "ur_trusty_neconni",
+        "ur_davey_dave_davidson",
+        "ur_xavius_barringster",
+        "ur_galen_sunsword",
+        "ur_lann_mcroberts",
+        "ur_johnny_feo",
+        "ur_nisovin",
+        "ur_friar_veseran",
+        "ur_coober",
+        "ur_trandon_barringster",
+        "ur_phinease_barringster",
+        "ur_ca_rell",
+        "ur_templeton_barringster_vii",
+        "ur_virgo_sunsword",
+        "ur_jenathorn_barringster",
+        "ur_cecilia_briggs",
+        "ur_fox_sunsword",
     )
 
     fun portrait(name: String): Char = (0xE400 + portraits.indexOf(name).coerceAtLeast(0)).toChar()

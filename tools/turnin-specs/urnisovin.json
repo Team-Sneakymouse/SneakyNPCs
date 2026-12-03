@@ -1,0 +1,311 @@
+[
+ {
+  "quest": "urnis_q_beep",
+  "items": [
+   [
+    "item-screw",
+    5
+   ],
+   [
+    "item-bolt",
+    5
+   ]
+  ],
+  "notice": "BEEP. BEEP. Your pockets are screaming, {name}. Screws? Bolts? Artifacts of some importance?",
+  "give": "Five of each.",
+  "later": "Not yet.",
+  "done": "Magnificent. I will put them in a box and stare at it meaningfully. Here, for your trouble.",
+  "thanks": "Glory to the box.",
+  "reward": [
+   [
+    "item-smallManaPotion",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urnis_q_sunkey",
+  "items": [
+   [
+    "item-treasurekey",
+    1
+   ],
+   [
+    "item-orangesoda",
+    3
+   ]
+  ],
+  "notice": "A key! And orange soda! Pour, {name}, pour. Make it TANG.",
+  "give": "Here, dye away.",
+  "later": "Not yet.",
+  "done": "Tang. Perfectly tang. Now I need only seven more and Virgo to read the incantation. Kidding. Mostly. Here.",
+  "thanks": "Nice key.",
+  "reward": [
+   [
+    "item-scroll-arcane",
+    2
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urnis_q_gem",
+  "items": [
+   [
+    "item-redgem",
+    1
+   ]
+  ],
+  "notice": "Is that a red gem? Hide it! The monkey fish can smell gems. They smell everything. They live in a butt.",
+  "give": "Take the gem.",
+  "later": "Not yet.",
+  "done": "I will return it with a note: sorry, from Nisovin. Glory to the GPO. Here, a pearl.",
+  "thanks": "Peace with fish.",
+  "reward": [
+   [
+    "item-pearl-raw",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urnis_q_eggs",
+  "items": [
+   [
+    "item-egg",
+    2
+   ],
+   [
+    "item-dragondust",
+    1
+   ]
+  ],
+  "notice": "Eggs! And dragon dust! Quick, before they hatch into feral whelplings. Or omelettes.",
+  "give": "Here they are.",
+  "later": "Not yet.",
+  "done": "Two eggs. At least two. My heart is full. Here, thread from my Runecoat.",
+  "thanks": "Hatch carefully.",
+  "reward": [
+   [
+    "item-spellThread",
+    2
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urnis_q_pearl",
+  "items": [
+   [
+    "item-pearl-raw",
+    3
+   ]
+  ],
+  "notice": "Pearls! Let me look... I see a mistake. It is you, holding them instead of giving them to me.",
+  "give": "Fine, here.",
+  "later": "Not yet.",
+  "done": "Not my pearl. But in this one I see you forgetting to stretch. Shameful. Take these anyway.",
+  "thanks": "I'll stretch.",
+  "reward": [
+   [
+    "item-skipstone",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urnis_q_specs",
+  "items": [
+   [
+    "item-glassShards",
+    4
+   ],
+   [
+    "item-glue",
+    1
+   ]
+  ],
+  "notice": "Shards! Glue! Hold still, I need to see you in only the normal amount of colours.",
+  "give": "Fix your glasses.",
+  "later": "Not yet.",
+  "done": "I can see! Red, blue, Plaor. Close enough. Here, a scroll I can now read.",
+  "thanks": "Looking sharp.",
+  "reward": [
+   [
+    "item-scroll-arcane",
+    1
+   ],
+   [
+    "item-mintleaf",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urnis_q_coat",
+  "items": [
+   [
+    "item-scroll-arcane",
+    3
+   ],
+   [
+    "item-spellThread-dirty",
+    2
+   ]
+  ],
+  "notice": "Scrolls! Thread! Pocket forty one is weeping with joy. Or sand.",
+  "give": "Fill those pockets.",
+  "later": "Not yet.",
+  "done": "Patched and stuffed. Now I can cast any spell in the realm. Watch. Fireball. ...Beach again. Here.",
+  "thanks": "Nice try.",
+  "reward": [
+   [
+    "item-smallManaPotion",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urnis_q_ticket",
+  "items": [
+   [
+    "item-playingcard",
+    5
+   ]
+  ],
+  "notice": "Cards! Hand them over. I have a crayon and a lot of frog energy.",
+  "give": "Draw your frogs.",
+  "later": "Not yet.",
+  "done": "Five tickets. Five frogs. One of them is a duck, I panicked. Here, a strange elixir for the show.",
+  "thanks": "See you there.",
+  "reward": [
+   [
+    "item-EXP",
+    1
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urnis_q_bios",
+  "items": [
+   [
+    "item-craftingnote",
+    6
+   ]
+  ],
+  "notice": "Paper! Excellent. Every page of me must be counted. Hand it over, {name}.",
+  "give": "Here's the paper.",
+  "later": "Not yet.",
+  "done": "Counted, written, sealed. Now I know exactly how many of me there are. Too many. Here, and ask me about the census.",
+  "thanks": "I will.",
+  "reward": [
+   [
+    "item-chocolategoldencoin",
+    2
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urnis_q_betty",
+  "items": [
+   [
+    "item-koboldrock",
+    10
+   ]
+  ],
+  "notice": "Pebbles! Kobold Rocks, even. Betty loves a crunchy breakfast.",
+  "give": "Feed her.",
+  "later": "Not yet.",
+  "done": "Rat-a-tat. One second of ammo. We are ready for the war. Briefly. Here, dwarven ale. Long story.",
+  "thanks": "Point it away.",
+  "reward": [
+   [
+    "item-dwarvenale",
+    2
+   ]
+  ],
+  "rep": 1
+ },
+ {
+  "quest": "urnis_q_raft",
+  "items": [
+   [
+    "item-driftwood",
+    5
+   ],
+   [
+    "item-ducttape",
+    1
+   ]
+  ],
+  "notice": "Driftwood! Tape! Rick will float home to me at last. Or somewhere. Floating is the important part.",
+  "give": "Here, for Rick.",
+  "later": "Not yet.",
+  "done": "Launched. A message in tape on the side: COME HOME RICK, BRING THE KEY. Here, a tacklebox. For waiting.",
+  "thanks": "Good luck, Rick.",
+  "reward": [
+   [
+    "item-tacklebox",
+    1
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urnis_q_show",
+  "items": [
+   [
+    "item-brickshiny",
+    1
+   ],
+   [
+    "item-chocolategoldencoin",
+    1
+   ]
+  ],
+  "notice": "Show and Tell! What have you got? Shiny. Golden. Keep showing. Now tell.",
+  "give": "Here, I show.",
+  "later": "Not yet.",
+  "done": "Fourth place: nobody. Third: nobody. Second AND first: you, {name}. Here is your prize.",
+  "thanks": "I am the best.",
+  "reward": [
+   [
+    "item-skillshard",
+    1
+   ]
+  ],
+  "rep": 2
+ },
+ {
+  "quest": "urnis_q_symp",
+  "items": [
+   [
+    "item-wine",
+    3
+   ],
+   [
+    "item-grapes",
+    5
+   ]
+  ],
+  "notice": "Wine! Grapes! Fetch the togas! Fetch... myself.",
+  "give": "Here's the wine.",
+  "later": "Not yet.",
+  "done": "We argued all night. I won. He also won. Nobody knows which of us is holding this honey. Take it.",
+  "thanks": "Opa!",
+  "reward": [
+   [
+    "item-honey",
+    2
+   ]
+  ],
+  "rep": 1
+ }
+]

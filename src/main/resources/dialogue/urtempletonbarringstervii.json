@@ -1,0 +1,3782 @@
+{
+  "npc": "UrTempletonBarringsterVii",
+  "label": "Talk",
+  "hint": "Help Templeton dose his brother",
+  "voice": {
+    "sound": "minecraft:block.note_block.chime",
+    "pitch": 1.3,
+    "variance": 0.12,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "urtem_met"
+        }
+      ]
+    },
+    {
+      "node": "urtem_honey_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_honey_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_honey_done"
+        },
+        {
+          "type": "has",
+          "item": "item-honey",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtem_grapes_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_grapes_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_grapes_done"
+        },
+        {
+          "type": "has",
+          "item": "item-grapes",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "node": "urtem_cookies_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_cookies_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_cookies_done"
+        },
+        {
+          "type": "has",
+          "item": "item-scootcookie",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urtem_blanket_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_blanket_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_blanket_done"
+        },
+        {
+          "type": "has",
+          "item": "item-block-white_wool",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtem_cats_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_cats_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_cats_done"
+        },
+        {
+          "type": "has",
+          "item": "item-sushiroll",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urtem_tea_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_tea_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_tea_done"
+        },
+        {
+          "type": "has",
+          "item": "item-mintleaf",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-goatmilk",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "urtem_sprites_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_sprites_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_sprites_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-driftwood",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urtem_mug_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_mug_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_mug_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dwarvenale",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtem_cloth_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_cloth_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_cloth_done"
+        },
+        {
+          "type": "has",
+          "item": "item-soap",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtem_ruby_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_ruby_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_ruby_done"
+        },
+        {
+          "type": "has",
+          "item": "item-pearl-fine",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "urtem_badge_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_badge_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_badge_done"
+        },
+        {
+          "type": "has",
+          "item": "item-dirtyBadge",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-sprinkles",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "urtem_bones_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_bones_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_bones_done"
+        },
+        {
+          "type": "has",
+          "item": "item-bone",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "node": "urtem_reunion_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_reunion_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_reunion_done"
+        },
+        {
+          "type": "has",
+          "item": "item-wine",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "node": "urtem_refill_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "urtem_q_refill_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "urtem_q_refill_done"
+        },
+        {
+          "type": "has",
+          "item": "item-smallManaPotion",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "op_cats",
+        "op_mug",
+        "op_sand",
+        "op_sprites",
+        "op_war",
+        "op_gpo",
+        "op_cards",
+        "op_ruby",
+        "op_carell",
+        "op_xav",
+        "op_name",
+        "op_plan"
+      ]
+    }
+  ],
+  "quests": {
+    "urtem_q_honey": {
+      "title": "A Spoonful of Honey",
+      "summary": "Templeton wants three jars of honey to sweeten Phineas's tonic. The Greek bees are very proud."
+    },
+    "urtem_q_grapes": {
+      "title": "Peeled Grapes",
+      "summary": "Phineas only eats goblin eyeballs. Templeton swears a peeled grape feels the same. Eight grapes."
+    },
+    "urtem_q_cookies": {
+      "title": "Mother's Cookies",
+      "summary": "Four cookies to crumble the tonic into. Anything but Mother's oatmeal and grape ones."
+    },
+    "urtem_q_blanket": {
+      "title": "A Normal Blanket",
+      "summary": "Phineas sleeps under a Blanket of Darkness. Templeton wants three white wool for a sane one."
+    },
+    "urtem_q_cats": {
+      "title": "No Cats Allowed",
+      "summary": "Phineas is terrified of cats. Four sushi rolls to lure the beach cats far down the shore."
+    },
+    "urtem_q_tea": {
+      "title": "Calming Tea",
+      "summary": "Mother's calming tea: five mint leaves and a goat milk, for a boy who sets curtains on fire."
+    },
+    "urtem_q_sprites": {
+      "title": "Sprite Memorial",
+      "summary": "Five shells and two driftwood for Anthony, Amy, Alexander, Xavier and the unnamed sprites."
+    },
+    "urtem_q_mug": {
+      "title": "The Empty Mug",
+      "summary": "Three Dwarven Ales to fill the mug Ca-Rell definitely drank from. He SAW her."
+    },
+    "urtem_q_cloth": {
+      "title": "Spotless Cloak",
+      "summary": "Three soaps to clean the sand out of Templeton's Kingfisher Cloth. A man of his standing!"
+    },
+    "urtem_q_ruby": {
+      "title": "Ruby Company",
+      "summary": "The Wellforn Ruby lost its shine. Three fine pearls to keep it company in the pouch."
+    },
+    "urtem_q_badge": {
+      "title": "Self-Promotion",
+      "summary": "Never promoted, Templeton will promote himself. A badge and two jars of sprinkles for confetti."
+    },
+    "urtem_q_bones": {
+      "title": "Which One Is Me?",
+      "summary": "Phineas sees everyone as skeletons. Five bones for a line-up test on the sand."
+    },
+    "urtem_q_reunion": {
+      "title": "Barringster Reunion",
+      "summary": "Four bottles of wine for a family reunion on the beach. Keep them away from Trandon."
+    },
+    "urtem_q_refill": {
+      "title": "Topping It Up",
+      "summary": "The tonic bottle is lighter than it should be. Two small mana potions to top it up, quietly."
+    }
+  },
+  "nodes": {
+    "first_meeting": {
+      "text": "Ah, a visitor. Templeton Barringster the Seventh, of the Barringsters. Do mind the sand near my cloak. And you are...?",
+      "options": [
+        {
+          "id": "urtem_fm_name",
+          "text": "I'm {name}.",
+          "next": "fm_name"
+        },
+        {
+          "id": "urtem_fm_wrong",
+          "text": "Templeton Barrister?",
+          "next": "fm_wrong"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "urtem_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_wrong": {
+      "text": "Temple. Ton. Barring. Ster. Not Barrister, not Bannister, not Tempy. Four parts, like any proper name. Again, please.",
+      "options": [
+        {
+          "id": "urtem_fm_right",
+          "text": "Temple. Ton. Barring. Ster.",
+          "next": "fm_right",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_named_right"
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-scootcookie",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urtem_fm_tempy",
+          "text": "Hi, Tempy.",
+          "next": "fm_tempy"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "fm_right": {
+      "text": "Flawless! Do you know how rare that is? Captain Ca-Rell never once managed it. Here, a cookie. Mother made it. Oatmeal and grapes. Sorry.",
+      "options": [
+        {
+          "id": "urtem_fmr_ok",
+          "text": "Grapes? In a cookie?",
+          "next": "fm_job"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "fm_tempy": {
+      "text": "Only Mother calls me Tempy. And Phineas, when he wants something. Which is always. Well. You may call me Templeton.",
+      "options": [
+        {
+          "id": "urtem_fmt_ok",
+          "text": "Fine, Templeton.",
+          "next": "fm_job"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 540
+      }
+    },
+    "fm_name": {
+      "text": "{name}. Short. Practical. Very... beach. Splendid. I am on vacation, you see. Everyone here is. Except me.",
+      "options": [
+        {
+          "id": "urtem_fmn_why",
+          "text": "Why not you?",
+          "next": "fm_job"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "fm_job": {
+      "text": "I am on a mission. My little brother Phineas must take his medicine. One spoonful a day. He will not. It has been a week.",
+      "options": [
+        {
+          "id": "urtem_fmj_med",
+          "text": "What medicine?",
+          "next": "medicine"
+        },
+        {
+          "id": "urtem_fmj_bye",
+          "text": "Good luck with that.",
+          "next": "fm_bye"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "fm_bye": {
+      "text": "Luck? I am a Barringster. We don't need luck. We need a smaller brother. Off you go, {name}. Glory to the Grand Paladin.",
+      "options": [
+        {
+          "id": "urtem_fmb_ok",
+          "text": "Glory to her."
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "Ah, {name}. Do keep your sandals off my cloak. Kingfisher Cloth does not do sand. What is it?",
+      "options": [
+        {
+          "id": "urtem_gr_talk",
+          "text": "Let's talk.",
+          "next": "topics"
+        },
+        {
+          "id": "urtem_gr_phin",
+          "text": "How's Phineas?",
+          "next": "phin"
+        },
+        {
+          "id": "urtem_gr_jobs",
+          "text": "Need a hand?",
+          "next": "jobs"
+        }
+      ],
+      "alt": [
+        "{name}! Welcome to my patch of Thalassa. Best view on the beach of my brother not taking his medicine.",
+        "Good day, {name}. Glory to the Grand Paladin. Glorytothe. Glory. Yes. What can a Barringster do for you?",
+        "Oh, it's you. Splendid. Phineas called me a card that doesn't exist this morning. Rude, and also impossible.",
+        "Templeton Barringster the Seventh, at your service. Temple. Ton. You remember. What do you need, {name}?",
+        "{name}. Have you seen a small elf in a cape far too long for him? He owes me one spoonful. Ahem. What is it?",
+        "Mind the bottle, {name}, it's the family tonic. Not mine. I'm the sane one. What can I do for you?"
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
+    },
+    "topics": {
+      "text": "Conversation! At last, someone who isn't a gull or my brother. What would you like to know?",
+      "options": [
+        {
+          "id": "urtem_tp_you",
+          "text": "Tell me about you.",
+          "next": "about"
+        },
+        {
+          "id": "urtem_tp_beach",
+          "text": "How's Thalassa?",
+          "next": "thalassa"
+        },
+        {
+          "id": "urtem_tp_gpo",
+          "text": "The Grand Paladin?",
+          "next": "gpo"
+        }
+      ],
+      "alt": [
+        "Pull up some sand. Not that sand, that sand is mine. What shall we discuss, {name}?",
+        "Ask away. I have opinions on everything, and most of them are correct."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
+    },
+    "about": {
+      "text": "I am a Cabalist of the Sunswords Military, Theta Squad. Private. Still. A noble mind, a noble cloak and a noble staff. Oak.",
+      "options": [
+        {
+          "id": "urtem_ab_theta",
+          "text": "Theta Squad?",
+          "next": "theta"
+        },
+        {
+          "id": "urtem_ab_sprites",
+          "text": "Who are your sprites?",
+          "next": "sprites"
+        },
+        {
+          "id": "urtem_ab_ruby",
+          "text": "What's in the pouch?",
+          "next": "ruby"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 790
+      }
+    },
+    "theta": {
+      "text": "Captain Ca-Rell, Elmar, DeNada and me. We hunted Porcs at Danevur. I did most of the work. Nobody saw. That's the trick of it.",
+      "options": [
+        {
+          "id": "urtem_th_carell",
+          "text": "And Ca-Rell?",
+          "next": "carell"
+        },
+        {
+          "id": "urtem_th_plans",
+          "text": "Did you have a plan?",
+          "next": "plans"
+        },
+        {
+          "id": "urtem_th_denada",
+          "text": "And DeNada?",
+          "next": "denada"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "denada": {
+      "text": "DeNada sat in a tent and sent mud men for beer and pizza. They spilled it. He got promoted. I put out a fire. I did not.",
+      "options": [
+        {
+          "id": "urtem_dn_fire",
+          "text": "You put out a fire?",
+          "next": "fire"
+        },
+        {
+          "id": "urtem_dn_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "fire": {
+      "text": "A small one. In a corner. Everyone was busy with a giant Fire Spirit, so somebody had to watch the corners. The corners were spotless.",
+      "options": [
+        {
+          "id": "urtem_fi_good",
+          "text": "Very thorough.",
+          "next": "fire2"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1040
+      }
+    },
+    "fire2": {
+      "text": "Thank you! And it helped, the little fires were making more elementals. DeNada said I did a good job by accident. There are no accidents.",
+      "options": [
+        {
+          "id": "urtem_fi_back",
+          "text": "Of course not.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 290
+      }
+    },
+    "carell": {
+      "text": "She calls me a freeloader. I saved my brother, and she asked if I wanted nothing for it. I said, 'I'm not getting ANYTHING?' Nothing.",
+      "options": [
+        {
+          "id": "urtem_ca_surf",
+          "text": "She's surfing now.",
+          "next": "carell2"
+        },
+        {
+          "id": "urtem_ca_mug",
+          "text": "Was she drinking?",
+          "next": "mug_story"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "carell2": {
+      "text": "Of course she is. Surfing, the sport of people who were never told no. I could surf. Kingfisher Cloth does not do water.",
+      "options": [
+        {
+          "id": "urtem_ca2_cloth",
+          "text": "Does it do anything?",
+          "next": "cloth_talk"
+        },
+        {
+          "id": "urtem_ca2_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "cloth_talk": {
+      "text": "It does stamina! Five more for every spell I know. It does not do sand, salt, sauce, or fighting. A man of my standing stays clean.",
+      "options": [
+        {
+          "id": "urtem_ct_soap",
+          "text": "Need it cleaned?",
+          "next": "q_cloth"
+        },
+        {
+          "id": "urtem_ct_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "plans": {
+      "text": "We had a plan AND a backup plan. Plan A to D. The most prepared Theta Squad ever was. Then Elmar told me what Plan D was.",
+      "options": [
+        {
+          "id": "urtem_pl_d",
+          "text": "What was Plan D?",
+          "next": "plan_d"
+        },
+        {
+          "id": "urtem_pl_f",
+          "text": "And Plan F?",
+          "next": "plan_f"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "plan_d": {
+      "text": "I will not repeat it. It was a joke about nuts. I said I didn't like that plan, and I stand by it. Never Plan D, {name}. Never.",
+      "options": [
+        {
+          "id": "urtem_pd_back",
+          "text": "Noted.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "plan_f": {
+      "text": "DeNada's plan. It began with an F word and ended with running away. To be fair, it was the only plan that worked.",
+      "options": [
+        {
+          "id": "urtem_pf_back",
+          "text": "Ha.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 790
+      }
+    },
+    "sprites": {
+      "text": "My air sprites! Anthony and Amy, the twins. Xavier. And there was Alexander. I name all of them. Every one has a family.",
+      "options": [
+        {
+          "id": "urtem_sp_alex",
+          "text": "What happened to Alexander?",
+          "next": "sprite_lost"
+        },
+        {
+          "id": "urtem_sp_meet",
+          "text": "Can I meet them?",
+          "next": "sprite_meet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "sprite_lost": {
+      "text": "Deleted. Off the board, as if he meant nothing. Xavier too, later. Xavier knew what he was signing up for. They all did.",
+      "options": [
+        {
+          "id": "urtem_sl_mem",
+          "text": "Want a memorial?",
+          "next": "q_sprites"
+        },
+        {
+          "id": "urtem_sl_back",
+          "text": "I'm sorry.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "sprite_meet": {
+      "text": "Anthony, Amy, say hello! ...They're shy. And invisible. And chasing gulls. Here, they found this for you. Sprites love shells.",
+      "options": [
+        {
+          "id": "urtem_sm_take",
+          "text": "Thank you, sprites.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urtem_sm_back",
+          "text": "Hello, sprites.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "ruby": {
+      "text": "My Wellforn Ruby. One rub and I zip eight spaces at once. Friends nearby can use it too. Last time I rubbed it, I ended up in the sea.",
+      "options": [
+        {
+          "id": "urtem_ru_shine",
+          "text": "It looks dull.",
+          "next": "q_ruby"
+        },
+        {
+          "id": "urtem_ru_rob",
+          "text": "Goddamned gem.",
+          "next": "ruby_rob"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "ruby_rob": {
+      "text": "That's what everyone said in Danevur! We used it to cross a whole valley. Nobody enjoys a gem that works this well. Jealousy, {name}.",
+      "options": [
+        {
+          "id": "urtem_rr_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1540
+      }
+    },
+    "thalassa": {
+      "text": "Pink sky, warm sea, columns everywhere and not a Porc in sight. Monica saved us all, and then she gave us a beach. Generous woman.",
+      "options": [
+        {
+          "id": "urtem_tl_sand",
+          "text": "Like the sand?",
+          "next": "sand"
+        },
+        {
+          "id": "urtem_tl_folks",
+          "text": "Who else is here?",
+          "next": "beach_folk"
+        },
+        {
+          "id": "urtem_tl_ouzo",
+          "text": "Tried the ouzo?",
+          "next": "ouzo"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1040
+      }
+    },
+    "sand": {
+      "text": "Sand. It's in my boots, my ruby pouch, my bowler hat. Thalassa is paradise, if paradise were exfoliating you.",
+      "options": [
+        {
+          "id": "urtem_sd_toga",
+          "text": "Try a toga.",
+          "next": "toga"
+        },
+        {
+          "id": "urtem_sd_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1040
+      }
+    },
+    "toga": {
+      "text": "A toga? A bedsheet with ambition? I am a Barringster. Though... it IS breathable. Don't tell Xavius I said that.",
+      "options": [
+        {
+          "id": "urtem_tg_back",
+          "text": "Your secret's safe.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1790
+      }
+    },
+    "ouzo": {
+      "text": "The aniseed drink? It tastes of liquorice and poor choices. Phineas tried to trade a card for some. A card that doesn't exist.",
+      "options": [
+        {
+          "id": "urtem_oz_card",
+          "text": "Which card?",
+          "next": "cards"
+        },
+        {
+          "id": "urtem_oz_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1540
+      }
+    },
+    "beach_folk": {
+      "text": "Everyone Monica saved. Sunswords, Barringsters, a friar, a Coober. Half my family is on this beach. That is the problem.",
+      "options": [
+        {
+          "id": "urtem_bf_family",
+          "text": "Your family?",
+          "next": "family"
+        },
+        {
+          "id": "urtem_bf_sun",
+          "text": "The Sunswords?",
+          "next": "sunswords"
+        },
+        {
+          "id": "urtem_bf_others",
+          "text": "Anyone else?",
+          "next": "beach_folk2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1290
+      }
+    },
+    "sunswords": {
+      "text": "Gwyneth still gets called in to work, even here. Galen wants the Nisovins found. Fox has six children. Six. More than five is a waste.",
+      "options": [
+        {
+          "id": "urtem_ss_virgo",
+          "text": "And Virgo?",
+          "next": "virgo"
+        },
+        {
+          "id": "urtem_ss_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2290
+      }
+    },
+    "beach_folk2": {
+      "text": "Kallark and Trusty throw a frisbee at my head every hour. Dave asks who should court Gwyneth next. Not me. I said not me.",
+      "options": [
+        {
+          "id": "urtem_bf2_more",
+          "text": "Who else?",
+          "next": "beach_folk3"
+        },
+        {
+          "id": "urtem_bf2_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2540
+      }
+    },
+    "beach_folk3": {
+      "text": "Nisovin sweeps the sand with a metal detector. Johnny Feo got arrested again. Lann keeps shouting about a Maelstrom. Relaxing, really.",
+      "options": [
+        {
+          "id": "urtem_bf3_back",
+          "text": "Sounds relaxing.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2040
+      }
+    },
+    "family": {
+      "text": "The Barringsters. Big, complicated, and mostly insane. Kindred, the cards call it. I call it Tuesday. Except me. I'm fine.",
+      "options": [
+        {
+          "id": "urtem_fa_xav",
+          "text": "Cousin Xavius?",
+          "next": "xav"
+        },
+        {
+          "id": "urtem_fa_jen",
+          "text": "Who else?",
+          "next": "jen"
+        },
+        {
+          "id": "urtem_fa_virgo",
+          "text": "Phineas's godfather?",
+          "next": "virgo"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2040
+      }
+    },
+    "xav": {
+      "text": "Xavius is the lifeguard. He tells Phineas to go on adventures. I tell Phineas to stay alive. Guess which of us is the fun cousin.",
+      "options": [
+        {
+          "id": "urtem_xv_tight",
+          "text": "He called you tight.",
+          "next": "xav2"
+        },
+        {
+          "id": "urtem_xv_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1290
+      }
+    },
+    "xav2": {
+      "text": "Tight what? He wouldn't finish. I'm sure it was a compliment. Tight as in disciplined. Tight as in neat. Yes.",
+      "options": [
+        {
+          "id": "urtem_xv2_back",
+          "text": "Sure it was.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 540
+      }
+    },
+    "jen": {
+      "text": "Aunt Jenathorn builds sandcastles and taught Phineas Darkvision. Great-great-great Trandon sells puppies out of pots. Don't ask about the mole.",
+      "options": [
+        {
+          "id": "urtem_jn_mole",
+          "text": "What mole?",
+          "next": "mole"
+        },
+        {
+          "id": "urtem_jn_reunion",
+          "text": "A family reunion?",
+          "next": "q_reunion"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1540
+      }
+    },
+    "mole": {
+      "text": "I said don't ask. He has a single hair on it. If you call him Moley he will end you. He's the founder. He's fine. Everyone's fine.",
+      "options": [
+        {
+          "id": "urtem_ml_back",
+          "text": "Everyone's fine.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 790
+      }
+    },
+    "virgo": {
+      "text": "Virgo Sunsword, Phineas's godfather. The only person Phineas fears. One glare and the boy goes stiff. Lately Virgo's head hurts. Lucky boy.",
+      "options": [
+        {
+          "id": "urtem_vg_glare",
+          "text": "Ask Virgo to help?",
+          "next": "virgo2"
+        },
+        {
+          "id": "urtem_vg_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 1790
+      }
+    },
+    "virgo2": {
+      "text": "I did. He said he needs a lawyer and asked if Barringster was a kind of barrister. It is NOT. We are not speaking now.",
+      "options": [
+        {
+          "id": "urtem_vg2_back",
+          "text": "Oh dear.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 1040
+      }
+    },
+    "phin": {
+      "text": "Phineas. My little brother. Brilliant, insane, and three feet of cape. He collects cards that don't exist. Don't ask to see them.",
+      "options": [
+        {
+          "id": "urtem_ph_med",
+          "text": "The medicine?",
+          "next": "medicine"
+        },
+        {
+          "id": "urtem_ph_cards",
+          "text": "His cards?",
+          "next": "cards"
+        },
+        {
+          "id": "urtem_ph_lil",
+          "text": "Was he always odd?",
+          "next": "phin_past"
+        }
+      ],
+      "alt": [
+        "Phineas is by the water, trading with a gull. The gull is winning. What do you want to know?",
+        "My brother? He's fine. He's under a Blanket of Darkness. At noon. On a beach. Fine. Ask away."
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
+    },
+    "phin_past": {
+      "text": "He wanted to be a Cabalist like me. I said no. He ran off, killed a cave full of Porcs and got a place in Theta Squad. At twelve.",
+      "options": [
+        {
+          "id": "urtem_pp_proud",
+          "text": "You must be proud.",
+          "next": "phin_proud"
+        },
+        {
+          "id": "urtem_pp_porc",
+          "text": "Wait, a whole cave?",
+          "next": "phin_porc"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2040
+      }
+    },
+    "phin_proud": {
+      "text": "Proud. Yes. That's the word. I came to rescue him. Fought Porbo for him. He walked in covered in Porc and asked if he could join. Proud.",
+      "options": [
+        {
+          "id": "urtem_ppr_back",
+          "text": "Very proud.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3290
+      }
+    },
+    "phin_porc": {
+      "text": "Four guards and two Skelephelks. I fought a giant Porc for nothing. Wait, so now we're just Porc slaughterers? Nobody answered me.",
+      "options": [
+        {
+          "id": "urtem_ppo_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3540
+      }
+    },
+    "cards": {
+      "text": "Golden Grandpa Bopen. Gnome of the Month, holographic. Potion of Lies, legendary. None of them exist. He wants all of them. Badly.",
+      "options": [
+        {
+          "id": "urtem_cd_real",
+          "text": "I found a real card.",
+          "next": "real_card",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urtem_cd_lies",
+          "text": "Potion of Lies?",
+          "next": "med_why"
+        },
+        {
+          "id": "urtem_cd_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1790
+      }
+    },
+    "real_card": {
+      "text": "A REAL card? Hide it! If he learns cards can exist, he'll want those too and I'll never get a spoon in him. I'll keep it safe. Here.",
+      "options": [
+        {
+          "id": "urtem_rc_give",
+          "text": "Keep it safe.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-playingcard",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-playingcard",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1,
+              "once": true
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urtem_rc_keep",
+          "text": "I'll keep it.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3040
+      }
+    },
+    "medicine": {
+      "text": "The Barringster Family Tonic. A spoonful a day keeps the family madness at bay. Mostly. Phineas spits it at gulls.",
+      "options": [
+        {
+          "id": "urtem_md_why",
+          "text": "Why won't he take it?",
+          "next": "med_why"
+        },
+        {
+          "id": "urtem_md_help",
+          "text": "Can I help?",
+          "next": "jobs_med"
+        },
+        {
+          "id": "urtem_md_work",
+          "text": "Does it work?",
+          "next": "med_work"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1540
+      }
+    },
+    "med_why": {
+      "text": "He says the bottle is a card. Potion of Lies, legendary, doesn't exist. And he won't drink a thing that doesn't exist. Logic!",
+      "options": [
+        {
+          "id": "urtem_mw_clever",
+          "text": "Clever kid.",
+          "next": "med_clever"
+        },
+        {
+          "id": "urtem_mw_help",
+          "text": "Let's trick him.",
+          "next": "jobs_med"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2540
+      }
+    },
+    "med_clever": {
+      "text": "Clever? He sleeps under a Blanket of Darkness and sees everyone as skeletons. He called Virgo Grandpa Bones to his face.",
+      "options": [
+        {
+          "id": "urtem_mc_bones",
+          "text": "Skeletons?",
+          "next": "q_bones"
+        },
+        {
+          "id": "urtem_mc_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3290
+      }
+    },
+    "med_work": {
+      "text": "On him? Who can tell. On me? Wonderfully. Not that I take it. Why would I? I'm the sane one. Everybody says so. Ask anybody.",
+      "options": [
+        {
+          "id": "urtem_mwk_sure",
+          "text": "You take it, don't you?",
+          "next": "jealous",
+          "if": [
+            {
+              "type": "rep",
+              "min": 8
+            }
+          ]
+        },
+        {
+          "id": "urtem_mwk_snake",
+          "text": "You seem twitchy.",
+          "next": "snake",
+          "if": [
+            {
+              "type": "chance",
+              "percent": 25
+            }
+          ]
+        },
+        {
+          "id": "urtem_mwk_back",
+          "text": "If you say so.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2790
+      }
+    },
+    "jealous": {
+      "text": "...A sip. Now and then. To test it! Quality control! And maybe because he's the gifted one and I'm the Private. Don't tell Mother.",
+      "options": [
+        {
+          "id": "urtem_jl_ok",
+          "text": "Your secret's safe.",
+          "next": "jealous2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_confessed"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3540
+      }
+    },
+    "jealous2": {
+      "text": "He killed six things to my nothing and got a squad spot. I named my sprites. Somebody should name them. Thank you, {name}. Truly.",
+      "options": [
+        {
+          "id": "urtem_jl2_ok",
+          "text": "You're a good brother.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "rep",
+              "amount": 2,
+              "once": true
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urtem_jl2_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2790
+      }
+    },
+    "snake": {
+      "text": "Twitchy? The sea whispers, that's all. A Whisper Snake once got in my ear at Emerald Lake and made me hit my friends. This is nicer.",
+      "options": [
+        {
+          "id": "urtem_sn_nicer",
+          "text": "Nicer?",
+          "next": "snake2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3790
+      }
+    },
+    "snake2": {
+      "text": "The Grand Paladin's voice is warm, like a bath. The snake was cold, like a bath. Glory to the Grand Paladin. See? Warm.",
+      "options": [
+        {
+          "id": "urtem_sn2_back",
+          "text": "Glory to her.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3040
+      }
+    },
+    "gpo": {
+      "text": "Glory to the Grand Paladin! Glorytothegrandpaladin. Sorry, it comes out fast since the beach. Lovely feeling. Like a warm hat.",
+      "options": [
+        {
+          "id": "urtem_gp_ok",
+          "text": "Glory to her!",
+          "next": "gpo2"
+        },
+        {
+          "id": "urtem_gp_war",
+          "text": "Is a war coming?",
+          "next": "war"
+        },
+        {
+          "id": "urtem_gp_rank",
+          "text": "Did she promote you?",
+          "next": "rank"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 1290
+      }
+    },
+    "gpo2": {
+      "text": "Ha! A fellow believer. The Order is everything. I loved it before. I think. I definitely love it now. Here, take a writ. For loyalty.",
+      "options": [
+        {
+          "id": "urtem_gp2_take",
+          "text": "Thank you.",
+          "next": "greet",
+          "do": [
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "urtem_gp2_back",
+          "text": "Glory!",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 1790
+      }
+    },
+    "war": {
+      "text": "When the great war comes, I shall fight beside the Grand Paladin. Slightly behind her. Strategically behind. With sprites in front.",
+      "options": [
+        {
+          "id": "urtem_wr_behind",
+          "text": "How far behind?",
+          "next": "war2"
+        },
+        {
+          "id": "urtem_wr_back",
+          "text": "Very brave.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2040
+      }
+    },
+    "war2": {
+      "text": "Behind a bridge, ideally. I've done it before. It's where you find the goblins. The war will need someone to push goblins into lakes.",
+      "options": [
+        {
+          "id": "urtem_wr2_ok",
+          "text": "Someone has to.",
+          "next": "war3"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 2790
+      }
+    },
+    "war3": {
+      "text": "Exactly! And when it's won, she will see. She will see who watched the corners. Templeton Barringster, Private... first class? Second?",
+      "options": [
+        {
+          "id": "urtem_wr3_back",
+          "text": "We'll see.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2290
+      }
+    },
+    "rank": {
+      "text": "Not yet. I'm still a Private. I was the only one in Theta Squad never promoted. If I gave myself a badge, would that count?",
+      "options": [
+        {
+          "id": "urtem_rk_badge",
+          "text": "Let's find a badge.",
+          "next": "q_badge"
+        },
+        {
+          "id": "urtem_rk_back",
+          "text": "Probably not.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 2290
+      }
+    },
+    "mug_story": {
+      "text": "Ca-Rell, in the bar, holding a mug, tilting it, at her mouth, swallowing. She says she wasn't drinking. I SAW her. This is that mug.",
+      "options": [
+        {
+          "id": "urtem_ms_fill",
+          "text": "Want it filled?",
+          "next": "q_mug"
+        },
+        {
+          "id": "urtem_ms_back",
+          "text": "Maybe she wasn't.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "op_cats": {
+      "text": "Shh. Is that a cat over there? Phineas is terrified of cats. Ailurophobe, the physicians say. I say dramatic.",
+      "options": [
+        {
+          "id": "urtem_oc_gone",
+          "text": "Want them gone?",
+          "next": "q_cats"
+        },
+        {
+          "id": "urtem_oc_nice",
+          "text": "Cats are nice.",
+          "next": "cats_nice"
+        },
+        {
+          "id": "urtem_oc_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "cats_nice": {
+      "text": "Cats are nice the way Porcs are nice. From far away, behind a bridge, with a sprite in front of you.",
+      "options": [
+        {
+          "id": "urtem_cn_back",
+          "text": "Fair.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "op_mug": {
+      "text": "You see this mug? Empty. Empty since Danevur. Ca-Rell drank from it. I SAW her. She says she didn't. She did.",
+      "options": [
+        {
+          "id": "urtem_om_fill",
+          "text": "Want it filled?",
+          "next": "q_mug"
+        },
+        {
+          "id": "urtem_om_story",
+          "text": "What happened?",
+          "next": "mug_story"
+        },
+        {
+          "id": "urtem_om_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    },
+    "op_sand": {
+      "text": "Sand. Everywhere. In my cloak, in my boots, in the ruby pouch. Thalassa is paradise, if paradise were exfoliating you.",
+      "options": [
+        {
+          "id": "urtem_os_soap",
+          "text": "Need soap?",
+          "next": "q_cloth"
+        },
+        {
+          "id": "urtem_os_toga",
+          "text": "Try a toga.",
+          "next": "toga"
+        },
+        {
+          "id": "urtem_os_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 40
+      }
+    },
+    "op_sprites": {
+      "text": "Anthony! Amy! Stop chasing the gulls! Sorry, {name}. My air sprites. The twins get excited near the sea.",
+      "options": [
+        {
+          "id": "urtem_osp_who",
+          "text": "Your sprites?",
+          "next": "sprites"
+        },
+        {
+          "id": "urtem_osp_alex",
+          "text": "Only two?",
+          "next": "sprite_lost"
+        },
+        {
+          "id": "urtem_osp_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 40
+      }
+    },
+    "op_war": {
+      "text": "Have you heard? A great war is coming. When it does, I shall stand beside the Grand Paladin. Slightly behind. Strategically.",
+      "options": [
+        {
+          "id": "urtem_ow_war",
+          "text": "Tell me more.",
+          "next": "war"
+        },
+        {
+          "id": "urtem_ow_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 40
+      }
+    },
+    "op_gpo": {
+      "text": "Glory to the Grand Paladin! Glorytothe... sorry. It comes out fast now. Ever since the beach. Lovely feeling, really.",
+      "options": [
+        {
+          "id": "urtem_og_gpo",
+          "text": "Glory to her!",
+          "next": "gpo2"
+        },
+        {
+          "id": "urtem_og_rank",
+          "text": "Promoted yet?",
+          "next": "rank"
+        },
+        {
+          "id": "urtem_og_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 40
+      }
+    },
+    "op_cards": {
+      "text": "Phineas asked me for a Golden Grandpa Bopen card. There is no such card. He was very upset I didn't have one. Again.",
+      "options": [
+        {
+          "id": "urtem_ocd_cards",
+          "text": "His cards?",
+          "next": "cards"
+        },
+        {
+          "id": "urtem_ocd_med",
+          "text": "And the medicine?",
+          "next": "medicine"
+        },
+        {
+          "id": "urtem_ocd_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 40
+      }
+    },
+    "op_ruby": {
+      "text": "Careful, don't touch my pouch. Wellforn Ruby. One rub and I'm eight spaces away. Last time I ended up in the sea.",
+      "options": [
+        {
+          "id": "urtem_or_ruby",
+          "text": "Let me see.",
+          "next": "ruby"
+        },
+        {
+          "id": "urtem_or_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 40
+      }
+    },
+    "op_carell": {
+      "text": "Ca-Rell is out on the waves. Surfing. Being admired. Did she promote me? No. Did she promote DeNada? Yes. DeNada.",
+      "options": [
+        {
+          "id": "urtem_oca_more",
+          "text": "Still bitter?",
+          "next": "carell"
+        },
+        {
+          "id": "urtem_oca_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 40
+      }
+    },
+    "op_xav": {
+      "text": "My cousin Xavius is the lifeguard. He once called me a tight something. I'm sure it was a compliment.",
+      "options": [
+        {
+          "id": "urtem_ox_more",
+          "text": "About Xavius...",
+          "next": "xav"
+        },
+        {
+          "id": "urtem_ox_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 40
+      }
+    },
+    "op_name": {
+      "text": "Someone just called me Templeton Barrister. I am not a lawyer. Virgo wants a lawyer. Everyone thinks it's me.",
+      "options": [
+        {
+          "id": "urtem_on_say",
+          "text": "Temple. Ton. Barring. Ster.",
+          "next": "name_proud",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_named_right"
+            }
+          ]
+        },
+        {
+          "id": "urtem_on_lawyer",
+          "text": "Why a lawyer?",
+          "next": "virgo2"
+        },
+        {
+          "id": "urtem_on_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 40
+      }
+    },
+    "name_proud": {
+      "text": "Yes! Someone listens! Do you know why it's the Seventh? Six Templetons before me, all perfectly sane. Allegedly. Records were burned.",
+      "options": [
+        {
+          "id": "urtem_np_burn",
+          "text": "Who burned them?",
+          "next": "name_proud2"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 40
+      }
+    },
+    "name_proud2": {
+      "text": "Trandon, I think. Or Templeton the Fourth. Or a man in a top hat who said he was Templeton the Fourth. Family. Ha. Ha.",
+      "options": [
+        {
+          "id": "urtem_np2_back",
+          "text": "Family.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7440,
+        "y": 40
+      }
+    },
+    "op_plan": {
+      "text": "I have devised a plan to get the tonic into Phineas. And a backup plan. That's two plans, {name}. Never been this prepared.",
+      "options": [
+        {
+          "id": "urtem_opl_help",
+          "text": "What's the plan?",
+          "next": "jobs_med"
+        },
+        {
+          "id": "urtem_opl_d",
+          "text": "Is there a Plan D?",
+          "next": "plan_d"
+        },
+        {
+          "id": "urtem_opl_back",
+          "text": "Back.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 7810,
+        "y": 40
+      }
+    },
+    "jobs": {
+      "text": "A hand? Splendid. My brother needs his medicine, and I need... well. Things. A Barringster always needs things.",
+      "options": [
+        {
+          "id": "urtem_jb_med",
+          "text": "For Phineas.",
+          "next": "jobs_med"
+        },
+        {
+          "id": "urtem_jb_me",
+          "text": "For you.",
+          "next": "jobs_me"
+        },
+        {
+          "id": "urtem_jb_back",
+          "text": "Never mind.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
+    },
+    "jobs_med": {
+      "text": "Here is the plan. Every plan. We sneak the tonic into him somehow. What do you think will work?",
+      "options": [
+        {
+          "id": "urtem_jm_honey",
+          "text": "Sweeten it?",
+          "next": "q_honey",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_honey_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jm_grapes",
+          "text": "Hide it in food?",
+          "next": "q_grapes",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_grapes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jm_more",
+          "text": "Other ideas?",
+          "next": "jobs_med2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2290
+      }
+    },
+    "jobs_med2": {
+      "text": "Other ideas, yes. I have dozens. Elmar would say a whole alphabet. Which do you fancy?",
+      "options": [
+        {
+          "id": "urtem_jm2_cookies",
+          "text": "Mother's cookies?",
+          "next": "q_cookies",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jm2_blanket",
+          "text": "Take his blanket?",
+          "next": "q_blanket",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_blanket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jm2_more",
+          "text": "Anything else?",
+          "next": "jobs_med3"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4290
+      }
+    },
+    "jobs_med3": {
+      "text": "Desperate measures, then. A calmer boy takes tonic. A boy who isn't screaming about cats takes tonic.",
+      "options": [
+        {
+          "id": "urtem_jm3_refill",
+          "text": "About that bottle...",
+          "next": "q_refill",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_honey_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_grapes_done"
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_cookies_done"
+            },
+            {
+              "type": "noflag",
+              "flag": "urtem_q_refill_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jm3_cats",
+          "text": "Scare off the cats?",
+          "next": "q_cats",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_cats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jm3_tea",
+          "text": "Calm him down?",
+          "next": "q_tea",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_tea_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4790
+      }
+    },
+    "jobs_me": {
+      "text": "For me? How kind. Nobody ever does things for me. Captain Ca-Rell certainly didn't. What did you have in mind?",
+      "options": [
+        {
+          "id": "urtem_jme_sprites",
+          "text": "Your sprites?",
+          "next": "q_sprites",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_sprites_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jme_mug",
+          "text": "That empty mug?",
+          "next": "q_mug",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_mug_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jme_more",
+          "text": "Something else?",
+          "next": "jobs_me2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 2540
+      }
+    },
+    "jobs_me2": {
+      "text": "Oh, there's always something. A gentleman's list is never finished.",
+      "options": [
+        {
+          "id": "urtem_jme2_cloth",
+          "text": "Your cloak?",
+          "next": "q_cloth",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_cloth_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jme2_ruby",
+          "text": "Your ruby?",
+          "next": "q_ruby",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_ruby_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jme2_more",
+          "text": "What else?",
+          "next": "jobs_me3"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5040
+      }
+    },
+    "jobs_me3": {
+      "text": "Well, if you insist. These are delicate matters. Family matters. Rank matters.",
+      "options": [
+        {
+          "id": "urtem_jme3_badge",
+          "text": "A promotion?",
+          "next": "q_badge",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_badge_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jme3_bones",
+          "text": "The skeleton thing?",
+          "next": "q_bones",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_bones_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_jme3_reunion",
+          "text": "A family party?",
+          "next": "q_reunion",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_reunion_taken"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5290
+      }
+    },
+    "q_honey": {
+      "text": "A spoonful of honey makes the tonic go down. Mother swore by it. Three jars should do. The bees here are Greek. Very proud bees.",
+      "options": [
+        {
+          "id": "urtem_qhoney_yes",
+          "text": "I'll get honey.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_honey_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_honey_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qhoney_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_honey_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qhoney_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 3790
+      }
+    },
+    "q_grapes": {
+      "text": "Phineas won't eat kidneys like a proper elf. He wants goblin eyeballs. A peeled grape feels just like one. Eight grapes, please.",
+      "options": [
+        {
+          "id": "urtem_qgrapes_yes",
+          "text": "Eight grapes, got it.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_grapes_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_grapes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qgrapes_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_grapes_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qgrapes_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4040
+      }
+    },
+    "q_cookies": {
+      "text": "Mother's cookies. Oatmeal and grapes, a crime. Nobody eats them, but the beach bakery's cookies might do. Four. I'll crumble the tonic in.",
+      "options": [
+        {
+          "id": "urtem_qcookies_yes",
+          "text": "Four cookies.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_cookies_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qcookies_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_cookies_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qcookies_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4290
+      }
+    },
+    "q_blanket": {
+      "text": "He sleeps under a Blanket of Darkness. That's half the problem. A normal blanket! Three white wool. Sane people sleep under wool.",
+      "options": [
+        {
+          "id": "urtem_qblanket_yes",
+          "text": "Three white wool.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_blanket_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_blanket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qblanket_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_blanket_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qblanket_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4540
+      }
+    },
+    "q_cats": {
+      "text": "There are cats on this beach. He won't come near the bottle while a cat is near. Four sushi rolls, and I'll lure them far down the shore.",
+      "options": [
+        {
+          "id": "urtem_qcats_yes",
+          "text": "Four sushi rolls.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_cats_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_cats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qcats_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_cats_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qcats_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3540
+      }
+    },
+    "q_tea": {
+      "text": "A calming tea. Five mint leaves and a goat milk. Mother made it when he set the curtains on fire. Twice.",
+      "options": [
+        {
+          "id": "urtem_qtea_yes",
+          "text": "Mint and milk.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_tea_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_tea_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qtea_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_tea_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qtea_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3790
+      }
+    },
+    "q_sprites": {
+      "text": "A memorial for my fallen sprites. A shell for Anthony, Amy, Alexander, Xavier, and one for the ones I never named. And driftwood for a frame.",
+      "options": [
+        {
+          "id": "urtem_qsprites_yes",
+          "text": "Five shells, two wood.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_sprites_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_sprites_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qsprites_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_sprites_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qsprites_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4540
+      }
+    },
+    "q_mug": {
+      "text": "Fill my mug. Three Dwarven Ales. Then I shall drink from it, in front of Ca-Rell, and when she says I'm drinking, I'll say I'm not.",
+      "options": [
+        {
+          "id": "urtem_qmug_yes",
+          "text": "Three ales.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_mug_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_mug_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qmug_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_mug_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qmug_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4790
+      }
+    },
+    "q_cloth": {
+      "text": "My Kingfisher Cloth is full of sand and somebody's sun oil. Three jars of soap, please. A man of my standing must be spotless.",
+      "options": [
+        {
+          "id": "urtem_qcloth_yes",
+          "text": "Three soaps.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_cloth_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_cloth_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qcloth_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_cloth_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qcloth_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5040
+      }
+    },
+    "q_ruby": {
+      "text": "My ruby has lost its shine. It needs company of its own class. Three fine pearls in the pouch beside it. Rubies are social.",
+      "options": [
+        {
+          "id": "urtem_qruby_yes",
+          "text": "Three fine pearls.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_ruby_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_ruby_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qruby_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_ruby_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qruby_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1290
+      }
+    },
+    "q_badge": {
+      "text": "Nobody promoted me, so I'll promote myself. I need a badge, any badge, and two jars of sprinkles. Ceremonial confetti.",
+      "options": [
+        {
+          "id": "urtem_qbadge_yes",
+          "text": "A badge and sprinkles.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_badge_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_badge_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qbadge_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_badge_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qbadge_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 3040
+      }
+    },
+    "q_bones": {
+      "text": "Phineas sees everyone as skeletons. Five bones, laid out on the sand. If he can pick out which one is me, he's fine. If not, tonic.",
+      "options": [
+        {
+          "id": "urtem_qbones_yes",
+          "text": "Five bones.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_bones_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_bones_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qbones_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_bones_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qbones_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 2540
+      }
+    },
+    "q_reunion": {
+      "text": "A Barringster reunion! Me, Phineas, Aunt Jenathorn, Xavius, Trandon. Four bottles of wine. Hide them from Trandon until dinner.",
+      "options": [
+        {
+          "id": "urtem_qreunion_yes",
+          "text": "Four bottles of wine.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_reunion_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_reunion_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qreunion_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_reunion_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qreunion_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4040
+      }
+    },
+    "q_refill": {
+      "text": "...The bottle. Yes. It's lighter than it should be. Someone has been sipping it. Not me! Two small mana potions to top it up, quickly.",
+      "options": [
+        {
+          "id": "urtem_qrefill_yes",
+          "text": "Two potions, quietly.",
+          "next": "q_ok",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "urtem_q_refill_taken"
+            }
+          ],
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_refill_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qrefill_on",
+          "text": "Already on it.",
+          "next": "greet",
+          "if": [
+            {
+              "type": "flag",
+              "flag": "urtem_q_refill_taken"
+            }
+          ]
+        },
+        {
+          "id": "urtem_qrefill_no",
+          "text": "Not now.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 3290
+      }
+    },
+    "q_ok": {
+      "text": "Splendid! Bring them here and you shall be rewarded. Modestly. I'm wealthy, not foolish.",
+      "options": [
+        {
+          "id": "urtem_qok_ok",
+          "text": "Back soon.",
+          "next": "greet"
+        }
+      ],
+      "alt": [
+        "Excellent. A Barringster never forgets a favour. Well, Phineas does. Hurry back, {name}.",
+        "Wonderful. I'll write it down. I write everything down. Nobody reads it, but it's down."
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4040
+      }
+    },
+    "urtem_honey_tdone": {
+      "text": "He licked the spoon clean and asked for more! Then he spat out the tonic at a gull. Half a victory, {name}. Here.",
+      "options": [
+        {
+          "id": "urtem_q_honey_tdone_paid",
+          "text": "Half is something.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-honey",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-honeycomb",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_honey_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "urtem_honey_tin": {
+      "text": "Honey! Three jars of proud Greek honey. A spoonful of this and the tonic goes right down. In theory.",
+      "options": [
+        {
+          "id": "urtem_q_honey_tin_give",
+          "text": "Here's the honey.",
+          "next": "urtem_honey_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-honey",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_honey_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "urtem_grapes_tdone": {
+      "text": "He ate six eyeballs, tonic and all, and asked whose eyes they were. I said a goblin's. Family bonding! Take this.",
+      "options": [
+        {
+          "id": "urtem_q_grapes_tdone_paid",
+          "text": "Gross. Thanks.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 8
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-grapes",
+              "amount": 8
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_grapes_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "urtem_grapes_tin": {
+      "text": "Grapes! Peel them and they feel exactly like goblin eyeballs. Don't ask how I know that.",
+      "options": [
+        {
+          "id": "urtem_q_grapes_tin_give",
+          "text": "Eight grapes.",
+          "next": "urtem_grapes_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-grapes",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_grapes_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "urtem_cookies_tdone": {
+      "text": "Crumbled the tonic in, and he ate them all. Sugar cookies give you an extra action, you know. He used it to run. Here.",
+      "options": [
+        {
+          "id": "urtem_q_cookies_tdone_paid",
+          "text": "Run, Phineas.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scootcookie",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-scootcookie",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_cookies_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "urtem_cookies_tin": {
+      "text": "Cookies without a single grape in them! Mother must never know. Hand them over.",
+      "options": [
+        {
+          "id": "urtem_q_cookies_tin_give",
+          "text": "Four cookies.",
+          "next": "urtem_cookies_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-scootcookie",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_cookies_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "urtem_blanket_tdone": {
+      "text": "I swapped them while he slept. He woke up, screamed that the world was too bright, and took his spoonful to calm down. Ha!",
+      "options": [
+        {
+          "id": "urtem_q_blanket_tdone_paid",
+          "text": "Sneaky.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-white_wool",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-block-white_wool",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_blanket_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "urtem_blanket_tin": {
+      "text": "White wool! Soft, plain and absolutely free of darkness. Is it for the boy? It's for the boy.",
+      "options": [
+        {
+          "id": "urtem_q_blanket_tin_give",
+          "text": "A sane blanket.",
+          "next": "urtem_blanket_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-block-white_wool",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_blanket_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "urtem_cats_tdone": {
+      "text": "The cats are three coves away and Phineas stopped screaming long enough for a spoonful. I ate one roll. Strategy. Here.",
+      "options": [
+        {
+          "id": "urtem_q_cats_tdone_paid",
+          "text": "Cat-free beach.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sushiroll",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-sushiroll",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_cats_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "urtem_cats_tin": {
+      "text": "Sushi! The cats will follow this anywhere. I'll lead them down the shore. Slowly. From behind.",
+      "options": [
+        {
+          "id": "urtem_q_cats_tin_give",
+          "text": "Four sushi rolls.",
+          "next": "urtem_cats_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sushiroll",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_cats_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "urtem_tea_tdone": {
+      "text": "He drank the whole pot and fell asleep mid-sentence about a gnome card. Spoon went in. Bless you, {name}.",
+      "options": [
+        {
+          "id": "urtem_q_tea_tdone_paid",
+          "text": "Sweet dreams.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-mintleaf",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-goatmilk",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_tea_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "urtem_tea_tin": {
+      "text": "Mint and goat milk! Mother's calming tea. The curtains of Danevur thank you.",
+      "options": [
+        {
+          "id": "urtem_q_tea_tin_give",
+          "text": "Brew it up.",
+          "next": "urtem_tea_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-mintleaf",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-goatmilk",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_tea_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "urtem_sprites_tdone": {
+      "text": "There. A little memorial by the waves. The sprites are circling it. They understood what they signed up for. Thank you, truly.",
+      "options": [
+        {
+          "id": "urtem_q_sprites_tdone_paid",
+          "text": "Rest well, sprites.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-driftwood",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_sprites_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "urtem_sprites_tin": {
+      "text": "Shells and driftwood. For Anthony, Amy, Alexander, Xavier... and the unnamed. I'm not crying. It's sand.",
+      "options": [
+        {
+          "id": "urtem_q_sprites_tin_give",
+          "text": "For the sprites.",
+          "next": "urtem_sprites_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-driftwood",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_sprites_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
+    },
+    "urtem_mug_tdone": {
+      "text": "I drank right in front of her. She said I was drinking. I said I wasn't. She said she SAW me. Now she knows. Here.",
+      "options": [
+        {
+          "id": "urtem_q_mug_tdone_paid",
+          "text": "Justice served.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dwarvenale",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-alestone",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_mug_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
+    },
+    "urtem_mug_tin": {
+      "text": "Ale! Pour it in my mug. Ca-Rell will paddle by any moment now. Places, everyone.",
+      "options": [
+        {
+          "id": "urtem_q_mug_tin_give",
+          "text": "Three ales.",
+          "next": "urtem_mug_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dwarvenale",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_mug_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
+    },
+    "urtem_cloth_tdone": {
+      "text": "Spotless. Golden lining gleaming, Theta symbol crisp. I'll go and stand very still somewhere sandy. For you, {name}.",
+      "options": [
+        {
+          "id": "urtem_q_cloth_tdone_paid",
+          "text": "Looking sharp.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-soap",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-spellThread",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_cloth_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
+    },
+    "urtem_cloth_tin": {
+      "text": "Soap! Three jars! My Kingfisher Cloth weeps with joy. Or with sun oil. Hand it here.",
+      "options": [
+        {
+          "id": "urtem_q_cloth_tin_give",
+          "text": "Three soaps.",
+          "next": "urtem_cloth_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-soap",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_cloth_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
+    },
+    "urtem_ruby_tdone": {
+      "text": "Listen. It's humming. It's happy. I rubbed it to celebrate and I'm now eight spaces from where I was. Thank you!",
+      "options": [
+        {
+          "id": "urtem_q_ruby_tdone_paid",
+          "text": "Don't rub it.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-fine",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-pearl-fine",
+              "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-exquisite",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_ruby_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
+    },
+    "urtem_ruby_tin": {
+      "text": "Fine pearls! Proper company for a ruby of breeding. Let me open the pouch. Careful, don't rub it.",
+      "options": [
+        {
+          "id": "urtem_q_ruby_tin_give",
+          "text": "Three pearls.",
+          "next": "urtem_ruby_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-pearl-fine",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_ruby_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
+    },
+    "urtem_badge_tdone": {
+      "text": "I, Templeton Barringster the Seventh, hereby promote me to Private First Class. Confetti! Glory to the Grand Paladin! Here.",
+      "options": [
+        {
+          "id": "urtem_q_badge_tdone_paid",
+          "text": "Congratulations.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dirtyBadge",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-sprinkles",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-dirtyBadge",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-sprinkles",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_badge_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
+    },
+    "urtem_badge_tin": {
+      "text": "A badge! A bit dirty. Like real service. And sprinkles. Shall we begin the ceremony?",
+      "options": [
+        {
+          "id": "urtem_q_badge_tin_give",
+          "text": "Promote yourself.",
+          "next": "urtem_badge_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-dirtyBadge",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-sprinkles",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_badge_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
+    },
+    "urtem_bones_tdone": {
+      "text": "He picked the smallest one and called it Grandpa Bopen. Tonic, then. He took it while laughing at me. Results! Here.",
+      "options": [
+        {
+          "id": "urtem_q_bones_tdone_paid",
+          "text": "Science.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-bone",
+              "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 2
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_bones_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
+    },
+    "urtem_bones_tin": {
+      "text": "Bones! Lay them out. Five skeletons, one of them is me, as far as Phineas is concerned. The test begins.",
+      "options": [
+        {
+          "id": "urtem_q_bones_tin_give",
+          "text": "Five bones.",
+          "next": "urtem_bones_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-bone",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_bones_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
+    },
+    "urtem_reunion_tdone": {
+      "text": "A toast! To the Barringsters, mostly insane. Except me. Everyone laughed. Why did everyone laugh? Here, {name}.",
+      "options": [
+        {
+          "id": "urtem_q_reunion_tdone_paid",
+          "text": "To the family.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 4
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-wine",
+              "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-grapes",
+              "amount": 5
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_reunion_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
+    },
+    "urtem_reunion_tin": {
+      "text": "Wine! For the reunion. Quickly, before Trandon smells it. He can smell wine through a disguise.",
+      "options": [
+        {
+          "id": "urtem_q_reunion_tin_give",
+          "text": "Four bottles.",
+          "next": "urtem_reunion_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-wine",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_reunion_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
+    },
+    "urtem_refill_tdone": {
+      "text": "Full again. Nobody will ever know. Except you. And you won't tell. Here, a little something for your silence, {name}.",
+      "options": [
+        {
+          "id": "urtem_q_refill_tdone_paid",
+          "text": "My lips are sealed.",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-smallManaPotion",
+              "amount": 2
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-smallManaPotion",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            },
+            {
+              "type": "flag",
+              "flag": "urtem_q_refill_done"
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
+    },
+    "urtem_refill_tin": {
+      "text": "Potions! Pour, pour, quickly. If Phineas sees the level dropped, he'll know someone's been sipping. Someone. Not me.",
+      "options": [
+        {
+          "id": "urtem_q_refill_tin_give",
+          "text": "Topping it up.",
+          "next": "urtem_refill_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-smallManaPotion",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "urtem_q_refill_tin_later",
+          "text": "Not yet.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
+    }
+  }
+}

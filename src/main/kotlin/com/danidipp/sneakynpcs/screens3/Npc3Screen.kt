@@ -194,8 +194,8 @@ internal class Npc3Screen(
         return plugin.balanceService.getBankCurrencyUnits(player, currency)
     }
 
-    /** (currency id, "Name: amount") for each purse currency that exists */
-    private fun purse(): List<Pair<String, String>> = PURSE_CURRENCIES.mapNotNull { id ->
+    /** (currency id, "Name: amount") for each of this NPC's wallet currencies that exists (Npc3Config.wallet) */
+    private fun purse(): List<Pair<String, String>> = config.wallet.mapNotNull { id ->
         bankBalance(id)?.let { id to "${currencyName(id)}: ${formatBankDisplayAmount(it)}" }
     }
 
@@ -428,8 +428,7 @@ internal class Npc3Screen(
     companion object Listener : org.bukkit.event.Listener {
         private const val HOTBAR = 27
         private const val OPTION_WIDTH = Npc3Layout.RIGHT - Npc3Layout.OPTION_TEXT_X - 4
-        /** the hub purse, in this order (Rob, 2026-11-02); the shop's purse line shows [PURSE_DEFAULT] */
-        private val PURSE_CURRENCIES = listOf("silver", "gold", "dragoncoins")
+        /** the hub purse comes from Npc3Config.wallet (Penny, Silver, Gold unless screens.yml says otherwise); the shop's purse line shows [PURSE_DEFAULT] */
         private const val PURSE_DEFAULT = "gold"
         private val CURRENCY_NAMES = mapOf("dragoncoins" to "Dragon Coins")
 
@@ -465,7 +464,7 @@ internal class Npc3Screen(
             PlainTextComponentSerializer.plainText().serialize(stack.effectiveName())
 
         private const val MAX_REP = 100
-        private val COIN_COLOURS = mapOf("silver" to 0xD2D6DA, "gold" to 0xFFC93C, "dragoncoins" to 0xFF8A80)
+        private val COIN_COLOURS = mapOf("penny" to 0xD9895B, "silver" to 0xD2D6DA, "gold" to 0xFFC93C, "dragoncoins" to 0xFF8A80)
 
         /** "3h 20m", "45m", "under a minute" */
         private fun duration(millis: Long): String {

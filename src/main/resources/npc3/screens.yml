@@ -6,6 +6,8 @@
 #           external_hint / external2_hint for the line under an external row
 #   icons:  item_model shown instead of the chest on a shop row, keyed like labels (shop, shop2, shop3);
 #           the district crests are lom:district_crest_<district> (craftengine-resources district_crests.yml)
+#   wallet: up to 3 currency ids listed under "Your Wallet" on the hub, in order; default [penny, silver, gold]
+#           e.g. wallet: [silver, gold, dragoncoins]
 # An NPC missing here gets its id spaced out ("JackTimbers" -> "Jack Timbers") and default labels.
 
 CarlTheKobold:

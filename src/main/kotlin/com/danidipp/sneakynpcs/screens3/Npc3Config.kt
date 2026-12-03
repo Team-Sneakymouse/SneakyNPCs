@@ -40,11 +40,16 @@ internal data class Npc3Config(
     val name: String,
     val title: String,
     val portraitName: String,
+    /** currency ids shown under "Your Wallet" on the hub, in order (at most [MAX_WALLET]) */
+    val wallet: List<String>,
     val options: List<Npc3Option>,
     val warnings: List<String>,
 ) {
     companion object {
         const val MAX_OPTIONS = 4
+        const val MAX_WALLET = 3
+        /** "Your Wallet" on most NPCs: Penny, Silver, Gold (Rob, 2026-12-03); screens.yml `wallet:` overrides it per NPC */
+        val DEFAULT_WALLET = listOf("penny", "silver", "gold")
 
         private var table: YamlConfiguration? = null
 
@@ -95,11 +100,16 @@ internal data class Npc3Config(
             val shown = options.take(MAX_OPTIONS).toMutableList()
             if (shown.size < MAX_OPTIONS) shown += Npc3Option("Farewell", "Be on your way", Material.OAK_DOOR, Npc3Action.Leave)
 
+            val wallet = entry?.getStringList("wallet")?.map { it.trim().lowercase() }?.filter { it.isNotEmpty() }
+                ?.takeIf { it.isNotEmpty() } ?: DEFAULT_WALLET
+            if (wallet.size > MAX_WALLET) warnings += "wallet lists ${wallet.size} currencies; showing the first $MAX_WALLET"
+
             return Npc3Config(
                 npcId = npc.id,
                 name = entry?.getString("name") ?: spaced(npc.id),
                 title = entry?.getString("title") ?: "",
                 portraitName = entry?.getString("portrait")?.lowercase() ?: "default",
+                wallet = wallet.take(MAX_WALLET),
                 options = shown,
                 warnings = warnings,
             )

@@ -51,10 +51,12 @@ class PlayerData(
 
     @Synchronized
     fun getReputation(npcId: String): Double {
-        return reputation.getOrDefault(npcId, 0.0)
+        return reputation.getOrDefault(npcId, 0.0).coerceAtLeast(0.0)  // older saves may hold negatives
     }
+    /** Reputation never goes below 0 (Rob, 2026-12-03): penalties stop at 0. */
     @Synchronized
-    fun setReputation(npcId: String, amount: Double) {
+    fun setReputation(npcId: String, value: Double) {
+        val amount = value.coerceAtLeast(0.0)
         if (amount == 0.0) {
             if (reputation.remove(npcId) != null) {
                 isDirty = true

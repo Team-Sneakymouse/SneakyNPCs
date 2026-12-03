@@ -83,6 +83,7 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   the character carries at least that many).
 - **chance** is rolled once per character, NPC, spot (that entry or answer, and the condition's place in its list) and
   day, then remembered, so closing and reopening the talk doesn't re-roll it. A new roll comes the next day.
+- **Reputation stops at 0** (Rob, 2026-12-03): penalties can't push it below 0, and older negative saves read as 0.
 - **do** actions: `item` (`item`: MagicItem id, `amount`), `take` (`item`, `amount`: removes them; logged to CoreProtect
   like gifts), `rep` (`amount`), `flag` / `unflag` (`flag`), `command` (`command`, `%player%` and placeholders filled
   in, `console`: default true), `sound` (`sound`, `pitch`, `volume`).

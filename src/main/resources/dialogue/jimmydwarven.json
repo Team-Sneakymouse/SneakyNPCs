@@ -406,6 +406,69 @@
     "dwarven_q_train": {
       "title": "Training Anthem",
       "summary": "Training is tomorrow and Jimmy needs a heroic song for his big speech."
+    },
+    "xq_tree_felled": {
+      "title": "Mossbeard's Fate",
+      "summary": "Old Mossbeard is a chair now. Grove Jimmy will want to know who helped.",
+      "taken": "jfeud_tree_felled",
+      "done": "jfeud_tree_grove_done",
+      "at": "JimmyGrove"
+    },
+    "xq_tree_saved": {
+      "title": "Mossbeard Lives",
+      "summary": "Dwarven Jimmy put his axe down. Go tell Grove Jimmy that Old Mossbeard is safe.",
+      "taken": "jfeud_tree_saved",
+      "done": "jfeud_tree_grove_done",
+      "at": "JimmyGrove"
+    },
+    "xq_treaty_signed": {
+      "title": "Signed Treaty",
+      "summary": "Dwarven Jimmy signed the treaty with a rune. Take it back to Grove Jimmy.",
+      "taken": "jfeud_treaty_signed",
+      "done": "jfeud_treaty_done",
+      "at": "JimmyGrove"
+    },
+    "xq_treaty_forged": {
+      "title": "Forged Treaty",
+      "summary": "Clause five now says Grove trees are firewood on Tuesdays. Take the treaty back to Grove Jimmy.",
+      "taken": "jfeud_treaty_forged",
+      "done": "jfeud_treaty_done",
+      "at": "JimmyGrove"
+    },
+    "xq_brew_challenge": {
+      "title": "Tea Against Ale",
+      "summary": "Dwarven Jimmy challenges Grove Jimmy to a five-round drinking contest. Go tell the leaf-licker.",
+      "taken": "jfeud_brew_challenge",
+      "done": [
+        "jfeud_brew_fair",
+        "jfeud_brew_swapped"
+      ],
+      "at": "JimmyGrove"
+    },
+    "xq_brew_lost": {
+      "title": "Contest Results",
+      "summary": "The drinking contest is over. Go back to Grove Jimmy and tell him who won.",
+      "taken": [
+        "jfeud_brew_fair",
+        "jfeud_brew_done"
+      ],
+      "done": "jfeud_brew_grove_done",
+      "at": "JimmyGrove",
+      "node": "brew_lost"
+    },
+    "xq_brew_won": {
+      "title": "Contest Results",
+      "summary": "The drinking contest is over. Go back to Grove Jimmy and tell him who won.",
+      "taken": [
+        "jfeud_brew_swapped",
+        "jfeud_brew_done"
+      ],
+      "done": "jfeud_brew_grove_done",
+      "at": "JimmyGrove",
+      "node": [
+        "brew_snitch",
+        "brew_won"
+      ]
     }
   },
   "chat": [

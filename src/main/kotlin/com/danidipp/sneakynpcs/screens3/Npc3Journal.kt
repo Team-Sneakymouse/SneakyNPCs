@@ -6,6 +6,8 @@ import com.danidipp.sneakynpcs.screens3.Npc3Layout.INK
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.INK_FADED
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.INK_GREEN
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.INK_RED
+import com.danidipp.sneakynpcs.screens3.Npc3Layout.QUEST_GOLD
+import com.danidipp.sneakynpcs.screens3.Npc3Layout.QUEST_GREEN
 import com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener.button
 import com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener.item
 import com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener.itemName
@@ -61,10 +63,8 @@ internal class Npc3Journal(
 
     private fun npcName(npcId: String) = Npc3Config.nameOf(npcId)
 
-    private fun found(a: QuestBook.Active) = a.quest.items.count { QuestBook.carried(player, it.item) >= it.amount }
-
-    private fun progress(a: QuestBook.Active) =
-        if (QuestBook.ready(player, a.quest)) "ready!" else "${found(a)} of ${a.quest.items.size}"
+    /** quest names are light green, gold once everything is carried (no "ready!" or "1 of 2": Rob, 2026-12-03) */
+    private fun nameColour(a: QuestBook.Active) = if (QuestBook.ready(player, a.quest)) QUEST_GOLD else QUEST_GREEN
 
     // --- drawing
 
@@ -75,8 +75,6 @@ internal class Npc3Journal(
 
         if (quests.isEmpty()) {
             t.center(LIST_CENTER, 40, "No quests yet.", INK)
-            t.center(LIST_CENTER, 52, "Ask around: Jimmys", INK_FADED)
-            t.center(LIST_CENTER, 61, "always need something.", INK_FADED)
             t.center(PAGE_CENTER, 60, "Your quests will", INK_FADED)
             t.center(PAGE_CENTER, 69, "be written here.", INK_FADED)
         }
@@ -84,21 +82,17 @@ internal class Npc3Journal(
             val index = page * ROWS + row
             val a = quests.getOrNull(index) ?: break
             val y = Npc3Layout.rowY(row)
-            t.text(LIST_X, y + 1, Npc3Text.fit(a.quest.title, LIST_W), if (index == selected) INK_RED else INK)
-            val status = progress(a)
-            val statusW = Npc3Text.width(status)
-            t.text(LIST_X, y + 9, Npc3Text.fit(npcName(a.npcId), LIST_W - statusW - 4), INK_FADED)
-            t.right(LIST_RIGHT, y + 9, status, if (QuestBook.ready(player, a.quest)) INK_GREEN else INK_FADED)
+            if (index == selected) t.text(MARK_X, y + 1, ">", INK)
+            t.text(LIST_X, y + 1, Npc3Text.fit(a.quest.title, LIST_W), nameColour(a))
+            t.text(LIST_X, y + 9, Npc3Text.fit(npcName(a.npcId), LIST_W), if (index == selected) INK else INK_FADED)
         }
         t.center(50, 112, "${page + 1} / ${pages()}", INK)
 
         val a = quests.getOrNull(selected) ?: return t.build()
         t.center(PAGE_CENTER, 6, Npc3Text.fit(npcName(a.npcId), PAGE_W), INK_FADED)
-        Npc3TalkLayout.cardWrap(a.quest.title, PAGE_W, 2).forEachIndexed { i, line -> t.text(PAGE_X, 20 + 9 * i, line, INK_RED) }
+        Npc3TalkLayout.cardWrap(a.quest.title, PAGE_W, 2).forEachIndexed { i, line -> t.text(PAGE_X, 20 + 9 * i, line, nameColour(a)) }
         Npc3TalkLayout.cardWrap(a.quest.summary.ifBlank { "${npcName(a.npcId)} asked you for this." }, PAGE_W, SUMMARY_LINES)
             .forEachIndexed { i, line -> t.text(PAGE_X, 44 + 9 * i, line, INK) }
-        val ready = QuestBook.ready(player, a.quest)
-        t.center(122, 112, Npc3Text.fit(if (ready) "All found!" else "${found(a)} of ${a.quest.items.size} found", 50), if (ready) INK_GREEN else INK)
 
         // below the strap: what it asks for (left), where to take it (right)
         a.quest.items.take(NEED_ROWS).forEachIndexed { r, need ->
@@ -122,7 +116,7 @@ internal class Npc3Journal(
     }
 
     private fun lore(a: QuestBook.Active) =
-        listOf(npcName(a.npcId) + " - " + progress(a)) + Npc3TalkLayout.cardWrap(a.quest.summary, 150, 6).filter { it.isNotBlank() }
+        listOf(npcName(a.npcId)) + Npc3TalkLayout.cardWrap(a.quest.summary, 150, 6).filter { it.isNotBlank() }
 
     private fun fill(inv: Inventory) {
         inv.clear()
@@ -220,7 +214,8 @@ internal class Npc3Journal(
 
     companion object Listener : org.bukkit.event.Listener {
         private const val ROWS = 5
-        private const val LIST_X = 12
+        private const val LIST_X = 13
+        private const val MARK_X = 8
         private const val LIST_RIGHT = 84
         private const val LIST_W = LIST_RIGHT - LIST_X
         private const val LIST_CENTER = 46
@@ -233,7 +228,8 @@ internal class Npc3Journal(
         private const val NEED_W = 56
         private val PREV = Npc3Layout.slot(0, 5)
         private val NEXT = Npc3Layout.slot(8, 5)
-        private const val CLOSE = 27 + 4
+        /** the wax seal on the hotbar's last slot */
+        private const val CLOSE = 27 + 8
 
         private val mask get() = Npc3Screen.mask
 

@@ -30,6 +30,8 @@ data class Dialogue(
     val chat: List<String> = emptyList(),
     /** quests found in this file (flags `<quest>_taken` / `<quest>_done`), with titles from its optional `quests` block */
     val quests: List<Quest> = emptyList(),
+    /** cross-NPC arc steps this file hands out (`quests` entries with `taken`), often handed in at another NPC */
+    val steps: List<Quest> = emptyList(),
 ) {
     /** the nodes `@chat` picks from: the daily openers plus the file's `chat` list */
     val chatPool: List<String> get() = ((entries.lastOrNull { it.also.isNotEmpty() }?.pool ?: emptyList()) + chat).distinct().filter { it in nodes }
@@ -115,10 +117,11 @@ data class Dialogue(
                     if (o.once && !onceIds.add(o.id)) warnings += "once-only option id '${o.id}' is used twice; they share one memory"
                 }
             }
-            val quests = findQuests(nodes, entries, root.obj("quests"), warnings)
+            val (quests, steps) = findQuests(nodes, entries, root.obj("quests"), warnings).partition { !it.step }
             return Dialogue(
                 chat = root.arr("chat").mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString },
                 quests = quests,
+                steps = steps,
                 npcId = root.str("npc") ?: npcId,
                 label = root.str("label") ?: "Talk",
                 hint = root.str("hint") ?: "Have a word",
@@ -134,6 +137,12 @@ data class Dialogue(
          * Every quest the file hands out: an action that sets `<quest>_taken`. Its turn-in is the entry that opens on
          * `<quest>_taken` with `has` checks (the `<short>_tin` notice, or an older payoff scene), else the answer that
          * checks `has` and sets `<quest>_done`. Title and summary come from the file's `quests` block.
+         *
+         * A `quests` entry with `taken` is a quest on its own (in [steps], not [quests]), even with no `_taken` action here: a step of an arc that
+         * sends the character to another NPC (the `jfeud_*` flags). `taken`: flag(s) that must all be set, `done`:
+         * flag(s) of which any one finishes it, `at`: the NPC (dialogue id) it's handed in at, default this one, `node`:
+         * the hand-in node(s) there, default its entries that open on every `taken` flag ([QuestBook] picks the first
+         * whose flags pass). Its items are those entries' `has` checks; with none, talking to that NPC hands it in.
          */
         private fun findQuests(nodes: Map<String, DialogueNode>, entries: List<Entry>, meta: JsonObject?, warnings: MutableList<String>): List<Quest> {
             fun flags(actions: List<Action>) = actions.map { if (it is Action.Once) it.action else it }.filterIsInstance<Action.SetFlag>().filter { it.set }.map { it.flag }
@@ -141,7 +150,7 @@ data class Dialogue(
             for (n in nodes.values) {
                 (flags(n.actions) + n.options.flatMap { flags(it.actions) }).filter { it.endsWith(TAKEN) }.forEach { ids += it.removeSuffix(TAKEN) }
             }
-            return ids.map { id ->
+            val own = ids.map { id ->
                 val taken = Condition.Flag(id + TAKEN, true)
                 val entry = entries.firstOrNull { e -> taken in e.conditions && e.conditions.any { it is Condition.Has } }
                 var node = entry?.node
@@ -158,6 +167,19 @@ data class Dialogue(
                 if (m == null && meta != null) warnings += "quest '$id' has no title in the quests block"
                 Quest(id, m?.str("title")?.let(::clean) ?: Quest.fallbackTitle(id), m?.str("summary")?.let(::clean) ?: "", node, items)
             }
+            val steps = meta?.entrySet().orEmpty().filter { (id, el) -> id !in ids && el.isJsonObject && el.asJsonObject.has("taken") }.map { (id, el) ->
+                val m = el.asJsonObject
+                val taken = m.strs("taken")
+                val done = m.strs("done").ifEmpty { listOf(id + DONE) }
+                val at = m.str("at")?.takeIf { it.isNotBlank() }
+                val local = if (at == null) entries.filter { e -> taken.all { Condition.Flag(it, true) in e.conditions } }.map { it.node } else emptyList()
+                val node = m.strs("node").ifEmpty { local }
+                val items = entries.firstOrNull { it.node == node.firstOrNull() }?.conditions?.filterIsInstance<Condition.Has>().orEmpty()
+                if (taken.isEmpty()) warnings += "quest '$id' has an empty taken list"
+                Quest(id, m.str("title")?.let(::clean) ?: Quest.fallbackTitle(id), m.str("summary")?.let(::clean) ?: "",
+                    node.firstOrNull(), if (at == null) items else emptyList(), taken, done, at, node, step = true)
+            }
+            return own + steps
         }
 
         const val TAKEN = "_taken"
@@ -208,14 +230,33 @@ data class Dialogue(
         private fun JsonObject.bool(k: String) = get(k)?.takeIf { it.isJsonPrimitive }?.asBoolean ?: false
         private fun JsonObject.obj(k: String) = get(k)?.takeIf { it.isJsonObject }?.asJsonObject
         private fun JsonObject.arr(k: String): List<JsonElement> = (get(k) as? JsonArray)?.toList() ?: emptyList()
+        /** a string or a list of strings */
+        private fun JsonObject.strs(k: String): List<String> = str(k)?.let(::listOf)
+            ?: arr(k).mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString }
     }
 }
 
 /**
  * A quest from a dialogue file: accepted when `<id>_taken` is set, finished when `<id>_done` is. [turnIn] is the node
  * the talk opens at when the character can hand it in (null if the file has none), [items] what it asks for.
+ *
+ * A step of a cross-NPC arc (a `quests` entry with `taken`, see [Dialogue.findQuests]) names its own flags: accepted
+ * when every [takenFlags] flag is set, finished when any [doneFlags] flag is. It's handed in at NPC [at] (null: the
+ * file's own NPC) at the first of [nodes] whose entry flags pass; [QuestBook.active] fills in [turnIn] and [items] there.
  */
-data class Quest(val id: String, val title: String, val summary: String, val turnIn: String?, val items: List<Condition.Has>) {
+data class Quest(
+    val id: String,
+    val title: String,
+    val summary: String,
+    val turnIn: String?,
+    val items: List<Condition.Has>,
+    val takenFlags: List<String> = listOf(id + Dialogue.TAKEN),
+    val doneFlags: List<String> = listOf(id + Dialogue.DONE),
+    val at: String? = null,
+    val nodes: List<String> = listOfNotNull(turnIn),
+    /** true for a cross-NPC step: it may ask for nothing, and talking to its NPC hands it in */
+    val step: Boolean = takenFlags != listOf(id + Dialogue.TAKEN),
+) {
     companion object {
         /** "brick_q_lunch" -> "Lunch" */
         fun fallbackTitle(id: String) = id.substringAfter("_q_").split('_').joinToString(" ") { it.replaceFirstChar(Char::uppercase) }

@@ -388,6 +388,53 @@
     "goattown_q_wormhole": {
       "title": "Goat Wormhole",
       "summary": "Jimmy will draw a circle if you bring the stuff. Success means fewer goats, failure means more."
+    },
+    "xq_mimic_ask": {
+      "title": "A Home for the Mimic",
+      "summary": "Goat Town Jimmy's mimic needs a home with something to guard. Sticky Jimmy has a cheese vault.",
+      "taken": "jfeud_mimic_ask",
+      "done": "jfeud_mimic_deal",
+      "at": "JimmySticky",
+      "node": "st_work"
+    },
+    "xq_mimic_moved": {
+      "title": "Mimic Delivery",
+      "summary": "The mimic is on its way to Sticky Jimmy's vault with a bow on top. Check how it's settling in.",
+      "taken": "jfeud_mimic_moved",
+      "done": "jst_mimic_seen",
+      "at": "JimmySticky"
+    },
+    "xq_milk_signed": {
+      "title": "The Milk Deal",
+      "summary": "Goat Town Jimmy signed the milk deal. Go tell Sticky Jimmy the first crate is a week away.",
+      "taken": "jfeud_milk_signed",
+      "done": "jst_milkdeal_seen",
+      "at": "JimmySticky"
+    },
+    "xq_milk_watered": {
+      "title": "The Milk Deal",
+      "summary": "Goat Town Jimmy will sell Sticky Jimmy half milk, half lake water. Go see how the cheese came out.",
+      "taken": "jfeud_milk_watered",
+      "done": "jst_water_seen",
+      "at": "JimmySticky"
+    },
+    "xq_goat_sent": {
+      "title": "A Goat in the Vault",
+      "summary": "Push Barbara the goat into Sticky Jimmy's cheese vault and walk away casual.",
+      "taken": "jfeud_goat_sent",
+      "done": "jst_goat_seen",
+      "at": "JimmySticky"
+    },
+    "xq_sweettreaty": {
+      "title": "Treaty of Goat and Goo",
+      "summary": "Goat Town Jimmy wrote a peace treaty. No gluing goats, no goats in vaults. Take it to Sticky Jimmy.",
+      "taken": "jfeud_sweettreaty_draft",
+      "done": [
+        "jfeud_sweettreaty_signed",
+        "jfeud_sweettreaty_torn"
+      ],
+      "at": "JimmySticky",
+      "node": "st_peace"
     }
   },
   "chat": [

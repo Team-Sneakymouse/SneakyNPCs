@@ -341,92 +341,109 @@ def questlog(pal=GOATTOWN):
     return split(im)
 
 
-# Questing Journal (Npc3Journal): an open book. Leather cover with brass corners, two parchment pages split at the
-# gutter (x 88, slot column 4, which holds nothing), the house strap across the seam as the book's binding strap.
-# Left page: quests in rows 0-4 (cols 0-3), prev page corner at row 5 col 0. Right page (cols 5-8): the chosen
-# quest, next page corner at row 5 col 8. Below the strap: what it asks for (bottom col 0, rows 0-2) on the left,
-# the status on the right, the close clasp in the gutter on the hotbar.
-BOOK = dict(GOATTOWN, cloth_dark=(40, 20, 12), cloth=(96, 52, 30), shadow=(18, 8, 4), rule=(120, 84, 50))
-PARCHMENT = (238, 224, 190)
-PARCHMENT_EDGE = (206, 184, 140)
+# Questing Journal (Npc3Journal): an open book. Leather cover showing as a frame round two parchment pages, page
+# stacks at the outer edges, a soft gutter (x 88, slot column 4, which holds nothing), the house strap across the
+# seam as the book's binding strap (it hides the client's "Inventory" label).
+# Left page: quests in rows 0-4 (cols 0-3), previous page at row 5 col 0. Right page (cols 5-8): the chosen quest,
+# next page at row 5 col 8. Below the strap: what it asks for (bottom col 0, rows 0-2) on the left, the status on
+# the right, and a wax seal that closes the book on the hotbar's last slot.
+BOOK = dict(GOATTOWN, cloth_dark=(44, 22, 13), cloth=(92, 50, 29), shadow=(18, 8, 4), rule=(120, 84, 50))
+PARCHMENT = (240, 228, 196)
+PARCHMENT_EDGE = (212, 192, 150)
 INK = (74, 46, 26)
 INK_FADED = (140, 108, 74)
 RIBBON = (168, 32, 38)
-JOURNAL_PAGES = ((5, 87), (89, 171))   # x ranges of the two pages
+JOURNAL_PAGES = ((6, 86.5), (89.5, 170))   # x ranges of the two pages
+JOURNAL_PAGE_Y = (5, TOP_H + BOTTOM_H - 6)
 JOURNAL_NEED_ROWS = 3
+JOURNAL_CLOSE = (8, 3)                    # bottom slot (col, row): the hotbar's last slot
 
 
 def parchment_page(im, x0, x1, gutter_left):
-    """One page: parchment lighter in the middle, darker toward the gutter, with a page-stack edge outside."""
-    y0, y1 = 2.5, TOP_H + BOTTOM_H - 3
+    """One page: parchment, shaded into the gutter and a little at the outer edge, with the page stack under it."""
+    y0, y1 = JOURNAL_PAGE_Y
     d = ImageDraw.Draw(im)
-    # the stack of pages under it, peeking out at the outer side and the bottom
-    for k in (2.0, 1.2):
-        bx0, bx1 = (x0 - k, x1) if not gutter_left else (x0, x1 + k)
-        d.rounded_rectangle(g((bx0, y0 + k * 0.5, bx1, y1 + k)), 6, fill=PARCHMENT_EDGE, outline=INK_FADED, width=1)
+    out = -1 if not gutter_left else 1     # direction of the outer edge
+    for k in (3, 2, 1):                     # the stack: each sheet a little further out and down
+        bx0 = x0 + (k * 0.9 * out if out < 0 else 0)
+        bx1 = x1 + (k * 0.9 * out if out > 0 else 0)
+        d.rounded_rectangle(g((bx0, y0 + 0.3 * k, bx1, y1 + 0.9 * k)), 5, fill=lerp(PARCHMENT_EDGE, PARCHMENT, 0.25 * (3 - k)),
+                            outline=lerp(INK_FADED, PARCHMENT_EDGE, 0.4), width=1)
     w, h = int((x1 - x0) * S), int((y1 - y0) * S)
     page = Image.new("RGBA", (w, h))
     pd = page.load()
     rnd = random.Random(int(x0 * 7 + 3))
     for x in range(w):
-        t = x / (w - 1)
-        gut = (1 - t) if not gutter_left else t   # 1 at the gutter
-        shade = 0.16 * gut ** 3 + 0.05 * (1 - gut) ** 4
+        gx = (w - 1 - x) if not gutter_left else x            # texels from the gutter
+        ox = x if not gutter_left else (w - 1 - x)            # texels from the outer edge
+        s = 0.22 * math.exp(-gx / 22.0) + 0.06 * math.exp(-ox / 10.0)
+        col = [int(c * (1 - s * f)) for c, f in zip(PARCHMENT, (1.0, 1.1, 1.35))]
         for y in range(h):
-            v = (y / (h - 1))
-            s = shade + 0.04 * v
-            n = rnd.randint(-2, 2)
-            pd[x, y] = (int(PARCHMENT[0] * (1 - s)) + n, int(PARCHMENT[1] * (1 - s * 1.1)) + n, int(PARCHMENT[2] * (1 - s * 1.3)) + n, 255)
+            e = 0.05 * math.exp(-y / 10.0) + 0.06 * math.exp(-(h - 1 - y) / 12.0)
+            n = rnd.randint(-1, 1)
+            pd[x, y] = (int(col[0] * (1 - e)) + n, int(col[1] * (1 - e * 1.1)) + n, int(col[2] * (1 - e * 1.3)) + n, 255)
     m = Image.new("L", page.size, 0)
-    ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], 6, fill=255)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], 5, fill=255)
     im.paste(page, g((x0, y0))[:2], m)
 
 
 def ink_box(im, x, y):
-    """An inked square for an item at (x, y)."""
+    """A faint inked square under an item at (x, y); 17 px, so neighbours 18 px apart keep a 1 px gap."""
+    x0, y0, x1, y1 = g((x - 0.5, y - 0.5, x + 16.5, y + 16.5))
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lay)
+    ld.rounded_rectangle([x0, y0, x1, y1], 5, fill=INK_FADED + (36,), outline=INK_FADED + (230,), width=2)
+    im.alpha_composite(lay)
+
+
+def ink_rule(im, x0, x1, y):
+    """A thin inked rule with a small diamond in the middle."""
     d = ImageDraw.Draw(im)
-    x0, y0, x1, y1 = g((x - 1, y - 1, x + 17, y + 17))
-    tint = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    ImageDraw.Draw(tint).rectangle([x0, y0, x1, y1], fill=INK_FADED + (40,))
-    im.alpha_composite(tint)
-    d.rectangle([x0, y0, x1, y1], outline=INK + (255,), width=3)
-    d.line([(x0 + 4, y1 + 2), (x1 + 2, y1 + 2)], fill=INK_FADED, width=2)  # a pen stroke under it
+    d.line([(x0 * S, y * S), (x1 * S, y * S)], fill=INK_FADED, width=2)
+    cx, cy = (x0 + x1) / 2 * S, y * S
+    d.polygon([(cx, cy - 6), (cx + 6, cy), (cx, cy + 6), (cx - 6, cy)], fill=INK)
 
 
-def ink_rule(im, x0, x1, y, dotted=False):
+def page_arrow(im, x, y, left):
+    """Previous/next page: an inked ring with an arrow, centred on the slot at item (x, y)."""
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    cx, cy = (x + 8) * S, (y + 8) * S
+    ImageDraw.Draw(lay).ellipse([cx - 30, cy - 30, cx + 30, cy + 30], fill=INK_FADED + (40,), outline=INK + (255,), width=3)
+    im.alpha_composite(lay)
     d = ImageDraw.Draw(im)
-    if not dotted:
-        d.line([(x0 * S, y * S), (x1 * S, y * S)], fill=INK_FADED, width=2)
-        d.ellipse([(x0 + x1) / 2 * S - 4, y * S - 4, (x0 + x1) / 2 * S + 4, y * S + 4], fill=INK)
-        return
-    x = x0 * S
-    while x < x1 * S:
-        d.line([(x, y * S), (x + 6, y * S)], fill=INK_FADED, width=2)
-        x += 12
-
-
-def page_corner(im, x, y, left):
-    """A curled page corner in slot (x, y) with an inked arrow: page back (left) or forward."""
-    d = ImageDraw.Draw(im)
-    x0, y0, x1, y1 = g((x - 1, y - 1, x + 17, y + 17))
-    if left:
-        tri = [(x0, y1), (x0, y0 + 20), (x1 - 20, y1)]
-        fold = [(x0, y0 + 20), (x1 - 20, y1), (x1 - 20, y0 + 20)]
-    else:
-        tri = [(x1, y1), (x1, y0 + 20), (x0 + 20, y1)]
-        fold = [(x1, y0 + 20), (x0 + 20, y1), (x0 + 20, y0 + 20)]
-    d.polygon(tri, fill=(40, 20, 12))          # the cover showing under the lifted corner
-    d.polygon(fold, fill=PARCHMENT_EDGE, outline=INK_FADED)
-    cx, cy = (x + 8) * S, (y + 6) * S
     k = -1 if left else 1
-    pts = [(cx - 6 * k, cy - 12), (cx + 6 * k, cy), (cx - 6 * k, cy + 12)]
-    d.line(pts, fill=INK, width=6, joint="curve")
-    d.line([(cx - 18 * k, cy), (cx + 4 * k, cy)], fill=INK, width=5)
+    d.line([(cx - 14 * k, cy), (cx + 12 * k, cy)], fill=INK, width=6)
+    d.line([(cx + 1 * k, cy - 12), (cx + 14 * k, cy), (cx + 1 * k, cy + 12)], fill=INK, width=6, joint="curve")
+
+
+def wax_seal(im, x, y):
+    """A red wax seal with an embossed X: closes the book. (x, y) is the slot's item corner."""
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    cx, cy = (x + 8) * S, (y + 8) * S
+    rnd = random.Random(5)
+    pts = []
+    for i in range(28):  # a blobby rim
+        a = i / 28 * 2 * math.pi
+        r = 34 + rnd.uniform(-2.5, 2.5)
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    d.polygon([(px + 3, py + 4) for px, py in pts], fill=(40, 6, 4, 140))
+    d.polygon(pts, fill=(150, 28, 30, 255))
+    d.ellipse([cx - 25, cy - 25, cx + 25, cy + 25], outline=(110, 16, 18, 255), width=4)
+    d.ellipse([cx - 25, cy - 25, cx + 25, cy + 25], fill=(170, 40, 40, 255))
+    d.arc([cx - 22, cy - 22, cx + 22, cy + 22], 200, 290, fill=(214, 92, 84, 255), width=3)
+    for a, b in (((-11, -11), (11, 11)), ((-11, 11), (11, -11))):
+        d.line([(cx + a[0] + 1, cy + a[1] + 2), (cx + b[0] + 1, cy + b[1] + 2)], fill=(96, 12, 14, 255), width=7)
+        d.line([(cx + a[0], cy + a[1]), (cx + b[0], cy + b[1])], fill=(232, 150, 130, 255), width=5)
+    im.alpha_composite(lay)
 
 
 def ribbon(im, x, y0, y1):
     d = ImageDraw.Draw(im)
     xa, xb = x * S, (x + 4) * S
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rectangle([xa + 4, y0 * S, xb + 4, y1 * S + 8], fill=(40, 10, 6, 90))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3)))
     d.rectangle([xa, y0 * S, xb, y1 * S], fill=RIBBON)
     d.line([(xa + 3, y0 * S), (xa + 3, y1 * S)], fill=(206, 70, 70), width=3)
     d.polygon([(xa, y1 * S), (xb, y1 * S), (xb, (y1 + 5) * S), ((xa + xb) / 2, (y1 + 2) * S), (xa, (y1 + 5) * S)], fill=RIBBON)
@@ -435,12 +452,11 @@ def ribbon(im, x, y0, y1):
 def brass_corner(im, cx, cy, sx, sy, pal):
     """A brass cap over a cover corner; (sx, sy) point into the book."""
     d = ImageDraw.Draw(im)
-    pts = [(cx * S, cy * S), ((cx + 14 * sx) * S, cy * S), (cx * S, (cy + 14 * sy) * S)]
-    d.polygon(pts, fill=pal["metal_dark"])
-    inner = [((cx + 1 * sx) * S, (cy + 1 * sy) * S), ((cx + 11.5 * sx) * S, (cy + 1 * sy) * S), ((cx + 1 * sx) * S, (cy + 11.5 * sy) * S)]
-    d.polygon(inner, fill=pal["metal"])
-    d.line([inner[0], inner[1]], fill=pal["metal_light"], width=3)
-    stud(im, cx + 4.5 * sx, cy + 4.5 * sy, 1.3, pal)
+    p = lambda a, b: ((cx + a * sx) * S, (cy + b * sy) * S)
+    d.polygon([p(0, 0), p(11, 0), p(0, 11)], fill=pal["metal_dark"])
+    d.polygon([p(0.8, 0.8), p(9, 0.8), p(0.8, 9)], fill=pal["metal"])
+    d.line([p(0.8, 0.8), p(9, 0.8)], fill=pal["metal_light"], width=3)
+    stud(im, cx + 3.2 * sx, cy + 3.2 * sy, 1.0, pal)
 
 
 def journal(pal=BOOK):
@@ -448,37 +464,32 @@ def journal(pal=BOOK):
     im = cloth((w, hh), pal, 23)
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, w - 1, hh - 1], 16, outline=pal["shadow"], width=8)
-    # gutter shadow under the pages
+    d.rounded_rectangle([10, 10, w - 11, hh - 11], 12, outline=(122, 72, 42), width=2)   # a tooled line in the leather
+    # shadow the pages cast on the cover
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rectangle([84 * S, 0, 92 * S, hh], fill=(10, 4, 2, 200))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
+    y0, y1 = JOURNAL_PAGE_Y
+    ImageDraw.Draw(sh).rounded_rectangle(g((4, y0 + 1, W - 4, y1 + 4)), 8, fill=(12, 5, 2, 170))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
     (lx0, lx1), (rx0, rx1) = JOURNAL_PAGES
     parchment_page(im, lx0, lx1, gutter_left=False)
     parchment_page(im, rx0, rx1, gutter_left=True)
-    # the fold
-    d = ImageDraw.Draw(im)
-    d.line([(88 * S, 2 * S), (88 * S, hh - 2 * S)], fill=(70, 46, 26), width=6)
-    d.line([(88 * S + 3, 2 * S), (88 * S + 3, hh - 2 * S)], fill=(150, 118, 80), width=1)
+    # the crease: a soft dark valley between the pages
+    crease = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(crease).rectangle(g((86.5, y0, 89.5, y1)), fill=(70, 44, 24, 255))
+    im.alpha_composite(crease.filter(ImageFilter.GaussianBlur(3)))
     for x, sx in ((0.5, 1), (W - 0.5, -1)):
         for y, sy in ((0.5, 1), (TOP_H + BOTTOM_H - 0.5, -1)):
             brass_corner(im, x, y, sx, sy, pal)
-    # left page: header rule, a dotted line between quest rows, prev corner
-    ink_rule(im, 9, 84, 16)
-    for r in range(QUEST_ROWS - 1):
-        ink_rule(im, 10, 82, 18 + 18 * r + 17, dotted=True)
-    page_corner(im, *slot_xy(0, 5), left=True)
-    # right page: header rule, rule under the quest's title, next corner
-    ink_rule(im, 92, 167, 16)
-    ink_rule(im, 92, 167, 40)
-    page_corner(im, *slot_xy(8, 5), left=False)
-    ribbon(im, 86, 0, 58)
+    ink_rule(im, 10, 83, 16)
+    ink_rule(im, 93, 166, 16)
+    ink_rule(im, 112, 147, 40)
+    page_arrow(im, *slot_xy(0, 5), left=True)
+    page_arrow(im, *slot_xy(8, 5), left=False)
+    ribbon(im, 86, 0, 56)
     strap(im, pal)
-    # below the strap: inked boxes for what the quest asks for, the close clasp in the gutter
     for r in range(JOURNAL_NEED_ROWS):
         ink_box(im, *bottom_xy(0, r))
-    x, y = bottom_xy(4, 3)
-    socket(im, x, y, pal, kind="close")
-    cross(im, x, y)
+    wax_seal(im, *bottom_xy(*JOURNAL_CLOSE))
     return split(im)
 
 
@@ -489,14 +500,18 @@ def plaque(im, box, pal=GOATTOWN):
     metal_ring(im, box, 2, 0.6, pal)
 
 
-def badge(im, cx, cy, pal=GOATTOWN, r=5.0):
-    """A round brass coin the option's number sits on."""
+def badge(im, cx, cy, pal=GOATTOWN, r=5.5, number=None):
+    """A round brass coin with the option's number struck into it (drawn here, centred, so it lines up)."""
     d = ImageDraw.Draw(im)
     x, y, rr = cx * S, cy * S, r * S
     d.ellipse([x - rr - 2, y - rr - 1, x + rr + 2, y + rr + 3], fill=pal["shadow"])
     d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=pal["metal_dark"])
     d.ellipse([x - rr + 3, y - rr + 3, x + rr - 3, y + rr - 3], fill=pal["metal"])
     d.arc([x - rr + 5, y - rr + 5, x + rr - 5, y + rr - 5], 200, 300, fill=pal["metal_light"], width=3)
+    if number is not None:
+        f = ImageFont.truetype(TEXT_TTF, 34)
+        d.text((x + 2, y + 3), str(number), font=f, fill=pal["metal_dark"], anchor="mm")
+        d.text((x, y + 1), str(number), font=f, fill=(48, 30, 8), anchor="mm")
 
 
 def talk_base(pal=GOATTOWN):
@@ -537,9 +552,9 @@ def talk(pal=GOATTOWN):
             dd.line([(mid * S, (TALK_ROWS[0] + 4) * S), (mid * S, (TALK_ROWS[2] + 12) * S)], fill=pal["rule"], width=2)
             stud(im, mid, (TALK_ROWS[0] + TALK_ROWS[2] + 16) / 2, 2.0, pal)
         else:
-            for y in TALK_ROWS:
+            for i, y in enumerate(TALK_ROWS):
                 plaque(im, (7, y - 0.5, 169, y + 16.5), pal)
-                badge(im, 14, y + 8, pal)
+                badge(im, 14, y + 8, pal, number=i + 1)
         bottoms.append(split(im)[1])
     return [top] + bottoms
 
@@ -642,9 +657,12 @@ def text_cell(code, cell, base, size):
     ImageDraw.Draw(glyph).text((left, base), chr(code), font=f, fill=255, anchor="ls")
     glyph = glyph.point(lambda v: 255 if v >= 110 else 0)
     # a dark drop shadow half a pixel down-right, tinted with the text (texture grey x text colour)
-    sh = ImageChops.offset(glyph, 2, 2)
-    dark = Image.new("RGBA", (cell, cell), (40, 34, 26, 255))
-    dark.putalpha(sh)
+    # shifted without wrapping (ImageChops.offset wrapped descenders round to the cell's top: stray dots over letters)
+    sh = Image.new("L", (cell, cell), 0)
+    sh.paste(glyph.crop((0, 0, cell - 2, cell - 2)), (2, 2))
+    # a soft half-transparent grey, not black (Rob, 2026-12-03)
+    dark = Image.new("RGBA", (cell, cell), (48, 48, 48, 255))
+    dark.putalpha(sh.point(lambda v: v * 128 // 255))
     im.alpha_composite(dark)
     white = Image.new("RGBA", (cell, cell), (255, 255, 255, 255))
     white.putalpha(glyph)
@@ -941,6 +959,10 @@ INK_RED = (150, 36, 30)
 INK_GREEN = (46, 104, 40)
 
 
+QUEST_GREEN = (78, 150, 60)
+QUEST_GOLD = (196, 140, 30)
+
+
 def journal_preview(path, built):
     """The Questing Journal with sample text, placed like Npc3Journal."""
     art, pics, widths, cells, nwidths, ncells = built
@@ -953,20 +975,21 @@ def journal_preview(path, built):
     C = lambda x, y, s, col: T(x - width_of(widths, s) // 2, y, s, col)
     out.alpha_composite(art["journal_top"], (pad * S, pad * S))
     out.alpha_composite(art["journal_bottom"], (pad * S, (pad + TOP_H) * S))
-    draw(out, ncells, nwidths, pad + 12, pad + NAME_Y, "Quests", INK, NAME_H, NAME_CELL)
+    draw(out, ncells, nwidths, pad + 13, pad + NAME_Y, "Quests", INK, NAME_H, NAME_CELL)
     R(84, 6, "3 on the go", INK_FADED)
-    rows = (("Jimmy's Lunch", "Brickton Jimmy - ready!", INK_GREEN), ("Five Rats", "Brickton Jimmy - 2 of 5", INK_FADED),
-            ("The Mixtape", "Slums Jimmy - 0 of 3", INK_FADED))
+    rows = (("Jimmy's Lunch", "Brickton Jimmy", QUEST_GOLD), ("Five Rats", "Brickton Jimmy", QUEST_GREEN),
+            ("Bat Ears Mixtape", "Darkvale Jimmy", QUEST_GREEN))
     for r, (title, sub, col) in enumerate(rows):
         y = 18 + 18 * r
-        T(12, y + 1, title, INK_RED if r == 0 else INK)
-        T(12, y + 9, sub, col)
+        if r == 0:
+            T(8, y + 1, ">", INK)
+        T(13, y + 1, title, col)
+        T(13, y + 9, sub, INK if r == 0 else INK_FADED)
     C(50, 112, "1 / 1", INK)
     C(130, 6, "Brickton Jimmy", INK_FADED)
-    T(92, 20, "Jimmy's Lunch", INK_RED)
-    for k, line in enumerate(("Jimmy's starving and", "the pizza place won't", "deliver to his alley.", "Bring him a boxed", "pizza and a cola before", "he eats a brick.")):
+    T(92, 20, "Jimmy's Lunch", QUEST_GOLD)
+    for k, line in enumerate(("Jimmy's starving and", "the pizza place won't", "deliver to his alley.", "Bring him a boxed", "pizza and a cola.")):
         T(92, 44 + 9 * k, line, INK)
-    C(122, 112, "2 of 2 found", INK_GREEN)
     T(8, 128, "Inventory", LABEL_GREY)
     for r, (name, have) in enumerate((("Boxed Pizza", "1 / 1"), ("Cola", "1 / 1"))):
         x, y = bottom_xy(0, r)

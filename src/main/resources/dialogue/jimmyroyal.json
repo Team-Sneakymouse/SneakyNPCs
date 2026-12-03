@@ -434,6 +434,57 @@
     "royal_q_wallet": {
       "title": "Lost Papers",
       "summary": "Jimmy lost his papers, probably in the DMZ. Fetch his paystub, playing card and necromancy scroll. Don't ask."
+    },
+    "xq_debt_iou": {
+      "title": "The Perfumed IOU",
+      "summary": "Royal Jimmy wrote Brickton Jimmy an IOU for his bricks, payable next week. Take it to Brickton.",
+      "taken": "jfeud_debt_iou",
+      "done": "jfeud_debt_closed",
+      "at": "JimmyBrickton"
+    },
+    "xq_debt_lie": {
+      "title": "Blame Slums Jimmy",
+      "summary": "Royal Jimmy paid you to tell Brickton Jimmy that Slums Jimmy nicked his bricks. Go tell the lie.",
+      "taken": "jfeud_debt_lie",
+      "done": "jfeud_debt_closed",
+      "at": "JimmyBrickton"
+    },
+    "xq_decree_brick": {
+      "title": "Decree for Brickton",
+      "summary": "Royal Jimmy wants Brickton Jimmy to sign his decree renouncing the name Jimmy. Deliver it to Brickton.",
+      "taken": "jfeud_royal_decree",
+      "done": "jfeud_decree_brick",
+      "at": "JimmyBrickton"
+    },
+    "xq_decree_slums": {
+      "title": "Decree for Slums",
+      "summary": "Royal Jimmy wants Slums Jimmy to sign his decree too. Deliver it to Slums and don't let him pocket the quill.",
+      "taken": "jfeud_royal_decree",
+      "done": "jfeud_decree_slums",
+      "at": "JimmySlums"
+    },
+    "xq_decree_return": {
+      "title": "Report the Signatures",
+      "summary": "Both Jimmys have seen the decree. Go back to Royal Jimmy and tell him how they signed.",
+      "taken": [
+        "jfeud_decree_brick",
+        "jfeud_decree_slums"
+      ],
+      "done": "jfeud_decree_done"
+    },
+    "xq_stache_stolen": {
+      "title": "Deliver the Mustache",
+      "summary": "You swiped Royal Jimmy's spare mustache. Bring it back to Slums Jimmy.",
+      "taken": "jfeud_stache_stolen",
+      "done": "jfeud_stache_paid",
+      "at": "JimmySlums"
+    },
+    "xq_stache_rat": {
+      "title": "Deliver the Rat",
+      "summary": "Royal Jimmy gave you a rat with glue on its back. Hand it to Slums Jimmy as his new mustache.",
+      "taken": "jfeud_stache_snitched",
+      "done": "jfeud_stache_paid",
+      "at": "JimmySlums"
     }
   },
   "chat": [

@@ -407,6 +407,20 @@
     "brick_q_shiny": {
       "title": "Shiny Fisher",
       "summary": "Jimmy won't respect you until you've caught a shiny version of every fish."
+    },
+    "xq_brick_taunt": {
+      "title": "Taunt Slums Jimmy",
+      "summary": "Brickton Jimmy wants you to tell Slums Jimmy his shack got sneezed into the Grove. Watch out for pocket sand.",
+      "taken": "jfeud_brick_taunt",
+      "done": "jfeud_slums_reply",
+      "at": "JimmySlums"
+    },
+    "xq_brick_debt": {
+      "title": "Collect the Bricks",
+      "summary": "Royal Jimmy owes Brickton Jimmy twenty-five bricks. Go to Royal and collect. Not twenty-four.",
+      "taken": "jfeud_brick_debt",
+      "done": "jfeud_debt_settled",
+      "at": "JimmyRoyal"
     }
   },
   "chat": [

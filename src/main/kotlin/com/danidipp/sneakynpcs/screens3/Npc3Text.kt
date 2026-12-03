@@ -148,6 +148,9 @@ internal object Npc3Layout {
     const val INK_FADED = 0x8C6C4A
     const val INK_RED = 0x96241E
     const val INK_GREEN = 0x2E6828
+    /** quest names: light green, gold once ready to hand in (Rob, 2026-12-03); QUEST_* on parchment, READY_GREEN/GOLD on the dark screens */
+    const val QUEST_GREEN = 0x4E963C
+    const val QUEST_GOLD = 0xC48C1E
 
     /** in tools/npc3_art.py's PORTRAITS order (rendered from the knowledge base's Citizens NPC skins) */
     private val portraits = listOf(

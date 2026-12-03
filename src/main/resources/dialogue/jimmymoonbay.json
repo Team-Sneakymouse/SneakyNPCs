@@ -415,6 +415,48 @@
     "moonbay_q_snail": {
       "title": "The Racing Snail",
       "summary": "Jimmy needs a striped racing snail for the bug race. It doesn't have to be fast, only look fast."
+    },
+    "xq_fish_dare": {
+      "title": "The Fish-Off Dare",
+      "summary": "Moonbay Jimmy dares Southshire Jimmy to a fish-off in his pools. Go deliver the dare.",
+      "taken": "jfeud_fish_dare",
+      "done": "jfeud_fish_judge",
+      "at": "JimmySouthshire"
+    },
+    "xq_fish_after": {
+      "title": "The Verdict",
+      "summary": "You judged the fish-off. Southshire Jimmy wants to talk about what you said.",
+      "taken": "jfeud_fish_done",
+      "done": "jfeud_fish_sdone",
+      "at": "JimmySouthshire"
+    },
+    "xq_river_m": {
+      "title": "River Name News",
+      "summary": "Moonbay Jimmy picked his own name for the river. Go tell Southshire Jimmy. Slowly.",
+      "taken": "jfeud_river_m",
+      "done": "jfeud_river_s",
+      "at": "JimmySouthshire"
+    },
+    "xq_peace": {
+      "title": "A Chair Off a Boat",
+      "summary": "Moonbay Jimmy misses Southshire Jimmy a bit. Take him this chair and say it fell off a boat.",
+      "taken": "jfeud_peace",
+      "done": "jfeud_peace_s",
+      "at": "JimmySouthshire"
+    },
+    "xq_spy_job": {
+      "title": "Spy on Southshire",
+      "summary": "Moonbay Jimmy wants you to snoop around Southshire Jimmy's house. Act natural. Say you love dirt.",
+      "taken": "jfeud_spy_job",
+      "done": "jfeud_spy_s",
+      "at": "JimmySouthshire"
+    },
+    "xq_bday_south": {
+      "title": "Birthday Invite",
+      "summary": "Moonbay Jimmy wants Southshire Jimmy at his birthday. Go and invite him.",
+      "taken": "moonbay_q_bday_south",
+      "done": "southshire_q_bday_seen",
+      "at": "JimmySouthshire"
     }
   },
   "chat": [

@@ -6,7 +6,8 @@ Errors: bad JSON, links to missing nodes, more than 3 answers, repeated once ids
 item ids not in tools/dialogue-editor/known-items.txt, answers or speech that don't fit, unreachable nodes, non-ASCII,
 answers that take items without checking for them (has), repeatable +rep (rep farming), and quests (a flag ending in
 _taken) that nothing ever reads, so they can't be turned in. Also the quest log's `quests` block (a title and summary
-per quest that fit its rows).
+per quest that fit its rows), and its cross-NPC steps (entries with `taken`): their flags must be set in some file
+given, their `at` NPC's file must be given too, and their hand-in node(s) must exist there.
 --layout rewrites each node's editor x/y as a left-to-right tree (what the editor's Auto layout does).
 """
 import json
@@ -164,7 +165,8 @@ def check(path, seen_once):
     # the quest log's titles and summaries (Npc3QuestLog): one per quest, short enough for its rows and details
     quests = {f[:-len("_taken")] for f in flags_set if f.endswith("_taken")}
     meta = d.get("quests") or {}
-    for q in sorted(quests):
+    steps = {q for q, m in meta.items() if isinstance(m, dict) and "taken" in m and q not in quests}
+    for q in sorted(quests | steps):
         m = meta.get(q)
         if not m:
             (errs if meta else warns).append(f"quest {q} has no title/summary in the quests block (the quest log shows its id)")
@@ -178,7 +180,7 @@ def check(path, seen_once):
         for k in ("title", "summary"):
             if not str(m.get(k, "")).isascii():
                 errs.append(f"quest {q}: {k} isn't plain ASCII")
-    for q in sorted(set(meta) - quests):
+    for q in sorted(set(meta) - quests - steps):
         warns.append(f"quests block names {q}, which no answer sets _taken for")
     # @chat picks a daily opener (the last entry with "also") or a node from the file's "chat" list
     openers = next((e for e in reversed(entries) if e.get("also")), None)
@@ -237,14 +239,61 @@ def layout(d):
         nodes[i]["editor"] = {"x": 40 + depth[i] * 370, "y": 40 + r * 250}
 
 
+def as_list(v):
+    return [v] if isinstance(v, str) else list(v or [])
+
+
+def check_steps(docs):
+    """Cross-NPC quest steps (a `quests` entry with `taken`, see docs/dialogue.md "Quest log and Quests row"). Returns
+    {path: [errors]}: flags nobody sets, a hand-in NPC whose file wasn't given, hand-in nodes that don't exist there."""
+    by_npc = {d.get("npc", Path(p).stem).lower(): (p, d) for p, d in docs.items()}
+    by_npc.update({Path(p).stem.lower(): (p, d) for p, d in docs.items()})
+    flags_set = set()
+    for d in docs.values():
+        for n in d.get("nodes", {}).values():
+            for lst in [n.get("do")] + [o.get("do") for o in n.get("options", [])]:
+                flags_set |= {a["flag"] for a in lst or [] if a.get("type") == "flag" and a.get("flag")}
+    out = {}
+    for path, d in docs.items():
+        errs = out.setdefault(path, [])
+        for q, m in (d.get("quests") or {}).items():
+            if not isinstance(m, dict) or "taken" not in m:
+                continue
+            taken, done = as_list(m.get("taken")), as_list(m.get("done")) or [q + "_done"]
+            if not taken:
+                errs.append(f"quest {q}: empty taken list")
+            for f in taken + done:
+                if f not in flags_set:
+                    errs.append(f"quest {q}: flag {f} is never set in the files given")
+            at = m.get("at") or d.get("npc") or Path(path).stem
+            if at.lower() not in by_npc:
+                errs.append(f"quest {q}: hand-in NPC {at} isn't among the files given"); continue
+            tp, td = by_npc[at.lower()]
+            nodes = as_list(m.get("node")) or [e["node"] for e in td.get("entries", []) if all({"type": "flag", "flag": f} in (e.get("if") or []) for f in taken)]
+            if not nodes:
+                errs.append(f"quest {q}: no hand-in at {at} (no entry there opens on {', '.join(taken)}; name one with node)")
+            for n in nodes:
+                if n not in td.get("nodes", {}):
+                    errs.append(f"quest {q}: hand-in node {n} doesn't exist in {Path(tp).name}")
+    return out
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     seen_once, bad = {}, 0
+    docs = {}
+    for path in args:
+        try:
+            docs[path] = json.loads(Path(path).read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    step_errs = check_steps(docs)
     for path in args:
         try:
             d, errs, warns = check(path, seen_once)
         except Exception as ex:
             print(f"{path}: ERROR {ex}"); bad += 1; continue
+        errs += step_errs.get(path, [])
         gifts = sum(1 for n in d["nodes"].values() for o in n.get("options", []) for a in o.get("do", []) if a.get("type") == "item")
         print(f"{path}: {len(d['nodes'])} nodes, {gifts} item rewards, {len(errs)} errors, {len(warns)} warnings")
         for e in errs:

@@ -131,6 +131,16 @@ their dialogue. The quest log names an NPC by title + name when the name is shar
   `<quest>_taken` makes a quest. Its turn-in is the entry that opens on `<quest>_taken` with `has` checks (the
   `<short>_tin` notice or an older payoff scene), else the answer that checks `has` and sets `<quest>_done`. Its items
   are those `has` checks.
+- **Cross-NPC quests** (Rob, 2026-12-03: "if a jimmy says to go get an item from another jimmy, there should be a quest
+  log for it and it should be hand inable"): the rivalry arcs run on plain flags (`jfeud_*` and a few others), so a
+  `quests` entry can name its own flags: `"xq_book_carry": { "title", "summary", "taken": "jfeud_book_carry", "done":
+  "jfeud_book_ms", "at": "JimmyMagicSchool" }`. `taken` (one flag or a list) must all be set, any `done` flag finishes
+  it, `at` is the NPC it's handed in at (default the file's own), `node` (optional, one or a list) the hand-in node there;
+  by default the `at` file's entries that open on every `taken` flag, and the first whose flags pass for the character
+  wins. These go in `Dialogue.steps` (not `quests`); `QuestBook.active` lists them under the hand-in NPC, so the log says
+  "Magic School Jimmy" and that Jimmy's Quests row opens the arrival scene. Without `has` checks a step is ready as soon
+  as it's taken (talking to the NPC is the hand-in). The arc's flags are untouched, so its scenes work as before. 60
+  steps across the 11 Jimmys (ids `xq_*`); the checker verifies their flags are set somewhere and their hand-in exists.
 - **Titles**: each file's optional `quests` block, `"quests": { "<quest id>": { "title": "...", "summary": "..." } }`.
   All 124 Jimmy quests have one. Titles must fit 84 px (about 22 letters), summaries 3 lines of 156 px (about 120
   letters); the checker enforces both and errors on a quest missing from a file that has the block. Without a title the
@@ -161,6 +171,14 @@ Rob: a quest item every NPC sells, a 3D book that opens a book-style quest log.
   house style and already does masking and in-place retitling.
 - Art: `tools/npc3_art.py` `journal()` (glyphs E20B-E20C, appended after the quest log; dark inks `Npc3Layout.INK*`);
   preview `docs/npc3_journal_preview.png`.
+- **Polish pass (Rob, 2026-12-03)**: book redrawn (leather frame, page stacks, soft crease, inked round page arrows
+  centred on their slots, need boxes with a 1 px gap, a red wax seal on the hotbar's last slot closes it instead of the
+  gutter X). Quest names are light green and turn gold when ready (`QUEST_GREEN/QUEST_GOLD` on parchment,
+  `READY_GREEN/GOLD` in the quest log); the selected one has a `>`. No "ready!", no "X of N" in the book, the quest log
+  or tooltips (each item's have / need stays). The "Ask around: Jimmys always need something" line is gone.
+- **Every npc3 screen**: the text drop shadow is a soft grey at 50% (was near-black, and `ImageChops.offset` wrapped
+  descenders round to the cell top, which drew stray dots over letters). Talk answer numbers are drawn on the badges
+  in the art (centred), and an answer going to `@hub` ("Quests and Shop") is always answer 1.
 
 ## Which Citizens NPC opens which Jimmy (dev, 2026-12-02)
 

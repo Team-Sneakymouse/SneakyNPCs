@@ -418,6 +418,34 @@
     "southshire_q_workout": {
       "title": "Jogging Tunes",
       "summary": "Jimmy wants workout music to make him jog, or walk. He needs a radio and some cola."
+    },
+    "xq_fish_judge": {
+      "title": "Judge the Fish-Off",
+      "summary": "Southshire Jimmy accepts the fish-off and you're the judge. Go tell Moonbay Jimmy he's ready.",
+      "taken": "jfeud_fish_judge",
+      "done": "jfeud_fish_done",
+      "at": "JimmyMoonbay"
+    },
+    "xq_river_claim": {
+      "title": "Name the River",
+      "summary": "Southshire Jimmy wants to name the river. Go tell Moonbay Jimmy and watch his face go red.",
+      "taken": "jfeud_river_claim",
+      "done": "jfeud_river_m",
+      "at": "JimmyMoonbay"
+    },
+    "xq_peace_s": {
+      "title": "A Chair Off a Sheep",
+      "summary": "Southshire Jimmy sends a chair back to Moonbay Jimmy. It fell off a sheep. Go deliver the thanks.",
+      "taken": "jfeud_peace_s",
+      "done": "jfeud_peace_end",
+      "at": "JimmyMoonbay"
+    },
+    "xq_spy_report": {
+      "title": "Spy Report",
+      "summary": "You've been inside Southshire Jimmy's house. Go back to Moonbay Jimmy and report.",
+      "taken": "jfeud_spy_s",
+      "done": "jfeud_spy_end",
+      "at": "JimmyMoonbay"
     }
   },
   "chat": [

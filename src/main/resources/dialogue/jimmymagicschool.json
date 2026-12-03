@@ -324,6 +324,77 @@
     "magicschool_q_shroom": {
       "title": "Lunch Period",
       "summary": "Jimmy needs truffles and bread for lunch and hands you starter truffles."
+    },
+    "xq_scroll_ask": {
+      "title": "A Necro Scroll",
+      "summary": "Magic School Jimmy needs a necromancy scroll for his exam. Ask Darkvale Jimmy for one.",
+      "taken": "jfeud_scroll_asked",
+      "done": [
+        "jfeud_scroll_dv",
+        "jfeud_scroll_real",
+        "jfeud_scroll_fake"
+      ],
+      "at": "JimmyDarkvale",
+      "node": "rivals"
+    },
+    "xq_crater_hired": {
+      "title": "Crater Detective",
+      "summary": "Magic School Jimmy thinks Darkvale Jimmy made the crater. Go to Darkvale and look for proof.",
+      "taken": "jfeud_crater_hired",
+      "done": [
+        "jfeud_crater_dv",
+        "jfeud_crater_proof",
+        "jfeud_crater_fake"
+      ],
+      "at": "JimmyDarkvale",
+      "node": "rivals"
+    },
+    "xq_burger_ask": {
+      "title": "Detention Burgers",
+      "summary": "Magic School Jimmy wants a Darkvale burger for detention. Ask Darkvale Jimmy for one.",
+      "taken": "jfeud_burger_ask",
+      "done": [
+        "jfeud_burger_dv",
+        "jfeud_burger_real",
+        "jfeud_burger_hex"
+      ],
+      "at": "JimmyDarkvale",
+      "node": "rivals_jobs"
+    },
+    "xq_book_tamed": {
+      "title": "Return the Book",
+      "summary": "Magic School Jimmy taught the cursed book manners. Go tell Darkvale Jimmy his book is nice now.",
+      "taken": "jfeud_book_tamed",
+      "done": "jfeud_book_end",
+      "at": "JimmyDarkvale"
+    },
+    "xq_book_kept": {
+      "title": "Return the Book",
+      "summary": "Magic School Jimmy kept the cursed book. Go tell Darkvale Jimmy what happened to it.",
+      "taken": "jfeud_book_kept",
+      "done": "jfeud_book_end",
+      "at": "JimmyDarkvale"
+    },
+    "xq_scroll_payday": {
+      "title": "Mime Payday",
+      "summary": "The mime did Magic School Jimmy's whole exam. Go back to Darkvale Jimmy for your cut.",
+      "taken": "jfeud_scroll_pranked",
+      "done": "jfeud_scroll_paid",
+      "at": "JimmyDarkvale"
+    },
+    "xq_crater_fooled": {
+      "title": "Crater Payday",
+      "summary": "Magic School Jimmy fell for the forged notes. Go back to Darkvale Jimmy for double pay.",
+      "taken": "jfeud_crater_fooled",
+      "done": "jfeud_crater_end",
+      "at": "JimmyDarkvale"
+    },
+    "xq_burger_hexed": {
+      "title": "Backwards Nerd",
+      "summary": "Magic School Jimmy can only talk backwards now. Go tell Darkvale Jimmy the hex worked.",
+      "taken": "jfeud_burger_hexed",
+      "done": "jfeud_burger_end",
+      "at": "JimmyDarkvale"
     }
   },
   "chat": [

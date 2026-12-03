@@ -424,6 +424,49 @@
     "sticky_q_soup": {
       "title": "Cheese Soup",
       "summary": "Jimmy wants hot soup with extra cheese. The cheese on top of the cheese is where the love is."
+    },
+    "xq_mimic_deal": {
+      "title": "Sticky Takes the Mimic",
+      "summary": "Sticky Jimmy will take the mimic for his vault, no charge. Go tell Goat Town Jimmy.",
+      "taken": "jfeud_mimic_deal",
+      "done": [
+        "jfeud_mimic_moved",
+        "jfeud_mimic_hungry"
+      ],
+      "at": "JimmyGoatTown"
+    },
+    "xq_milk_ask": {
+      "title": "Milk for Cheese",
+      "summary": "Sticky Jimmy wants Goat Town Jimmy's milk. Pitch him the deal. Tell him there's a hat in it.",
+      "taken": "jfeud_milk_ask",
+      "done": [
+        "jfeud_milk_signed",
+        "jfeud_milk_warned",
+        "jfeud_milk_watered"
+      ],
+      "at": "JimmyGoatTown",
+      "node": "gt_news"
+    },
+    "xq_goo_prank": {
+      "title": "Glue Gerald",
+      "summary": "Sticky Jimmy wants you to glue Gerald the goat to Goat Town Jimmy's fence. Walk away casual.",
+      "taken": "jfeud_goo_prank",
+      "done": "jgt_glue_seen",
+      "at": "JimmyGoatTown"
+    },
+    "xq_sweettreaty_signed": {
+      "title": "Signed in Glue",
+      "summary": "Sticky Jimmy signed the treaty in glue. Take the good news back to Goat Town Jimmy.",
+      "taken": "jfeud_sweettreaty_signed",
+      "done": "jgt_treaty_seen",
+      "at": "JimmyGoatTown"
+    },
+    "xq_sweettreaty_torn": {
+      "title": "Glued Back Wrong",
+      "summary": "Sticky Jimmy tore the treaty up and glued it back wrong. Goat Town Jimmy will want to know.",
+      "taken": "jfeud_sweettreaty_torn",
+      "done": "jgt_torn_seen",
+      "at": "JimmyGoatTown"
     }
   },
   "chat": [

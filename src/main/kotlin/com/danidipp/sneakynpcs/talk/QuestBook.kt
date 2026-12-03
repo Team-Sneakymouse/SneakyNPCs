@@ -11,20 +11,38 @@ import org.bukkit.inventory.ItemStack
  * the talk screen and the quest log share.
  */
 object QuestBook {
-    /** [npcId]: the dialogue's NPC (as in npc/<id>.yml), [dialogue]: its file */
+    /** [npcId]: the NPC it's handed in at (as in npc/<id>.yml), [dialogue]: that NPC's file */
     data class Active(val npcId: String, val dialogue: Dialogue, val quest: Quest)
 
-    fun taken(player: Player, quest: Quest) = DialogueMemory.hasFlag(player, quest.id + Dialogue.TAKEN)
-    fun done(player: Player, quest: Quest) = DialogueMemory.hasFlag(player, quest.id + Dialogue.DONE)
+    fun taken(player: Player, quest: Quest) = quest.takenFlags.isNotEmpty() && quest.takenFlags.all { DialogueMemory.hasFlag(player, it) }
+    fun done(player: Player, quest: Quest) = quest.doneFlags.any { DialogueMemory.hasFlag(player, it) }
 
     /** Every quest the current character accepted and hasn't handed in, NPC by NPC in file order. */
     fun active(player: Player): List<Active> = Dialogue.all().flatMap { d ->
-        d.quests.filter { taken(player, it) && !done(player, it) }.map { Active(d.npcId, d, it) }
+        (d.quests + d.steps).filter { taken(player, it) && !done(player, it) }.map { at(player, d, it) }
     }
 
-    /** Carries everything [quest] asks for (and it has a turn-in to go to). */
+    /**
+     * Where [quest] (from [giver]'s file) is handed in: a cross-NPC step goes to its `at` NPC's file, at the first of its
+     * hand-in nodes whose entry flags pass for this character (a node that isn't an entry always counts), with that
+     * entry's `has` checks as its items.
+     */
+    private fun at(player: Player, giver: Dialogue, quest: Quest): Active {
+        if (!quest.step) return Active(giver.npcId, giver, quest)
+        val target = quest.at?.let { Dialogue.of(it) } ?: giver
+        val candidates = quest.nodes.ifEmpty {
+            target.entries.filter { e -> quest.takenFlags.all { Condition.Flag(it, true) in e.conditions } }.map { it.node }
+        }.filter { it in target.nodes }
+        fun entry(node: String) = target.entries.firstOrNull { it.node == node }
+        fun flagsPass(e: Dialogue.Entry) = e.conditions.filterIsInstance<Condition.Flag>().all { DialogueMemory.hasFlag(player, it.flag) == it.set }
+        val node = candidates.firstOrNull { n -> entry(n)?.let(::flagsPass) ?: true } ?: candidates.firstOrNull()
+        val items = node?.let(::entry)?.conditions?.filterIsInstance<Condition.Has>().orEmpty()
+        return Active(target.npcId, target, quest.copy(turnIn = node, items = items))
+    }
+
+    /** Carries everything [quest] asks for (and it has a turn-in to go to); a cross-NPC step that asks for nothing is always ready. */
     fun ready(player: Player, quest: Quest) =
-        quest.turnIn != null && quest.items.isNotEmpty() && quest.items.all { carried(player, it.item) >= it.amount }
+        quest.turnIn != null && (quest.items.isNotEmpty() || quest.step) && quest.items.all { carried(player, it.item) >= it.amount }
 
     /** The first quest this NPC's character can hand in right now, or null. */
     fun readyAt(player: Player, npcId: String): Active? =

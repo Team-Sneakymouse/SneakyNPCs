@@ -71,6 +71,8 @@ internal class Npc3Talk(
     private var switching = false
     /** leaving on purpose (an answer, the X, back to the hub): the close isn't Esc */
     private var ended = false
+    /** a quest's `_done` flag was set in this talk: the quest-complete pop plays when the window closes */
+    private var questCompleted = false
     /** false once retitling failed: the text then shows whole */
     private var animated = true
 
@@ -204,7 +206,6 @@ internal class Npc3Talk(
                     lines.forEachIndexed { k, line -> t.center((x0 + x1) / 2, y0 + LINE_STEP * k, line, CREAM) }
                 }
                 else -> options.forEachIndexed { i, o ->
-                    t.center(15, ROWS[i] + 4, "${i + 1}", BADGE_INK)
                     t.text(24, ROWS[i] + 4, Npc3Text.fit(o.text, 141), CREAM)
                 }
             }
@@ -321,6 +322,7 @@ internal class Npc3Talk(
 
     private fun visible(n: DialogueNode): List<DialogueOption> =
         n.options.filter { !(it.once && DialogueMemory.pickedOnce(player, npc.id, it.id)) && passes(it.conditions) }
+            .sortedBy { it.next != Dialogue.HUB } // "Quests and Shop" is always answer 1 (Rob, 2026-12-03)
             .take(Dialogue.MAX_OPTIONS)
             .map { it.copy(text = fill(it.text)) }
             .ifEmpty { listOf(DialogueOption("_farewell", "Farewell.", null, false, emptyList(), emptyList())) }
@@ -348,7 +350,10 @@ internal class Npc3Talk(
                 is Action.GiveItem -> give(a)
                 is Action.TakeItem -> take(a)
                 is Action.Reputation -> plugin.persistenceManager.dataCache[player.uniqueId]?.addReputation(npc.id, a.amount)
-                is Action.SetFlag -> DialogueMemory.setFlag(player, a.flag, a.set)
+                is Action.SetFlag -> {
+                    if (a.set && a.flag.endsWith(Dialogue.DONE) && !DialogueMemory.hasFlag(player, a.flag)) questCompleted = true
+                    DialogueMemory.setFlag(player, a.flag, a.set)
+                }
                 is Action.Command -> {
                     val command = fillPapi(a.command.replace("%player%", player.name)).removePrefix("/")
                     if (!Bukkit.dispatchCommand(if (a.console) Bukkit.getConsoleSender() else player, command)) {
@@ -406,7 +411,6 @@ internal class Npc3Talk(
         const val TALK_BOTTOM = ''
 
         private const val CLOSE = 27 + 4
-        private const val BADGE_INK = 0x3C280C
         private const val SENTENCE_PAUSE = 6
         private const val COMMA_PAUSE = 3
 
@@ -439,6 +443,11 @@ internal class Npc3Talk(
             if (mask.closed(player)) Bukkit.getScheduler().runTask(talk.plugin, Runnable { if (player.isOnline) player.updateInventory() })
             if (talk.switching) return
             talk.stop()
+            // any real close (Esc, the X, the talk ending, handing off to the hub): quest-complete pop once, a tick later
+            if (talk.questCompleted) {
+                talk.questCompleted = false
+                Bukkit.getScheduler().runTask(talk.plugin, Runnable { if (player.isOnline) QuestComplete.play(player) })
+            }
             if (talk.ended) return
             // Esc: back to the hub
             Bukkit.getScheduler().runTask(talk.plugin, Runnable {

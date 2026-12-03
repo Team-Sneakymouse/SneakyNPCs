@@ -597,6 +597,55 @@
     "darkvale_q_tapes": {
       "title": "Bat Ears Mixtape",
       "summary": "Jimmy says you have great taste and the ears of a bat. He needs tapes to prove it."
+    },
+    "xq_book_carry": {
+      "title": "The Cursed Book",
+      "summary": "Take Darkvale Jimmy's cursed book up to Magic School Jimmy so he can teach it some manners.",
+      "taken": "jfeud_book_carry",
+      "done": "jfeud_book_ms",
+      "at": "JimmyMagicSchool"
+    },
+    "xq_scroll_real": {
+      "title": "Deliver the Scroll",
+      "summary": "Darkvale Jimmy gave you a real necromancy scroll. Take it to Magic School Jimmy.",
+      "taken": "jfeud_scroll_real",
+      "done": "jfeud_scroll_ms",
+      "at": "JimmyMagicSchool"
+    },
+    "xq_scroll_fake": {
+      "title": "Deliver the Scroll",
+      "summary": "Darkvale Jimmy gave you a scroll with a mime ghost in it. Take it to Magic School Jimmy before his exam.",
+      "taken": "jfeud_scroll_fake",
+      "done": "jfeud_scroll_ms",
+      "at": "JimmyMagicSchool"
+    },
+    "xq_crater_proof": {
+      "title": "Bring the Proof",
+      "summary": "You copied Darkvale Jimmy's ritual notes. Take them to Magic School Jimmy as crater proof.",
+      "taken": "jfeud_crater_proof",
+      "done": "jfeud_crater_ms",
+      "at": "JimmyMagicSchool"
+    },
+    "xq_crater_fake": {
+      "title": "Bring the Forgery",
+      "summary": "Darkvale Jimmy forged notes saying the nerds made the crater. Take them to Magic School Jimmy.",
+      "taken": "jfeud_crater_fake",
+      "done": "jfeud_crater_ms",
+      "at": "JimmyMagicSchool"
+    },
+    "xq_burger_real": {
+      "title": "Deliver the Burger",
+      "summary": "Darkvale Jimmy made a normal burger for Magic School Jimmy. Take it up to the school.",
+      "taken": "jfeud_burger_real",
+      "done": "jfeud_burger_ms",
+      "at": "JimmyMagicSchool"
+    },
+    "xq_burger_hex": {
+      "title": "Deliver the Burger",
+      "summary": "Darkvale Jimmy made a spicy burger for Magic School Jimmy. Very spicy. Take it up to the school.",
+      "taken": "jfeud_burger_hex",
+      "done": "jfeud_burger_ms",
+      "at": "JimmyMagicSchool"
     }
   },
   "chat": [

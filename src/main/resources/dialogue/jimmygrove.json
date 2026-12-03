@@ -472,6 +472,56 @@
     "grove_q_trap": {
       "title": "Rabbit Bear Traps",
       "summary": "Jimmy wants bear traps for rabbits, very small bears. He has never trapped anything."
+    },
+    "xq_tree_sent": {
+      "title": "Save Old Mossbeard",
+      "summary": "Dwarven Jimmy wants to chop down Old Mossbeard. Go to the Dwarven District and stop him.",
+      "taken": "jfeud_tree_sent",
+      "done": [
+        "jfeud_tree_saved",
+        "jfeud_tree_felled"
+      ],
+      "at": "JimmyDwarven",
+      "node": "dw_grove"
+    },
+    "xq_treaty_draft": {
+      "title": "The Grove Treaty",
+      "summary": "Grove Jimmy wrote a peace treaty with clause five left blank, as trust. Carry it to Dwarven Jimmy.",
+      "taken": "jfeud_treaty_draft",
+      "done": [
+        "jfeud_treaty_signed",
+        "jfeud_treaty_forged"
+      ],
+      "at": "JimmyDwarven",
+      "node": "dw_grove"
+    },
+    "xq_treaty_war": {
+      "title": "Declare War",
+      "summary": "Grove Jimmy read clause five. It's a tree war. Go tell Dwarven Jimmy.",
+      "taken": "jfeud_treaty_war",
+      "done": "jfeud_treaty_dw_done",
+      "at": "JimmyDwarven"
+    },
+    "xq_treaty_peace": {
+      "title": "Peace at Last",
+      "summary": "Grove Jimmy is planning a peace feast. Go tell Dwarven Jimmy the treaty holds.",
+      "taken": "jfeud_treaty_peace",
+      "done": "jfeud_treaty_dw_done",
+      "at": "JimmyDwarven"
+    },
+    "xq_brew_fair": {
+      "title": "Contest Day",
+      "summary": "Grove Jimmy accepts the drinking contest, fair and square. Go see Dwarven Jimmy at the Forge.",
+      "taken": "jfeud_brew_fair",
+      "done": "jfeud_brew_done",
+      "at": "JimmyDwarven"
+    },
+    "xq_brew_swapped": {
+      "title": "Contest Day",
+      "summary": "You swapped Dwarven Jimmy's ale for tea. Go see how the contest went at the Forge.",
+      "taken": "jfeud_brew_swapped",
+      "done": "jfeud_brew_done",
+      "at": "JimmyDwarven"
     }
   },
   "chat": [

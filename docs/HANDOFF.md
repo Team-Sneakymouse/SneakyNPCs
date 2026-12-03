@@ -3,6 +3,9 @@
 ## What it is
 Reimagined NPC menus that run beside the old `NPCGui` menus, which stay untouched until Rob swaps them. Each screen is a 6-row chest whose **title draws the whole window** as font glyphs: art, portrait and live text. **opengui3** is the current one and copies SneakyRoamin's `/roamin` technique: smooth 4x art drawn as two title glyphs (top 128 px, bottom 100 px) covering both the chest and the player inventory, with items sitting in drawn sockets. opengui2 (`screens2/`) is the earlier take; Rob called it "cheap" and it stays as it is.
 
+## Status (2026-12-03, polish round): Quest Complete, cross-Jimmy steps, book polish
+Rob's round: finishing a quest in talk plays a **Quest Complete** totem pop (`screens3/QuestComplete.kt`, model `lom:quest_complete`, sound `lom:questcomplete`, technique from SneakyLeveling `LevelUpFx`) when the talk window closes. Cross-Jimmy arc steps (`jfeud_*` etc., 60 `xq_*` steps in the 11 Jimmy files) are real quests now: a `quests` entry may name its own `taken`/`done` flags and hand-in NPC (`at`), see `docs/dialogue.md`. Book redrawn, quest names light green / gold when ready, no "X of N", softer 50% grey text shadow on every npc3 screen (also fixes stray dots over letters), talk numbers drawn on the badges, "Quests and Shop" always answer 1. Untested in game.
+
 ## Status (2026-12-03, latest): Questing Journal
 Every NPC's first shop now ends with a **Questing Journal** (5 gold), a 3D book (`lom:questing_journal`, SneakyItems magic item `item-questing-journal`). Right-click opens `screens3/Npc3Journal.kt`, the quest log drawn as an open book (art E20B-E20C, preview `docs/npc3_journal_preview.png`). Read only. Details in `docs/dialogue.md` ("Questing Journal"). Untested in game.
 

@@ -387,6 +387,20 @@
     "slums_q_whisper": {
       "title": "Wall Whispers",
       "summary": "Something whispers behind Jimmy's walls every night, pranks or ghosts. He needs a jukebox and tapes to drown it out."
+    },
+    "xq_slums_reply": {
+      "title": "Fire Back",
+      "summary": "Slums Jimmy has a comeback for Brickton Jimmy. Run it over to Brickton before it goes stale.",
+      "taken": "jfeud_slums_reply",
+      "done": "jfeud_brick_done",
+      "at": "JimmyBrickton"
+    },
+    "xq_stache_job": {
+      "title": "The Spare Mustache",
+      "summary": "Slums Jimmy wants Royal Jimmy's spare mustache. It's in his left inside pocket. Go to Royal and get it.",
+      "taken": "jfeud_stache_job",
+      "done": "jfeud_stache_done",
+      "at": "JimmyRoyal"
     }
   },
   "chat": [

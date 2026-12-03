@@ -66,8 +66,6 @@ internal class Npc3QuestLog(
 
     private fun npcName(npcId: String) = Npc3Config.nameOf(npcId)
 
-    private fun found(a: QuestBook.Active) = a.quest.items.count { QuestBook.carried(player, it.item) >= it.amount }
-
     private fun handInHere(a: QuestBook.Active?) =
         a != null && from != null && a.npcId.equals(from.second.id, ignoreCase = true) && QuestBook.ready(player, a.quest)
 
@@ -79,23 +77,21 @@ internal class Npc3QuestLog(
         t.art(Npc3Layout.QUEST_BOTTOM, 0)
         if (quests.isEmpty()) {
             t.center(70, 40, "No quests yet.", CREAM)
-            t.center(70, 52, "Ask around: Jimmys always", MUTED)
-            t.center(70, 61, "need something.", MUTED)
         }
         for (row in 0 until ROWS) {
             val a = quests.getOrNull(page * ROWS + row) ?: break
             val y = Npc3Layout.rowY(row)
             val chosen = page * ROWS + row == selected
             val ready = QuestBook.ready(player, a.quest)
-            t.text(TEXT_X, y, Npc3Text.fit(a.quest.title, TEXT_W), if (chosen) GOLD else CREAM)
-            val status = if (ready) "ready!" else "${found(a)} of ${a.quest.items.size}"
-            t.text(TEXT_X, y + 8, Npc3Text.fit("${npcName(a.npcId)} - $status", TEXT_W), if (ready) READY_GREEN else MUTED)
+            // light green, gold once ready; no "ready!" or "1 of 2" (Rob, 2026-12-03). The chosen row's giver is brighter.
+            t.text(TEXT_X, y, Npc3Text.fit(a.quest.title, TEXT_W), if (ready) GOLD else READY_GREEN)
+            t.text(TEXT_X, y + 8, Npc3Text.fit(npcName(a.npcId), TEXT_W), if (chosen) CREAM else MUTED)
         }
         t.center(70, 112, "${page + 1} / ${pages()}", CREAM)
 
         val a = quests.getOrNull(selected)
         if (a != null) {
-            t.text(Npc3Layout.PANEL_LEFT, 141, Npc3Text.fit(a.quest.title, 90), GOLD)
+            t.text(Npc3Layout.PANEL_LEFT, 141, Npc3Text.fit(a.quest.title, 90), if (QuestBook.ready(player, a.quest)) GOLD else READY_GREEN)
             t.right(Npc3Layout.PANEL_RIGHT, 141, Npc3Text.fit(npcName(a.npcId), 70), MUTED)
             Npc3TalkLayout.cardWrap(a.quest.summary.ifBlank { "${npcName(a.npcId)} asked you for this." }, SUMMARY_W, 3)
                 .forEachIndexed { i, line -> t.text(Npc3Layout.PANEL_LEFT, 152 + 10 * i, line, CREAM) }

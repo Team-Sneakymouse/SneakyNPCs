@@ -1,10 +1,11 @@
 package com.danidipp.sneakynpcs.bank
 
-/** A bank note: a MagicItem worth [value] of its coin in the bank. */
+/** A bank note: a MagicItem worth [value] of its coin in the bank, drawn in menus by item model [model]. */
 data class BankNote(
     val itemId: String,
     val value: Long,
     val label: String,
+    val model: String,
 )
 
 /**
@@ -16,7 +17,6 @@ data class BankCoin(
     val name: String,
     val plural: String,
     val model: String,
-    val noteModel: String,
     val loanModel: String,
     val loanVariable: String,
     val loanAmount: Long,
@@ -84,15 +84,14 @@ object BankRules {
         name = name,
         plural = plural,
         model = "lom:coin_$coinModel",
-        noteModel = "lom:items/note_$noteName",
         loanModel = "lom:items/loan_$noteName",
         loanVariable = loanVariable,
         loanAmount = loanAmount,
         notes = listOf(
-            BankNote("item-${noteName}Note1k", 1_000, "1k"),
-            BankNote("item-${noteName}Note10k", 10_000, "10k"),
-            BankNote("item-${noteName}Note100k", 100_000, "100k"),
-            BankNote("item-${noteName}Note1m", 1_000_000, "1M"),
+            BankNote("item-${noteName}Note1k", 1_000, "1k", "lom:monica_note_engraved_${noteName}_1k"),
+            BankNote("item-${noteName}Note10k", 10_000, "10k", "lom:monica_note_engraved_${noteName}_10k"),
+            BankNote("item-${noteName}Note100k", 100_000, "100k", "lom:monica_note_engraved_${noteName}_100k"),
+            BankNote("item-${noteName}Note1m", 1_000_000, "1M", "lom:monica_note_engraved_${noteName}_1m"),
         ),
     )
 

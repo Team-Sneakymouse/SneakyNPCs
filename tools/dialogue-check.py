@@ -5,7 +5,8 @@
 Errors: bad JSON, links to missing nodes, more than 3 answers, repeated once ids (in a file or across the files given),
 item ids not in tools/dialogue-editor/known-items.txt, answers or speech that don't fit, unreachable nodes, non-ASCII,
 answers that take items without checking for them (has), repeatable +rep (rep farming), and quests (a flag ending in
-_taken) that nothing ever reads, so they can't be turned in.
+_taken) that nothing ever reads, so they can't be turned in. Also the quest log's `quests` block (a title and summary
+per quest that fit its rows) and src/main/resources/quest-recipes.json (known item ids, no duplicate recipes).
 --layout rewrites each node's editor x/y as a left-to-right tree (what the editor's Auto layout does).
 """
 import json
@@ -160,6 +161,25 @@ def check(path, seen_once):
     for f in sorted(flags_set):
         if f.endswith("_taken") and f not in flags_read:
             errs.append(f"quest flag {f} is never checked: the quest can't be turned in")
+    # the quest log's titles and summaries (Npc3QuestLog): one per quest, short enough for its rows and details
+    quests = {f[:-len("_taken")] for f in flags_set if f.endswith("_taken")}
+    meta = d.get("quests") or {}
+    for q in sorted(quests):
+        m = meta.get(q)
+        if not m:
+            (errs if meta else warns).append(f"quest {q} has no title/summary in the quests block (the quest log shows its id)")
+            continue
+        if width(m.get("title", "")) > 84:
+            errs.append(f"quest {q}: title '{m.get('title')}' is too wide for the quest log row (84 px)")
+        if not m.get("summary"):
+            warns.append(f"quest {q}: no summary")
+        elif len(pages_of(m["summary"], 156)) > 3:
+            errs.append(f"quest {q}: summary runs past 3 lines in the quest log")
+        for k in ("title", "summary"):
+            if not str(m.get(k, "")).isascii():
+                errs.append(f"quest {q}: {k} isn't plain ASCII")
+    for q in sorted(set(meta) - quests):
+        warns.append(f"quests block names {q}, which no answer sets _taken for")
     # reachability
     seen, stack = set(), list(pool)
     while stack:
@@ -172,6 +192,38 @@ def check(path, seen_once):
         if nid not in seen:
             errs.append(f"{nid}: unreachable")
     return d, errs, warns
+
+
+def pages_of(text, room):
+    """Word-wraps like Npc3TalkLayout.cardWrap (without its line limit)."""
+    lines, line = [], ""
+    for word in text.split(" "):
+        cand = word if not line else line + " " + word
+        if width(cand) <= room or not line:
+            line = cand
+        else:
+            lines.append(line)
+            line = word
+    return lines + [line]
+
+
+def check_recipes():
+    """src/main/resources/quest-recipes.json: known item ids, no duplicates, positive amounts."""
+    errs, made = [], set()
+    data = json.loads((ROOT / "src/main/resources/quest-recipes.json").read_text(encoding="utf-8"))
+    for r in data.get("recipes", []):
+        rid = r.get("id")
+        if r.get("make") in made:
+            errs.append(f"recipe {rid}: a second recipe for {r.get('make')}")
+        made.add(r.get("make"))
+        for item, n in [(r.get("make"), r.get("amount", 1))] + [tuple(x) for x in r.get("needs", [])]:
+            if item not in KNOWN:
+                errs.append(f"recipe {rid}: unknown item {item}")
+            if not isinstance(n, int) or n < 1:
+                errs.append(f"recipe {rid}: bad amount {n} for {item}")
+        if not r.get("needs"):
+            errs.append(f"recipe {rid}: needs nothing")
+    return len(data.get("recipes", [])), errs
 
 
 def layout(d):
@@ -210,4 +262,9 @@ if __name__ == "__main__":
         if "--layout" in sys.argv and not errs:
             layout(d)
             Path(path).write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    count, rerrs = check_recipes()
+    print(f"quest-recipes.json: {count} recipes, {len(rerrs)} errors")
+    for e in rerrs:
+        print("  ERROR", e)
+    bad += len(rerrs)
     sys.exit(1 if bad else 0)

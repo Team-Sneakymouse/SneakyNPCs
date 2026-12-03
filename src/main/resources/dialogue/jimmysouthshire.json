@@ -374,6 +374,52 @@
       ]
     }
   ],
+  "quests": {
+    "southshire_q_blanks": {
+      "title": "Blank Tapes",
+      "summary": "Jimmy keeps wearing out the tapes you bring. Get him blanks so he can copy them, and don't tell the Paladins."
+    },
+    "southshire_q_bomb": {
+      "title": "Hole Cover-Up",
+      "summary": "Fixing walls costs a fortune, paintings cost less. Jimmy wants two big ones so nobody sees the hole except the sheep."
+    },
+    "southshire_q_casino": {
+      "title": "Card Night",
+      "summary": "Jimmy is opening card tables and needs loose decks and plenty of the good Dwarven ale."
+    },
+    "southshire_q_hole": {
+      "title": "Worms For Black Holes",
+      "summary": "Jimmy believes black holes eat everything, so they'll eat worms. It's wizard logic."
+    },
+    "southshire_q_ice": {
+      "title": "The Ice Aspect",
+      "summary": "Jimmy wants to learn about the Ice Aspect, cold and calm and never sweating. Pictures preferred."
+    },
+    "southshire_q_joy": {
+      "title": "Four Tape Mix",
+      "summary": "Jimmy wants four rock classics on tape and a way to play them at max volume."
+    },
+    "southshire_q_mana": {
+      "title": "Glow Party",
+      "summary": "Jimmy wants small mana potions so everyone can drink, glow and hear colours. Dwarven Jimmy once heard blue, loudly."
+    },
+    "southshire_q_road": {
+      "title": "Road Paintings",
+      "summary": "Jimmy wants big paintings in a row across a road. Why, he can't say. He's said too much already."
+    },
+    "southshire_q_room": {
+      "title": "Spare Room",
+      "summary": "Jimmy is renting out his spare room, but it has to feel Southshire: blue, comfy, and a bit sheepy."
+    },
+    "southshire_q_teeth": {
+      "title": "Mystery Teeth",
+      "summary": "Jimmy has teeth of unknown origin, fish, shark or a Jimmy who lost a fight. He needs spell thread to string them up."
+    },
+    "southshire_q_workout": {
+      "title": "Jogging Tunes",
+      "summary": "Jimmy wants workout music to make him jog, or walk. He needs a radio and some cola."
+    }
+  },
   "nodes": {
     "s_first": {
       "text": "Yo Jimmy! How is hanging! Welcome to Southshire, best town in the city. Blue flowers, fluffy sheep, and a river with REAL fish in it.",

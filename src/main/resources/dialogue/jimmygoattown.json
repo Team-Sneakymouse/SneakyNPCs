@@ -344,6 +344,52 @@
       ]
     }
   ],
+  "quests": {
+    "goattown_q_anniv": {
+      "title": "Forgotten Party",
+      "summary": "Jimmy forgot a party and baked a cake. He wants it used as a decoy."
+    },
+    "goattown_q_dating": {
+      "title": "Ready For Love",
+      "summary": "Jimmy needs balls and chains to drag around all week. Pass and he's ready for love."
+    },
+    "goattown_q_fort": {
+      "title": "Blanket Fort",
+      "summary": "Jimmy is building a fort and needs boxes. He's handling the snacks, which are milk."
+    },
+    "goattown_q_furniture": {
+      "title": "Flatpack Disaster",
+      "summary": "Jimmy needs screws, bolts and a wrench for his furniture. His old wrench is bent."
+    },
+    "goattown_q_hottub": {
+      "title": "Lava Eel Hot Tub",
+      "summary": "Jimmy wants a hot tub full of lava eels. You get the first dip."
+    },
+    "goattown_q_kraken": {
+      "title": "Baby Kraken Bath",
+      "summary": "Jimmy wants a baby kraken for the bathtub. Gerald has to bathe elsewhere."
+    },
+    "goattown_q_lawn": {
+      "title": "Glowing Lawn",
+      "summary": "Jimmy has big buckets to pour out on his lawn. Walk away fast and don't breathe."
+    },
+    "goattown_q_soup": {
+      "title": "Truffle Soup",
+      "summary": "Bring Jimmy truffles for a big pot of soup. You get the first bowl."
+    },
+    "goattown_q_time": {
+      "title": "The September Tape",
+      "summary": "Jimmy wants the September tape. If he vanishes, he's at his birthday."
+    },
+    "goattown_q_wine": {
+      "title": "Goat Wine",
+      "summary": "Jimmy is brewing wine from grapes and soap. You get the first glass. Don't ask about the colour."
+    },
+    "goattown_q_wormhole": {
+      "title": "Goat Wormhole",
+      "summary": "Jimmy will draw a circle if you bring the stuff. Success means fewer goats, failure means more."
+    }
+  },
   "nodes": {
     "gt_first": {
       "text": "Hey Jimmy! Welcome to Goat Town! The Light gives us strength, the Light gives us hope, and the Light... uhh. Shoot. I forgot the rest. Anyway, I'm Jimmy. Who are you?",

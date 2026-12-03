@@ -420,6 +420,60 @@
       ]
     }
   ],
+  "quests": {
+    "grove_q_abc": {
+      "title": "Educational Tapes",
+      "summary": "Jimmy is teaching the alphabet, one letter a week, and needs YMCA tapes. Lots."
+    },
+    "grove_q_bath": {
+      "title": "Penny Bath",
+      "summary": "Jimmy wants a whole tub of pennies to soak in for bronzing, riches and a green tint."
+    },
+    "grove_q_clean": {
+      "title": "Squid Spa",
+      "summary": "Jimmy wants the smelliest squids, big and small, for a proper bath with tea."
+    },
+    "grove_q_dance": {
+      "title": "Dancing In The Rain",
+      "summary": "Jimmy wants to dance in the rain, this time with music. He insists it is safe."
+    },
+    "grove_q_food": {
+      "title": "Healthy Fridge",
+      "summary": "Jimmy needs food to fill his fridge. He won't eat it, but it will look healthy."
+    },
+    "grove_q_golem": {
+      "title": "Wise Golem",
+      "summary": "Jimmy wants mossy cobblestone so his golem gets old, wise and careful around the mushrooms."
+    },
+    "grove_q_mafia": {
+      "title": "Cheese Mafia",
+      "summary": "Jimmy owes a mountain of cheese and a big silver note by next week, or he's donuts."
+    },
+    "grove_q_paint": {
+      "title": "Earth Paintings",
+      "summary": "Jimmy wants earth paintings of the bond between Jimmies and nature. The trees want them as jewellery."
+    },
+    "grove_q_rain": {
+      "title": "Rain Anthem",
+      "summary": "Jimmy wants the Here Comes the Rain tape to blast from the World Tree and hint at the gods."
+    },
+    "grove_q_sing": {
+      "title": "Goo Earplugs",
+      "summary": "Jimmy wants goo to squish in his ears so he can't hear, think or remember his name."
+    },
+    "grove_q_stars": {
+      "title": "Stargazing Set",
+      "summary": "Jimmy needs three specific tapes for the perfect stargazing set. You can come too."
+    },
+    "grove_q_top10": {
+      "title": "Top Ten Catches",
+      "summary": "Jimmy is ranking his best catches, from a boot to a talking catfish. Number one is secret."
+    },
+    "grove_q_trap": {
+      "title": "Rabbit Bear Traps",
+      "summary": "Jimmy wants bear traps for rabbits, very small bears. He has never trapped anything."
+    }
+  },
   "nodes": {
     "first_meeting": {
       "text": "Oh! Hey, Jimmy! Welcome to the Grove! It's customary for newcomers to hand out grapes. They grow all over. Did you bring any grapes?",

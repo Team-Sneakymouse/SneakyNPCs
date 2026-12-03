@@ -358,6 +358,56 @@
       ]
     }
   ],
+  "quests": {
+    "dwarven_q_courage": {
+      "title": "Power Rangers",
+      "summary": "Jimmy wants courage from five coloured Jimmies kicking monsters. Find the tape and some flasks."
+    },
+    "dwarven_q_doll": {
+      "title": "The Cursed Doll",
+      "summary": "A Jimmy doll with Jimmy's face keeps returning to his pillow. He wants oil and dynamite."
+    },
+    "dwarven_q_holy": {
+      "title": "Holy Water Science",
+      "summary": "Jimmy reasons that clean water is holy, so he needs soap to make the lake holy."
+    },
+    "dwarven_q_hunt": {
+      "title": "Kraken On Land",
+      "summary": "Jimmy wants to lure the Kraken onto land with honey, meat and grapes, then bonk it."
+    },
+    "dwarven_q_insure": {
+      "title": "Sticky Insurance",
+      "summary": "Jimmy wants a policy covering dragons, ghosts and Grove Jimmy. It needs writs and a book."
+    },
+    "dwarven_q_letter": {
+      "title": "Character Reference",
+      "summary": "Jimmy has a letter vouching for his rock-licking. Sign it and take some writs."
+    },
+    "dwarven_q_mold": {
+      "title": "Mold Poll",
+      "summary": "Jimmy wants you to take ballots round town, yays and nays, so he can publish pseudo science."
+    },
+    "dwarven_q_rival": {
+      "title": "Hypothetical Revenge",
+      "summary": "Jimmy needs eggs and bricks for a plan he won't explain. Deniability is included."
+    },
+    "dwarven_q_rocks": {
+      "title": "Kobold Rocks",
+      "summary": "Jimmy needs four kinds of rocks to pay the kobolds, who accept shinies and bottle caps."
+    },
+    "dwarven_q_runes": {
+      "title": "The Runecarp",
+      "summary": "Fish swim past the runestones and learn letters. Jimmy wants the whole set to read the message."
+    },
+    "dwarven_q_swammie": {
+      "title": "Swammie Supply",
+      "summary": "Jimmy needs a stock of the new fancy stuff that keeps a dwarf mining for days."
+    },
+    "dwarven_q_train": {
+      "title": "Training Anthem",
+      "summary": "Training is tomorrow and Jimmy needs a heroic song for his big speech."
+    }
+  },
   "nodes": {
     "first_meeting": {
       "text": "Hoy, Jimmy! A fresh face in the Dwarven District! You been to the mine yet? Every Jimmy visits the mine first. Pickaxes are in the barrel, help yourself.",

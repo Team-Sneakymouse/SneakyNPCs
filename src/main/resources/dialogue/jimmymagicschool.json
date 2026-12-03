@@ -296,6 +296,36 @@
       ]
     }
   ],
+  "quests": {
+    "magicschool_q_apples": {
+      "title": "Thorny Apples",
+      "summary": "Jimmy wants apples that only grow in thorny Darkvale bushes. Reaching in builds character."
+    },
+    "magicschool_q_break": {
+      "title": "Essay Emergency",
+      "summary": "Jimmy's history essay is a week late and he needs help quickly."
+    },
+    "magicschool_q_cert": {
+      "title": "Final Presentation",
+      "summary": "Jimmy must show he has mastered every spell, so he needs spell packs and a smoke machine."
+    },
+    "magicschool_q_extra": {
+      "title": "Cheese For Credit",
+      "summary": "Jimmy's professor is a cheese guy, so he needs a lot of cheese for extra credit."
+    },
+    "magicschool_q_fail": {
+      "title": "Saving Jimmy's Grades",
+      "summary": "You're saving Jimmy's grades. If he passes, he'll paint you standing."
+    },
+    "magicschool_q_nerd": {
+      "title": "Arcane Homework",
+      "summary": "Jimmy needs arcane scrolls for his studies and thanks you with a skill shard."
+    },
+    "magicschool_q_shroom": {
+      "title": "Lunch Period",
+      "summary": "Jimmy needs truffles and bread for lunch and hands you starter truffles."
+    }
+  },
   "nodes": {
     "first_meeting": {
       "text": "Salutations! Er, I mean, hey Jimmy! Welcome to the Magic School, floating high above the city. Here to enroll? You'll need a wand, a spellbook and an orb.",

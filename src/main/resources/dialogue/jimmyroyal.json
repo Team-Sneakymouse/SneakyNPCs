@@ -394,6 +394,48 @@
       ]
     }
   ],
+  "quests": {
+    "royal_q_coin": {
+      "title": "The Cursed Coin",
+      "summary": "Jimmy found a cursed coin on his walk. He'll decurse it with holy scrolls, blood and a soulstone, then bank it."
+    },
+    "royal_q_ghost": {
+      "title": "Ghosted By Fish",
+      "summary": "A fishmonger ghosted Jimmy instead of selling him a big catfish. He wants you to do the fishing."
+    },
+    "royal_q_kraken": {
+      "title": "A Baby Kraken",
+      "summary": "After pirates took his great-uncle's yacht, Jimmy wants a kraken. Fetch him a baby, peasant."
+    },
+    "royal_q_orb": {
+      "title": "The Right Orb",
+      "summary": "Jimmy demands a 67 model Brickton Dynamics Orb attuned to old Brickton. The last one was wrong, and he wants a refund."
+    },
+    "royal_q_rally": {
+      "title": "Royal Rally",
+      "summary": "Jimmy wants the YMCA tape so all of Royal can move as one. Everyone does the arms, peasant."
+    },
+    "royal_q_rich": {
+      "title": "Keeping Appearances",
+      "summary": "Jimmy must maintain appearances and wants the most expensive paintings in Royal, right away."
+    },
+    "royal_q_seven": {
+      "title": "Lucky Sevens",
+      "summary": "Everyone says seven is lucky. Jimmy wants seven lucky sevens to become the luckiest Jimmy in the city."
+    },
+    "royal_q_stache": {
+      "title": "A Grander Stache",
+      "summary": "Jimmy's mustache isn't up to Royal standards. He needs materials for a new, grand, sweeping one."
+    },
+    "royal_q_steak": {
+      "title": "A Fine Steak",
+      "summary": "No Jimmy here has eaten a fine meal. Jimmy will cook a steak with wine, meat and truffles."
+    },
+    "royal_q_wallet": {
+      "title": "Lost Papers",
+      "summary": "Jimmy lost his papers, probably in the DMZ. Fetch his paystub, playing card and necromancy scroll. Don't ask."
+    }
+  },
   "nodes": {
     "first": {
       "text": "Oh. Hello, peasant. Are you even ALLOWED in the Royal district? Papers, please. Come now, don't waste a Royal's time.",

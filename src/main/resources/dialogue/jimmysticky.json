@@ -380,6 +380,52 @@
       ]
     }
   ],
+  "quests": {
+    "sticky_q_alibi": {
+      "title": "Holy Alibis",
+      "summary": "Jimmy wants a pile of stamped and signed holy papers that smell like Paladin, plus blanks to practise his signature."
+    },
+    "sticky_q_bomb": {
+      "title": "The Cheese Bomb",
+      "summary": "It's a cheese bomb for goat boy's surprise party: confetti, but cheddar. Don't spoil it."
+    },
+    "sticky_q_bury": {
+      "title": "Silent Shovel",
+      "summary": "Jimmy has a shovel out back and a job you never saw. He pays for your silence in something that tastes like nothing."
+    },
+    "sticky_q_chickens": {
+      "title": "Eggs In, Chickens Out",
+      "summary": "Jimmy needs eggs to raise chickens. Good ones guard the vault, and the bad ones are just breakfast."
+    },
+    "sticky_q_den": {
+      "title": "Jimmy's Den",
+      "summary": "Jimmy wants a dungeon owing you a favor. Well, a den. He needs chains and a cage for it."
+    },
+    "sticky_q_economy": {
+      "title": "Sticky Economics",
+      "summary": "Jimmy offers a partnership: you bring the goo, he handles the economics. All paper here is sticky."
+    },
+    "sticky_q_fairy": {
+      "title": "Ma's Paintings",
+      "summary": "A guy's gotta love his ma. Find Jimmy the paintings and the boys will owe you one."
+    },
+    "sticky_q_lamps": {
+      "title": "Big Lamp Tour",
+      "summary": "Jimmy wants a big lamp from every district to show people and make them want it. A Sticky one is the sample."
+    },
+    "sticky_q_love": {
+      "title": "Practice Gifts",
+      "summary": "Jimmy needs an empty book, sprinkles and glue for a love gift. He ate the first batch of chocolate out of nerves."
+    },
+    "sticky_q_radiant": {
+      "title": "Radiant Paintings",
+      "summary": "Jimmy says we look, we learn, then we see. Find the paintings and you get a cut."
+    },
+    "sticky_q_soup": {
+      "title": "Cheese Soup",
+      "summary": "Jimmy wants hot soup with extra cheese. The cheese on top of the cheese is where the love is."
+    }
+  },
   "nodes": {
     "st_first": {
       "text": "Ehhh, Jimmy! This your first time in Sticky District? You gotta try the goo. Grab it with your hands, shake it off ya. Useful sticky stuff. Name's Jimmy. Yours?",

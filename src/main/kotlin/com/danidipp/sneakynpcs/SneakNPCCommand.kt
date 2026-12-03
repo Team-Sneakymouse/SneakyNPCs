@@ -24,6 +24,7 @@ object SneakNPCCommand {
         root.then(OpenGUI3Command.createCommand("talk", talk = true))
         root.then(OpenGUI3Command.createResetCommand())
         root.then(QuestCommand.createCommand())
+        root.then(com.danidipp.sneakynpcs.commands.QuestLogCommand.adminCommand())
         root.then(ReputationCommand.createCommand())
         root.then(WalletCommand.createCommand())
     }

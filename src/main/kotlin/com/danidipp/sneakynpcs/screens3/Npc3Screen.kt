@@ -102,6 +102,7 @@ internal class Npc3Screen(
     // --- the hub: portrait, standing, up to four option plaques, reputation; the ledger over the hidden inventory
 
     private fun hubTitle(): Component {
+        readyQuest = if (config.options.any { it.action == Npc3Action.Quests }) com.danidipp.sneakynpcs.talk.QuestBook.readyAt(player, npc.id) else null
         val t = header(Npc3Layout.HUB_TOP)
         val nameEnd = Npc3Layout.NAME_X + Npc3Text.nameWidth(config.name)
         if (config.title.isNotBlank() && nameEnd + 8 + Npc3Text.width(config.title) <= Npc3Layout.RIGHT) {
@@ -115,7 +116,8 @@ internal class Npc3Screen(
         config.options.forEachIndexed { i, option ->
             val y = Npc3Layout.rowY(i)
             t.text(Npc3Layout.OPTION_TEXT_X, y, Npc3Text.fit(option.label, OPTION_WIDTH), CREAM)
-            t.text(Npc3Layout.OPTION_TEXT_X, y + 8, Npc3Text.fit(option.hint, OPTION_WIDTH), MUTED)
+            val ready = option.action == Npc3Action.Quests && readyQuest != null
+            t.text(Npc3Layout.OPTION_TEXT_X, y + 8, Npc3Text.fit(hint(option), OPTION_WIDTH), if (ready) Npc3Layout.READY_GREEN else MUTED)
         }
 
         val next = nextStanding(rep)
@@ -134,6 +136,25 @@ internal class Npc3Screen(
         val last = Npc3Memory.lastPurchase(player, npc.id)
         t.center(88, 181, Npc3Text.fit(if (last != null) "You last bought $last here" else "Your first time at this counter", 154), MUTED)
         return t.build()
+    }
+
+    /** a quest of this NPC's the character can hand in now (worked out when the hub draws) */
+    private var readyQuest: com.danidipp.sneakynpcs.talk.QuestBook.Active? = null
+
+    /** The row's second line; the Quests row says what's ready or how many are on the go. */
+    private fun hint(option: Npc3Option): String {
+        if (option.action != Npc3Action.Quests) return option.hint
+        readyQuest?.let { return "Hand in: ${it.quest.title}" }
+        val n = com.danidipp.sneakynpcs.talk.QuestBook.active(player).size
+        return if (n == 0) "None on the go" else "$n on the go"
+    }
+
+    /** The Quests row: straight to the turn-in if one of this NPC's quests is ready, else the quest log. */
+    private fun openQuests() {
+        val ready = com.danidipp.sneakynpcs.talk.QuestBook.readyAt(player, npc.id)
+        player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
+        if (ready != null && Npc3Talk(plugin, config, npc, player, ready.dialogue).open(ready.quest.turnIn)) return
+        Npc3QuestLog(plugin, player, config to npc).open()
     }
 
     /** segments of [Npc3Text.BAR] from x: the first fraction of them in colour, the rest empty */
@@ -166,7 +187,7 @@ internal class Npc3Screen(
         for (row in 0..3) for (col in 0..2) inv.setItem(Npc3Layout.slot(col, row), portrait)
         config.options.forEachIndexed { i, option ->
             inv.setItem(Npc3Layout.slot(3, i), optionIcon(option))
-            val label = button(option.label, listOf(option.hint))
+            val label = button(option.label, listOf(hint(option)))
             for (col in 4..8) inv.setItem(Npc3Layout.slot(col, i), label)
         }
         val rep = reputation()
@@ -354,7 +375,7 @@ internal class Npc3Screen(
                 val option = config.options.getOrNull(raw / 9) ?: return
                 when (val action = option.action) {
                     is Npc3Action.Shop -> openShop(action.menu, option.label)
-                    Npc3Action.Sell -> firstShop?.let { openShop(it, "Wares") } ?: fail("${config.name} isn't buying.")
+                    Npc3Action.Quests -> openQuests()
                     Npc3Action.Leave -> player.closeInventory()
                     is Npc3Action.Legacy -> openLegacy(action.menu)
                     is Npc3Action.Talk -> openTalk(action.dialogue)

@@ -62,7 +62,7 @@ class Npc3ConfigTest {
         }
         val config = Npc3Config.build(npc("ValerianVinisto", root), entry)
 
-        assertEquals(listOf("Deeds & Property", "Brickton", "Sell goods", "Farewell"), config.options.map { it.label })
+        assertEquals(listOf("Deeds & Property", "Brickton", "Quests", "Farewell"), config.options.map { it.label })
         assertNull(config.options[0].iconModel)
         assertEquals("lom:district_crest_brickton", config.options[1].iconModel)
     }

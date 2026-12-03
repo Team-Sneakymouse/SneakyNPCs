@@ -222,7 +222,7 @@ function serialise(d) {
     if (k === "next" && v === "") return undefined;
     return v;
   }));
-  const out = { npc: d.npc, label: d.label, hint: d.hint, voice: d.voice, speed: d.speed, entries: d.entries, nodes: d.nodes };
+  const out = { npc: d.npc, label: d.label, hint: d.hint, voice: d.voice, speed: d.speed, entries: d.entries, quests: d.quests, nodes: d.nodes };
   if (d.editor) out.editor = d.editor;
   return JSON.stringify(clean(out), null, 2) + "\n";
 }

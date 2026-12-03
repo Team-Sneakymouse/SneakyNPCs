@@ -26,6 +26,8 @@ data class Dialogue(
     val entries: List<Entry>,
     val nodes: Map<String, DialogueNode>,
     val warnings: List<String>,
+    /** quests found in this file (flags `<quest>_taken` / `<quest>_done`), with titles from its optional `quests` block */
+    val quests: List<Quest> = emptyList(),
 ) {
     data class Voice(val sound: String, val pitch: Float, val variance: Float, val volume: Float, val every: Int)
     /** [node] plus [also]: one of them is picked at random each time this entry starts the talk */
@@ -47,6 +49,20 @@ data class Dialogue(
                 parse(npcId, stream).also { d -> d.warnings.forEach { logger?.warning("Dialogue '$npcId': $it") } }
             }.onFailure { logger?.warning("Dialogue '$npcId' couldn't be read: ${it.message}") }
         }.getOrNull()
+
+        /** The ids (file names, lower case) of every dialogue in the jar. */
+        val ids: List<String> by lazy {
+            runCatching {
+                val jar = java.io.File(Dialogue::class.java.protectionDomain.codeSource.location.toURI())
+                java.util.jar.JarFile(jar).use { f ->
+                    f.entries().asSequence().map { it.name }.filter { it.startsWith("dialogue/") && it.endsWith(".json") }
+                        .map { it.removePrefix("dialogue/").removeSuffix(".json") }.sorted().toList()
+                }
+            }.onFailure { logger?.warning("Couldn't list the dialogue files: ${it.message}") }.getOrDefault(emptyList())
+        }
+
+        /** Every dialogue in the jar that loads. */
+        fun all(): List<Dialogue> = ids.mapNotNull { of(it) }
 
         fun parse(npcId: String, stream: InputStream): Dialogue {
             val root = stream.use { JsonParser.parseReader(InputStreamReader(it, Charsets.UTF_8)).asJsonObject }
@@ -92,8 +108,10 @@ data class Dialogue(
                     if (o.once && !onceIds.add(o.id)) warnings += "once-only option id '${o.id}' is used twice; they share one memory"
                 }
             }
+            val quests = findQuests(nodes, entries, root.obj("quests"), warnings)
             return Dialogue(
-                npcId = npcId,
+                quests = quests,
+                npcId = root.str("npc") ?: npcId,
                 label = root.str("label") ?: "Talk",
                 hint = root.str("hint") ?: "Have a word",
                 voice = voice,
@@ -103,6 +121,39 @@ data class Dialogue(
                 warnings = warnings,
             )
         }
+
+        /**
+         * Every quest the file hands out: an action that sets `<quest>_taken`. Its turn-in is the entry that opens on
+         * `<quest>_taken` with `has` checks (the `<short>_tin` notice, or an older payoff scene), else the answer that
+         * checks `has` and sets `<quest>_done`. Title and summary come from the file's `quests` block.
+         */
+        private fun findQuests(nodes: Map<String, DialogueNode>, entries: List<Entry>, meta: JsonObject?, warnings: MutableList<String>): List<Quest> {
+            fun flags(actions: List<Action>) = actions.map { if (it is Action.Once) it.action else it }.filterIsInstance<Action.SetFlag>().filter { it.set }.map { it.flag }
+            val ids = LinkedHashSet<String>()
+            for (n in nodes.values) {
+                (flags(n.actions) + n.options.flatMap { flags(it.actions) }).filter { it.endsWith(TAKEN) }.forEach { ids += it.removeSuffix(TAKEN) }
+            }
+            return ids.map { id ->
+                val taken = Condition.Flag(id + TAKEN, true)
+                val entry = entries.firstOrNull { e -> taken in e.conditions && e.conditions.any { it is Condition.Has } }
+                var node = entry?.node
+                var items = entry?.conditions?.filterIsInstance<Condition.Has>().orEmpty()
+                if (entry == null) {
+                    for (n in nodes.values) {
+                        val o = n.options.firstOrNull { o -> o.conditions.any { it is Condition.Has } && (id + DONE) in flags(o.actions) } ?: continue
+                        node = n.id
+                        items = o.conditions.filterIsInstance<Condition.Has>()
+                        break
+                    }
+                }
+                val m = meta?.obj(id)
+                if (m == null && meta != null) warnings += "quest '$id' has no title in the quests block"
+                Quest(id, m?.str("title")?.let(::clean) ?: Quest.fallbackTitle(id), m?.str("summary")?.let(::clean) ?: "", node, items)
+            }
+        }
+
+        const val TAKEN = "_taken"
+        const val DONE = "_done"
 
         /** [where] names the spot (entry or answer), so a chance roll can be remembered for it */
         private fun conditions(arr: List<JsonElement>, where: String) = arr.mapIndexedNotNull { i, el ->
@@ -149,6 +200,17 @@ data class Dialogue(
         private fun JsonObject.bool(k: String) = get(k)?.takeIf { it.isJsonPrimitive }?.asBoolean ?: false
         private fun JsonObject.obj(k: String) = get(k)?.takeIf { it.isJsonObject }?.asJsonObject
         private fun JsonObject.arr(k: String): List<JsonElement> = (get(k) as? JsonArray)?.toList() ?: emptyList()
+    }
+}
+
+/**
+ * A quest from a dialogue file: accepted when `<id>_taken` is set, finished when `<id>_done` is. [turnIn] is the node
+ * the talk opens at when the character can hand it in (null if the file has none), [items] what it asks for.
+ */
+data class Quest(val id: String, val title: String, val summary: String, val turnIn: String?, val items: List<Condition.Has>) {
+    companion object {
+        /** "brick_q_lunch" -> "Lunch" */
+        fun fallbackTitle(id: String) = id.substringAfter("_q_").split('_').joinToString(" ") { it.replaceFirstChar(Char::uppercase) }
     }
 }
 

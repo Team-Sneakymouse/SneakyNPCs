@@ -12,8 +12,6 @@ import com.danidipp.sneakynpcs.talk.Dialogue
 import com.danidipp.sneakynpcs.talk.DialogueMemory
 import com.danidipp.sneakynpcs.talk.DialogueNode
 import com.danidipp.sneakynpcs.talk.DialogueOption
-import com.sneakyitems.util.magicitems.MagicItemBehaviorKeys
-import com.sneakyitems.util.magicitems.MagicItems
 import com.sneakyutils.signals.ChronicleEvent
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
 import io.papermc.paper.datacomponent.DataComponentTypes
@@ -78,7 +76,12 @@ internal class Npc3Talk(
 
     override fun getInventory() = inventory
 
-    fun open(): Boolean {
+    /** Starts the talk at its first passing entry, or straight at node [at] (a quest turn-in from the Quests row). */
+    fun open(at: String? = null): Boolean {
+        if (at != null && at in dialogue.nodes) {
+            enter(at, first = true)
+            return true
+        }
         val entry = dialogue.entries.firstOrNull { it.node in dialogue.nodes && passes(it.conditions) } ?: return false
         enter(pickOpener(entry), first = true)
         return true
@@ -341,45 +344,25 @@ internal class Npc3Talk(
         }
     }
 
-    /** How many of MagicItem [item] the player carries. */
-    private fun carried(item: String): Int =
-        player.inventory.contents.sumOf { s -> if (s != null && MagicItemBehaviorKeys.readMagicItemName(s) == item) s.amount else 0 }
+    private fun carried(item: String) = com.danidipp.sneakynpcs.talk.QuestBook.carried(player, item)
 
     /** Every take action in [actions] can be paid from what the player carries (takes of one item add up). */
     private fun canPay(actions: List<Action>) = actions.map { if (it is Action.Once) it.action else it }.filterIsInstance<Action.TakeItem>()
         .groupBy { it.item }.all { (item, takes) -> carried(item) >= takes.sumOf { it.amount } }
 
     private fun take(a: Action.TakeItem) {
-        var remaining = a.amount
-        val removed = mutableListOf<ItemStack>()
-        val inv = player.inventory
-        for (slot in 0 until inv.size) {
-            if (remaining <= 0) break
-            val stack = inv.getItem(slot) ?: continue
-            if (MagicItemBehaviorKeys.readMagicItemName(stack) != a.item) continue
-            val n = minOf(stack.amount, remaining)
-            removed += stack.clone().apply { amount = n }
-            remaining -= n
-            if (stack.amount <= n) inv.setItem(slot, null) else inv.setItem(slot, stack.clone().apply { amount = stack.amount - n })
-        }
-        if (remaining > 0) plugin.logger.warning("Dialogue '${npc.id}': ${player.name} was $remaining short of ${a.item}")
+        val removed = com.danidipp.sneakynpcs.talk.QuestBook.take(player, a.item, a.amount)
+        val short = a.amount - removed.sumOf { it.amount }
+        if (short > 0) plugin.logger.warning("Dialogue '${npc.id}': ${player.name} was $short short of ${a.item}")
         if (removed.isNotEmpty()) plugin.inventoryTransactionLogger.log(player = player, removedItems = removed, addedItems = emptyList())
     }
 
     private fun give(a: Action.GiveItem) {
-        val magic = MagicItems.getMagicItemFromString(a.item) ?: run {
+        val given = com.danidipp.sneakynpcs.talk.QuestBook.give(player, a.item, a.amount) ?: run {
             plugin.logger.warning("Dialogue '${npc.id}': item '${a.item}' doesn't exist; ${player.name} got nothing")
             return
         }
-        val template = magic.createFor(player, a.amount)
-        var remaining = a.amount
-        val max = template.maxStackSize.coerceAtLeast(1)
-        while (remaining > 0) {
-            val stack = template.clone().apply { amount = minOf(max, remaining) }
-            remaining -= stack.amount
-            player.inventory.addItem(stack).values.forEach { player.world.dropItemNaturally(player.location, it) }
-        }
-        plugin.inventoryTransactionLogger.log(player = player, removedItems = emptyList(), addedItems = listOf(template.clone().apply { amount = a.amount }))
+        plugin.inventoryTransactionLogger.log(player = player, removedItems = emptyList(), addedItems = listOf(given))
     }
 
     /** {name} is the character's name from SneakyCharacterManager; PlaceholderAPI placeholders are filled in. */

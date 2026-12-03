@@ -18,8 +18,11 @@ import java.io.InputStreamReader
 internal sealed interface Npc3Action {
     /** opens the Screens 3 shop on this shop menu */
     data class Shop(val menu: ShopMenu) : Npc3Action
-    /** opens the shop on the first shop, where the sell box is */
-    data object Sell : Npc3Action
+    /**
+     * the quest log; if this NPC has a quest the character can hand in right now, their talk at its turn-in instead.
+     * It took Sell's place (Rob, 2026-12-03): selling works in Browse wares.
+     */
+    data object Quests : Npc3Action
     data object Leave : Npc3Action
     /** talk to the NPC: their dialogue tree (talk/Dialogue.kt) on the talk screen */
     data class Talk(val dialogue: com.danidipp.sneakynpcs.talk.Dialogue) : Npc3Action
@@ -89,10 +92,12 @@ internal data class Npc3Config(
                     is ExternalMenu -> Npc3Option(custom ?: externalLabel(menu), labels?.getString("${key}_hint") ?: "Step this way", Material.ENDER_EYE, Npc3Action.Legacy(menu))
                     else -> legacy(menu, custom)
                 }
-                // the sell row follows the last shop
-                if (menu === lastShop) {
-                    options += Npc3Option(labels?.getString("sell") ?: "Sell goods", "Trade goods for coin", Material.GOLD_NUGGET, Npc3Action.Sell)
-                }
+                // the quests row follows the last shop, where Sell goods was (Rob, 2026-12-03)
+                if (menu === lastShop) options += questsRow(labels)
+            }
+            // an NPC with quests in its dialogue but no shop still gets the row, after Talk
+            if (lastShop == null && com.danidipp.sneakynpcs.talk.Dialogue.of(npc.id)?.quests?.isNotEmpty() == true) {
+                options.add(minOf(1, options.size), questsRow(labels))
             }
             if (options.size > MAX_OPTIONS) {
                 warnings += "has ${options.size} options; showing the first $MAX_OPTIONS: ${options.drop(MAX_OPTIONS).joinToString { it.label }} left out"
@@ -114,6 +119,12 @@ internal data class Npc3Config(
                 warnings = warnings,
             )
         }
+
+        private fun questsRow(labels: ConfigurationSection?) =
+            Npc3Option(labels?.getString("quests") ?: "Quests", "Quests you've taken on", Material.WRITABLE_BOOK, Npc3Action.Quests)
+
+        /** The NPC's display name from the jar table, or its id spaced out ("JimmyBrickton" -> "Jimmy Brickton"). */
+        fun nameOf(npcId: String): String = table?.getConfigurationSection(tableKey(npcId))?.getString("name") ?: spaced(npcId)
 
         private fun legacy(menu: NPCMenu, custom: String?): Npc3Option {
             val (label, hint, icon) = when (menu.type) {

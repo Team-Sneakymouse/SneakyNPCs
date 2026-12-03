@@ -363,6 +363,52 @@
       ]
     }
   ],
+  "quests": {
+    "brick_q_air": {
+      "title": "Airship Snacks",
+      "summary": "Jimmy needs snacks for his airship trip and a flare to call it. No flare, no ride."
+    },
+    "brick_q_dad": {
+      "title": "Dad's Loft",
+      "summary": "Jimmy's dad has bare walls and needs fire paintings to impress the God of Bricks."
+    },
+    "brick_q_deed": {
+      "title": "The Lost Deed",
+      "summary": "Jimmy lost the deed to his own house. Whoever finds it gets to live there now."
+    },
+    "brick_q_eat": {
+      "title": "Burger Champ",
+      "summary": "Jimmy is training for the Brickton burger-eating contest and needs lots of practice burgers."
+    },
+    "brick_q_fish": {
+      "title": "Know Your Fish",
+      "summary": "Jimmy says a real Brickton Jimmy knows his fish. Catch one of each local kind to prove it."
+    },
+    "brick_q_lunch": {
+      "title": "Jimmy's Lunch",
+      "summary": "Jimmy wants a boxed pizza and a cola from the shop round the corner. He pays in holy writs."
+    },
+    "brick_q_mix": {
+      "title": "The Mixtape",
+      "summary": "Jimmy's walk needs a soundtrack. Find him the classics and something dwarven for jump training."
+    },
+    "brick_q_oil": {
+      "title": "Oil Change",
+      "summary": "The automobiles need oil changes, so Jimmy needs oil and tin cans. Ninety-nine lots."
+    },
+    "brick_q_owe": {
+      "title": "Brick Debt",
+      "summary": "Jimmy owes another Jimmy hundreds of bricks and the paladins are involved. He is begging."
+    },
+    "brick_q_rats": {
+      "title": "Five Rats",
+      "summary": "Jimmy is building rat traps from boxes, tape and glue. The plan ends with a box in the river."
+    },
+    "brick_q_shiny": {
+      "title": "Shiny Fisher",
+      "summary": "Jimmy won't respect you until you've caught a shiny version of every fish."
+    }
+  },
   "nodes": {
     "first": {
       "text": "HEY! Watch it, pal, I'm walking here! ...Oh, you're new. Welcome to Brickton. Every Brickton Jimmy carries a brick. So where's yours, huh?",

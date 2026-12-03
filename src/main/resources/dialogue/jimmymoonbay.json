@@ -367,6 +367,56 @@
       ]
     }
   ],
+  "quests": {
+    "moonbay_q_bday": {
+      "title": "Party Presents",
+      "summary": "Jimmy is throwing a party but only knows you and the gulls. Gulls bring no presents, so bring something sweet."
+    },
+    "moonbay_q_crush": {
+      "title": "Out Of My League",
+      "summary": "Jimmy has a crush on the bait shop lady or the moon, he can't decide. He needs sweets and rare flowers."
+    },
+    "moonbay_q_dentist": {
+      "title": "Fish Dentistry",
+      "summary": "Jimmy needs dentist gear, bolts and a lot of wine. He tested it on a fish, and the fish is fine."
+    },
+    "moonbay_q_future": {
+      "title": "Buddy Jimmys",
+      "summary": "Jimmy's plan is a buddy Jimmy for every Jimmy. He needs a light painting and the Final Countdown tape."
+    },
+    "moonbay_q_gravy": {
+      "title": "Five Brown Pools",
+      "summary": "Jimmy wants inflatable pools in five shades of brown for the gravy boat, which is always a week away."
+    },
+    "moonbay_q_grill": {
+      "title": "Cookout Supplies",
+      "summary": "The deck is done and the grill is hot. Jimmy needs meat and plenty of torches, because fire likes friends."
+    },
+    "moonbay_q_lock": {
+      "title": "Five Locks",
+      "summary": "Jimmy locked five locks on one door from the outside, for safety. Now he needs a way back in."
+    },
+    "moonbay_q_magic": {
+      "title": "The Box Trick",
+      "summary": "Jimmy wants a big scary box with fake spikes. He steps in, shuts the lid, and that's the trick."
+    },
+    "moonbay_q_monkey": {
+      "title": "Monkey Bait",
+      "summary": "Jimmy is baiting monkeys with bananas and one golden banana. Monkeys see gold and lose their minds."
+    },
+    "moonbay_q_scoot": {
+      "title": "Lost Scoot Badges",
+      "summary": "The city once ran a scoots program with ten badges, all lost to time and couches. Jimmy wants them found."
+    },
+    "moonbay_q_shark": {
+      "title": "Shark Repellent",
+      "summary": "Jimmy is brewing homebrew shark repellent from meat and blood. Sharks will smell it and go bother Southshire."
+    },
+    "moonbay_q_snail": {
+      "title": "The Racing Snail",
+      "summary": "Jimmy needs a striped racing snail for the bug race. It doesn't have to be fast, only look fast."
+    }
+  },
   "nodes": {
     "first": {
       "text": "Ahoy Jimmy! Welcome to Moonbay, relaxation capital of Moonwell Pass! You ever fish before? Everybody fishes here. Even the fish fish.",

@@ -347,6 +347,48 @@
       ]
     }
   ],
+  "quests": {
+    "slums_q_bread": {
+      "title": "Plant Meat Bread",
+      "summary": "Jimmy is pitching breadXX"
+    },
+    "slums_q_grave": {
+      "title": "Zombie Pickpocket",
+      "summary": "Jimmy learned you can pickpocket zombies. He wants necromancy scrolls and goo so he can raise them and rob them again."
+    },
+    "slums_q_jury": {
+      "title": "Stuffed Jimmy",
+      "summary": "Jimmy got jury duty, so he's making a stuffed Jimmy to sit in his seat. Nobody will know."
+    },
+    "slums_q_pig": {
+      "title": "Pig Vigil",
+      "summary": "Jimmy is holding a vigil for his pig, with torches all over the Slums. Then he wants a new, smarter pig."
+    },
+    "slums_q_rich": {
+      "title": "Lucky Day",
+      "summary": "Jimmy feels it in his muk: today is his lucky day. Bring casino chests and he'll be rich by sunrise."
+    },
+    "slums_q_room": {
+      "title": "Roomies",
+      "summary": "Jimmy wants you to build a shack next to his from trash can blocks. Live anywhere in the Slums, except Slum Tower."
+    },
+    "slums_q_rumor": {
+      "title": "Burnt Muk Rumor",
+      "summary": "Jimmy wants to start a rumor that he always smells like burnt muk. He needs you to cook up a pile of it."
+    },
+    "slums_q_soup": {
+      "title": "Infinite Soup",
+      "summary": "Jimmy invented infinite soup: a bowl and a sad story. You cry in it, drink it, and cry again."
+    },
+    "slums_q_stick": {
+      "title": "The Long Stick",
+      "summary": "Jimmy wants a really long stick made of magic wands, tape and glue, so nobody out-sticks him again."
+    },
+    "slums_q_whisper": {
+      "title": "Wall Whispers",
+      "summary": "Something whispers behind Jimmy's walls every night, pranks or ghosts. He needs a jukebox and tapes to drown it out."
+    }
+  },
   "nodes": {
     "first": {
       "text": "Hey Jimmy, welcome to the Slums! Mind the muk. That's the brown stuff. Also the other brown stuff. Ya can dig it right up with your hands!",

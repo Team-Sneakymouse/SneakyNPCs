@@ -533,6 +533,72 @@
       ]
     }
   ],
+  "quests": {
+    "darkvale_q_arson": {
+      "title": "Gary's Safety Plan",
+      "summary": "Jimmy is gathering torches, oil and molotovs. He will move Gary first, who is everything-proof."
+    },
+    "darkvale_q_bait": {
+      "title": "Convincing Jimmy",
+      "summary": "Jimmy is assembling the most convincing Jimmy yet, from meat, bones, leather and blood."
+    },
+    "darkvale_q_bats": {
+      "title": "Bat Hero",
+      "summary": "Bats like you now. Jimmy has a chore for you, and a bat is currently on your head."
+    },
+    "darkvale_q_burnbook": {
+      "title": "The Book Burning",
+      "summary": "Jimmy wants to roast a pile of spruce, petals and one lava eel until it is a pamphlet."
+    },
+    "darkvale_q_crown": {
+      "title": "The Black Crown",
+      "summary": "Jimmy needs black petals only. Anything slightly purple makes the devil laugh at him."
+    },
+    "darkvale_q_deep": {
+      "title": "Big Black Brushes",
+      "summary": "Jimmy wants dark blooms for his painting, lots of black, like his heart and fingernails."
+    },
+    "darkvale_q_demon": {
+      "title": "Raise A Demon",
+      "summary": "Jimmy is feeding a little guy bones, wine and burgers, to raise a terrible abomination."
+    },
+    "darkvale_q_evil": {
+      "title": "Evil Enough",
+      "summary": "Jimmy needs fresh deadscales. If it isn't trying to bite you, it isn't evil enough."
+    },
+    "darkvale_q_festival": {
+      "title": "Metal Festival",
+      "summary": "Jimmy is throwing a metal festival and needs every crown you can carry. Keep it from the fire dragon."
+    },
+    "darkvale_q_fog": {
+      "title": "Rat In The Fog",
+      "summary": "A rat is loose somewhere in the city. Jimmy wants it found before it answers to him."
+    },
+    "darkvale_q_franchise": {
+      "title": "Dungeon Ambience",
+      "summary": "Jimmy is franchising dungeons and needs balls and chains. Rattling is ambience."
+    },
+    "darkvale_q_gems": {
+      "title": "Jar Opening",
+      "summary": "Jimmy needs red gems and blood to open every jar in Darkvale. Pickles for everybody."
+    },
+    "darkvale_q_paint": {
+      "title": "Hell Hound Art",
+      "summary": "Jimmy hangs paintings outside a wizard's window, hoping a three-headed dog makes him drop his wand."
+    },
+    "darkvale_q_praise": {
+      "title": "Praise The Brick",
+      "summary": "Jimmy wants you to swipe red sixes from Brickton Jimmy. His brick god won't notice."
+    },
+    "darkvale_q_souls": {
+      "title": "Rodent Science",
+      "summary": "Jimmy wants to resurrect a dead rat in a magic circle. It comes back slightly worse."
+    },
+    "darkvale_q_tapes": {
+      "title": "Bat Ears Mixtape",
+      "summary": "Jimmy says you have great taste and the ears of a bat. He needs tapes to prove it."
+    }
+  },
   "nodes": {
     "first_meeting": {
       "text": "Hey! I'm walkin' here! ...Oh, sorry Jimmy, reflex. Welcome to Darkvale. Well, the hole where it was. The gods still demand a blood tribute for entering. Bat blood preferred.",

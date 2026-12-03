@@ -24,7 +24,7 @@ typing; long speech runs onto pages with "Click to continue". Esc goes back to t
 `/sneakynpcs talk <npc> [player]` opens a conversation directly; `/sneakynpcs talkreset [player] [npc]` forgets the
 current character's once-only answers and heard nodes (and, without an npc, their flags) for testing.
 
-## Who has a dialogue (2026-12-02)
+## Who has a dialogue (2026-12-03)
 
 - Carl the Kobold (small example).
 - All 11 Jimmys (102-138 nodes each, 16-21 once-only item rewards each, 12-15 random openers each and several alternate greeting lines), written from the Jimmy quest sheet. They gossip about each other, and five rivalry groups share `jfeud_*` flags for multi-step arcs across two NPCs, each with a double-cross: Brickton / Slums / Royal, Darkvale / Magic School, Dwarven / Grove, Moonbay / Southshire, Goat Town / Sticky. Every Jimmy sets `jimmy_met_<district>` the first time you talk; Goat Town Jimmy's Great Jimmy Census rewards sets of five met Jimmys ("more than five is a waste").
@@ -84,6 +84,7 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 - **voice**: blip sound, base pitch and random spread, volume, and a blip every `every` letters. **speed**: letters
   per tick (1 = 20 a second). Text pauses after `. ! ?` and `, ; :`.
 - **editor**: node positions for the editor; the plugin ignores them.
+- **quests**: titles and summaries for the quest log (see "Quest log" below).
 
 The NPC's name, title and portrait come from `src/main/resources/npc3/screens.yml`, as on the hub.
 
@@ -97,6 +98,35 @@ and birthday, Southshire's casino, Sticky's cheese and love letter, Darkvale's t
 take the items now. `python tools/dialogue-turnin.py <file> <spec.json>` adds turn-ins from a short spec (see its
 docstring); the specs used for the Jimmys are in `tools/turnin-specs/`. The checker errors on a `_taken` flag
 that nothing reads and on an answer that sets a quest `_done` without taking anything.
+
+## Quest log, Quests row and crafting (2026-12-03)
+
+Rob (2026-12-03): the hub's **Sell goods** row is now **Quests** (selling stays in Browse wares). NPCs with a shop get
+it where Sell was; an NPC with quests in its dialogue and no shop gets it after Talk.
+
+- **Quests row**: if this NPC has a quest the character can hand in now (taken, not done, carries every `has` item of
+  its turn-in), the talk opens straight at the turn-in node. Otherwise it opens the quest log. Its hint line says
+  "Hand in: <title>" (green) or how many quests are on the go.
+- **Quest log** (`screens3/Npc3QuestLog.kt`, `/questlog` for anyone, `/sneakynpcs quests [player]` for staff): every
+  quest the current character accepted and hasn't finished, five a page, with what each asks for and how much of it
+  they carry; the chosen quest's summary and status below. From an NPC's hub that NPC's quests come first, a second
+  click on a ready one of theirs hands it in, and Esc goes back to the hub.
+- **Where quests come from** (`talk/Dialogue.kt` `findQuests`, `talk/QuestBook.kt`): any action that sets
+  `<quest>_taken` makes a quest. Its turn-in is the entry that opens on `<quest>_taken` with `has` checks (the
+  `<short>_tin` notice or an older payoff scene), else the answer that checks `has` and sets `<quest>_done`. Its items
+  are those `has` checks.
+- **Titles**: each file's optional `quests` block, `"quests": { "<quest id>": { "title": "...", "summary": "..." } }`.
+  All 124 Jimmy quests have one. Titles must fit 84 px (about 22 letters), summaries 3 lines of 156 px (about 120
+  letters); the checker enforces both and errors on a quest missing from a file that has the block. Without a title the
+  log shows the id ("brick_q_lunch" -> "Lunch"). The editor keeps the block when it saves.
+- **Craft screen** (`screens3/Npc3Craft.kt`): recipes from `src/main/resources/quest-recipes.json` in the jar (39, each
+  `make` + `amount` + `needs`; ids checked by the checker against `known-items.txt`). SneakyCrafting's recipes run on
+  MagicSpells craft spells and learn variables and cover only a handful of quest items, so this is its own small table;
+  the flare, dynamite, glue, torch, skeleton key and deck amounts follow SneakyCrafting. Opened from the log's hammer
+  box (that quest's items and their ingredients, or every recipe) or a missing item's socket. Make 1 / Make all (up to
+  16 crafts); takes and gives are logged like gifts and each craft is reported as `sneakynpcs.craft`.
+- Art: `tools/npc3_art.py` `questlog()` and `craft()` (glyphs E209-E20C, appended after the talk art); preview
+  `docs/npc3_quests_preview.png`.
 
 ## Which Citizens NPC opens which Jimmy (dev, 2026-12-02)
 

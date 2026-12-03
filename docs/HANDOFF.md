@@ -3,6 +3,9 @@
 ## What it is
 Reimagined NPC menus that run beside the old `NPCGui` menus, which stay untouched until Rob swaps them. Each screen is a 6-row chest whose **title draws the whole window** as font glyphs: art, portrait and live text. **opengui3** is the current one and copies SneakyRoamin's `/roamin` technique: smooth 4x art drawn as two title glyphs (top 128 px, bottom 100 px) covering both the chest and the player inventory, with items sitting in drawn sockets. opengui2 (`screens2/`) is the earlier take; Rob called it "cheap" and it stays as it is.
 
+## Status (2026-12-03, latest): Questing Journal
+Every NPC's first shop now ends with a **Questing Journal** (5 gold), a 3D book (`lom:questing_journal`, SneakyItems magic item `item-questing-journal`). Right-click opens `screens3/Npc3Journal.kt`, the quest log drawn as an open book (art E20B-E20C, preview `docs/npc3_journal_preview.png`). Read only. Details in `docs/dialogue.md` ("Questing Journal"). Untested in game.
+
 ## Status (2026-12-03, later): hub order, daily chat, icons
 Hub rows are now Talk, Quests, Browse wares (no Work row, no Farewell, spare rows empty) with new brass icons (`lom:npc3_icon_*`). A Jimmy's random chat opener plays only on the first talk of the day; after that Talk opens his main menu, where "Let's chat" (`@chat`) picks a chat and "Quests and Shop" goes to the hub. The quest log says "Royal Jimmy" etc. See `docs/dialogue.md`. Untested in game.
 

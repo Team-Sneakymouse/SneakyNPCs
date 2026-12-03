@@ -242,7 +242,9 @@ internal class Npc3Screen(
     private fun visibleOffers(): List<ShopMenuItem> {
         val shop = shop ?: return emptyList()
         val evaluation = ShopRequirementEvaluation(player, reputation())
-        return shop.items.filter { plugin.requirementService.offerVisible(it.requirements, evaluation) }
+        val offers = shop.items.filter { plugin.requirementService.offerVisible(it.requirements, evaluation) }
+        // every NPC sells the Questing Journal at the end of their first shop (Rob, 2026-12-03)
+        return if (shop === firstShop) QuestingJournal.withJournal(offers) else offers
     }
 
     private fun pageCount(offers: Int) = if (offers == 0) 1 else (offers - 1) / PRODUCT_SLOTS.size + 1

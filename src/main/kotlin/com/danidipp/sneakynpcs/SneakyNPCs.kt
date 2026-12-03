@@ -83,6 +83,9 @@ class SneakyNPCs : JavaPlugin() {
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Screen.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Talk.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener, this)
+        Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Journal.Listener, this)
+        Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.QuestingJournal, this)
+        com.danidipp.sneakynpcs.screens3.QuestingJournal.register(this)
         com.danidipp.sneakynpcs.talk.Dialogue.logger = logger
         com.danidipp.sneakynpcs.screens3.Npc3Config.loadTable(getResource("npc3/screens.yml"))
         Bukkit.getServer().pluginManager.registerEvents(persistenceManager, this)
@@ -104,6 +107,7 @@ class SneakyNPCs : JavaPlugin() {
     }
     override fun onDisable() {
         logger.warning("Disabling SneakyNPCs")
+        runCatching { com.sneakyitems.api.SneakyItemsAPI.clearOwner(this) } // the Questing Journal definition
         if (this::persistenceManager.isInitialized) {
             persistenceManager.onDisable()
         }

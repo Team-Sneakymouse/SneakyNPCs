@@ -141,6 +141,13 @@ internal object Npc3Layout {
     const val QUEST_TOP = ''
     const val QUEST_BOTTOM = ''
     const val READY_GREEN = 0x8CD678
+    /** Questing Journal book (Npc3Journal): E20B-E20C, after the quest log; dark inks for its parchment pages */
+    const val JOURNAL_TOP = ''
+    const val JOURNAL_BOTTOM = ''
+    const val INK = 0x4A2E1A
+    const val INK_FADED = 0x8C6C4A
+    const val INK_RED = 0x96241E
+    const val INK_GREEN = 0x2E6828
 
     /** in tools/npc3_art.py's PORTRAITS order (rendered from the knowledge base's Citizens NPC skins) */
     private val portraits = listOf(

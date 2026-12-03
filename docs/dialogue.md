@@ -76,6 +76,8 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 - **options**: up to three show. An answer is skipped when its `if` fails or it is `once` and this character already
   picked it; the rest move up. With none left the NPC offers "Farewell." `next` is a node id, `@hub` (back to the hub),
   or left out (the window closes).
+- **Quest answers**: an answer that sets a quest's taken flag the character doesn't have yet says "This will start a
+  new quest!" in its tooltip (Rob, 2026-12-03).
 - **once** on an answer: once per character (keyed by its `id`, so never reuse an id or change a shipped one).
   **once** on a node: its `do` actions run only the first time a character hears it.
 - **if** conditions: `flag` / `noflag` (`flag`), `rep` (`min`, `max`, reputation with this NPC), `permission`,

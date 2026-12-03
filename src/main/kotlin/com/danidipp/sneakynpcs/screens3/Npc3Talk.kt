@@ -219,11 +219,27 @@ internal class Npc3Talk(
         if (state == State.CHOOSING) {
             for (i in 0 until 27) {
                 val o = optionAt(i) ?: continue
-                items[i] = button(o.text, if (o.once) listOf("You can only say this once") else emptyList())
+                items[i] = button(o.text, listOfNotNull(
+                    if (startsQuest(o)) "This will start a new quest!" else null,
+                    if (o.once) "You can only say this once" else null,
+                ))
             }
         }
         items[CLOSE] = button("Leave")
         return items
+    }
+
+    /**
+     * True when picking [o] accepts a quest the character hasn't taken yet: it sets one of a quest's taken flags
+     * (any dialogue file's, so cross-NPC steps count too). Rob, 2026-12-03: its tooltip says so.
+     */
+    private fun startsQuest(o: DialogueOption): Boolean {
+        val sets = o.actions.map { if (it is Action.Once) it.action else it }.filterIsInstance<Action.SetFlag>()
+            .filter { it.set }.map { it.flag.lowercase() }.toSet()
+        if (sets.isEmpty()) return false
+        return Dialogue.all().any { d ->
+            d.quests.any { q -> q.takenFlags.any { f -> f.lowercase() in sets && !DialogueMemory.hasFlag(player, f) } }
+        }
     }
 
     /** The answer under hidden-inventory slot [i] (main rows 0-2, then the hotbar), for the answers' layout. */

@@ -58,10 +58,22 @@ object DialogueMemory {
         return hit
     }
 
+    /** True the first time today (epoch [day]) this character talks to [npcId]; then remembers it. */
+    fun firstTalkToday(player: Player, npcId: String, day: Long): Boolean {
+        val prefix = "day/${npc(npcId)}="
+        val entries = read(player)
+        val old = entries.firstOrNull { it.startsWith(prefix) }
+        if (old == "$prefix$day") return false
+        if (old != null) entries.remove(old)
+        entries.add("$prefix$day")
+        write(player, entries)
+        return true
+    }
+
     /** Forgets the current character's talk memory: everything, or only what concerns one NPC (flags stay then). */
     fun reset(player: Player, npcId: String? = null): Int {
         val entries = read(player)
-        val gone = if (npcId == null) entries.toSet() else entries.filter { it.startsWith("once/${npc(npcId)}/") || it.startsWith("node/${npc(npcId)}/") || it.startsWith("roll/${npc(npcId)}/") }.toSet()
+        val gone = if (npcId == null) entries.toSet() else entries.filter { it.startsWith("once/${npc(npcId)}/") || it.startsWith("node/${npc(npcId)}/") || it.startsWith("roll/${npc(npcId)}/") || it.startsWith("day/${npc(npcId)}=") }.toSet()
         write(player, entries - gone)
         return gone.size
     }

@@ -436,6 +436,9 @@
       "summary": "Jimmy lost his papers, probably in the DMZ. Fetch his paystub, playing card and necromancy scroll. Don't ask."
     }
   },
+  "chat": [
+    "news"
+  ],
   "nodes": {
     "first": {
       "text": "Oh. Hello, peasant. Are you even ALLOWED in the Royal district? Papers, please. Come now, don't waste a Royal's time.",
@@ -581,13 +584,13 @@
       "options": [
         {
           "id": "royal_greet_any_work_jimmy",
-          "text": "Any work, Jimmy?",
+          "text": "Quests and Shop",
           "next": "@hub"
         },
         {
           "id": "royal_greet_whats_new_your_jimminess",
           "text": "What's new, your Jimminess?",
-          "next": "news"
+          "next": "@chat"
         },
         {
           "id": "royal_greet_about_the_other_jimmies",

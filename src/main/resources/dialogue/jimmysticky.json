@@ -426,6 +426,9 @@
       "summary": "Jimmy wants hot soup with extra cheese. The cheese on top of the cheese is where the love is."
     }
   },
+  "chat": [
+    "st_gossip"
+  ],
   "nodes": {
     "st_first": {
       "text": "Ehhh, Jimmy! This your first time in Sticky District? You gotta try the goo. Grab it with your hands, shake it off ya. Useful sticky stuff. Name's Jimmy. Yours?",
@@ -532,11 +535,11 @@
         {
           "id": "sticky_greet_2",
           "text": "Heard any gossip?",
-          "next": "st_gossip"
+          "next": "@chat"
         },
         {
           "id": "sticky_greet_3",
-          "text": "Show me your stuff.",
+          "text": "Quests and Shop",
           "next": "@hub"
         }
       ],

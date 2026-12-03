@@ -83,7 +83,13 @@ internal class Npc3Talk(
             return true
         }
         val entry = dialogue.entries.firstOrNull { it.node in dialogue.nodes && passes(it.conditions) } ?: return false
-        enter(pickOpener(entry), first = true)
+        // a chat opener only the first time today; after that straight to the main menu, the entry's own node (Rob, 2026-12-03)
+        val chat = entry.also.isNotEmpty() && DialogueMemory.firstTalkToday(player, npc.id, java.time.LocalDate.now().toEpochDay())
+        enter(when {
+            entry.also.isEmpty() -> entry.node
+            chat -> pickOpener(entry.also)
+            else -> entry.node
+        }, first = true)
         return true
     }
 
@@ -103,8 +109,17 @@ internal class Npc3Talk(
     }
 
     /** a random node from the entry's pool, not the one this character got last time (when there's a choice) */
-    private fun pickOpener(entry: Dialogue.Entry): String {
-        val pool = entry.pool.filter { it in dialogue.nodes }
+    private fun pickOpener(from: List<String>): String {
+        val pool = from.filter { it in dialogue.nodes }.ifEmpty { return dialogue.entries.last().node }
+        val key = "${player.uniqueId}/${npc.id}"
+        val pick = pool.filter { pool.size < 2 || it != lastOpener[key] }.random()
+        lastOpener[key] = pick
+        return pick
+    }
+
+    /** a random chat for `@chat`, not the one this character got last time */
+    private fun pickChat(): String {
+        val pool = dialogue.chatPool.ifEmpty { return dialogue.entries.last().node }
         val key = "${player.uniqueId}/${npc.id}"
         val pick = pool.filter { pool.size < 2 || it != lastOpener[key] }.random()
         lastOpener[key] = pick
@@ -280,6 +295,7 @@ internal class Npc3Talk(
         when (val next = option.next) {
             null -> leave()
             Dialogue.HUB -> backToHub()
+            Dialogue.CHAT -> enter(pickChat())
             else -> enter(next)
         }
     }

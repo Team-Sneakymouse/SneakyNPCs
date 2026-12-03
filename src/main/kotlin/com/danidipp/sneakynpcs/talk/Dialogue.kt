@@ -26,9 +26,14 @@ data class Dialogue(
     val entries: List<Entry>,
     val nodes: Map<String, DialogueNode>,
     val warnings: List<String>,
+    /** extra nodes `@chat` may pick besides the daily openers (the file's `chat` list) */
+    val chat: List<String> = emptyList(),
     /** quests found in this file (flags `<quest>_taken` / `<quest>_done`), with titles from its optional `quests` block */
     val quests: List<Quest> = emptyList(),
 ) {
+    /** the nodes `@chat` picks from: the daily openers plus the file's `chat` list */
+    val chatPool: List<String> get() = ((entries.lastOrNull { it.also.isNotEmpty() }?.pool ?: emptyList()) + chat).distinct().filter { it in nodes }
+
     data class Voice(val sound: String, val pitch: Float, val variance: Float, val volume: Float, val every: Int)
     /** [node] plus [also]: one of them is picked at random each time this entry starts the talk */
     data class Entry(val node: String, val conditions: List<Condition>, val also: List<String> = emptyList()) {
@@ -38,6 +43,8 @@ data class Dialogue(
     companion object {
         const val MAX_OPTIONS = 3
         const val HUB = "@hub"
+        /** an answer's `next`: a random chat, one of the daily openers (the last entry's `also`) or the file's `chat` nodes */
+        const val CHAT = "@chat"
 
         private val cache = ConcurrentHashMap<String, Result<Dialogue?>>()
         var logger: Logger? = null
@@ -104,12 +111,13 @@ data class Dialogue(
             for (node in nodes.values) {
                 if (node.options.size > MAX_OPTIONS) warnings += "node '${node.id}' has ${node.options.size} options; at most $MAX_OPTIONS show at once"
                 for (o in node.options) {
-                    if (o.next != null && o.next != HUB && o.next !in nodes) warnings += "option '${o.id}' in '${node.id}' leads to missing node '${o.next}'"
+                    if (o.next != null && o.next != HUB && o.next != CHAT && o.next !in nodes) warnings += "option '${o.id}' in '${node.id}' leads to missing node '${o.next}'"
                     if (o.once && !onceIds.add(o.id)) warnings += "once-only option id '${o.id}' is used twice; they share one memory"
                 }
             }
             val quests = findQuests(nodes, entries, root.obj("quests"), warnings)
             return Dialogue(
+                chat = root.arr("chat").mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString },
                 quests = quests,
                 npcId = root.str("npc") ?: npcId,
                 label = root.str("label") ?: "Talk",

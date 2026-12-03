@@ -417,6 +417,9 @@
       "summary": "Jimmy needs a striped racing snail for the bug race. It doesn't have to be fast, only look fast."
     }
   },
+  "chat": [
+    "chat_hub"
+  ],
   "nodes": {
     "first": {
       "text": "Ahoy Jimmy! Welcome to Moonbay, relaxation capital of Moonwell Pass! You ever fish before? Everybody fishes here. Even the fish fish.",
@@ -525,7 +528,7 @@
         {
           "id": "moonbay_greet_1",
           "text": "Let's chat.",
-          "next": "chat_hub"
+          "next": "@chat"
         },
         {
           "id": "moonbay_greet_2",
@@ -534,7 +537,8 @@
         },
         {
           "id": "moonbay_greet_3",
-          "text": "See ya, Jimmy."
+          "text": "Quests and Shop",
+          "next": "@hub"
         }
       ],
       "editor": {

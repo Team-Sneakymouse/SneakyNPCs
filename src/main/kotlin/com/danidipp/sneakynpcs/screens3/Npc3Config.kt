@@ -71,44 +71,43 @@ internal data class Npc3Config(
             val icons = entry?.getConfigurationSection("icons")
             val roots = (npc.rootMenu as? SelectionMenu)?.childMenus() ?: listOf(npc.rootMenu)
 
+            // hub order (Rob, 2026-12-03): Talk, Quests, the shops, then tailor/taxes/bank/external rows. The old "Work"
+            // (quest menu) row is gone and spare rows stay empty: no Farewell (the X closes the window).
             val options = mutableListOf<Npc3Option>()
-            // an NPC with a dialogue file gets Talk as its first row (Rob, 2026-11-30)
-            com.danidipp.sneakynpcs.talk.Dialogue.of(npc.id)?.let { d ->
-                options += Npc3Option(labels?.getString("talk") ?: d.label, d.hint, Material.WRITABLE_BOOK, Npc3Action.Talk(d), icons?.getString("talk"))
+            val dialogue = com.danidipp.sneakynpcs.talk.Dialogue.of(npc.id)
+            dialogue?.let { d ->
+                options += Npc3Option(labels?.getString("talk") ?: d.label, d.hint, Material.WRITABLE_BOOK, Npc3Action.Talk(d), icons?.getString("talk") ?: TALK_ICON)
             }
-            val lastShop = roots.lastOrNull { it is ShopMenu }
+            val shops = roots.filterIsInstance<ShopMenu>()
+            if (shops.isNotEmpty() || dialogue?.quests?.isNotEmpty() == true) {
+                options += Npc3Option(labels?.getString("quests") ?: "Quests", "Quests you've taken on", Material.WRITABLE_BOOK, Npc3Action.Quests, icons?.getString("quests") ?: QUESTS_ICON)
+            }
             var shopIndex = 0
             val typeCounts = mutableMapOf<MenuType, Int>()
+            val others = mutableListOf<Npc3Option>()
             for (menu in roots) {
-                if (menu is CustomMenu || menu is SelectionMenu) continue
+                if (menu is CustomMenu || menu is SelectionMenu || menu.type == MenuType.QUEST) continue
                 val n = typeCounts.merge(menu.type, 1, Int::plus)!!
                 val key = menu.type.name.lowercase() + if (n > 1) n else ""
                 val custom = labels?.getString(key)
-                options += when (menu) {
+                when (menu) {
                     is ShopMenu -> {
                         shopIndex++
-                        Npc3Option(custom ?: if (roots.count { it is ShopMenu } > 1) "Wares $shopIndex" else "Browse wares", "See what's for sale", Material.CHEST, Npc3Action.Shop(menu), icons?.getString(key))
+                        options += Npc3Option(custom ?: if (shops.size > 1) "Wares $shopIndex" else "Browse wares", "See what's for sale", Material.CHEST, Npc3Action.Shop(menu), icons?.getString(key) ?: WARES_ICON)
                     }
-                    is ExternalMenu -> Npc3Option(custom ?: externalLabel(menu), labels?.getString("${key}_hint") ?: "Step this way", Material.ENDER_EYE, Npc3Action.Legacy(menu))
-                    else -> legacy(menu, custom)
+                    is ExternalMenu -> others += Npc3Option(custom ?: externalLabel(menu), labels?.getString("${key}_hint") ?: "Step this way", Material.ENDER_EYE, Npc3Action.Legacy(menu))
+                    else -> others += legacy(menu, custom)
                 }
-                // the quests row follows the last shop, where Sell goods was (Rob, 2026-12-03)
-                if (menu === lastShop) options += questsRow(labels)
             }
-            // an NPC with quests in its dialogue but no shop still gets the row, after Talk
-            if (lastShop == null && com.danidipp.sneakynpcs.talk.Dialogue.of(npc.id)?.quests?.isNotEmpty() == true) {
-                options.add(minOf(1, options.size), questsRow(labels))
-            }
+            options += others
             if (options.size > MAX_OPTIONS) {
                 warnings += "has ${options.size} options; showing the first $MAX_OPTIONS: ${options.drop(MAX_OPTIONS).joinToString { it.label }} left out"
             }
-            val shown = options.take(MAX_OPTIONS).toMutableList()
-            if (shown.size < MAX_OPTIONS) shown += Npc3Option("Farewell", "Be on your way", Material.OAK_DOOR, Npc3Action.Leave)
+            val shown = options.take(MAX_OPTIONS)
 
             val wallet = entry?.getStringList("wallet")?.map { it.trim().lowercase() }?.filter { it.isNotEmpty() }
                 ?.takeIf { it.isNotEmpty() } ?: DEFAULT_WALLET
             if (wallet.size > MAX_WALLET) warnings += "wallet lists ${wallet.size} currencies; showing the first $MAX_WALLET"
-
             return Npc3Config(
                 npcId = npc.id,
                 name = entry?.getString("name") ?: spaced(npc.id),
@@ -120,11 +119,23 @@ internal data class Npc3Config(
             )
         }
 
-        private fun questsRow(labels: ConfigurationSection?) =
-            Npc3Option(labels?.getString("quests") ?: "Quests", "Quests you've taken on", Material.WRITABLE_BOOK, Npc3Action.Quests)
+        /** the hub's own row icons (item models drawn by tools/npc3_art.py); screens.yml `icons` can still override */
+        const val TALK_ICON = "lom:npc3_icon_talk"
+        const val QUESTS_ICON = "lom:npc3_icon_quests"
+        const val WARES_ICON = "lom:npc3_icon_wares"
 
-        /** The NPC's display name from the jar table, or its id spaced out ("JimmyBrickton" -> "Jimmy Brickton"). */
-        fun nameOf(npcId: String): String = table?.getConfigurationSection(tableKey(npcId))?.getString("name") ?: spaced(npcId)
+        /**
+         * The NPC's name for lists like the quest log: the jar table's name, with its title in front when other NPCs
+         * share the name ("Royal Jimmy", Rob 2026-12-03); its id spaced out when the table doesn't know it.
+         */
+        fun nameOf(npcId: String): String {
+            val t = table ?: return spaced(npcId)
+            val entry = t.getConfigurationSection(tableKey(npcId)) ?: return spaced(npcId)
+            val name = entry.getString("name") ?: return spaced(npcId)
+            val title = entry.getString("title")?.takeIf { it.isNotBlank() } ?: return name
+            val shared = t.getKeys(false).count { t.getConfigurationSection(it)?.getString("name") == name } > 1
+            return if (shared) "$title $name" else name
+        }
 
         private fun legacy(menu: NPCMenu, custom: String?): Npc3Option {
             val (label, hint, icon) = when (menu.type) {

@@ -474,6 +474,9 @@
       "summary": "Jimmy wants bear traps for rabbits, very small bears. He has never trapped anything."
     }
   },
+  "chat": [
+    "topics"
+  ],
   "nodes": {
     "first_meeting": {
       "text": "Oh! Hey, Jimmy! Welcome to the Grove! It's customary for newcomers to hand out grapes. They grow all over. Did you bring any grapes?",
@@ -543,7 +546,7 @@
         {
           "id": "grove_gr_chat",
           "text": "Let's talk.",
-          "next": "topics"
+          "next": "@chat"
         },
         {
           "id": "grove_gr_tea",
@@ -552,7 +555,7 @@
         },
         {
           "id": "grove_gr_wares",
-          "text": "Show me your wares.",
+          "text": "Quests and Shop",
           "next": "@hub"
         }
       ],

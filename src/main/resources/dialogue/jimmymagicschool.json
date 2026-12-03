@@ -326,6 +326,9 @@
       "summary": "Jimmy needs truffles and bread for lunch and hands you starter truffles."
     }
   },
+  "chat": [
+    "chat"
+  ],
   "nodes": {
     "first_meeting": {
       "text": "Salutations! Er, I mean, hey Jimmy! Welcome to the Magic School, floating high above the city. Here to enroll? You'll need a wand, a spellbook and an orb.",
@@ -448,13 +451,13 @@
       "options": [
         {
           "id": "magicschool_gr_work",
-          "text": "Got work for you.",
+          "text": "Quests and Shop",
           "next": "@hub"
         },
         {
           "id": "magicschool_gr_chat",
           "text": "Let's chat.",
-          "next": "chat"
+          "next": "@chat"
         },
         {
           "id": "magicschool_gr_rivals",

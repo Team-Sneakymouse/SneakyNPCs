@@ -390,6 +390,9 @@
       "summary": "Jimmy will draw a circle if you bring the stuff. Success means fewer goats, failure means more."
     }
   },
+  "chat": [
+    "gt_news"
+  ],
   "nodes": {
     "gt_first": {
       "text": "Hey Jimmy! Welcome to Goat Town! The Light gives us strength, the Light gives us hope, and the Light... uhh. Shoot. I forgot the rest. Anyway, I'm Jimmy. Who are you?",
@@ -498,7 +501,7 @@
         {
           "id": "goattown_greet_1",
           "text": "What's new with you?",
-          "next": "gt_news"
+          "next": "@chat"
         },
         {
           "id": "goattown_greet_2",
@@ -507,7 +510,7 @@
         },
         {
           "id": "goattown_greet_3",
-          "text": "Just browsing.",
+          "text": "Quests and Shop",
           "next": "@hub"
         }
       ],

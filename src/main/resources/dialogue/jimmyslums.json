@@ -389,6 +389,9 @@
       "summary": "Something whispers behind Jimmy's walls every night, pranks or ghosts. He needs a jukebox and tapes to drown it out."
     }
   },
+  "chat": [
+    "life"
+  ],
   "nodes": {
     "first": {
       "text": "Hey Jimmy, welcome to the Slums! Mind the muk. That's the brown stuff. Also the other brown stuff. Ya can dig it right up with your hands!",
@@ -635,13 +638,13 @@
       "options": [
         {
           "id": "slums_greet_got_any_work",
-          "text": "Got any work?",
+          "text": "Quests and Shop",
           "next": "@hub"
         },
         {
           "id": "slums_greet_hows_life_jimmy",
           "text": "How's life, Jimmy?",
-          "next": "life"
+          "next": "@chat"
         },
         {
           "id": "slums_greet_talk_to_me_about",

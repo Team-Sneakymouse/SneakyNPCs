@@ -409,6 +409,9 @@
       "summary": "Jimmy won't respect you until you've caught a shiny version of every fish."
     }
   },
+  "chat": [
+    "news"
+  ],
   "nodes": {
     "first": {
       "text": "HEY! Watch it, pal, I'm walking here! ...Oh, you're new. Welcome to Brickton. Every Brickton Jimmy carries a brick. So where's yours, huh?",
@@ -508,13 +511,13 @@
       "options": [
         {
           "id": "brickton_greet_got_any_work",
-          "text": "Got any work?",
+          "text": "Quests and Shop",
           "next": "@hub"
         },
         {
           "id": "brickton_greet_whats_new_in_brickton",
           "text": "What's new in Brickton?",
-          "next": "news"
+          "next": "@chat"
         },
         {
           "id": "brickton_greet_lets_talk_jimmies",

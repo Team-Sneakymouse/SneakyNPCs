@@ -113,7 +113,7 @@ def check(path, seen_once):
             where = f"{nid}/{oid}"
             if not oid:
                 errs.append(f"{nid}: answer without id")
-            if o.get("next") and o["next"] != "@hub" and o["next"] not in nodes:
+            if o.get("next") and o["next"] not in ("@hub", "@chat") and o["next"] not in nodes:
                 errs.append(f"{where}: -> missing node {o['next']}")
             t = clean(o.get("text", "")).replace("{name}", "Bartholomew")
             if not t:
@@ -180,6 +180,14 @@ def check(path, seen_once):
                 errs.append(f"quest {q}: {k} isn't plain ASCII")
     for q in sorted(set(meta) - quests):
         warns.append(f"quests block names {q}, which no answer sets _taken for")
+    # @chat picks a daily opener (the last entry with "also") or a node from the file's "chat" list
+    openers = next((e for e in reversed(entries) if e.get("also")), None)
+    chat_pool = ([openers["node"]] + openers["also"] if openers else []) + d.get("chat", [])
+    for c in d.get("chat", []):
+        if c not in nodes:
+            errs.append(f"chat list names missing node {c}")
+    if any(o.get("next") == "@chat" for n in nodes.values() for o in n.get("options", [])) and not chat_pool:
+        errs.append("an answer leads to @chat but there are no openers or chat nodes to pick from")
     # reachability
     seen, stack = set(), list(pool)
     while stack:
@@ -187,7 +195,11 @@ def check(path, seen_once):
         if i in seen or i not in nodes:
             continue
         seen.add(i)
-        stack += [o["next"] for o in nodes[i].get("options", []) if o.get("next") and o["next"] != "@hub"]
+        for o in nodes[i].get("options", []):
+            if o.get("next") == "@chat":
+                stack += chat_pool
+            elif o.get("next") and o["next"] != "@hub":
+                stack.append(o["next"])
     for nid in nodes:
         if nid not in seen:
             errs.append(f"{nid}: unreachable")
@@ -215,7 +227,7 @@ def layout(d):
         if i not in nodes or i in depth:
             continue
         depth[i] = k; order.append(i)
-        queue += [(o["next"], k + 1) for o in nodes[i].get("options", []) if o.get("next") and o["next"] != "@hub"]
+        queue += [(o["next"], k + 1) for o in nodes[i].get("options", []) if o.get("next") and o["next"] not in ("@hub", "@chat")]
     for i in nodes:
         if i not in depth:
             depth[i] = max(depth.values(), default=0) + 1; order.append(i)

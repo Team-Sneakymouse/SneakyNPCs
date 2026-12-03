@@ -64,6 +64,11 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 - **entries**: the conversation starts at the first entry whose `if` passes. An entry with `"also": ["node2", "node3"]`
   picks one of `node` + `also` at random each time (never the same one twice in a row for a player), so an NPC can open
   with a different topic each visit.
+- **Daily chat** (Rob, 2026-12-03): an entry with `also` picks a random chat from `also` only the first time a
+  character talks to that NPC each day; after that the talk opens straight at the entry's own `node` (the Jimmys'
+  main menu). The chats are still there through an answer whose `next` is **`@chat`** ("Let's chat", "How's life"):
+  it picks one of the last `also` entry's nodes or of the file's **`chat`** list (`"chat": ["news"]`, the topic that
+  answer used to lead to). Every Jimmy's main menu has a "Quests and Shop" answer (`@hub`, back to the NPC's hub).
 - **alt** on a node: other ways to say its `text` (`"alt": ["...", "..."]`); each visit picks one at random. Good for
   the hub line you hear every time.
 - **text**: `{name}` is the character's name (SneakyCharacterManager's `%sneakycharacters_character_name_noformat%`, falling back to the display name); PlaceholderAPI placeholders work; a newline starts a new line. Ten lines
@@ -107,8 +112,12 @@ that nothing reads and on an answer that sets a quest `_done` without taking any
 
 ## Quest log and Quests row (2026-12-03)
 
-Rob (2026-12-03): the hub's **Sell goods** row is now **Quests** (selling stays in Browse wares). NPCs with a shop get
-it where Sell was; an NPC with quests in its dialogue and no shop gets it after Talk.
+Rob (2026-12-03): the hub's **Sell goods** row is now **Quests** (selling stays in Browse wares). Hub order: **Talk,
+Quests, Browse wares**, then tailor/taxes/bank/external rows. The old "Work" row (the legacy quest menu) is gone and
+spare rows stay empty (no Farewell; the X closes). Talk, Quests and Browse wares have their own icons
+(`lom:npc3_icon_talk/quests/wares`, drawn by `tools/npc3_art.py` `hub_icons`, sheet `docs/npc3_hub_icons.png`); a
+`screens.yml` `icons` entry (e.g. a district crest) still wins. Quests shows for NPCs with a shop or with quests in
+their dialogue. The quest log names an NPC by title + name when the name is shared ("Royal Jimmy").
 
 - **Quests row**: if this NPC has a quest the character can hand in now (taken, not done, carries every `has` item of
   its turn-in), the talk opens straight at the turn-in node. Otherwise it opens the quest log. Its hint line says

@@ -420,6 +420,9 @@
       "summary": "Jimmy wants workout music to make him jog, or walk. He needs a radio and some cola."
     }
   },
+  "chat": [
+    "s_chat"
+  ],
   "nodes": {
     "s_first": {
       "text": "Yo Jimmy! How is hanging! Welcome to Southshire, best town in the city. Blue flowers, fluffy sheep, and a river with REAL fish in it.",
@@ -509,7 +512,7 @@
         {
           "id": "southshire_s_greet_1",
           "text": "Let's chat.",
-          "next": "s_chat"
+          "next": "@chat"
         },
         {
           "id": "southshire_s_greet_2",
@@ -518,7 +521,8 @@
         },
         {
           "id": "southshire_s_greet_3",
-          "text": "Later, Jimmy."
+          "text": "Quests and Shop",
+          "next": "@hub"
         }
       ],
       "editor": {

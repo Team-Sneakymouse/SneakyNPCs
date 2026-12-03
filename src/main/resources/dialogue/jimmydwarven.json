@@ -408,6 +408,9 @@
       "summary": "Training is tomorrow and Jimmy needs a heroic song for his big speech."
     }
   },
+  "chat": [
+    "topics"
+  ],
   "nodes": {
     "first_meeting": {
       "text": "Hoy, Jimmy! A fresh face in the Dwarven District! You been to the mine yet? Every Jimmy visits the mine first. Pickaxes are in the barrel, help yourself.",
@@ -471,7 +474,7 @@
         {
           "id": "dwarven_gr_chat",
           "text": "Let's chat.",
-          "next": "topics"
+          "next": "@chat"
         },
         {
           "id": "dwarven_gr_drink",
@@ -480,7 +483,7 @@
         },
         {
           "id": "dwarven_gr_wares",
-          "text": "Show me your wares.",
+          "text": "Quests and Shop",
           "next": "@hub"
         }
       ],

@@ -793,6 +793,100 @@ def quest_preview(path, built):
     out.save(path)
 
 
+# ------------------------------------------------------------------ hub row icons (item models on PAPER, Npc3Config *_ICON)
+def _icon_canvas():
+    return Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+
+
+def _outlined(draw_fn):
+    """Draws a shape twice: a dark rim 2 px out, then the shape, like the window's brass work."""
+    im = _icon_canvas()
+    rim = _icon_canvas()
+    draw_fn(ImageDraw.Draw(rim), True)
+    rim = rim.filter(ImageFilter.MaxFilter(5))
+    dark = Image.new("RGBA", im.size, (40, 26, 10, 255))
+    dark.putalpha(rim.getchannel("A"))
+    im.alpha_composite(dark)
+    draw_fn(ImageDraw.Draw(im), False)
+    return im
+
+
+def icon_talk(pal=GOATTOWN):
+    def shape(d, rim):
+        d.rounded_rectangle([6, 8, 58, 44], 12, fill=CREAM if not rim else (0, 0, 0, 255))
+        d.polygon([(16, 40), (14, 58), (30, 42)], fill=CREAM if not rim else (0, 0, 0, 255))
+    im = _outlined(shape)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([6, 8, 58, 44], 12, outline=pal["metal"], width=3)
+    d.line([(16, 41), (14, 56), (28, 43)], fill=pal["metal"], width=3, joint="curve")
+    d.rounded_rectangle([12, 12, 52, 20], 4, fill=(255, 250, 238))  # top light
+    for x in (20, 32, 44):
+        d.ellipse([x - 5, 22, x + 5, 32], fill=pal["metal_dark"])
+        d.ellipse([x - 4, 22, x + 3, 29], fill=pal["metal"])
+    return im
+
+
+def icon_quests(pal=GOATTOWN):
+    paper, shade = (236, 222, 186), (204, 184, 140)
+    def shape(d, rim):
+        k = (0, 0, 0, 255)
+        d.rectangle([12, 8, 52, 56], fill=paper if not rim else k)
+        for y in (6, 54):
+            d.rounded_rectangle([6, y, 58, y + 6], 3, fill=pal["metal"] if not rim else k)
+    im = _outlined(shape)
+    d = ImageDraw.Draw(im)
+    d.rectangle([12, 12, 16, 54], fill=shade)
+    for y in (18, 26, 34, 42):
+        d.line([(20, y), (40 if y != 26 else 34, y)], fill=(120, 96, 60), width=3)
+    for y in (6, 54):
+        d.rounded_rectangle([6, y, 58, y + 6], 3, outline=pal["metal_dark"], width=2)
+        d.line([(9, y + 2), (55, y + 2)], fill=pal["metal_light"], width=1)
+    # a gold "!" seal
+    d.ellipse([38, 30, 58, 50], fill=pal["metal_dark"])
+    d.ellipse([40, 31, 57, 48], fill=pal["metal"])
+    d.rectangle([46, 34, 50, 42], fill=(70, 30, 10))
+    d.rectangle([46, 44, 50, 46], fill=(70, 30, 10))
+    return im
+
+
+def icon_wares(pal=GOATTOWN):
+    leather, dark = (150, 98, 52), (104, 64, 30)
+    def shape(d, rim):
+        k = (0, 0, 0, 255)
+        d.ellipse([8, 22, 56, 60], fill=leather if not rim else k)
+        d.polygon([(20, 26), (44, 26), (50, 8), (14, 8)], fill=leather if not rim else k)
+    im = _outlined(shape)
+    d = ImageDraw.Draw(im)
+    d.ellipse([12, 40, 52, 60], fill=dark)
+    d.ellipse([8, 22, 56, 56], fill=leather)
+    d.ellipse([16, 28, 34, 40], fill=(186, 132, 80))  # sheen
+    d.polygon([(20, 26), (44, 26), (50, 8), (14, 8)], fill=leather)
+    d.line([(16, 10), (48, 10)], fill=dark, width=3)
+    d.rounded_rectangle([16, 22, 48, 28], 3, fill=pal["metal"], outline=pal["metal_dark"], width=2)  # brass tie
+    # a gold coin in front
+    d.ellipse([34, 36, 58, 60], fill=pal["metal_dark"])
+    d.ellipse([36, 37, 57, 58], fill=(255, 201, 60))
+    d.ellipse([41, 42, 52, 53], outline=pal["metal_dark"], width=2)
+    return im
+
+
+HUB_ICONS = {"talk": icon_talk, "quests": icon_quests, "wares": icon_wares}
+
+
+def hub_icons(assets: Path):
+    """lom:npc3_icon_<name>: flat item models, 64 px textures in the window's brass-and-cream style."""
+    out = {}
+    for name, fn in HUB_ICONS.items():
+        im = fn()
+        tex = assets / "textures/item/npc3" / f"icon_{name}.png"
+        tex.parent.mkdir(parents=True, exist_ok=True)
+        im.save(tex, optimize=True)
+        write_json(assets / "models/item/npc3" / f"icon_{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"lom:item/npc3/icon_{name}"}})
+        write_json(assets / "items" / f"npc3_icon_{name}.json", {"model": {"type": "minecraft:model", "model": f"lom:item/npc3/icon_{name}"}})
+        out[name] = im
+    return out
+
+
 def card_wrap(widths, text, room, most=5):
     lines, line = [], ""
     for word in text.split(" "):
@@ -847,7 +941,12 @@ def editor_assets(path, built):
 
 if __name__ == "__main__":
     built = build(Path(sys.argv[1]))
+    icons = hub_icons(Path(sys.argv[1]))
     if len(sys.argv) > 2:
         preview(sys.argv[2], built)
         quest_preview(str(Path(sys.argv[2]).with_name("npc3_quests_preview.png")), built)
+        sheet_im = Image.new("RGBA", (64 * 3 + 32, 96), (24, 24, 28, 255))
+        for i, im in enumerate(icons.values()):
+            sheet_im.alpha_composite(im, (8 + i * 72, 16))
+        sheet_im.save(Path(sys.argv[2]).with_name("npc3_hub_icons.png"))
     editor_assets(ROOT / "dialogue-editor/npc3-assets.js", built)

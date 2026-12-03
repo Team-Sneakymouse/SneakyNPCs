@@ -156,7 +156,10 @@ let view = { x: 40, y: 40, z: 0.8 };
 const SOUNDS = ["bit", "pling", "banjo", "harp", "bell", "chime", "flute", "guitar", "xylophone", "iron_xylophone", "cow_bell", "didgeridoo", "bass", "basedrum", "snare", "hat"];
 const COND_TYPES = { flag: "has flag", noflag: "doesn't have flag", rep: "reputation", permission: "permission", tag: "character tag", chance: "chance", has: "carries item" };
 const ACT_TYPES = { item: "give item", take: "take item", rep: "reputation +/-", flag: "set flag", unflag: "clear flag", command: "run command", sound: "play sound" };
-const END = "", HUB = "@hub";
+const END = "", HUB = "@hub", CHAT = "@chat";
+const special = v => v === HUB || v === CHAT;
+/** what @chat picks from: the last entry with "also" (the daily openers) plus the file's chat list */
+const chatPool = () => { const e = [...(doc.entries || [])].reverse().find(x => (x.also || []).length); return [...new Set([...(e ? [e.node, ...e.also] : []), ...(doc.chat || [])])].filter(n => doc.nodes[n]); };
 
 function blank(npc) {
   return {
@@ -222,7 +225,7 @@ function serialise(d) {
     if (k === "next" && v === "") return undefined;
     return v;
   }));
-  const out = { npc: d.npc, label: d.label, hint: d.hint, voice: d.voice, speed: d.speed, entries: d.entries, quests: d.quests, nodes: d.nodes };
+  const out = { npc: d.npc, label: d.label, hint: d.hint, voice: d.voice, speed: d.speed, entries: d.entries, chat: d.chat, quests: d.quests, nodes: d.nodes };
   if (d.editor) out.editor = d.editor;
   return JSON.stringify(clean(out), null, 2) + "\n";
 }
@@ -262,7 +265,7 @@ function reachable() {
     const id = stack.pop();
     if (seen.has(id) || !doc.nodes[id]) continue;
     seen.add(id);
-    for (const o of doc.nodes[id].options || []) if (o.next && o.next !== HUB) stack.push(o.next);
+    for (const o of doc.nodes[id].options || []) if (o.next && !special(o.next)) stack.push(o.next);
   }
   return seen;
 }
@@ -292,7 +295,7 @@ function renderGraph() {
           o.once && h("span", { class: "badge once" }, "once"),
           hasGift(o.do) && h("span", { class: "badge gift" }, "gives"),
           (o.if || []).length > 0 && h("span", { class: "badge warn", title: "only shown when its conditions pass" }, "if"),
-          h("span", { class: `port${!o.next ? " end" : o.next === HUB ? " hub" : ""}`, "data-port": i, title: "Drag to a node to link; drop on empty space for a new node" }))),
+          h("span", { class: `port${!o.next ? " end" : special(o.next) ? " hub" : ""}`, "data-port": i, title: "Drag to a node to link; drop on empty space for a new node" }))),
         h("div", { class: "add", onclick: e => { e.stopPropagation(); addOption(id); } }, "+ add answer")));
     world.append(el);
   }
@@ -324,8 +327,8 @@ function drawEdges() {
       const port = world.querySelector(`.node[data-id="${CSS.escape(id)}"] [data-port="${i}"]`);
       if (!port) return;
       const a = portPos(port);
-      if (!o.next || o.next === HUB) {
-        const tag = h("span", { class: `endtag ${o.next ? "hub" : "end"}`, style: `left:${a.x + 12}px;top:${a.y - 8}px` }, o.next ? "back to hub" : "end");
+      if (!o.next || special(o.next)) {
+        const tag = h("span", { class: `endtag ${o.next ? "hub" : "end"}`, style: `left:${a.x + 12}px;top:${a.y - 8}px` }, o.next === CHAT ? "random chat" : o.next ? "back to hub" : "end");
         world.append(tag);
         return;
       }
@@ -423,7 +426,7 @@ function autoLayout() {
       const [id, dpt] = queue.shift();
       if (!doc.nodes[id] || depth[id] !== undefined) continue;
       depth[id] = dpt; order.push(id);
-      for (const o of doc.nodes[id].options || []) if (o.next && o.next !== HUB) queue.push([o.next, dpt + 1]);
+      for (const o of doc.nodes[id].options || []) if (o.next && !special(o.next)) queue.push([o.next, dpt + 1]);
     }
     let maxD = Math.max(0, ...Object.values(depth));
     for (const id of Object.keys(doc.nodes)) if (depth[id] === undefined) { depth[id] = maxD + 1; order.push(id); }
@@ -460,9 +463,10 @@ function nodeSelect(value, onchange, { specials = true } = {}) {
   const sel = h("select", { class: "grow", onchange: e => onchange(e.target.value) },
     specials && h("option", { value: END, selected: !value }, "— end conversation —"),
     specials && h("option", { value: HUB, selected: value === HUB }, "↩ back to the hub"),
+    specials && h("option", { value: CHAT, selected: value === CHAT }, "🎲 a random chat"),
     Object.keys(doc.nodes).map(id => h("option", { value: id, selected: value === id }, id)),
     specials && h("option", { value: "__new" }, "+ new node…"),
-    value && value !== HUB && !doc.nodes[value] && h("option", { value, selected: true }, `missing: ${value}`));
+    value && !special(value) && !doc.nodes[value] && h("option", { value, selected: true }, `missing: ${value}`));
   return sel;
 }
 function listEditor(title, list, types, setList, rowFields) {
@@ -571,7 +575,7 @@ function renderInspector() {
       h("div", { class: "row" }, h("label", {}, "Leads to"), nodeSelect(o.next, v => edit(() => {
         if (v === "__new") { const nid = uniqueId("node"); doc.nodes[nid] = { text: "", options: [], editor: { x: n.editor.x + 370, y: n.editor.y + i * 140 } }; o.next = nid; }
         else o.next = v;
-      })), o.next && o.next !== HUB && doc.nodes[o.next] && h("button", { class: "small", onclick: () => select(o.next) }, "go →")),
+      })), o.next && !special(o.next) && doc.nodes[o.next] && h("button", { class: "small", onclick: () => select(o.next) }, "go →")),
       h("div", { class: "row" }, chk(o.once, v => edit(() => o.once = v), "once per character"), h("span", { class: "hint" }, `id ${o.id}`)),
       listEditor("only if", o.if, COND_TYPES, l => o.if = l, condFields),
       listEditor("when picked, do", o.do, ACT_TYPES, l => o.do = l, actFields));
@@ -623,7 +627,7 @@ function problems() {
     const p = wrapPages(cleanText(fillName(n.text || "")));
     if (p.length > 1) out.push(["info", `“${id}” runs to ${p.length} pages.`]);
     for (const o of opts) {
-      if (o.next && o.next !== HUB && !doc.nodes[o.next]) out.push(["warn", `An answer in “${id}” leads to missing node “${o.next}”.`]);
+      if (o.next && !special(o.next) && !doc.nodes[o.next]) out.push(["warn", `An answer in “${id}” leads to missing node “${o.next}”.`]);
       if (o.once) { if (onceIds.has(o.id)) out.push(["warn", `Once-only answer id “${o.id}” is used twice; they share one memory.`]); onceIds.set(o.id, id); }
       if (!o.text) out.push(["warn", `An answer in “${id}” has no text.`]);
       for (const a of o.do || []) if (a.type === "item" && !a.item) out.push(["warn", `An answer in “${id}” gives an item with no id.`]);
@@ -836,8 +840,8 @@ function choose(i) {
   if (!o) return;
   click();
   if (!testing) {
-    if (o.next && o.next !== HUB && doc.nodes[o.next]) { select(o.next); enterNode(o.next, true); }
-    else log(o.next === HUB ? "↩ back to the hub" : "— conversation ends —");
+    if (o.next && !special(o.next) && doc.nodes[o.next]) { select(o.next); enterNode(o.next, true); }
+    else log(o.next === HUB ? "↩ back to the hub" : o.next === CHAT ? "🎲 a random chat (Playtest picks one)" : "— conversation ends —");
     return;
   }
   const b = bag();
@@ -846,6 +850,7 @@ function choose(i) {
   runActions(o.do, `opt/${pv.node}/${o.id}`);
   if (!o.next) return endTalk("— conversation ends (window closes) —");
   if (o.next === HUB) return endTalk("↩ back to the hub");
+  if (o.next === CHAT) { const pool = chatPool(); return pool.length ? enterNode(pool[Math.floor(Math.random() * pool.length)], true) : endTalk("— no chats to pick —"); }
   enterNode(o.next, true);
 }
 canvas.addEventListener("click", e => {

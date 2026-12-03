@@ -18,7 +18,7 @@ class Npc3ConfigTest {
     private fun npc(id: String, root: NPCMenu) = NPC(id, id.lowercase(), false, NpcWalletConfig("gold", 10L, 60L, 1L), root)
 
     @Test
-    fun `rows come from the root menu, custom rows are skipped and Farewell fills the rest`() {
+    fun `rows come from the root menu, custom rows are skipped and spare rows stay empty`() {
         val root = SelectionMenu("main", listOf(
             CustomMenu("alt"),
             ExternalMenu(ExternalMenuAction.ConsoleCommand("nadiyaslots open %player_name%")),
@@ -27,9 +27,8 @@ class Npc3ConfigTest {
         val config = Npc3Config.build(npc("JackTimbers", root), null)
 
         assertEquals("Jack Timbers", config.name)
-        assertEquals(listOf("More", "Gambling", "Farewell"), config.options.map { it.label })
+        assertEquals(listOf("More", "Gambling"), config.options.map { it.label })
         assertIs<Npc3Action.Legacy>(config.options[0].action)
-        assertIs<Npc3Action.Leave>(config.options[2].action)
     }
 
     @Test
@@ -48,12 +47,12 @@ class Npc3ConfigTest {
 
         assertEquals("Nadiya Azveltara", config.name)
         assertEquals("Fence", config.title)
-        assertEquals(listOf("Slots", "Fence", "Farewell"), config.options.map { it.label })
+        assertEquals(listOf("Slots", "Fence"), config.options.map { it.label })
         assertEquals("No questions asked", config.options[1].hint)
     }
 
     @Test
-    fun `the table's icons put a district crest on a shop row and other rows keep the chest`() {
+    fun `Quests comes before the shops, which get the wares icon unless the table sets a crest`() {
         val root = SelectionMenu("main", listOf(ShopMenu(emptyList(), emptyList()), ShopMenu(emptyList(), emptyList())))
         val entry = YamlConfiguration().apply {
             set("labels.shop", "Deeds & Property")
@@ -62,8 +61,9 @@ class Npc3ConfigTest {
         }
         val config = Npc3Config.build(npc("ValerianVinisto", root), entry)
 
-        assertEquals(listOf("Deeds & Property", "Brickton", "Quests", "Farewell"), config.options.map { it.label })
-        assertNull(config.options[0].iconModel)
-        assertEquals("lom:district_crest_brickton", config.options[1].iconModel)
+        assertEquals(listOf("Quests", "Deeds & Property", "Brickton"), config.options.map { it.label })
+        assertEquals(Npc3Config.QUESTS_ICON, config.options[0].iconModel)
+        assertEquals(Npc3Config.WARES_ICON, config.options[1].iconModel)
+        assertEquals("lom:district_crest_brickton", config.options[2].iconModel)
     }
 }

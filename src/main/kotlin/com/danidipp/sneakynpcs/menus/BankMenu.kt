@@ -117,7 +117,7 @@ class BankMenu(config: BankMenuConfig) : BankPage(config, "lom:gui/bankui1") {
             gateLine(player, bank, gate(BankFeature.LOANS), "Loans"),
             gateLine(player, bank, gate(BankFeature.EXCHANGES), "Conversions"),
         )))
-        inv.setItem(DEPOSIT_ALL_SLOT, button("lom:items/note_gold", "<gold>Deposit Everything", listOf(
+        inv.setItem(DEPOSIT_ALL_SLOT, button("lom:monica_note_engraved_gold_1m", "<gold>Deposit Everything", listOf(
             "<gray>Deposits every coin and bank note",
             "<gray>you are carrying.",
         )))
@@ -172,7 +172,7 @@ class BankNotesMenu(config: BankMenuConfig) : BankPage(config, "lom:gui/bankui")
         for ((coin, slots) in BankRules.COINS.zip(columns)) {
             val balance = bank.balance(player, coin.currencyId)
             for ((note, slot) in coin.notes.zip(slots)) {
-                inv.setItem(slot, button(coin.noteModel, "<green>${coin.name} Bank Note ${note.label}", listOfNotNull(
+                inv.setItem(slot, button(note.model, "<green>${coin.name} Bank Note ${note.label}", listOfNotNull(
                     "<gold>${coin.plural}: <aqua>${amount(balance)}",
                     "<gray>On you: <aqua>${amount(bank.carried(player, note.itemId))}",
                     "",
@@ -184,7 +184,7 @@ class BankNotesMenu(config: BankMenuConfig) : BankPage(config, "lom:gui/bankui")
                 )))
             }
         }
-        inv.setItem(DEPOSIT_ALL_SLOT, button("lom:items/note_gold", "<gold>Deposit All Notes", listOf(
+        inv.setItem(DEPOSIT_ALL_SLOT, button("lom:monica_note_engraved_gold_1m", "<gold>Deposit All Notes", listOf(
             "<gray>Deposits every bank note",
             "<gray>you are carrying.",
         )))

@@ -193,7 +193,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 10
         }
       ]
@@ -2040,11 +2040,11 @@
       }
     },
     "q_train": {
-      "text": "The children break a practice sword a day. Each. Driftwood is perfect: light, splintery, character building. Bring me ten pieces.",
+      "text": "The children break a practice sword a day. Each. Jungle wood is perfect: light, splintery, character building. Bring me ten pieces.",
       "options": [
         {
           "id": "urfox_train_ok",
-          "text": "Ten driftwood.",
+          "text": "Ten jungle wood.",
           "next": "q_train_yes",
           "if": [
             {
@@ -2867,14 +2867,14 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 10
             }
           ],
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 10
             },
             {
@@ -2899,16 +2899,16 @@
       }
     },
     "urfox_train_tin": {
-      "text": "Driftwood! Splintery, salty, perfect practice swords. The children will suffer nicely.",
+      "text": "Jungle wood! Splintery, salty, perfect practice swords. The children will suffer nicely.",
       "options": [
         {
           "id": "urfox_q_train_tin_give",
-          "text": "Ten driftwood.",
+          "text": "Ten jungle wood.",
           "next": "urfox_train_tdone",
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 10
             }
           ]
@@ -3360,7 +3360,7 @@
     },
     "urfox_q_train": {
       "title": "Practice Swords",
-      "summary": "Six kids, six practice swords and spares. Fox wants 10 Driftwood to drill with."
+      "summary": "Six kids, six practice swords and spares. Fox wants 10 Jungle wood to drill with."
     },
     "urfox_q_scrolls": {
       "title": "Spells For The War",

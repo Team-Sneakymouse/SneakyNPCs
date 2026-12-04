@@ -12,8 +12,8 @@
  },
  {
   "quest": "urtem_q_sign",
-  "items": [["item-driftwood", 4], ["item-guano", 3]],
-  "notice": "Driftwood and... yes, that's guano. Splendid. Hold your nose, {name}, we're doing calligraphy.",
+  "items": [["item-wood-jungle", 4], ["item-guano", 3]],
+  "notice": "Jungle wood and... yes, that's guano. Splendid. Hold your nose, {name}, we're doing calligraphy.",
   "give": "Wood and guano.",
   "later": "Not yet.",
   "done": "TEMPLE. TON. BARRING. STER. Four parts, four planks. DeNada would still say Bannister. Let him. Here, for your trouble.",

@@ -237,7 +237,7 @@
   "quest": "urnis_q_raft",
   "items": [
    [
-    "item-driftwood",
+    "item-wood-jungle",
     5
    ],
    [
@@ -245,7 +245,7 @@
     1
    ]
   ],
-  "notice": "Driftwood! Tape! Rick will float home to me at last. Or somewhere. Floating is the important part.",
+  "notice": "Jungle wood! Tape! Rick will float home to me at last. Or somewhere. Floating is the important part.",
   "give": "Here, for Rick.",
   "later": "Not yet.",
   "done": "Launched. A message in tape on the side: COME HOME RICK, BRING THE KEY. Here, a tacklebox. For waiting.",

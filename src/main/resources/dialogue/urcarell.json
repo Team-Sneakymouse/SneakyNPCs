@@ -77,7 +77,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 5
         },
         {
@@ -415,7 +415,7 @@
     },
     "urcar_q_board": {
       "title": "Board Repairs",
-      "summary": "Ca-Rell used her surfboard as a Blockade shield. It needs driftwood and glue."
+      "summary": "Ca-Rell used her surfboard as a Blockade shield. It needs jungle wood and glue."
     },
     "urcar_q_insignia": {
       "title": "Shell Insignia",
@@ -1965,7 +1965,7 @@
       }
     },
     "q_board": {
-      "text": "I used Lieutenant Surf as a shield. Blockade, you see. Blocked a frisbee, a seagull and Templeton. Needs fixing: 5 driftwood and 2 glue.",
+      "text": "I used Lieutenant Surf as a shield. Blockade, you see. Blocked a frisbee, a seagull and Templeton. Needs fixing: 5 jungle wood and 2 glue.",
       "options": [
         {
           "id": "urcar_qboard_take",
@@ -2005,7 +2005,7 @@
       }
     },
     "q_board_ack": {
-      "text": "Five driftwood, two glue. Lieutenant Surf thanks you. Silently. With dignity.",
+      "text": "Five jungle wood, two glue. Lieutenant Surf thanks you. Silently. With dignity.",
       "options": [
         {
           "id": "urcar_qboard_ack_ok",
@@ -3821,7 +3821,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -3833,7 +3833,7 @@
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -3863,7 +3863,7 @@
       }
     },
     "urcar_board_tin": {
-      "text": "Driftwood and glue! Lieutenant Surf, you're going to be fine. Hold still.",
+      "text": "Jungle wood and glue! Lieutenant Surf, you're going to be fine. Hold still.",
       "options": [
         {
           "id": "urcar_q_board_tin_give",
@@ -3872,7 +3872,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {

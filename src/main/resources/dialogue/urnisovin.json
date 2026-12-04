@@ -278,7 +278,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 5
         },
         {
@@ -2013,7 +2013,7 @@
       }
     },
     "q_raft": {
-      "text": "I sent Rick with pirates to steal a Sun Key. Virgo captured nearly everyone. Rick stayed on the boat with two goblins. Five driftwood and tape. A raft.",
+      "text": "I sent Rick with pirates to steal a Sun Key. Virgo captured nearly everyone. Rick stayed on the boat with two goblins. Five jungle wood and tape. A raft.",
       "options": [
         {
           "id": "urnis_raft_take",
@@ -4856,7 +4856,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -4868,7 +4868,7 @@
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -4898,7 +4898,7 @@
       }
     },
     "urnis_raft_tin": {
-      "text": "Driftwood! Tape! Rick will float home to me at last. Or somewhere. Floating is the important part.",
+      "text": "Jungle wood! Tape! Rick will float home to me at last. Or somewhere. Floating is the important part.",
       "options": [
         {
           "id": "urnis_q_raft_tin_give",
@@ -4907,7 +4907,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -7527,7 +7527,7 @@
     },
     "urnis_q_raft": {
       "title": "Rescue Rick Snot",
-      "summary": "Nisovin's apprentice Rick Snot is still on the Bocoe. Bring driftwood and duct tape for a rescue raft."
+      "summary": "Nisovin's apprentice Rick Snot is still on the Bocoe. Bring jungle wood and duct tape for a rescue raft."
     },
     "urnis_q_show": {
       "title": "Beach Show and Tell",

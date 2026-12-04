@@ -176,7 +176,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 6
         }
       ]
@@ -1943,11 +1943,11 @@
       }
     },
     "q_field": {
-      "text": "Trusty keeps losing the frisbee in the waves. Bring me six Driftwood and I'll stake out a proper field. Goals and everything.",
+      "text": "Trusty keeps losing the frisbee in the waves. Bring me six Jungle wood and I'll stake out a proper field. Goals and everything.",
       "options": [
         {
           "id": "urkal_qfield_take",
-          "text": "Six driftwood.",
+          "text": "Six jungle wood.",
           "next": "q_ok",
           "if": [
             {
@@ -3257,14 +3257,14 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 6
             }
           ],
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 6
             },
             {
@@ -3289,7 +3289,7 @@
       }
     },
     "urkal_field_tin": {
-      "text": "Driftwood! Six goalposts! Trusty, we're going pro!",
+      "text": "Jungle wood! Six goalposts! Trusty, we're going pro!",
       "options": [
         {
           "id": "urkal_q_field_tin_give",
@@ -3298,7 +3298,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 6
             }
           ]
@@ -6165,7 +6165,7 @@
     },
     "urkal_q_field": {
       "title": "Frisbee Field",
-      "summary": "Trusty keeps losing the frisbee in the waves. Kallark wants driftwood to stake a field."
+      "summary": "Trusty keeps losing the frisbee in the waves. Kallark wants jungle wood to stake a field."
     },
     "urkal_q_samples": {
       "title": "Free Samples",

@@ -236,7 +236,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 5
         }
       ]
@@ -491,7 +491,7 @@
     },
     "urdav_q_staff": {
       "title": "Heartoak Splinters",
-      "summary": "Splinters of Dave's smashed love staff wash up like driftwood. Bring 5 Driftwood to check and burn."
+      "summary": "Splinters of Dave's smashed love staff wash up like jungle wood. Bring 5 Jungle wood to check and burn."
     },
     "urdav_q_stone": {
       "title": "Believer Stone",
@@ -2485,7 +2485,7 @@
       }
     },
     "off_staff": {
-      "text": "Splinters of the staff wash up here. They look just like driftwood. Bring me five pieces of Driftwood. I'll check them. And burn the bad one. Probably.",
+      "text": "Splinters of the staff wash up here. They look just like jungle wood. Bring me five pieces of Jungle wood. I'll check them. And burn the bad one. Probably.",
       "options": [
         {
           "id": "urdav_of_staff_yes",
@@ -4669,14 +4669,14 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             }
           ],
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -4701,7 +4701,7 @@
       }
     },
     "urdav_staff_tin": {
-      "text": "Driftwood! Five pieces. Careful how you hold it. Does any of it make you love me?",
+      "text": "Jungle wood! Five pieces. Careful how you hold it. Does any of it make you love me?",
       "options": [
         {
           "id": "urdav_q_staff_tin_give",
@@ -4710,7 +4710,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             }
           ]

@@ -101,7 +101,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 5
         }
       ]
@@ -1811,11 +1811,11 @@
       }
     },
     "q_flags": {
-      "text": "Five pieces of driftwood for flagpoles. Every tower flies the Grand Paladin's colours. Monica deserves nothing less. Glory to the Grand Paladin. Sorry, it slips out.",
+      "text": "Five pieces of jungle wood for flagpoles. Every tower flies the Grand Paladin's colours. Monica deserves nothing less. Glory to the Grand Paladin. Sorry, it slips out.",
       "options": [
         {
           "id": "urjen_flags_yes",
-          "text": "I'll get driftwood.",
+          "text": "I'll get jungle wood.",
           "next": "q_flags_ok",
           "if": [
             {
@@ -2806,14 +2806,14 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             }
           ],
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -2838,7 +2838,7 @@
       }
     },
     "urjen_flags_tin": {
-      "text": "Driftwood! Straight enough for flagpoles, if you squint like a Barringster.",
+      "text": "Jungle wood! Straight enough for flagpoles, if you squint like a Barringster.",
       "options": [
         {
           "id": "urjen_q_flags_tin_give",
@@ -2847,7 +2847,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             }
           ]
@@ -3526,7 +3526,7 @@
     },
     "urjen_q_flags": {
       "title": "Flagpoles",
-      "summary": "Every tower must fly the Grand Paladin's colours. Bring 5 driftwood for flagpoles."
+      "summary": "Every tower must fly the Grand Paladin's colours. Bring 5 jungle wood for flagpoles."
     },
     "urjen_q_ale": {
       "title": "A Toast to Dwarves",

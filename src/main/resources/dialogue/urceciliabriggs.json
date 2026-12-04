@@ -283,7 +283,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 5
         }
       ]
@@ -387,7 +387,7 @@
     },
     "urcec_q_war": {
       "title": "War Drill Shields",
-      "summary": "For war practice Cecilia wants driftwood shields to throw at. Train for the Grand Paladin!"
+      "summary": "For war practice Cecilia wants jungle wood shields to throw at. Train for the Grand Paladin!"
     },
     "urcec_q_ouzo": {
       "title": "Beach Ouzo",
@@ -2649,11 +2649,11 @@
       }
     },
     "q_war": {
-      "text": "War drill! I need targets that hit back a little. Driftwood shields. Five of them. The Grand Paladin wants us ready!",
+      "text": "War drill! I need targets that hit back a little. Jungle wood shields. Five of them. The Grand Paladin wants us ready!",
       "options": [
         {
           "id": "urcec_war_acc",
-          "text": "Five driftwood.",
+          "text": "Five jungle wood.",
           "next": "q_war_yes",
           "if": [
             {
@@ -3655,14 +3655,14 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             }
           ],
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -3687,16 +3687,16 @@
       }
     },
     "urcec_war_tin": {
-      "text": "Driftwood! Five shields to throw at! The war drill begins now!",
+      "text": "Jungle wood! Five shields to throw at! The war drill begins now!",
       "options": [
         {
           "id": "urcec_q_war_tin_give",
-          "text": "Five driftwood.",
+          "text": "Five jungle wood.",
           "next": "urcec_war_tdone",
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             }
           ]

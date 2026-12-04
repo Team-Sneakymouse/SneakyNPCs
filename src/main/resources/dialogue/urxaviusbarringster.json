@@ -142,7 +142,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 3
         }
       ]
@@ -1922,11 +1922,11 @@
       }
     },
     "q_rescue": {
-      "text": "Two emergency flares and three driftwood. Flares to signal, driftwood to throw. Not at people. Near people. Mostly near.",
+      "text": "Two emergency flares and three jungle wood. Flares to signal, jungle wood to throw. Not at people. Near people. Mostly near.",
       "options": [
         {
           "id": "urxav_qrescue_take",
-          "text": "Flares and driftwood.",
+          "text": "Flares and jungle wood.",
           "next": "q_rescue_ok",
           "if": [
             {
@@ -2857,7 +2857,7 @@
             },
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 3
             }
           ],
@@ -2869,7 +2869,7 @@
             },
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 3
             },
             {
@@ -2894,7 +2894,7 @@
       }
     },
     "urxav_rescue_tin": {
-      "text": "Flares and driftwood! A real rescue kit! The inspector is going to weep.",
+      "text": "Flares and jungle wood! A real rescue kit! The inspector is going to weep.",
       "options": [
         {
           "id": "urxav_q_rescue_tin_give",
@@ -2908,7 +2908,7 @@
             },
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 3
             }
           ]
@@ -5032,7 +5032,7 @@
     },
     "urxav_q_rescue": {
       "title": "Rescue Kit",
-      "summary": "Every good lifeguard needs a kit. Xavius wants two emergency flares and three driftwood."
+      "summary": "Every good lifeguard needs a kit. Xavius wants two emergency flares and three jungle wood."
     },
     "urxav_q_chum": {
       "title": "Shark Distraction",

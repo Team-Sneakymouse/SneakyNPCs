@@ -51,7 +51,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 8
         }
       ]
@@ -1564,7 +1564,7 @@
       }
     },
     "q_frames": {
-      "text": "Eight pieces of driftwood. Sea-worn wood makes the best frames for travel. Step through a cheap frame and you come out of a portrait of a stranger's aunt.",
+      "text": "Eight pieces of jungle wood. Sea-worn wood makes the best frames for travel. Step through a cheap frame and you come out of a portrait of a stranger's aunt.",
       "options": [
         {
           "id": "ursal_q_frames_take",
@@ -2643,14 +2643,14 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 8
             }
           ],
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 8
             },
             {
@@ -2675,7 +2675,7 @@
       }
     },
     "ursal_frames_tin": {
-      "text": "Driftwood! Salty, sea-worn, perfect for frames. Are those for me?",
+      "text": "Jungle wood! Salty, sea-worn, perfect for frames. Are those for me?",
       "options": [
         {
           "id": "ursal_q_frames_tin_give",
@@ -2684,7 +2684,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 8
             }
           ]
@@ -3500,8 +3500,8 @@
       "summary": "Douglass went for ice a week ago. Bring 5 Dwarven Ale; a dwarf always follows the smell."
     },
     "ursal_q_frames": {
-      "title": "Driftwood Frames",
-      "summary": "Sallazhar needs 8 driftwood for frames. A bad frame drops you into somebody's aunt."
+      "title": "Jungle Wood Frames",
+      "summary": "Sallazhar needs 8 jungle wood for frames. A bad frame drops you into somebody's aunt."
     },
     "ursal_q_pink": {
       "title": "Pink for the Sky",

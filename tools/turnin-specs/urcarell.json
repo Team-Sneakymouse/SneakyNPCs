@@ -24,7 +24,7 @@
   "quest": "urcar_q_board",
   "items": [
    [
-    "item-driftwood",
+    "item-wood-jungle",
     5
    ],
    [
@@ -32,7 +32,7 @@
     2
    ]
   ],
-  "notice": "Driftwood and glue! Lieutenant Surf, you're going to be fine. Hold still.",
+  "notice": "Jungle wood and glue! Lieutenant Surf, you're going to be fine. Hold still.",
   "give": "Patch him up.",
   "later": "Not yet, Captain.",
   "done": "Good as new. Better. He has battle scars now. Very distinguished. Take these, {name}.",

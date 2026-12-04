@@ -151,7 +151,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 5
         }
       ]
@@ -327,7 +327,7 @@
     },
     "urtru_q_frisbee": {
       "title": "Frisbee Stilts",
-      "summary": "Five driftwood so a one-foot Keen can stand tall enough to catch his dad's frisbee."
+      "summary": "Five jungle wood so a one-foot Keen can stand tall enough to catch his dad's frisbee."
     },
     "urtru_q_gate": {
       "title": "Throw These Instead",
@@ -1377,11 +1377,11 @@
       }
     },
     "frisbee_q": {
-      "text": "Driftwood! Five pieces. I'll stand on them like stilts. Then I'm TWO feet tall and the frisbee doesn't stand a chance.",
+      "text": "Jungle wood! Five pieces. I'll stand on them like stilts. Then I'm TWO feet tall and the frisbee doesn't stand a chance.",
       "options": [
         {
           "id": "urtru_frq_take",
-          "text": "Five driftwood.",
+          "text": "Five jungle wood.",
           "next": "frisbee_take",
           "do": [
             {
@@ -3036,14 +3036,14 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             }
           ],
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -3068,7 +3068,7 @@
       }
     },
     "urtru_frisbee_tin": {
-      "text": "Driftwood! My stilts! Today I become two feet tall!",
+      "text": "Jungle wood! My stilts! Today I become two feet tall!",
       "options": [
         {
           "id": "urtru_q_frisbee_tin_give",
@@ -3077,7 +3077,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             }
           ]

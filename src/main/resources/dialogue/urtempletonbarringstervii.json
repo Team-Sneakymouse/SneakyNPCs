@@ -51,7 +51,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 4
         },
         {
@@ -342,7 +342,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 2
         }
       ]
@@ -600,7 +600,7 @@
     },
     "urtem_q_sprites": {
       "title": "Sprite Memorial",
-      "summary": "Five shells and two driftwood for Anthony, Amy, Alexander, Xavier and the unnamed sprites."
+      "summary": "Five shells and two jungle wood for Anthony, Amy, Alexander, Xavier and the unnamed sprites."
     },
     "urtem_q_mug": {
       "title": "The Empty Mug",
@@ -636,7 +636,7 @@
     },
     "urtem_q_sign": {
       "title": "A Proper Sign",
-      "summary": "Four driftwood and three gull guano for a sign that spells Temple. Ton. Barring. Ster. right."
+      "summary": "Four jungle wood and three gull guano for a sign that spells Temple. Ton. Barring. Ster. right."
     },
     "urtem_q_b12": {
       "title": "B12 for Phineas",
@@ -2752,7 +2752,7 @@
       }
     },
     "q_sprites": {
-      "text": "A memorial for my fallen sprites. A shell for Anthony, Amy, Alexander, Xavier, and one for the ones I never named. And driftwood for a frame.",
+      "text": "A memorial for my fallen sprites. A shell for Anthony, Amy, Alexander, Xavier, and one for the ones I never named. And jungle wood for a frame.",
       "options": [
         {
           "id": "urtem_qsprites_yes",
@@ -3549,7 +3549,7 @@
             },
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 2
             }
           ],
@@ -3561,7 +3561,7 @@
             },
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 2
             },
             {
@@ -3586,7 +3586,7 @@
       }
     },
     "urtem_sprites_tin": {
-      "text": "Shells and driftwood. For Anthony, Amy, Alexander, Xavier... and the unnamed. I'm not crying. It's sand.",
+      "text": "Shells and jungle wood. For Anthony, Amy, Alexander, Xavier... and the unnamed. I'm not crying. It's sand.",
       "options": [
         {
           "id": "urtem_q_sprites_tin_give",
@@ -3600,7 +3600,7 @@
             },
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 2
             }
           ]
@@ -4155,7 +4155,7 @@
       }
     },
     "q_sign_offer": {
-      "text": "Temple. Ton. Barring. Ster. Nobody gets it right. I want a sign. Four driftwood for the board and three guano for paint. Gull guano. It's the only paint on Thalassa.",
+      "text": "Temple. Ton. Barring. Ster. Nobody gets it right. I want a sign. Four jungle wood for the board and three guano for paint. Gull guano. It's the only paint on Thalassa.",
       "options": [
         {
           "id": "urtem_qsign_yes",
@@ -4552,7 +4552,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 4
             },
             {
@@ -4564,7 +4564,7 @@
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 4
             },
             {
@@ -4594,7 +4594,7 @@
       }
     },
     "urtem_sign_tin": {
-      "text": "Driftwood and... yes, that's guano. Splendid. Hold your nose, {name}, we're doing calligraphy.",
+      "text": "Jungle wood and... yes, that's guano. Splendid. Hold your nose, {name}, we're doing calligraphy.",
       "options": [
         {
           "id": "urtem_q_sign_tin_give",
@@ -4603,7 +4603,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 4
             },
             {

@@ -33,7 +33,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 5
         },
         {
@@ -406,7 +406,7 @@
         },
         {
           "type": "has",
-          "item": "item-driftwood",
+          "item": "item-wood-jungle",
           "amount": 4
         },
         {
@@ -2646,7 +2646,7 @@
       }
     },
     "v_swim": {
-      "text": "Swammies! Arm floaters strong enough to hold an elf in Heavy Plate. Driftwood, five pieces. Duct tape, two rolls. I will bind them to my pauldrons myself.",
+      "text": "Swammies! Arm floaters strong enough to hold an elf in Heavy Plate. Jungle wood, five pieces. Duct tape, two rolls. I will bind them to my pauldrons myself.",
       "options": [
         {
           "id": "urvir_swim_take",
@@ -2981,7 +2981,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -2993,7 +2993,7 @@
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -3023,7 +3023,7 @@
       }
     },
     "urvir_swim_tin": {
-      "text": "Driftwood and duct tape! Soldier, you have just saved a Grand Paladin from the sea floor.",
+      "text": "Jungle wood and duct tape! Soldier, you have just saved a Grand Paladin from the sea floor.",
       "options": [
         {
           "id": "urvir_q_swim_tin_give",
@@ -3032,7 +3032,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 5
             },
             {
@@ -4010,7 +4010,7 @@
       }
     },
     "v_memorialq": {
-      "text": "A memorial for my fallen Sunswords. Elmar. Simon. Rindell. Ian Bates. Fizzy Wizzy. Dave. Xavius. ...Dave and Xavius are right there. Waving. I am keeping them on the list. Four driftwood, three honeycomb.",
+      "text": "A memorial for my fallen Sunswords. Elmar. Simon. Rindell. Ian Bates. Fizzy Wizzy. Dave. Xavius. ...Dave and Xavius are right there. Waving. I am keeping them on the list. Four jungle wood, three honeycomb.",
       "options": [
         {
           "id": "urvir_memorial_take",
@@ -5652,7 +5652,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 4
             },
             {
@@ -5664,7 +5664,7 @@
           "do": [
             {
               "type": "take",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 4
             },
             {
@@ -5694,7 +5694,7 @@
       }
     },
     "urvir_memorial_tin": {
-      "text": "Driftwood and wax. Good. Stand straight, {name}. This is for the fallen.",
+      "text": "Jungle wood and wax. Good. Stand straight, {name}. This is for the fallen.",
       "options": [
         {
           "id": "urvir_q_memorial_tin_give",
@@ -5703,7 +5703,7 @@
           "if": [
             {
               "type": "has",
-              "item": "item-driftwood",
+              "item": "item-wood-jungle",
               "amount": 4
             },
             {
@@ -6475,7 +6475,7 @@
   "quests": {
     "urvir_q_swim": {
       "title": "Heavy Plate Swammies",
-      "summary": "Virgo won't take off his Heavy Plate and sinks. Bring driftwood and duct tape for arm floaters."
+      "summary": "Virgo won't take off his Heavy Plate and sinks. Bring jungle wood and duct tape for arm floaters."
     },
     "urvir_q_legal": {
       "title": "Legal Swammies",
@@ -6547,7 +6547,7 @@
     },
     "urvir_q_memorial": {
       "title": "Fallen Sunswords",
-      "summary": "Virgo builds a sand memorial for his fallen Sunswords. Bring 4 driftwood and 3 honeycomb for candles."
+      "summary": "Virgo builds a sand memorial for his fallen Sunswords. Bring 4 jungle wood and 3 honeycomb for candles."
     },
     "urvir_q_receipt": {
       "title": "Receipt Audit",

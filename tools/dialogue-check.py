@@ -144,7 +144,7 @@ def check(path, seen_once):
                     errs.append(f"{where}: completes quest {f[:-5]} without taking anything (add has + take)")
             if not o.get("once") and any(a.get("type") == "rep" and (a.get("amount") or 0) > 0 and not a.get("once") for a in o.get("do", [])):
                 errs.append(f"{where}: +rep on a repeatable answer (rep farming; make the answer or the rep action once-only)")
-            if any(a.get("type") in ("item", "command") and not a.get("once") for a in o.get("do", [])) and not o.get("once"):
+            if any(a.get("type") in ("item", "command") and not a.get("once") for a in o.get("do", [])) and not o.get("once") and not o.get("daily"):
                 warns.append(f"{where}: gives an item but isn't once-only (repeatable reward)")
     # quests: every <x>_taken flag set somewhere must be read by a condition (the turn-in)
     flags_set, flags_read = set(), set()

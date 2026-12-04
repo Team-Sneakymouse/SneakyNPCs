@@ -1637,7 +1637,7 @@
           "id": "urcec_db_take",
           "text": "I'll take it.",
           "next": "greet",
-          "once": true,
+          "daily": 5,
           "do": [
             {
               "type": "item",

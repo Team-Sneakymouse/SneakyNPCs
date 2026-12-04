@@ -9,7 +9,8 @@ import org.bukkit.persistence.PersistentDataType
  * What a character has been through in NPC conversations, kept on the player under one key per character
  * (`sneakynpcs:talk/<character uuid>`): flags set by dialogue (shared by every NPC), once-only options already picked
  * once-only nodes already heard and today's chance rolls. Entries are `flag/<name>`, `once/<npc>/<option id>`,
- * `node/<npc>/<node id>` and `roll/<npc>/<spot>=<day>:<0|1>` (one per spot; a new day replaces it).
+ * `node/<npc>/<node id>`, `roll/<npc>/<spot>=<day>:<0|1>` (one per spot; a new day replaces it) and
+ * `daily/<npc>/<option id>=<day>:<count>` (picks today of an answer with a `daily` limit).
  */
 object DialogueMemory {
     private fun key(player: Player) = NamespacedKey("sneakynpcs", "talk/${Npc3Memory.characterId(player)}")
@@ -58,6 +59,23 @@ object DialogueMemory {
         return hit
     }
 
+    /** How often this character picked [optionId] of [npcId] on epoch [day] (for answers with a `daily` limit). */
+    fun pickedToday(player: Player, npcId: String, optionId: String, day: Long): Int {
+        val prefix = "daily/${npc(npcId)}/$optionId="
+        val parts = read(player).firstOrNull { it.startsWith(prefix) }?.removePrefix(prefix)?.split(':')
+        return if (parts?.getOrNull(0)?.toLongOrNull() == day) parts.getOrNull(1)?.toIntOrNull() ?: 0 else 0
+    }
+
+    /** Counts one more pick of [optionId] today; a new day starts the count over. */
+    fun markPickedToday(player: Player, npcId: String, optionId: String, day: Long) {
+        val prefix = "daily/${npc(npcId)}/$optionId="
+        val count = pickedToday(player, npcId, optionId, day) + 1
+        val entries = read(player)
+        entries.removeIf { it.startsWith(prefix) }
+        entries.add("$prefix$day:$count")
+        write(player, entries)
+    }
+
     /** True the first time today (epoch [day]) this character talks to [npcId]; then remembers it. */
     fun firstTalkToday(player: Player, npcId: String, day: Long): Boolean {
         val prefix = "day/${npc(npcId)}="
@@ -73,7 +91,7 @@ object DialogueMemory {
     /** Forgets the current character's talk memory: everything, or only what concerns one NPC (flags stay then). */
     fun reset(player: Player, npcId: String? = null): Int {
         val entries = read(player)
-        val gone = if (npcId == null) entries.toSet() else entries.filter { it.startsWith("once/${npc(npcId)}/") || it.startsWith("node/${npc(npcId)}/") || it.startsWith("roll/${npc(npcId)}/") || it.startsWith("day/${npc(npcId)}=") }.toSet()
+        val gone = if (npcId == null) entries.toSet() else entries.filter { it.startsWith("once/${npc(npcId)}/") || it.startsWith("node/${npc(npcId)}/") || it.startsWith("roll/${npc(npcId)}/") || it.startsWith("daily/${npc(npcId)}/") || it.startsWith("day/${npc(npcId)}=") }.toSet()
         write(player, entries - gone)
         return gone.size
     }

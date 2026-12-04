@@ -84,6 +84,9 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   `lom:fail_wrong`; pick another answer. Monica Rupert killing you voids the license.
 - **once** on an answer: once per character (keyed by its `id`, so never reuse an id or change a shipped one).
   **once** on a node: its `do` actions run only the first time a character hears it.
+- **daily** on an answer (`"daily": 5`, Rob, 2026-12-04): picked at most that many times per character per day,
+  then it's gone until tomorrow; the tooltip says how many are left today. Counts reset with **Reset memory**.
+  Cecilia Briggs' SEXY ball uses it (5 a day).
 - **if** conditions: `flag` / `noflag` (`flag`), `rep` (`min`, `max`, reputation with this NPC), `permission`,
   `tag` (a `/chartag` key, `not: true` to invert), `chance` (`percent`), `has` (`item`: MagicItem id, `amount`:
   the character carries at least that many).

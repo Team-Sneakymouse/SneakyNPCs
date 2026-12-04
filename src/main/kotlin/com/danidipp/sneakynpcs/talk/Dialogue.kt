@@ -94,6 +94,7 @@ data class Dialogue(
                         text = clean(opt.str("text") ?: ""),
                         next = opt.str("next")?.takeIf { it.isNotBlank() },
                         once = opt.bool("once"),
+                        daily = opt.num("daily")?.toInt()?.takeIf { it > 0 },
                         conditions = conditions(opt.arr("if"), "opt/$id/${opt.str("id") ?: i}"),
                         actions = actions(opt.arr("do"), "opt/$id/${opt.str("id") ?: i}"),
                     )
@@ -276,7 +277,10 @@ data class DialogueNode(
     val texts get() = listOf(text) + alt
 }
 
-/** [once]: picked once per character, then it's gone for them (for options that give things). */
+/**
+ * [once]: picked once per character, then it's gone for them (for options that give things).
+ * [daily]: picked at most this many times per character per day, then it's gone until tomorrow.
+ */
 data class DialogueOption(
     val id: String,
     val text: String,
@@ -284,6 +288,7 @@ data class DialogueOption(
     val once: Boolean,
     val conditions: List<Condition>,
     val actions: List<Action>,
+    val daily: Int? = null,
 )
 
 sealed interface Condition {

@@ -225,6 +225,7 @@ internal class Npc3Talk(
                 items[i] = button(o.text, listOfNotNull(
                     if (startsQuest(o)) "This will start a new quest!" else null,
                     if (o.once) "You can only say this once" else null,
+                    o.daily?.let { "${it - DialogueMemory.pickedToday(player, npc.id, o.id, today())} left today" },
                 ), locked)
             }
         }
@@ -303,6 +304,8 @@ internal class Npc3Talk(
         }
     }
 
+    private fun today() = java.time.LocalDate.now().toEpochDay()
+
     private fun choose(option: DialogueOption) {
         // no Questing License: quest answers are locked, pick another (Rob, 2026-12-04)
         if (QuestingLicense.questing(option) && !QuestingLicense.has(player)) return QuestingLicense.refuse(player)
@@ -311,6 +314,7 @@ internal class Npc3Talk(
         // a turn-in: the items must still be there (they may have been dropped since the answers showed)
         if (!passes(option.conditions.filterIsInstance<Condition.Has>()) || !canPay(option.actions)) return enter(from)
         if (option.once) DialogueMemory.markPicked(player, npc.id, option.id)
+        if (option.daily != null) DialogueMemory.markPickedToday(player, npc.id, option.id, today())
         ChronicleEvent.of("sneakynpcs.talk_choice").actor(player).targetNamed("npc:${npc.id.lowercase()}")
             .detail("node", from).detail("option", option.id).detail("once", option.once).text(option.text).fire()
         run(option.actions)
@@ -342,7 +346,11 @@ internal class Npc3Talk(
     // --- conditions, actions, text
 
     private fun visible(n: DialogueNode): List<DialogueOption> =
-        n.options.filter { !(it.once && DialogueMemory.pickedOnce(player, npc.id, it.id)) && passes(it.conditions) }
+        n.options.filter {
+            !(it.once && DialogueMemory.pickedOnce(player, npc.id, it.id)) &&
+                !(it.daily != null && DialogueMemory.pickedToday(player, npc.id, it.id, today()) >= it.daily) &&
+                passes(it.conditions)
+        }
             .sortedBy { it.next != Dialogue.HUB } // "Quests and Shop" is always answer 1 (Rob, 2026-12-03)
             .take(Dialogue.MAX_OPTIONS)
             .map { it.copy(text = fill(it.text)) }

@@ -12,6 +12,7 @@ import com.danidipp.sneakynpcs.talk.Dialogue
 import com.danidipp.sneakynpcs.talk.DialogueMemory
 import com.danidipp.sneakynpcs.talk.DialogueNode
 import com.danidipp.sneakynpcs.talk.DialogueOption
+import com.danidipp.sneakynpcs.talk.QuestingLicense
 import com.sneakyutils.signals.ChronicleEvent
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
 import io.papermc.paper.datacomponent.DataComponentTypes
@@ -217,12 +218,14 @@ internal class Npc3Talk(
     private fun bottomItems(): Array<ItemStack?> {
         val items = arrayOfNulls<ItemStack>(36)
         if (state == State.CHOOSING) {
+            val licensed = QuestingLicense.has(player)
             for (i in 0 until 27) {
                 val o = optionAt(i) ?: continue
+                val locked = !licensed && QuestingLicense.questing(o)
                 items[i] = button(o.text, listOfNotNull(
                     if (startsQuest(o)) "This will start a new quest!" else null,
                     if (o.once) "You can only say this once" else null,
-                ))
+                ), locked)
             }
         }
         items[CLOSE] = button("Leave")
@@ -301,6 +304,8 @@ internal class Npc3Talk(
     }
 
     private fun choose(option: DialogueOption) {
+        // no Questing License: quest answers are locked, pick another (Rob, 2026-12-04)
+        if (QuestingLicense.questing(option) && !QuestingLicense.has(player)) return QuestingLicense.refuse(player)
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
         val from = node?.id ?: ""
         // a turn-in: the items must still be there (they may have been dropped since the answers showed)
@@ -432,10 +437,11 @@ internal class Npc3Talk(
 
         private val mask get() = Npc3Screen.mask
 
-        private fun button(name: String, lore: List<String> = emptyList()) = ItemStack(Material.PAPER).apply {
+        private fun button(name: String, lore: List<String> = emptyList(), locked: Boolean = false) = ItemStack(Material.PAPER).apply {
             editMeta { meta ->
-                meta.displayName(Component.text(name, NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false))
-                meta.lore(lore.map { Component.text(it, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false) })
+                meta.displayName(Component.text(name, if (locked) NamedTextColor.GRAY else NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false))
+                val lines = lore.map { Component.text(it, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false) }
+                meta.lore(if (locked) listOf(Component.text(QuestingLicense.NEED, NamedTextColor.RED).decoration(TextDecoration.ITALIC, false)) + lines else lines)
             }
             setData(DataComponentTypes.ITEM_MODEL, NamespacedKey("lom", "invisible"))
         }

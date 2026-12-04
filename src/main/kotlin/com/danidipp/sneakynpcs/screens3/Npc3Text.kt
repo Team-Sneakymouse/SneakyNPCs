@@ -141,6 +141,8 @@ internal object Npc3Layout {
     const val QUEST_TOP = ''
     const val QUEST_BOTTOM = ''
     const val READY_GREEN = 0x8CD678
+    /** "[Need Questing License!]" on the hub's Quests row (Rob, 2026-12-04) */
+    const val LOCKED_RED = 0xE0473C
     /** Questing Journal book (Npc3Journal): E20B-E20C, after the quest log; dark inks for its parchment pages */
     const val JOURNAL_TOP = ''
     const val JOURNAL_BOTTOM = ''

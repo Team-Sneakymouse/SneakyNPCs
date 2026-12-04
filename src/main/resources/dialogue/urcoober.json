@@ -508,9 +508,9 @@
       }
     },
     "urcoo_quiz": {
-      "text": "Pick a category! City Streets, Skills and Races, or Realms and Royals. Five questions each. Right answers win prizes. Wrong ones make Coober laugh.",
+      "text": "Pick a category! City Streets, Skills and Races, or more behind door number three. Right answers win prizes. Wrong ones make Coober laugh.",
       "alt": [
-        "Categories! Coober has three. City Streets, Skills and Races, Realms and Royals. Every right answer is a prize. Once. Coober isn't made of prizes."
+        "Categories! Coober has five now. Five! More's a waste, but Coober got carried away. Every right answer is a prize. Once."
       ],
       "options": [
         {
@@ -524,9 +524,9 @@
           "next": "urcoo_s1"
         },
         {
-          "id": "urcoo_qz_realm",
-          "text": "Realms and Royals.",
-          "next": "urcoo_r1"
+          "id": "urcoo_qz_more",
+          "text": "More categories!",
+          "next": "urcoo_quiz2"
         }
       ],
       "editor": {
@@ -5165,6 +5165,1934 @@
       "editor": {
         "x": 40,
         "y": 3790
+      }
+    },
+    "urcoo_k1_ok0": {
+      "text": "Ding ding ding! Thane Barry left for Brickton, Mukaulay grabbed Slum Towers and evicted everyone. Gentrification! Or less noise for his brocast.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k1_ok0_n",
+          "text": "Next question!",
+          "next": "urcoo_k2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 4800
+      }
+    },
+    "urcoo_k1_no1": {
+      "text": "Thane Barry was busy leaving for Brickton. Hard to evict people from a train.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k1_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k1"
+        },
+        {
+          "id": "urcoo_k1_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_k2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5050
+      }
+    },
+    "urcoo_k1_no2": {
+      "text": "Old Man Willakers evicts nobody. He just tells them about the war until they leave on their own.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k1_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k1"
+        },
+        {
+          "id": "urcoo_k1_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_k2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5300
+      }
+    },
+    "urcoo_k1": {
+      "text": "City Secrets, question one! Who evicted the poor from the Slums?",
+      "options": [
+        {
+          "id": "urcoo_k1_a0",
+          "text": "Mukaulay Lacka.",
+          "next": "urcoo_k1_ok0",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_k1"
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_k1_a1",
+          "text": "Thane Barry.",
+          "next": "urcoo_k1_no1"
+        },
+        {
+          "id": "urcoo_k1_a2",
+          "text": "Old Man Willakers.",
+          "next": "urcoo_k1_no2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 4800
+      }
+    },
+    "urcoo_k2_no0": {
+      "text": "The Foot are in the sewers, not at the door. Coober checked. Coober was chased.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k2_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k2"
+        },
+        {
+          "id": "urcoo_k2_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_k3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 4800
+      }
+    },
+    "urcoo_k2_ok1": {
+      "text": "Ding ding ding! John Brickton! The man, the guard, the name on the bricks. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k2_ok1_n",
+          "text": "Next question!",
+          "next": "urcoo_k3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5050
+      }
+    },
+    "urcoo_k2_no2": {
+      "text": "Thane Barry runs Brickton. He does not stand anywhere. He has people for standing.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k2_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k2"
+        },
+        {
+          "id": "urcoo_k2_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_k3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5300
+      }
+    },
+    "urcoo_k2": {
+      "text": "Who stands guard at the entrance to Brickton?",
+      "options": [
+        {
+          "id": "urcoo_k2_a0",
+          "text": "A Foot ninja.",
+          "next": "urcoo_k2_no0"
+        },
+        {
+          "id": "urcoo_k2_a1",
+          "text": "John Brickton.",
+          "next": "urcoo_k2_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_k2"
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_k2_a2",
+          "text": "Thane Barry.",
+          "next": "urcoo_k2_no2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 4800
+      }
+    },
+    "urcoo_k3_no0": {
+      "text": "The Speakeasy is under Royal Townsquare! Pay attention, contestant!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k3_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k3"
+        },
+        {
+          "id": "urcoo_k3_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_k4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 4800
+      }
+    },
+    "urcoo_k3_no1": {
+      "text": "The giant Jimmy is a week away. Always a week away.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k3_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k3"
+        },
+        {
+          "id": "urcoo_k3_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_k4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 5050
+      }
+    },
+    "urcoo_k3_ok2": {
+      "text": "Ding ding ding! A vengeful trolley spirit! Ding ding goes the trolley. Ding ding ding goes Coober. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k3_ok2_n",
+          "text": "Next question!",
+          "next": "urcoo_k4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 5300
+      }
+    },
+    "urcoo_k3": {
+      "text": "What is Brickton Dynamics hiding in its basement?",
+      "options": [
+        {
+          "id": "urcoo_k3_a0",
+          "text": "The Speakeasy.",
+          "next": "urcoo_k3_no0"
+        },
+        {
+          "id": "urcoo_k3_a1",
+          "text": "A giant Jimmy.",
+          "next": "urcoo_k3_no1"
+        },
+        {
+          "id": "urcoo_k3_a2",
+          "text": "A vengeful trolley spirit.",
+          "next": "urcoo_k3_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_k3"
+            },
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 4800
+      }
+    },
+    "urcoo_k4_no0": {
+      "text": "Our beloved Grand Paladin? Never! Well. Not Santa. Glory to the Grand Paladin!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k4_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k4"
+        },
+        {
+          "id": "urcoo_k4_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_k5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 4800
+      }
+    },
+    "urcoo_k4_ok1": {
+      "text": "Ding ding ding! Dvil did it. Any Santa you see since then is most likely a scam. Stay vigilant this holiday season!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k4_ok1_n",
+          "text": "Next question!",
+          "next": "urcoo_k5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 5050
+      }
+    },
+    "urcoo_k4_no2": {
+      "text": "Scam Man Ian sells fake Santas. He did not make the real one fake. Big difference.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k4_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k4"
+        },
+        {
+          "id": "urcoo_k4_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_k5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 5300
+      }
+    },
+    "urcoo_k4": {
+      "text": "Who killed Santa?",
+      "options": [
+        {
+          "id": "urcoo_k4_a0",
+          "text": "Monica Rupert.",
+          "next": "urcoo_k4_no0"
+        },
+        {
+          "id": "urcoo_k4_a1",
+          "text": "Dvil.",
+          "next": "urcoo_k4_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_k4"
+            },
+            {
+              "type": "item",
+              "item": "item-scootcookie",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_k4_a2",
+          "text": "Scam Man Ian.",
+          "next": "urcoo_k4_no2"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 4800
+      }
+    },
+    "urcoo_k5_ok0": {
+      "text": "Ding ding ding! Rozalin! Candles, chanting, one very surprised devil. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k5_ok0_n",
+          "text": "Next question!",
+          "next": "urcoo_k6"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 4800
+      }
+    },
+    "urcoo_k5_no1": {
+      "text": "Old Man Willakers was asleep by eight. He always is. Halloween or not.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k5_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k5"
+        },
+        {
+          "id": "urcoo_k5_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_k6"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 5050
+      }
+    },
+    "urcoo_k5_no2": {
+      "text": "Coober was handing out candy! Mostly to Coober, but still.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k5_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k5"
+        },
+        {
+          "id": "urcoo_k5_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_k6"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 5300
+      }
+    },
+    "urcoo_k5": {
+      "text": "Who performed the ritual to revive the devil on Halloween night?",
+      "options": [
+        {
+          "id": "urcoo_k5_a0",
+          "text": "Rozalin.",
+          "next": "urcoo_k5_ok0",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_k5"
+            },
+            {
+              "type": "item",
+              "item": "item-wine",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_k5_a1",
+          "text": "Old Man Willakers.",
+          "next": "urcoo_k5_no1"
+        },
+        {
+          "id": "urcoo_k5_a2",
+          "text": "Coober.",
+          "next": "urcoo_k5_no2"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 4800
+      }
+    },
+    "urcoo_k6_no0": {
+      "text": "Wizards never retire. They just get weirder.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k6_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k6"
+        },
+        {
+          "id": "urcoo_k6_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_k7"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 4800
+      }
+    },
+    "urcoo_k6_ok1": {
+      "text": "Ding ding ding! Cursed, and in debt! Buy something. Help the man. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k6_ok1_n",
+          "text": "Next question!",
+          "next": "urcoo_k7"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 5050
+      }
+    },
+    "urcoo_k6_no2": {
+      "text": "The GPO does not allow tax write-offs. Glory to the Grand Paladin!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k6_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k6"
+        },
+        {
+          "id": "urcoo_k6_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_k7"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 5300
+      }
+    },
+    "urcoo_k6": {
+      "text": "Why is the traveling wizard selling such rare goods?",
+      "options": [
+        {
+          "id": "urcoo_k6_a0",
+          "text": "He's retiring.",
+          "next": "urcoo_k6_no0"
+        },
+        {
+          "id": "urcoo_k6_a1",
+          "text": "He's cursed and owes a debt.",
+          "next": "urcoo_k6_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_k6"
+            },
+            {
+              "type": "item",
+              "item": "item-scroll-arcane",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_k6_a2",
+          "text": "Tax write-off.",
+          "next": "urcoo_k6_no2"
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 4800
+      }
+    },
+    "urcoo_k7_no0": {
+      "text": "That's a nice goal. That's not their goal.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k7_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k7"
+        },
+        {
+          "id": "urcoo_k7_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_k8"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 4800
+      }
+    },
+    "urcoo_k7_ok1": {
+      "text": "Ding ding ding! Legalizing nukes! We love casting spells. And, apparently, nukes. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k7_ok1_n",
+          "text": "Next question!",
+          "next": "urcoo_k8"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 5050
+      }
+    },
+    "urcoo_k7_no2": {
+      "text": "Close, but smaller. Much, much smaller.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k7_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k7"
+        },
+        {
+          "id": "urcoo_k7_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_k8"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 5300
+      }
+    },
+    "urcoo_k7": {
+      "text": "What is the Shadow Wizard Money Gang's ultimate goal?",
+      "options": [
+        {
+          "id": "urcoo_k7_a0",
+          "text": "Free lotion for all.",
+          "next": "urcoo_k7_no0"
+        },
+        {
+          "id": "urcoo_k7_a1",
+          "text": "Legalizing nukes.",
+          "next": "urcoo_k7_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_k7"
+            },
+            {
+              "type": "item",
+              "item": "item-spellThread",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_k7_a2",
+          "text": "Tax cuts for wizards.",
+          "next": "urcoo_k7_no2"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 4800
+      }
+    },
+    "urcoo_k8_no0": {
+      "text": "Jimmy Jordonson would ask YOU for money. Nicely, though.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k8_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k8"
+        },
+        {
+          "id": "urcoo_k8_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_k9"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 4800
+      }
+    },
+    "urcoo_k8_no1": {
+      "text": "Jimothy is too worried to give anything away. What if he needs it?",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k8_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k8"
+        },
+        {
+          "id": "urcoo_k8_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_k9"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 5050
+      }
+    },
+    "urcoo_k8_ok2": {
+      "text": "Ding ding ding! Jamthany Jourdain! Ask nicely and the money flows. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k8_ok2_n",
+          "text": "Next question!",
+          "next": "urcoo_k9"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 5300
+      }
+    },
+    "urcoo_k8": {
+      "text": "Which of the original Jimmies would give you free money if you asked nicely?",
+      "options": [
+        {
+          "id": "urcoo_k8_a0",
+          "text": "Jimmy Jordonson.",
+          "next": "urcoo_k8_no0"
+        },
+        {
+          "id": "urcoo_k8_a1",
+          "text": "Jimothy Worrywart.",
+          "next": "urcoo_k8_no1"
+        },
+        {
+          "id": "urcoo_k8_a2",
+          "text": "Jamthany Jourdain.",
+          "next": "urcoo_k8_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_k8"
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-raw",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 4800
+      }
+    },
+    "urcoo_k9_no0": {
+      "text": "Coober tried melting the beach. Coober got a sunburn.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k9_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k9"
+        },
+        {
+          "id": "urcoo_k9_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 4800
+      }
+    },
+    "urcoo_k9_ok1": {
+      "text": "Ding ding ding! They won a laser staff and pointed it at sand! Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k9_ok1_n",
+          "text": "Round over!",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 5050
+      }
+    },
+    "urcoo_k9_no2": {
+      "text": "Brickton trades bricks. Only bricks. Ask them for glass and they hand you a brick.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_k9_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_k9"
+        },
+        {
+          "id": "urcoo_k9_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 7070,
+        "y": 5300
+      }
+    },
+    "urcoo_k9": {
+      "text": "Last City Secret! How did Southshire first get glass?",
+      "options": [
+        {
+          "id": "urcoo_k9_a0",
+          "text": "Melting the beach.",
+          "next": "urcoo_k9_no0"
+        },
+        {
+          "id": "urcoo_k9_a1",
+          "text": "Winning a laser staff.",
+          "next": "urcoo_k9_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_k9"
+            },
+            {
+              "type": "item",
+              "item": "item-pearl-fine",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_k9_a2",
+          "text": "Trading with Brickton.",
+          "next": "urcoo_k9_no2"
+        }
+      ],
+      "editor": {
+        "x": 6700,
+        "y": 4800
+      }
+    },
+    "urcoo_l1_no0": {
+      "text": "Yes! But also no. Think bigger, contestant.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l1_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l1"
+        },
+        {
+          "id": "urcoo_l1_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_l2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5600
+      }
+    },
+    "urcoo_l1_no1": {
+      "text": "Yes! But also no. Think bigger, contestant.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l1_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l1"
+        },
+        {
+          "id": "urcoo_l1_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_l2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 5850
+      }
+    },
+    "urcoo_l1_ok2": {
+      "text": "Ding ding ding! Son of Shaka, sold to Curly for 30 million gold, and then Monica decided he is her son. For now.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l1_ok2_n",
+          "text": "Next question!",
+          "next": "urcoo_l2"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 6100
+      }
+    },
+    "urcoo_l1": {
+      "text": "Lackas and Legends, question one! Swirly Lacka is the son of...",
+      "options": [
+        {
+          "id": "urcoo_l1_a0",
+          "text": "Shaka Lacka.",
+          "next": "urcoo_l1_no0"
+        },
+        {
+          "id": "urcoo_l1_a1",
+          "text": "Monica Rupert.",
+          "next": "urcoo_l1_no1"
+        },
+        {
+          "id": "urcoo_l1_a2",
+          "text": "All of the above.",
+          "next": "urcoo_l1_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_l1"
+            },
+            {
+              "type": "item",
+              "item": "item-playingcard",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 5600
+      }
+    },
+    "urcoo_l2_no0": {
+      "text": "Current, contestant! CURRENT! Do try to keep up.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l2_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l2"
+        },
+        {
+          "id": "urcoo_l2_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_l3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5600
+      }
+    },
+    "urcoo_l2_ok1": {
+      "text": "Ding ding ding! Geoff the ghost shark! A lovely couple. Very see-through. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l2_ok1_n",
+          "text": "Next question!",
+          "next": "urcoo_l3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 5850
+      }
+    },
+    "urcoo_l2_no2": {
+      "text": "Coober is flattered! Coober is also terrified. Please never say that near her.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l2_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l2"
+        },
+        {
+          "id": "urcoo_l2_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_l3"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 6100
+      }
+    },
+    "urcoo_l2": {
+      "text": "Who is our Grand Paladin Monica's current husband?",
+      "options": [
+        {
+          "id": "urcoo_l2_a0",
+          "text": "Curly Lacka Rupert.",
+          "next": "urcoo_l2_no0"
+        },
+        {
+          "id": "urcoo_l2_a1",
+          "text": "Geoff the ghost shark.",
+          "next": "urcoo_l2_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_l2"
+            },
+            {
+              "type": "item",
+              "item": "item-salmonsushi",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_l2_a2",
+          "text": "Coober.",
+          "next": "urcoo_l2_no2"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 5600
+      }
+    },
+    "urcoo_l3_no0": {
+      "text": "Too pure! The decorruptors wanted something with more... flavor.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l3_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l3"
+        },
+        {
+          "id": "urcoo_l3_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_l4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 5600
+      }
+    },
+    "urcoo_l3_no1": {
+      "text": "Coober wishes. Coober loves a hamster.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l3_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l3"
+        },
+        {
+          "id": "urcoo_l3_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_l4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 5850
+      }
+    },
+    "urcoo_l3_ok2": {
+      "text": "Ding ding ding! Souls! Specifically Craig's. Poor Craig. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l3_ok2_n",
+          "text": "Next question!",
+          "next": "urcoo_l4"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 6100
+      }
+    },
+    "urcoo_l3": {
+      "text": "When Moonwell Pass was first captured, what powered the decorruptors?",
+      "options": [
+        {
+          "id": "urcoo_l3_a0",
+          "text": "Moonwell water.",
+          "next": "urcoo_l3_no0"
+        },
+        {
+          "id": "urcoo_l3_a1",
+          "text": "Hamster wheels.",
+          "next": "urcoo_l3_no1"
+        },
+        {
+          "id": "urcoo_l3_a2",
+          "text": "Souls. Mostly Craig's.",
+          "next": "urcoo_l3_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_l3"
+            },
+            {
+              "type": "item",
+              "item": "item-smallManaPotion",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 5600
+      }
+    },
+    "urcoo_l4_ok0": {
+      "text": "Ding ding ding! A gnome! Small grandpa, big Tom. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l4_ok0_n",
+          "text": "Next question!",
+          "next": "urcoo_l5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 5600
+      }
+    },
+    "urcoo_l4_no1": {
+      "text": "Not a kobold. Coober checked his rocks. None missing.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l4_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l4"
+        },
+        {
+          "id": "urcoo_l4_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_l5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 5850
+      }
+    },
+    "urcoo_l4_no2": {
+      "text": "If Tom Tombs had a dragon grandpa, Tom Tombs would be much harder to quiz.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l4_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l4"
+        },
+        {
+          "id": "urcoo_l4_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_l5"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 6100
+      }
+    },
+    "urcoo_l4": {
+      "text": "What race is Tom Tombs' grandpa?",
+      "options": [
+        {
+          "id": "urcoo_l4_a0",
+          "text": "Gnome.",
+          "next": "urcoo_l4_ok0",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_l4"
+            },
+            {
+              "type": "item",
+              "item": "item-skipstone",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_l4_a1",
+          "text": "Kobold.",
+          "next": "urcoo_l4_no1"
+        },
+        {
+          "id": "urcoo_l4_a2",
+          "text": "Dragon.",
+          "next": "urcoo_l4_no2"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 5600
+      }
+    },
+    "urcoo_l5_no0": {
+      "text": "Brightvale makes candy clouds, not gnomes. Different question!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l5_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l5"
+        },
+        {
+          "id": "urcoo_l5_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_l6"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 5600
+      }
+    },
+    "urcoo_l5_ok1": {
+      "text": "Ding ding ding! Nobody knows! They were just... there one day. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l5_ok1_n",
+          "text": "Next question!",
+          "next": "urcoo_l6"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 5850
+      }
+    },
+    "urcoo_l5_no2": {
+      "text": "Under the Slums is more Slums. Coober looked.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l5_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l5"
+        },
+        {
+          "id": "urcoo_l5_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_l6"
+        }
+      ],
+      "editor": {
+        "x": 4110,
+        "y": 6100
+      }
+    },
+    "urcoo_l5": {
+      "text": "Where did gnomes come from?",
+      "options": [
+        {
+          "id": "urcoo_l5_a0",
+          "text": "Brightvale.",
+          "next": "urcoo_l5_no0"
+        },
+        {
+          "id": "urcoo_l5_a1",
+          "text": "Nobody knows.",
+          "next": "urcoo_l5_ok1",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_l5"
+            },
+            {
+              "type": "item",
+              "item": "item-mintleaf",
+              "amount": 3,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_l5_a2",
+          "text": "Under the Slums.",
+          "next": "urcoo_l5_no2"
+        }
+      ],
+      "editor": {
+        "x": 3740,
+        "y": 5600
+      }
+    },
+    "urcoo_l6_no0": {
+      "text": "Too fishy! Also too nice. The answer is worse.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l6_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l6"
+        },
+        {
+          "id": "urcoo_l6_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_l7"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 5600
+      }
+    },
+    "urcoo_l6_no1": {
+      "text": "Ew! No! But also, ew.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l6_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l6"
+        },
+        {
+          "id": "urcoo_l6_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_l7"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 5850
+      }
+    },
+    "urcoo_l6_ok2": {
+      "text": "Ding ding ding! Gnome blood! Read all about it. Then wash your hands. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l6_ok2_n",
+          "text": "Next question!",
+          "next": "urcoo_l7"
+        }
+      ],
+      "editor": {
+        "x": 4850,
+        "y": 6100
+      }
+    },
+    "urcoo_l6": {
+      "text": "What kind of ink prints the Moonwell Pass newspaper?",
+      "options": [
+        {
+          "id": "urcoo_l6_a0",
+          "text": "Squid ink.",
+          "next": "urcoo_l6_no0"
+        },
+        {
+          "id": "urcoo_l6_a1",
+          "text": "Kobold sweat.",
+          "next": "urcoo_l6_no1"
+        },
+        {
+          "id": "urcoo_l6_a2",
+          "text": "Gnome blood.",
+          "next": "urcoo_l6_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_l6"
+            },
+            {
+              "type": "item",
+              "item": "item-earthPetal",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 4480,
+        "y": 5600
+      }
+    },
+    "urcoo_l7_ok0": {
+      "text": "Ding ding ding! The clouds were made of candy! Science! Delicious science! Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l7_ok0_n",
+          "text": "Next question!",
+          "next": "urcoo_l8"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 5600
+      }
+    },
+    "urcoo_l7_no1": {
+      "text": "The sun is real. Coober checked. Coober can't see now. Kidding! Mostly.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l7_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l7"
+        },
+        {
+          "id": "urcoo_l7_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_l8"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 5850
+      }
+    },
+    "urcoo_l7_no2": {
+      "text": "Scientists always find something. Usually lunch.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l7_no2_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l7"
+        },
+        {
+          "id": "urcoo_l7_no2_n",
+          "text": "Skip it.",
+          "next": "urcoo_l8"
+        }
+      ],
+      "editor": {
+        "x": 5590,
+        "y": 6100
+      }
+    },
+    "urcoo_l7": {
+      "text": "Bruce Willakers sent scientists to study Brightvale. What did they find first?",
+      "options": [
+        {
+          "id": "urcoo_l7_a0",
+          "text": "The clouds were candy.",
+          "next": "urcoo_l7_ok0",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_l7"
+            },
+            {
+              "type": "item",
+              "item": "item-coconut",
+              "amount": 2,
+              "once": true
+            }
+          ]
+        },
+        {
+          "id": "urcoo_l7_a1",
+          "text": "The sun was a lamp.",
+          "next": "urcoo_l7_no1"
+        },
+        {
+          "id": "urcoo_l7_a2",
+          "text": "Nothing at all.",
+          "next": "urcoo_l7_no2"
+        }
+      ],
+      "editor": {
+        "x": 5220,
+        "y": 5600
+      }
+    },
+    "urcoo_l8_no0": {
+      "text": "Nobody has ever praised fish milk. Nobody ever will.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l8_no0_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l8"
+        },
+        {
+          "id": "urcoo_l8_no0_n",
+          "text": "Skip it.",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 5600
+      }
+    },
+    "urcoo_l8_no1": {
+      "text": "Too fancy! Bruce had simple tastes.",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.didgeridoo",
+          "pitch": 0.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l8_no1_t",
+          "text": "Let me try again.",
+          "next": "urcoo_l8"
+        },
+        {
+          "id": "urcoo_l8_no1_n",
+          "text": "Skip it.",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 5850
+      }
+    },
+    "urcoo_l8_ok2": {
+      "text": "Ding ding ding! Chocolate on toast! A man of taste. Prize!",
+      "do": [
+        {
+          "type": "sound",
+          "sound": "minecraft:block.note_block.bell",
+          "pitch": 1.6,
+          "volume": 0.6
+        }
+      ],
+      "options": [
+        {
+          "id": "urcoo_l8_ok2_n",
+          "text": "Round over!",
+          "next": "urcoo_round_end"
+        }
+      ],
+      "editor": {
+        "x": 6330,
+        "y": 6100
+      }
+    },
+    "urcoo_l8": {
+      "text": "Last one! What dish did Bruce praise in a cooking contest?",
+      "options": [
+        {
+          "id": "urcoo_l8_a0",
+          "text": "Fish milk.",
+          "next": "urcoo_l8_no0"
+        },
+        {
+          "id": "urcoo_l8_a1",
+          "text": "Lobster jelly.",
+          "next": "urcoo_l8_no1"
+        },
+        {
+          "id": "urcoo_l8_a2",
+          "text": "Chocolate on toast.",
+          "next": "urcoo_l8_ok2",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "urcoo_t_l8"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 1,
+              "once": true
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 5960,
+        "y": 5600
+      }
+    },
+    "urcoo_quiz2": {
+      "text": "Door number three! Realms and Royals, City Secrets, or Lackas and Legends. The secrets are real. Coober is sworn to tell them.",
+      "options": [
+        {
+          "id": "urcoo_qz_realm",
+          "text": "Realms and Royals.",
+          "next": "urcoo_r1"
+        },
+        {
+          "id": "urcoo_qz_secrets",
+          "text": "City Secrets.",
+          "next": "urcoo_k1"
+        },
+        {
+          "id": "urcoo_qz_legends",
+          "text": "Lackas and Legends.",
+          "next": "urcoo_l1"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4300
       }
     }
   }

@@ -555,7 +555,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2290
+        "y": 4790
       },
       "alt": [
         "Yo {name}! How is hanging! Sheep are fluffy, river's wet, life's good. What's up?",
@@ -585,8 +585,8 @@
         }
       ],
       "editor": {
-        "x": 410,
-        "y": 3290
+        "x": 1150,
+        "y": 1290
       },
       "alt": [
         "Wizard news, mixtapes or soup opinions? I got strong ones on all three.",
@@ -754,7 +754,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1290
+        "y": 1540
       }
     },
     "s_tapes": {
@@ -772,8 +772,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 1290
+        "x": 1520,
+        "y": 2290
       }
     },
     "s_tape_fav": {
@@ -796,8 +796,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1540
+        "x": 1890,
+        "y": 790
       }
     },
     "s_walking": {
@@ -820,8 +820,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1790
+        "x": 1890,
+        "y": 40
       }
     },
     "s_soup": {
@@ -839,8 +839,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 1540
+        "x": 1520,
+        "y": 2540
       }
     },
     "s_soup_best": {
@@ -866,8 +866,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 2040
+        "x": 1890,
+        "y": 1040
       }
     },
     "s_feud": {
@@ -891,7 +891,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3540
+        "y": 5790
       },
       "alt": [
         "Moonbay. Salty air, salty Jimmy. What's he done now?",
@@ -1019,7 +1019,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 40
+        "y": 290
       }
     },
     "s_train_see": {
@@ -1046,7 +1046,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 40
+        "y": 290
       }
     },
     "s_gossip": {
@@ -1146,7 +1146,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 290
+        "y": 540
       }
     },
     "s_feud_more": {
@@ -1180,7 +1180,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1790
+        "y": 1290
       }
     },
     "s_weak": {
@@ -1199,7 +1199,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2540
+        "y": 2040
       }
     },
     "s_secret_m": {
@@ -1218,7 +1218,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 1790
       }
     },
     "s_secret_angry": {
@@ -2009,7 +2009,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 3740,
         "y": 40
       }
     },
@@ -2028,7 +2028,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 4110,
         "y": 40
       }
     },
@@ -2047,7 +2047,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 4480,
         "y": 40
       }
     },
@@ -2066,7 +2066,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 4850,
         "y": 40
       }
     },
@@ -2085,7 +2085,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 5220,
         "y": 40
       }
     },
@@ -2104,7 +2104,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 5590,
         "y": 40
       }
     },
@@ -2123,7 +2123,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 5960,
         "y": 40
       }
     },
@@ -2149,7 +2149,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 6330,
         "y": 40
       }
     },
@@ -2168,7 +2168,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 6700,
         "y": 40
       }
     },
@@ -2187,7 +2187,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 7070,
         "y": 40
       }
     },
@@ -2206,7 +2206,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 7440,
         "y": 40
       }
     },
@@ -2232,7 +2232,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 7810,
         "y": 40
       }
     },
@@ -2251,7 +2251,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 8180,
         "y": 40
       }
     },
@@ -2270,7 +2270,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 8550,
         "y": 40
       }
     },
@@ -2289,7 +2289,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 8920,
         "y": 40
       }
     },
@@ -2303,7 +2303,7 @@
         }
       ],
       "editor": {
-        "x": 8550,
+        "x": 9290,
         "y": 40
       }
     },
@@ -2322,7 +2322,7 @@
         }
       ],
       "editor": {
-        "x": 8920,
+        "x": 9660,
         "y": 40
       }
     },
@@ -2341,7 +2341,7 @@
         }
       ],
       "editor": {
-        "x": 9290,
+        "x": 10030,
         "y": 40
       }
     },
@@ -2370,8 +2370,8 @@
         "Jobs! Wizard jobs pay in glow, house jobs pay in couch, music jobs pay in vibes."
       ],
       "editor": {
-        "x": 1520,
-        "y": 2540
+        "x": 2260,
+        "y": 40
       }
     },
     "sx_jobswiz": {
@@ -2394,8 +2394,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 1290
+        "x": 2630,
+        "y": 40
       }
     },
     "sx_jobshouse": {
@@ -2418,8 +2418,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 1540
+        "x": 2630,
+        "y": 290
       }
     },
     "sx_jobsmusic": {
@@ -2442,8 +2442,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 2290
+        "x": 2260,
+        "y": 540
       }
     },
     "sx_ice": {
@@ -2467,8 +2467,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 1540
+        "x": 3000,
+        "y": 40
       }
     },
     "sx_ice2": {
@@ -2492,7 +2492,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 290
       }
     },
@@ -2519,7 +2519,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 40
       }
     },
@@ -2544,7 +2544,7 @@
         }
       ],
       "editor": {
-        "x": 9660,
+        "x": 10400,
         "y": 40
       }
     },
@@ -2569,7 +2569,7 @@
         }
       ],
       "editor": {
-        "x": 10030,
+        "x": 10770,
         "y": 40
       }
     },
@@ -2596,7 +2596,7 @@
         }
       ],
       "editor": {
-        "x": 10400,
+        "x": 11140,
         "y": 40
       }
     },
@@ -2621,8 +2621,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 1790
+        "x": 3000,
+        "y": 290
       }
     },
     "sx_hole2": {
@@ -2646,7 +2646,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 540
       }
     },
@@ -2665,7 +2665,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 790
       }
     },
@@ -2690,8 +2690,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 2040
+        "x": 3000,
+        "y": 540
       }
     },
     "sx_mana2": {
@@ -2715,7 +2715,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 1290
       }
     },
@@ -2729,7 +2729,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 1040
       }
     },
@@ -2754,8 +2754,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 2290
+        "x": 3000,
+        "y": 790
       }
     },
     "sx_bomb2": {
@@ -2779,7 +2779,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 1540
       }
     },
@@ -2806,7 +2806,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 1790
       }
     },
@@ -2831,8 +2831,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 2540
+        "x": 3000,
+        "y": 1040
       }
     },
     "sx_room2": {
@@ -2856,7 +2856,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 2290
       }
     },
@@ -2870,7 +2870,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 2040
       }
     },
@@ -2900,8 +2900,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 2790
+        "x": 3000,
+        "y": 1290
       }
     },
     "sx_casino2": {
@@ -2925,7 +2925,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 2790
       }
     },
@@ -2952,7 +2952,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3370,
         "y": 2540
       }
     },
@@ -3057,7 +3057,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 2630,
         "y": 540
       }
     },
@@ -3082,8 +3082,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 540
+        "x": 3000,
+        "y": 1790
       }
     },
     "sx_joytake": {
@@ -3096,8 +3096,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 290
+        "x": 3000,
+        "y": 1540
       }
     },
     "sx_workout": {
@@ -3121,7 +3121,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 2630,
         "y": 790
       }
     },
@@ -3146,7 +3146,7 @@
         }
       ],
       "editor": {
-        "x": 10770,
+        "x": 11510,
         "y": 40
       }
     },
@@ -3173,8 +3173,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 790
+        "x": 3000,
+        "y": 2040
       }
     },
     "sx_road": {
@@ -3198,7 +3198,7 @@
         }
       ],
       "editor": {
-        "x": 11140,
+        "x": 11880,
         "y": 40
       }
     },
@@ -3223,7 +3223,7 @@
         }
       ],
       "editor": {
-        "x": 11510,
+        "x": 12250,
         "y": 40
       }
     },
@@ -3237,7 +3237,7 @@
         }
       ],
       "editor": {
-        "x": 11880,
+        "x": 12620,
         "y": 40
       }
     },
@@ -3262,7 +3262,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 2630,
         "y": 1040
       }
     },
@@ -3287,8 +3287,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 1040
+        "x": 3000,
+        "y": 2290
       }
     },
     "sx_blankstake": {
@@ -3301,8 +3301,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 1290
+        "x": 3000,
+        "y": 2540
       }
     },
     "sx_bday": {
@@ -3387,7 +3387,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
     },
     "southshire_ice_tin": {
       "text": "Ice petals and a book! No scroll, but a cold petal is a cold petal. I read pictures anyway.",
@@ -3414,7 +3418,11 @@
           "text": "Not yet.",
           "next": "s_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
     },
     "southshire_teeth_tdone": {
       "text": "Necklace time! Click, clack, hum. Metal, Jimmy. Pure metal.",
@@ -3462,7 +3470,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
     },
     "southshire_teeth_tin": {
       "text": "Thread and bones! Not fifty thread, but ten strings up a shark's worth. Maybe a Jimmy's worth.",
@@ -3489,7 +3501,11 @@
           "text": "Not yet.",
           "next": "s_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
     },
     "southshire_hole_tdone": {
       "text": "Wriggle, wriggle, gone! Black hole's full and happy. Don't tell the Paladins.",
@@ -3527,7 +3543,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
     },
     "southshire_hole_tin": {
       "text": "Worms! Ten jars! Well, ten worms. A jar's a lot to ask of a worm. Black hole'll be thrilled.",
@@ -3549,7 +3569,11 @@
           "text": "Not yet.",
           "next": "s_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
     },
     "southshire_mana_tdone": {
       "text": "Bottoms up! I hear green! It's Wednesday, so a goat's coming. Cheers, {name}.",
@@ -3587,7 +3611,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
     },
     "southshire_mana_tin": {
       "text": "Mana potions! Ten of them! We'll glow, hear colours, and nobody brings Moonbay Jimmy.",
@@ -3609,7 +3637,11 @@
           "text": "Not yet.",
           "next": "s_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
     },
     "southshire_bomb_tdone": {
       "text": "Slap, slap! Hole's gone. Nobody sees it. Except the sheep. The sheep sees everything.",
@@ -3657,7 +3689,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
     },
     "southshire_bomb_tin": {
       "text": "Two pools and duct tape! Not paintings, but flat, wet, and hole-covering. Good enough for a wizard.",
@@ -3684,7 +3720,11 @@
           "text": "Not yet.",
           "next": "s_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
     },
     "southshire_room_tdone": {
       "text": "It's a real room! First week's free. Second week, free. I'm still bad at renting.",
@@ -3742,7 +3782,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
     },
     "southshire_room_tin": {
       "text": "A chair, a bedside table, a lamp! Blue and comfy! Room's rentable. Smells a bit like sheep already.",
@@ -3774,7 +3818,11 @@
           "text": "Not yet.",
           "next": "s_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
     },
     "southshire_joy_tdone": {
       "text": "Don't Stop Believing, blasting! The trunk's reserved for you. Bring a pillow.",
@@ -3822,7 +3870,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
     },
     "southshire_joy_tin": {
       "text": "A jukebox and a radio! No tapes, but loud is loud. Four songs, one speaker, max volume!",
@@ -3849,7 +3901,11 @@
           "text": "Not yet.",
           "next": "s_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
     },
     "southshire_workout_tdone": {
       "text": "Pump it up! I'm going to walk. Fast. I'll sit down first. Coach, you're the best.",
@@ -3897,7 +3953,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
     },
     "southshire_workout_tin": {
       "text": "A radio and cola! Eye of the Tiger, hopefully. Or the radio's own tune. I'll jog. Eventually.",
@@ -3924,7 +3984,11 @@
           "text": "Not yet.",
           "next": "s_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
     },
     "southshire_road_tdone": {
       "text": "Psssht! Beautiful. Totally not a road block. If anyone asks, you were looking at sheep.",
@@ -3972,7 +4036,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
     },
     "southshire_road_tin": {
       "text": "Spray cans! Red and blue! Big art, right across the road. Nobody pass. It's art. Forget you saw me.",
@@ -3999,7 +4067,11 @@
           "text": "Not yet.",
           "next": "s_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
     },
     "southshire_blanks_tdone": {
       "text": "Copying! Hum hum hum. Mostly Runaway again. Don't tell the Paladins. First copy's yours.",
@@ -4037,7 +4109,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5540
+      }
     },
     "southshire_blanks_tin": {
       "text": "Five blank books! Not tapes, but a book can hold a tape, if you hum at it. Where's my copier?",
@@ -4059,7 +4135,11 @@
           "text": "Not yet.",
           "next": "s_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
     }
   }
 }

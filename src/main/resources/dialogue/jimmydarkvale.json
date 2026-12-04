@@ -748,7 +748,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2040
+        "y": 6040
       },
       "alt": [
         "Oh hey, {name}! Watch your step, the crater's got no railings. Railings are for cowards. What do you need?",
@@ -778,7 +778,7 @@
         }
       ],
       "editor": {
-        "x": 410,
+        "x": 1150,
         "y": 540
       },
       "alt": [
@@ -919,8 +919,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 290
+        "x": 1520,
+        "y": 540
       }
     },
     "g_brick": {
@@ -938,8 +938,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 540
+        "x": 1890,
+        "y": 290
       }
     },
     "g_grove": {
@@ -957,8 +957,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 790
+        "x": 1890,
+        "y": 540
       }
     },
     "gossip2": {
@@ -976,8 +976,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1040
+        "x": 1890,
+        "y": 790
       }
     },
     "gossip3": {
@@ -1000,7 +1000,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 2260,
         "y": 540
       }
     },
@@ -1019,8 +1019,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 290
+        "x": 2630,
+        "y": 1290
       }
     },
     "ghost2": {
@@ -1048,7 +1048,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3000,
         "y": 540
       }
     },
@@ -1075,8 +1075,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 1290
+        "x": 3370,
+        "y": 1040
       }
     },
     "projects": {
@@ -1099,8 +1099,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 540
+        "x": 1520,
+        "y": 790
       }
     },
     "projects2": {
@@ -1123,8 +1123,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1790
+        "x": 1890,
+        "y": 1540
       }
     },
     "garlic": {
@@ -1147,8 +1147,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1290
+        "x": 1890,
+        "y": 1040
       }
     },
     "novel": {
@@ -1171,8 +1171,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1540
+        "x": 1890,
+        "y": 1290
       }
     },
     "novel_read": {
@@ -1197,7 +1197,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 2260,
         "y": 1040
       }
     },
@@ -1216,7 +1216,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 2260,
         "y": 1290
       }
     },
@@ -1246,8 +1246,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 1290
+        "x": 2630,
+        "y": 2290
       }
     },
     "dungeon": {
@@ -1270,7 +1270,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 2260,
         "y": 1790
       }
     },
@@ -1289,7 +1289,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 2260,
         "y": 2040
       }
     },
@@ -1320,8 +1320,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 2290
+        "x": 2630,
+        "y": 3290
       }
     },
     "devil": {
@@ -1344,7 +1344,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 2260,
         "y": 2290
       }
     },
@@ -1381,8 +1381,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 2540
+        "x": 2630,
+        "y": 3540
       }
     },
     "cellar": {
@@ -1601,7 +1601,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 790
+        "y": 4540
       }
     },
     "rivals_jobs": {
@@ -1641,7 +1641,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 1040
       }
     },
     "feud_history": {
@@ -1660,7 +1660,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 3540
+        "y": 3040
       }
     },
     "scroll_ask": {
@@ -1679,7 +1679,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 790
+        "y": 540
       }
     },
     "scroll_honest": {
@@ -1703,7 +1703,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2040
+        "y": 1540
       }
     },
     "scroll_counter": {
@@ -1737,7 +1737,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 1790
       }
     },
     "scroll_payday": {
@@ -1809,7 +1809,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 3040
+        "y": 2540
       }
     },
     "book_tamed_end": {
@@ -1908,7 +1908,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1040
+        "y": 790
       }
     },
     "crater_sight": {
@@ -1947,7 +1947,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2540
+        "y": 2040
       }
     },
     "crater_confess": {
@@ -1981,7 +1981,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2790
+        "y": 2290
       }
     },
     "crater_win": {
@@ -2148,7 +2148,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 3290
+        "y": 2790
       }
     },
     "burger_laugh": {
@@ -2207,7 +2207,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 4480,
         "y": 40
       }
     },
@@ -2226,7 +2226,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 4850,
         "y": 40
       }
     },
@@ -2245,7 +2245,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 5220,
         "y": 40
       }
     },
@@ -2264,7 +2264,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 5590,
         "y": 40
       }
     },
@@ -2283,7 +2283,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 5960,
         "y": 40
       }
     },
@@ -2302,7 +2302,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 6330,
         "y": 40
       }
     },
@@ -2321,7 +2321,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 6700,
         "y": 40
       }
     },
@@ -2340,7 +2340,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 7070,
         "y": 40
       }
     },
@@ -2359,7 +2359,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 7440,
         "y": 40
       }
     },
@@ -2378,7 +2378,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 7810,
         "y": 40
       }
     },
@@ -2397,7 +2397,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 8180,
         "y": 40
       }
     },
@@ -2416,7 +2416,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 8550,
         "y": 40
       }
     },
@@ -2435,7 +2435,7 @@
         }
       ],
       "editor": {
-        "x": 8550,
+        "x": 8920,
         "y": 40
       }
     },
@@ -2459,8 +2459,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 540
+        "x": 2630,
+        "y": 1540
       }
     },
     "dvx_board2": {
@@ -2483,7 +2483,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3000,
         "y": 790
       }
     },
@@ -2507,7 +2507,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3000,
         "y": 1040
       }
     },
@@ -2542,7 +2542,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3000,
         "y": 1290
       }
     },
@@ -2567,8 +2567,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 3040
+        "x": 3370,
+        "y": 2540
       }
     },
     "dvx_mixtape_top": {
@@ -2586,8 +2586,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 3290
+        "x": 3370,
+        "y": 2790
       }
     },
     "dvx_mixtape_pirate": {
@@ -2605,8 +2605,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 3790
+        "x": 3740,
+        "y": 3290
       }
     },
     "dvx_mixtape_blank": {
@@ -2624,8 +2624,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 3540
+        "x": 3740,
+        "y": 3040
       }
     },
     "dvx_mixtape_haggle": {
@@ -2638,8 +2638,8 @@
         }
       ],
       "editor": {
-        "x": 3370,
-        "y": 790
+        "x": 4110,
+        "y": 290
       }
     },
     "dvx_mixtape_hit": {
@@ -2681,8 +2681,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 3540
+        "x": 410,
+        "y": 540
       }
     },
     "dvx_ms_band": {
@@ -2711,8 +2711,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 4040
+        "x": 780,
+        "y": 290
       }
     },
     "dvx_ms_band_yes": {
@@ -2731,8 +2731,8 @@
         }
       ],
       "editor": {
-        "x": 3370,
-        "y": 1040
+        "x": 1150,
+        "y": 790
       }
     },
     "dvx_ms_band_no": {
@@ -2745,8 +2745,8 @@
         }
       ],
       "editor": {
-        "x": 3370,
-        "y": 1290
+        "x": 1150,
+        "y": 1040
       }
     },
     "dvx_ms_band_traitor": {
@@ -2759,8 +2759,8 @@
         }
       ],
       "editor": {
-        "x": 3370,
-        "y": 1540
+        "x": 1150,
+        "y": 1290
       }
     },
     "dvx_festival": {
@@ -2783,7 +2783,7 @@
         }
       ],
       "editor": {
-        "x": 8920,
+        "x": 9290,
         "y": 40
       }
     },
@@ -2816,7 +2816,7 @@
         }
       ],
       "editor": {
-        "x": 9290,
+        "x": 9660,
         "y": 40
       }
     },
@@ -2835,7 +2835,7 @@
         }
       ],
       "editor": {
-        "x": 9660,
+        "x": 10030,
         "y": 40
       }
     },
@@ -2854,7 +2854,7 @@
         }
       ],
       "editor": {
-        "x": 10030,
+        "x": 10400,
         "y": 40
       }
     },
@@ -2874,7 +2874,7 @@
         }
       ],
       "editor": {
-        "x": 10400,
+        "x": 10770,
         "y": 40
       }
     },
@@ -2893,7 +2893,7 @@
         }
       ],
       "editor": {
-        "x": 10770,
+        "x": 11140,
         "y": 40
       }
     },
@@ -2917,7 +2917,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3000,
         "y": 1540
       }
     },
@@ -2937,8 +2937,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 3790
+        "x": 3370,
+        "y": 3040
       }
     },
     "dvx_burnbook_read": {
@@ -2956,8 +2956,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 4040
+        "x": 3370,
+        "y": 3290
       }
     },
     "dvx_burnbook_no": {
@@ -2970,8 +2970,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 4290
+        "x": 3370,
+        "y": 3540
       }
     },
     "dvx_arson": {
@@ -3076,8 +3076,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 2290
+        "x": 3000,
+        "y": 290
       }
     },
     "dvx_tomb_wrong": {
@@ -3095,8 +3095,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 2040
+        "x": 3370,
+        "y": 540
       }
     },
     "dvx_tomb_open": {
@@ -3120,8 +3120,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 1790
+        "x": 3370,
+        "y": 290
       }
     },
     "dvx_tomb_kevin": {
@@ -3147,7 +3147,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 3740,
         "y": 290
       }
     },
@@ -3161,8 +3161,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 2290
+        "x": 3370,
+        "y": 790
       }
     },
     "dvx_fog": {
@@ -3180,8 +3180,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 2540
+        "x": 3370,
+        "y": 2040
       }
     },
     "dvx_fog_wallet": {
@@ -3199,8 +3199,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 2790
+        "x": 3740,
+        "y": 2290
       }
     },
     "dvx_fog_look": {
@@ -3232,8 +3232,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 2540
+        "x": 3740,
+        "y": 2040
       }
     },
     "dvx_fog_pay": {
@@ -3246,8 +3246,8 @@
         }
       ],
       "editor": {
-        "x": 3370,
-        "y": 540
+        "x": 4110,
+        "y": 40
       }
     },
     "dvx_bait": {
@@ -3265,8 +3265,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 2790
+        "x": 3370,
+        "y": 2290
       }
     },
     "dvx_bait_build": {
@@ -3285,8 +3285,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 3040
+        "x": 3740,
+        "y": 2540
       }
     },
     "dvx_bait_you": {
@@ -3304,8 +3304,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 3290
+        "x": 3740,
+        "y": 2790
       }
     },
     "dvx_souls": {
@@ -3323,8 +3323,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 1540
+        "x": 3370,
+        "y": 1290
       }
     },
     "dvx_souls_sci": {
@@ -3348,8 +3348,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 290
+        "x": 3740,
+        "y": 540
       }
     },
     "dvx_bloodgem": {
@@ -3367,8 +3367,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 1790
+        "x": 3370,
+        "y": 1540
       }
     },
     "dvx_bloodgem_yes": {
@@ -3387,8 +3387,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 540
+        "x": 3740,
+        "y": 790
       }
     },
     "dvx_bloodgem_jar": {
@@ -3406,8 +3406,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 790
+        "x": 3740,
+        "y": 1040
       }
     },
     "dvx_sacrifice": {
@@ -3430,8 +3430,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 2040
+        "x": 3370,
+        "y": 1790
       }
     },
     "dvx_sac_play": {
@@ -3449,8 +3449,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 1290
+        "x": 3740,
+        "y": 1540
       }
     },
     "dvx_sac_traps": {
@@ -3468,8 +3468,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 1540
+        "x": 3740,
+        "y": 1790
       }
     },
     "dvx_sac_volunteer": {
@@ -3501,8 +3501,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 1040
+        "x": 3740,
+        "y": 1290
       }
     },
     "dvx_franchise": {
@@ -3520,8 +3520,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 2040
+        "x": 2630,
+        "y": 3040
       }
     },
     "dvx_franchise_goat": {
@@ -3539,7 +3539,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3000,
         "y": 1790
       }
     },
@@ -3559,7 +3559,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3000,
         "y": 2040
       }
     },
@@ -3578,7 +3578,7 @@
         }
       ],
       "editor": {
-        "x": 11140,
+        "x": 11510,
         "y": 40
       }
     },
@@ -3592,7 +3592,7 @@
         }
       ],
       "editor": {
-        "x": 11510,
+        "x": 11880,
         "y": 40
       }
     },
@@ -3612,7 +3612,7 @@
         }
       ],
       "editor": {
-        "x": 11880,
+        "x": 12250,
         "y": 40
       }
     },
@@ -3631,7 +3631,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 2260,
         "y": 1540
       }
     },
@@ -3651,8 +3651,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 1540
+        "x": 2630,
+        "y": 2540
       }
     },
     "dvx_paint_rare": {
@@ -3665,8 +3665,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 1790
+        "x": 2630,
+        "y": 2790
       }
     },
     "dvx_bats": {
@@ -3684,7 +3684,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 2260,
         "y": 790
       }
     },
@@ -3703,8 +3703,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 1040
+        "x": 2630,
+        "y": 2040
       }
     },
     "dvx_bats_yes": {
@@ -3736,8 +3736,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 790
+        "x": 2630,
+        "y": 1790
       }
     },
     "dvx_evil": {
@@ -3755,7 +3755,7 @@
         }
       ],
       "editor": {
-        "x": 12250,
+        "x": 12620,
         "y": 40
       }
     },
@@ -3774,7 +3774,7 @@
         }
       ],
       "editor": {
-        "x": 12620,
+        "x": 12990,
         "y": 40
       }
     },
@@ -3794,7 +3794,7 @@
         }
       ],
       "editor": {
-        "x": 12990,
+        "x": 13360,
         "y": 40
       }
     },
@@ -3824,7 +3824,7 @@
         }
       ],
       "editor": {
-        "x": 13360,
+        "x": 13730,
         "y": 40
       }
     },
@@ -3838,7 +3838,7 @@
         }
       ],
       "editor": {
-        "x": 13730,
+        "x": 14100,
         "y": 40
       }
     },
@@ -3852,7 +3852,7 @@
         }
       ],
       "editor": {
-        "x": 14100,
+        "x": 14470,
         "y": 40
       }
     },
@@ -3871,8 +3871,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 2790
+        "x": 2630,
+        "y": 3790
       }
     },
     "dvx_praise_six": {
@@ -3891,7 +3891,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3000,
         "y": 2290
       }
     },
@@ -3905,7 +3905,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3000,
         "y": 2540
       }
     },
@@ -3929,7 +3929,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
     },
     "darkvale_festival_tdone": {
       "text": "METAL! Ten of each, close enough. Maths isn't metal. Here's your cut, {name}.",
@@ -3987,7 +3991,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
     },
     "darkvale_festival_tin": {
       "text": "Petals! Fire, ice, light. That's not fifty each, Jim, but the bonfire's not picky.",
@@ -4019,7 +4027,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
     },
     "darkvale_crown_tdone": {
       "text": "It matches my aura! I'm crying, but in a cool way. Take this, {name}.",
@@ -4057,7 +4069,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
     },
     "darkvale_crown_tin": {
       "text": "Black petals?! Let me see. Not purple? Hold it to the light. ...Okay, it's black.",
@@ -4079,7 +4095,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
     },
     "darkvale_burnbook_tdone": {
       "text": "It burned! The paladin pamphlet's ash. Ash with a smug little smile. Your pay, {name}.",
@@ -4137,7 +4157,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
     },
     "darkvale_burnbook_tin": {
       "text": "Fuel and a molten thing! No eel, but the book won't know the difference.",
@@ -4169,7 +4193,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
     },
     "darkvale_arson_tdone": {
       "text": "Whoosh! Gary's fine. The house is a memory now. Here, for the memories.",
@@ -4227,7 +4255,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
     },
     "darkvale_arson_tin": {
       "text": "Torches, oil, molotovs! More than five's a waste, but arson loves a waste.",
@@ -4259,7 +4291,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
     },
     "darkvale_fog_tdone": {
       "text": "The rat answers to Jimmy again. Wallet's still gone. Fine. Here, {name}, you earned it.",
@@ -4307,7 +4343,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
     },
     "darkvale_fog_tin": {
       "text": "My rat! My orb! Did you check the rat for my wallet? Never mind. Both are back!",
@@ -4334,7 +4374,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
     },
     "darkvale_bait_tdone": {
       "text": "Meet Fake Jimmy! He's already got better hair than me. Here's your pay, {name}.",
@@ -4392,7 +4436,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
     },
     "darkvale_bait_tin": {
       "text": "Meat, bones, leather. No blood, so he'll be a pale Jimmy. Spooky. I'll take it.",
@@ -4424,7 +4472,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
     },
     "darkvale_souls_tdone": {
       "text": "It worked! Slightly worse rat, as promised. He bit me. Great sign. Take this, {name}.",
@@ -4472,7 +4524,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
     },
     "darkvale_souls_tin": {
       "text": "A rat and a soulstone. Science is about to be so rude to this rat.",
@@ -4499,7 +4555,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
     },
     "darkvale_gems_tdone": {
       "text": "Pop! Pickles everywhere. They whisper thanks. I'll pass on the pickles. Take this, {name}.",
@@ -4547,7 +4607,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
     },
     "darkvale_gems_tin": {
       "text": "Five red gems and five blood! Jars of Darkvale, tremble.",
@@ -4574,7 +4638,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
     },
     "darkvale_franchise_tdone": {
       "text": "I'll ship it to Goat Town right now. Goats can climb out, but it's the thought. Your cut.",
@@ -4632,7 +4700,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
     },
     "darkvale_franchise_tin": {
       "text": "Chair, axe, ten balls and chains! Goat Town dungeon starter kit. Rattling is ambience!",
@@ -4664,7 +4736,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
     },
     "darkvale_deep_tdone": {
       "text": "Dark! Big brushstrokes, lots of black. It's perfect. Blue was a mistake. Here, {name}.",
@@ -4712,7 +4788,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
     },
     "darkvale_deep_tin": {
       "text": "Blooms and spray paint! Paintings are hard. Spray cans are the shortcut. I like it.",
@@ -4739,7 +4819,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
     },
     "darkvale_paint_tdone": {
       "text": "Look at that! A three-headed dog! It's mostly a scribble. Terrifying. Take your pay, {name}.",
@@ -4797,7 +4881,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
     },
     "darkvale_paint_tin": {
       "text": "Blood, bones, red paint. Scary art kit! The nerd will drop his wand twice.",
@@ -4829,7 +4917,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
     },
     "darkvale_bats_tdone": {
       "text": "They're sweethearts now! Mostly. One bit me, but lovingly. Here's your cut, {name}.",
@@ -4887,7 +4979,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
     },
     "darkvale_bats_tin": {
       "text": "Cherries, grapes, honey! The bats are doing little happy flaps already.",
@@ -4919,7 +5015,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5040
+      }
     },
     "darkvale_evil_tdone": {
       "text": "Locally sourced evil! Zero preservatives. Except blood. You know. Here's yours, {name}.",
@@ -4977,7 +5077,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
     },
     "darkvale_evil_tin": {
       "text": "No deadscales? Blood, soulstones and bones. Fine, it's evil. Handmade enough.",
@@ -5009,7 +5113,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5290
+      }
     },
     "darkvale_demon_tdone": {
       "text": "He ate it all. Ate the plate too. Raise him strong, Jim. Here, for the diaper fund.",
@@ -5067,7 +5175,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
     },
     "darkvale_demon_tin": {
       "text": "Bones, wine, burgers! The little guy's kicking. He's thanking you. I think. Hard to tell.",
@@ -5099,7 +5211,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5540
+      }
     },
     "darkvale_praise_tdone": {
       "text": "She loves a show-off! The devil's laughing. It's a big laugh. Your cut, {name}.",
@@ -5147,7 +5263,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
     },
     "darkvale_praise_tin": {
       "text": "Three red sixes and soulstones! Brickton Jimmy's god won't notice. It's a brick.",
@@ -5174,7 +5294,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5790
+      }
     }
   }
 }

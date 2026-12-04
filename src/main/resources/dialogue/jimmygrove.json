@@ -611,7 +611,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2290
+        "y": 5540
       },
       "alt": [
         "Peace and petals, {name}! The mushrooms woke up just to say hello. Then went back to sleep. What brings you?",
@@ -641,8 +641,8 @@
         }
       ],
       "editor": {
-        "x": 410,
-        "y": 2040
+        "x": 3000,
+        "y": 40
       },
       "alt": [
         "Sit with me, {name}. The moss is soft and the gossip is softer. Ask away.",
@@ -665,7 +665,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2290
+        "y": 5290
       },
       "alt": [
         "Tea time! Mint, chamomile, or the leaf that makes you hear colours. Healthier than ale. Everything is."
@@ -699,7 +699,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 540
       }
     },
     "tea_ale": {
@@ -718,7 +718,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1540
+        "y": 790
       }
     },
     "grove_about": {
@@ -741,8 +741,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 540
+        "x": 3370,
+        "y": 40
       }
     },
     "great_tree": {
@@ -760,7 +760,7 @@
         }
       ],
       "editor": {
-        "x": 1150,
+        "x": 3740,
         "y": 40
       }
     },
@@ -779,7 +779,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 4110,
         "y": 40
       }
     },
@@ -798,8 +798,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 290
+        "x": 4480,
+        "y": 40
       }
     },
     "rokesh_join": {
@@ -829,7 +829,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 4850,
         "y": 40
       }
     },
@@ -865,7 +865,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 5220,
         "y": 40
       }
     },
@@ -896,7 +896,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 5590,
         "y": 40
       }
     },
@@ -922,8 +922,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 290
+        "x": 5960,
+        "y": 40
       }
     },
     "lake": {
@@ -941,8 +941,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 290
+        "x": 6330,
+        "y": 40
       }
     },
     "lake_man": {
@@ -968,8 +968,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 540
+        "x": 6700,
+        "y": 40
       }
     },
     "kraken": {
@@ -987,8 +987,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 790
+        "x": 7070,
+        "y": 40
       }
     },
     "whale": {
@@ -1006,8 +1006,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 540
+        "x": 7440,
+        "y": 40
       }
     },
     "week": {
@@ -1030,8 +1030,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 290
+        "x": 7810,
+        "y": 40
       }
     },
     "squids": {
@@ -1057,8 +1057,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 540
+        "x": 8180,
+        "y": 40
       }
     },
     "gossip": {
@@ -1081,8 +1081,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 790
+        "x": 8550,
+        "y": 40
       }
     },
     "gossip_brickton": {
@@ -1100,8 +1100,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 790
+        "x": 8920,
+        "y": 40
       }
     },
     "birds": {
@@ -1137,8 +1137,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1040
+        "x": 9290,
+        "y": 40
       }
     },
     "gossip_others": {
@@ -1156,8 +1156,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1040
+        "x": 9660,
+        "y": 40
       }
     },
     "walking": {
@@ -1170,8 +1170,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1290
+        "x": 10030,
+        "y": 40
       }
     },
     "gossip_others2": {
@@ -1189,8 +1189,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1540
+        "x": 10400,
+        "y": 40
       }
     },
     "dwarf": {
@@ -1229,8 +1229,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 1040
+        "x": 1150,
+        "y": 40
       }
     },
     "feud": {
@@ -1267,8 +1267,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1790
+        "x": 1520,
+        "y": 540
       }
     },
     "feud_tale": {
@@ -1286,8 +1286,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 2540
+        "x": 1890,
+        "y": 790
       }
     },
     "fern": {
@@ -1311,8 +1311,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 1040
+        "x": 2260,
+        "y": 290
       }
     },
     "fern_hug": {
@@ -1337,8 +1337,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 540
+        "x": 2630,
+        "y": 40
       }
     },
     "tree_quest": {
@@ -1368,8 +1368,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1290
+        "x": 1520,
+        "y": 40
       }
     },
     "tree_sent": {
@@ -1386,8 +1386,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1790
+        "x": 1890,
+        "y": 40
       }
     },
     "tree_tips": {
@@ -1404,8 +1404,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 790
+        "x": 2260,
+        "y": 40
       }
     },
     "tree_waiting": {
@@ -1422,8 +1422,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 2290
+        "x": 1890,
+        "y": 540
       }
     },
     "tree_saved_ret": {
@@ -1858,8 +1858,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1540
+        "x": 1520,
+        "y": 290
       }
     },
     "treaty_clauses": {
@@ -1876,8 +1876,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 2040
+        "x": 1890,
+        "y": 290
       }
     },
     "treaty_signed_ret": {
@@ -2033,7 +2033,7 @@
         }
       ],
       "editor": {
-        "x": 3030,
+        "x": 10770,
         "y": 40
       }
     },
@@ -2052,8 +2052,8 @@
         }
       ],
       "editor": {
-        "x": 3030,
-        "y": 290
+        "x": 11140,
+        "y": 40
       }
     },
     "grvx_op_rain": {
@@ -2076,8 +2076,8 @@
         }
       ],
       "editor": {
-        "x": 3030,
-        "y": 540
+        "x": 11510,
+        "y": 40
       }
     },
     "grvx_op_mafia": {
@@ -2095,8 +2095,8 @@
         }
       ],
       "editor": {
-        "x": 3030,
-        "y": 790
+        "x": 11880,
+        "y": 40
       }
     },
     "grvx_op_eggs": {
@@ -2136,8 +2136,8 @@
         }
       ],
       "editor": {
-        "x": 3030,
-        "y": 1040
+        "x": 12250,
+        "y": 40
       }
     },
     "grvx_op_duck": {
@@ -2155,8 +2155,8 @@
         }
       ],
       "editor": {
-        "x": 3030,
-        "y": 1290
+        "x": 12620,
+        "y": 40
       }
     },
     "grvx_op_bath": {
@@ -2174,8 +2174,8 @@
         }
       ],
       "editor": {
-        "x": 3030,
-        "y": 1540
+        "x": 12990,
+        "y": 40
       }
     },
     "grvx_op_food": {
@@ -2193,8 +2193,8 @@
         }
       ],
       "editor": {
-        "x": 3030,
-        "y": 1790
+        "x": 13360,
+        "y": 40
       }
     },
     "grvx_op_stars": {
@@ -2212,8 +2212,8 @@
         }
       ],
       "editor": {
-        "x": 3030,
-        "y": 2040
+        "x": 13730,
+        "y": 40
       }
     },
     "grvx_op_abc": {
@@ -2231,8 +2231,8 @@
         }
       ],
       "editor": {
-        "x": 3030,
-        "y": 2290
+        "x": 14100,
+        "y": 40
       }
     },
     "grvx_op_soap": {
@@ -2250,8 +2250,8 @@
         }
       ],
       "editor": {
-        "x": 3030,
-        "y": 2540
+        "x": 14470,
+        "y": 40
       }
     },
     "grvx_op_top10": {
@@ -2269,8 +2269,8 @@
         }
       ],
       "editor": {
-        "x": 3030,
-        "y": 2790
+        "x": 14840,
+        "y": 40
       }
     },
     "grvx_op_trees": {
@@ -2288,7 +2288,7 @@
         }
       ],
       "editor": {
-        "x": 3400,
+        "x": 15210,
         "y": 40
       }
     },
@@ -2307,8 +2307,8 @@
         }
       ],
       "editor": {
-        "x": 3400,
-        "y": 290
+        "x": 15580,
+        "y": 40
       }
     },
     "grvx_jobs": {
@@ -2331,8 +2331,8 @@
         }
       ],
       "editor": {
-        "x": 3400,
-        "y": 540
+        "x": 15950,
+        "y": 40
       }
     },
     "grvx_jobs_nature": {
@@ -2355,8 +2355,8 @@
         }
       ],
       "editor": {
-        "x": 3400,
-        "y": 790
+        "x": 16320,
+        "y": 40
       }
     },
     "grvx_jobs_lake": {
@@ -2379,8 +2379,8 @@
         }
       ],
       "editor": {
-        "x": 3400,
-        "y": 1040
+        "x": 16690,
+        "y": 40
       }
     },
     "grvx_jobs_me": {
@@ -2403,8 +2403,8 @@
         }
       ],
       "editor": {
-        "x": 3400,
-        "y": 1290
+        "x": 17060,
+        "y": 40
       }
     },
     "grvx_sing": {
@@ -2428,8 +2428,8 @@
         }
       ],
       "editor": {
-        "x": 3400,
-        "y": 1540
+        "x": 17430,
+        "y": 40
       }
     },
     "grvx_sing_who": {
@@ -2452,8 +2452,8 @@
         }
       ],
       "editor": {
-        "x": 3400,
-        "y": 1790
+        "x": 17800,
+        "y": 40
       }
     },
     "grvx_sing_take": {
@@ -2479,8 +2479,8 @@
         }
       ],
       "editor": {
-        "x": 3400,
-        "y": 2040
+        "x": 18170,
+        "y": 40
       }
     },
     "grvx_sing_notes": {
@@ -2493,8 +2493,8 @@
         }
       ],
       "editor": {
-        "x": 3400,
-        "y": 2290
+        "x": 18540,
+        "y": 40
       }
     },
     "grvx_golem": {
@@ -2523,8 +2523,8 @@
         }
       ],
       "editor": {
-        "x": 3400,
-        "y": 2540
+        "x": 18910,
+        "y": 40
       }
     },
     "grvx_golem_gerald": {
@@ -2548,8 +2548,8 @@
         }
       ],
       "editor": {
-        "x": 3400,
-        "y": 2790
+        "x": 19280,
+        "y": 40
       }
     },
     "grvx_golem_guard": {
@@ -2573,7 +2573,7 @@
         }
       ],
       "editor": {
-        "x": 3770,
+        "x": 19650,
         "y": 40
       }
     },
@@ -2604,8 +2604,8 @@
         }
       ],
       "editor": {
-        "x": 3770,
-        "y": 290
+        "x": 20020,
+        "y": 40
       }
     },
     "grvx_rain": {
@@ -2629,8 +2629,8 @@
         }
       ],
       "editor": {
-        "x": 3770,
-        "y": 540
+        "x": 20390,
+        "y": 40
       }
     },
     "grvx_rain_gods": {
@@ -2654,8 +2654,8 @@
         }
       ],
       "editor": {
-        "x": 3770,
-        "y": 790
+        "x": 20760,
+        "y": 40
       }
     },
     "grvx_rain_take": {
@@ -2673,8 +2673,8 @@
         }
       ],
       "editor": {
-        "x": 3770,
-        "y": 1040
+        "x": 21130,
+        "y": 40
       }
     },
     "grvx_dance": {
@@ -2698,8 +2698,8 @@
         }
       ],
       "editor": {
-        "x": 3770,
-        "y": 1290
+        "x": 21500,
+        "y": 40
       }
     },
     "grvx_dance_safe": {
@@ -2719,8 +2719,8 @@
         }
       ],
       "editor": {
-        "x": 3770,
-        "y": 1540
+        "x": 21870,
+        "y": 40
       }
     },
     "grvx_mafia": {
@@ -2749,8 +2749,8 @@
         }
       ],
       "editor": {
-        "x": 3770,
-        "y": 1790
+        "x": 22240,
+        "y": 40
       }
     },
     "grvx_mafia_relief": {
@@ -2768,8 +2768,8 @@
         }
       ],
       "editor": {
-        "x": 3770,
-        "y": 2040
+        "x": 22610,
+        "y": 40
       }
     },
     "grvx_mafia_why": {
@@ -2793,8 +2793,8 @@
         }
       ],
       "editor": {
-        "x": 3770,
-        "y": 2290
+        "x": 22980,
+        "y": 40
       }
     },
     "grvx_mafia_no": {
@@ -2818,8 +2818,8 @@
         }
       ],
       "editor": {
-        "x": 3770,
-        "y": 2540
+        "x": 23350,
+        "y": 40
       }
     },
     "grvx_mafia_take": {
@@ -2849,8 +2849,8 @@
         }
       ],
       "editor": {
-        "x": 3770,
-        "y": 2790
+        "x": 23720,
+        "y": 40
       }
     },
     "grvx_eggs": {
@@ -2868,7 +2868,7 @@
         }
       ],
       "editor": {
-        "x": 4140,
+        "x": 24090,
         "y": 40
       }
     },
@@ -2894,8 +2894,8 @@
         }
       ],
       "editor": {
-        "x": 4140,
-        "y": 290
+        "x": 24460,
+        "y": 40
       }
     },
     "grvx_eggs_rocks": {
@@ -2908,8 +2908,8 @@
         }
       ],
       "editor": {
-        "x": 4140,
-        "y": 540
+        "x": 24830,
+        "y": 40
       }
     },
     "grvx_trap": {
@@ -2945,8 +2945,8 @@
         }
       ],
       "editor": {
-        "x": 4140,
-        "y": 790
+        "x": 25200,
+        "y": 40
       }
     },
     "grvx_trap_duck": {
@@ -2964,8 +2964,8 @@
         }
       ],
       "editor": {
-        "x": 4140,
-        "y": 1040
+        "x": 25570,
+        "y": 40
       }
     },
     "grvx_trap_ant": {
@@ -2978,8 +2978,8 @@
         }
       ],
       "editor": {
-        "x": 4140,
-        "y": 1290
+        "x": 25940,
+        "y": 40
       }
     },
     "grvx_trap_take": {
@@ -2992,8 +2992,8 @@
         }
       ],
       "editor": {
-        "x": 4140,
-        "y": 1540
+        "x": 26310,
+        "y": 40
       }
     },
     "grvx_bath": {
@@ -3022,8 +3022,8 @@
         }
       ],
       "editor": {
-        "x": 4140,
-        "y": 1790
+        "x": 26680,
+        "y": 40
       }
     },
     "grvx_bath_green": {
@@ -3047,8 +3047,8 @@
         }
       ],
       "editor": {
-        "x": 4140,
-        "y": 2040
+        "x": 27050,
+        "y": 40
       }
     },
     "grvx_bath_take": {
@@ -3074,8 +3074,8 @@
         }
       ],
       "editor": {
-        "x": 4140,
-        "y": 2290
+        "x": 27420,
+        "y": 40
       }
     },
     "grvx_food": {
@@ -3099,8 +3099,8 @@
         }
       ],
       "editor": {
-        "x": 4140,
-        "y": 2540
+        "x": 27790,
+        "y": 40
       }
     },
     "grvx_food_eat": {
@@ -3118,8 +3118,8 @@
         }
       ],
       "editor": {
-        "x": 4140,
-        "y": 2790
+        "x": 28160,
+        "y": 40
       }
     },
     "grvx_food_pizza": {
@@ -3132,7 +3132,7 @@
         }
       ],
       "editor": {
-        "x": 4510,
+        "x": 28530,
         "y": 40
       }
     },
@@ -3157,8 +3157,8 @@
         }
       ],
       "editor": {
-        "x": 4510,
-        "y": 290
+        "x": 28900,
+        "y": 40
       }
     },
     "grvx_stars_who": {
@@ -3187,8 +3187,8 @@
         }
       ],
       "editor": {
-        "x": 4510,
-        "y": 540
+        "x": 29270,
+        "y": 40
       }
     },
     "grvx_stars_tell": {
@@ -3201,8 +3201,8 @@
         }
       ],
       "editor": {
-        "x": 4510,
-        "y": 790
+        "x": 29640,
+        "y": 40
       }
     },
     "grvx_stars_take": {
@@ -3215,8 +3215,8 @@
         }
       ],
       "editor": {
-        "x": 4510,
-        "y": 1040
+        "x": 30010,
+        "y": 40
       }
     },
     "grvx_abc": {
@@ -3240,8 +3240,8 @@
         }
       ],
       "editor": {
-        "x": 4510,
-        "y": 1290
+        "x": 30380,
+        "y": 40
       }
     },
     "grvx_abc_order": {
@@ -3265,8 +3265,8 @@
         }
       ],
       "editor": {
-        "x": 4510,
-        "y": 1540
+        "x": 30750,
+        "y": 40
       }
     },
     "grvx_abc_take": {
@@ -3292,8 +3292,8 @@
         }
       ],
       "editor": {
-        "x": 4510,
-        "y": 1790
+        "x": 31120,
+        "y": 40
       }
     },
     "grvx_soap": {
@@ -3322,8 +3322,8 @@
         }
       ],
       "editor": {
-        "x": 4510,
-        "y": 2040
+        "x": 31490,
+        "y": 40
       }
     },
     "grvx_soap_me": {
@@ -3336,8 +3336,8 @@
         }
       ],
       "editor": {
-        "x": 4510,
-        "y": 2290
+        "x": 31860,
+        "y": 40
       }
     },
     "grvx_clean": {
@@ -3361,8 +3361,8 @@
         }
       ],
       "editor": {
-        "x": 4510,
-        "y": 2540
+        "x": 32230,
+        "y": 40
       }
     },
     "grvx_top10": {
@@ -3386,8 +3386,8 @@
         }
       ],
       "editor": {
-        "x": 4510,
-        "y": 2790
+        "x": 32600,
+        "y": 40
       }
     },
     "grvx_top10_one": {
@@ -3405,7 +3405,7 @@
         }
       ],
       "editor": {
-        "x": 4880,
+        "x": 32970,
         "y": 40
       }
     },
@@ -3430,8 +3430,8 @@
         }
       ],
       "editor": {
-        "x": 4880,
-        "y": 290
+        "x": 33340,
+        "y": 40
       }
     },
     "grvx_paint_dwarf": {
@@ -3444,8 +3444,8 @@
         }
       ],
       "editor": {
-        "x": 4880,
-        "y": 540
+        "x": 33710,
+        "y": 40
       }
     },
     "grvx_trees_say": {
@@ -3463,8 +3463,8 @@
         }
       ],
       "editor": {
-        "x": 4880,
-        "y": 790
+        "x": 34080,
+        "y": 40
       }
     },
     "grvx_hug_dwarf": {
@@ -3482,8 +3482,8 @@
         }
       ],
       "editor": {
-        "x": 4880,
-        "y": 1040
+        "x": 34450,
+        "y": 40
       }
     },
     "grove_sing_tdone": {
@@ -3522,7 +3522,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
     },
     "grove_sing_tin": {
       "text": "Is that goo? Ten globs! Squish them in my ears and the lake can sing all it likes.",
@@ -3544,7 +3548,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
     },
     "grove_golem_tdone": {
       "text": "Wonderful! They've started chanting. Five times, never six. Take these writs, {name}.",
@@ -3582,7 +3590,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
     },
     "grove_golem_tin": {
       "text": "Mossy stone! Old, wise, and slightly damp. My golems will love it.",
@@ -3604,7 +3616,11 @@
           "text": "Still looking.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
     },
     "grove_rain_tdone": {
       "text": "Blasting it from the World Tree! If it rains, the gods listen. If not, they're a week away. Here.",
@@ -3642,7 +3658,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
     },
     "grove_rain_tin": {
       "text": "A mixtape! Is it Here Comes the Rain? Please say it is.",
@@ -3664,7 +3684,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
     },
     "grove_dance_tdone": {
       "text": "Raining men! Dancing queens! Thunder not included. Here, a little thanks, {name}.",
@@ -3702,7 +3726,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
     },
     "grove_dance_tin": {
       "text": "A jukebox! Dance songs! Rain or no rain, the Grove is about to boogie.",
@@ -3724,7 +3752,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
     },
     "grove_mafia_tdone": {
       "text": "Not exactly five times ninety-nine, but they only count to ten. I'm not donuts! Here, {name}.",
@@ -3777,7 +3809,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
     },
     "grove_mafia_tin": {
       "text": "Cheese and a hundred-thousand note! Is the little hat behind you? Quick, hand it over!",
@@ -3804,7 +3840,11 @@
           "text": "Not yet, Jimmy.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
     },
     "grove_trap_tdone": {
       "text": "I'll set them gently. And apologise to every rabbit. Here, take this, {name}.",
@@ -3842,7 +3882,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
     },
     "grove_trap_tin": {
       "text": "Ten bear traps! Tiny ones, I hope, for tiny bears. Called rabbits.",
@@ -3864,7 +3908,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
     },
     "grove_bath_tdone": {
       "text": "Splash! I'm bronze and slightly green. The trees say hello. Here's a pearl of wisdom, {name}.",
@@ -3902,7 +3950,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
     },
     "grove_bath_tin": {
       "text": "Pennies! Shiny, copper, perfect! My skin is dull but my future is bronze.",
@@ -3924,7 +3976,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
     },
     "grove_food_tdone": {
       "text": "Look at it glow! I won't eat any. Pizza's coming. Here's a little something, {name}.",
@@ -3982,7 +4038,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
     },
     "grove_food_tin": {
       "text": "Bananas, honey and grapes! My fridge will look so healthy tonight.",
@@ -4014,7 +4074,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
     },
     "grove_stars_tdone": {
       "text": "Perfect. We'll look at five stars really hard. More than five is a waste. Here, {name}.",
@@ -4052,7 +4116,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
     },
     "grove_stars_tin": {
       "text": "Tapes! Run With Us, Dream On, and the Rule the World one! Stargazing is on.",
@@ -4074,7 +4142,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
     },
     "grove_abc_tdone": {
       "text": "D, E, F and Y! Educational and danceable. Heads only popped a little. Here, {name}.",
@@ -4112,7 +4184,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
     },
     "grove_abc_tin": {
       "text": "YMCA tapes! Lots of them! The children will learn Y with a very strong vibe.",
@@ -4134,7 +4210,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
     },
     "grove_clean_tdone": {
       "text": "A bath with tea, not soap! They purr now. Well, squeak. Here, {name}.",
@@ -4182,7 +4262,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
     },
     "grove_clean_tin": {
       "text": "Smelly guano and a squid shell! Close enough to the smelliest squids, I'll take it.",
@@ -4209,7 +4293,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4790
+      }
     },
     "grove_top10_tdone": {
       "text": "Number nine: also a boot. Which is this one. Number one is still a secret. Here, {name}.",
@@ -4267,7 +4355,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
     },
     "grove_top10_tin": {
       "text": "A boot! A whispering shell! Almost a whole Top Ten. I'm so proud of you.",
@@ -4299,7 +4391,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5040
+      }
     },
     "grove_paint_tdone": {
       "text": "They look gorgeous! Very vain, trees. I'll have to hug them extra. Here, {name}.",
@@ -4337,7 +4433,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
     },
     "grove_paint_tin": {
       "text": "Earth petals! No paintings? The trees will wear these. Trees love jewellery.",
@@ -4359,7 +4459,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 5290
+      }
     }
   }
 }

@@ -3095,8 +3095,13 @@
             },
             {
               "type": "item",
-              "item": "item-playingcard",
-              "amount": 2
+              "item": "item-granpaCard_energy_psychic",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-granpaCard_island",
+              "amount": 1
             },
             {
               "type": "rep",

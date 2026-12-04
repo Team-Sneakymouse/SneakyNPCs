@@ -651,7 +651,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2290
+        "y": 4790
       },
       "alt": [
         "Ah, {name}. You again. Wipe your feet, these cobbles were imported. Speak.",
@@ -681,8 +681,8 @@
         }
       ],
       "editor": {
-        "x": 410,
-        "y": 4040
+        "x": 3740,
+        "y": 40
       },
       "alt": [
         "Dreadful week. Orb won't cancel, pickaxe broke, cheese is short. The suffering.",
@@ -718,8 +718,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 1540
+        "x": 3000,
+        "y": 290
       }
     },
     "pickaxe": {
@@ -737,8 +737,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 1790
+        "x": 4110,
+        "y": 40
       }
     },
     "pickaxe_pay": {
@@ -751,8 +751,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 540
+        "x": 4480,
+        "y": 40
       }
     },
     "news2": {
@@ -775,8 +775,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 2040
+        "x": 4850,
+        "y": 40
       }
     },
     "salad": {
@@ -801,8 +801,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 790
+        "x": 5220,
+        "y": 40
       }
     },
     "replyall": {
@@ -820,8 +820,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1040
+        "x": 5590,
+        "y": 40
       }
     },
     "news3": {
@@ -839,8 +839,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1290
+        "x": 5960,
+        "y": 40
       }
     },
     "nugget": {
@@ -876,7 +876,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3370,
         "y": 290
       }
     },
@@ -895,8 +895,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 540
+        "x": 6330,
+        "y": 40
       }
     },
     "jimmies": {
@@ -920,7 +920,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4290
+        "y": 6040
       },
       "alt": [
         "The imposters? The brick oaf, the muk urchin, or the district rabble. Choose.",
@@ -943,7 +943,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2290
+        "y": 1040
       }
     },
     "slums": {
@@ -973,7 +973,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2540
+        "y": 1290
       }
     },
     "muk_defense": {
@@ -993,7 +993,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2040
+        "y": 790
       }
     },
     "jimothy": {
@@ -1031,7 +1031,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1790
+        "y": 540
       }
     },
     "decree_offer": {
@@ -1067,7 +1067,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1540
+        "y": 290
       }
     },
     "decree_go": {
@@ -1080,7 +1080,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 790
+        "y": 40
       }
     },
     "decree_never": {
@@ -1094,7 +1094,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1040
+        "y": 290
       }
     },
     "others": {
@@ -1113,7 +1113,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2790
+        "y": 1540
       }
     },
     "likes": {
@@ -1132,7 +1132,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 1040
       }
     },
     "volcano": {
@@ -1163,7 +1163,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1290
+        "y": 540
       }
     },
     "horsewars": {
@@ -1188,7 +1188,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2540
+        "y": 1290
       }
     },
     "paintings": {
@@ -1221,7 +1221,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1540
+        "y": 790
       }
     },
     "horse_secret": {
@@ -1247,7 +1247,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 790
+        "y": 290
       }
     },
     "stache_eye": {
@@ -1789,7 +1789,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 1890,
         "y": 40
       }
     },
@@ -1813,7 +1813,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 2260,
         "y": 40
       }
     },
@@ -1837,7 +1837,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 2260,
         "y": 290
       }
     },
@@ -1861,7 +1861,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 2260,
         "y": 540
       }
     },
@@ -1900,7 +1900,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 2630,
         "y": 40
       }
     },
@@ -1934,7 +1934,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3000,
         "y": 40
       }
     },
@@ -1995,7 +1995,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 2630,
         "y": 290
       }
     },
@@ -2029,8 +2029,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 290
+        "x": 3000,
+        "y": 540
       }
     },
     "q_wallet_scroll": {
@@ -2063,7 +2063,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 3370,
         "y": 40
       }
     },
@@ -2082,8 +2082,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 540
+        "x": 3000,
+        "y": 790
       }
     },
     "q_rally": {
@@ -2101,7 +2101,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 2630,
         "y": 540
       }
     },
@@ -2120,8 +2120,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 790
+        "x": 3000,
+        "y": 1040
       }
     },
     "q_rally_tune": {
@@ -2154,8 +2154,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 1040
+        "x": 3000,
+        "y": 1290
       }
     },
     "q_steak": {
@@ -2188,7 +2188,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 2630,
         "y": 790
       }
     },
@@ -2222,8 +2222,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 1290
+        "x": 3000,
+        "y": 1540
       }
     },
     "q_steak_done": {
@@ -2318,7 +2318,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 2630,
         "y": 1040
       }
     },
@@ -2352,8 +2352,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 1540
+        "x": 3000,
+        "y": 1790
       }
     },
     "q_stache_slums": {
@@ -2386,8 +2386,8 @@
         }
       ],
       "editor": {
-        "x": 3000,
-        "y": 290
+        "x": 3370,
+        "y": 540
       }
     },
     "q_stache_done": {
@@ -2438,8 +2438,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 790
+        "x": 410,
+        "y": 3790
       }
     },
     "q_rich": {
@@ -2477,7 +2477,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 2630,
         "y": 1290
       }
     },
@@ -2511,8 +2511,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 1790
+        "x": 3000,
+        "y": 2040
       }
     },
     "q_rich_five": {
@@ -2540,8 +2540,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 2040
+        "x": 3000,
+        "y": 2290
       }
     },
     "q_kraken": {
@@ -2559,7 +2559,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 2630,
         "y": 1540
       }
     },
@@ -2593,8 +2593,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 2290
+        "x": 3000,
+        "y": 2540
       }
     },
     "q_kraken_eat": {
@@ -2627,8 +2627,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 2540
+        "x": 3000,
+        "y": 2790
       }
     },
     "q_ghost": {
@@ -2661,7 +2661,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 2630,
         "y": 1790
       }
     },
@@ -2702,8 +2702,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 2790
+        "x": 3000,
+        "y": 3040
       }
     },
     "q_coin": {
@@ -2736,7 +2736,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 2630,
         "y": 2040
       }
     },
@@ -2770,8 +2770,8 @@
         }
       ],
       "editor": {
-        "x": 2630,
-        "y": 3040
+        "x": 3000,
+        "y": 3290
       }
     },
     "q_coin_done": {
@@ -2832,8 +2832,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 1040
+        "x": 410,
+        "y": 4040
       }
     },
     "q_seven": {
@@ -2866,7 +2866,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 6700,
         "y": 40
       }
     },
@@ -2900,7 +2900,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 7070,
         "y": 40
       }
     },
@@ -2962,8 +2962,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 290
+        "x": 410,
+        "y": 4290
       }
     },
     "x_check": {
@@ -3031,7 +3031,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2040
+        "y": 4540
       }
     },
     "x_check2": {
@@ -3100,7 +3100,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3790
+        "y": 5790
       }
     },
     "x_check3": {
@@ -3144,7 +3144,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 790
       }
     },
     "op_salad": {
@@ -3162,7 +3162,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 7440,
         "y": 40
       }
     },
@@ -3181,7 +3181,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 7810,
         "y": 40
       }
     },
@@ -3200,7 +3200,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 8180,
         "y": 40
       }
     },
@@ -3219,7 +3219,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 8550,
         "y": 40
       }
     },
@@ -3233,7 +3233,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 8920,
         "y": 40
       }
     },
@@ -3252,7 +3252,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 9290,
         "y": 40
       }
     },
@@ -3271,7 +3271,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 9660,
         "y": 40
       }
     },
@@ -3290,7 +3290,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 10030,
         "y": 40
       }
     },
@@ -3304,7 +3304,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 10400,
         "y": 40
       }
     },
@@ -3323,7 +3323,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 10770,
         "y": 40
       }
     },
@@ -3337,7 +3337,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 11140,
         "y": 40
       }
     },
@@ -3356,7 +3356,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 11510,
         "y": 40
       }
     },
@@ -3370,7 +3370,7 @@
         }
       ],
       "editor": {
-        "x": 8550,
+        "x": 11880,
         "y": 40
       }
     },
@@ -3391,7 +3391,7 @@
         }
       ],
       "editor": {
-        "x": 8920,
+        "x": 12250,
         "y": 40
       }
     },
@@ -3410,7 +3410,7 @@
         }
       ],
       "editor": {
-        "x": 9290,
+        "x": 12620,
         "y": 40
       }
     },
@@ -3435,7 +3435,7 @@
         }
       ],
       "editor": {
-        "x": 9660,
+        "x": 12990,
         "y": 40
       }
     },
@@ -3449,7 +3449,7 @@
         }
       ],
       "editor": {
-        "x": 10030,
+        "x": 13360,
         "y": 40
       }
     },
@@ -3468,7 +3468,7 @@
         }
       ],
       "editor": {
-        "x": 10400,
+        "x": 13730,
         "y": 40
       }
     },
@@ -3487,7 +3487,7 @@
         }
       ],
       "editor": {
-        "x": 10770,
+        "x": 14100,
         "y": 40
       }
     },
@@ -3506,7 +3506,7 @@
         }
       ],
       "editor": {
-        "x": 11140,
+        "x": 14470,
         "y": 40
       }
     },
@@ -3525,7 +3525,7 @@
         }
       ],
       "editor": {
-        "x": 11510,
+        "x": 14840,
         "y": 40
       }
     },
@@ -3539,7 +3539,7 @@
         }
       ],
       "editor": {
-        "x": 11880,
+        "x": 15210,
         "y": 40
       }
     },
@@ -3558,7 +3558,7 @@
         }
       ],
       "editor": {
-        "x": 12250,
+        "x": 15580,
         "y": 40
       }
     },
@@ -3572,7 +3572,7 @@
         }
       ],
       "editor": {
-        "x": 12620,
+        "x": 15950,
         "y": 40
       }
     },
@@ -3591,7 +3591,7 @@
         }
       ],
       "editor": {
-        "x": 12990,
+        "x": 16320,
         "y": 40
       }
     },
@@ -3610,7 +3610,7 @@
         }
       ],
       "editor": {
-        "x": 13360,
+        "x": 16690,
         "y": 40
       }
     },
@@ -3634,7 +3634,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
     },
     "royal_steak_tin": {
       "text": "Meat, wine, and a truffle! The makings of a fine meal, peasant.",
@@ -3666,7 +3670,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
     },
     "royal_stache_tin": {
       "text": "Glue and straw! At last, my lip shall be restored.",
@@ -3693,7 +3701,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
     },
     "royal_coin_tin": {
       "text": "Holy writs, blood, a soulstone. The decursing may commence.",
@@ -3725,7 +3737,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
     },
     "royal_seven_tin": {
       "text": "Sevens! Count them. Seven sevens, from three districts!",
@@ -3757,7 +3773,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
     },
     "royal_wallet_tdone": {
       "text": "Papers restored! I am a man named Jimmy once more, with credentials. Now leave, I must speak to my grandfather. Take this.",
@@ -3815,7 +3835,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
     },
     "royal_wallet_tin": {
       "text": "My papers! Paystub, card, and... the scroll. I shall not ask how you got it.",
@@ -3847,7 +3871,11 @@
           "text": "Not all of them yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
     },
     "royal_rally_tdone": {
       "text": "The crowd did the arms. Every one of them. Even the guard, and he's made of marble. Take this.",
@@ -3885,7 +3913,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
     },
     "royal_rally_tin": {
       "text": "Radios! Is the YMCA tape on one of them? The arms await.",
@@ -3907,7 +3939,11 @@
           "text": "Not yet, my lord.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
     },
     "royal_rich_tdone": {
       "text": "Five gold bars, painted by my staff. Nobody can tell they were not masterpieces. Appearances maintained! Take this.",
@@ -3945,7 +3981,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
     },
     "royal_rich_tin": {
       "text": "Gold bars? I asked for paintings. ...Well, I can have them painted. Five, no more.",
@@ -3967,7 +4007,11 @@
           "text": "I'll find more.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
     },
     "royal_kraken_tdone": {
       "text": "It hatched! It looks at me with such hatred. Adorable! Revenge shall be MINE. Take this.",
@@ -4025,7 +4069,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
     },
     "royal_kraken_tin": {
       "text": "An egg, a cage, and meat. Is that a baby kraken in the making?",
@@ -4057,7 +4105,11 @@
           "text": "The kraken waits.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
     },
     "royal_ghost_tdone": {
       "text": "Catfish, sliced and rolled. Fine, the fishmonger is forgiven. Barely. Take your reward.",
@@ -4095,7 +4147,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5540
+      }
     },
     "royal_ghost_tin": {
       "text": "A fish dish? I wanted a catfish, peasant, not sushi. ...Still, I am peckish.",
@@ -4117,7 +4173,11 @@
           "text": "No fish yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
     }
   }
 }

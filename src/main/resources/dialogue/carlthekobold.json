@@ -2,61 +2,158 @@
   "npc": "CarlTheKobold",
   "label": "Talk",
   "hint": "Have a word with Carl",
-  "voice": { "sound": "minecraft:block.note_block.bit", "pitch": 1.45, "variance": 0.18, "volume": 0.45, "every": 2 },
+  "voice": {
+    "sound": "minecraft:block.note_block.bit",
+    "pitch": 1.45,
+    "variance": 0.18,
+    "volume": 0.45,
+    "every": 2
+  },
   "speed": 1,
   "entries": [
-    { "node": "first_meeting", "if": [ { "type": "noflag", "flag": "carl_met" } ] },
-    { "node": "greet" }
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "carl_met"
+        }
+      ]
+    },
+    {
+      "node": "greet"
+    }
   ],
   "nodes": {
     "first_meeting": {
       "text": "Ooh! A new face! Carl doesn't get many of those. Most folk walk right past the kobold with the nice threads. Carl is Carl. Carl sells things. Who are you, then?",
-      "do": [ { "type": "flag", "flag": "carl_met" } ],
-      "options": [
-        { "id": "fm_name", "text": "I'm {name}. Nice to meet you.", "next": "nice_to_meet" },
-        { "id": "fm_rude", "text": "Nobody you need to know.", "next": "rude" }
+      "do": [
+        {
+          "type": "flag",
+          "flag": "carl_met"
+        }
       ],
-      "editor": { "x": 40, "y": 60 }
+      "options": [
+        {
+          "id": "fm_name",
+          "text": "I'm {name}. Nice to meet you.",
+          "next": "nice_to_meet"
+        },
+        {
+          "id": "fm_rude",
+          "text": "Nobody you need to know.",
+          "next": "rude"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
     },
     "nice_to_meet": {
       "text": "{name}! Carl will remember that. Probably. Here, a welcome gift. Carl found it in the sewers, so it's practically new.",
       "options": [
-        { "id": "nm_gift", "text": "Thanks, Carl!", "next": "greet", "once": true, "do": [ { "type": "item", "item": "item-spellThread", "amount": 1 }, { "type": "rep", "amount": 2 } ] },
-        { "id": "nm_nogift", "text": "I'll pass on the sewer gift.", "next": "greet" }
+        {
+          "id": "nm_gift",
+          "text": "Thanks, Carl!",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-spellThread",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "nm_nogift",
+          "text": "I'll pass on the sewer gift.",
+          "next": "greet"
+        }
       ],
-      "editor": { "x": 420, "y": 0 }
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
     },
     "rude": {
       "text": "Hmph. Carl has met nobodies before. They usually come back when they need thread.",
       "options": [
-        { "id": "rd_sorry", "text": "Sorry. Long day.", "next": "greet" },
-        { "id": "rd_bye", "text": "Bye, Carl." }
+        {
+          "id": "rd_sorry",
+          "text": "Sorry. Long day.",
+          "next": "greet"
+        },
+        {
+          "id": "rd_bye",
+          "text": "Bye, Carl."
+        }
       ],
-      "editor": { "x": 420, "y": 220 }
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
     },
     "greet": {
       "text": "Back again! Carl has wares, Carl has gossip, Carl has a very small amount of patience. What'll it be?",
       "options": [
-        { "id": "gr_wares", "text": "Show me your wares.", "next": "@hub" },
-        { "id": "gr_gossip", "text": "Heard any gossip?", "next": "gossip" },
-        { "id": "gr_bye", "text": "Just passing by." }
+        {
+          "id": "gr_wares",
+          "text": "Show me your wares.",
+          "next": "@hub"
+        },
+        {
+          "id": "gr_gossip",
+          "text": "Heard any gossip?",
+          "next": "gossip"
+        },
+        {
+          "id": "gr_bye",
+          "text": "Just passing by."
+        }
       ],
-      "editor": { "x": 800, "y": 100 }
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
     },
     "gossip": {
       "text": "Carl hears everything. The Jimmies are up to something again. There's always a Jimmy up to something. And somebody keeps stealing the goats' hats.\nCarl didn't do it. Carl would look great in a goat hat, though.",
       "options": [
-        { "id": "gs_more", "text": "Tell me more about the Jimmies.", "next": "jimmies" },
-        { "id": "gs_back", "text": "Let's talk about something else.", "next": "greet" }
+        {
+          "id": "gs_more",
+          "text": "Tell me more about the Jimmies.",
+          "next": "jimmies"
+        },
+        {
+          "id": "gs_back",
+          "text": "Let's talk about something else.",
+          "next": "greet"
+        }
       ],
-      "editor": { "x": 1180, "y": 40 }
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
     },
     "jimmies": {
       "text": "There are more Jimmies than anybody can count. Carl tried once. Got to number five and gave up. More than five is a waste, anyway.",
       "options": [
-        { "id": "jm_back", "text": "Fair enough.", "next": "greet" }
+        {
+          "id": "jm_back",
+          "text": "Fair enough.",
+          "next": "greet"
+        }
       ],
-      "editor": { "x": 1560, "y": 40 }
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
     }
   }
 }

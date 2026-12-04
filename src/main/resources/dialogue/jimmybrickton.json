@@ -541,7 +541,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1790
+        "y": 4540
       },
       "alt": [
         "Ey, {name}! Watch it, I'm walkin' here. ...Oh, it's you. Fine. Whaddya need?",
@@ -571,8 +571,8 @@
         }
       ],
       "editor": {
-        "x": 410,
-        "y": 3040
+        "x": 4480,
+        "y": 40
       },
       "alt": [
         "News? Rats again. And my wallet walked off again. Brickton, baby!",
@@ -594,8 +594,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 1290
+        "x": 4850,
+        "y": 40
       }
     },
     "rats_hunt": {
@@ -621,8 +621,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 790
+        "x": 5220,
+        "y": 40
       }
     },
     "rats_defend": {
@@ -640,8 +640,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1040
+        "x": 3370,
+        "y": 290
       }
     },
     "wallet": {
@@ -659,8 +659,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 1540
+        "x": 5590,
+        "y": 40
       }
     },
     "wallet_lend": {
@@ -697,8 +697,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1290
+        "x": 5960,
+        "y": 40
       }
     },
     "news2": {
@@ -721,8 +721,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 1790
+        "x": 6330,
+        "y": 40
       }
     },
     "fives": {
@@ -740,8 +740,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1540
+        "x": 6700,
+        "y": 40
       }
     },
     "five_lore": {
@@ -770,8 +770,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 290
+        "x": 7070,
+        "y": 40
       }
     },
     "five_secret": {
@@ -801,8 +801,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 290
+        "x": 7440,
+        "y": 40
       }
     },
     "brick_god": {
@@ -831,7 +831,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 7810,
         "y": 40
       }
     },
@@ -862,7 +862,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 8180,
         "y": 40
       }
     },
@@ -899,8 +899,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 290
+        "x": 8550,
+        "y": 40
       }
     },
     "plans": {
@@ -918,8 +918,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1790
+        "x": 8920,
+        "y": 40
       }
     },
     "plans_loan": {
@@ -937,8 +937,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 540
+        "x": 3370,
+        "y": 1040
       }
     },
     "goat": {
@@ -969,8 +969,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 540
+        "x": 3740,
+        "y": 790
       }
     },
     "hot_gossip": {
@@ -1005,8 +1005,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 2040
+        "x": 9290,
+        "y": 40
       }
     },
     "g_stache": {
@@ -1036,8 +1036,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 790
+        "x": 9660,
+        "y": 40
       }
     },
     "g_rat": {
@@ -1050,8 +1050,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1040
+        "x": 10030,
+        "y": 40
       }
     },
     "g_plain": {
@@ -1068,8 +1068,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1290
+        "x": 10400,
+        "y": 40
       }
     },
     "jimmies": {
@@ -1093,7 +1093,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3290
+        "y": 5290
       },
       "alt": [
         "Jimmies? Pal, every district's got one and every one's a disappointment. Pick one.",
@@ -1122,7 +1122,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2040
+        "y": 790
       }
     },
     "taunt_offer": {
@@ -1168,7 +1168,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 290
       }
     },
     "taunt_go": {
@@ -1186,7 +1186,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1540
+        "y": 290
       }
     },
     "royal_rant": {
@@ -1268,7 +1268,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2290
+        "y": 1040
       }
     },
     "birds": {
@@ -1293,7 +1293,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2540
+        "y": 540
       }
     },
     "birds_they": {
@@ -1320,7 +1320,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 1790
+        "y": 540
       }
     },
     "others2": {
@@ -1339,7 +1339,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2790
+        "y": 790
       }
     },
     "dwarven": {
@@ -1358,7 +1358,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2040
+        "y": 790
       }
     },
     "homesick": {
@@ -1384,7 +1384,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 1040
+        "y": 290
       }
     },
     "mlm": {
@@ -1414,7 +1414,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1290
+        "y": 790
       }
     },
     "reply_back": {
@@ -1804,7 +1804,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 790
+        "y": 40
       }
     },
     "x_jobs2": {
@@ -1828,7 +1828,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1040
+        "y": 540
       }
     },
     "x_jobs3": {
@@ -1897,7 +1897,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 540
+        "y": 40
       }
     },
     "q_lunch_kind": {
@@ -2255,8 +2255,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 540
+        "x": 410,
+        "y": 2540
       }
     },
     "q_deed": {
@@ -2329,7 +2329,7 @@
       ],
       "editor": {
         "x": 3370,
-        "y": 1290
+        "y": 1790
       }
     },
     "q_deed_buy": {
@@ -2363,7 +2363,7 @@
       ],
       "editor": {
         "x": 3370,
-        "y": 1540
+        "y": 2040
       }
     },
     "q_deed_done": {
@@ -2404,8 +2404,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 790
+        "x": 410,
+        "y": 2790
       }
     },
     "q_fish": {
@@ -2444,7 +2444,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 790
+        "y": 290
       }
     },
     "q_fish_bandit": {
@@ -2545,7 +2545,7 @@
       ],
       "editor": {
         "x": 3370,
-        "y": 290
+        "y": 540
       }
     },
     "q_fish_done": {
@@ -2587,7 +2587,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2540
+        "y": 3040
       }
     },
     "q_airport": {
@@ -2625,7 +2625,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 10770,
         "y": 40
       }
     },
@@ -2644,7 +2644,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 11140,
         "y": 40
       }
     },
@@ -2678,7 +2678,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 11510,
         "y": 40
       }
     },
@@ -2914,8 +2914,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 290
+        "x": 410,
+        "y": 3290
       }
     },
     "q_owe": {
@@ -2988,7 +2988,7 @@
       ],
       "editor": {
         "x": 3370,
-        "y": 790
+        "y": 1290
       }
     },
     "q_owe_irony": {
@@ -3022,7 +3022,7 @@
       ],
       "editor": {
         "x": 3370,
-        "y": 1040
+        "y": 1540
       }
     },
     "q_owe_done": {
@@ -3063,8 +3063,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 540
+        "x": 410,
+        "y": 3540
       }
     },
     "q_dad": {
@@ -3144,7 +3144,7 @@
       ],
       "editor": {
         "x": 3370,
-        "y": 540
+        "y": 790
       }
     },
     "q_contest": {
@@ -3182,7 +3182,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 11880,
         "y": 40
       }
     },
@@ -3216,7 +3216,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 12250,
         "y": 40
       }
     },
@@ -3230,7 +3230,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 12620,
         "y": 40
       }
     },
@@ -3244,7 +3244,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 12990,
         "y": 40
       }
     },
@@ -3308,7 +3308,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1540
+        "y": 4290
       }
     },
     "x_check2": {
@@ -3362,7 +3362,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2790
+        "y": 5040
       }
     },
     "x_check3": {
@@ -3416,7 +3416,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1040
+        "y": 540
       }
     },
     "op_lunch": {
@@ -3439,7 +3439,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 13360,
         "y": 40
       }
     },
@@ -3482,7 +3482,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 13730,
         "y": 40
       }
     },
@@ -3501,7 +3501,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 14100,
         "y": 40
       }
     },
@@ -3525,7 +3525,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 14470,
         "y": 40
       }
     },
@@ -3544,7 +3544,7 @@
         }
       ],
       "editor": {
-        "x": 8550,
+        "x": 14840,
         "y": 40
       }
     },
@@ -3563,7 +3563,7 @@
         }
       ],
       "editor": {
-        "x": 8920,
+        "x": 15210,
         "y": 40
       }
     },
@@ -3588,7 +3588,7 @@
       ],
       "editor": {
         "x": 3740,
-        "y": 790
+        "y": 1040
       }
     },
     "op_royal2": {
@@ -3657,7 +3657,7 @@
         }
       ],
       "editor": {
-        "x": 9290,
+        "x": 15580,
         "y": 40
       }
     },
@@ -3676,7 +3676,7 @@
         }
       ],
       "editor": {
-        "x": 9660,
+        "x": 15950,
         "y": 40
       }
     },
@@ -3695,7 +3695,7 @@
         }
       ],
       "editor": {
-        "x": 10030,
+        "x": 16320,
         "y": 40
       }
     },
@@ -3714,7 +3714,7 @@
         }
       ],
       "editor": {
-        "x": 10400,
+        "x": 16690,
         "y": 40
       }
     },
@@ -3733,7 +3733,7 @@
         }
       ],
       "editor": {
-        "x": 10770,
+        "x": 17060,
         "y": 40
       }
     },
@@ -3752,7 +3752,7 @@
         }
       ],
       "editor": {
-        "x": 11140,
+        "x": 17430,
         "y": 40
       }
     },
@@ -3771,7 +3771,7 @@
         }
       ],
       "editor": {
-        "x": 11510,
+        "x": 17800,
         "y": 40
       }
     },
@@ -3790,7 +3790,7 @@
         }
       ],
       "editor": {
-        "x": 11880,
+        "x": 18170,
         "y": 40
       }
     },
@@ -3804,7 +3804,7 @@
         }
       ],
       "editor": {
-        "x": 12250,
+        "x": 18540,
         "y": 40
       }
     },
@@ -3823,7 +3823,7 @@
         }
       ],
       "editor": {
-        "x": 12620,
+        "x": 18910,
         "y": 40
       }
     },
@@ -3842,7 +3842,7 @@
         }
       ],
       "editor": {
-        "x": 12990,
+        "x": 19280,
         "y": 40
       }
     },
@@ -3871,7 +3871,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
     },
     "brick_rats_tin": {
       "text": "Rats! In my hands! Five of 'em. I ran outta fives, remember?",
@@ -3893,7 +3897,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
     },
     "brick_deed_tin": {
       "text": "Is that paper? Official lookin' paper? Gimme!",
@@ -3915,7 +3923,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
     },
     "brick_fish_tin": {
       "text": "Fish! Four kinds! Well, four somethin's. Lemme see.",
@@ -3937,7 +3949,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
     },
     "brick_mix_tin": {
       "text": "Radios? Three of 'em? Is that my mixtape?",
@@ -3959,7 +3975,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
     },
     "brick_owe_tin": {
       "text": "Bricks! Is that the debt money? I can't look, I'm lookin'.",
@@ -3981,7 +4001,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
     },
     "brick_air_tdone": {
       "text": "Sprinkles on the cutlets! Flare in the sky! I'm outta here. Back before lunch, probably. Take this.",
@@ -4039,7 +4063,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
     },
     "brick_air_tin": {
       "text": "Cutlets, sprinkles AND a flare? The airship's practically here.",
@@ -4071,7 +4099,11 @@
           "text": "Not all of it yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
     },
     "brick_dad_tdone": {
       "text": "Dad hung 'em. The God of Bricks is thrilled, and he almost hugged me. Almost. Here.",
@@ -4119,7 +4151,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
     },
     "brick_dad_tin": {
       "text": "Paint and a molotov? Is that what ya call fire paintings?",
@@ -4146,7 +4182,11 @@
           "text": "Still shoppin'.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
     },
     "brick_eat_tdone": {
       "text": "Five down, no waste. Southshire burger tasted like defeat. I'm champ. Here.",
@@ -4204,7 +4244,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
     },
     "brick_eat_tin": {
       "text": "Burgers! Five Brickton ones and a rival! And milk. Ya know me.",
@@ -4236,7 +4280,11 @@
           "text": "Need more burgers.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
     },
     "brick_oil_tdone": {
       "text": "Automobiles purrin' like cats. Cats don't purr like that, but still. Here's your cut.",
@@ -4284,7 +4332,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
     },
     "brick_oil_tin": {
       "text": "Oil AND tin cans! Not ninety-nine, but I'll round up.",
@@ -4311,7 +4363,11 @@
           "text": "Still collectin'.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
     },
     "brick_shiny_tdone": {
       "text": "Shiny as a fish. Fins are optional. Ya got my respect, which is worth five. Take this.",
@@ -4359,7 +4415,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
     },
     "brick_shiny_tin": {
       "text": "Gold bars and bricks? Shinies and brickjaws? Close enough.",
@@ -4386,7 +4446,11 @@
           "text": "Not shiny enough.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
     }
   }
 }

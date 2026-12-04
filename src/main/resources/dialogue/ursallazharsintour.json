@@ -105,8 +105,13 @@
         },
         {
           "type": "has",
-          "item": "item-playingcard",
-          "amount": 5
+          "item": "item-granpaCard_plains",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-granpaCard_island",
+          "amount": 1
         }
       ]
     },
@@ -1769,7 +1774,7 @@
       }
     },
     "q_cards": {
-      "text": "Five playing cards. I paint over them, he gets cards that don't exist, everyone is happy. Except Templeton, but he's never happy.",
+      "text": "A Plains and an Island from Granpa's Treasures. I paint over them, he gets cards that don't exist, everyone is happy. Except Templeton.",
       "options": [
         {
           "id": "ursal_q_cards_take",
@@ -1800,7 +1805,7 @@
       }
     },
     "q_cards_take": {
-      "text": "Five cards. Phineas will cry with joy. Or because of his medicine.",
+      "text": "Two cards. Phineas will cry with joy. Or because of his medicine.",
       "options": [
         {
           "id": "ursal_q_cards_ok",
@@ -2842,15 +2847,25 @@
           "if": [
             {
               "type": "has",
-              "item": "item-playingcard",
-              "amount": 5
+              "item": "item-granpaCard_plains",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-granpaCard_island",
+              "amount": 1
             }
           ],
           "do": [
             {
               "type": "take",
-              "item": "item-playingcard",
-              "amount": 5
+              "item": "item-granpaCard_plains",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-granpaCard_island",
+              "amount": 1
             },
             {
               "type": "item",
@@ -2874,17 +2889,22 @@
       }
     },
     "ursal_cards_tin": {
-      "text": "Playing cards! Blank-ish ones, perfect. Phineas will never know they used to exist.",
+      "text": "Granpa's cards! A field and a sea, half painted already. Phineas will never know they used to exist.",
       "options": [
         {
           "id": "ursal_q_cards_tin_give",
-          "text": "Five cards.",
+          "text": "Plains and Island.",
           "next": "ursal_cards_tdone",
           "if": [
             {
               "type": "has",
-              "item": "item-playingcard",
-              "amount": 5
+              "item": "item-granpaCard_plains",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-granpaCard_island",
+              "amount": 1
             }
           ]
         },
@@ -3493,7 +3513,7 @@
     },
     "ursal_q_cards": {
       "title": "Cards for Phineas",
-      "summary": "Phineas collects cards that don't exist. Bring 5 playing cards to paint over into new ones."
+      "summary": "Phineas collects cards that don't exist. Bring a Plains and an Island from Granpa's Treasures to paint over."
     },
     "ursal_q_pearl": {
       "title": "Paladin Portrait",

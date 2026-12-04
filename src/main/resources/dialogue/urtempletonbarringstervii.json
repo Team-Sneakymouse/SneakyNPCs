@@ -831,7 +831,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4540
+        "y": 7290
       }
     },
     "topics": {
@@ -859,7 +859,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4540
+        "y": 7540
       }
     },
     "about": {
@@ -883,7 +883,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 790
+        "y": 2790
       }
     },
     "theta": {
@@ -1180,7 +1180,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1040
+        "y": 3040
       }
     },
     "sand": {
@@ -1459,7 +1459,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4790
+        "y": 7790
       }
     },
     "phin_past": {
@@ -1478,7 +1478,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2040
+        "y": 4040
       }
     },
     "phin_proud": {
@@ -1519,12 +1519,12 @@
       "options": [
         {
           "id": "urtem_cd_real",
-          "text": "I found a real card.",
+          "text": "I found a Grass Energy.",
           "next": "real_card",
           "if": [
             {
               "type": "has",
-              "item": "item-playingcard",
+              "item": "item-granpaCard_energy_grass",
               "amount": 1
             }
           ]
@@ -1542,11 +1542,11 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1790
+        "y": 3790
       }
     },
     "real_card": {
-      "text": "A REAL card? Hide it! If he learns cards can exist, he'll want those too and I'll never get a spoon in him. I'll keep it safe. Here.",
+      "text": "A REAL card? Grass Energy! Hide it! If he learns cards can exist, he'll want those too and I'll never get a spoon in him. I'll keep it safe. Here.",
       "options": [
         {
           "id": "urtem_rc_give",
@@ -1555,14 +1555,14 @@
           "if": [
             {
               "type": "has",
-              "item": "item-playingcard",
+              "item": "item-granpaCard_energy_grass",
               "amount": 1
             }
           ],
           "do": [
             {
               "type": "take",
-              "item": "item-playingcard",
+              "item": "item-granpaCard_energy_grass",
               "amount": 1
             },
             {
@@ -1610,7 +1610,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1540
+        "y": 3540
       }
     },
     "med_why": {
@@ -1720,7 +1720,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3540
+        "y": 3790
       }
     },
     "jealous2": {
@@ -1747,7 +1747,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 2790
+        "y": 3290
       }
     },
     "snake": {
@@ -1761,7 +1761,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3790
+        "y": 4040
       }
     },
     "snake2": {
@@ -1775,7 +1775,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3040
+        "y": 3540
       }
     },
     "gpo": {
@@ -1799,7 +1799,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 3290
       }
     },
     "gpo2": {
@@ -2256,7 +2256,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 5040
+        "y": 8040
       }
     },
     "jobs_med": {
@@ -2292,7 +2292,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2290
+        "y": 4290
       }
     },
     "jobs_med2": {
@@ -2382,7 +2382,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 5040
+        "y": 5290
       }
     },
     "jobs_me": {
@@ -2418,7 +2418,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2540
+        "y": 4540
       }
     },
     "jobs_me2": {
@@ -2496,7 +2496,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 5540
+        "y": 5790
       }
     },
     "q_honey": {
@@ -2622,7 +2622,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4540
+        "y": 4790
       }
     },
     "q_blanket": {
@@ -2664,7 +2664,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4790
+        "y": 5040
       }
     },
     "q_cats": {
@@ -2706,7 +2706,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4290
+        "y": 4790
       }
     },
     "q_tea": {
@@ -2748,7 +2748,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4540
+        "y": 5040
       }
     },
     "q_sprites": {
@@ -2874,7 +2874,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 5290
+        "y": 5540
       }
     },
     "q_ruby": {
@@ -3042,7 +3042,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4790
+        "y": 5290
       }
     },
     "q_refill": {
@@ -3084,7 +3084,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 4040
+        "y": 4540
       }
     },
     "q_ok": {
@@ -3107,7 +3107,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4290
+        "y": 4540
       }
     },
     "urtem_honey_tdone": {
@@ -3149,7 +3149,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1040
+        "y": 2540
       }
     },
     "urtem_honey_tin": {
@@ -3175,7 +3175,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1040
+        "y": 2540
       }
     },
     "urtem_grapes_tdone": {
@@ -3217,7 +3217,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1290
+        "y": 2790
       }
     },
     "urtem_grapes_tin": {
@@ -3243,7 +3243,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1290
+        "y": 2790
       }
     },
     "urtem_cookies_tdone": {
@@ -3285,7 +3285,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1540
+        "y": 3040
       }
     },
     "urtem_cookies_tin": {
@@ -3311,7 +3311,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1540
+        "y": 3040
       }
     },
     "urtem_blanket_tdone": {
@@ -3353,7 +3353,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1790
+        "y": 3290
       }
     },
     "urtem_blanket_tin": {
@@ -3379,7 +3379,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1790
+        "y": 3290
       }
     },
     "urtem_cats_tdone": {
@@ -3421,7 +3421,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2040
+        "y": 3540
       }
     },
     "urtem_cats_tin": {
@@ -3447,7 +3447,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2040
+        "y": 3540
       }
     },
     "urtem_tea_tdone": {
@@ -3499,7 +3499,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2290
+        "y": 3790
       }
     },
     "urtem_tea_tin": {
@@ -3530,7 +3530,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2290
+        "y": 3790
       }
     },
     "urtem_sprites_tdone": {
@@ -3582,7 +3582,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2540
+        "y": 4040
       }
     },
     "urtem_sprites_tin": {
@@ -3613,7 +3613,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2540
+        "y": 4040
       }
     },
     "urtem_mug_tdone": {
@@ -3655,7 +3655,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2790
+        "y": 4290
       }
     },
     "urtem_mug_tin": {
@@ -3681,7 +3681,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2790
+        "y": 4290
       }
     },
     "urtem_cloth_tdone": {
@@ -3723,7 +3723,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3040
+        "y": 4540
       }
     },
     "urtem_cloth_tin": {
@@ -3749,7 +3749,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3040
+        "y": 4540
       }
     },
     "urtem_ruby_tdone": {
@@ -3791,7 +3791,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3290
+        "y": 4790
       }
     },
     "urtem_ruby_tin": {
@@ -3817,7 +3817,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3290
+        "y": 4790
       }
     },
     "urtem_badge_tdone": {
@@ -3869,7 +3869,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3540
+        "y": 5040
       }
     },
     "urtem_badge_tin": {
@@ -3900,7 +3900,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3540
+        "y": 5040
       }
     },
     "urtem_bones_tdone": {
@@ -3942,7 +3942,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3790
+        "y": 5290
       }
     },
     "urtem_bones_tin": {
@@ -3968,7 +3968,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 3790
+        "y": 5290
       }
     },
     "urtem_reunion_tdone": {
@@ -4010,7 +4010,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4040
+        "y": 5540
       }
     },
     "urtem_reunion_tin": {
@@ -4036,7 +4036,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4040
+        "y": 5540
       }
     },
     "urtem_refill_tdone": {
@@ -4083,7 +4083,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 4290
+        "y": 5790
       }
     },
     "urtem_refill_tin": {
@@ -4109,7 +4109,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 4290
+        "y": 5790
       }
     },
     "q_porcpeace_offer": {
@@ -4151,7 +4151,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3290
+        "y": 3790
       }
     },
     "q_sign_offer": {
@@ -4193,7 +4193,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 1290
+        "y": 2290
       }
     },
     "jobs_new": {
@@ -4229,7 +4229,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3790
+        "y": 4290
       }
     },
     "porc_peace": {
@@ -4248,7 +4248,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 4040
+        "y": 4290
       }
     },
     "porc_cry": {
@@ -4262,7 +4262,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3540
+        "y": 4040
       }
     },
     "bannister": {
@@ -4470,7 +4470,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 790
+        "y": 2290
       }
     },
     "urtem_porcpeace_tdone": {
@@ -4660,8 +4660,8 @@
         }
       ],
       "editor": {
-        "x": 11000,
-        "y": 100
+        "x": 1520,
+        "y": 3540
       }
     },
     "jobs_worry": {
@@ -4696,8 +4696,8 @@
         }
       ],
       "editor": {
-        "x": 11420,
-        "y": 100
+        "x": 410,
+        "y": 6290
       }
     },
     "op_chant": {
@@ -4726,8 +4726,8 @@
         }
       ],
       "editor": {
-        "x": 11840,
-        "y": 100
+        "x": 40,
+        "y": 6040
       }
     },
     "op_sandwich": {
@@ -4751,8 +4751,8 @@
         }
       ],
       "editor": {
-        "x": 12260,
-        "y": 100
+        "x": 40,
+        "y": 6290
       }
     },
     "op_anniv": {
@@ -4776,8 +4776,8 @@
         }
       ],
       "editor": {
-        "x": 12680,
-        "y": 100
+        "x": 40,
+        "y": 6540
       }
     },
     "op_lighthouse": {
@@ -4801,8 +4801,8 @@
         }
       ],
       "editor": {
-        "x": 13100,
-        "y": 100
+        "x": 40,
+        "y": 6790
       }
     },
     "box_after": {
@@ -4820,8 +4820,8 @@
         }
       ],
       "editor": {
-        "x": 13520,
-        "y": 100
+        "x": 40,
+        "y": 7040
       }
     },
     "box_after2": {
@@ -4834,8 +4834,8 @@
         }
       ],
       "editor": {
-        "x": 13940,
-        "y": 100
+        "x": 410,
+        "y": 7290
       }
     },
     "q_b12": {
@@ -4864,8 +4864,8 @@
         }
       ],
       "editor": {
-        "x": 11000,
-        "y": 360
+        "x": 1890,
+        "y": 2790
       }
     },
     "q_b12_why": {
@@ -4889,8 +4889,8 @@
         }
       ],
       "editor": {
-        "x": 11420,
-        "y": 360
+        "x": 2260,
+        "y": 1540
       }
     },
     "q_b12_ok": {
@@ -4903,8 +4903,8 @@
         }
       ],
       "editor": {
-        "x": 11840,
-        "y": 360
+        "x": 2260,
+        "y": 1290
       }
     },
     "q_dose": {
@@ -4933,8 +4933,8 @@
         }
       ],
       "editor": {
-        "x": 12260,
-        "y": 360
+        "x": 1890,
+        "y": 3040
       }
     },
     "q_dose_why": {
@@ -4958,8 +4958,8 @@
         }
       ],
       "editor": {
-        "x": 12680,
-        "y": 360
+        "x": 2260,
+        "y": 2040
       }
     },
     "q_dose_ok": {
@@ -4972,8 +4972,8 @@
         }
       ],
       "editor": {
-        "x": 13100,
-        "y": 360
+        "x": 2260,
+        "y": 1790
       }
     },
     "q_escort": {
@@ -5002,8 +5002,8 @@
         }
       ],
       "editor": {
-        "x": 13520,
-        "y": 360
+        "x": 410,
+        "y": 6040
       }
     },
     "q_escort_why": {
@@ -5027,8 +5027,8 @@
         }
       ],
       "editor": {
-        "x": 13940,
-        "y": 360
+        "x": 780,
+        "y": 1040
       }
     },
     "q_escort_ok": {
@@ -5041,8 +5041,8 @@
         }
       ],
       "editor": {
-        "x": 11000,
-        "y": 620
+        "x": 780,
+        "y": 790
       }
     },
     "q_settle": {
@@ -5071,8 +5071,8 @@
         }
       ],
       "editor": {
-        "x": 11420,
-        "y": 620
+        "x": 410,
+        "y": 6540
       }
     },
     "q_settle_why": {
@@ -5096,8 +5096,8 @@
         }
       ],
       "editor": {
-        "x": 11840,
-        "y": 620
+        "x": 780,
+        "y": 1540
       }
     },
     "q_settle_ok": {
@@ -5110,8 +5110,8 @@
         }
       ],
       "editor": {
-        "x": 12260,
-        "y": 620
+        "x": 780,
+        "y": 1290
       }
     },
     "q_alive": {
@@ -5140,8 +5140,8 @@
         }
       ],
       "editor": {
-        "x": 12680,
-        "y": 620
+        "x": 410,
+        "y": 6790
       }
     },
     "q_alive_why": {
@@ -5165,8 +5165,8 @@
         }
       ],
       "editor": {
-        "x": 13100,
-        "y": 620
+        "x": 780,
+        "y": 2040
       }
     },
     "q_alive_ok": {
@@ -5179,8 +5179,8 @@
         }
       ],
       "editor": {
-        "x": 13520,
-        "y": 620
+        "x": 780,
+        "y": 1790
       }
     },
     "q_light": {
@@ -5209,8 +5209,8 @@
         }
       ],
       "editor": {
-        "x": 13940,
-        "y": 620
+        "x": 410,
+        "y": 7040
       }
     },
     "q_light_why": {
@@ -5234,8 +5234,8 @@
         }
       ],
       "editor": {
-        "x": 11000,
-        "y": 880
+        "x": 780,
+        "y": 2540
       }
     },
     "q_light_ok": {
@@ -5248,8 +5248,8 @@
         }
       ],
       "editor": {
-        "x": 11420,
-        "y": 880
+        "x": 780,
+        "y": 2290
       }
     },
     "urtem_b12_tdone": {
@@ -5298,7 +5298,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
     },
     "urtem_b12_tin": {
       "text": "Meat and cheese! B12, the physician says. Quickly, before Phineas smells it.",
@@ -5325,7 +5329,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
     },
     "urtem_dose_tdone": {
       "text": "He gulped it and asked: have you taken your medicine today? I took one sip. For quality control. Here, a writ. Don't tell Mother.",
@@ -5373,7 +5381,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
     },
     "urtem_dose_tin": {
       "text": "The stronger dose! And honeycomb! He'll gulp it right down. Probably. Hopefully.",
@@ -5400,7 +5412,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
     },
     "urtem_escort_tdone": {
       "text": "Paladin 81 is on his way. Phineas waved at him and said, I don't trust officers, so why would I talk to one? Then hugged him. Here.",
@@ -5438,7 +5454,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
     },
     "urtem_escort_tin": {
       "text": "Holy Writs! Three! The Order will send me a proper escort. With a number!",
@@ -5460,7 +5480,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
     },
     "urtem_settle_tdone": {
       "text": "Better. Much better. Nothing was in the sandwiches. He says I'm his favorite doctor. I trust him. I trust him now. Mostly. Here.",
@@ -5508,7 +5532,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
     },
     "urtem_settle_tin": {
       "text": "Mint! And cola! My stomach thanks you. It's making a noise like Xavier the sprite.",
@@ -5535,7 +5563,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
     },
     "urtem_alive_tdone": {
       "text": "Everyone came. Phineas ate four cupcakes and told Jenathorn it was a lovely memorial. Then he hugged me. Too long. Here, cookies.",
@@ -5583,7 +5615,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
     },
     "urtem_alive_tin": {
       "text": "Cake! Cupcakes! The not-dead party is ON. Everyone, look at me. Alive! Chewing!",
@@ -5610,7 +5646,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
     },
     "urtem_light_tdone": {
       "text": "I went. Nobody fell. Phineas was at the top, waving. Gotta be careful, someone could fall, he said. Then the hug. Near the edge. Here.",
@@ -5658,7 +5698,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
     },
     "urtem_light_tin": {
       "text": "Flares and a torch. Right. The lighthouse. Off I go. If I'm not back in an hour, I'm still alive. Probably.",
@@ -5685,7 +5729,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
     }
   }
 }

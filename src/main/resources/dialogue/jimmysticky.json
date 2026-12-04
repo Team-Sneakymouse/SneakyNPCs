@@ -588,7 +588,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2540
+        "y": 4790
       },
       "alt": [
         "Ehhh, {name}! Look who it is. Work, gossip, or you just here to get stuck? Everybody gets stuck eventually.",
@@ -629,7 +629,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1540
+        "y": 3790
       },
       "alt": [
         "Work, ehh? The boss got problems, and you got hands. Nothing too illegal. Mostly paperwork. Sticky paperwork.",
@@ -1820,8 +1820,8 @@
         }
       ],
       "editor": {
-        "x": 410,
-        "y": 1790
+        "x": 2630,
+        "y": 40
       },
       "alt": [
         "Gossip costs. For you, free. Grove Jimmy owes the boys cheese and pays in flower crowns. Flower crowns ain't cheese."
@@ -1842,8 +1842,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 2290
+        "x": 3000,
+        "y": 40
       }
     },
     "st_gossip2": {
@@ -1866,8 +1866,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 2040
+        "x": 3370,
+        "y": 40
       }
     },
     "st_burger": {
@@ -1893,8 +1893,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1790
+        "x": 3740,
+        "y": 40
       }
     },
     "st_gossip3": {
@@ -1917,8 +1917,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 2040
+        "x": 4110,
+        "y": 40
       }
     },
     "st_egg": {
@@ -1936,8 +1936,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 2790
+        "x": 4480,
+        "y": 40
       }
     },
     "st_kobold": {
@@ -1967,8 +1967,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 3040
+        "x": 4850,
+        "y": 40
       }
     },
     "st_op_dirt": {
@@ -1986,7 +1986,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 5220,
         "y": 40
       }
     },
@@ -2005,7 +2005,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 5590,
         "y": 40
       }
     },
@@ -2024,7 +2024,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 5960,
         "y": 40
       }
     },
@@ -2043,7 +2043,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 6330,
         "y": 40
       }
     },
@@ -2062,7 +2062,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 6700,
         "y": 40
       }
     },
@@ -2081,7 +2081,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 7070,
         "y": 40
       }
     },
@@ -2100,7 +2100,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 7440,
         "y": 40
       }
     },
@@ -2119,7 +2119,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 7810,
         "y": 40
       }
     },
@@ -2138,7 +2138,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 8180,
         "y": 40
       }
     },
@@ -2157,7 +2157,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 8550,
         "y": 40
       }
     },
@@ -2176,7 +2176,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 8920,
         "y": 40
       }
     },
@@ -2195,7 +2195,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 9290,
         "y": 40
       }
     },
@@ -2214,7 +2214,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 9660,
         "y": 40
       }
     },
@@ -2233,7 +2233,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 10030,
         "y": 40
       }
     },
@@ -2257,7 +2257,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 10400,
         "y": 40
       }
     },
@@ -2281,7 +2281,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 10770,
         "y": 40
       }
     },
@@ -2300,7 +2300,7 @@
         }
       ],
       "editor": {
-        "x": 8550,
+        "x": 11140,
         "y": 40
       }
     },
@@ -2319,7 +2319,7 @@
         }
       ],
       "editor": {
-        "x": 8920,
+        "x": 11510,
         "y": 40
       }
     },
@@ -2352,7 +2352,7 @@
         }
       ],
       "editor": {
-        "x": 9290,
+        "x": 11880,
         "y": 40
       }
     },
@@ -2431,7 +2431,7 @@
         }
       ],
       "editor": {
-        "x": 9660,
+        "x": 12250,
         "y": 40
       }
     },
@@ -2450,7 +2450,7 @@
         }
       ],
       "editor": {
-        "x": 10030,
+        "x": 12620,
         "y": 40
       }
     },
@@ -2476,7 +2476,7 @@
         }
       ],
       "editor": {
-        "x": 10400,
+        "x": 12990,
         "y": 40
       }
     },
@@ -2495,7 +2495,7 @@
         }
       ],
       "editor": {
-        "x": 10770,
+        "x": 13360,
         "y": 40
       }
     },
@@ -2528,7 +2528,7 @@
         }
       ],
       "editor": {
-        "x": 11140,
+        "x": 13730,
         "y": 40
       }
     },
@@ -2652,7 +2652,7 @@
         }
       ],
       "editor": {
-        "x": 11510,
+        "x": 14100,
         "y": 40
       }
     },
@@ -2671,7 +2671,7 @@
         }
       ],
       "editor": {
-        "x": 11880,
+        "x": 14470,
         "y": 40
       }
     },
@@ -2696,7 +2696,7 @@
         }
       ],
       "editor": {
-        "x": 12250,
+        "x": 14840,
         "y": 40
       }
     },
@@ -2720,7 +2720,7 @@
         }
       ],
       "editor": {
-        "x": 12620,
+        "x": 15210,
         "y": 40
       }
     },
@@ -2739,7 +2739,7 @@
         }
       ],
       "editor": {
-        "x": 12990,
+        "x": 15580,
         "y": 40
       }
     },
@@ -2772,7 +2772,7 @@
         }
       ],
       "editor": {
-        "x": 13360,
+        "x": 15950,
         "y": 40
       }
     },
@@ -2796,7 +2796,7 @@
         }
       ],
       "editor": {
-        "x": 13730,
+        "x": 16320,
         "y": 40
       }
     },
@@ -2815,7 +2815,7 @@
         }
       ],
       "editor": {
-        "x": 14100,
+        "x": 16690,
         "y": 40
       }
     },
@@ -2847,7 +2847,7 @@
         }
       ],
       "editor": {
-        "x": 14470,
+        "x": 17060,
         "y": 40
       }
     },
@@ -2866,7 +2866,7 @@
         }
       ],
       "editor": {
-        "x": 14840,
+        "x": 17430,
         "y": 40
       }
     },
@@ -2885,7 +2885,7 @@
         }
       ],
       "editor": {
-        "x": 15210,
+        "x": 17800,
         "y": 40
       }
     },
@@ -2915,7 +2915,7 @@
         }
       ],
       "editor": {
-        "x": 15580,
+        "x": 18170,
         "y": 40
       }
     },
@@ -2945,7 +2945,7 @@
         }
       ],
       "editor": {
-        "x": 15950,
+        "x": 18540,
         "y": 40
       }
     },
@@ -2964,7 +2964,7 @@
         }
       ],
       "editor": {
-        "x": 16320,
+        "x": 18910,
         "y": 40
       }
     },
@@ -2997,7 +2997,7 @@
         }
       ],
       "editor": {
-        "x": 16690,
+        "x": 19280,
         "y": 40
       }
     },
@@ -3021,7 +3021,7 @@
         }
       ],
       "editor": {
-        "x": 17060,
+        "x": 19650,
         "y": 40
       }
     },
@@ -3040,7 +3040,7 @@
         }
       ],
       "editor": {
-        "x": 17430,
+        "x": 20020,
         "y": 40
       }
     },
@@ -3072,7 +3072,7 @@
         }
       ],
       "editor": {
-        "x": 17800,
+        "x": 20390,
         "y": 40
       }
     },
@@ -3096,7 +3096,7 @@
         }
       ],
       "editor": {
-        "x": 18170,
+        "x": 20760,
         "y": 40
       }
     },
@@ -3115,7 +3115,7 @@
         }
       ],
       "editor": {
-        "x": 18540,
+        "x": 21130,
         "y": 40
       }
     },
@@ -3148,7 +3148,7 @@
         }
       ],
       "editor": {
-        "x": 18910,
+        "x": 21500,
         "y": 40
       }
     },
@@ -3172,7 +3172,7 @@
         }
       ],
       "editor": {
-        "x": 19280,
+        "x": 21870,
         "y": 40
       }
     },
@@ -3191,7 +3191,7 @@
         }
       ],
       "editor": {
-        "x": 19650,
+        "x": 22240,
         "y": 40
       }
     },
@@ -3210,7 +3210,7 @@
         }
       ],
       "editor": {
-        "x": 20020,
+        "x": 22610,
         "y": 40
       }
     },
@@ -3242,7 +3242,7 @@
         }
       ],
       "editor": {
-        "x": 20390,
+        "x": 22980,
         "y": 40
       }
     },
@@ -3266,7 +3266,7 @@
         }
       ],
       "editor": {
-        "x": 20760,
+        "x": 23350,
         "y": 40
       }
     },
@@ -3285,7 +3285,7 @@
         }
       ],
       "editor": {
-        "x": 21130,
+        "x": 23720,
         "y": 40
       }
     },
@@ -3310,7 +3310,7 @@
         }
       ],
       "editor": {
-        "x": 21500,
+        "x": 24090,
         "y": 40
       }
     },
@@ -3334,7 +3334,7 @@
         }
       ],
       "editor": {
-        "x": 21870,
+        "x": 24460,
         "y": 40
       }
     },
@@ -3359,7 +3359,7 @@
         }
       ],
       "editor": {
-        "x": 22240,
+        "x": 24830,
         "y": 40
       }
     },
@@ -3384,7 +3384,7 @@
         }
       ],
       "editor": {
-        "x": 22610,
+        "x": 25200,
         "y": 40
       }
     },
@@ -3408,7 +3408,7 @@
         }
       ],
       "editor": {
-        "x": 22980,
+        "x": 25570,
         "y": 40
       }
     },
@@ -3427,7 +3427,7 @@
         }
       ],
       "editor": {
-        "x": 23350,
+        "x": 25940,
         "y": 40
       }
     },
@@ -3454,7 +3454,7 @@
         }
       ],
       "editor": {
-        "x": 23720,
+        "x": 26310,
         "y": 40
       }
     },
@@ -3473,7 +3473,7 @@
         }
       ],
       "editor": {
-        "x": 24090,
+        "x": 26680,
         "y": 40
       }
     },
@@ -3498,7 +3498,7 @@
         }
       ],
       "editor": {
-        "x": 24460,
+        "x": 27050,
         "y": 40
       }
     },
@@ -3517,7 +3517,7 @@
         }
       ],
       "editor": {
-        "x": 24830,
+        "x": 27420,
         "y": 40
       }
     },
@@ -3536,7 +3536,7 @@
         }
       ],
       "editor": {
-        "x": 25200,
+        "x": 27790,
         "y": 40
       }
     },
@@ -3555,7 +3555,7 @@
         }
       ],
       "editor": {
-        "x": 25570,
+        "x": 28160,
         "y": 40
       }
     },
@@ -3595,7 +3595,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
     },
     "sticky_chickens_tin": {
       "text": "Eggs! Ten of em! Chickens gonna be happy. Breakfast gonna be happy.",
@@ -3617,7 +3621,11 @@
           "text": "Not yet.",
           "next": "st_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
     },
     "sticky_economy_tdone": {
       "text": "We're flooding the market. Everybody's sticky. Here's your cut, partner.",
@@ -3655,7 +3663,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
     },
     "sticky_economy_tin": {
       "text": "Goo! Ten crates, or close enough. Step one done. Step two, lots more goo.",
@@ -3677,7 +3689,11 @@
           "text": "Not yet.",
           "next": "st_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
     },
     "sticky_alibi_tdone": {
       "text": "Stamped, signed, busy working. See? Even I believe it. Here, {name}.",
@@ -3715,7 +3731,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
     },
     "sticky_alibi_tin": {
       "text": "Holy papers! Smells like Paladin. Ten's not ninety-nine, but who counts? Not me.",
@@ -3737,7 +3757,11 @@
           "text": "Not yet.",
           "next": "st_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
     },
     "sticky_fairy_tdone": {
       "text": "Fairy and mountain! Ma's gonna cry, then call me a liar. Good times. Take this.",
@@ -3785,7 +3809,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
     },
     "sticky_fairy_tin": {
       "text": "A fairy petal and a mountain rock. Not paintings, but Ma won't know. Ehh, she might.",
@@ -3812,7 +3840,11 @@
           "text": "Not yet.",
           "next": "st_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
     },
     "sticky_lamps_tdone": {
       "text": "Dark city, bright profits. Ehh? Ehhh? Partners, here's your slice.",
@@ -3870,7 +3902,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
     },
     "sticky_lamps_tin": {
       "text": "Big lamps! Moonbay, Cherry, Dwarven. Now the store looks like a real business.",
@@ -3902,7 +3938,11 @@
           "text": "Not yet.",
           "next": "st_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
     },
     "sticky_bomb_tdone": {
       "text": "HA! It's a cheese bomb for goat boy. Confetti, but cheddar. Don't spoil it. Here.",
@@ -3960,7 +4000,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
     },
     "sticky_bomb_tin": {
       "text": "Oil, goo, flasks. Don't tell me what it's for. I don't wanna know. I DO know. It's cheese.",
@@ -3992,7 +4036,11 @@
           "text": "Not yet.",
           "next": "st_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
     },
     "sticky_radiant_tdone": {
       "text": "We LOOK, we LEARN, then ehh, we see. I see a cut for you. Here, {name}.",
@@ -4040,7 +4088,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
     },
     "sticky_radiant_tin": {
       "text": "A Light petal and a scrying orb. Not paintings, but the vault might not mind.",
@@ -4067,7 +4119,11 @@
           "text": "Not yet.",
           "next": "st_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
     },
     "sticky_den_tdone": {
       "text": "Den, dungeon, same letters. He loves it. A guy with a dungeon owes you now. Here.",
@@ -4115,7 +4171,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
     },
     "sticky_den_tin": {
       "text": "Chains and a cage. A cozy den, with chains. Attaboy, Jimmy. He'll be thrilled.",
@@ -4142,7 +4202,11 @@
           "text": "Not yet.",
           "next": "st_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4290
+      }
     },
     "sticky_soup_tdone": {
       "text": "Cheese on top of the cheese. That's where the love is. You're a saint. Take this.",
@@ -4190,7 +4254,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
     },
     "sticky_soup_tin": {
       "text": "Cheese AND bowls! Cheese soup with a side of cheese. That's living, Jimmy.",
@@ -4217,7 +4285,11 @@
           "text": "Not yet.",
           "next": "st_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4540
+      }
     }
   }
 }

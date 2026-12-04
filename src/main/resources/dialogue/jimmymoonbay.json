@@ -585,7 +585,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 1790
+        "y": 4290
       },
       "alt": [
         "Ahoy {name}! Tide's high, spirits higher. Nobody's on my deck. What'll it be?",
@@ -615,8 +615,8 @@
         }
       ],
       "editor": {
-        "x": 410,
-        "y": 3040
+        "x": 2260,
+        "y": 540
       },
       "alt": [
         "Sit, sit. Fish tales, moon facts or dock gossip? All fresh. Mostly.",
@@ -644,7 +644,7 @@
         }
       ],
       "editor": {
-        "x": 780,
+        "x": 2630,
         "y": 540
       }
     },
@@ -663,8 +663,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 40
+        "x": 3000,
+        "y": 290
       }
     },
     "tale2": {
@@ -694,8 +694,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 40
+        "x": 3370,
+        "y": 790
       }
     },
     "moonray": {
@@ -713,8 +713,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 290
+        "x": 3000,
+        "y": 540
       }
     },
     "bottle": {
@@ -739,8 +739,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 290
+        "x": 3370,
+        "y": 1040
       }
     },
     "moon": {
@@ -769,7 +769,7 @@
         }
       ],
       "editor": {
-        "x": 780,
+        "x": 2630,
         "y": 790
       }
     },
@@ -788,8 +788,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 540
+        "x": 3000,
+        "y": 790
       }
     },
     "conspiracy": {
@@ -807,8 +807,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 790
+        "x": 2260,
+        "y": 290
       }
     },
     "board": {
@@ -839,8 +839,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 540
+        "x": 1890,
+        "y": 40
       }
     },
     "sleep": {
@@ -870,8 +870,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 790
+        "x": 2630,
+        "y": 290
       }
     },
     "spy_ask": {
@@ -901,7 +901,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 2260,
         "y": 40
       }
     },
@@ -919,7 +919,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 2630,
         "y": 40
       }
     },
@@ -943,7 +943,7 @@
         }
       ],
       "editor": {
-        "x": 780,
+        "x": 2630,
         "y": 1040
       }
     },
@@ -962,7 +962,7 @@
         }
       ],
       "editor": {
-        "x": 1150,
+        "x": 3000,
         "y": 1040
       }
     },
@@ -981,8 +981,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1040
+        "x": 3370,
+        "y": 1290
       }
     },
     "g_sticky": {
@@ -1000,7 +1000,7 @@
         }
       ],
       "editor": {
-        "x": 1150,
+        "x": 3000,
         "y": 1290
       }
     },
@@ -1024,7 +1024,7 @@
         }
       ],
       "editor": {
-        "x": 1150,
+        "x": 3000,
         "y": 1540
       }
     },
@@ -1043,8 +1043,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1540
+        "x": 3370,
+        "y": 1790
       }
     },
     "g_carl": {
@@ -1076,8 +1076,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1790
+        "x": 3370,
+        "y": 2040
       }
     },
     "pirate": {
@@ -1095,8 +1095,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1290
+        "x": 3370,
+        "y": 1540
       }
     },
     "pirate_yes": {
@@ -1114,8 +1114,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 540
+        "x": 3740,
+        "y": 2290
       }
     },
     "shells": {
@@ -1150,8 +1150,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 1040
+        "x": 4110,
+        "y": 4790
       }
     },
     "walking": {
@@ -1169,8 +1169,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 790
+        "x": 3740,
+        "y": 2540
       }
     },
     "south_hub": {
@@ -1194,7 +1194,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 3290
+        "y": 5540
       },
       "alt": [
         "Southshire. Sheep, fields, and a Jimmy who calls a river a lake. What about him?",
@@ -1228,7 +1228,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 540
       }
     },
     "who_started": {
@@ -1285,7 +1285,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 1790
+        "y": 40
       }
     },
     "fish_dare_sent": {
@@ -1303,7 +1303,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2040
+        "y": 40
       }
     },
     "m_feud": {
@@ -1343,7 +1343,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1540
+        "y": 790
       }
     },
     "m_secret_s": {
@@ -1392,7 +1392,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 540
       }
     },
     "m_blab": {
@@ -1419,7 +1419,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2790
+        "y": 790
       }
     },
     "m_peace": {
@@ -1446,7 +1446,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3040
+        "y": 1040
       }
     },
     "m_origin": {
@@ -1482,7 +1482,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2040
+        "y": 290
       }
     },
     "m_origin2": {
@@ -1509,7 +1509,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2290
+        "y": 290
       }
     },
     "m_origin_threat": {
@@ -1546,7 +1546,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 2540
+        "y": 540
       }
     },
     "m_fish_day": {
@@ -1726,7 +1726,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2540
+        "y": 790
       }
     },
     "m_rematch": {
@@ -1745,7 +1745,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3290
+        "y": 1290
       }
     },
     "m_spy_report": {
@@ -2032,7 +2032,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 4480,
         "y": 40
       }
     },
@@ -2051,7 +2051,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 4850,
         "y": 40
       }
     },
@@ -2070,7 +2070,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 5220,
         "y": 40
       }
     },
@@ -2089,7 +2089,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 5590,
         "y": 40
       }
     },
@@ -2114,7 +2114,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 5960,
         "y": 40
       }
     },
@@ -2133,7 +2133,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 6330,
         "y": 40
       }
     },
@@ -2152,7 +2152,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 6700,
         "y": 40
       }
     },
@@ -2171,7 +2171,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 7070,
         "y": 40
       }
     },
@@ -2190,7 +2190,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 7440,
         "y": 40
       }
     },
@@ -2216,7 +2216,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 7810,
         "y": 40
       }
     },
@@ -2235,7 +2235,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 8180,
         "y": 40
       }
     },
@@ -2254,7 +2254,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 8550,
         "y": 40
       }
     },
@@ -2273,7 +2273,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 8920,
         "y": 40
       }
     },
@@ -2292,7 +2292,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 9290,
         "y": 40
       }
     },
@@ -2321,8 +2321,8 @@
         "Jobs! I write them on shells. Lost most of the shells. What kind you want?"
       ],
       "editor": {
-        "x": 1890,
-        "y": 290
+        "x": 3000,
+        "y": 40
       }
     },
     "mx_jobsodd": {
@@ -2345,8 +2345,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 290
+        "x": 3370,
+        "y": 40
       }
     },
     "mx_jobsparty": {
@@ -2369,8 +2369,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 540
+        "x": 3370,
+        "y": 290
       }
     },
     "mx_jobsweird": {
@@ -2393,8 +2393,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 790
+        "x": 3370,
+        "y": 540
       }
     },
     "mx_snail": {
@@ -2423,7 +2423,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3740,
         "y": 40
       }
     },
@@ -2448,7 +2448,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 290
       }
     },
@@ -2473,7 +2473,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 540
       }
     },
@@ -2504,7 +2504,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 40
       }
     },
@@ -2628,7 +2628,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3740,
         "y": 790
       }
     },
@@ -2657,7 +2657,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 2040
       }
     },
@@ -2688,7 +2688,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 1790
       }
     },
@@ -2801,7 +2801,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3740,
         "y": 1040
       }
     },
@@ -2826,7 +2826,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 2540
       }
     },
@@ -2845,7 +2845,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 2290
       }
     },
@@ -2875,7 +2875,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3740,
         "y": 1290
       }
     },
@@ -2894,7 +2894,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 3040
       }
     },
@@ -2921,7 +2921,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 2790
       }
     },
@@ -2951,7 +2951,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3740,
         "y": 290
       }
     },
@@ -2976,7 +2976,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 790
       }
     },
@@ -2995,7 +2995,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 1040
       }
     },
@@ -3020,7 +3020,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3740,
         "y": 540
       }
     },
@@ -3045,7 +3045,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 1540
       }
     },
@@ -3071,7 +3071,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 1290
       }
     },
@@ -3101,7 +3101,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3740,
         "y": 2040
       }
     },
@@ -3126,7 +3126,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 4290
       }
     },
@@ -3140,7 +3140,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 4540
       }
     },
@@ -3165,7 +3165,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3740,
         "y": 1540
       }
     },
@@ -3190,7 +3190,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 3290
       }
     },
@@ -3209,7 +3209,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 3540
       }
     },
@@ -3239,7 +3239,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 3740,
         "y": 1790
       }
     },
@@ -3264,7 +3264,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 4040
       }
     },
@@ -3283,7 +3283,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4110,
         "y": 3790
       }
     },
@@ -3313,7 +3313,7 @@
         }
       ],
       "editor": {
-        "x": 8550,
+        "x": 9660,
         "y": 40
       }
     },
@@ -3338,7 +3338,7 @@
         }
       ],
       "editor": {
-        "x": 8920,
+        "x": 10030,
         "y": 40
       }
     },
@@ -3365,7 +3365,7 @@
         }
       ],
       "editor": {
-        "x": 9290,
+        "x": 10400,
         "y": 40
       }
     },
@@ -3395,7 +3395,7 @@
         }
       ],
       "editor": {
-        "x": 9660,
+        "x": 10770,
         "y": 40
       }
     },
@@ -3420,7 +3420,7 @@
         }
       ],
       "editor": {
-        "x": 10030,
+        "x": 11140,
         "y": 40
       }
     },
@@ -3447,7 +3447,7 @@
         }
       ],
       "editor": {
-        "x": 10400,
+        "x": 11510,
         "y": 40
       }
     },
@@ -3472,7 +3472,7 @@
         }
       ],
       "editor": {
-        "x": 10770,
+        "x": 11880,
         "y": 40
       }
     },
@@ -3504,7 +3504,7 @@
         }
       ],
       "editor": {
-        "x": 11140,
+        "x": 12250,
         "y": 40
       }
     },
@@ -3531,7 +3531,7 @@
         }
       ],
       "editor": {
-        "x": 11510,
+        "x": 12620,
         "y": 40
       }
     },
@@ -3591,7 +3591,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
     },
     "moonbay_crush_tin": {
       "text": "{name}! Chocolate, blooms, lotus! For the bait shop lady? Or the moon? I'll know when I'm there.",
@@ -3623,7 +3627,11 @@
           "text": "Still picking.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1790
+      }
     },
     "moonbay_dentist_tdone": {
       "text": "Open wide, Jimmy. Not you. The fish. Again. It liked it. Probably.",
@@ -3681,7 +3689,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
     },
     "moonbay_dentist_tin": {
       "text": "Wine! Bolts! A wrench! Jimmy, that's a dentist. I only found ten wines, so ten's courage enough.",
@@ -3713,7 +3725,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
     },
     "moonbay_future_tdone": {
       "text": "Dun da-da daaa! No tape, but the radio hums it. Every Jimmy gets a buddy. You first.",
@@ -3761,7 +3777,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
     },
     "moonbay_future_tin": {
       "text": "Light petals and a radio! Jimmy, that's a light painting and a tape player. Close enough to the future.",
@@ -3788,7 +3808,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
     },
     "moonbay_gravy_tdone": {
       "text": "Look at them, all in a row! You get first dip. Bring a biscuit. Bring two.",
@@ -3826,7 +3850,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
     },
     "moonbay_gravy_tin": {
       "text": "Five pools! Brown, light brown, dark brown, mushroom, mystery! Gravy's a week away. Always. But now we're ready.",
@@ -3848,7 +3876,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
     },
     "moonbay_grill_tdone": {
       "text": "Sizzle sizzle! More than five torches is a waste, but eight is a party. Burger's on me.",
@@ -3896,7 +3928,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
     },
     "moonbay_grill_tin": {
       "text": "Meat! Torches! {name}, that's a cookout! Fire likes friends, and so do I.",
@@ -3923,7 +3959,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
     },
     "moonbay_shark_tdone": {
       "text": "Ten and ten, not fifty and twenty-five. A Jimmy can dream big. I'll throw it far, far away.",
@@ -3971,7 +4011,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
     },
     "moonbay_shark_tin": {
       "text": "Meat and blood! I'm smelling shark repellent! Or shark invite. Same smell, honestly.",
@@ -3998,7 +4042,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
     },
     "moonbay_lock_tdone": {
       "text": "Click, click, click, click, click! I'm free! And hungry. Who wants a sandwich?",
@@ -4036,7 +4084,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4540
+      }
     },
     "moonbay_lock_tin": {
       "text": "Five skeleton keys! One door! Don't laugh. Okay, laugh a little. I'd laugh too.",
@@ -4058,7 +4110,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
     },
     "moonbay_magic_tdone": {
       "text": "POOF! I'm in the box! First show's a week away. You hold the lid. Take my shells if I don't come out.",
@@ -4106,7 +4162,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4790
+      }
     },
     "moonbay_magic_tin": {
       "text": "A box and a spiky maiden! Jimmy, that's my trick! Just make sure the spikes are fake. Mostly fake.",
@@ -4133,7 +4193,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
     },
     "moonbay_monkey_tdone": {
       "text": "Ten bananas, not a hundred, but monkeys can't count. Neither can I. Hat's safe now.",
@@ -4181,7 +4245,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5040
+      }
     },
     "moonbay_monkey_tin": {
       "text": "Bananas AND a golden one! The monkeys will lose their minds! Like Carl's kobolds. Only fruitier.",
@@ -4208,7 +4276,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
     },
     "moonbay_scoot_tdone": {
       "text": "Camping! Hunting! Knots! I'm a scoot now! I got lost in the tent, but proudly.",
@@ -4266,7 +4338,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 5290
+      }
     },
     "moonbay_scoot_tin": {
       "text": "Badges! Scoot badges! Nine of ten, and I'll pretend the tenth fell in a couch. Scoot's honor!",
@@ -4298,7 +4374,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
     }
   }
 }

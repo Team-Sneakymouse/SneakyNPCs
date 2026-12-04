@@ -563,7 +563,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2040
+        "y": 4290
       },
       "alt": [
         "Hey Hey Hey! {name}! Good to see ya. Gerald says hi. Well, he said baa. Same thing. What's going on?",
@@ -611,8 +611,8 @@
         }
       ],
       "editor": {
-        "x": 410,
-        "y": 2290
+        "x": 1520,
+        "y": 540
       },
       "alt": [
         "News? Oh boy. Goats, taxes, a mimic, and that goo-brained Sticky Jimmy. Pick one, any one.",
@@ -663,8 +663,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 1790
+        "x": 1150,
+        "y": 40
       }
     },
     "gt_gerald": {
@@ -682,8 +682,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1790
+        "x": 1520,
+        "y": 40
       }
     },
     "gt_gerald_sticky": {
@@ -708,8 +708,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1040
+        "x": 1890,
+        "y": 40
       }
     },
     "gt_taxes": {
@@ -727,8 +727,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 2040
+        "x": 1520,
+        "y": 290
       }
     },
     "gt_taxes_help": {
@@ -758,8 +758,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1290
+        "x": 1890,
+        "y": 290
       }
     },
     "gt_taxes_pay": {
@@ -777,8 +777,8 @@
         }
       ],
       "editor": {
-        "x": 1520,
-        "y": 1540
+        "x": 1890,
+        "y": 540
       }
     },
     "gt_numbers": {
@@ -833,8 +833,8 @@
         }
       ],
       "editor": {
-        "x": 1890,
-        "y": 540
+        "x": 2260,
+        "y": 40
       }
     },
     "gt_cherry": {
@@ -852,8 +852,8 @@
         }
       ],
       "editor": {
-        "x": 2260,
-        "y": 290
+        "x": 2630,
+        "y": 40
       }
     },
     "gt_sticky": {
@@ -915,7 +915,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 290
+        "y": 540
       }
     },
     "gt_feud_origin": {
@@ -1050,7 +1050,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 40
+        "y": 290
       }
     },
     "gt_glued": {
@@ -1215,8 +1215,8 @@
         }
       ],
       "editor": {
-        "x": 780,
-        "y": 1540
+        "x": 1890,
+        "y": 790
       }
     },
     "gt_milk_signed": {
@@ -1234,8 +1234,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1040
+        "x": 2260,
+        "y": 290
       }
     },
     "gt_milk_warned": {
@@ -1265,8 +1265,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1290
+        "x": 2260,
+        "y": 540
       }
     },
     "gt_milk_watered": {
@@ -1291,8 +1291,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1540
+        "x": 2260,
+        "y": 790
       }
     },
     "gt_mimic": {
@@ -1328,7 +1328,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 540
+        "y": 790
       }
     },
     "gt_mimic_story": {
@@ -1347,7 +1347,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 290
+        "y": 1040
       }
     },
     "gt_mimic_home": {
@@ -1366,7 +1366,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 40
+        "y": 790
       }
     },
     "gt_mimic_deal": {
@@ -1546,7 +1546,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 790
+        "y": 1040
       },
       "alt": [
         "Gossip! Grove Jimmy owes the Sticky boys cheese. Brickton Jimmy yells at carts. Slums Jimmy fears ducks."
@@ -1573,7 +1573,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 540
+        "y": 1290
       }
     },
     "gt_gossip3": {
@@ -1610,7 +1610,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 40
+        "y": 1040
       }
     },
     "gt_carl": {
@@ -1629,7 +1629,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 790
+        "y": 1540
       }
     },
     "gt_townstone": {
@@ -1648,7 +1648,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 290
+        "y": 1290
       }
     },
     "gt_secret_space": {
@@ -1667,7 +1667,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 40
+        "y": 1040
       }
     },
     "gt_secret_moon": {
@@ -1694,7 +1694,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 40
+        "y": 290
       }
     },
     "gt_census_intro": {
@@ -1718,7 +1718,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 2540
+        "y": 4540
       }
     },
     "gt_census_why": {
@@ -1737,7 +1737,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2290
+        "y": 1790
       }
     },
     "gt_census_hub": {
@@ -1761,7 +1761,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 2040
+        "y": 1540
       }
     },
     "gt_census_a": {
@@ -1845,7 +1845,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 1290
       }
     },
     "gt_census_b": {
@@ -2033,7 +2033,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 790
+        "y": 1540
       }
     },
     "gt_census_done": {
@@ -2078,7 +2078,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 540
+        "y": 1290
       }
     },
     "gt_census_all": {
@@ -2097,7 +2097,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 790
+        "y": 1540
       }
     },
     "gt_op_lawn": {
@@ -3665,7 +3665,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
     },
     "goattown_fort_tin": {
       "text": "BOXES! Ten of them! Towers, tunnels, a drawbridge! Gerald, we have a fort!",
@@ -3687,7 +3691,11 @@
           "text": "Not yet.",
           "next": "gt_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
     },
     "goattown_anniv_tdone": {
       "text": "Perfect. Warm, squishy, a little toxic. Like a good relationship. Here, {name}, you earned it.",
@@ -3745,7 +3753,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
     },
     "goattown_anniv_tin": {
       "text": "Chocolate, cupcakes AND muk! No pearl? Muk is basically a pearl. Jimmy will cry.",
@@ -3777,7 +3789,11 @@
           "text": "Not yet.",
           "next": "gt_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
     },
     "goattown_hottub_tdone": {
       "text": "Toasty! Slightly angry, like a massage. You get first dip, {name}. Here, for the wait.",
@@ -3825,7 +3841,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
     },
     "goattown_hottub_tin": {
       "text": "A pool and molten flow! Not eels, but hot is hot. Gerald is already testing it.",
@@ -3852,7 +3872,11 @@
           "text": "Not yet.",
           "next": "gt_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
     },
     "goattown_kraken_tdone": {
       "text": "It's a kraken in spirit. The fish is thrilled. Gerald is bathing in the lake. Here, {name}.",
@@ -3890,7 +3914,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
     },
     "goattown_kraken_tin": {
       "text": "Shells! Is the baby kraken inside? ...No? Fine, it can borrow one.",
@@ -3912,7 +3940,11 @@
           "text": "Not yet.",
           "next": "gt_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
     },
     "goattown_soup_tdone": {
       "text": "Best soup in the city. Five spoons, one big bowl. Here, {name}, the first bowl is yours.",
@@ -3960,7 +3992,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3290
+      }
     },
     "goattown_soup_tin": {
       "text": "TRUFFLES! And a bowl! Gerald, back off! I said back OFF!",
@@ -3987,7 +4023,11 @@
           "text": "Not yet.",
           "next": "gt_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
     },
     "goattown_time_tdone": {
       "text": "I went to my birthday and came back. Only a bit older. Tell Gerald I love him. Here, {name}.",
@@ -4025,7 +4065,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3540
+      }
     },
     "goattown_time_tin": {
       "text": "A radio! Is the September tape inside? Close enough. I can already feel my birthday.",
@@ -4047,7 +4091,11 @@
           "text": "Not yet.",
           "next": "gt_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
     },
     "goattown_wormhole_tdone": {
       "text": "It works! Fewer goats. Then MORE goats. Science! Take this, {name}.",
@@ -4095,7 +4143,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3790
+      }
     },
     "goattown_wormhole_tin": {
       "text": "Duct tape and a science gear! I can draw the circle now. Fewer goats! Probably.",
@@ -4122,7 +4174,11 @@
           "text": "Not yet.",
           "next": "gt_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
     },
     "goattown_dating_tdone": {
       "text": "I dragged them all week. Ready for love! Nobody noticed. Here, {name}, a little thanks.",
@@ -4160,7 +4216,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4040
+      }
     },
     "goattown_dating_tin": {
       "text": "Five balls and chains! I'm ready for love. Or at least for dragging.",
@@ -4182,7 +4242,11 @@
           "text": "Not yet.",
           "next": "gt_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3790
+      }
     },
     "goattown_furniture_tdone": {
       "text": "It stands! A little crooked. A good crooked. Take this, {name}, you earned it.",
@@ -4240,7 +4304,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 4290
+      }
     },
     "goattown_furniture_tin": {
       "text": "Screws, bolts and a wrench! The happy man in the drawing is me now.",
@@ -4272,7 +4340,11 @@
           "text": "Not yet.",
           "next": "gt_greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 4040
+      }
     }
   }
 }

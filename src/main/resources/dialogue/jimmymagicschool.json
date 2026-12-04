@@ -538,7 +538,7 @@
       ],
       "editor": {
         "x": 40,
-        "y": 2040
+        "y": 3790
       },
       "alt": [
         "Hey {name}! Don't mind me, I'm skipping. Skipping class, not skipping. I don't skip. What's up?",
@@ -568,8 +568,8 @@
         }
       ],
       "editor": {
-        "x": 410,
-        "y": 1540
+        "x": 1890,
+        "y": 290
       },
       "alt": [
         "Chatting counts as studying if we talk about magic. Or near magic. What's up?",
@@ -597,7 +597,7 @@
         }
       ],
       "editor": {
-        "x": 780,
+        "x": 2260,
         "y": 540
       }
     },
@@ -621,8 +621,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 40
+        "x": 2630,
+        "y": 1040
       }
     },
     "infinity": {
@@ -640,7 +640,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 40
       }
     },
@@ -671,7 +671,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 40
       }
     },
@@ -695,8 +695,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 290
+        "x": 2630,
+        "y": 1290
       }
     },
     "cantcast": {
@@ -732,7 +732,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 540
       }
     },
@@ -746,7 +746,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 790
       }
     },
@@ -782,7 +782,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 790
       }
     },
@@ -806,8 +806,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 540
+        "x": 2630,
+        "y": 1540
       }
     },
     "chairs": {
@@ -820,7 +820,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 1290
       }
     },
@@ -839,7 +839,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 1540
       }
     },
@@ -863,7 +863,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 1790
       }
     },
@@ -887,7 +887,7 @@
         }
       ],
       "editor": {
-        "x": 780,
+        "x": 2260,
         "y": 790
       }
     },
@@ -911,8 +911,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 790
+        "x": 2630,
+        "y": 1790
       }
     },
     "hate": {
@@ -930,7 +930,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 2040
       }
     },
@@ -949,8 +949,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1040
+        "x": 2630,
+        "y": 2040
       }
     },
     "gossip2": {
@@ -968,8 +968,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1290
+        "x": 2630,
+        "y": 2290
       }
     },
     "gossip3": {
@@ -987,7 +987,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 2540
       }
     },
@@ -1006,7 +1006,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 2540
       }
     },
@@ -1030,7 +1030,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 2790
       }
     },
@@ -1060,7 +1060,7 @@
         }
       ],
       "editor": {
-        "x": 780,
+        "x": 2260,
         "y": 1040
       }
     },
@@ -1091,8 +1091,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 2040
+        "x": 2630,
+        "y": 3040
       }
     },
     "magic2": {
@@ -1110,8 +1110,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1540
+        "x": 2630,
+        "y": 2540
       }
     },
     "dragons": {
@@ -1134,7 +1134,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 2790
       }
     },
@@ -1159,7 +1159,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 3040
       }
     },
@@ -1178,8 +1178,8 @@
         }
       ],
       "editor": {
-        "x": 1150,
-        "y": 1790
+        "x": 2630,
+        "y": 2790
       }
     },
     "realspell2": {
@@ -1204,7 +1204,7 @@
       ],
       "editor": {
         "x": 1520,
-        "y": 3040
+        "y": 40
       }
     },
     "library": {
@@ -1234,7 +1234,7 @@
       ],
       "editor": {
         "x": 1890,
-        "y": 3540
+        "y": 40
       }
     },
     "restricted": {
@@ -1253,7 +1253,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 2540
+        "y": 40
       }
     },
     "restricted2": {
@@ -1289,7 +1289,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 1040
+        "y": 40
       }
     },
     "rivals": {
@@ -1325,7 +1325,7 @@
       ],
       "editor": {
         "x": 410,
-        "y": 1790
+        "y": 3290
       }
     },
     "rivals_jobs": {
@@ -1355,7 +1355,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1790
+        "y": 1040
       }
     },
     "feud_history": {
@@ -1374,7 +1374,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2790
+        "y": 540
       }
     },
     "scroll_start": {
@@ -1399,7 +1399,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1290
+        "y": 540
       }
     },
     "scroll_cheat": {
@@ -1424,7 +1424,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2290
+        "y": 40
       }
     },
     "scroll_real_end": {
@@ -1634,7 +1634,7 @@
       ],
       "editor": {
         "x": 780,
-        "y": 1540
+        "y": 790
       }
     },
     "crater_proof_end": {
@@ -1801,7 +1801,7 @@
       ],
       "editor": {
         "x": 1150,
-        "y": 2540
+        "y": 290
       }
     },
     "burger_real_end": {
@@ -1902,7 +1902,7 @@
         }
       ],
       "editor": {
-        "x": 3740,
+        "x": 5220,
         "y": 40
       }
     },
@@ -1921,7 +1921,7 @@
         }
       ],
       "editor": {
-        "x": 4110,
+        "x": 5590,
         "y": 40
       }
     },
@@ -1940,7 +1940,7 @@
         }
       ],
       "editor": {
-        "x": 4480,
+        "x": 5960,
         "y": 40
       }
     },
@@ -1959,7 +1959,7 @@
         }
       ],
       "editor": {
-        "x": 4850,
+        "x": 6330,
         "y": 40
       }
     },
@@ -1978,7 +1978,7 @@
         }
       ],
       "editor": {
-        "x": 5220,
+        "x": 6700,
         "y": 40
       }
     },
@@ -1997,7 +1997,7 @@
         }
       ],
       "editor": {
-        "x": 5590,
+        "x": 7070,
         "y": 40
       }
     },
@@ -2016,7 +2016,7 @@
         }
       ],
       "editor": {
-        "x": 5960,
+        "x": 7440,
         "y": 40
       }
     },
@@ -2035,7 +2035,7 @@
         }
       ],
       "editor": {
-        "x": 6330,
+        "x": 7810,
         "y": 40
       }
     },
@@ -2054,7 +2054,7 @@
         }
       ],
       "editor": {
-        "x": 6700,
+        "x": 8180,
         "y": 40
       }
     },
@@ -2073,7 +2073,7 @@
         }
       ],
       "editor": {
-        "x": 7070,
+        "x": 8550,
         "y": 40
       }
     },
@@ -2092,7 +2092,7 @@
         }
       ],
       "editor": {
-        "x": 7440,
+        "x": 8920,
         "y": 40
       }
     },
@@ -2111,7 +2111,7 @@
         }
       ],
       "editor": {
-        "x": 7810,
+        "x": 9290,
         "y": 40
       }
     },
@@ -2130,7 +2130,7 @@
         }
       ],
       "editor": {
-        "x": 8180,
+        "x": 9660,
         "y": 40
       }
     },
@@ -2154,7 +2154,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3740,
         "y": 1540
       }
     },
@@ -2178,7 +2178,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 4110,
         "y": 40
       }
     },
@@ -2203,7 +2203,7 @@
       ],
       "editor": {
         "x": 2260,
-        "y": 2790
+        "y": 290
       }
     },
     "msx_nerd_plain": {
@@ -2222,7 +2222,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 1290
+        "y": 290
       }
     },
     "msx_nerd_who": {
@@ -2241,7 +2241,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 1790
+        "y": 790
       }
     },
     "msx_nerd_take": {
@@ -2274,7 +2274,7 @@
       ],
       "editor": {
         "x": 2630,
-        "y": 1540
+        "y": 540
       }
     },
     "msx_shroom": {
@@ -2292,7 +2292,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3740,
         "y": 1790
       }
     },
@@ -2311,7 +2311,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 4110,
         "y": 290
       }
     },
@@ -2344,7 +2344,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 4110,
         "y": 540
       }
     },
@@ -2368,7 +2368,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 1790
       }
     },
@@ -2387,7 +2387,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3740,
         "y": 790
       }
     },
@@ -2401,7 +2401,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 2290
       }
     },
@@ -2434,7 +2434,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3740,
         "y": 1040
       }
     },
@@ -2453,7 +2453,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3740,
         "y": 1290
       }
     },
@@ -2472,7 +2472,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 1040
       }
     },
@@ -2491,7 +2491,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3740,
         "y": 40
       }
     },
@@ -2524,7 +2524,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3740,
         "y": 290
       }
     },
@@ -2543,7 +2543,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 3290
       }
     },
@@ -2562,7 +2562,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3740,
         "y": 2040
       }
     },
@@ -2595,7 +2595,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3740,
         "y": 2290
       }
     },
@@ -2609,7 +2609,7 @@
         }
       ],
       "editor": {
-        "x": 2630,
+        "x": 4110,
         "y": 790
       }
     },
@@ -2633,7 +2633,7 @@
         }
       ],
       "editor": {
-        "x": 3000,
+        "x": 4480,
         "y": 40
       }
     },
@@ -2652,7 +2652,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 4850,
         "y": 40
       }
     },
@@ -2666,7 +2666,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 4850,
         "y": 290
       }
     },
@@ -2686,7 +2686,7 @@
         }
       ],
       "editor": {
-        "x": 3370,
+        "x": 4850,
         "y": 540
       }
     },
@@ -2705,7 +2705,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 290
       }
     },
@@ -2730,7 +2730,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 290
       }
     },
@@ -2744,7 +2744,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 540
       }
     },
@@ -2763,7 +2763,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 1540
       }
     },
@@ -2777,7 +2777,7 @@
         }
       ],
       "editor": {
-        "x": 2260,
+        "x": 3740,
         "y": 540
       }
     },
@@ -2807,7 +2807,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 2290
       }
     },
@@ -2821,7 +2821,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 2040
       }
     },
@@ -2846,7 +2846,7 @@
         }
       ],
       "editor": {
-        "x": 1520,
+        "x": 3000,
         "y": 1040
       }
     },
@@ -2860,7 +2860,7 @@
         }
       ],
       "editor": {
-        "x": 1890,
+        "x": 3370,
         "y": 1290
       }
     },
@@ -2900,7 +2900,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
     },
     "magicschool_nerd_tin": {
       "text": "Scrolls! Necromancy, not arcane, but a dragon's a dragon if you squint. Hand them over, colleague.",
@@ -2922,7 +2926,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2040
+      }
     },
     "magicschool_shroom_tdone": {
       "text": "Sandwiches for everyone! Even the ghost gets one. It passes straight through. He's thrilled.",
@@ -2980,7 +2988,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
     },
     "magicschool_shroom_tin": {
       "text": "Truffles, bread, meat! The giant is drooling already. That's not a euphemism. Hand them here!",
@@ -3012,7 +3024,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2290
+      }
     },
     "magicschool_extra_tdone": {
       "text": "He cried! Said I'm a gifted student. I'm failing, but gifted. Here, {name}, for the effort.",
@@ -3070,7 +3086,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
     },
     "magicschool_extra_tin": {
       "text": "Cheese, wine, meat! Acacia board's on me. The professor's a cheese guy. He'll cry.",
@@ -3102,7 +3122,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2540
+      }
     },
     "magicschool_break_tdone": {
       "text": "Data! Eight pages, three of them horse. The committee will love it. Take this, {name}.",
@@ -3150,7 +3174,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2290
+      }
     },
     "magicschool_break_tin": {
       "text": "A scrying orb and an empty book! Peek at the portraits, scribble the data. Ooh, rigorous.",
@@ -3177,7 +3205,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 2790
+      }
     },
     "magicschool_fail_tdone": {
       "text": "Teacher cried and passed me. The gold helped. So did the graffiti. Here, {name}, for the painting fund.",
@@ -3235,7 +3267,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2540
+      }
     },
     "magicschool_fail_tin": {
       "text": "Gold bars and spray cans! Expensive and artistic. That's two out of two. Beautiful.",
@@ -3267,7 +3303,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3040
+      }
     },
     "magicschool_apples_tdone": {
       "text": "Top marks in Applied Apples! A teacher bit one and yelped. That's educational. Here, take this.",
@@ -3305,7 +3345,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2790
+      }
     },
     "magicschool_apples_tin": {
       "text": "Devilish apples! Ouch, they're prickly. Ten's not twenty-five, but the teachers can share.",
@@ -3327,7 +3371,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3290
+      }
     },
     "magicschool_cert_tdone": {
       "text": "Poof! Smoke, sparks, a card flew up the dean's nose. I passed! Probably. Take this.",
@@ -3375,7 +3423,11 @@
             }
           ]
         }
-      ]
+      ],
+      "editor": {
+        "x": 410,
+        "y": 3040
+      }
     },
     "magicschool_cert_tin": {
       "text": "Spell card packs and flares for smoke! My final just got dramatic. Thank you, {name}!",
@@ -3402,7 +3454,11 @@
           "text": "Not yet.",
           "next": "greet"
         }
-      ]
+      ],
+      "editor": {
+        "x": 40,
+        "y": 3540
+      }
     }
   }
 }

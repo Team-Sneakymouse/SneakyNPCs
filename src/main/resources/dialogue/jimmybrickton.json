@@ -1467,6 +1467,11 @@
             {
               "type": "flag",
               "flag": "jfeud_brick_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1482,6 +1487,12 @@
             {
               "type": "flag",
               "flag": "jfeud_brick_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -1512,6 +1523,11 @@
             {
               "type": "flag",
               "flag": "jfeud_brick_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1541,6 +1557,12 @@
             {
               "type": "flag",
               "flag": "jfeud_decree_torn"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1556,6 +1578,12 @@
             {
               "type": "flag",
               "flag": "jfeud_decree_bricked"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1643,6 +1671,11 @@
             {
               "type": "rep",
               "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1700,6 +1733,12 @@
             {
               "type": "rep",
               "amount": 5,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
               "once": true
             }
           ]
@@ -1983,6 +2022,11 @@
             {
               "type": "flag",
               "flag": "brick_q_lunch_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ],
           "id": "brickx_q_lunch_done_enjoy_jimmy",
@@ -2036,6 +2080,11 @@
             {
               "type": "flag",
               "flag": "brick_q_lunch_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ],
           "id": "brickx_q_lunch_slice_fair",
@@ -2219,6 +2268,11 @@
             {
               "type": "flag",
               "flag": "brick_q_rats_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ],
           "id": "brickx_q_rats_done_victory",
@@ -2242,6 +2296,12 @@
             {
               "type": "flag",
               "flag": "brick_q_rats_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1,
+              "once": true
             }
           ],
           "id": "brickx_q_rats_done_ambush_run",
@@ -2391,6 +2451,11 @@
             {
               "type": "flag",
               "flag": "brick_q_deed_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ],
           "id": "brickx_q_deed_done_welcome_home",
@@ -2901,6 +2966,11 @@
             {
               "type": "flag",
               "flag": "brick_q_mix_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ],
           "id": "brickx_q_midone_walk_proud_jimmy",
@@ -4060,6 +4130,11 @@
             {
               "type": "flag",
               "flag": "brick_q_air_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -4148,6 +4223,11 @@
             {
               "type": "flag",
               "flag": "brick_q_dad_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4241,6 +4321,11 @@
             {
               "type": "flag",
               "flag": "brick_q_eat_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -4329,6 +4414,11 @@
             {
               "type": "flag",
               "flag": "brick_q_oil_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -4412,6 +4502,11 @@
             {
               "type": "flag",
               "flag": "brick_q_shiny_done"
+            },
+            {
+              "type": "item",
+              "item": "item-knifecase-basic",
+              "amount": 1
             }
           ]
         }

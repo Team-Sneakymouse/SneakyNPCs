@@ -1395,6 +1395,11 @@
             {
               "type": "rep",
               "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1410,6 +1415,12 @@
             {
               "type": "rep",
               "amount": 1,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
               "once": true
             }
           ]
@@ -1469,6 +1480,12 @@
         {
           "type": "flag",
           "flag": "jst_milkdeal_seen"
+        },
+        {
+          "type": "item",
+          "item": "item-holyWrit",
+          "amount": 25,
+          "once": true
         }
       ],
       "options": [
@@ -1562,6 +1579,12 @@
         {
           "type": "flag",
           "flag": "jst_water_seen"
+        },
+        {
+          "type": "item",
+          "item": "item-holyWrit",
+          "amount": 25,
+          "once": true
         }
       ],
       "options": [
@@ -1599,6 +1622,12 @@
         {
           "type": "flag",
           "flag": "jst_goat_seen"
+        },
+        {
+          "type": "item",
+          "item": "item-holyWrit",
+          "amount": 25,
+          "once": true
         }
       ],
       "options": [
@@ -1657,6 +1686,12 @@
         {
           "type": "flag",
           "flag": "jfeud_mimic_deal"
+        },
+        {
+          "type": "item",
+          "item": "item-holyWrit",
+          "amount": 25,
+          "once": true
         }
       ],
       "options": [
@@ -1681,6 +1716,12 @@
         {
           "type": "flag",
           "flag": "jst_mimic_seen"
+        },
+        {
+          "type": "item",
+          "item": "item-skillshard",
+          "amount": 1,
+          "once": true
         }
       ],
       "options": [
@@ -2379,6 +2420,12 @@
             {
               "type": "flag",
               "flag": "sticky_q_bury_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -2402,6 +2449,12 @@
             {
               "type": "flag",
               "flag": "sticky_q_bury_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -2563,6 +2616,12 @@
             {
               "type": "flag",
               "flag": "sticky_q_love_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1,
+              "once": true
             }
           ],
           "if": [
@@ -2623,6 +2682,12 @@
             {
               "type": "flag",
               "flag": "sticky_q_love_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1,
+              "once": true
             }
           ]
         }
@@ -3592,6 +3657,11 @@
             {
               "type": "flag",
               "flag": "sticky_q_chickens_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3660,6 +3730,11 @@
             {
               "type": "flag",
               "flag": "sticky_q_economy_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3728,6 +3803,11 @@
             {
               "type": "flag",
               "flag": "sticky_q_alibi_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3806,6 +3886,11 @@
             {
               "type": "flag",
               "flag": "sticky_q_fairy_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3899,6 +3984,11 @@
             {
               "type": "flag",
               "flag": "sticky_q_lamps_done"
+            },
+            {
+              "type": "item",
+              "item": "item-knifecase-basic",
+              "amount": 1
             }
           ]
         }
@@ -3997,6 +4087,11 @@
             {
               "type": "flag",
               "flag": "sticky_q_bomb_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -4085,6 +4180,11 @@
             {
               "type": "flag",
               "flag": "sticky_q_radiant_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4168,6 +4268,11 @@
             {
               "type": "flag",
               "flag": "sticky_q_den_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -4251,6 +4356,11 @@
             {
               "type": "flag",
               "flag": "sticky_q_soup_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }

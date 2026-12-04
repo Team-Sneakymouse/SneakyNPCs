@@ -1447,6 +1447,11 @@
             {
               "type": "rep",
               "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1462,6 +1467,12 @@
             {
               "type": "rep",
               "amount": 1,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
               "once": true
             }
           ]
@@ -1487,6 +1498,12 @@
             {
               "type": "rep",
               "amount": -1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1502,6 +1519,12 @@
             {
               "type": "rep",
               "amount": -5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -1639,6 +1662,12 @@
               "type": "rep",
               "amount": 2,
               "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1654,6 +1683,12 @@
             {
               "type": "rep",
               "amount": 1,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
               "once": true
             }
           ]
@@ -1715,6 +1750,12 @@
             {
               "type": "rep",
               "amount": -3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1730,6 +1771,12 @@
             {
               "type": "rep",
               "amount": -1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -1760,6 +1807,11 @@
             {
               "type": "rep",
               "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1905,6 +1957,11 @@
             {
               "type": "rep",
               "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1977,6 +2034,12 @@
             {
               "type": "rep",
               "amount": -5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -3519,6 +3582,11 @@
             {
               "type": "flag",
               "flag": "grove_q_sing_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3587,6 +3655,11 @@
             {
               "type": "flag",
               "flag": "grove_q_golem_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3655,6 +3728,11 @@
             {
               "type": "flag",
               "flag": "grove_q_rain_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3723,6 +3801,11 @@
             {
               "type": "flag",
               "flag": "grove_q_dance_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3806,6 +3889,11 @@
             {
               "type": "flag",
               "flag": "grove_q_mafia_done"
+            },
+            {
+              "type": "item",
+              "item": "item-knifecase-basic",
+              "amount": 1
             }
           ]
         }
@@ -3879,6 +3967,11 @@
             {
               "type": "flag",
               "flag": "grove_q_trap_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }
@@ -3947,6 +4040,11 @@
             {
               "type": "flag",
               "flag": "grove_q_bath_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4035,6 +4133,11 @@
             {
               "type": "flag",
               "flag": "grove_q_food_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -4113,6 +4216,11 @@
             {
               "type": "flag",
               "flag": "grove_q_stars_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -4181,6 +4289,11 @@
             {
               "type": "flag",
               "flag": "grove_q_abc_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }
@@ -4259,6 +4372,11 @@
             {
               "type": "flag",
               "flag": "grove_q_clean_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -4352,6 +4470,11 @@
             {
               "type": "flag",
               "flag": "grove_q_top10_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4430,6 +4553,11 @@
             {
               "type": "flag",
               "flag": "grove_q_paint_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }

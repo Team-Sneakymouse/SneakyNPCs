@@ -1339,6 +1339,11 @@
             {
               "type": "rep",
               "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ],
           "once": true
@@ -1491,6 +1496,11 @@
             {
               "type": "rep",
               "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ],
           "once": true
@@ -1596,6 +1606,11 @@
             {
               "type": "rep",
               "amount": -2
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ],
           "once": true
@@ -1611,6 +1626,11 @@
             {
               "type": "rep",
               "amount": -5
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ],
           "once": true
@@ -1637,6 +1657,11 @@
               "type": "item",
               "item": "item-cheese",
               "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ],
           "once": true
@@ -1706,6 +1731,12 @@
         {
           "type": "flag",
           "flag": "jfeud_river_s"
+        },
+        {
+          "type": "item",
+          "item": "item-holyWrit",
+          "amount": 25,
+          "once": true
         }
       ],
       "options": [
@@ -1738,6 +1769,12 @@
         {
           "type": "flag",
           "flag": "jfeud_river_s"
+        },
+        {
+          "type": "item",
+          "item": "item-holyWrit",
+          "amount": 25,
+          "once": true
         }
       ],
       "options": [
@@ -1775,6 +1812,12 @@
         {
           "type": "flag",
           "flag": "jfeud_river_s"
+        },
+        {
+          "type": "item",
+          "item": "item-holyWrit",
+          "amount": 25,
+          "once": true
         }
       ],
       "options": [
@@ -1817,6 +1860,12 @@
             {
               "type": "flag",
               "flag": "jfeud_spy_real"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1832,6 +1881,12 @@
             {
               "type": "flag",
               "flag": "jfeud_spy_fake"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1973,6 +2028,11 @@
             {
               "type": "flag",
               "flag": "jfeud_peace_s"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ],
           "once": true
@@ -2982,6 +3042,12 @@
               "type": "rep",
               "amount": 1,
               "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1,
+              "once": true
             }
           ],
           "if": [
@@ -3015,6 +3081,12 @@
             {
               "type": "flag",
               "flag": "southshire_q_casino_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1,
+              "once": true
             }
           ],
           "if": [
@@ -3321,6 +3393,12 @@
               "type": "rep",
               "amount": 1,
               "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -3384,6 +3462,11 @@
             {
               "type": "flag",
               "flag": "southshire_q_ice_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3467,6 +3550,11 @@
             {
               "type": "flag",
               "flag": "southshire_q_teeth_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3540,6 +3628,11 @@
             {
               "type": "flag",
               "flag": "southshire_q_hole_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3608,6 +3701,11 @@
             {
               "type": "flag",
               "flag": "southshire_q_mana_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -3686,6 +3784,11 @@
             {
               "type": "flag",
               "flag": "southshire_q_bomb_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -3779,6 +3882,11 @@
             {
               "type": "flag",
               "flag": "southshire_q_room_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagexpander",
+              "amount": 1
             }
           ]
         }
@@ -3867,6 +3975,11 @@
             {
               "type": "flag",
               "flag": "southshire_q_joy_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }
@@ -3950,6 +4063,11 @@
             {
               "type": "flag",
               "flag": "southshire_q_workout_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -4033,6 +4151,11 @@
             {
               "type": "flag",
               "flag": "southshire_q_road_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4106,6 +4229,11 @@
             {
               "type": "flag",
               "flag": "southshire_q_blanks_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }

@@ -2854,6 +2854,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_soil_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -2927,6 +2932,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_treats_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -2995,6 +3005,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_hush_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -3073,6 +3088,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_daphne_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3146,6 +3166,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_egg_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3214,6 +3239,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_lie_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3282,6 +3312,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_pencils_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3350,6 +3385,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_key_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3418,6 +3458,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_quiz_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3486,6 +3531,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_party_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3554,6 +3604,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_hotdog_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3632,6 +3687,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_mole_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3705,6 +3765,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_glasses_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -4545,6 +4610,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_giftshop_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -4613,6 +4683,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_cushion_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -4681,6 +4756,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_nominee_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -4759,6 +4839,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_cookies_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -4842,6 +4927,11 @@
             {
               "type": "flag",
               "flag": "urtra_q_moley_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }

@@ -1542,6 +1542,12 @@
               "type": "rep",
               "amount": 2,
               "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -1572,6 +1578,11 @@
             {
               "type": "rep",
               "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1631,6 +1642,12 @@
               "type": "rep",
               "amount": 2,
               "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -1656,6 +1673,11 @@
               "type": "item",
               "item": "item-goldOre",
               "amount": 5
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1696,6 +1718,11 @@
             {
               "type": "rep",
               "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1756,6 +1783,12 @@
             {
               "type": "rep",
               "amount": -2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1866,6 +1899,11 @@
               "type": "item",
               "item": "item-executionaxe",
               "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         },
@@ -1907,6 +1945,11 @@
             {
               "type": "rep",
               "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         },
@@ -1978,6 +2021,11 @@
             },
             {
               "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
               "amount": 1
             }
           ]
@@ -3357,6 +3405,11 @@
             {
               "type": "rep",
               "amount": 1
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ],
           "if": [
@@ -3719,6 +3772,11 @@
             {
               "type": "flag",
               "flag": "dwarven_q_mold_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3792,6 +3850,11 @@
             {
               "type": "flag",
               "flag": "dwarven_q_swammie_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3870,6 +3933,11 @@
             {
               "type": "flag",
               "flag": "dwarven_q_courage_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -3953,6 +4021,11 @@
             {
               "type": "flag",
               "flag": "dwarven_q_rival_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4026,6 +4099,11 @@
             {
               "type": "flag",
               "flag": "dwarven_q_runes_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -4104,6 +4182,11 @@
             {
               "type": "flag",
               "flag": "dwarven_q_insure_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -4177,6 +4260,11 @@
             {
               "type": "flag",
               "flag": "dwarven_q_train_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -4245,6 +4333,11 @@
             {
               "type": "flag",
               "flag": "dwarven_q_holy_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -4333,6 +4426,11 @@
             {
               "type": "flag",
               "flag": "dwarven_q_hunt_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -4431,6 +4529,11 @@
             {
               "type": "flag",
               "flag": "dwarven_q_rocks_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }

@@ -1799,3 +1799,4 @@ item-granpaCard_black_widow
 item-granpaCard_mister_fantastic_autograph
 item-granpaCard_frozone
 item-granpaCard_rattata
+item-knifecase-basic

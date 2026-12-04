@@ -1564,6 +1564,12 @@
             {
               "type": "flag",
               "flag": "jfeud_fish_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1579,6 +1585,12 @@
             {
               "type": "flag",
               "flag": "jfeud_fish_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1594,6 +1606,12 @@
             {
               "type": "flag",
               "flag": "jfeud_fish_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -1765,6 +1783,12 @@
             {
               "type": "flag",
               "flag": "jfeud_spy_end"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1782,6 +1806,12 @@
             {
               "type": "flag",
               "flag": "jfeud_spy_end"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1876,6 +1906,12 @@
             {
               "type": "flag",
               "flag": "jfeud_river_m"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1891,6 +1927,12 @@
             {
               "type": "flag",
               "flag": "jfeud_river_m"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1906,6 +1948,12 @@
             {
               "type": "flag",
               "flag": "jfeud_river_m"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -1996,6 +2044,11 @@
             {
               "type": "rep",
               "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ],
           "once": true
@@ -2534,6 +2587,12 @@
               "type": "rep",
               "amount": 1,
               "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1,
+              "once": true
             }
           ],
           "if": [
@@ -2567,6 +2626,12 @@
             {
               "type": "flag",
               "flag": "moonbay_q_snail_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1,
+              "once": true
             }
           ],
           "if": [
@@ -2713,6 +2778,12 @@
               "type": "rep",
               "amount": 1,
               "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ],
           "if": [
@@ -2747,6 +2818,12 @@
             {
               "type": "flag",
               "flag": "moonbay_q_bday_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -3588,6 +3665,11 @@
             {
               "type": "flag",
               "flag": "moonbay_q_crush_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3686,6 +3768,11 @@
             {
               "type": "flag",
               "flag": "moonbay_q_dentist_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagexpander",
+              "amount": 1
             }
           ]
         }
@@ -3774,6 +3861,11 @@
             {
               "type": "flag",
               "flag": "moonbay_q_future_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }
@@ -3847,6 +3939,11 @@
             {
               "type": "flag",
               "flag": "moonbay_q_gravy_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -3925,6 +4022,11 @@
             {
               "type": "flag",
               "flag": "moonbay_q_grill_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4008,6 +4110,11 @@
             {
               "type": "flag",
               "flag": "moonbay_q_shark_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -4081,6 +4188,11 @@
             {
               "type": "flag",
               "flag": "moonbay_q_lock_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4159,6 +4271,11 @@
             {
               "type": "flag",
               "flag": "moonbay_q_magic_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagexpander",
+              "amount": 1
             }
           ]
         }
@@ -4242,6 +4359,11 @@
             {
               "type": "flag",
               "flag": "moonbay_q_monkey_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -4335,6 +4457,11 @@
             {
               "type": "flag",
               "flag": "moonbay_q_scoot_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }

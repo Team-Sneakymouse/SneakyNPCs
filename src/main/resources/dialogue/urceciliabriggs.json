@@ -2801,6 +2801,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_balls_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -2879,6 +2884,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_disguise_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -2952,6 +2962,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_exp_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3020,6 +3035,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_frost_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3098,6 +3118,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_sword_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3181,6 +3206,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_armor_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3254,6 +3284,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_ravens_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3332,6 +3367,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_hair_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3405,6 +3445,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_virgo_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3473,6 +3518,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_snakes_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3541,6 +3591,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_donkey_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3609,6 +3664,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_cloud_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3677,6 +3737,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_war_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3755,6 +3820,11 @@
             {
               "type": "flag",
               "flag": "urcec_q_ouzo_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }

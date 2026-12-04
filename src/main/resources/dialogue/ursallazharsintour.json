@@ -2597,6 +2597,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_douglass_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -2665,6 +2670,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_frames_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -2733,6 +2743,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_pink_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -2801,6 +2816,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_kobold_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -2879,6 +2899,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_cards_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -2952,6 +2977,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_pearl_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3030,6 +3060,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_amphora_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3103,6 +3138,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_scrolls_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3171,6 +3211,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_retainer_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3239,6 +3284,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_plaques_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3317,6 +3367,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_varnish_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3390,6 +3445,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_blood_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3458,6 +3518,11 @@
             {
               "type": "flag",
               "flag": "ursal_q_janah_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }

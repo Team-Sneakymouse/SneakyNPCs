@@ -3143,6 +3143,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_honey_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3211,6 +3216,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_grapes_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3279,6 +3289,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_cookies_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3347,6 +3362,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_blanket_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3415,6 +3435,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_cats_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3493,6 +3518,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_tea_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3576,6 +3606,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_sprites_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3649,6 +3684,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_mug_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3717,6 +3757,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_cloth_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3785,6 +3830,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_ruby_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3863,6 +3913,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_badge_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3936,6 +3991,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_bones_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -4004,6 +4064,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_reunion_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4077,6 +4142,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_refill_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }
@@ -4506,6 +4576,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_porcpeace_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4584,6 +4659,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_sign_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -5295,6 +5375,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_b12_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -5378,6 +5463,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_dose_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagexpander",
+              "amount": 1
             }
           ]
         }
@@ -5451,6 +5541,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_escort_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -5529,6 +5624,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_settle_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }
@@ -5612,6 +5712,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_alive_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -5695,6 +5800,11 @@
             {
               "type": "flag",
               "flag": "urtem_q_light_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagexpander",
+              "amount": 1
             }
           ]
         }

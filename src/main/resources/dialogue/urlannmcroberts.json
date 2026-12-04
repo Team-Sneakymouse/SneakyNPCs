@@ -3409,6 +3409,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_sand_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3477,6 +3482,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_coin_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3545,6 +3555,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_scale_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3613,6 +3628,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_ale_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3681,6 +3701,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_dyn_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3749,6 +3774,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_polish_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3817,6 +3847,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_armor_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3885,6 +3920,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_yodel_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3963,6 +4003,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_pan_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4046,6 +4091,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_surf_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4119,6 +4169,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_chicken_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -4197,6 +4252,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_patch_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -4270,6 +4330,11 @@
             {
               "type": "flag",
               "flag": "urlan_q_johnny_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }

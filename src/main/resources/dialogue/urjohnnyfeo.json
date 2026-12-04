@@ -3134,6 +3134,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_bail_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3222,6 +3227,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_chef_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -3310,6 +3320,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_hobmom_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3393,6 +3408,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_tubs_job_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3476,6 +3496,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_ear_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3549,6 +3574,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_jam_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3617,6 +3647,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_sober_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3685,6 +3720,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_grapes_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3753,6 +3793,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_dave_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3821,6 +3866,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_galen_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3889,6 +3939,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_duel_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3967,6 +4022,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_rocks_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -4050,6 +4110,11 @@
             {
               "type": "flag",
               "flag": "urjoh_q_dry_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }

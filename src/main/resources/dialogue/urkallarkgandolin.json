@@ -3055,6 +3055,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_beard_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3138,6 +3143,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_puppy_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3211,6 +3221,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_funk_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3279,6 +3294,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_field_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3347,6 +3367,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_samples_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3425,6 +3450,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_unter_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3498,6 +3528,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_scale_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3566,6 +3601,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_ticket_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3634,6 +3674,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_gwyn_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3712,6 +3757,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_enlarge_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3785,6 +3835,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_spider_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3863,6 +3918,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_goblet_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3946,6 +4006,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_aurora_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -5264,6 +5329,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_seeds_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -5347,6 +5417,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_fire_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -5430,6 +5505,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_carlos_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }
@@ -5503,6 +5583,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_water_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -5581,6 +5666,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_pride_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }
@@ -5674,6 +5764,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_wolster_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -5762,6 +5857,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_reesi_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -5845,6 +5945,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_mormo_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -5928,6 +6033,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_cookies_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -6011,6 +6121,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_lullaby_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -6104,6 +6219,11 @@
             {
               "type": "flag",
               "flag": "urkal_q_frog_done"
+            },
+            {
+              "type": "item",
+              "item": "item-knifecase-basic",
+              "amount": 1
             }
           ]
         }

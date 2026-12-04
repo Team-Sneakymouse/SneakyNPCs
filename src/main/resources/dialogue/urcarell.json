@@ -3775,6 +3775,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_wax_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3853,6 +3858,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_board_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3926,6 +3936,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_insignia_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4004,6 +4019,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_porcs_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -4077,6 +4097,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_surge_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -4145,6 +4170,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_flare_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -4223,6 +4253,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_pizza_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -4296,6 +4331,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_shiny_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4364,6 +4404,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_medal_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -4432,6 +4477,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_pledge_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -4500,6 +4550,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_credit_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -4568,6 +4623,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_goblin_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -4636,6 +4696,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_icelord_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -5360,6 +5425,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_porco_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }
@@ -5433,6 +5503,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_goodword_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -5511,6 +5586,11 @@
             {
               "type": "flag",
               "flag": "urcar_q_compress_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }

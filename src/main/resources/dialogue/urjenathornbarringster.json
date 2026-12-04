@@ -2624,6 +2624,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_sand_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -2692,6 +2697,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_shells_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -2760,6 +2770,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_moat_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -2828,6 +2843,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_flags_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -2896,6 +2916,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_ale_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -2964,6 +2989,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_turtle_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3037,6 +3067,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_blanket_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -3110,6 +3145,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_cookies_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3178,6 +3218,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_lunch_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3246,6 +3291,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_lens_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3314,6 +3364,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_broom_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3387,6 +3442,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_columns_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -3470,6 +3530,11 @@
             {
               "type": "flag",
               "flag": "urjen_q_keep_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagexpander",
+              "amount": 1
             }
           ]
         }

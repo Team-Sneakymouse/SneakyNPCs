@@ -1448,6 +1448,11 @@
             {
               "type": "rep",
               "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1502,6 +1507,12 @@
             {
               "type": "rep",
               "amount": -1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -1526,6 +1537,12 @@
             {
               "type": "flag",
               "flag": "jfeud_book_ms"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1541,6 +1558,12 @@
             {
               "type": "flag",
               "flag": "jfeud_book_ms"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -1662,6 +1685,11 @@
             {
               "type": "rep",
               "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1720,6 +1748,12 @@
             {
               "type": "rep",
               "amount": 3,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
               "once": true
             }
           ]
@@ -1825,6 +1859,11 @@
             {
               "type": "rep",
               "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1864,6 +1903,12 @@
             {
               "type": "rep",
               "amount": -1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -2897,6 +2942,11 @@
             {
               "type": "flag",
               "flag": "magicschool_q_nerd_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -2985,6 +3035,11 @@
             {
               "type": "flag",
               "flag": "magicschool_q_shroom_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }
@@ -3083,6 +3138,11 @@
             {
               "type": "flag",
               "flag": "magicschool_q_extra_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3171,6 +3231,11 @@
             {
               "type": "flag",
               "flag": "magicschool_q_break_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3264,6 +3329,11 @@
             {
               "type": "flag",
               "flag": "magicschool_q_fail_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagexpander",
+              "amount": 1
             }
           ]
         }
@@ -3342,6 +3412,11 @@
             {
               "type": "flag",
               "flag": "magicschool_q_apples_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3420,6 +3495,11 @@
             {
               "type": "flag",
               "flag": "magicschool_q_cert_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }

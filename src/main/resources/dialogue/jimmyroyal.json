@@ -1290,6 +1290,11 @@
             {
               "type": "rep",
               "amount": 2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1539,6 +1544,11 @@
             {
               "type": "flag",
               "flag": "jfeud_debt_settled"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1558,6 +1568,12 @@
             {
               "type": "rep",
               "amount": 1,
+              "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
               "once": true
             }
           ]
@@ -1686,6 +1702,11 @@
             {
               "type": "rep",
               "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1701,6 +1722,12 @@
             {
               "type": "rep",
               "amount": -1
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -2261,6 +2288,11 @@
             {
               "type": "flag",
               "flag": "royal_q_steak_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ],
           "id": "royalx_q_steak_done_bon_appetit",
@@ -2420,6 +2452,11 @@
             {
               "type": "flag",
               "flag": "royal_q_stache_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ],
           "id": "royalx_q_stache_done_very_dashing",
@@ -2809,6 +2846,11 @@
             {
               "type": "flag",
               "flag": "royal_q_coin_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ],
           "id": "royalx_q_coin_done_thanks",
@@ -2939,6 +2981,11 @@
             {
               "type": "flag",
               "flag": "royal_q_seven_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ],
           "id": "royalx_q_seven_done_feeling_lucky",
@@ -3832,6 +3879,11 @@
             {
               "type": "flag",
               "flag": "royal_q_wallet_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3910,6 +3962,11 @@
             {
               "type": "flag",
               "flag": "royal_q_rally_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ]
         }
@@ -3978,6 +4035,11 @@
             {
               "type": "flag",
               "flag": "royal_q_rich_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagexpander",
+              "amount": 1
             }
           ]
         }
@@ -4066,6 +4128,11 @@
             {
               "type": "flag",
               "flag": "royal_q_kraken_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
             }
           ]
         }
@@ -4144,6 +4211,11 @@
             {
               "type": "flag",
               "flag": "royal_q_ghost_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }

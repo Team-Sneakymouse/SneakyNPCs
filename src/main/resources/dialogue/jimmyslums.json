@@ -1326,6 +1326,11 @@
             {
               "type": "flag",
               "flag": "jfeud_slums_reply"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1359,6 +1364,12 @@
               "type": "rep",
               "amount": 2,
               "once": true
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1388,6 +1399,12 @@
             {
               "type": "flag",
               "flag": "jfeud_decree_mukked"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         },
@@ -1403,6 +1420,12 @@
             {
               "type": "flag",
               "flag": "jfeud_decree_fake"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -1459,6 +1482,11 @@
             {
               "type": "rep",
               "amount": 3
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1474,6 +1502,12 @@
             {
               "type": "rep",
               "amount": -2
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25,
+              "once": true
             }
           ]
         }
@@ -1504,6 +1538,11 @@
             {
               "type": "flag",
               "flag": "jfeud_stache_fooled"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         },
@@ -1529,6 +1568,11 @@
             {
               "type": "rep",
               "amount": 4
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ]
         }
@@ -1991,6 +2035,11 @@
             {
               "type": "flag",
               "flag": "slums_q_room_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ],
           "id": "slumsx_q_room_done_thanks_roomie",
@@ -2364,6 +2413,11 @@
             {
               "type": "flag",
               "flag": "slums_q_rumor_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ],
           "id": "slumsx_q_rumor_end_i_ll_get_soap",
@@ -2406,6 +2460,11 @@
             {
               "type": "flag",
               "flag": "slums_q_rumor_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ],
           "id": "slumsx_rumor_end_soap2",
@@ -2526,6 +2585,11 @@
             {
               "type": "flag",
               "flag": "slums_q_stick_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
             }
           ],
           "id": "slumsx_q_stick_done_majestic",
@@ -2685,6 +2749,11 @@
             {
               "type": "flag",
               "flag": "slums_q_jury_done"
+            },
+            {
+              "type": "item",
+              "item": "item-holyWrit",
+              "amount": 25
             }
           ],
           "id": "slumsx_q_jury_done_justice",
@@ -2829,6 +2898,11 @@
             {
               "type": "flag",
               "flag": "slums_q_rich_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ],
           "id": "slumsx_q_rich_done_better_luck_next_time",
@@ -3768,6 +3842,11 @@
             {
               "type": "flag",
               "flag": "slums_q_bread_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
             }
           ]
         }
@@ -3851,6 +3930,11 @@
             {
               "type": "flag",
               "flag": "slums_q_grave_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -3934,6 +4018,11 @@
             {
               "type": "flag",
               "flag": "slums_q_pig_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
             }
           ]
         }
@@ -4017,6 +4106,11 @@
             {
               "type": "flag",
               "flag": "slums_q_whisper_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
             }
           ]
         }

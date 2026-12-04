@@ -92,6 +92,7 @@ class SneakyNPCs : JavaPlugin() {
         Bukkit.getServer().pluginManager.registerEvents(questDebugService, this)
         Bukkit.getServer().pluginManager.registerEvents(MagicSpellsListener(this), this)
         Bukkit.getServer().pluginManager.registerEvents(BankNoteListener(this), this)
+        Bukkit.getServer().pluginManager.registerEvents(NameplateLift(this), this)
 
         logger.info("Plugin initialized. Waiting for MagicSpellsLoadedEvent before loading NPC configs.")
 

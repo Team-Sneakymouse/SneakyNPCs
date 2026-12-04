@@ -8,13 +8,13 @@ import org.bukkit.entity.Player
 /**
  * The Questing License (SneakyWishes license type `questing`, Rob 2026-12-04): without one carried, a character can't
  * pick Talk answers that start or hand in a quest, nor open an NPC's Quests row. Those show "[Need Questing License!]"
- * in red and play lom:fail_error when clicked. Read through PlaceholderAPI (`%sneakywishes_license_questing%`), so
+ * in red and play lom:fail_wrong when clicked. Read through PlaceholderAPI (`%sneakywishes_license_questing%`), so
  * there is no compile dependency; with SneakyWishes or PlaceholderAPI off, nobody is locked out.
  */
 object QuestingLicense {
     const val TYPE = "questing"
     const val NEED = "[Need Questing License!]"
-    private const val FAIL_SOUND = "lom:fail_error"
+    private const val FAIL_SOUND = "lom:fail_wrong"
 
     fun has(player: Player): Boolean {
         val pm = Bukkit.getPluginManager()

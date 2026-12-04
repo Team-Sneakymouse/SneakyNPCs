@@ -81,7 +81,7 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 - **Questing License** (Rob, 2026-12-04): answers that start or hand in a quest (they set a quest's taken or done
   flag) and the hub's Quests row need a carried Questing License (SneakyWishes type `questing`, read through
   `%sneakywishes_license_questing%`). Without one they show **[Need Questing License!]** in red and clicking plays
-  `lom:fail_error`; pick another answer. Monica Rupert killing you voids the license.
+  `lom:fail_wrong`; pick another answer. Monica Rupert killing you voids the license.
 - **once** on an answer: once per character (keyed by its `id`, so never reuse an id or change a shipped one).
   **once** on a node: its `do` actions run only the first time a character hears it.
 - **if** conditions: `flag` / `noflag` (`flag`), `rep` (`min`, `max`, reputation with this NPC), `permission`,

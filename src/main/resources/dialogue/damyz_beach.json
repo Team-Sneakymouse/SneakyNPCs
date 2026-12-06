@@ -1,0 +1,521 @@
+{
+  "npc": "damyz_beach",
+  "label": "Talk",
+  "hint": "Surf gear, sun and good vibes",
+  "voice": {
+    "sound": "minecraft:block.note_block.guitar",
+    "pitch": 1.1,
+    "variance": 0.2,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "dzb_met"
+        }
+      ]
+    },
+    {
+      "node": "dzb_shells_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dzb_q_shells_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dzb_q_shells_done"
+        },
+        {
+          "type": "has",
+          "item": "item-shell",
+          "amount": 5
+        },
+        {
+          "type": "has",
+          "item": "item-seaweed",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "dzb_paystub_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dzb_q_paystub_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dzb_q_paystub_done"
+        },
+        {
+          "type": "has",
+          "item": "item-sneakywaverace-paystub",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "c_wave",
+        "c_tube",
+        "c_tan"
+      ]
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Yo! Sunny Tidewell, beach trader. The world ended, but the waves didn't. Boards, kayaks, tubes, I got it all.",
+      "options": [
+        {
+          "text": "Show me!",
+          "next": "@hub",
+          "id": "dzb_first_meeting_0"
+        },
+        {
+          "text": "Zombies at the beach?",
+          "next": "fm_z",
+          "id": "dzb_first_meeting_1"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "dzb_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_z": {
+      "text": "Zombies can't swim, dude. Out there on a board, you're free. Here, a little welcome gift.",
+      "options": [
+        {
+          "text": "Thanks, Sunny!",
+          "id": "dzb_fm_shell",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-shell",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "tot": {
+      "text": "Trick or treat? Gnarly. Reach into the cooler, dude. Watch out, something in there moves.",
+      "options": [
+        {
+          "text": "Gnarly!",
+          "id": "dzb_tot_back",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "greet": {
+      "text": "Waves are free. Boards are not. What's up, {name}?",
+      "options": [
+        {
+          "text": "Quests and Shop",
+          "id": "dzb_hub",
+          "next": "@hub"
+        },
+        {
+          "text": "Let's talk.",
+          "next": "talk",
+          "id": "dzb_greet_1"
+        },
+        {
+          "text": "Trick or treat!",
+          "id": "dzb_tot",
+          "next": "tot",
+          "do": [
+            {
+              "type": "command",
+              "command": "damyz trickortreat %player% damyz_beach"
+            }
+          ]
+        }
+      ],
+      "alt": [
+        "{name}! Surf's up! Also the zombies. But mostly surf.",
+        "Yo, {name}. Sun's out, fins out.",
+        "Dude. You look like you need a kayak."
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "talk": {
+      "text": "Talk story? Sure, dude.",
+      "options": [
+        {
+          "text": "Need anything?",
+          "next": "work",
+          "id": "dzb_talk_0"
+        },
+        {
+          "text": "How's life?",
+          "next": "@chat",
+          "id": "dzb_talk_1"
+        },
+        {
+          "text": "Never mind.",
+          "next": "greet",
+          "id": "dzb_talk_2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "q_shells": {
+      "text": "Help me spruce up the stand? Five shells, three seaweed. It's for the vibes.",
+      "options": [
+        {
+          "text": "I'm on it.",
+          "id": "dzb_q_shells_yes",
+          "next": "q_shells_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dzb_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "text": "Maybe later.",
+          "id": "dzb_q_shells_no",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "q_shells_ok": {
+      "text": "Righteous!",
+      "options": [
+        {
+          "text": "Got it.",
+          "id": "dzb_q_shells_okb",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "dzb_shells_tin": {
+      "text": "Shells AND seaweed? The vibes are immaculate.",
+      "options": [
+        {
+          "text": "Here you go.",
+          "id": "dzb_q_shells_give",
+          "next": "dzb_shells_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "Not yet.",
+          "id": "dzb_q_shells_later",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "dzb_shells_tdone": {
+      "text": "Stand looks sick now. Customers will love it. Well, the zombies won't. Here.",
+      "options": [
+        {
+          "text": "Sick!",
+          "id": "dzb_q_shells_paid",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "has",
+              "item": "item-seaweed",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-shell",
+              "amount": 5
+            },
+            {
+              "type": "take",
+              "item": "item-seaweed",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "dzb_q_shells_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "q_paystub": {
+      "text": "You surf? Prove it. Bring me a Surfing Paystub. Earn it on the waves, dude.",
+      "options": [
+        {
+          "text": "I'm on it.",
+          "id": "dzb_q_paystub_yes",
+          "next": "q_paystub_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dzb_q_paystub_taken"
+            }
+          ]
+        },
+        {
+          "text": "Maybe later.",
+          "id": "dzb_q_paystub_no",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "q_paystub_ok": {
+      "text": "Shred it!",
+      "options": [
+        {
+          "text": "Got it.",
+          "id": "dzb_q_paystub_okb",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "dzb_paystub_tin": {
+      "text": "A paystub! You really shred!",
+      "options": [
+        {
+          "text": "Here you go.",
+          "id": "dzb_q_paystub_give",
+          "next": "dzb_paystub_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sneakywaverace-paystub",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "text": "Not yet.",
+          "id": "dzb_q_paystub_later",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "dzb_paystub_tdone": {
+      "text": "Respect, dude. You're a real surfer now. Here's a bonus from the surf fund.",
+      "options": [
+        {
+          "text": "Cowabunga!",
+          "id": "dzb_q_paystub_paid",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-sneakywaverace-paystub",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-sneakywaverace-paystub",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "dzb_q_paystub_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "work": {
+      "text": "Work at the beach? Chill work only.",
+      "options": [
+        {
+          "text": "Need anything?",
+          "id": "dzb_w_shells",
+          "next": "q_shells",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "dzb_q_shells_taken"
+            }
+          ]
+        },
+        {
+          "text": "Anything else?",
+          "id": "dzb_w_paystub",
+          "next": "q_paystub",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "dzb_q_paystub_taken"
+            },
+            {
+              "type": "flag",
+              "flag": "dzb_q_shells_done"
+            }
+          ]
+        },
+        {
+          "text": "Later.",
+          "id": "dzb_work_back",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "c_wave": {
+      "text": "The waves out here are huge, dude. I saw a shark surf. Better than me.",
+      "options": [
+        {
+          "text": "No way.",
+          "next": "greet",
+          "id": "dzb_c_wave_0"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "c_tube": {
+      "text": "Pro tip: innertubes float. Zombies don't. Do the math.",
+      "options": [
+        {
+          "text": "Smart.",
+          "next": "greet",
+          "id": "dzb_c_tube_0"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "c_tan": {
+      "text": "I haven't been inside in three years. I'm basically a crouton.",
+      "options": [
+        {
+          "text": "A crouton.",
+          "next": "greet",
+          "id": "dzb_c_tan_0"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    }
+  },
+  "quests": {
+    "dzb_q_shells": {
+      "title": "Beach Cleanup",
+      "summary": "Sunny wants 5 shells and 3 seaweed to decorate his stand. It's for the vibes."
+    },
+    "dzb_q_paystub": {
+      "title": "Real Surfer",
+      "summary": "Sunny wants proof you surf: bring him a Surfing Paystub."
+    }
+  },
+  "chat": [
+    "c_wave",
+    "c_tube",
+    "c_tan"
+  ]
+}

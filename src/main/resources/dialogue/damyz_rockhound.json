@@ -1,0 +1,1028 @@
+{
+  "npc": "damyz_rockhound",
+  "label": "Talk",
+  "hint": "Rocks, rocks and more rocks",
+  "voice": {
+    "sound": "minecraft:block.note_block.xylophone",
+    "pitch": 1.0,
+    "variance": 0.2,
+    "volume": 0.5,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "dzr_met"
+        }
+      ]
+    },
+    {
+      "node": "dzr_geode_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dzr_q_geode_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dzr_q_geode_done"
+        },
+        {
+          "type": "has",
+          "item": "item-damyz-rock-geode",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "dzr_egg_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dzr_q_egg_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dzr_q_egg_done"
+        },
+        {
+          "type": "has",
+          "item": "item-damyz-rock-thunder-egg",
+          "amount": 1
+        },
+        {
+          "type": "has",
+          "item": "item-damyz-rock-fossil",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "dzr_duck_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dzr_q_duck_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dzr_q_duck_done"
+        },
+        {
+          "type": "has",
+          "item": "item-damyz-rock-duck",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "dzr_meteor_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dzr_q_meteor_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dzr_q_meteor_done"
+        },
+        {
+          "type": "has",
+          "item": "item-damyz-rock-meteorite",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "node": "dzr_noggin_tin",
+      "if": [
+        {
+          "type": "flag",
+          "flag": "dzr_q_noggin_taken"
+        },
+        {
+          "type": "noflag",
+          "flag": "dzr_q_noggin_done"
+        },
+        {
+          "type": "has",
+          "item": "item-damyz-zombie-noggin",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "node": "greet",
+      "also": [
+        "c_bonk",
+        "c_pet",
+        "c_sand"
+      ]
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Don't step on that! Oh, it's just a pebble. Sorry. I'm Gravel Gertie. I collect rocks. And I throw them.",
+      "options": [
+        {
+          "text": "Throw them?",
+          "next": "lesson",
+          "id": "dzr_first_meeting_0"
+        },
+        {
+          "text": "Collect them?",
+          "next": "fm_coll",
+          "id": "dzr_first_meeting_1"
+        }
+      ],
+      "do": [
+        {
+          "type": "flag",
+          "flag": "dzr_met"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "fm_coll": {
+      "text": "Sixty kinds out here! Geodes, thunder eggs, a rock that looks EXACTLY like a duck. I want them all.",
+      "options": [
+        {
+          "text": "And throwing?",
+          "next": "lesson",
+          "id": "dzr_fm_coll_0"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 290
+      }
+    },
+    "lesson": {
+      "text": "Rock whipping! Hold right-click to wind up, let go to whip. Longer charge, bigger bonk. Heavier rock, bigger bonk.",
+      "options": [
+        {
+          "text": "Then what?",
+          "next": "lesson2",
+          "id": "dzr_lesson_0"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "lesson2": {
+      "text": "A perfect charge to a zombie's head? POP. Their noggin flies off. Zombie noggins are the rarest rock there is.",
+      "options": [
+        {
+          "text": "That's a rock?",
+          "next": "lesson3",
+          "id": "dzr_lesson2_0"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "lesson3": {
+      "text": "If you can throw it, it's a rock. Here's a starter. Go bonk something.",
+      "options": [
+        {
+          "text": "Thanks, Gertie!",
+          "id": "dzr_fm_rock",
+          "next": "greet",
+          "once": true,
+          "do": [
+            {
+              "type": "item",
+              "item": "item-riverrock",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "Got it.",
+          "next": "greet",
+          "id": "dzr_lesson3_1"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 40
+      }
+    },
+    "tot": {
+      "text": "Trick or treat? I've got candy. And rocks. Mostly rocks. Close your eyes!",
+      "options": [
+        {
+          "text": "Not a rock please.",
+          "id": "dzr_tot_back",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 2040
+      }
+    },
+    "greet": {
+      "text": "Found any good rocks, {name}?",
+      "options": [
+        {
+          "text": "Quests and Shop",
+          "id": "dzr_hub",
+          "next": "@hub"
+        },
+        {
+          "text": "Let's talk.",
+          "next": "talk",
+          "id": "dzr_greet_1"
+        },
+        {
+          "text": "Trick or treat!",
+          "id": "dzr_tot",
+          "next": "tot",
+          "do": [
+            {
+              "type": "command",
+              "command": "damyz trickortreat %player% damyz_rockhound"
+            }
+          ]
+        }
+      ],
+      "alt": [
+        "{name}! Look at this pebble. LOOK at it. Okay that's enough looking.",
+        "Hi, {name}. I licked a rock to see the colour. Don't tell anyone.",
+        "Every rock has a story. This one's story is: rock."
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1540
+      }
+    },
+    "talk": {
+      "text": "Rocks talk, you know. Very slowly.",
+      "options": [
+        {
+          "text": "Need rocks?",
+          "next": "work",
+          "id": "dzr_talk_0"
+        },
+        {
+          "text": "Teach me whipping.",
+          "next": "lesson",
+          "id": "dzr_talk_1"
+        },
+        {
+          "text": "How's life?",
+          "next": "@chat",
+          "id": "dzr_talk_2"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1790
+      }
+    },
+    "q_geode": {
+      "text": "First, a geode. Boring outside, sparkly inside. Like me! Bring me one.",
+      "options": [
+        {
+          "text": "I'm on it.",
+          "id": "dzr_q_geode_yes",
+          "next": "q_geode_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dzr_q_geode_taken"
+            }
+          ]
+        },
+        {
+          "text": "Maybe later.",
+          "id": "dzr_q_geode_no",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 290
+      }
+    },
+    "q_geode_ok": {
+      "text": "Happy hunting!",
+      "options": [
+        {
+          "text": "Got it.",
+          "id": "dzr_q_geode_okb",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 40
+      }
+    },
+    "dzr_geode_tin": {
+      "text": "Is that a geode? Shake it! Hear that? That's the sparkle.",
+      "options": [
+        {
+          "text": "Here you go.",
+          "id": "dzr_q_geode_give",
+          "next": "dzr_geode_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-damyz-rock-geode",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "text": "Not yet.",
+          "id": "dzr_q_geode_later",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "dzr_geode_tdone": {
+      "text": "Look at it. LOOK at it. Okay, you can stop now. Here, a little thank you.",
+      "options": [
+        {
+          "text": "Pretty!",
+          "id": "dzr_q_geode_paid",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-damyz-rock-geode",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-damyz-rock-geode",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "dzr_q_geode_done"
+            },
+            {
+              "type": "item",
+              "item": "item-skillshard",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 540
+      }
+    },
+    "q_egg": {
+      "text": "A thunder egg and a fossil. One is old. One is VERY old. Both are cooler than you. No offence.",
+      "options": [
+        {
+          "text": "I'm on it.",
+          "id": "dzr_q_egg_yes",
+          "next": "q_egg_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dzr_q_egg_taken"
+            }
+          ]
+        },
+        {
+          "text": "Maybe later.",
+          "id": "dzr_q_egg_no",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 540
+      }
+    },
+    "q_egg_ok": {
+      "text": "Go dig!",
+      "options": [
+        {
+          "text": "Got it.",
+          "id": "dzr_q_egg_okb",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 290
+      }
+    },
+    "dzr_egg_tin": {
+      "text": "A thunder egg AND a fossil? You're a natural!",
+      "options": [
+        {
+          "text": "Here you go.",
+          "id": "dzr_q_egg_give",
+          "next": "dzr_egg_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-damyz-rock-thunder-egg",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-damyz-rock-fossil",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "text": "Not yet.",
+          "id": "dzr_q_egg_later",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 540
+      }
+    },
+    "dzr_egg_tdone": {
+      "text": "That fossil was a fish once. Now it's a rock. Goals.",
+      "options": [
+        {
+          "text": "Goals.",
+          "id": "dzr_q_egg_paid",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-damyz-rock-thunder-egg",
+              "amount": 1
+            },
+            {
+              "type": "has",
+              "item": "item-damyz-rock-fossil",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-damyz-rock-thunder-egg",
+              "amount": 1
+            },
+            {
+              "type": "take",
+              "item": "item-damyz-rock-fossil",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "dzr_q_egg_done"
+            },
+            {
+              "type": "item",
+              "item": "item-EXP",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 790
+      }
+    },
+    "q_duck": {
+      "text": "The Duck Rock. It looks EXACTLY like a duck. The duck lady wants it too. We're not friends right now.",
+      "options": [
+        {
+          "text": "I'm on it.",
+          "id": "dzr_q_duck_yes",
+          "next": "q_duck_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dzr_q_duck_taken"
+            }
+          ]
+        },
+        {
+          "text": "Maybe later.",
+          "id": "dzr_q_duck_no",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 540
+      }
+    },
+    "q_duck_ok": {
+      "text": "Don't let the duck lady see you!",
+      "options": [
+        {
+          "text": "Got it.",
+          "id": "dzr_q_duck_okb",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 40
+      }
+    },
+    "dzr_duck_tin": {
+      "text": "Is that... the Duck Rock? It quacked. I swear it quacked.",
+      "options": [
+        {
+          "text": "Here you go.",
+          "id": "dzr_q_duck_give",
+          "next": "dzr_duck_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-damyz-rock-duck",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "text": "Not yet.",
+          "id": "dzr_q_duck_later",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 790
+      }
+    },
+    "dzr_duck_tdone": {
+      "text": "My collection is complete. Not really. But in my heart.",
+      "options": [
+        {
+          "text": "Quack.",
+          "id": "dzr_q_duck_paid",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-damyz-rock-duck",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-damyz-rock-duck",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "dzr_q_duck_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote1k",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1040
+      }
+    },
+    "q_meteor": {
+      "text": "A meteorite! A rock from SPACE. It fell from the sky. Find me one.",
+      "options": [
+        {
+          "text": "I'm on it.",
+          "id": "dzr_q_meteor_yes",
+          "next": "q_meteor_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dzr_q_meteor_taken"
+            }
+          ]
+        },
+        {
+          "text": "Maybe later.",
+          "id": "dzr_q_meteor_no",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 790
+      }
+    },
+    "q_meteor_ok": {
+      "text": "Look for burnt holes!",
+      "options": [
+        {
+          "text": "Got it.",
+          "id": "dzr_q_meteor_okb",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 290
+      }
+    },
+    "dzr_meteor_tin": {
+      "text": "Is that warm? That's warm. That's SPACE warm.",
+      "options": [
+        {
+          "text": "Here you go.",
+          "id": "dzr_q_meteor_give",
+          "next": "dzr_meteor_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-damyz-rock-meteorite",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "text": "Not yet.",
+          "id": "dzr_q_meteor_later",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1040
+      }
+    },
+    "dzr_meteor_tdone": {
+      "text": "A rock that flew. Now it rests. Like me after lunch.",
+      "options": [
+        {
+          "text": "Like you.",
+          "id": "dzr_q_meteor_paid",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-damyz-rock-meteorite",
+              "amount": 1
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-damyz-rock-meteorite",
+              "amount": 1
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "dzr_q_meteor_done"
+            },
+            {
+              "type": "item",
+              "item": "item-bagofmedals",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1290
+      }
+    },
+    "q_noggin": {
+      "text": "Zombie noggins. Three. Perfect charge, right on the head. POP. Bring them. Don't let them bite.",
+      "options": [
+        {
+          "text": "I'm on it.",
+          "id": "dzr_q_noggin_yes",
+          "next": "q_noggin_ok",
+          "do": [
+            {
+              "type": "flag",
+              "flag": "dzr_q_noggin_taken"
+            }
+          ]
+        },
+        {
+          "text": "Maybe later.",
+          "id": "dzr_q_noggin_no",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1890,
+        "y": 540
+      }
+    },
+    "q_noggin_ok": {
+      "text": "Wind up all the way!",
+      "options": [
+        {
+          "text": "Got it.",
+          "id": "dzr_q_noggin_okb",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 2260,
+        "y": 40
+      }
+    },
+    "dzr_noggin_tin": {
+      "text": "Noggins! Three of them! They're still blinking!",
+      "options": [
+        {
+          "text": "Here you go.",
+          "id": "dzr_q_noggin_give",
+          "next": "dzr_noggin_tdone",
+          "if": [
+            {
+              "type": "has",
+              "item": "item-damyz-zombie-noggin",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "Not yet.",
+          "id": "dzr_q_noggin_later",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 1290
+      }
+    },
+    "dzr_noggin_tdone": {
+      "text": "Rarest rocks in the world. My binder will be legendary. You're a real rock whipper now.",
+      "options": [
+        {
+          "text": "I am.",
+          "id": "dzr_q_noggin_paid",
+          "next": "greet",
+          "once": true,
+          "if": [
+            {
+              "type": "has",
+              "item": "item-damyz-zombie-noggin",
+              "amount": 3
+            }
+          ],
+          "do": [
+            {
+              "type": "take",
+              "item": "item-damyz-zombie-noggin",
+              "amount": 3
+            },
+            {
+              "type": "rep",
+              "amount": 1
+            },
+            {
+              "type": "flag",
+              "flag": "dzr_q_noggin_done"
+            },
+            {
+              "type": "item",
+              "item": "item-goldNote10k",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 1540
+      }
+    },
+    "work": {
+      "text": "Rocks! I need rocks!",
+      "options": [
+        {
+          "text": "Need rocks?",
+          "id": "dzr_w_geode",
+          "next": "q_geode",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "dzr_q_geode_taken"
+            }
+          ]
+        },
+        {
+          "text": "Another rock?",
+          "id": "dzr_w_egg",
+          "next": "q_egg",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "dzr_q_egg_taken"
+            },
+            {
+              "type": "flag",
+              "flag": "dzr_q_geode_done"
+            }
+          ]
+        },
+        {
+          "text": "Anything else?",
+          "id": "dzr_work_more",
+          "next": "work2"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    },
+    "work2": {
+      "text": "What else... let me think.",
+      "options": [
+        {
+          "text": "Something rare?",
+          "id": "dzr_w_duck",
+          "next": "q_duck",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "dzr_q_duck_taken"
+            },
+            {
+              "type": "flag",
+              "flag": "dzr_q_egg_done"
+            }
+          ]
+        },
+        {
+          "text": "Rarer?",
+          "id": "dzr_w_meteor",
+          "next": "q_meteor",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "dzr_q_meteor_taken"
+            },
+            {
+              "type": "flag",
+              "flag": "dzr_q_duck_done"
+            }
+          ]
+        },
+        {
+          "text": "Anything else?",
+          "id": "dzr_work2_more",
+          "next": "work3"
+        }
+      ],
+      "editor": {
+        "x": 1150,
+        "y": 790
+      }
+    },
+    "work3": {
+      "text": "What else... let me think.",
+      "options": [
+        {
+          "text": "The rarest?",
+          "id": "dzr_w_noggin",
+          "next": "q_noggin",
+          "if": [
+            {
+              "type": "noflag",
+              "flag": "dzr_q_noggin_taken"
+            },
+            {
+              "type": "flag",
+              "flag": "dzr_q_meteor_done"
+            }
+          ]
+        },
+        {
+          "text": "Later.",
+          "id": "dzr_work3_back",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 1520,
+        "y": 1040
+      }
+    },
+    "c_bonk": {
+      "text": "I bonked a bear with a pebble once. Didn't hurt it. It respected me though.",
+      "options": [
+        {
+          "text": "Brave.",
+          "next": "greet",
+          "id": "dzr_c_bonk_0"
+        }
+      ],
+      "editor": {
+        "x": 2630,
+        "y": 40
+      }
+    },
+    "c_pet": {
+      "text": "I have a pet rock. His name is Steve. He's a very good listener.",
+      "options": [
+        {
+          "text": "Hi, Steve.",
+          "next": "greet",
+          "id": "dzr_c_pet_0"
+        }
+      ],
+      "editor": {
+        "x": 3000,
+        "y": 40
+      }
+    },
+    "c_sand": {
+      "text": "Sand is just rocks that gave up. I don't trust it.",
+      "options": [
+        {
+          "text": "Fair.",
+          "next": "greet",
+          "id": "dzr_c_sand_0"
+        }
+      ],
+      "editor": {
+        "x": 3370,
+        "y": 40
+      }
+    }
+  },
+  "quests": {
+    "dzr_q_geode": {
+      "title": "Crack a Geode",
+      "summary": "Gertie wants a geode. Plain outside, sparkly inside. Like her."
+    },
+    "dzr_q_egg": {
+      "title": "Thunder Egg & Fossil",
+      "summary": "Gertie wants a thunder egg and a fossil. One old, one older."
+    },
+    "dzr_q_duck": {
+      "title": "The Duck Rock",
+      "summary": "Gertie wants the rock that looks exactly like a duck. The duck lady wants it too."
+    },
+    "dzr_q_meteor": {
+      "title": "Space Rock",
+      "summary": "Gertie wants a meteorite. A rock that fell from space. On purpose, probably."
+    },
+    "dzr_q_noggin": {
+      "title": "Zombie Noggins",
+      "summary": "Gertie wants 3 zombie noggins: pop zombie heads with perfect charged rock headshots."
+    }
+  },
+  "chat": [
+    "c_bonk",
+    "c_pet",
+    "c_sand"
+  ]
+}

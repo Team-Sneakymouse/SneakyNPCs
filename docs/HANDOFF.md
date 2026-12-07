@@ -64,7 +64,7 @@ Rob confirmed opengui3 works in game ("really good"), so the MythicHUD tile fix 
 - Commit straight to `main` in both repos (Rob: "dani wont mind").
 
 ## Gotchas
-- Regenerate: `uv run --no-project --with pillow python tools/npc3_art.py ../craftengine-resources/resources/systems/resourcepack/assets/lom docs/npc3_preview.png`, then commit both repos.
+- Regenerate: `uv run --no-project --with pillow python tools/npc3_art.py ../craftengine-resources docs/npc3_preview.png`, then commit both repos.
 - Layout numbers live in both `npc3_art.py` and `Npc3Layout`; change them together. Slot math: chest rows y 18+18r, player rows 139+18r, hotbar 197. Glyph ascent = 13 - y.
 - Text fonts `lom:npc3/line_<y>` (y 5..222) and `lom:npc3/name` (y 4). Every glyph is followed by KERN (-1). ASCII 32-126 plus `BAR` only.
 - **Widths gotcha**: if a font's space advance in `npc3_font.txt` differs from the provider's `space` advance, every later glyph drifts. That caused round 1's misalignment.

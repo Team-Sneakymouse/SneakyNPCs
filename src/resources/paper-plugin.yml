@@ -27,7 +27,7 @@ dependencies:
     SneakyMannequins:
       load: BEFORE
       required: false
-    SneakyHorses:
+    SneakyMobile:
       load: BEFORE
       required: false
       join-classpath: true

@@ -74,10 +74,11 @@ object TypedMoney {
         return if (json) {
             "{\"type\": \"money\", \"currency\": \"$currency\"" + (if (withUnit) ", \"unit\": \"$unit\"" else "") + ", \"amount\": $amount}"
         } else {
-            "`currency: $currency" + (if (withUnit) ", unit: $unit" else "") + ", amount: $amount`"
+            // a flow map: valid YAML exactly as printed, after the list's "- "
+            "`{currency: $currency" + (if (withUnit) ", unit: $unit" else "") + ", amount: $amount}`"
         }
     }
 
     fun item(item: String, amount: Long, json: Boolean): String =
-        if (json) "{\"type\": \"item\", \"item\": \"$item\", \"amount\": $amount}" else "`item: $item, amount: $amount`"
+        if (json) "{\"type\": \"item\", \"item\": \"$item\", \"amount\": $amount}" else "`{item: $item, amount: $amount}`"
 }

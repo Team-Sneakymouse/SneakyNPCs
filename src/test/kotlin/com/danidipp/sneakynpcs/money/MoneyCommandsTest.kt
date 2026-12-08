@@ -35,9 +35,9 @@ class MoneyCommandsTest {
     @Test
     fun `the warning names the typed form for quests and for dialogue`() {
         val found = of("ms variable modify bankDragonCoin %player% 300")
-        assertTrue("`currency: dragoncoins, amount: 300`" in MoneyCommands.howToWrite(found, json = false))
+        assertTrue("`{currency: dragoncoins, amount: 300}`" in MoneyCommands.howToWrite(found, json = false))
         assertTrue("{\"type\": \"money\", \"currency\": \"dragoncoins\", \"amount\": 300}" in MoneyCommands.howToWrite(found, json = true))
-        assertTrue("`currency: coin, unit: silver, amount: 2`" in MoneyCommands.howToWrite(of("ms variable modify bankSilver %player% 2"), json = false))
+        assertTrue("`{currency: coin, unit: silver, amount: 2}`" in MoneyCommands.howToWrite(of("ms variable modify bankSilver %player% 2"), json = false))
     }
 
     @Test

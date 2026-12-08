@@ -290,6 +290,8 @@ class NpcMoneyTest {
 
     @Test
     fun `a typed money reward pays exactly as the old variable it replaces`() {
+        // an amount too large to be money is an answer, not a throw, and pays nothing
+        assertIs<Answer.Failed>(money.questReward(player, "gold", Long.MAX_VALUE / 2))
         assertIs<Answer.Done>(money.questReward(player, "gold", 2))
         assertIs<Answer.Done>(money.questReward(player, "dragoncoins", 100))
         assertEquals(2 * GOLD, eco.get(wallet))

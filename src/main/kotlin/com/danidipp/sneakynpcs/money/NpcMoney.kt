@@ -219,7 +219,11 @@ class NpcMoney(
      * medals).
      */
     fun questReward(player: UUID, unitId: String, amount: Long): Answer {
-        val money = price(unitId, amount) ?: return Answer.Failed(IllegalStateException("the economy has no unit '$unitId'"))
+        val money = try {
+            price(unitId, amount)
+        } catch (e: ArithmeticException) { // an amount too large to be money: an answer, not a throw into the click
+            return failed("pricing $amount $unitId as a quest reward for $player", e)
+        } ?: return Answer.Failed(IllegalStateException("the economy has no unit '$unitId'"))
         if (wallet(player) == null) return Answer.NoCharacter
         val posted = try {
             counter.pay(player, money, Account.world(QUEST), QUEST)

@@ -102,11 +102,12 @@ internal class Npc3Talk(
     /** Shows node [id]; [entry] SHOW shows it again (after a refused answer) without paying or running its actions. */
     private fun enter(id: String, first: Boolean = false, entry: TalkCosts.Entry = TalkCosts.Entry.RUN) {
         val next = dialogue.nodes[id] ?: return leave()
-        if (entry == TalkCosts.Entry.RUN && (!next.once || !DialogueMemory.heardNode(player, npc.id, next.id))) {
-            // the node's cash cost first: refused, none of its actions run and the talk ends there
-            if (!TalkCosts.enter(entry, cashCost(next.actions), ::payCash) { run(next.actions) }) return leave()
-            if (next.once) DialogueMemory.markHeard(player, npc.id, next.id)
-        }
+        // a node shown again, or a `once` node already heard, pays and runs nothing
+        val runs = entry == TalkCosts.Entry.RUN && (!next.once || !DialogueMemory.heardNode(player, npc.id, next.id))
+        // the node's cash cost first: refused, none of its actions run and the talk ends there
+        val shown = TalkCosts.enter(if (runs) TalkCosts.Entry.RUN else TalkCosts.Entry.SHOW, cashCost(next.actions), ::payCash) { run(next.actions) }
+        if (!shown) return leave()
+        if (runs && next.once) DialogueMemory.markHeard(player, npc.id, next.id)
         node = next
         options = visible(next)
         pages = wrap(fill(pickText(next))).ifEmpty { listOf(listOf("")) }

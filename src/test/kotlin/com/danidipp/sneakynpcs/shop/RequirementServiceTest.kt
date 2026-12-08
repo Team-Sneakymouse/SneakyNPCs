@@ -53,6 +53,16 @@ class RequirementServiceTest {
     }
 
     @Test
+    fun `a money requirement counts past the Int range and an unknown balance meets nothing`() {
+        val player = playerNamed("Dani")
+        val rich = serviceWith(mapOf("bankPenny" to 3_000_000_000.0))
+        assertTrue(rich.requirementsMet(listOf(VariableShopRequirement("bankPenny", min = 1)), evaluation(player, 0.0)))
+
+        val loading = serviceWith(mapOf("bankGold" to Double.NaN))
+        assertFalse(loading.requirementsMet(listOf(VariableShopRequirement("bankGold", min = 0)), evaluation(player, 0.0)))
+    }
+
+    @Test
     fun `unmet reputation requirement only hides offer when configured`() {
         val player = playerNamed("Dani")
         val service = RequirementService()

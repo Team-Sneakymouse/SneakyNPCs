@@ -23,8 +23,11 @@ class RequirementService(
 
     private fun requirementMet(requirement: ShopItemRequirement, evaluation: ShopRequirementEvaluation): Boolean {
         return when (requirement) {
-            is VariableShopRequirement ->
-                readVariable(evaluation.player, requirement.variableName).toInt() >= requirement.min
+            is VariableShopRequirement -> {
+                // as a Long: a bank balance in pennies passes Int.MAX_VALUE; NaN (a balance not loaded yet) meets nothing
+                val value = readVariable(evaluation.player, requirement.variableName)
+                !value.isNaN() && value.toLong() >= requirement.min.toLong()
+            }
             is ReputationShopRequirement -> evaluation.owningNpcReputation >= requirement.minimum
         }
     }

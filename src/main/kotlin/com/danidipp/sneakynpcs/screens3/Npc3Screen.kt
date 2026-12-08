@@ -222,15 +222,20 @@ internal class Npc3Screen(
      */
     private fun purse(): List<Pair<String, String>> {
         val money = plugin.money
-        var rest = money.walletBalance(player.uniqueId)?.amount() ?: 0L
-        val coinParts = money.coin.units().associate { unit ->
-            val count = rest / unit.value()
-            rest %= unit.value()
-            unit.id() to count
+        // a balance that isn't loaded yet shows as "?", never as 0
+        var rest = money.walletBalance(player.uniqueId)?.amount()
+        val coinParts: Map<String, Long?> = money.coin.units().associate { unit ->
+            val r = rest ?: return@associate unit.id() to null
+            rest = r % unit.value()
+            unit.id() to r / unit.value()
         }
         return config.wallet.mapNotNull { id ->
-            val amount = coinParts[id] ?: money.currency(id)?.takeIf(money::isPlayerCurrency)?.let { money.bankBalance(player.uniqueId, it).amount() }
-            amount?.let { id to "${currencyName(id)}: ${formatBankDisplayAmount(it)}" }
+            val shown = when {
+                id in coinParts -> coinParts[id]?.let(::formatBankDisplayAmount) ?: "?"
+                else -> money.currency(id)?.takeIf(money::isPlayerCurrency)
+                    ?.let { money.bankBalance(player.uniqueId, it)?.amount()?.let(::formatBankDisplayAmount) ?: "?" }
+            }
+            shown?.let { id to "${currencyName(id)}: $it" }
         }
     }
 

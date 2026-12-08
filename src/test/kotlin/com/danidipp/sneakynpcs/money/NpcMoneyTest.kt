@@ -238,6 +238,14 @@ class NpcMoneyTest {
         assertNull(money.walletBalance(UUID.randomUUID()))
     }
 
+    @Test
+    fun `a bank that isn't loaded is unknown, not zero, and meets no requirement`() {
+        val joining = UUID.randomUUID()
+        eco.wearing[joining] = UUID.randomUUID() // wears a character, accounts not in memory yet
+        assertNull(money.bankBalance(joining))
+        assertTrue(money.moneyVariableValue(joining, "bankGold")!!.isNaN())
+    }
+
     // ------------------------------------------------------------------ quests
 
     @Test

@@ -100,14 +100,17 @@ class NpcMoney(
         null
     }
 
-    /** What the worn character's wallet holds; null while [player] wears none. */
+    /** What the worn character's wallet holds; null while [player] wears none or the wallet isn't loaded yet. */
     fun walletBalance(player: UUID): Money? = wallet(player)?.let { balanceOf(it, coin) }
 
-    /** What [player]'s bank holds of [currency] (zero while their accounts aren't loaded yet). */
-    fun bankBalance(player: UUID, currency: Currency = coin): Money = balanceOf(Account.bank(player), currency)
+    /**
+     * What [player]'s bank holds of [currency]; null while their bank isn't in memory here (just joined, or still
+     * loading). Never read that as zero: it is unknown.
+     */
+    fun bankBalance(player: UUID, currency: Currency = coin): Money? = balanceOf(Account.bank(player), currency)
 
-    private fun balanceOf(account: Account, currency: Currency): Money =
-        if (books.here(account)) books.balance(account, currency) else currency.zero()
+    private fun balanceOf(account: Account, currency: Currency): Money? =
+        if (books.here(account)) books.balance(account, currency) else null
 
     // ------------------------------------------------------------------ buying
 
@@ -227,14 +230,16 @@ class NpcMoney(
     }
 
     /**
-     * What a shop requirement on an old money variable reads now: [player]'s bank in that variable's unit, rounded down.
-     * Null for any other variable.
+     * What a shop requirement on an old money variable reads now: [player]'s bank in that variable's unit, rounded down
+     * (the whole coin balance counts, silver and pennies included, for `bankGold`). [Double.NaN] while the bank isn't
+     * loaded, which meets no requirement. Null for any other variable.
      */
     fun moneyVariableValue(player: UUID, variable: String): Double? {
         val unit = MoneyVariables.unitOf(variable) ?: return null
         val currency = currencies.currencyOfUnit(unit).orElse(null) ?: return 0.0
         val per = currency.unit(unit).map { it.value() }.orElse(1L)
-        return Math.floorDiv(bankBalance(player, currency).amount(), per).toDouble()
+        val bank = bankBalance(player, currency) ?: return Double.NaN
+        return Math.floorDiv(bank.amount(), per).toDouble()
     }
 
     // ------------------------------------------------------------------ the counter's cash calls, by currency

@@ -32,10 +32,13 @@ class BankService(private val plugin: SneakyNPCs) {
 
     fun currency(id: String): Currency? = money.currency(id)
 
-    fun bankBalance(player: Player, currency: Currency = coin): Money = money.bankBalance(player.uniqueId, currency)
+    /** The bank's balance, or null while it isn't loaded yet (show it as unknown, decide nothing from it). */
+    fun bankBalance(player: Player, currency: Currency = coin): Money? = money.bankBalance(player.uniqueId, currency)
 
-    /** The worn character's wallet, or null while the player wears no character. */
+    /** The worn character's wallet, or null while the player wears no character or it isn't loaded yet. */
     fun walletBalance(player: Player): Money? = money.walletBalance(player.uniqueId)
+
+    fun hasCharacter(player: Player): Boolean = money.wallet(player.uniqueId) != null
 
     fun carried(player: Player, itemId: String): Int = Pockets.count(player, itemId)
 
@@ -74,7 +77,7 @@ class BankService(private val plugin: SneakyNPCs) {
     fun withdrawItems(player: Player, itemId: String, limit: Long, name: String): BankOutcome {
         val value = faceValue(itemId)
         if (!value.isPositive) return misconfigured()
-        val balance = bankBalance(player).amount()
+        val balance = bankBalance(player)?.amount() ?: return notLoaded()
         if (balance < value.amount()) return BankOutcome.failed("You need ${value.longForm()} in the bank for a $name.")
         val count = BankRules.withdrawCount(limit, balance, value.amount(), Pockets.room(player, itemId, limit))
         if (count <= 0L) return BankOutcome.failed("Your inventory is full.")
@@ -90,7 +93,8 @@ class BankService(private val plugin: SneakyNPCs) {
 
     /** Moves [gold] whole gold of the worn character's wallet into the bank; all of it when [gold] is null. */
     fun depositWallet(player: Player, gold: Long?): BankOutcome {
-        val wallet = walletBalance(player) ?: return refused(Answer.NoCharacter)
+        if (!hasCharacter(player)) return refused(Answer.NoCharacter)
+        val wallet = walletBalance(player) ?: return notLoaded()
         val amount = if (gold == null) wallet else coin.of(gold, "gold").min(wallet)
         if (!amount.isPositive) return BankOutcome.failed("Your wallet is empty.")
         return when (val answer = money.depositWallet(player.uniqueId, amount)) {
@@ -101,8 +105,9 @@ class BankService(private val plugin: SneakyNPCs) {
 
     /** Moves [gold] whole gold (or what is left, if less) from the bank into the worn character's wallet. */
     fun withdrawToWallet(player: Player, gold: Long): BankOutcome {
-        if (walletBalance(player) == null) return refused(Answer.NoCharacter)
-        val amount = coin.of(gold, "gold").min(bankBalance(player))
+        if (!hasCharacter(player)) return refused(Answer.NoCharacter)
+        val bank = bankBalance(player) ?: return notLoaded()
+        val amount = coin.of(gold, "gold").min(bank)
         if (!amount.isPositive) return BankOutcome.failed("Your bank account is empty.")
         return when (val answer = money.withdrawToWallet(player.uniqueId, amount)) {
             is Answer.Done -> BankOutcome.done("You took ${amount.longForm()} from the bank into your wallet.")
@@ -124,6 +129,8 @@ class BankService(private val plugin: SneakyNPCs) {
         }
         plugin.inventoryTransactionLogger.log(player, removedItems = removed)
     }
+
+    private fun notLoaded() = BankOutcome.failed("Your bank account isn't loaded yet; try again in a moment.")
 
     private fun misconfigured() = BankOutcome.failed("The bank is not configured correctly. Please tell Dani.")
 }

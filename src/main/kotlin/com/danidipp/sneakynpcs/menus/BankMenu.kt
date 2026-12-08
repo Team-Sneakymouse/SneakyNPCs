@@ -24,6 +24,8 @@ private const val MEDALS_SLOT = 22
 private const val DRAGON_COINS_SLOT = 24
 private const val NOTES_SLOT = 30
 private const val WALLET_SLOT = 32
+/** A balance that isn't loaded yet: never shown as zero. */
+private const val UNKNOWN = "not loaded yet, try again in a moment"
 
 /** One page of the bank, drawn over the Royal Bank art. Esc and Back return to the previous menu. */
 abstract class BankPage(
@@ -94,16 +96,16 @@ class BankMenu(config: BankMenuConfig) : BankPage(config, "lom:gui/bankui1") {
 
     override fun draw(gui: NPCGui, player: Player, bank: BankService) {
         val inv = gui.inventory
-        val balance = bank.bankBalance(player).longForm()
+        val balance = bank.bankBalance(player)?.longForm() ?: UNKNOWN
         for ((slot, coin) in COIN_SLOTS.zip(BankRules.COINS)) inv.setItem(slot, coinItem(player, bank, coin, balance))
         bank.currency("medals")?.let { medals ->
             inv.setItem(MEDALS_SLOT, button("lom:sneakycoins_toronto_medal", "<gold>Medals", listOf(
-                "<gold>Medals: <aqua>${amount(bank.bankBalance(player, medals).amount())}",
+                "<gold>Medals: <aqua>${bank.bankBalance(player, medals)?.let { amount(it.amount()) } ?: UNKNOWN}",
             )))
         }
         bank.currency("dragoncoins")?.let { dragonCoins ->
             inv.setItem(DRAGON_COINS_SLOT, button("lom:items/dragoncoin_3d", "<gold>Dragon Coins", listOf(
-                "<gold>Dragon Coins: <aqua>${amount(bank.bankBalance(player, dragonCoins).amount())}",
+                "<gold>Dragon Coins: <aqua>${bank.bankBalance(player, dragonCoins)?.let { amount(it.amount()) } ?: UNKNOWN}",
                 "<gray>You cannot withdraw <gold>Dragon Coins",
                 "<gray>as you are too weak to hold them.",
             )))
@@ -134,14 +136,14 @@ class BankMenu(config: BankMenuConfig) : BankPage(config, "lom:gui/bankui1") {
         val step = steps[player.uniqueId] ?: BankRules.WALLET_STEPS.first()
         val wallet = bank.walletBalance(player)
         return button("lom:coin_gold", "<gold>Your Wallet", listOfNotNull(
-            "<gold>Wallet: <aqua>${wallet?.longForm() ?: "-"}",
+            "<gold>Wallet: <aqua>${wallet?.longForm() ?: if (bank.hasCharacter(player)) UNKNOWN else "-"}",
             "<gold>Bank: <aqua>$balance",
             "",
             "<yellow>L-Click<gray>: Pay <aqua>${amount(step)} Gold<gray> into the bank",
             "<yellow>R-Click<gray>: Take <aqua>${amount(step)} Gold<gray> into your wallet",
             "<yellow>Shift+L/R-Click<gray>: Change the amount",
             "<yellow>Q<gray>: Pay your whole wallet into the bank",
-            if (wallet == null) "<red>You need to be playing a character." else null,
+            if (!bank.hasCharacter(player)) "<red>You need to be playing a character." else null,
         ))
     }
 
@@ -187,7 +189,7 @@ class BankNotesMenu(config: BankMenuConfig) : BankPage(config, "lom:gui/bankui")
 
     override fun draw(gui: NPCGui, player: Player, bank: BankService) {
         val inv = gui.inventory
-        val balance = bank.bankBalance(player).longForm()
+        val balance = bank.bankBalance(player)?.longForm() ?: UNKNOWN
         for ((coin, slots) in BankRules.COINS.zip(columns)) {
             for ((note, slot) in coin.notes.zip(slots)) {
                 inv.setItem(slot, button(note.model, "<green>${coin.name} Bank Note ${note.label}", listOf(

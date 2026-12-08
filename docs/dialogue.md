@@ -105,7 +105,11 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   into the wallet, `{"type": "money", "currency": "dragoncoins", "amount": 300}` into the bank (see docs/integrations.md).
   A coin, bank note or gold bar (`money-*`, `item-*Note*`, `item-goldbar`) is cash of SneakyEconomy: `item` still hands
   it over, made by the economy from `world/sneakynpcs:quest`, and `take` gives it to the economy
-  (`world/sneakynpcs:quest-cost`). `has` counts what the player carries.
+  (`world/sneakynpcs:quest-cost`). `has` counts what the player carries. An answer's cash is given to the economy
+  before the answer's other actions; if the economy refuses, the answer goes as when its items are missing: the node
+  the player came from is shown again and its actions run again (unless it is a `once` node). A node's `take` of cash
+  runs in its place like any other `take`: it takes what the player carries, up to the amount, and a shortfall or a
+  refusal is logged while the node's other actions run and the talk goes on.
 - **once** on an action (`{"type": "rep", "amount": 2, "once": true}`): that action runs only the first time this
   character picks the answer (or hears the node); the answer itself stays. Keyed by the answer id and the action's
   place in the list, so don't reorder a shipped answer's actions. Every positive `rep` is once-only, on the answer or

@@ -30,19 +30,21 @@ class TalkCostsTest {
     }
 
     @Test
-    fun `a node shown again after a refused answer pays and runs nothing`() {
-        var paid = false
-        var ran = false
-        assertTrue(TalkCosts.enter(TalkCosts.Entry.SHOW, mapOf("money-gold" to 1), { paid = true; true }) { ran = true })
-        assertFalse(paid)
-        assertFalse(ran)
+    fun `a node's cash take asks for what is carried, up to the amount, and logs the shortfall`() {
+        val asked = mutableListOf<Int>()
+        assertEquals(listOf("Alex was 3 short of money-gold"), TalkCosts.takeCarried("Alex", "money-gold", 5, 2) { asked += it; null })
+        assertEquals(emptyList(), TalkCosts.takeCarried("Alex", "money-gold", 2, 9) { asked += it; null })
+        assertEquals(listOf(2, 2), asked)
+        assertEquals(listOf("Alex was 1 short of money-gold"), TalkCosts.takeCarried("Alex", "money-gold", 1, 0) { error("nothing to take") })
     }
 
     @Test
-    fun `a node whose own cost is refused can't be shown`() {
-        var ran = false
-        assertFalse(TalkCosts.enter(TalkCosts.Entry.RUN, mapOf("money-gold" to 1), { false }) { ran = true })
-        assertFalse(ran)
+    fun `a node's cash take the economy refuses is only logged, with who and how much`() {
+        // lines for the log, not a refusal the node stops on: its other actions run after it as on main
+        assertEquals(
+            listOf("taking 4x money-gold from Alex was refused: You're short 1 gold.", "Alex was 4 short of money-gold"),
+            TalkCosts.takeCarried("Alex", "money-gold", 4, 4) { "You're short 1 gold." },
+        )
     }
 
     @Test

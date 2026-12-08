@@ -1,9 +1,9 @@
 package com.danidipp.sneakynpcs.talk
 
 /**
- * The cash a dialogue step costs, and the rule that it is paid first: coins, notes and gold bars a step's `take` actions
- * name go to the economy before anything else of the step happens. If the economy refuses, nothing else of the step
- * runs: no items, flags, reputation or commands.
+ * The cash (coins, notes, gold bars) a dialogue step takes. An answer's cash goes to the economy before anything else of
+ * the answer happens; refused, the answer doesn't happen, as when its items are missing. A node's `take` of cash runs in
+ * its place among the node's actions, like any other `take`.
  */
 object TalkCosts {
     /**
@@ -23,25 +23,25 @@ object TalkCosts {
         return out
     }
 
-    /** What showing a node does with its actions. */
-    enum class Entry {
-        /** Pay the node's cash cost and run its actions (the player arrives at it). */
-        RUN,
-        /** Show the node again without paying or running anything (an answer from it was refused). */
-        SHOW,
-    }
-
-    /**
-     * Whether the node can be shown: with [Entry.SHOW] nothing is paid or run; with [Entry.RUN] its cost is paid first
-     * and its actions run. False when its cost was refused: the player doesn't get past an unpaid node.
-     */
-    fun enter(entry: Entry, cost: Map<String, Int>, pay: (Map<String, Int>) -> Boolean, run: () -> Unit): Boolean =
-        entry == Entry.SHOW || step(cost, pay, run)
-
     /** Pays [cost] with [pay] first, then runs [rest]; false (and [rest] not run) when the payment was refused. */
     fun step(cost: Map<String, Int>, pay: (Map<String, Int>) -> Boolean, rest: () -> Unit): Boolean {
         if (cost.isNotEmpty() && !pay(cost)) return false
         rest()
         return true
+    }
+
+    /**
+     * A node's `take` of [amount] of cash item [item] from [who], who [carried] that many: [take] (count -> null when
+     * taken, otherwise why not) is asked for what is carried, up to [amount]. Returns the lines for the server log: a
+     * shortfall and a refusal. It never stops the node; the caller logs the lines and goes on.
+     */
+    fun takeCarried(who: String, item: String, amount: Int, carried: Int, take: (Int) -> String?): List<String> {
+        val n = minOf(amount, carried.coerceAtLeast(0))
+        val lines = mutableListOf<String>()
+        val refused = if (n > 0) take(n) else null
+        if (refused != null) lines += "taking ${n}x $item from $who was refused: $refused"
+        val short = amount - (if (refused == null) n else 0)
+        if (short > 0) lines += "$who was $short short of $item"
+        return lines
     }
 }

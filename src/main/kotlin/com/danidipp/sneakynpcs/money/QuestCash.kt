@@ -31,18 +31,23 @@ object QuestCash {
      * transaction log); otherwise the player is told why and nothing is taken.
      */
     fun take(plugin: SneakyNPCs, player: Player, items: Map<String, Int>, source: String): Boolean {
-        val answer = plugin.money.questCost(player.uniqueId, items)
-        val message = NpcMoney.message(answer)
-        if (message != null) {
-            plugin.logger.warning("$source: taking $items from ${player.name} failed: $message")
-            player.sendMessage(plugin.prefix.append(Component.text(message, NamedTextColor.RED)))
-            return false
-        }
+        val message = takeOrWhy(plugin, player, items) ?: return true
+        plugin.logger.warning("$source: taking $items from ${player.name} failed: $message")
+        player.sendMessage(plugin.prefix.append(Component.text(message, NamedTextColor.RED)))
+        return false
+    }
+
+    /**
+     * Takes exactly these carried cash items into `world/sneakynpcs:quest-cost`: null when taken (and written to the
+     * transaction log), otherwise why not, with nothing taken and no one told.
+     */
+    fun takeOrWhy(plugin: SneakyNPCs, player: Player, items: Map<String, Int>): String? {
+        NpcMoney.message(plugin.money.questCost(player.uniqueId, items))?.let { return it }
         val removed = items.flatMap { (id, n) ->
             val template = com.sneakyitems.util.magicitems.MagicItems.getMagicItemFromString(id)?.createFor(player, 1) ?: return@flatMap emptyList()
             InventoryAuditItems.split(template, n.toLong())
         }
         plugin.inventoryTransactionLogger.log(player = player, removedItems = removed)
-        return true
+        return null
     }
 }

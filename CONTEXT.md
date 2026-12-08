@@ -157,20 +157,8 @@ A menu where a player pays to edit clothing through the tailor service.
 _Avoid_: Mannequin menu, clothing GUI
 
 **Taxes Menu**:
-A menu where a player pays currency to reduce outstanding taxes and receive the configured tax-payment item.
+The tax counter. There is no tax in the first version of the economy, so it only says that taxes are coming soon.
 _Avoid_: Tax shop, writ shop
-
-**Outstanding Taxes**:
-A player's unpaid tax amount.
-_Avoid_: Bank tax, tax balance
-
-**Tax Reward**:
-The item granted when a player pays down Outstanding Taxes.
-_Avoid_: Tax writ, quest reward
-
-**Tax Reward Value**:
-The amount of Outstanding Taxes reduced by one Tax Reward.
-_Avoid_: Tax value, price, stored value
 
 **Bank Display**:
 The Shop Menu display of selected Banked Currency balances.

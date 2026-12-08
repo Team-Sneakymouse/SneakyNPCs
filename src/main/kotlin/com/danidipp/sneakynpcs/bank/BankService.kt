@@ -1,5 +1,6 @@
 package com.danidipp.sneakynpcs.bank
 
+import com.danidipp.sneakynpcs.InventoryAuditItems
 import com.danidipp.sneakynpcs.SneakyNPCs
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
@@ -124,8 +125,8 @@ class BankService(private val plugin: SneakyNPCs) {
     private fun refused(answer: Answer) = BankOutcome.failed(NpcMoney.message(answer) ?: "That didn't work.")
 
     private fun logRemoved(player: Player, items: Map<String, Int>) {
-        val removed = items.mapNotNull { (id, n) ->
-            MagicItems.getMagicItemFromString(id)?.itemStack?.clone()?.apply { amount = n.coerceAtMost(maxStackSize.coerceAtLeast(1)) }
+        val removed = items.flatMap { (id, n) ->
+            MagicItems.getMagicItemFromString(id)?.itemStack?.let { InventoryAuditItems.split(it, n.toLong()) }.orEmpty()
         }
         plugin.inventoryTransactionLogger.log(player, removedItems = removed)
     }

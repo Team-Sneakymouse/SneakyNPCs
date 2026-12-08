@@ -1,5 +1,6 @@
 package com.danidipp.sneakynpcs.money
 
+import com.danidipp.sneakynpcs.InventoryAuditItems
 import com.danidipp.sneakynpcs.SneakyNPCs
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -37,8 +38,9 @@ object QuestCash {
             player.sendMessage(plugin.prefix.append(Component.text(message, NamedTextColor.RED)))
             return false
         }
-        val removed = items.mapNotNull { (id, n) ->
-            com.sneakyitems.util.magicitems.MagicItems.getMagicItemFromString(id)?.createFor(player, n)?.apply { this.amount = n.coerceAtMost(maxStackSize.coerceAtLeast(1)) }
+        val removed = items.flatMap { (id, n) ->
+            val template = com.sneakyitems.util.magicitems.MagicItems.getMagicItemFromString(id)?.createFor(player, 1) ?: return@flatMap emptyList()
+            InventoryAuditItems.split(template, n.toLong())
         }
         plugin.inventoryTransactionLogger.log(player = player, removedItems = removed)
         return true

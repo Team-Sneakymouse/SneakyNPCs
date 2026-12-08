@@ -1,5 +1,6 @@
 package com.danidipp.sneakynpcs.shop
 
+import com.danidipp.sneakynpcs.InventoryAuditItems
 import com.danidipp.sneakynpcs.InventoryTransactionLogger
 import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.PlayerData
@@ -169,7 +170,7 @@ class ShopTransactionService(
             if (template != null) Pockets.give(player, mapOf(itemId to count.toInt()))
             return PurchaseResult.Failure("Not enough inventory space.")
         }
-        if (template != null) inventoryTransactionLogger.log(player, removedItems = listOf(template.clone().apply { amount = count.toInt().coerceAtMost(maxStackSize) }))
+        if (template != null) inventoryTransactionLogger.log(player, removedItems = InventoryAuditItems.split(template, count))
         return PurchaseResult.Success(quantity)
     }
 

@@ -1,10 +1,7 @@
 package com.danidipp.sneakynpcs
 
-import com.danidipp.sneakynpcs.bank.BankFeature
-import com.danidipp.sneakynpcs.bank.BankGate
 import com.danidipp.sneakynpcs.bank.BankMenuConfig
 import com.danidipp.sneakynpcs.bank.BankRegion
-import com.danidipp.sneakynpcs.bank.BankRules
 import com.danidipp.sneakynpcs.menus.BankMenu
 import com.danidipp.sneakynpcs.menus.CustomMenu
 import com.danidipp.sneakynpcs.menus.ExternalMenu
@@ -498,58 +495,19 @@ internal fun parseTaxesMenuSettings(
 }
 
 /**
- * Parses a bank menu. Every key is optional: the defaults gate notes, loans and exchanges on the old
- * Trading skills and deposit right-clicked notes inside the `bank` region of world `world`.
+ * Parses a bank menu. Every key is optional: right-clicked notes are deposited inside the `bank` region of world
+ * `world` unless `noteDepositRegion` names another or is false. `gates` is accepted and ignored: no bank feature is
+ * unlocked by a skill any more.
  */
 internal fun parseBankMenuSettings(
     menuYaml: Map<*, *>,
     path: String,
-    currencyLookup: CurrencyLookup,
-    hasVariable: (String) -> Boolean,
-    hasItem: (String) -> Boolean,
 ): Pair<BankMenuConfig?, List<Component>> {
     val errors = ValidationErrors()
     val allowedKeys = setOf("type", "gates", "noteDepositRegion")
     val unknownKeys = menuYaml.keys.filterIsInstance<String>().filterNot { it in allowedKeys }
     if (unknownKeys.isNotEmpty()) {
         errors.add(path, "Unknown bank menu keys ${unknownKeys.joinToString(", ")}")
-    }
-
-    val gates = BankFeature.entries.associateWith<BankFeature, BankGate?> { it.defaultGate }.toMutableMap()
-    if (menuYaml.containsKey("gates")) {
-        val gatesYaml = asConfigMap(menuYaml["gates"])
-        if (gatesYaml == null) {
-            errors.add("$path.gates", "Invalid field. Expected object, got ${describeConfigValue(menuYaml["gates"])}")
-        } else {
-            for ((rawKey, rawValue) in gatesYaml) {
-                val feature = BankFeature.entries.firstOrNull { it.key == rawKey }
-                if (feature == null) {
-                    errors.add("$path.gates", "Unknown bank gate '$rawKey'. Expected one of ${BankFeature.entries.joinToString(", ") { it.key }}")
-                    continue
-                }
-                gates[feature] = when (rawValue) {
-                    false -> null
-                    is String -> if (rawValue.isBlank()) {
-                        errors.add("$path.gates.${feature.key}", "Cannot be blank")
-                        null
-                    } else {
-                        BankGate(rawValue, feature.defaultGate.skillName.takeIf { rawValue == feature.defaultGate.variable })
-                    }
-                    else -> {
-                        errors.add(
-                            "$path.gates.${feature.key}",
-                            "Invalid field. Expected a variable name or false, got ${describeConfigValue(rawValue)}"
-                        )
-                        null
-                    }
-                }
-            }
-        }
-    }
-    for ((feature, gate) in gates) {
-        if (gate != null && !hasVariable(gate.variable)) {
-            errors.add("$path.gates.${feature.key}", "Required variable '${gate.variable}' is not configured")
-        }
     }
 
     var region: BankRegion? = BankMenuConfig.DEFAULT_NOTE_DEPOSIT_REGION
@@ -569,34 +527,8 @@ internal fun parseBankMenuSettings(
         }
     }
 
-    // The bank's coins, notes and loans are fixed (BankRules); check that what they rely on exists.
-    for (coin in BankRules.COINS) {
-        val currency = currencyLookup.getCurrency(coin.currencyId)
-        when {
-            currency == null -> errors.add(path, "Currency '${coin.currencyId}' is not configured in currencies.yml")
-            currency.itemId == null || currency.variableId == null ->
-                errors.add(path, "Currency '${coin.currencyId}' must define both an item and a bank variable")
-        }
-        if (!hasVariable(coin.loanVariable)) errors.add(path, "Required variable '${coin.loanVariable}' is not configured")
-        for (note in coin.notes) {
-            if (!hasItem(note.itemId)) errors.add(path, "Required MagicItem '${note.itemId}' is not configured")
-        }
-    }
-    for (exchange in BankRules.EXCHANGES) {
-        val from = currencyLookup.getCurrency(exchange.from.currencyId) ?: continue
-        if (from.exchangeToCurrency != exchange.to.currencyId || (from.exchangeRate ?: 0) <= 0) {
-            errors.add(
-                path,
-                "Bank exchange needs currency '${from.id}' to exchange to '${exchange.to.currencyId}' at a positive rate"
-            )
-        }
-    }
-    if (!hasItem(BankRules.LOAN_COST_ITEM)) {
-        errors.add(path, "Required MagicItem '${BankRules.LOAN_COST_ITEM}' is not configured")
-    }
-
     if (errors.isNotEmpty()) return Pair(null, errors.toList())
-    return Pair(BankMenuConfig(gates = gates.filterValues { it != null }.mapValues { it.value!! }, noteDepositRegion = region), errors.toList())
+    return Pair(BankMenuConfig(noteDepositRegion = region), errors.toList())
 }
 
 internal fun validateTaxesMenuConfig(
@@ -2090,13 +2022,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
     }
 
     fun parseBankMenu(menuYaml: Map<*, *>, path: String): Pair<BankMenu?, List<Component>> {
-        val (config, errors) = parseBankMenuSettings(
-            menuYaml = menuYaml,
-            path = path,
-            currencyLookup = plugin.currencyGraphService,
-            hasVariable = { variableId -> Variables.defined(variableId) },
-            hasItem = { itemId -> MagicItems.getMagicItemByInternalName(itemId) != null },
-        )
+        val (config, errors) = parseBankMenuSettings(menuYaml = menuYaml, path = path)
         return Pair(config?.let(::BankMenu), errors)
     }
 }

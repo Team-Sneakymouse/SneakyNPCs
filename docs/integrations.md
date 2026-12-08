@@ -21,9 +21,7 @@ Configured Quest command rewards choose console or player execution through `asC
 
 ## Bank
 
-The bank menu (`type: bank`) reads and writes these SneakyVariables variables, defined in MagicSpells-Data's `spells-city/spells-city-bank.yml`: the coin balances from `currencies.yml` (`bankPenny`, `bankSilver`, `bankGold`), the display-only balances `bankDiamond`, `bankMythril` and `bankDragonCoin` (read directly, so they need no currency, and left blank if undefined) and the loans `bankLoanPenny`, `bankLoanSilver` and `bankLoanGold`. Deposits never push a balance past its variable's `max`; the menu refuses them instead. Its default Bank Gates read the Trading skill variables `skillTradingTier6A` (Bank Voucher: withdrawing notes), `skillTradingTier3A` (Loans License) and `skillTradingTier9C` (Trade Mule: exchanges) from `spells-skillTree/spells-skillTree-Trading.yml`.
-
-The bank note MagicItems (`item-pennyNote1k` … `item-goldNote1m`, in `spells-items/spells-item-bankNote.yml`) and `item-holyWrit` (5 per loan) stay registered by MagicSpells. Reload fails for an NPC whose bank menu needs a variable, item or currency that isn't there.
+The bank menu (`type: bank`) moves money through [SneakyEconomy](https://github.com/Team-Sneakymouse/SneakyEconomy) and reads no variables. Deposits take exactly the carried coins and notes the player picks (`Counter.takeCash` into `bank/<player>`, reason `sneakynpcs:bank-deposit`); withdrawals hand out the coins or notes the player names (`Counter.issue` from the bank, reason `sneakynpcs:bank-withdraw`); the wallet button moves wallet money of the character worn into the bank and back (`Books.post`, the same two reasons). Nothing at the bank is unlocked by a skill; an old `gates:` key still loads and is ignored. The coin and note items are SneakyEconomy's cash items.
 
 Right-clicking a bank note deposits it while the player stands in the WorldGuard region named by the first loaded bank menu's `noteDepositRegion` (default `world:bank`). It goes through SneakyItems' `MagicItemClickEvent`. Without WorldGuard, notes are only deposited from the menu.
 

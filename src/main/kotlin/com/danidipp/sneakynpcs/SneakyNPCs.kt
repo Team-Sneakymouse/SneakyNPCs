@@ -2,6 +2,7 @@ package com.danidipp.sneakynpcs
 
 import com.danidipp.sneakynpcs.bank.BankNoteListener
 import com.danidipp.sneakynpcs.bank.BankService
+import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.shop.BalanceService
 import com.danidipp.sneakynpcs.shop.CurrencyGraphService
 import com.danidipp.sneakynpcs.shop.NpcWalletService
@@ -10,6 +11,7 @@ import com.danidipp.sneakynpcs.shop.ShopItemStockService
 import com.danidipp.sneakynpcs.shop.ShopTransactionService
 import com.danidipp.sneakynpcs.shop.SneakyMobileCreditCards
 import com.nisovin.magicspells.MagicSpells
+import com.sneakyeconomy.api.SneakyEconomy
 import com.nisovin.magicspells.events.MagicSpellsLoadedEvent
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
 import net.kyori.adventure.text.Component
@@ -39,6 +41,8 @@ class SneakyNPCs : JavaPlugin() {
     lateinit var shopTransactionService: ShopTransactionService
     lateinit var questDebugService: QuestDebugService
     lateinit var bankService: BankService
+    /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
+    lateinit var money: NpcMoney
     val npcs = mutableMapOf<String, NPC>()
     private val configReloadInProgress = AtomicBoolean(false)
 
@@ -52,6 +56,7 @@ class SneakyNPCs : JavaPlugin() {
             Bukkit.getPluginManager().disablePlugin(this)
             return
         }
+        money = NpcMoney(SneakyEconomy.books(), SneakyEconomy.counter(), SneakyEconomy.currencies(), logger)
         configManager = ConfigManager(this)
         persistenceManager = PersistenceManager(this)
         currencyGraphService = CurrencyGraphService(this)

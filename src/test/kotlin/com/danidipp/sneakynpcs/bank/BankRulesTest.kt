@@ -32,8 +32,20 @@ class BankRulesTest {
 
     @Test
     fun `a coin deposit makes only the sound and a note deposit says what it was worth`() {
-        assertNull(BankRules.depositMessage("money-gold", "5 gold"))
-        assertEquals("You deposited 1,000 gold into your bank account.", BankRules.depositMessage("item-goldNote1k", "1,000 gold"))
+        assertNull(BankRules.depositMessage("money-gold", 5))
+        assertEquals("You deposited 2,000 Gold into your bank account!", BankRules.depositMessage("item-goldNote1k", 2_000))
+    }
+
+    @Test
+    fun `the bank's messages keep main's wording`() {
+        assertEquals("You don't have any Pennies on you.", BankRules.nothingToDeposit("money-penny"))
+        assertEquals("You don't have a 10k Silver note.", BankRules.nothingToDeposit("item-silverNote10k"))
+        assertEquals("You don't have any Gold in the bank.", BankRules.tooLittleInBank("money-gold", 1))
+        assertEquals("You need 1,000,000 Gold in the bank for that note.", BankRules.tooLittleInBank("item-goldNote1m", 1_000_000))
+        assertEquals(
+            "You deposited 12 Pennies, 1,000 Gold.",
+            BankRules.depositEverythingMessage(mapOf(BankRules.PENNY to 12L, BankRules.SILVER to 0L, BankRules.GOLD to 1_000L)),
+        )
     }
 
     @Test

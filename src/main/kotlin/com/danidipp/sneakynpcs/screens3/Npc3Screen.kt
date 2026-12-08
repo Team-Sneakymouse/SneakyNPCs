@@ -365,7 +365,7 @@ internal class Npc3Screen(
             is ShopTransactionService.SellResult.Success -> {
                 plugin.inventoryTransactionLogger.log(player = player, removedItems = listOf(offered.clone()))
                 player.playSound(player.location, "lom:buy", 1f, 1f)
-                player.sendMessage(Component.text("You sold ${offered.amount}x ${itemName(offered)} for ${result.payout.longForm()}", NamedTextColor.GRAY))
+                player.sendMessage(Component.text("You sold ${offered.amount}x ${itemName(offered)} for ${result.payoutAmount} ${ShopMessageFormatter.formatCurrencyId(result.currencyId)}", NamedTextColor.GRAY))
                 show(Page.SHOP)
             }
             is ShopTransactionService.SellResult.Failure -> fail(result.message)

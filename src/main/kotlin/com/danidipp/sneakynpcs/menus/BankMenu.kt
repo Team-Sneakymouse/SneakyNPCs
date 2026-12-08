@@ -146,11 +146,11 @@ class BankMenu(config: BankMenuConfig) : BankPage(config, "lom:gui/bankui1") {
         COIN_SLOTS.indexOf(slot).takeIf { it >= 0 }?.let { index ->
             val coin = BankRules.COINS[index]
             return when (click) {
-                ClickType.LEFT -> bank.depositItems(player, coin.itemId, 1, coin.plural)
-                ClickType.SHIFT_LEFT -> bank.depositItems(player, coin.itemId, BankRules.STACK, coin.plural)
-                ClickType.RIGHT -> bank.withdrawItems(player, coin.itemId, 1, coin.name)
-                ClickType.SHIFT_RIGHT -> bank.withdrawItems(player, coin.itemId, BankRules.STACK, coin.name)
-                ClickType.DROP, ClickType.CONTROL_DROP -> bank.depositItems(player, coin.itemId, Long.MAX_VALUE, coin.plural)
+                ClickType.LEFT -> bank.depositItems(player, coin.itemId, 1)
+                ClickType.SHIFT_LEFT -> bank.depositItems(player, coin.itemId, BankRules.STACK)
+                ClickType.RIGHT -> bank.withdrawItems(player, coin.itemId, 1)
+                ClickType.SHIFT_RIGHT -> bank.withdrawItems(player, coin.itemId, BankRules.STACK)
+                ClickType.DROP, ClickType.CONTROL_DROP -> bank.depositItems(player, coin.itemId, Long.MAX_VALUE)
                 else -> null
             }
         }
@@ -208,12 +208,11 @@ class BankNotesMenu(config: BankMenuConfig) : BankPage(config, "lom:gui/bankui")
         if (slot == DEPOSIT_ALL_SLOT) return bank.depositEverything(player, includeCoins = false)
         for ((coin, slots) in BankRules.COINS.zip(columns)) {
             val note = coin.notes.getOrNull(slots.indexOf(slot)) ?: continue
-            val name = "${coin.name} note ${note.label}"
             return when (click) {
-                ClickType.LEFT -> bank.depositItems(player, note.itemId, 1, "${name}s")
-                ClickType.SHIFT_LEFT -> bank.depositItems(player, note.itemId, Long.MAX_VALUE, "${name}s")
-                ClickType.RIGHT -> bank.withdrawItems(player, note.itemId, 1, name)
-                ClickType.SHIFT_RIGHT -> bank.withdrawItems(player, note.itemId, BankRules.STACK, name)
+                ClickType.LEFT -> bank.depositItems(player, note.itemId, 1)
+                ClickType.SHIFT_LEFT -> bank.depositItems(player, note.itemId, Long.MAX_VALUE)
+                ClickType.RIGHT -> bank.withdrawItems(player, note.itemId, 1)
+                ClickType.SHIFT_RIGHT -> bank.withdrawItems(player, note.itemId, BankRules.STACK)
                 else -> null
             }
         }

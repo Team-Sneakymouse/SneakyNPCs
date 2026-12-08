@@ -1,5 +1,7 @@
 package com.danidipp.sneakynpcs.bank
 
+import com.danidipp.sneakynpcs.menus.formatBankDisplayAmount
+
 /** A bank note: a cash item of SneakyEconomy, drawn in menus by item model [model]. Its worth is the economy's. */
 data class BankNote(
     val itemId: String,
@@ -57,12 +59,28 @@ object BankRules {
         return null
     }
 
-    /**
-     * What depositing [itemId] tells the player, given the deposit's [worth] in words: a coin gives only the sound, as on
-     * main; a note says what was deposited.
-     */
-    fun depositMessage(itemId: String, worth: String): String? =
-        if (noteByItemId(itemId) == null) null else "You deposited $worth into your bank account."
+    /** The coin [itemId] is, or is a note of. */
+    fun coinOf(itemId: String): BankCoin? = COINS.firstOrNull { it.itemId == itemId } ?: noteByItemId(itemId)?.first
+
+    // The player's messages below are main's wording.
+
+    /** Depositing [itemId] when the player carries none. */
+    fun nothingToDeposit(itemId: String): String =
+        noteByItemId(itemId)?.let { (coin, note) -> "You don't have a ${note.label} ${coin.name} note." }
+            ?: "You don't have any ${coinOf(itemId)?.plural ?: itemId} on you."
+
+    /** What depositing [itemId], worth [units] of its coin, tells the player: a coin gives only the sound; a note says what went in. */
+    fun depositMessage(itemId: String, units: Long): String? =
+        noteByItemId(itemId)?.let { (coin, _) -> "You deposited ${formatBankDisplayAmount(units)} ${coin.plural} into your bank account!" }
+
+    /** Deposit Everything: what went in, in each coin's unit. */
+    fun depositEverythingMessage(units: Map<BankCoin, Long>): String =
+        "You deposited ${units.filterValues { it > 0L }.map { (coin, n) -> "${formatBankDisplayAmount(n)} ${coin.plural}" }.joinToString(", ")}."
+
+    /** Withdrawing one [itemId], worth [units] of its coin, with less than that in the bank. */
+    fun tooLittleInBank(itemId: String, units: Long): String =
+        noteByItemId(itemId)?.let { (coin, _) -> "You need ${formatBankDisplayAmount(units)} ${coin.plural} in the bank for that note." }
+            ?: "You don't have any ${coinOf(itemId)?.plural ?: itemId} in the bank."
 
     /** The next (or, with [step] -1, previous) wallet step, wrapping around at the ends. */
     fun cycleStep(current: Long, step: Int): Long {

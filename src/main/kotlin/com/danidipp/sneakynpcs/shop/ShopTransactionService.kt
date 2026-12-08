@@ -56,17 +56,27 @@ class ShopTransactionService(
     data class CardCharge(val cardId: String, val cardName: String, val gold: Long)
 
     sealed class SellResult {
-        data class Success(val payout: Money) : SellResult()
+        /** [payoutAmount] of the item's stored-value unit [currencyId], as main said it ("5 Gold"). */
+        data class Success(val currencyId: String, val payoutAmount: Long) : SellResult()
         data class Failure(val message: String) : SellResult()
     }
 
+    /** The tailor's charge: paid when [failure] is null, otherwise why not (main's wording where main had the case). */
+    data class ChargeResult(val failure: String? = null)
+
     /** The tailor's price: carried cash, then the worn character's wallet, into `world/sneakynpcs:buy`. */
-    fun charge(player: Player, price: ShopPrice): Answer {
+    fun charge(player: Player, price: ShopPrice): ChargeResult {
+        if (!money.knowsUnit(price.currencyId)) return ChargeResult("This action has an invalid currency.")
+        if (price.amount < 0) return ChargeResult("Invalid configured price.")
         val amount = money.price(price.currencyId, price.amount.toLong())
-            ?: return Answer.Failed(IllegalArgumentException("unknown currency '${price.currencyId}'"))
-        if (!amount.isPositive) return Answer.Done()
-        return money.charge(player.uniqueId, amount)
+            ?: return ChargeResult("This action has an invalid currency.")
+        if (!amount.isPositive) return ChargeResult()
+        return ChargeResult(moneyFailure(money.charge(player.uniqueId, amount)))
     }
+
+    /** Why a payment didn't go through: main's "You don't have enough money." when short, else the economy's reason. */
+    private fun moneyFailure(answer: Answer): String? =
+        if (answer is Answer.Short) "You don't have enough money." else NpcMoney.message(answer)
 
     fun purchase(
         player: Player,
@@ -120,7 +130,7 @@ class ShopTransactionService(
             is Answer.OnCard -> PurchaseResult.Success(effectiveQuantity, CardCharge(answer.card, creditCards.cardName(answer.card), answer.gold))
             // paid and not handed over: the card's charge was credited back, cash and wallet money are kept (as on main)
             Answer.Undelivered -> PurchaseResult.Failure(undelivered)
-            else -> PurchaseResult.Failure(NpcMoney.message(answer) ?: "You don't have enough money.")
+            else -> PurchaseResult.Failure(moneyFailure(answer) ?: "You don't have enough money.")
         }
     }
 
@@ -161,8 +171,8 @@ class ShopTransactionService(
      * when the purchase can't be handed over ([deliver]: null when handed over, otherwise why not), as on main.
      */
     private fun payInItems(player: Player, itemId: String, count: Long, quantity: Int, deliver: () -> String?): PurchaseResult {
-        if (count > Int.MAX_VALUE || Pockets.count(player, itemId) < count) return PurchaseResult.Failure("You don't have enough ${ShopPrices.name(itemId)}.")
-        if (!balanceService.removeItems(player, itemId, count)) return PurchaseResult.Failure("You don't have enough ${ShopPrices.name(itemId)}.")
+        if (count > Int.MAX_VALUE || Pockets.count(player, itemId) < count) return PurchaseResult.Failure("You don't have enough money.")
+        if (!balanceService.removeItems(player, itemId, count)) return PurchaseResult.Failure("Failed to remove currency items from inventory.")
         deliver()?.let { return PurchaseResult.Failure(it) }
         MagicItems.getMagicItemByInternalName(itemId)?.itemStack?.let { template ->
             inventoryTransactionLogger.log(player, removedItems = InventoryAuditItems.split(template, count))
@@ -196,12 +206,16 @@ class ShopTransactionService(
      */
     fun sell(player: Player, playerData: PlayerData, npc: NPC, offeredStack: ItemStack, take: () -> Unit): SellResult {
         if (offeredStack.type.isAir || offeredStack.amount <= 0) return SellResult.Failure("There is nothing to sell.")
-        if (!npc.wallet.buys) return SellResult.Failure("This NPC doesn't buy anything.")
         if (hasExpirySellBlock(offeredStack)) return SellResult.Failure("This item cannot be sold.")
 
         val storedValue = resolveStoredValue(offeredStack) ?: return SellResult.Failure("This item has no sell value.")
+        if (!money.knowsUnit(storedValue.currencyId) && storedValue.currencyId !in ShopPrices.ITEM_PRICES) {
+            return SellResult.Failure("This item has an invalid currency.")
+        }
         // Only coin is paid out for a sale: an item priced in anything else (Dragon Coins, Holy Writ) can't be sold.
         val unitValue = money.coinUnitValue(storedValue.currencyId) ?: return SellResult.Failure("This item cannot be sold.")
+        // an NPC whose till isn't in coin (red_gems) can't pay for a coin-priced item
+        if (!npc.wallet.buys) return SellResult.Failure("This NPC cannot buy that item.")
 
         val unitsPerItem = calculateSellUnitsPerItem(storedValue.amount.toLong(), offeredStack)
         val totalBase = try {
@@ -212,7 +226,7 @@ class ShopTransactionService(
         if (totalBase < 0L) return SellResult.Failure("This item has an invalid sell value.")
         if (totalBase == 0L) {
             take()
-            return SellResult.Success(money.coin.zero())
+            return SellResult.Success(storedValue.currencyId, 0L)
         }
 
         val payout = money.coin.amount(totalBase)
@@ -222,7 +236,7 @@ class ShopTransactionService(
             npcWalletService.spendForSale(playerData, npc, totalBase)
         }
         return when (answer) {
-            is Answer.Done -> SellResult.Success(payout)
+            is Answer.Done -> SellResult.Success(storedValue.currencyId, unitsPerItem * offeredStack.amount)
             else -> SellResult.Failure(NpcMoney.message(answer) ?: "This NPC can't buy that.")
         }
     }

@@ -2,7 +2,7 @@ package com.danidipp.sneakynpcs.menus
 
 import com.danidipp.sneakynpcs.NPCGui
 import com.danidipp.sneakynpcs.PlayerData
-import com.danidipp.sneakynpcs.money.NpcMoney
+import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import me.clip.placeholderapi.PlaceholderAPI
 import net.kyori.adventure.text.Component
@@ -68,12 +68,11 @@ class TailorMenu(
             return
         }
 
-        val answer = gui.plugin.shopTransactionService.charge(player, buttonConfig.price)
-        NpcMoney.message(answer)?.let { message ->
+        gui.plugin.shopTransactionService.charge(player, buttonConfig.price).failure?.let { message ->
             player.sendMessage(Component.text(message, NamedTextColor.RED))
             return
         }
-        (answer as? NpcMoney.Answer.Done)?.paid?.let { player.sendMessage(Component.text("You paid ${it.taken().longForm()}.", NamedTextColor.YELLOW)) }
+        ShopMessageFormatter.buildSpentTotalsMessage(buttonConfig.price)?.let(player::sendMessage)
 
         gui.closeAllLevels()
         gui.plugin.server.scheduler.runTaskLater(gui.plugin, Runnable {

@@ -99,15 +99,15 @@ internal class Npc3Talk(
         return true
     }
 
-    private fun enter(id: String, first: Boolean = false) {
+    /** Shows node [id]; [entry] SHOW shows it again (after a refused answer) without paying or running its actions. */
+    private fun enter(id: String, first: Boolean = false, entry: TalkCosts.Entry = TalkCosts.Entry.RUN) {
         val next = dialogue.nodes[id] ?: return leave()
-        node = next
-        if (!next.once || !DialogueMemory.heardNode(player, npc.id, next.id)) {
-            // the node's cash cost first: refused, none of its actions run (and a once node stays unheard)
-            if (TalkCosts.step(cashCost(next.actions), ::payCash) { run(next.actions) } && next.once) {
-                DialogueMemory.markHeard(player, npc.id, next.id)
-            }
+        if (entry == TalkCosts.Entry.RUN && (!next.once || !DialogueMemory.heardNode(player, npc.id, next.id))) {
+            // the node's cash cost first: refused, none of its actions run and the talk ends there
+            if (!TalkCosts.enter(entry, cashCost(next.actions), ::payCash) { run(next.actions) }) return leave()
+            if (next.once) DialogueMemory.markHeard(player, npc.id, next.id)
         }
+        node = next
         options = visible(next)
         pages = wrap(fill(pickText(next))).ifEmpty { listOf(listOf("")) }
         pageIndex = 0
@@ -317,9 +317,10 @@ internal class Npc3Talk(
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
         val from = node?.id ?: ""
         // a turn-in: the items must still be there (they may have been dropped since the answers showed)
-        if (!passes(option.conditions.filterIsInstance<Condition.Has>()) || !canPay(option.actions)) return enter(from)
+        // (either way the node is shown again as it is, without running its actions a second time)
+        if (!passes(option.conditions.filterIsInstance<Condition.Has>()) || !canPay(option.actions)) return enter(from, entry = TalkCosts.Entry.SHOW)
         // the answer's coins, notes and gold bars go to the economy first; refused, nothing of the answer happens
-        if (!TalkCosts.step(cashCost(option.actions), ::payCash) { picked(option, from) }) enter(from)
+        if (!TalkCosts.step(cashCost(option.actions), ::payCash) { picked(option, from) }) enter(from, entry = TalkCosts.Entry.SHOW)
     }
 
     private fun picked(option: DialogueOption, from: String) {
@@ -416,12 +417,11 @@ internal class Npc3Talk(
 
     private fun payCash(cost: Map<String, Int>) = QuestCash.take(plugin, player, cost, "Dialogue '${npc.id}'")
 
-    /** A command that once ran `ms variable modify` on old money, paid through the economy now. */
+    /** A money action (typed, or an old `ms variable modify` command), paid through the economy. */
     private fun moneyReward(a: Action.Money) {
-        val answer = plugin.money.questVariableReward(player.uniqueId, a.variable, a.amount) ?: return
-        NpcMoney.message(answer)?.let { message ->
-            plugin.logger.severe("Dialogue '${npc.id}': ${a.amount} ${a.variable} for ${player.name} was not paid: $message")
-            player.sendMessage(plugin.prefix.append(Component.text("Your ${a.variable} reward was not paid: $message", NamedTextColor.RED)))
+        NpcMoney.message(plugin.money.questReward(player.uniqueId, a.unit, a.amount))?.let { message ->
+            plugin.logger.severe("Dialogue '${npc.id}': ${a.amount} ${a.unit} for ${player.name} was not paid: $message")
+            player.sendMessage(plugin.prefix.append(Component.text("Your ${a.amount} ${a.unit} reward was not paid: $message", NamedTextColor.RED)))
         }
     }
 

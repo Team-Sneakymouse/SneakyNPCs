@@ -17,6 +17,7 @@ import com.danidipp.sneakynpcs.menus.NPCQuestReward
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableOperation
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableReward
 import com.danidipp.sneakynpcs.menus.NPCQuestMappedReward
+import com.danidipp.sneakynpcs.menus.NPCQuestMoneyReward
 import com.danidipp.sneakynpcs.menus.QuestMenu
 import com.danidipp.sneakynpcs.menus.SelectionMenu
 import com.danidipp.sneakynpcs.menus.ShopMenu
@@ -530,6 +531,7 @@ internal fun parseQuestMenuQuestRewardsConfig(
     itemLookup: (String) -> MagicItem?,
     hasVariable: (String) -> Boolean,
     isCash: (String) -> Boolean = { false },
+    knowsUnit: (currency: String, unit: String) -> Boolean = { _, _ -> true },
 ): Pair<List<NPCQuestReward>, List<Component>> {
     val errors = ValidationErrors()
     val rewardsYaml = rawRewards as? List<*> ?: run {
@@ -554,6 +556,7 @@ internal fun parseQuestMenuQuestRewardsConfig(
             itemLookup = itemLookup,
             hasVariable = hasVariable,
             isCash = isCash,
+            knowsUnit = knowsUnit,
         )
         errors.addAll(rewardErrors)
         if (reward != null) rewards.add(reward)
@@ -568,19 +571,23 @@ internal fun parseQuestMenuQuestRewardConfig(
     itemLookup: (String) -> MagicItem?,
     hasVariable: (String) -> Boolean,
     isCash: (String) -> Boolean = { false },
+    knowsUnit: (currency: String, unit: String) -> Boolean = { _, _ -> true },
 ): Pair<NPCQuestReward?, List<Component>> {
     val errors = ValidationErrors()
     val hasItem = rewardYaml["item"] != null
+    val hasMoney = rewardYaml["currency"] != null
     val hasVariableKey = rewardYaml["variable"] != null
     val hasReputation = rewardYaml["reputation"] != null
     val hasCommand = rewardYaml["command"] != null
 
-    if (listOf(hasItem, hasVariableKey, hasReputation, hasCommand).count { it } != 1) {
-        errors.add(path, "Reward must define exactly one of 'item', 'variable', 'reputation', or 'command'")
+    if (listOf(hasItem, hasVariableKey, hasReputation, hasCommand, hasMoney).count { it } != 1) {
+        errors.add(path, "Reward must define exactly one of 'item', 'currency', 'variable', 'reputation', or 'command'")
         return Pair(null, errors.toList())
     }
 
-    return if (hasItem) {
+    return if (hasMoney) {
+        parseQuestMenuQuestMoneyRewardConfig(rewardYaml, path, knowsUnit)
+    } else if (hasItem) {
         parseQuestMenuQuestItemRewardConfig(rewardYaml, path, itemLookup)
     } else if (hasVariableKey) {
         parseQuestMenuQuestVariableRewardConfig(rewardYaml, path, hasVariable)
@@ -670,7 +677,8 @@ private fun parseQuestMenuQuestVariableRewardConfig(
         return Pair(
             NPCQuestMappedReward(
                 "variable: $variableName, operation: ${operation.name.lowercase()}, amount: $amount",
-                "skipped: '$variableName' is money now, and a reward can only add a whole, positive amount of it",
+                "skipped: '$variableName' is money now; write the payment as " +
+                    MoneyVariables.typed(variableName, maxOf(1L, amount.toLong()), json = false),
                 null,
             ),
             errors.toList(),
@@ -704,6 +712,31 @@ private fun parseQuestMenuQuestReputationRewardConfig(
         return Pair(null, errors.toList())
     }
     return Pair(NPCQuestReputationReward(amount = amount), errors.toList())
+}
+
+/**
+ * A typed money reward (`currency: coin, unit: gold, amount: 5`; `currency: dragoncoins, amount: 300`), paid through the
+ * economy from `world/sneakynpcs:quest` into the wallet (coin) or the bank (a player currency).
+ */
+private fun parseQuestMenuQuestMoneyRewardConfig(
+    rewardYaml: Map<*, *>,
+    path: String,
+    knowsUnit: (currency: String, unit: String) -> Boolean,
+): Pair<NPCQuestReward?, List<Component>> {
+    val errors = ValidationErrors()
+    val unknownKeys = rewardYaml.keys.filterIsInstance<String>().filterNot { it in setOf("currency", "unit", "amount") }
+    if (unknownKeys.isNotEmpty()) errors.add(path, "Unknown quest reward money keys ${unknownKeys.joinToString(", ")}")
+    val currency = (rewardYaml["currency"] as? String)?.takeIf { it.isNotBlank() }
+    val unit = (rewardYaml["unit"] as? String)?.takeIf { it.isNotBlank() } ?: currency
+    if (currency == null) {
+        errors.add("$path.currency", "Missing or invalid field")
+    } else if (!knowsUnit(currency, unit!!)) {
+        errors.add("$path.unit", "Currency '$currency' has no unit '$unit' (coin needs a unit: penny, silver or gold)")
+    }
+    val amount = parseDoubleValue(rewardYaml["amount"])
+    if (amount == null || amount <= 0 || amount % 1.0 != 0.0) errors.add("$path.amount", "Must be a whole number > 0")
+    if (errors.isNotEmpty() || unit == null || amount == null) return Pair(null, errors.toList())
+    return Pair(NPCQuestMoneyReward(unit = unit, amount = amount.toLong()), errors.toList())
 }
 
 private fun parseQuestMenuQuestCommandRewardConfig(
@@ -745,7 +778,7 @@ private fun parseQuestMenuQuestCommandRewardConfig(
         is MoneyCommands.Found.Skip -> null
     }
     val how = if (mapped == null && found !is MoneyCommands.Found.Skip) "skipped (unknown item); write it as an item reward"
-    else MoneyCommands.howToWrite(found)
+    else MoneyCommands.howToWrite(found, json = false)
     return Pair(NPCQuestMappedReward("command: $command", how, mapped), errors.toList())
 }
 
@@ -1052,6 +1085,9 @@ class ConfigManager(private val plugin: SneakyNPCs) {
     private val storeCurrencyKey = NamespacedKey(MagicSpells.getInstance(), "magicspellpermanentdata_store_value_currency")
     private val storeAmountKey = NamespacedKey(MagicSpells.getInstance(), "magicspellpermanentdata_store_value_amount")
 
+    /** Whether economy currency [currency] has unit [unit] (`coin`/`gold`, `dragoncoins`/`dragoncoins`). */
+    private fun knowsUnit(currency: String, unit: String): Boolean = plugin.money.currency(currency)?.unit(unit)?.isPresent == true
+
     /** A shop price's currency: a unit of an economy currency, or an item price outside the economy (Holy Writ). */
     private fun isShopCurrency(id: String): Boolean = plugin.money.knowsUnit(id) || id in ShopPrices.ITEM_PRICES
 
@@ -1235,7 +1271,8 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                     reward is NPCQuestMappedReward -> "quest ${quest.quest}: `${reward.line}` is ${reward.how}"
                     reward is NPCQuestVariableReward && MoneyVariables.isMoney(reward.variableName) ->
                         "quest ${quest.quest}: `variable: ${reward.variableName}` is paid through the economy " +
-                            "(coins into the wallet, the rest into the bank); rewrite it as an item reward or another reward"
+                            "(coins into the wallet, the rest into the bank); write it as " +
+                            MoneyVariables.typed(reward.variableName, reward.amount.toLong(), json = false)
                     else -> null
                 }
             }
@@ -1565,6 +1602,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             itemLookup = { itemId -> MagicItems.getMagicItemFromString(itemId) },
             hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
             isCash = plugin.money::isCash,
+            knowsUnit = ::knowsUnit,
         )
     }
 
@@ -1575,6 +1613,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             itemLookup = { itemId -> MagicItems.getMagicItemFromString(itemId) },
             hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
             isCash = plugin.money::isCash,
+            knowsUnit = ::knowsUnit,
         )
     }
 

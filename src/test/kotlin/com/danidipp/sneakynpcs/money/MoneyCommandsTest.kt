@@ -4,6 +4,7 @@ import com.danidipp.sneakynpcs.money.MoneyCommands.Found
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 class MoneyCommandsTest {
     private val isCash: (String) -> Boolean = { it.startsWith("money-") || it.contains("Note") }
@@ -12,7 +13,7 @@ class MoneyCommandsTest {
     @Test
     fun `a plain add to an old money variable is a payment`() {
         assertEquals(Found.Variable("bankGold", 500), of("ms variable modify bankGold %player_name% 500"))
-        assertEquals(Found.Variable("leaderboardMedals", 1), of("/magicspells variable modify leaderboardMedals Bob +1"))
+        assertEquals(Found.Variable("leaderboardMedals", 1), of("/magicspells variable modify leaderboardMedals {player} +1"))
     }
 
     @Test
@@ -26,6 +27,17 @@ class MoneyCommandsTest {
         assertIs<Found.Skip>(of("ms variable modify bankGold %player_name% =5"))
         assertIs<Found.Skip>(of("ms variable modify bankSilver %player_name% -5"))
         assertIs<Found.Skip>(of("ms variable set bankPenny %player_name% 5"))
+        // a named player isn't the one talking: never paid to them
+        assertIs<Found.Skip>(of("ms variable modify bankGold Bob 5"))
+        assertIs<Found.Skip>(of("ms magicitem money-gold 5 Bob"))
+    }
+
+    @Test
+    fun `the warning names the typed form for quests and for dialogue`() {
+        val found = of("ms variable modify bankDragonCoin %player% 300")
+        assertTrue("`currency: dragoncoins, amount: 300`" in MoneyCommands.howToWrite(found, json = false))
+        assertTrue("{\"type\": \"money\", \"currency\": \"dragoncoins\", \"amount\": 300}" in MoneyCommands.howToWrite(found, json = true))
+        assertTrue("`currency: coin, unit: silver, amount: 2`" in MoneyCommands.howToWrite(of("ms variable modify bankSilver %player% 2"), json = false))
     }
 
     @Test

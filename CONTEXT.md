@@ -125,7 +125,7 @@ The first incomplete Quest in a Quest Chain.
 _Avoid_: Current quest
 
 **Quest Reward**:
-An item, variable change, reputation change, or command applied when a Quest is completed.
+An item, money, variable change, reputation change, or command applied when a Quest is completed. Money is typed: a currency (and, for coin, a unit) and an amount, paid through SneakyEconomy.
 _Avoid_: Prize, completion output
 
 **Reputation**:

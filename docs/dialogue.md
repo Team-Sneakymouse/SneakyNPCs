@@ -101,6 +101,8 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 - **do** actions: `item` (`item`: MagicItem id, `amount`), `take` (`item`, `amount`: removes them; logged to CoreProtect
   like gifts), `rep` (`amount`), `flag` / `unflag` (`flag`), `command` (`command`, `%player%` and placeholders filled
   in, `console`: default true), `sound` (`sound`, `pitch`, `volume`).
+  `money` (`currency`, `unit` for coin, `amount`) pays through the economy: `{"type": "money", "currency": "coin", "unit": "gold", "amount": 5}`
+  into the wallet, `{"type": "money", "currency": "dragoncoins", "amount": 300}` into the bank (see docs/integrations.md).
   A coin, bank note or gold bar (`money-*`, `item-*Note*`, `item-goldbar`) is cash of SneakyEconomy: `item` still hands
   it over, made by the economy from `world/sneakynpcs:quest`, and `take` gives it to the economy
   (`world/sneakynpcs:quest-cost`). `has` counts what the player carries.

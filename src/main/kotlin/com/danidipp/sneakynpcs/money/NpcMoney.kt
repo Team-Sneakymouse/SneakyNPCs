@@ -214,12 +214,12 @@ class NpcMoney(
         takeCash(player, items, Account.world(QUEST_COST), QUEST_COST)
 
     /**
-     * A quest reward that names an old money variable ([MoneyVariables]): its worth from `world/sneakynpcs:quest` into the
-     * worn character's wallet (coin) or [player]'s bank (Dragon Coins, Street Cred, medals). Null for any other variable.
+     * A typed quest or dialogue money reward: [amount] of unit [unitId] (`gold`, `dragoncoins`) from
+     * `world/sneakynpcs:quest` into the worn character's wallet (coin) or [player]'s bank (Dragon Coins, Street Cred,
+     * medals).
      */
-    fun questVariableReward(player: UUID, variable: String, amount: Long): Answer? {
-        val unit = MoneyVariables.unitOf(variable) ?: return null
-        val money = price(unit, amount) ?: return Answer.Failed(IllegalStateException("the economy has no unit '$unit'"))
+    fun questReward(player: UUID, unitId: String, amount: Long): Answer {
+        val money = price(unitId, amount) ?: return Answer.Failed(IllegalStateException("the economy has no unit '$unitId'"))
         if (wallet(player) == null) return Answer.NoCharacter
         val posted = try {
             counter.pay(player, money, Account.world(QUEST), QUEST)
@@ -228,6 +228,13 @@ class NpcMoney(
         }
         return if (posted.ok()) Answer.Done() else Answer.Refused(posted)
     }
+
+    /**
+     * A quest reward that still names an old money variable ([MoneyVariables]), paid as the typed reward of its unit
+     * ([questReward]). Null for any other variable.
+     */
+    fun questVariableReward(player: UUID, variable: String, amount: Long): Answer? =
+        MoneyVariables.unitOf(variable)?.let { questReward(player, it, amount) }
 
     /**
      * What a shop requirement on an old money variable reads now: [player]'s bank in that variable's unit, rounded down
@@ -380,4 +387,15 @@ object MoneyVariables {
     fun unitOf(variable: String): String? = UNITS[variable]
 
     fun isMoney(variable: String): Boolean = variable in UNITS
+
+    /** The economy currency of a money variable's unit: `coin` for penny, silver and gold, else the unit itself. */
+    fun currencyOf(unit: String): String = if (unit in COIN_UNITS) "coin" else unit
+
+    /** The typed reward to write instead of [variable] + [amount], in quest YAML or ([json]) a dialogue file. */
+    fun typed(variable: String, amount: Long, json: Boolean): String {
+        val unit = unitOf(variable) ?: return ""
+        return TypedMoney.money(currencyOf(unit), unit, amount, json)
+    }
+
+    private val COIN_UNITS = setOf("penny", "silver", "gold")
 }

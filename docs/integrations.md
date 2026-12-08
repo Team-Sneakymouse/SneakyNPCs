@@ -15,7 +15,17 @@ Every price, payout, bank balance and cash item goes through [SneakyEconomy](htt
 
 Prices and item stored values (`store_value_currency`) name a unit of an economy currency (`penny`, `silver`, `gold`, `dragoncoins`, `streetcred`, `medals`, `goldbar`). `holywrit` (and, on Dev, `red_gems`) stays an item price outside the economy: the shop takes those items (`ShopPrices.ITEM_PRICES`). Only items priced in coin can be sold. An NPC's `wallet.currency` is a coin unit; an NPC whose till is in anything else (SneakySneakymon's `red_gems`) loads with a warning and buys nothing from players. `currencies.yml` is gone; a copy left in the data folder is not read. A shop menu's `bankDisplay` key is accepted and ignored.
 
-Quest rewards that still name `bankPenny`, `bankSilver`, `bankGold` (paid into the wallet) or `bankDragonCoin`, `bankStreetCred`, `leaderboardMedals` (paid into the bank) keep working, can only `add` whole amounts, and make the reload report one warning per NPC file. A shop requirement on one of them reads the player's bank in that unit.
+**Money rewards** are typed: a currency id (for coin, also a unit) and a whole amount, or a cash item id and a count. They load without a warning and are paid from `world/sneakynpcs:quest`, coin into the wallet of the character worn and Dragon Coins, Street Cred and medals into the player's bank; a cash item is issued and handed over.
+
+| | Quest reward (NPC YAML) | Dialogue action (JSON) |
+| --- | --- | --- |
+| Coin | `- currency: coin`<br>`  unit: gold`<br>`  amount: 5` | `{"type": "money", "currency": "coin", "unit": "gold", "amount": 5}` |
+| Dragon Coins, Street Cred, medals | `- currency: dragoncoins`<br>`  amount: 300` | `{"type": "money", "currency": "dragoncoins", "amount": 300}` |
+| A cash item | `- item: money-gold`<br>`  amount: 3` | `{"type": "item", "item": "money-gold", "amount": 3}` |
+
+Coin units are `penny`, `silver` and `gold`; the player currencies are `dragoncoins`, `streetcred` and `medals`.
+
+The old forms keep working, paid exactly like the typed form, with one reload warning per NPC or dialogue file that names the typed form to write: quest rewards `variable: bankPenny|bankSilver|bankGold|bankDragonCoin|bankStreetCred|leaderboardMedals, operation: add` (a `set`, `subtract`, negative or fractional one is skipped), and quest or dialogue commands `ms variable modify <that variable> %player% <n>` or `ms magicitem <cash item> [n] [%player%]` (one that names another player, or does anything else with those variables, is skipped). A shop requirement on one of those variables reads the player's bank in that unit.
 
 ## Commands and placeholders
 

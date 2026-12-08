@@ -92,6 +92,8 @@ class SneakyNPCs : JavaPlugin() {
         com.danidipp.sneakynpcs.screens3.QuestingJournal.register(this)
         com.danidipp.sneakynpcs.talk.Dialogue.logger = logger
         com.danidipp.sneakynpcs.talk.Dialogue.isCash = money::isCash
+        com.danidipp.sneakynpcs.talk.Dialogue.knowsUnit = { currency, unit -> money.currency(currency)?.unit(unit)?.isPresent == true }
+        com.danidipp.sneakynpcs.talk.QuestBook.isCash = money::isCash
         com.danidipp.sneakynpcs.screens3.Npc3Config.loadTable(getResource("npc3/screens.yml"))
         Bukkit.getServer().pluginManager.registerEvents(persistenceManager, this)
         Bukkit.getServer().pluginManager.registerEvents(questDebugService, this)

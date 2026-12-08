@@ -1,6 +1,5 @@
 package com.danidipp.sneakynpcs.talk
 
-import com.danidipp.sneakynpcs.SneakyNPCs
 import com.danidipp.sneakynpcs.money.Pockets
 import com.sneakyitems.util.magicitems.MagicItemBehaviorKeys
 import com.sneakyitems.util.magicitems.MagicItems
@@ -15,6 +14,9 @@ import org.bukkit.inventory.ItemStack
 object QuestBook {
     /** [npcId]: the NPC it's handed in at (as in npc/<id>.yml), [dialogue]: that NPC's file */
     data class Active(val npcId: String, val dialogue: Dialogue, val quest: Quest)
+
+    /** Which item ids are cash of SneakyEconomy; set on enable. */
+    var isCash: (String) -> Boolean = { false }
 
     fun taken(player: Player, quest: Quest) = quest.takenFlags.isNotEmpty() && quest.takenFlags.all { DialogueMemory.hasFlag(player, it) }
     fun done(player: Player, quest: Quest) = quest.doneFlags.any { DialogueMemory.hasFlag(player, it) }
@@ -55,7 +57,7 @@ object QuestBook {
      * counter takes it from (storage slots and the off-hand), so a step is never offered that the counter then refuses.
      */
     fun carried(player: Player, item: String): Int {
-        if (SneakyNPCs.getInstance().money.isCash(item)) return Pockets.count(player, item)
+        if (isCash(item)) return Pockets.count(player, item)
         return player.inventory.contents.sumOf { s -> if (s != null && MagicItemBehaviorKeys.readMagicItemName(s) == item) s.amount else 0 }
     }
 

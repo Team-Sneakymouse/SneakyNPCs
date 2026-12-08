@@ -3,6 +3,7 @@ package com.danidipp.sneakynpcs
 import com.danidipp.sneakynpcs.menus.NPCQuestCommandReward
 import com.danidipp.sneakynpcs.menus.NPCQuestItemReward
 import com.danidipp.sneakynpcs.menus.NPCQuestMappedReward
+import com.danidipp.sneakynpcs.menus.NPCQuestMoneyReward
 import com.danidipp.sneakynpcs.menus.NPCQuestReputationReward
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableOperation
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableReward
@@ -130,7 +131,7 @@ class ConfigManagerQuestRewardValidationTest {
 
         assertNull(reward)
         assertEquals(
-            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'variable', 'reputation', or 'command'"),
+            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'currency', 'variable', 'reputation', or 'command'"),
             errors.map(serializer::serialize),
         )
     }
@@ -141,7 +142,7 @@ class ConfigManagerQuestRewardValidationTest {
 
         assertNull(reward)
         assertEquals(
-            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'variable', 'reputation', or 'command'"),
+            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'currency', 'variable', 'reputation', or 'command'"),
             errors.map(serializer::serialize),
         )
     }
@@ -152,7 +153,7 @@ class ConfigManagerQuestRewardValidationTest {
 
         assertNull(reward)
         assertEquals(
-            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'variable', 'reputation', or 'command'"),
+            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'currency', 'variable', 'reputation', or 'command'"),
             errors.map(serializer::serialize),
         )
     }
@@ -163,7 +164,7 @@ class ConfigManagerQuestRewardValidationTest {
 
         assertNull(reward)
         assertEquals(
-            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'variable', 'reputation', or 'command'"),
+            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'currency', 'variable', 'reputation', or 'command'"),
             errors.map(serializer::serialize),
         )
     }
@@ -174,7 +175,7 @@ class ConfigManagerQuestRewardValidationTest {
 
         assertNull(reward)
         assertEquals(
-            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'variable', 'reputation', or 'command'"),
+            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'currency', 'variable', 'reputation', or 'command'"),
             errors.map(serializer::serialize),
         )
     }
@@ -185,7 +186,7 @@ class ConfigManagerQuestRewardValidationTest {
 
         assertNull(reward)
         assertEquals(
-            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'variable', 'reputation', or 'command'"),
+            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'currency', 'variable', 'reputation', or 'command'"),
             errors.map(serializer::serialize),
         )
     }
@@ -196,7 +197,7 @@ class ConfigManagerQuestRewardValidationTest {
 
         assertNull(reward)
         assertEquals(
-            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'variable', 'reputation', or 'command'"),
+            listOf(" - rootMenu.quests[0].reward[0]: Reward must define exactly one of 'item', 'currency', 'variable', 'reputation', or 'command'"),
             errors.map(serializer::serialize),
         )
     }
@@ -283,6 +284,19 @@ class ConfigManagerQuestRewardValidationTest {
         assertTrue(setErrors.isEmpty() && halfErrors.isEmpty())
         assertNull(assertIs<NPCQuestMappedReward>(set).reward)
         assertNull(assertIs<NPCQuestMappedReward>(half).reward)
+    }
+
+    @Test
+    fun `the typed money reward loads as a currency, a unit and an amount`() {
+        val (gold, goldErrors) = parseReward(mapOf("currency" to "coin", "unit" to "gold", "amount" to 5))
+        val (dragon, dragonErrors) = parseReward(mapOf("currency" to "dragoncoins", "amount" to 300))
+        val (bad, badErrors) = parseReward(mapOf("currency" to "coin", "amount" to 5))
+
+        assertTrue(goldErrors.isEmpty() && dragonErrors.isEmpty())
+        assertEquals(NPCQuestMoneyReward("gold", 5), gold)
+        assertEquals(NPCQuestMoneyReward("dragoncoins", 300), dragon)
+        assertNull(bad)
+        assertEquals(1, badErrors.size)
     }
 
     @Test
@@ -430,6 +444,7 @@ class ConfigManagerQuestRewardValidationTest {
         itemLookup = { itemId -> if (itemId == "money-silver") magicItem else null },
         hasVariable = { variableName -> variableName == "shop_lumberjack_unlocked" },
         isCash = { it.startsWith("money-") },
+        knowsUnit = { currency, unit -> (currency == "coin" && unit in setOf("penny", "silver", "gold")) || (currency != "coin" && currency == unit) },
     )
 
     private fun parseReward(rewardYaml: Map<*, *>) = parseQuestMenuQuestRewardConfig(
@@ -438,5 +453,6 @@ class ConfigManagerQuestRewardValidationTest {
         itemLookup = { itemId -> if (itemId == "money-silver") magicItem else null },
         hasVariable = { variableName -> variableName == "shop_lumberjack_unlocked" },
         isCash = { it.startsWith("money-") },
+        knowsUnit = { currency, unit -> (currency == "coin" && unit in setOf("penny", "silver", "gold")) || (currency != "coin" && currency == unit) },
     )
 }

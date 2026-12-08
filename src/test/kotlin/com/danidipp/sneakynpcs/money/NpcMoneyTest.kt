@@ -289,6 +289,18 @@ class NpcMoneyTest {
     }
 
     @Test
+    fun `a typed money reward pays exactly as the old variable it replaces`() {
+        assertIs<Answer.Done>(money.questReward(player, "gold", 2))
+        assertIs<Answer.Done>(money.questReward(player, "dragoncoins", 100))
+        assertEquals(2 * GOLD, eco.get(wallet))
+        assertEquals(100, eco.get(bank, DRAGON_COINS))
+        assertIs<Answer.Done>(money.questVariableReward(player, "bankGold", 2)!!)
+        assertIs<Answer.Done>(money.questVariableReward(player, "bankDragonCoin", 100)!!)
+        assertEquals(4 * GOLD, eco.get(wallet))
+        assertEquals(200, eco.get(bank, DRAGON_COINS))
+    }
+
+    @Test
     fun `a shop requirement on an old money variable reads the bank in that unit`() {
         eco.set(bank, 3 * GOLD + 49 * 50)
         assertEquals(3.0, money.moneyVariableValue(player, "bankGold"))

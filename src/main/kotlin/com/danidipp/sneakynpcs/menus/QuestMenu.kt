@@ -55,6 +55,11 @@ data class NPCQuestVariableReward(
     val operation: NPCQuestVariableOperation,
     val amount: Double,
 ) : NPCQuestReward
+/** [amount] of unit [unit] (`gold`, `dragoncoins`) paid through the economy: a typed money reward. */
+data class NPCQuestMoneyReward(
+    val unit: String,
+    val amount: Long,
+) : NPCQuestReward
 data class NPCQuestReputationReward(
     val amount: Double,
 ) : NPCQuestReward
@@ -303,6 +308,7 @@ class QuestMenu(val quests: List<NPCQuest>) : NPCMenu(MenuType.QUEST) {
                 is NPCQuestVariableReward -> applyVariableReward(player, reward)
                 is NPCQuestCommandReward -> executeCommandReward(player, reward)
                 is NPCQuestMappedReward -> Unit
+                is NPCQuestMoneyReward -> payMoneyReward(player, reward.unit, reward.amount)
             }
         }
     }
@@ -341,6 +347,13 @@ class QuestMenu(val quests: List<NPCQuest>) : NPCMenu(MenuType.QUEST) {
                     Component.text("Failed to run a quest reward command. Please tell Dani.", NamedTextColor.RED)
                 )
             )
+        }
+    }
+
+    private fun payMoneyReward(player: Player, unit: String, amount: Long) {
+        NpcMoney.message(plugin.money.questReward(player.uniqueId, unit, amount))?.let { message ->
+            plugin.logger.severe("Quest reward $amount $unit for ${player.name} was not paid: $message")
+            player.sendMessage(plugin.prefix.append(Component.text("Your $amount $unit reward was not paid: $message", NamedTextColor.RED)))
         }
     }
 

@@ -23,6 +23,21 @@ object TalkCosts {
         return out
     }
 
+    /** What showing a node does with its actions. */
+    enum class Entry {
+        /** Pay the node's cash cost and run its actions (the player arrives at it). */
+        RUN,
+        /** Show the node again without paying or running anything (an answer from it was refused). */
+        SHOW,
+    }
+
+    /**
+     * Whether the node can be shown: with [Entry.SHOW] nothing is paid or run; with [Entry.RUN] its cost is paid first
+     * and its actions run. False when its cost was refused: the player doesn't get past an unpaid node.
+     */
+    fun enter(entry: Entry, cost: Map<String, Int>, pay: (Map<String, Int>) -> Boolean, run: () -> Unit): Boolean =
+        entry == Entry.SHOW || step(cost, pay, run)
+
     /** Pays [cost] with [pay] first, then runs [rest]; false (and [rest] not run) when the payment was refused. */
     fun step(cost: Map<String, Int>, pay: (Map<String, Int>) -> Boolean, rest: () -> Unit): Boolean {
         if (cost.isNotEmpty() && !pay(cost)) return false

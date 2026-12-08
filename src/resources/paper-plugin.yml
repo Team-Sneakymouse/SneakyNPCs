@@ -15,6 +15,11 @@ dependencies:
       load: BEFORE
       required: true
       join-classpath: true
+    # Every price, payout, bank balance and cash item goes through the economy
+    SneakyEconomy:
+      load: BEFORE
+      required: true
+      join-classpath: true
     MagicSpells:
       load: BEFORE
       required: true

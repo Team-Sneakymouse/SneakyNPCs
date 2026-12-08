@@ -31,6 +31,12 @@ class BankRulesTest {
     }
 
     @Test
+    fun `a coin deposit makes only the sound and a note deposit says what it was worth`() {
+        assertNull(BankRules.depositMessage("money-gold", "5 gold"))
+        assertEquals("You deposited 1,000 gold into your bank account.", BankRules.depositMessage("item-goldNote1k", "1,000 gold"))
+    }
+
+    @Test
     fun `the bank takes every coin and note of the economy's coin currency`() {
         assertEquals(15, BankRules.CASH_ITEMS.size)
         assertTrue("money-penny" in BankRules.CASH_ITEMS && "item-goldNote1m" in BankRules.CASH_ITEMS)

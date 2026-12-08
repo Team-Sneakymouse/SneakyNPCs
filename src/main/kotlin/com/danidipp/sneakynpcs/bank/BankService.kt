@@ -50,7 +50,7 @@ class BankService(private val plugin: SneakyNPCs) {
     fun depositItems(player: Player, itemId: String, limit: Long, name: String): BankOutcome {
         val count = minOf(limit, carried(player, itemId).toLong()).toInt()
         if (count <= 0) return BankOutcome.failed("You don't have any $name on you.")
-        return deposit(player, mapOf(itemId to count))
+        return deposit(player, mapOf(itemId to count)) { BankRules.depositMessage(itemId, it) }
     }
 
     /** Deposits every bank note the player carries; coins too when [includeCoins]. */
@@ -60,15 +60,16 @@ class BankService(private val plugin: SneakyNPCs) {
         if (carried.isEmpty()) {
             return BankOutcome.failed(if (includeCoins) "You have no coins or bank notes to deposit." else "You have no bank notes to deposit.")
         }
-        return deposit(player, carried)
+        return deposit(player, carried) { "You deposited $it into your bank account." }
     }
 
-    private fun deposit(player: Player, items: Map<String, Int>): BankOutcome {
+    /** [message]: what the player is told, given the deposit's worth in words; null for the sound alone. */
+    private fun deposit(player: Player, items: Map<String, Int>, message: (String) -> String?): BankOutcome {
         val worth = items.entries.fold(coin.zero()) { sum, (id, n) -> sum.plus(faceValue(id).times(n.toLong())) }
         return when (val answer = money.depositCash(player.uniqueId, items)) {
             is Answer.Done -> {
                 logRemoved(player, items)
-                BankOutcome.done("You deposited ${worth.longForm()} into your bank account.")
+                BankOutcome.done(message(worth.longForm()))
             }
             else -> refused(answer)
         }

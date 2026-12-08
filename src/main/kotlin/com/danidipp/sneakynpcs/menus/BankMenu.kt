@@ -20,7 +20,6 @@ private const val BACKGROUND_SLOT = 8
 private const val BACK_SLOT = 45
 private const val DEPOSIT_ALL_SLOT = 53
 private val COIN_SLOTS = listOf(11, 13, 15)
-private const val MEDALS_SLOT = 22
 private const val DRAGON_COINS_SLOT = 24
 private const val NOTES_SLOT = 30
 private const val WALLET_SLOT = 32
@@ -78,7 +77,7 @@ abstract class BankPage(
 
 /**
  * The bank's main page: deposit and withdraw each coin as items, move money between the worn character's wallet and
- * the bank, see the bank's Dragon Coins and medals, and go to the notes.
+ * the bank, see the bank's Dragon Coins, and go to the notes.
  */
 class BankMenu(config: BankMenuConfig) : BankPage(config, "lom:gui/bankui1") {
     private val notesMenu = BankNotesMenu(config)
@@ -98,11 +97,6 @@ class BankMenu(config: BankMenuConfig) : BankPage(config, "lom:gui/bankui1") {
         val inv = gui.inventory
         val balance = bank.bankBalance(player)?.longForm() ?: UNKNOWN
         for ((slot, coin) in COIN_SLOTS.zip(BankRules.COINS)) inv.setItem(slot, coinItem(player, bank, coin, balance))
-        bank.currency("medals")?.let { medals ->
-            inv.setItem(MEDALS_SLOT, button("lom:sneakycoins_toronto_medal", "<gold>Medals", listOf(
-                "<gold>Medals: <aqua>${bank.bankBalance(player, medals)?.let { amount(it.amount()) } ?: UNKNOWN}",
-            )))
-        }
         bank.currency("dragoncoins")?.let { dragonCoins ->
             inv.setItem(DRAGON_COINS_SLOT, button("lom:items/dragoncoin_3d", "<gold>Dragon Coins", listOf(
                 "<gold>Dragon Coins: <aqua>${bank.bankBalance(player, dragonCoins)?.let { amount(it.amount()) } ?: UNKNOWN}",

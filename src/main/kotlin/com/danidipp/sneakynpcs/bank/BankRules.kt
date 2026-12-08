@@ -57,6 +57,13 @@ object BankRules {
         return null
     }
 
+    /**
+     * What depositing [itemId] tells the player, given the deposit's [worth] in words: a coin gives only the sound, as on
+     * main; a note says what was deposited.
+     */
+    fun depositMessage(itemId: String, worth: String): String? =
+        if (noteByItemId(itemId) == null) null else "You deposited $worth into your bank account."
+
     /** The next (or, with [step] -1, previous) wallet step, wrapping around at the ends. */
     fun cycleStep(current: Long, step: Int): Long {
         val list = WALLET_STEPS

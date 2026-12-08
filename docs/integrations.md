@@ -1,10 +1,21 @@
 # NPC integrations
 
-## MagicSpells currencies
+## Money: SneakyEconomy
 
-[`currencies.yml`](../src/resources/currencies.yml) owns the mappings from currency IDs to MagicSpells MagicItem IDs (`item`) and player variables (`variable`). The deployed items and variables are defined in [MagicSpells-Data](https://github.com/Team-Sneakymouse/MagicSpells-Data), on branch `dev`; check those definitions when changing a mapping.
+Every price, payout, bank balance and cash item goes through [SneakyEconomy](https://github.com/Team-Sneakymouse/SneakyEconomy), a required dependency; `money/NpcMoney.kt` is the one place that calls it. SneakyNPCs reads no money variables and makes or removes no coin, note or gold-bar item itself. Its world accounts and reasons:
 
-Currency IDs also occur in MagicItem stored-value PDC and persisted NPC Wallet balances and native-currency fields. Renaming an ID requires preserving compatibility with existing items and player data or migrating them, as well as updating deployed configurations. The stored-value keys and currency configuration format are described in [Shop Feature Design](shop-feature-design.md); NPC Wallet persistence is described in [Shop Feature Design V2](shop-feature-design-v2.md).
+| Flow | From | To | Reason |
+| --- | --- | --- | --- |
+| Buying at a shop or the tailor | carried cash, then the worn character's wallet (a player currency: the bank) | `world/sneakynpcs:buy` | `sneakynpcs:buy` (a refund: `sneakynpcs:delivery-failed`) |
+| Selling to an NPC | `world/sneakynpcs:sell` | the worn character's wallet | `sneakynpcs:sell` |
+| Bank deposit | carried coins and notes, or the wallet | `bank/<player>` | `sneakynpcs:bank-deposit` |
+| Bank withdrawal | `bank/<player>` | coins or notes in hand, or the wallet | `sneakynpcs:bank-withdraw` |
+| Quest and dialogue cash, money-variable rewards | `world/sneakynpcs:quest` | items in hand; the wallet (coin) or the bank (Dragon Coins, Street Cred, medals) | `sneakynpcs:quest` |
+| Quest and dialogue cash costs | carried cash items | `world/sneakynpcs:quest-cost` | `sneakynpcs:quest-cost` |
+
+Prices and item stored values (`store_value_currency`) name a unit of an economy currency (`penny`, `silver`, `gold`, `dragoncoins`, `streetcred`, `medals`, `goldbar`). `holywrit` (and, on Dev, `red_gems`) stays an item price outside the economy: the shop takes those items (`ShopPrices.ITEM_PRICES`). Only items priced in coin can be sold. An NPC's `wallet.currency` is a coin unit. `currencies.yml` is gone; a copy left in the data folder is not read. A shop menu's `bankDisplay` key is accepted and ignored.
+
+Quest rewards that still name `bankPenny`, `bankSilver`, `bankGold` (paid into the wallet) or `bankDragonCoin`, `bankStreetCred`, `leaderboardMedals` (paid into the bank) keep working, can only `add` whole amounts, and make the reload report one warning per NPC file. A shop requirement on one of them reads the player's bank in that unit.
 
 ## Commands and placeholders
 
@@ -27,4 +38,4 @@ Right-clicking a bank note deposits it while the player stands in the WorldGuard
 
 ## Pony credit cards
 
-Shop purchases priced in the gold family (`penny`, `silver`, `gold`) go on a pony credit card the player carries before any coins or bank are touched, the same order as a SneakyHorses auction bid. The cards are [SneakyHorses](https://github.com/Team-Sneakymouse/SneakyHorses) items; the debt is kept in [SneakyMobile](https://github.com/Team-Sneakymouse/SneakyMobile)'s one debt ledger (since 2026-12-06), where it's paid off through the Banking app. `shop/CreditCardPayments.kt` calls `com.sneakymouse.sneakymobile.api.DebtApi` (`charge`, `refund`, `cardName`). The ledger counts whole gold, so a price that isn't whole gold rounds up. SneakyMobile is an optional dependency joined to the classpath; without it shops pay as before. A purchase that can't be delivered is refunded off the card. Tailor and taxes payments don't use cards.
+Shop purchases priced in coin go on a pony credit card the player carries that takes the whole price, before carried cash or the wallet are touched, the same order as a SneakyHorses auction bid. The cards are [SneakyHorses](https://github.com/Team-Sneakymouse/SneakyHorses) items; the debt is kept in [SneakyMobile](https://github.com/Team-Sneakymouse/SneakyMobile)'s one debt ledger (since 2026-12-06), where it's paid off through the Banking app. `shop/CreditCardPayments.kt` calls `com.sneakymouse.sneakymobile.api.DebtApi` (`charge`, `refund`, `cardName`). The ledger counts whole gold, so a price that isn't whole gold rounds up. SneakyMobile is an optional dependency joined to the classpath; without it no card pays. A purchase that can't be delivered is refunded off the card, or its charge refunded. The tailor doesn't use cards.

@@ -24,8 +24,8 @@ import com.danidipp.sneakynpcs.menus.TailorButtonConfig
 import com.danidipp.sneakynpcs.menus.TailorMenu
 import com.danidipp.sneakynpcs.menus.TaxesMenu
 import com.danidipp.sneakynpcs.money.MoneyVariables
-import com.danidipp.sneakynpcs.shop.CurrencyLookup
 import com.danidipp.sneakynpcs.shop.ShopPrice
+import com.danidipp.sneakynpcs.shop.ShopPrices
 import com.danidipp.sneakynpcs.shop.VariableShopRequirement
 import com.danidipp.sneakynpcs.shop.ShopItemRequirement
 import com.danidipp.sneakynpcs.shop.ReputationShopRequirement
@@ -135,36 +135,6 @@ private fun describeConfigValue(value: Any?): String = when (value) {
     is List<*> -> "List(size=${value.size})"
     is String -> "String('$value')"
     else -> "${value::class.simpleName}($value)"
-}
-
-internal fun parseBankDisplayConfig(
-    rawBankDisplay: Any?,
-    path: String,
-    currencyLookup: CurrencyLookup,
-): Pair<List<String>, List<Component>> {
-    val errors = ValidationErrors()
-    val bankDisplay = when (rawBankDisplay) {
-        null -> emptyList()
-        is List<*> -> buildList {
-            for ((index, entry) in rawBankDisplay.withIndex()) {
-                when (entry) {
-                    !is String -> errors.add("$path.bankDisplay[$index]", "Invalid field. Expected string, got ${describeConfigValue(entry)}")
-                    else -> when {
-                        entry.isBlank() -> errors.add("$path.bankDisplay[$index]", "Cannot be blank")
-                        !currencyLookup.hasCurrency(entry) -> errors.add("$path.bankDisplay[$index]", "Unknown bank display currency '$entry'")
-                        currencyLookup.getCurrency(entry)?.variableId == null ->
-                            errors.add("$path.bankDisplay[$index]", "Currency '$entry' does not define a bank variable")
-                        else -> add(entry)
-                    }
-                }
-            }
-        }
-        else -> {
-            errors.add("$path.bankDisplay", "Invalid field. Expected list, got ${describeConfigValue(rawBankDisplay)}")
-            emptyList()
-        }
-    }
-    return Pair(bankDisplay, errors.toList())
 }
 
 internal fun parseShopRequirementConfig(
@@ -306,7 +276,7 @@ internal fun parseExternalMenuConfig(
 internal fun parseTailorMenuConfig(
     menuYaml: Map<*, *>,
     path: String,
-    currencyLookup: CurrencyLookup,
+    hasCurrency: (String) -> Boolean,
 ): Pair<TailorMenu?, List<Component>> {
     val errors = ValidationErrors()
     val allowedKeys = setOf("type", "shirt", "pants", "both")
@@ -315,9 +285,9 @@ internal fun parseTailorMenuConfig(
         errors.add(path, "Unknown tailor menu keys ${unknownKeys.joinToString(", ")}")
     }
 
-    val (shirt, shirtErrors) = parseTailorButtonConfig(menuYaml["shirt"], "$path.shirt", currencyLookup)
-    val (pants, pantsErrors) = parseTailorButtonConfig(menuYaml["pants"], "$path.pants", currencyLookup)
-    val (both, bothErrors) = parseTailorButtonConfig(menuYaml["both"], "$path.both", currencyLookup)
+    val (shirt, shirtErrors) = parseTailorButtonConfig(menuYaml["shirt"], "$path.shirt", hasCurrency)
+    val (pants, pantsErrors) = parseTailorButtonConfig(menuYaml["pants"], "$path.pants", hasCurrency)
+    val (both, bothErrors) = parseTailorButtonConfig(menuYaml["both"], "$path.both", hasCurrency)
     errors.addAll(shirtErrors)
     errors.addAll(pantsErrors)
     errors.addAll(bothErrors)
@@ -332,7 +302,7 @@ internal fun parseTailorMenuConfig(
 internal fun parseTailorButtonConfig(
     rawButton: Any?,
     path: String,
-    currencyLookup: CurrencyLookup,
+    hasCurrency: (String) -> Boolean,
 ): Pair<TailorButtonConfig?, List<Component>> {
     val errors = ValidationErrors()
     val buttonYaml = when (rawButton) {
@@ -377,7 +347,7 @@ internal fun parseTailorButtonConfig(
     val priceCurrency = buttonYaml["priceCurrency"] as? String
     if (priceCurrency.isNullOrBlank()) {
         errors.add("$path.priceCurrency", "Missing or invalid field")
-    } else if (!currencyLookup.hasCurrency(priceCurrency)) {
+    } else if (!hasCurrency(priceCurrency)) {
         errors.add("$path.priceCurrency", "Unknown currency '$priceCurrency'")
     }
 
@@ -989,32 +959,20 @@ class ConfigManager(private val plugin: SneakyNPCs) {
     private val storeCurrencyKey = NamespacedKey(MagicSpells.getInstance(), "magicspellpermanentdata_store_value_currency")
     private val storeAmountKey = NamespacedKey(MagicSpells.getInstance(), "magicspellpermanentdata_store_value_amount")
 
+    /** A shop price's currency: a unit of an economy currency, or an item price outside the economy (Holy Writ). */
+    private fun isShopCurrency(id: String): Boolean = plugin.money.knowsUnit(id) || id in ShopPrices.ITEM_PRICES
+
     // Currency errors abort the batch; NPC errors retain source IDs so reload can
     // keep each working NPC whose replacement failed validation.
     fun loadConfigs(): CompletableFuture<ConfigLoadResult> {
         configs.clear()
         return CompletableFuture.supplyAsync {
-            plugin.logger.info("Loading currencies and NPC configs...")
+            plugin.logger.info("Loading NPC configs...")
             val shopDate = currentShopDate()
             val availabilityReport = ShopOfferAvailabilityReportAccumulator(shopDate)
             latestAvailabilityReport = availabilityReport.toReport()
 
             ensureDataFolders()
-            val currenciesFile = ensureResourceConfig("currencies.yml", plugin.dataFolder)
-            val currencyErrors = plugin.currencyGraphService.loadCurrencies(currenciesFile)
-            if (currencyErrors.isNotEmpty()) {
-                val errorInfo = ConfigErrorInfo(
-                    sourceId = "currencies",
-                    title = validationTitle("Currency config", currenciesFile.absolutePath),
-                    errors = currencyErrors.map { validationDetail("currencies", it) }
-                )
-                logValidationError(errorInfo)
-                throw ConfigValidationException(
-                    validationErrors = listOf(errorInfo),
-                    message = "Currency config validation failed in ${currenciesFile.absolutePath}"
-                )
-            }
-
             val npcFolder = plugin.dataFolder.resolve("npc")
             if (!npcFolder.exists() && !npcFolder.mkdirs()) {
                 throw IllegalStateException("Failed to create npc directory at ${npcFolder.absolutePath}")
@@ -1215,8 +1173,8 @@ class ConfigManager(private val plugin: SneakyNPCs) {
         val currencyId = (walletYaml["currency"] as? String)?.takeIf { it.isNotBlank() }
         if (currencyId == null) {
             errors.add("wallet.currency", "Missing or invalid field")
-        } else if (!plugin.currencyGraphService.hasCurrency(currencyId)) {
-            errors.add("wallet.currency", "Unknown wallet currency '$currencyId'")
+        } else if (!plugin.money.isCoinUnit(currencyId)) {
+            errors.add("wallet.currency", "Unknown wallet currency '$currencyId'. Expected a coin unit: penny, silver or gold")
         }
 
         val max = parseLongValue(walletYaml["max"])
@@ -1589,12 +1547,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             errors.add(path, "Unknown shop menu keys ${unknownKeys.joinToString(", ")}")
         }
 
-        val (bankDisplayCurrencyIds, bankDisplayErrors) = parseBankDisplayConfig(
-            rawBankDisplay = menuYaml["bankDisplay"],
-            path = path,
-            currencyLookup = plugin.currencyGraphService,
-        )
-        errors.addAll(bankDisplayErrors)
+        // `bankDisplay` is accepted and ignored: nothing showed it since NPC Screens 3, and balances are the economy's now.
 
         val itemsYaml = menuYaml["items"] as? List<*> ?: run {
             errors.add("$path.items", "Missing or invalid field")
@@ -1656,7 +1609,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             .filter { it.offerId in visibleOfferIds }
             .map { it.menuItem }
 
-        return Pair(ShopMenu(items = visibleItems, bankDisplayCurrencyIds = bankDisplayCurrencyIds), errors.toList())
+        return Pair(ShopMenu(items = visibleItems), errors.toList())
     }
 
     internal fun parseShopMenuItem(itemYaml: Map<*, *>, npcId: String, path: String): Pair<ParsedShopMenuItem?, List<Component>> {
@@ -1720,7 +1673,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             val (configuredPrice, priceErrors) = parseShopConfiguredPrice(
                 rawPrice = itemYaml["price"],
                 path = "$path.price",
-                hasCurrency = plugin.currencyGraphService::hasCurrency,
+                hasCurrency = ::isShopCurrency,
             )
             if (priceErrors.isNotEmpty() || configuredPrice == null) {
                 errors.addAll(priceErrors)
@@ -1738,7 +1691,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                 errors.add("$path.price.currency", "Missing price currency PDC '$msKey' on '$itemId'")
                 return Pair(null, errors)
             }
-            if (!plugin.currencyGraphService.hasCurrency(currencyId)) {
+            if (!isShopCurrency(currencyId)) {
                 errors.add("$path.price.currency", "Unknown currency '$currencyId' in item '$itemId'")
                 return Pair(null, errors)
             }
@@ -1830,7 +1783,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
     }
 
     fun parseTailorMenu(menuYaml: Map<*, *>, path: String): Pair<TailorMenu?, List<Component>> {
-        return parseTailorMenuConfig(menuYaml, path, plugin.currencyGraphService)
+        return parseTailorMenuConfig(menuYaml, path, plugin.money::knowsUnit)
     }
 
     /** Taxes are not in the first version of the economy (statement 66): the menu only says they are coming soon. */

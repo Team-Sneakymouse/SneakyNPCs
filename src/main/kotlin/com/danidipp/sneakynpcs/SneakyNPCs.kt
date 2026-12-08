@@ -4,7 +4,6 @@ import com.danidipp.sneakynpcs.bank.BankNoteListener
 import com.danidipp.sneakynpcs.bank.BankService
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.shop.BalanceService
-import com.danidipp.sneakynpcs.shop.CurrencyGraphService
 import com.danidipp.sneakynpcs.shop.NpcWalletService
 import com.danidipp.sneakynpcs.shop.RequirementService
 import com.danidipp.sneakynpcs.shop.ShopItemStockService
@@ -32,7 +31,6 @@ class SneakyNPCs : JavaPlugin() {
     )
     lateinit var configManager: ConfigManager
     lateinit var persistenceManager: PersistenceManager
-    lateinit var currencyGraphService: CurrencyGraphService
     lateinit var balanceService: BalanceService
     lateinit var requirementService: RequirementService
     lateinit var npcWalletService: NpcWalletService
@@ -59,22 +57,22 @@ class SneakyNPCs : JavaPlugin() {
         money = NpcMoney(SneakyEconomy.books(), SneakyEconomy.counter(), SneakyEconomy.currencies(), logger)
         configManager = ConfigManager(this)
         persistenceManager = PersistenceManager(this)
-        currencyGraphService = CurrencyGraphService(this)
         balanceService = BalanceService()
         // a requirement on an old money variable reads the player's bank through the economy
         requirementService = RequirementService { player, name -> money.moneyVariableValue(player.uniqueId, name) ?: Variables.getNumber(player, name) }
-        npcWalletService = NpcWalletService(currencyGraphService)
+        npcWalletService = NpcWalletService(money.coin)
         shopItemStockService = ShopItemStockService()
         inventoryTransactionLogger = CoreProtectInventoryTransactionLogger.create(this) ?: NoOpInventoryTransactionLogger
         questDebugService = QuestDebugService()
         shopTransactionService = ShopTransactionService(
-            currencyGraphService,
+            money,
             balanceService,
             requirementService,
             npcWalletService,
             shopItemStockService,
             inventoryTransactionLogger,
             SneakyMobileCreditCards(),
+            logger,
         )
         bankService = BankService(this)
 

@@ -2,9 +2,8 @@ package com.danidipp.sneakynpcs.menus
 
 import com.danidipp.sneakynpcs.NPCGui
 import com.danidipp.sneakynpcs.PlayerData
-import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
+import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.shop.ShopPrice
-import com.danidipp.sneakynpcs.shop.ShopTransactionService
 import me.clip.placeholderapi.PlaceholderAPI
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -69,13 +68,24 @@ class TailorMenu(
             return
         }
 
-        when (val chargeResult = gui.plugin.shopTransactionService.charge(player, buttonConfig.price)) {
-            is ShopTransactionService.PurchaseResult.Failure -> {
-                player.sendMessage(Component.text(chargeResult.message, NamedTextColor.RED))
-                return
-            }
-            is ShopTransactionService.PurchaseResult.Success -> {
-                ShopMessageFormatter.buildSpentTotalsMessage(gui.plugin.currencyGraphService, chargeResult.spent)?.let(player::sendMessage)
+        val answer = gui.plugin.shopTransactionService.charge(player, buttonConfig.price)
+        NpcMoney.message(answer)?.let { message ->
+            player.sendMessage(Component.text(message, NamedTextColor.RED))
+            return
+        }
+        val paid = (answer as? NpcMoney.Answer.Done)?.paid
+        paid?.let { player.sendMessage(Component.text("You paid ${it.taken().longForm()}.", NamedTextColor.YELLOW)) }
+        // what was paid comes back if the tailor can't be opened
+        val refund = { why: String ->
+            val entry = paid?.entry()?.orElse(null)
+            if (entry != null) {
+                gui.plugin.money.refund(entry, NpcMoney.DELIVERY_FAILED).whenComplete { posted, error ->
+                    if (error == null && posted.ok()) {
+                        if (player.isOnline) player.sendMessage(Component.text("You got your ${paid.taken().longForm()} back.", NamedTextColor.YELLOW))
+                    } else {
+                        gui.plugin.logger.severe("Refunding ${paid.taken()} to ${player.name} for the tailor ($why) failed: ${error ?: posted}")
+                    }
+                }
             }
         }
 
@@ -83,6 +93,7 @@ class TailorMenu(
         gui.plugin.server.scheduler.runTaskLater(gui.plugin, Runnable {
             if (!player.isOnline) {
                 gui.plugin.logger.warning("Player '${player.name}' went offline before tailor command '$command' could be dispatched")
+                refund("went offline")
                 return@Runnable
             }
 
@@ -93,6 +104,7 @@ class TailorMenu(
                 if (dispatched) return@Runnable
 
                 gui.plugin.logger.warning("Failed to dispatch tailor command '$command' for player '${player.name}'")
+                refund("dispatch failed")
                 player.sendMessage(
                     gui.plugin.prefix.append(
                         Component.text("Failed to open tailor menu. Please tell Dani.", NamedTextColor.RED)

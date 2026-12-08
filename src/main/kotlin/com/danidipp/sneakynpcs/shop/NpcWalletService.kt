@@ -3,48 +3,39 @@ package com.danidipp.sneakynpcs.shop
 import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.NpcWalletState
 import com.danidipp.sneakynpcs.PlayerData
-import java.math.BigInteger
+import com.sneakyeconomy.api.money.Currency
 
+/**
+ * An NPC's till ("wallet" in config and on the hub): how much the NPC still pays this player for what they sell. It is
+ * SneakyNPCs' own number, kept per player and NPC in the player file, not an account of the economy (statement 67): a
+ * sale's money comes new from the world, at most what the till allows, and a restock creates no money. The till counts
+ * in the economy's coin currency; its config (`wallet.currency`, `max`, `restockAmount`) names a coin unit, and the
+ * player file keeps it split into units, native unit first, as before.
+ */
 class NpcWalletService(
-    private val currencyLookup: CurrencyLookup,
+    private val coin: Currency,
 ) {
     sealed class SpendResult {
         object Success : SpendResult()
         data class Failure(val message: String) : SpendResult()
     }
 
+    /** What the till pays this player now, in base units of coin, after any restock. */
+    fun available(playerData: PlayerData, npc: NPC, nowMillis: Long = System.currentTimeMillis()): Long =
+        total(getOrCreateRestockedWallet(playerData, npc, nowMillis))
+
+    /** Lowers the till by [saleBase] base units of coin; fails (unchanged) if it doesn't hold that much. */
     fun spendForSale(
         playerData: PlayerData,
         npc: NPC,
-        saleCurrencyId: String,
-        saleUnits: Long,
+        saleBase: Long,
         nowMillis: Long = System.currentTimeMillis(),
     ): SpendResult {
-        if (saleUnits <= 0L) return SpendResult.Failure("Invalid sale value.")
-
-        val nativeCurrencyId = npc.wallet.currencyId
-        if (!currencyLookup.isConvertible(nativeCurrencyId, saleCurrencyId)) {
-            return SpendResult.Failure("This NPC cannot pay in that currency.")
-        }
-
-        val saleAtomic = currencyLookup.getAtomicValue(saleCurrencyId)
-            ?.multiply(BigInteger.valueOf(saleUnits))
-            ?: return SpendResult.Failure("This item has an invalid currency graph.")
-
-        val currentState = getOrCreateRestockedWallet(playerData, npc, nowMillis)
-        val component = currencyLookup.getConvertibleCurrencies(nativeCurrencyId)
-        val totalAtomic = calculateTotalAtomic(currentState, component)
-        if (totalAtomic < saleAtomic) {
-            return SpendResult.Failure("This NPC does not have enough money.")
-        }
-
-        val debitedState = currentState.copy(
-            balances = normalizeBalances(
-                nativeCurrencyId = nativeCurrencyId,
-                totalAtomic = totalAtomic.subtract(saleAtomic)
-            ).toMutableMap()
-        )
-        playerData.setNpcWalletState(npc.id, debitedState)
+        if (saleBase <= 0L) return SpendResult.Failure("Invalid sale value.")
+        val current = getOrCreateRestockedWallet(playerData, npc, nowMillis)
+        val total = total(current)
+        if (total < saleBase) return SpendResult.Failure("This NPC does not have enough money.")
+        playerData.setNpcWalletState(npc.id, current.copy(balances = split(npc.wallet.currencyId, total - saleBase).toMutableMap()))
         return SpendResult.Success
     }
 
@@ -54,7 +45,6 @@ class NpcWalletService(
         nowMillis: Long = System.currentTimeMillis(),
     ): NpcWalletState {
         val nativeCurrencyId = npc.wallet.currencyId
-        val maxAtomic = nativeAtomicValue(nativeCurrencyId).multiply(BigInteger.valueOf(npc.wallet.max))
         val existingState = playerData.getNpcWalletState(npc.id)
         val startingState = when {
             existingState == null || existingState.nativeCurrencyId != nativeCurrencyId -> NpcWalletState(
@@ -65,7 +55,7 @@ class NpcWalletService(
             else -> existingState
         }
 
-        val normalizedState = restockAndNormalize(startingState, npc, nowMillis, maxAtomic)
+        val normalizedState = restockAndNormalize(startingState, npc, nowMillis)
         if (existingState != normalizedState) {
             playerData.setNpcWalletState(npc.id, normalizedState)
         }
@@ -82,104 +72,82 @@ class NpcWalletService(
         val state = NpcWalletState(
             nativeCurrencyId = npc.wallet.currencyId,
             lastRestockAtEpochMillis = nowMillis,
-            balances = if (clampedAmount > 0L) {
-                mutableMapOf(npc.wallet.currencyId to clampedAmount)
-            } else {
-                mutableMapOf()
-            }
+            balances = if (clampedAmount > 0L) mutableMapOf(npc.wallet.currencyId to clampedAmount) else mutableMapOf()
         )
         playerData.setNpcWalletState(npc.id, state)
         return state
     }
 
-    /** How full npc's wallet is (0..1 of its max) and when it's full again (null when full or it never restocks). */
+    /** How full npc's till is (0..1 of its max) and when it's full again (null when full or it never restocks). */
     fun fill(playerData: PlayerData, npc: NPC, nowMillis: Long = System.currentTimeMillis()): Pair<Double, Long?> {
-        val nativeCurrencyId = npc.wallet.currencyId
         val state = getOrCreateRestockedWallet(playerData, npc, nowMillis)
-        val maxAtomic = nativeAtomicValue(nativeCurrencyId).multiply(BigInteger.valueOf(npc.wallet.max))
-        if (maxAtomic <= BigInteger.ZERO) return 1.0 to null
-        val totalAtomic = calculateTotalAtomic(state, currencyLookup.getConvertibleCurrencies(nativeCurrencyId)).min(maxAtomic)
-        val fraction = totalAtomic.toDouble() / maxAtomic.toDouble()
-        if (totalAtomic >= maxAtomic || npc.wallet.restockAmount <= 0L || npc.wallet.restockIntervalSeconds <= 0L) return fraction to null
-        val perInterval = nativeAtomicValue(nativeCurrencyId).multiply(BigInteger.valueOf(npc.wallet.restockAmount))
-        val intervals = maxAtomic.subtract(totalAtomic).add(perInterval).subtract(BigInteger.ONE).divide(perInterval).toLongSafe()
+        val max = maxBase(npc)
+        if (max <= 0L) return 1.0 to null
+        val total = total(state).coerceAtMost(max)
+        val fraction = total.toDouble() / max.toDouble()
+        if (total >= max || npc.wallet.restockAmount <= 0L || npc.wallet.restockIntervalSeconds <= 0L) return fraction to null
+        val perInterval = unitValue(npc.wallet.currencyId) * npc.wallet.restockAmount
+        val intervals = (max - total + perInterval - 1) / perInterval
         return fraction to state.lastRestockAtEpochMillis + intervals * npc.wallet.restockIntervalSeconds * 1000L
     }
 
-    private fun restockAndNormalize(
-        state: NpcWalletState,
-        npc: NPC,
-        nowMillis: Long,
-        maxAtomic: BigInteger,
-    ): NpcWalletState {
-        val nativeCurrencyId = npc.wallet.currencyId
-        var totalAtomic = calculateTotalAtomic(state, currencyLookup.getConvertibleCurrencies(nativeCurrencyId))
+    private fun restockAndNormalize(state: NpcWalletState, npc: NPC, nowMillis: Long): NpcWalletState {
+        val max = maxBase(npc)
+        var total = total(state)
         var lastRestockAt = state.lastRestockAtEpochMillis
 
-        if (totalAtomic >= maxAtomic) {
-            totalAtomic = maxAtomic
+        if (total >= max) {
+            total = max
             lastRestockAt = nowMillis
         } else if (npc.wallet.restockAmount > 0L && npc.wallet.restockIntervalSeconds > 0L) {
             val intervalMillis = npc.wallet.restockIntervalSeconds * 1000L
-            val elapsedMillis = (nowMillis - lastRestockAt).coerceAtLeast(0L)
-            val elapsedIntervals = elapsedMillis / intervalMillis
+            val elapsedIntervals = (nowMillis - lastRestockAt).coerceAtLeast(0L) / intervalMillis
             if (elapsedIntervals > 0L) {
-                val addedAtomic = nativeAtomicValue(nativeCurrencyId)
-                    .multiply(BigInteger.valueOf(npc.wallet.restockAmount))
-                    .multiply(BigInteger.valueOf(elapsedIntervals))
-                totalAtomic = totalAtomic.add(addedAtomic).min(maxAtomic)
-                lastRestockAt = if (totalAtomic >= maxAtomic) {
-                    nowMillis
-                } else {
-                    lastRestockAt + elapsedIntervals * intervalMillis
-                }
+                val added = saturatingTimes(unitValue(npc.wallet.currencyId) * npc.wallet.restockAmount, elapsedIntervals)
+                total = if (added >= max - total) max else total + added
+                lastRestockAt = if (total >= max) nowMillis else lastRestockAt + elapsedIntervals * intervalMillis
             }
         }
 
         return NpcWalletState(
-            nativeCurrencyId = nativeCurrencyId,
+            nativeCurrencyId = npc.wallet.currencyId,
             lastRestockAtEpochMillis = lastRestockAt,
-            balances = normalizeBalances(nativeCurrencyId, totalAtomic).toMutableMap()
+            balances = split(npc.wallet.currencyId, total).toMutableMap()
         )
     }
 
-    private fun calculateTotalAtomic(state: NpcWalletState, component: Set<String>): BigInteger {
-        var total = BigInteger.ZERO
-        for ((currencyId, units) in state.balances) {
-            if (units <= 0L || currencyId !in component) continue
-            val atomicValue = currencyLookup.getAtomicValue(currencyId) ?: continue
-            total = total.add(atomicValue.multiply(BigInteger.valueOf(units)))
-        }
-        return total
-    }
+    /** The till's worth in base units; a unit that isn't one of the coin's (an old `diamond`) counts nothing. */
+    private fun total(state: NpcWalletState): Long =
+        state.balances.entries.sumOf { (unit, count) -> if (count <= 0L) 0L else saturatingTimes(unitValueOrZero(unit), count) }
 
-    private fun normalizeBalances(nativeCurrencyId: String, totalAtomic: BigInteger): Map<String, Long> {
-        if (totalAtomic <= BigInteger.ZERO) return emptyMap()
-
-        var remaining = totalAtomic
-        val normalized = linkedMapOf<String, Long>()
-        for (currency in currencyLookup.getWalletCurrencies(nativeCurrencyId)) {
-            val atomicValue = currencyLookup.getAtomicValue(currency.id) ?: continue
-            if (atomicValue <= BigInteger.ZERO) continue
-            val units = remaining.divide(atomicValue)
-            if (units > BigInteger.ZERO) {
-                normalized[currency.id] = units.toLongSafe()
-                remaining = remaining.mod(atomicValue)
+    /** [total] base units as counts of coin units, the native unit first and then the others from largest down. */
+    private fun split(nativeUnitId: String, total: Long): Map<String, Long> {
+        if (total <= 0L) return emptyMap()
+        var remaining = total
+        val out = linkedMapOf<String, Long>()
+        val order = listOf(nativeUnitId) + coin.units().map { it.id() }.filter { it != nativeUnitId }
+        for (unit in order) {
+            val value = unitValueOrZero(unit)
+            if (value <= 0L) continue
+            val count = remaining / value
+            if (count > 0L) {
+                out[unit] = count
+                remaining %= value
             }
         }
-        return normalized
+        return out
     }
 
-    private fun nativeAtomicValue(nativeCurrencyId: String): BigInteger {
-        return currencyLookup.getAtomicValue(nativeCurrencyId)
-            ?: error("Validated wallet currency '$nativeCurrencyId' is missing an atomic value")
-    }
+    private fun maxBase(npc: NPC): Long = saturatingTimes(unitValue(npc.wallet.currencyId), npc.wallet.max)
 
-    private fun BigInteger.toLongSafe(): Long {
-        return try {
-            longValueExact()
-        } catch (_: ArithmeticException) {
-            Long.MAX_VALUE
-        }
+    private fun unitValueOrZero(unitId: String): Long = coin.unit(unitId).map { it.value() }.orElse(0L)
+
+    private fun unitValue(unitId: String): Long =
+        coin.unit(unitId).map { it.value() }.orElseThrow { IllegalStateException("Validated till unit '$unitId' is not a coin unit") }
+
+    private fun saturatingTimes(a: Long, b: Long): Long = try {
+        Math.multiplyExact(a, b)
+    } catch (_: ArithmeticException) {
+        Long.MAX_VALUE
     }
 }

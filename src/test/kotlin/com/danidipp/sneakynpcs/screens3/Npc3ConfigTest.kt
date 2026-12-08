@@ -53,7 +53,7 @@ class Npc3ConfigTest {
 
     @Test
     fun `Quests comes before the shops, which get the wares icon unless the table sets a crest`() {
-        val root = SelectionMenu("main", listOf(ShopMenu(emptyList(), emptyList()), ShopMenu(emptyList(), emptyList())))
+        val root = SelectionMenu("main", listOf(ShopMenu(emptyList()), ShopMenu(emptyList())))
         val entry = YamlConfiguration().apply {
             set("labels.shop", "Deeds & Property")
             set("labels.shop2", "Brickton")

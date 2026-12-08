@@ -2,6 +2,7 @@ package com.danidipp.sneakynpcs
 
 import com.danidipp.sneakynpcs.menus.NPCQuestCommandReward
 import com.danidipp.sneakynpcs.menus.NPCQuestItemReward
+import com.danidipp.sneakynpcs.menus.NPCQuestMappedReward
 import com.danidipp.sneakynpcs.menus.NPCQuestReputationReward
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableOperation
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableReward
@@ -275,15 +276,40 @@ class ConfigManagerQuestRewardValidationTest {
     }
 
     @Test
-    fun `quest rewards can only add whole amounts of an old money variable`() {
+    fun `a money variable reward that isn't a whole add is skipped, not an error`() {
         val (set, setErrors) = parseReward(mapOf("variable" to "bankGold", "operation" to "set", "amount" to 5))
         val (half, halfErrors) = parseReward(mapOf("variable" to "bankGold", "operation" to "add", "amount" to 1.5))
 
-        assertNull(set)
-        assertNull(half)
-        val expected = listOf(" - rootMenu.quests[0].reward[0].variable: 'bankGold' is money now; a reward can only add a whole, positive amount of it")
-        assertEquals(expected, setErrors.map(serializer::serialize))
-        assertEquals(expected, halfErrors.map(serializer::serialize))
+        assertTrue(setErrors.isEmpty() && halfErrors.isEmpty())
+        assertNull(assertIs<NPCQuestMappedReward>(set).reward)
+        assertNull(assertIs<NPCQuestMappedReward>(half).reward)
+    }
+
+    @Test
+    fun `a command that adds old money becomes the economy reward instead of running`() {
+        val (reward, errors) = parseReward(mapOf("command" to "ms variable modify bankDragonCoin %player_name% 300", "asConsole" to true))
+
+        assertTrue(errors.isEmpty(), errors.joinToString())
+        val mapped = assertIs<NPCQuestMappedReward>(reward)
+        assertEquals(NPCQuestVariableReward("bankDragonCoin", NPCQuestVariableOperation.ADD, 300.0), mapped.reward)
+    }
+
+    @Test
+    fun `a command that gives a cash item becomes an item reward issued by the economy`() {
+        val (reward, _) = parseReward(mapOf("command" to "ms magicitem money-silver 5 %player_name%", "asConsole" to true))
+
+        val mapped = assertIs<NPCQuestMappedReward>(reward)
+        val item = assertIs<NPCQuestItemReward>(mapped.reward)
+        assertEquals(5, item.amount)
+    }
+
+    @Test
+    fun `a command that sets old money is skipped and any other command still runs`() {
+        val (skipped, _) = parseReward(mapOf("command" to "ms variable modify bankGold %player_name% =0"))
+        val (other, _) = parseReward(mapOf("command" to "ms cast as %player_name% npc-QuestReward-AllXP"))
+
+        assertNull(assertIs<NPCQuestMappedReward>(skipped).reward)
+        assertIs<NPCQuestCommandReward>(other)
     }
 
     @Test
@@ -403,6 +429,7 @@ class ConfigManagerQuestRewardValidationTest {
         path = "rootMenu.quests[0].reward",
         itemLookup = { itemId -> if (itemId == "money-silver") magicItem else null },
         hasVariable = { variableName -> variableName == "shop_lumberjack_unlocked" },
+        isCash = { it.startsWith("money-") },
     )
 
     private fun parseReward(rewardYaml: Map<*, *>) = parseQuestMenuQuestRewardConfig(
@@ -410,5 +437,6 @@ class ConfigManagerQuestRewardValidationTest {
         path = "rootMenu.quests[0].reward[0]",
         itemLookup = { itemId -> if (itemId == "money-silver") magicItem else null },
         hasVariable = { variableName -> variableName == "shop_lumberjack_unlocked" },
+        isCash = { it.startsWith("money-") },
     )
 }

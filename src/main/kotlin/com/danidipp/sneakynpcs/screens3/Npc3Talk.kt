@@ -4,7 +4,8 @@ package com.danidipp.sneakynpcs.screens3
 import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.SneakyNPCs
 import com.danidipp.sneakynpcs.money.NpcMoney
-import com.danidipp.sneakynpcs.money.Pockets
+import com.danidipp.sneakynpcs.money.QuestCash
+import com.danidipp.sneakynpcs.talk.TalkCosts
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
@@ -102,8 +103,10 @@ internal class Npc3Talk(
         val next = dialogue.nodes[id] ?: return leave()
         node = next
         if (!next.once || !DialogueMemory.heardNode(player, npc.id, next.id)) {
-            run(next.actions)
-            if (next.once) DialogueMemory.markHeard(player, npc.id, next.id)
+            // the node's cash cost first: refused, none of its actions run (and a once node stays unheard)
+            if (TalkCosts.step(cashCost(next.actions), ::payCash) { run(next.actions) } && next.once) {
+                DialogueMemory.markHeard(player, npc.id, next.id)
+            }
         }
         options = visible(next)
         pages = wrap(fill(pickText(next))).ifEmpty { listOf(listOf("")) }
@@ -315,6 +318,11 @@ internal class Npc3Talk(
         val from = node?.id ?: ""
         // a turn-in: the items must still be there (they may have been dropped since the answers showed)
         if (!passes(option.conditions.filterIsInstance<Condition.Has>()) || !canPay(option.actions)) return enter(from)
+        // the answer's coins, notes and gold bars go to the economy first; refused, nothing of the answer happens
+        if (!TalkCosts.step(cashCost(option.actions), ::payCash) { picked(option, from) }) enter(from)
+    }
+
+    private fun picked(option: DialogueOption, from: String) {
         if (option.once) DialogueMemory.markPicked(player, npc.id, option.id)
         if (option.daily != null) DialogueMemory.markPickedToday(player, npc.id, option.id, today())
         ChronicleEvent.of("sneakynpcs.talk_choice").actor(player).targetNamed("npc:${npc.id.lowercase()}")
@@ -379,7 +387,8 @@ internal class Npc3Talk(
                     run(listOf(a.action))
                 }
                 is Action.GiveItem -> give(a)
-                is Action.TakeItem -> take(a)
+                is Action.TakeItem -> if (!plugin.money.isCash(a.item)) take(a) // cash was paid before the step ran
+                is Action.Money -> moneyReward(a)
                 is Action.Reputation -> plugin.persistenceManager.dataCache[player.uniqueId]?.addReputation(npc.id, a.amount)
                 is Action.SetFlag -> {
                     if (a.set && a.flag.endsWith(Dialogue.DONE) && !DialogueMemory.hasFlag(player, a.flag)) questCompleted = true
@@ -402,18 +411,21 @@ internal class Npc3Talk(
     private fun canPay(actions: List<Action>) = actions.map { if (it is Action.Once) it.action else it }.filterIsInstance<Action.TakeItem>()
         .groupBy { it.item }.all { (item, takes) -> carried(item) >= takes.sumOf { it.amount } }
 
-    private fun take(a: Action.TakeItem) {
-        // a coin, note or gold bar is taken through the economy, into world/sneakynpcs:quest-cost
-        if (plugin.money.isCash(a.item)) {
-            val have = minOf(a.amount, carried(a.item))
-            if (have < a.amount) plugin.logger.warning("Dialogue '${npc.id}': ${player.name} was ${a.amount - have} short of ${a.item}")
-            if (have <= 0) return
-            NpcMoney.message(plugin.money.questCost(player.uniqueId, mapOf(a.item to have)))?.let { message ->
-                plugin.logger.warning("Dialogue '${npc.id}': taking ${have}x ${a.item} from ${player.name} failed: $message")
-                player.sendMessage(plugin.prefix.append(Component.text(message, NamedTextColor.RED)))
-            }
-            return
+    private fun cashCost(actions: List<Action>) =
+        TalkCosts.cash(actions, plugin.money::isCash) { DialogueMemory.pickedOnce(player, npc.id, "do/${it.key}") }
+
+    private fun payCash(cost: Map<String, Int>) = QuestCash.take(plugin, player, cost, "Dialogue '${npc.id}'")
+
+    /** A command that once ran `ms variable modify` on old money, paid through the economy now. */
+    private fun moneyReward(a: Action.Money) {
+        val answer = plugin.money.questVariableReward(player.uniqueId, a.variable, a.amount) ?: return
+        NpcMoney.message(answer)?.let { message ->
+            plugin.logger.severe("Dialogue '${npc.id}': ${a.amount} ${a.variable} for ${player.name} was not paid: $message")
+            player.sendMessage(plugin.prefix.append(Component.text("Your ${a.variable} reward was not paid: $message", NamedTextColor.RED)))
         }
+    }
+
+    private fun take(a: Action.TakeItem) {
         val removed = com.danidipp.sneakynpcs.talk.QuestBook.take(player, a.item, a.amount)
         val short = a.amount - removed.sumOf { it.amount }
         if (short > 0) plugin.logger.warning("Dialogue '${npc.id}': ${player.name} was $short short of ${a.item}")
@@ -423,14 +435,8 @@ internal class Npc3Talk(
     private fun give(a: Action.GiveItem) {
         // a coin, note or gold bar is still handed over as the item, made by the economy from world/sneakynpcs:quest
         if (plugin.money.isCash(a.item)) {
-            when (val answer = plugin.money.questCash(player.uniqueId, mapOf(a.item to a.amount))) {
-                is NpcMoney.Answer.Done -> plugin.inventoryTransactionLogger.log(player = player, addedItems = Pockets.give(player, answer.items))
-                else -> {
-                    val message = NpcMoney.message(answer)
-                    plugin.logger.severe("Dialogue '${npc.id}': ${a.amount}x ${a.item} for ${player.name} was not handed over: $message")
-                    player.sendMessage(plugin.prefix.append(Component.text("Your ${a.amount}x ${a.item} was not handed over: $message", NamedTextColor.RED)))
-                }
-            }
+            val given = QuestCash.give(plugin, player, a.item, a.amount, "Dialogue '${npc.id}'")
+            if (given.isNotEmpty()) plugin.inventoryTransactionLogger.log(player = player, addedItems = given)
             return
         }
         val given = com.danidipp.sneakynpcs.talk.QuestBook.give(player, a.item, a.amount) ?: run {

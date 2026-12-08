@@ -1,5 +1,7 @@
 package com.danidipp.sneakynpcs.talk
 
+import com.danidipp.sneakynpcs.SneakyNPCs
+import com.danidipp.sneakynpcs.money.Pockets
 import com.sneakyitems.util.magicitems.MagicItemBehaviorKeys
 import com.sneakyitems.util.magicitems.MagicItems
 import org.bukkit.entity.Player
@@ -48,9 +50,14 @@ object QuestBook {
     fun readyAt(player: Player, npcId: String): Active? =
         active(player).firstOrNull { it.npcId.equals(npcId, ignoreCase = true) && ready(player, it.quest) }
 
-    /** How many of MagicItem [item] the player carries. */
-    fun carried(player: Player, item: String): Int =
-        player.inventory.contents.sumOf { s -> if (s != null && MagicItemBehaviorKeys.readMagicItemName(s) == item) s.amount else 0 }
+    /**
+     * How many of MagicItem [item] the player carries. Cash (coins, notes, gold bars) counts only where the economy's
+     * counter takes it from (storage slots and the off-hand), so a step is never offered that the counter then refuses.
+     */
+    fun carried(player: Player, item: String): Int {
+        if (SneakyNPCs.getInstance().money.isCash(item)) return Pockets.count(player, item)
+        return player.inventory.contents.sumOf { s -> if (s != null && MagicItemBehaviorKeys.readMagicItemName(s) == item) s.amount else 0 }
+    }
 
     /** Removes up to [amount] of MagicItem [item]; returns what was taken (for the transaction log). */
     fun take(player: Player, item: String, amount: Int): List<ItemStack> {

@@ -16,6 +16,7 @@ import com.danidipp.sneakynpcs.menus.NPCQuestReputationReward
 import com.danidipp.sneakynpcs.menus.NPCQuestReward
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableOperation
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableReward
+import com.danidipp.sneakynpcs.menus.NPCQuestMappedReward
 import com.danidipp.sneakynpcs.menus.QuestMenu
 import com.danidipp.sneakynpcs.menus.SelectionMenu
 import com.danidipp.sneakynpcs.menus.ShopMenu
@@ -23,6 +24,7 @@ import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.menus.TailorButtonConfig
 import com.danidipp.sneakynpcs.menus.TailorMenu
 import com.danidipp.sneakynpcs.menus.TaxesMenu
+import com.danidipp.sneakynpcs.money.MoneyCommands
 import com.danidipp.sneakynpcs.money.MoneyVariables
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.ShopPrices
@@ -456,6 +458,7 @@ internal fun parseQuestMenuQuestRewardsConfig(
     path: String,
     itemLookup: (String) -> MagicItem?,
     hasVariable: (String) -> Boolean,
+    isCash: (String) -> Boolean = { false },
 ): Pair<List<NPCQuestReward>, List<Component>> {
     val errors = ValidationErrors()
     val rewardsYaml = rawRewards as? List<*> ?: run {
@@ -479,6 +482,7 @@ internal fun parseQuestMenuQuestRewardsConfig(
             path = "$path[$rewardIndex]",
             itemLookup = itemLookup,
             hasVariable = hasVariable,
+            isCash = isCash,
         )
         errors.addAll(rewardErrors)
         if (reward != null) rewards.add(reward)
@@ -492,6 +496,7 @@ internal fun parseQuestMenuQuestRewardConfig(
     path: String,
     itemLookup: (String) -> MagicItem?,
     hasVariable: (String) -> Boolean,
+    isCash: (String) -> Boolean = { false },
 ): Pair<NPCQuestReward?, List<Component>> {
     val errors = ValidationErrors()
     val hasItem = rewardYaml["item"] != null
@@ -511,7 +516,7 @@ internal fun parseQuestMenuQuestRewardConfig(
     } else if (hasReputation) {
         parseQuestMenuQuestReputationRewardConfig(rewardYaml, path)
     } else {
-        parseQuestMenuQuestCommandRewardConfig(rewardYaml, path)
+        parseQuestMenuQuestCommandRewardConfig(rewardYaml, path, itemLookup, isCash)
     }
 }
 
@@ -585,15 +590,20 @@ private fun parseQuestMenuQuestVariableRewardConfig(
         errors.add("$path.amount", "Missing or invalid field")
     }
 
-    // An old money variable is paid through SneakyEconomy now: it can only be added to, in whole units.
-    if (variableName != null && MoneyVariables.isMoney(variableName) && operation != null && amount != null &&
-        (operation != NPCQuestVariableOperation.ADD || amount < 0 || amount % 1.0 != 0.0)
-    ) {
-        errors.add("$path.variable", "'$variableName' is money now; a reward can only add a whole, positive amount of it")
-    }
-
     if (errors.isNotEmpty() || variableName.isNullOrBlank() || operation == null || amount == null) {
         return Pair(null, errors.toList())
+    }
+    // An old money variable is paid through SneakyEconomy now: it can only be added to, in whole units. Any other use
+    // is skipped with a warning, so one such line doesn't take the whole NPC out.
+    if (MoneyVariables.isMoney(variableName) && (operation != NPCQuestVariableOperation.ADD || amount < 0 || amount % 1.0 != 0.0)) {
+        return Pair(
+            NPCQuestMappedReward(
+                "variable: $variableName, operation: ${operation.name.lowercase()}, amount: $amount",
+                "skipped: '$variableName' is money now, and a reward can only add a whole, positive amount of it",
+                null,
+            ),
+            errors.toList(),
+        )
     }
     return Pair(
         NPCQuestVariableReward(variableName = variableName, operation = operation, amount = amount),
@@ -628,6 +638,8 @@ private fun parseQuestMenuQuestReputationRewardConfig(
 private fun parseQuestMenuQuestCommandRewardConfig(
     rewardYaml: Map<*, *>,
     path: String,
+    itemLookup: (String) -> MagicItem?,
+    isCash: (String) -> Boolean,
 ): Pair<NPCQuestReward?, List<Component>> {
     val errors = ValidationErrors()
     val allowedKeys = setOf("command", "asConsole")
@@ -653,7 +665,17 @@ private fun parseQuestMenuQuestCommandRewardConfig(
     if (errors.isNotEmpty() || command.isNullOrBlank()) {
         return Pair(null, errors.toList())
     }
-    return Pair(NPCQuestCommandReward(command = command, asConsole = asConsole), errors.toList())
+    // A command that moved old money is not run: it becomes the economy payment a typed reward makes, or is skipped.
+    val found = MoneyCommands.classify(command, isCash)
+    val mapped: NPCQuestReward? = when (found) {
+        MoneyCommands.Found.NotMoney -> return Pair(NPCQuestCommandReward(command = command, asConsole = asConsole), errors.toList())
+        is MoneyCommands.Found.Variable -> NPCQuestVariableReward(found.variable, NPCQuestVariableOperation.ADD, found.amount.toDouble())
+        is MoneyCommands.Found.Cash -> itemLookup(found.item)?.let { NPCQuestItemReward(it, found.amount) }
+        is MoneyCommands.Found.Skip -> null
+    }
+    val how = if (mapped == null && found !is MoneyCommands.Found.Skip) "skipped (unknown item); write it as an item reward"
+    else MoneyCommands.howToWrite(found)
+    return Pair(NPCQuestMappedReward("command: $command", how, mapped), errors.toList())
 }
 
 internal fun validateShopItemIdForStockPersistence(itemId: String): String? {
@@ -1135,15 +1157,20 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             )
         }
         errors.addAll(menuErrors)
-        val moneyRewards = rootMenu?.let(::menuTree).orEmpty().filterIsInstance<QuestMenu>()
-            .flatMap { it.quests }.flatMap { it.rewards }.filterIsInstance<NPCQuestVariableReward>()
-            .map { it.variableName }.filter(MoneyVariables::isMoney).distinct()
-        if (moneyRewards.isNotEmpty()) {
-            warnings += validationWarningDetail(
-                "rootMenu",
-                "Quest rewards name the old money variables ${moneyRewards.joinToString(", ")}. They are paid through " +
-                    "SneakyEconomy (coins into the wallet, the rest into the bank); rewrite them as item rewards or another reward.",
-            )
+        val quests = rootMenu?.let(::menuTree).orEmpty().filterIsInstance<QuestMenu>().flatMap { it.quests }
+        val moneyLines = quests.flatMap { quest ->
+            quest.rewards.mapNotNull { reward ->
+                when {
+                    reward is NPCQuestMappedReward -> "quest ${quest.quest}: `${reward.line}` is ${reward.how}"
+                    reward is NPCQuestVariableReward && MoneyVariables.isMoney(reward.variableName) ->
+                        "quest ${quest.quest}: `variable: ${reward.variableName}` is paid through the economy " +
+                            "(coins into the wallet, the rest into the bank); rewrite it as an item reward or another reward"
+                    else -> null
+                }
+            }
+        }
+        if (moneyLines.isNotEmpty()) {
+            warnings += validationWarningDetail("rootMenu", "Quest rewards that moved old money: " + moneyLines.joinToString("; "))
         }
 
         return Pair(
@@ -1521,6 +1548,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             path = path,
             itemLookup = { itemId -> MagicItems.getMagicItemFromString(itemId) },
             hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
+            isCash = plugin.money::isCash,
         )
     }
 
@@ -1530,6 +1558,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             path = path,
             itemLookup = { itemId -> MagicItems.getMagicItemFromString(itemId) },
             hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
+            isCash = plugin.money::isCash,
         )
     }
 

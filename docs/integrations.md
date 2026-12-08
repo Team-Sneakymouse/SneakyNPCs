@@ -25,7 +25,7 @@ Prices and item stored values (`store_value_currency`) name a unit of an economy
 
 Coin units are `penny`, `silver` and `gold`; the player currencies are `dragoncoins`, `streetcred` and `medals`.
 
-The old form keeps working, paid exactly like the typed form, with one reload warning per NPC file that names the typed form to write: quest rewards `variable: bankPenny|bankSilver|bankGold|bankDragonCoin|bankStreetCred|leaderboardMedals, operation: add` (a `set`, `subtract`, negative or fractional one is skipped). A console command in a quest reward or dialogue runs as written, whatever it names. A shop requirement on one of those variables reads the player's bank in that unit.
+The old form keeps working, paid exactly like the typed form: quest rewards `variable: bankPenny|bankSilver|bankGold|bankDragonCoin|bankStreetCred|leaderboardMedals, operation: add` with a whole amount above zero. A reload logs one info line for all of them, saying how many rewards in how many NPC files still name an old money variable and how the typed form is written. One that is a `set` or `subtract`, or adds zero, a negative or a fractional amount, is skipped alone, with a warning for its NPC file. A console command in a quest reward or dialogue runs as written, whatever it names. A shop requirement on one of those variables reads the player's bank in that unit.
 
 ## Commands and placeholders
 

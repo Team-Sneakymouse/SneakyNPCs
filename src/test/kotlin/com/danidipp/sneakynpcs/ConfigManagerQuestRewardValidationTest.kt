@@ -280,10 +280,12 @@ class ConfigManagerQuestRewardValidationTest {
     fun `a money variable reward that isn't a whole add is skipped, not an error`() {
         val (set, setErrors) = parseReward(mapOf("variable" to "bankGold", "operation" to "set", "amount" to 5))
         val (half, halfErrors) = parseReward(mapOf("variable" to "bankGold", "operation" to "add", "amount" to 1.5))
+        val (zero, zeroErrors) = parseReward(mapOf("variable" to "bankGold", "operation" to "add", "amount" to 0))
 
-        assertTrue(setErrors.isEmpty() && halfErrors.isEmpty())
+        assertTrue(setErrors.isEmpty() && halfErrors.isEmpty() && zeroErrors.isEmpty())
         assertIs<NPCQuestSkippedReward>(set)
         assertIs<NPCQuestSkippedReward>(half)
+        assertIs<NPCQuestSkippedReward>(zero)
     }
 
     @Test

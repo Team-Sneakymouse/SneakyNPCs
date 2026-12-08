@@ -26,6 +26,7 @@ import com.danidipp.sneakynpcs.menus.TailorButtonConfig
 import com.danidipp.sneakynpcs.menus.TailorMenu
 import com.danidipp.sneakynpcs.menus.TaxesMenu
 import com.danidipp.sneakynpcs.money.MoneyVariables
+import com.danidipp.sneakynpcs.money.TypedMoney
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.ShopPrices
 import com.danidipp.sneakynpcs.shop.VariableShopRequirement
@@ -451,6 +452,18 @@ private fun parseDoubleValue(raw: Any?): Double? = when (raw) {
 
 private fun menuTree(menu: NPCMenu): List<NPCMenu> = listOf(menu) + menu.childMenus().flatMap(::menuTree)
 
+private fun questsOf(menu: NPCMenu): List<NPCQuest> = menuTree(menu).filterIsInstance<QuestMenu>().flatMap { it.quests }
+
+/** Whether [reward] still names an old money variable and is paid through the economy (a plain add of a whole amount). */
+internal fun paysOldMoney(reward: NPCQuestReward): Boolean =
+    reward is NPCQuestVariableReward && MoneyVariables.isMoney(reward.variableName)
+
+/** The one reload line, at info, for every quest reward that still names an old money variable. */
+internal fun oldMoneyRewardsNote(rewards: Int, files: Int): String =
+    "$rewards quest rewards in $files NPC files still name an old money variable; they are paid through the economy " +
+        "(coins into the wallet, the rest into the bank). The typed form is " +
+        TypedMoney.money("dragoncoins", null, 300, json = false) + ", for coin " + TypedMoney.money("coin", "gold", 5, json = false) + "."
+
 /**
  * An NPC's till (`wallet:`). Its currency must be a coin unit for the NPC to buy from players; a till in anything else
  * (SneakySneakymon's `red_gems`) loads with buying switched off and a warning, so the rest of the NPC still works.
@@ -667,9 +680,9 @@ private fun parseQuestMenuQuestVariableRewardConfig(
     if (errors.isNotEmpty() || variableName.isNullOrBlank() || operation == null || amount == null) {
         return Pair(null, errors.toList())
     }
-    // An old money variable is paid through SneakyEconomy now: it can only be added to, in whole units. Any other use
+    // An old money variable is paid through SneakyEconomy now: it can only be added to, in whole units above zero. Any other use
     // is skipped with a warning, so one such line doesn't take the whole NPC out.
-    if (MoneyVariables.isMoney(variableName) && (operation != NPCQuestVariableOperation.ADD || amount < 0 || amount % 1.0 != 0.0)) {
+    if (MoneyVariables.isMoney(variableName) && (operation != NPCQuestVariableOperation.ADD || amount <= 0 || amount % 1.0 != 0.0)) {
         return Pair(
             NPCQuestSkippedReward(
                 "variable: $variableName, operation: ${operation.name.lowercase()}, amount: $amount",
@@ -1104,6 +1117,8 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             val loadedConfigs = mutableMapOf<String, NPC>()
             val allErrors = mutableListOf<ConfigErrorInfo>()
             val allWarnings = mutableListOf<ConfigErrorInfo>()
+            var oldMoneyRewards = 0
+            var oldMoneyFiles = 0
 
             for (file in files) {
                 try {
@@ -1132,6 +1147,11 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                         continue
                     }
                     loadedConfigs[npcId] = config
+                    val oldMoney = questsOf(config.rootMenu).sumOf { quest -> quest.rewards.count(::paysOldMoney) }
+                    if (oldMoney > 0) {
+                        oldMoneyRewards += oldMoney
+                        oldMoneyFiles++
+                    }
                     availabilityReport.merge(npcAvailabilityReport)
                 } catch (e: Exception) {
                     val errorInfo = ConfigErrorInfo(
@@ -1145,6 +1165,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                 }
             }
 
+            if (oldMoneyRewards > 0) plugin.logger.info(oldMoneyRewardsNote(oldMoneyRewards, oldMoneyFiles))
             plugin.logger.info(
                 "Config loading complete: ${loadedConfigs.size} successful, ${allErrors.size} errors, " +
                     "${allWarnings.size} with warnings"
@@ -1247,21 +1268,12 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             )
         }
         errors.addAll(menuErrors)
-        val quests = rootMenu?.let(::menuTree).orEmpty().filterIsInstance<QuestMenu>().flatMap { it.quests }
-        val moneyLines = quests.flatMap { quest ->
-            quest.rewards.mapNotNull { reward ->
-                when {
-                    reward is NPCQuestSkippedReward -> "quest ${quest.quest}: `${reward.line}` is ${reward.how}"
-                    reward is NPCQuestVariableReward && MoneyVariables.isMoney(reward.variableName) ->
-                        "quest ${quest.quest}: `variable: ${reward.variableName}` is paid through the economy " +
-                            "(coins into the wallet, the rest into the bank); write it as " +
-                            MoneyVariables.typed(reward.variableName, reward.amount.toLong(), json = false)
-                    else -> null
-                }
-            }
+        // a reward on an old money variable that pays is counted in loadConfigs' one line; one that can't pay warns here
+        val skipped = rootMenu?.let(::questsOf).orEmpty().flatMap { quest ->
+            quest.rewards.filterIsInstance<NPCQuestSkippedReward>().map { "quest ${quest.quest}: `${it.line}` is ${it.how}" }
         }
-        if (moneyLines.isNotEmpty()) {
-            warnings += validationWarningDetail("rootMenu", "Quest rewards that moved old money: " + moneyLines.joinToString("; "))
+        if (skipped.isNotEmpty()) {
+            warnings += validationWarningDetail("rootMenu", "Quest rewards on old money that can't be paid: " + skipped.joinToString("; "))
         }
 
         return Pair(

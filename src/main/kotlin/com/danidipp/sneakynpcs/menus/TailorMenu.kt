@@ -73,27 +73,12 @@ class TailorMenu(
             player.sendMessage(Component.text(message, NamedTextColor.RED))
             return
         }
-        val paid = (answer as? NpcMoney.Answer.Done)?.paid
-        paid?.let { player.sendMessage(Component.text("You paid ${it.taken().longForm()}.", NamedTextColor.YELLOW)) }
-        // what was paid comes back if the tailor can't be opened
-        val refund = { why: String ->
-            val entry = paid?.entry()?.orElse(null)
-            if (entry != null) {
-                gui.plugin.money.refund(entry, NpcMoney.DELIVERY_FAILED).whenComplete { posted, error ->
-                    if (error == null && posted.ok()) {
-                        if (player.isOnline) player.sendMessage(Component.text("You got your ${paid.taken().longForm()} back.", NamedTextColor.YELLOW))
-                    } else {
-                        gui.plugin.logger.severe("Refunding ${paid.taken()} to ${player.name} for the tailor ($why) failed: ${error ?: posted}")
-                    }
-                }
-            }
-        }
+        (answer as? NpcMoney.Answer.Done)?.paid?.let { player.sendMessage(Component.text("You paid ${it.taken().longForm()}.", NamedTextColor.YELLOW)) }
 
         gui.closeAllLevels()
         gui.plugin.server.scheduler.runTaskLater(gui.plugin, Runnable {
             if (!player.isOnline) {
                 gui.plugin.logger.warning("Player '${player.name}' went offline before tailor command '$command' could be dispatched")
-                refund("went offline")
                 return@Runnable
             }
 
@@ -104,7 +89,6 @@ class TailorMenu(
                 if (dispatched) return@Runnable
 
                 gui.plugin.logger.warning("Failed to dispatch tailor command '$command' for player '${player.name}'")
-                refund("dispatch failed")
                 player.sendMessage(
                     gui.plugin.prefix.append(
                         Component.text("Failed to open tailor menu. Please tell Dani.", NamedTextColor.RED)

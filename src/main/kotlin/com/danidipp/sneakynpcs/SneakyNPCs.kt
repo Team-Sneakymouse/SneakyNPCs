@@ -72,7 +72,6 @@ class SneakyNPCs : JavaPlugin() {
             shopItemStockService,
             inventoryTransactionLogger,
             SneakyMobileCreditCards(),
-            logger,
         )
         bankService = BankService(this)
 

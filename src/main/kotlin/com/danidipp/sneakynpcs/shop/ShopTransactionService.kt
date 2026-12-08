@@ -16,7 +16,6 @@ import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.Damageable
 import org.bukkit.persistence.PersistentDataType
-import java.util.logging.Logger
 
 /**
  * Shop Menu purchases, sell payouts, and the tailor's charge. The money goes through SneakyEconomy ([NpcMoney]):
@@ -33,7 +32,6 @@ class ShopTransactionService(
     private val shopItemStockService: ShopItemStockService,
     private val inventoryTransactionLogger: InventoryTransactionLogger,
     private val creditCards: CreditCardPayments = NoCreditCards,
-    private val log: Logger? = null,
 ) {
     private val storeCurrencyKey by lazy(LazyThreadSafetyMode.NONE) {
         NamespacedKey(MagicSpells.getInstance(), "magicspellpermanentdata_store_value_currency")
@@ -98,14 +96,15 @@ class ShopTransactionService(
         if (!balanceService.canFitItem(player.inventory, purchasableStack, effectiveQuantity)) {
             return PurchaseResult.Failure("Not enough inventory space.")
         }
-        val deliver = { deliver(player, playerData, npc, shopItem, purchasableStack, effectiveQuantity) }
+        // null when handed over, otherwise why not; only a purchase on a card takes back what arrived (as on main)
+        val deliver = { onCard: Boolean -> deliver(player, playerData, npc, shopItem, purchasableStack, effectiveQuantity, takeBack = onCard) }
 
         if (totalAmount == 0L) {
-            return if (deliver()) PurchaseResult.Success(effectiveQuantity) else PurchaseResult.Failure("Not enough inventory space.")
+            return deliver(false)?.let { PurchaseResult.Failure(it) } ?: PurchaseResult.Success(effectiveQuantity)
         }
 
         ShopPrices.ITEM_PRICES[shopItem.price.currencyId]?.let { itemId ->
-            return payInItems(player, itemId, totalAmount, effectiveQuantity, deliver)
+            return payInItems(player, itemId, totalAmount, effectiveQuantity) { deliver(false) }
         }
 
         val price = money.price(shopItem.price.currencyId, totalAmount)
@@ -114,27 +113,22 @@ class ShopTransactionService(
             override fun charge(gold: Long): String? = creditCards.charge(player, gold)
             override fun credit(card: String, gold: Long) = creditCards.refund(player, card, gold)
         }
-        return when (val answer = money.buy(player.uniqueId, price, cards, deliver)) {
+        var undelivered = "Not enough inventory space."
+        val answer = money.buy(player.uniqueId, price, cards) { onCard -> deliver(onCard)?.also { undelivered = it } == null }
+        return when (answer) {
             is Answer.Done -> PurchaseResult.Success(effectiveQuantity)
             is Answer.OnCard -> PurchaseResult.Success(effectiveQuantity, CardCharge(answer.card, creditCards.cardName(answer.card), answer.gold))
-            is Answer.Undelivered -> {
-                val refund = answer.refund ?: return PurchaseResult.Failure("The purchase couldn't be handed over, so it was taken back off your card.")
-                // the player hears that the money is back only once the economy answered
-                refund.whenComplete { posted, error ->
-                    if (error == null && posted.ok()) {
-                        if (player.isOnline) player.sendMessage("You got your ${price.longForm()} back.")
-                        return@whenComplete
-                    }
-                    log?.severe("SneakyNPCs: refunding $price to ${player.name} for an undelivered ${shopItem.itemId} failed: ${error ?: posted}")
-                    if (player.isOnline) player.sendMessage("Your refund of ${price.longForm()} failed. Please tell Dani.")
-                }
-                PurchaseResult.Failure("The purchase couldn't be handed over; your money is on its way back.")
-            }
+            // paid and not handed over: the card's charge was credited back, cash and wallet money are kept (as on main)
+            Answer.Undelivered -> PurchaseResult.Failure(undelivered)
             else -> PurchaseResult.Failure(NpcMoney.message(answer) ?: "You don't have enough money.")
         }
     }
 
-    /** Hands the purchase over and counts it against the Stock; takes back what arrived if either fails. */
+    /**
+     * Hands the purchase over and counts it against the Stock; null when both worked, otherwise the message for the
+     * player. With [takeBack] (a purchase on a card, whose charge is then credited back) what arrived is taken back; a
+     * paid purchase keeps what arrived, as on main.
+     */
     private fun deliver(
         player: Player,
         playerData: PlayerData,
@@ -142,35 +136,37 @@ class ShopTransactionService(
         shopItem: ShopMenuItem,
         purchasableStack: ItemStack,
         quantity: Int,
-    ): Boolean {
+        takeBack: Boolean,
+    ): String? {
         val leftovers = player.inventory.addItem(purchasableStack.clone())
         val delivered = quantity - leftovers.values.sumOf { it.amount }
-        val takeBack = { if (delivered > 0) player.inventory.removeItem(purchasableStack.clone().apply { amount = delivered }) }
+        val giveBack = { if (takeBack && delivered > 0) player.inventory.removeItem(purchasableStack.clone().apply { amount = delivered }) }
         if (leftovers.isNotEmpty()) {
-            takeBack()
-            return false
+            giveBack()
+            return "Not enough inventory space."
         }
-        when (shopItemStockService.consumeForPurchase(playerData, npc.id, shopItem.stockEntryId, shopItem.limits, quantity)) {
+        when (val stock = shopItemStockService.consumeForPurchase(playerData, npc.id, shopItem.stockEntryId, shopItem.limits, quantity)) {
             is ShopItemStockService.ConsumeResult.Failure -> {
-                takeBack()
-                return false
+                giveBack()
+                return stock.message
             }
             is ShopItemStockService.ConsumeResult.Success -> Unit
         }
         inventoryTransactionLogger.log(player = player, addedItems = listOf(purchasableStack.clone()))
-        return true
+        return null
     }
 
-    /** A price in items outside the economy (Holy Writ): the shop takes exactly those items, as before. */
-    private fun payInItems(player: Player, itemId: String, count: Long, quantity: Int, deliver: () -> Boolean): PurchaseResult {
+    /**
+     * A price in items outside the economy (Holy Writ): the shop takes exactly those items, as before, and keeps them
+     * when the purchase can't be handed over ([deliver]: null when handed over, otherwise why not), as on main.
+     */
+    private fun payInItems(player: Player, itemId: String, count: Long, quantity: Int, deliver: () -> String?): PurchaseResult {
         if (count > Int.MAX_VALUE || Pockets.count(player, itemId) < count) return PurchaseResult.Failure("You don't have enough ${ShopPrices.name(itemId)}.")
         if (!balanceService.removeItems(player, itemId, count)) return PurchaseResult.Failure("You don't have enough ${ShopPrices.name(itemId)}.")
-        val template = MagicItems.getMagicItemByInternalName(itemId)?.itemStack
-        if (!deliver()) {
-            if (template != null) Pockets.give(player, mapOf(itemId to count.toInt()))
-            return PurchaseResult.Failure("Not enough inventory space.")
+        deliver()?.let { return PurchaseResult.Failure(it) }
+        MagicItems.getMagicItemByInternalName(itemId)?.itemStack?.let { template ->
+            inventoryTransactionLogger.log(player, removedItems = InventoryAuditItems.split(template, count))
         }
-        if (template != null) inventoryTransactionLogger.log(player, removedItems = InventoryAuditItems.split(template, count))
         return PurchaseResult.Success(quantity)
     }
 

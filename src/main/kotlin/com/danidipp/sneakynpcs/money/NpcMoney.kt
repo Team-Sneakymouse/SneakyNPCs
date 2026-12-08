@@ -23,8 +23,8 @@ import java.util.logging.Logger
  *
  * - **Buying** (shops, the tailor) is [Counter.charge] into `world/sneakynpcs:buy`: carried cash, then the wallet of the
  *   character worn. The bank never pays. A price in Dragon Coins or medals comes from the player's bank (the economy's
- *   home for a player currency). A carried credit card that takes the whole coin price pays instead ([Cards]). What
- *   can't be delivered is given back: off the card, or by [Counter.refund].
+ *   home for a player currency). A carried credit card that takes the whole coin price pays instead ([Cards]). A
+ *   purchase on a card that can't be delivered is credited back to the card; cash and wallet money are kept, as on main.
  * - **Selling** to an NPC is new money from `world/sneakynpcs:sell` into the wallet of the character worn, at most what
  *   the NPC's till allows. The till is SneakyNPCs' own number, not an account (statement 67).
  * - **The bank counter** is the only place that names the bank (statement 21): carried cash in ([Counter.takeCash]),
@@ -57,8 +57,8 @@ class NpcMoney(
         data class Done(val items: Map<String, Int> = emptyMap(), val paid: Counter.Paid? = null) : Answer
         /** A carried credit card paid [gold] whole gold as debt. */
         data class OnCard(val card: String, val gold: Long) : Answer
-        /** Paid, but the purchase couldn't be handed over: given back off the card, or [refund] is on its way. */
-        data class Undelivered(val refund: CompletableFuture<Posted>?) : Answer
+        /** Paid, but the purchase couldn't be handed over: a card's charge was credited back; cash and wallet money are kept. */
+        data object Undelivered : Answer
     }
 
     /** What a shop needs of the credit cards (SneakyMobile's DebtApi): one card pays a whole amount or nothing. */
@@ -115,27 +115,26 @@ class NpcMoney(
     // ------------------------------------------------------------------ buying
 
     /**
-     * [player] buys something for [price]; [deliver] hands it over and says whether it arrived. A coin price goes on a
-     * carried card that takes all of it, if [cards] has one; otherwise carried cash, then the worn character's wallet (a
-     * player currency: their bank) pay into `world/sneakynpcs:buy`. Nothing is handed over before the payment went
-     * through, and what can't be handed over is given back. [price] must be more than nothing.
+     * [player] buys something for [price]; [deliver] hands it over (told whether a card paid) and says whether it
+     * arrived. A coin price goes on a carried card that takes all of it, if [cards] has one; otherwise carried cash, then
+     * the worn character's wallet (a player currency: their bank) pay into `world/sneakynpcs:buy`. Nothing is handed over
+     * before the payment went through. A card's charge for what can't be handed over is credited back; cash and wallet
+     * money are not given back, as on main. [price] must be more than nothing.
      */
-    fun buy(player: UUID, price: Money, cards: Cards?, deliver: () -> Boolean): Answer {
+    fun buy(player: UUID, price: Money, cards: Cards?, deliver: (onCard: Boolean) -> Boolean): Answer {
         if (wallet(player) == null) return Answer.NoCharacter
         if (price.currency() == coin && cards != null) {
             val gold = Math.floorDiv(price.amount() + goldUnits - 1, goldUnits)
             val card = cards.charge(gold)
             if (card != null) {
-                if (deliver()) return Answer.OnCard(card, gold)
+                if (deliver(true)) return Answer.OnCard(card, gold)
                 cards.credit(card, gold)
-                return Answer.Undelivered(null)
+                return Answer.Undelivered
             }
         }
         val charged = charge(player, price, BUY)
         if (charged !is Answer.Done) return charged
-        if (deliver()) return charged
-        val entry = charged.paid?.entry()?.orElse(null) ?: return Answer.Undelivered(null)
-        return Answer.Undelivered(refund(entry, DELIVERY_FAILED))
+        return if (deliver(false)) charged else Answer.Undelivered
     }
 
     /** [player] pays [price] into `world/<reason>`: carried cash, then the wallet (a player currency: the bank). */
@@ -151,7 +150,7 @@ class NpcMoney(
     }
 
     /** Gives a payment back, each part where it came from (cash as wallet money). Completes on the server thread. */
-    fun refund(entry: Entry, reason: String): CompletableFuture<Posted> = try {
+    private fun refund(entry: Entry, reason: String): CompletableFuture<Posted> = try {
         counter.refund(entry, reason)
     } catch (e: RuntimeException) {
         CompletableFuture.failedFuture(e)
@@ -344,7 +343,6 @@ class NpcMoney(
     companion object {
         const val COIN = "coin"
         const val BUY = "sneakynpcs:buy"
-        const val DELIVERY_FAILED = "sneakynpcs:delivery-failed"
         const val SELL = "sneakynpcs:sell"
         const val BANK_DEPOSIT = "sneakynpcs:bank-deposit"
         const val BANK_WITHDRAW = "sneakynpcs:bank-withdraw"

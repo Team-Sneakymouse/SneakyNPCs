@@ -76,13 +76,13 @@ class NpcMoneyTest {
     }
 
     @Test
-    fun `a purchase that can't be handed over is refunded to the wallet, the cash part too`() {
+    fun `a paid purchase that can't be handed over keeps the cash and wallet money, as on main`() {
         eco.give(player, "money-gold", 2)
         eco.set(wallet, 10 * GOLD)
-        val answer = money.buy(player, gold(5), null) { false }
-        assertIs<Answer.Undelivered>(answer)
-        assertTrue(answer.refund!!.join().ok())
-        assertEquals(12 * GOLD, eco.get(wallet))
+        var onCard: Boolean? = null
+        assertEquals(Answer.Undelivered, money.buy(player, gold(5), null) { onCard = it; false })
+        assertEquals(false, onCard)
+        assertEquals(7 * GOLD, eco.get(wallet))
     }
 
     @Test
@@ -98,7 +98,9 @@ class NpcMoneyTest {
     @Test
     fun `a card purchase that can't be handed over is taken back off the card`() {
         val cards = FakeCards(room = 100)
-        assertIs<Answer.Undelivered>(money.buy(player, gold(5), cards) { false })
+        var onCard: Boolean? = null
+        assertEquals(Answer.Undelivered, money.buy(player, gold(5), cards) { onCard = it; false })
+        assertEquals(true, onCard)
         assertEquals(0, cards.owed)
     }
 

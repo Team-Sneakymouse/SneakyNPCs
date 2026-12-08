@@ -22,7 +22,7 @@ class NpcWalletService(
 
     /** What the till pays this player now, in base units of coin, after any restock. */
     fun available(playerData: PlayerData, npc: NPC, nowMillis: Long = System.currentTimeMillis()): Long =
-        total(getOrCreateRestockedWallet(playerData, npc, nowMillis))
+        if (!npc.wallet.buys) 0L else total(getOrCreateRestockedWallet(playerData, npc, nowMillis))
 
     /** Lowers the till by [saleBase] base units of coin; fails (unchanged) if it doesn't hold that much. */
     fun spendForSale(
@@ -45,6 +45,8 @@ class NpcWalletService(
         nowMillis: Long = System.currentTimeMillis(),
     ): NpcWalletState {
         val nativeCurrencyId = npc.wallet.currencyId
+        // a till that isn't coin buys nothing and holds nothing
+        if (!npc.wallet.buys) return NpcWalletState(nativeCurrencyId, nowMillis, mutableMapOf())
         val existingState = playerData.getNpcWalletState(npc.id)
         val startingState = when {
             existingState == null || existingState.nativeCurrencyId != nativeCurrencyId -> NpcWalletState(
@@ -80,6 +82,7 @@ class NpcWalletService(
 
     /** How full npc's till is (0..1 of its max) and when it's full again (null when full or it never restocks). */
     fun fill(playerData: PlayerData, npc: NPC, nowMillis: Long = System.currentTimeMillis()): Pair<Double, Long?> {
+        if (!npc.wallet.buys) return 0.0 to null
         val state = getOrCreateRestockedWallet(playerData, npc, nowMillis)
         val max = maxBase(npc)
         if (max <= 0L) return 1.0 to null

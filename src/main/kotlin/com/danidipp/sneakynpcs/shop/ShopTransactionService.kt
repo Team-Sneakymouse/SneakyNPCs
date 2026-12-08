@@ -194,6 +194,7 @@ class ShopTransactionService(
      */
     fun sell(player: Player, playerData: PlayerData, npc: NPC, offeredStack: ItemStack, take: () -> Unit): SellResult {
         if (offeredStack.type.isAir || offeredStack.amount <= 0) return SellResult.Failure("There is nothing to sell.")
+        if (!npc.wallet.buys) return SellResult.Failure("This NPC doesn't buy anything.")
         if (hasExpirySellBlock(offeredStack)) return SellResult.Failure("This item cannot be sold.")
 
         val storedValue = resolveStoredValue(offeredStack) ?: return SellResult.Failure("This item has no sell value.")

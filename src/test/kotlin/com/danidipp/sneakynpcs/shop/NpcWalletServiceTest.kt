@@ -84,6 +84,15 @@ class NpcWalletServiceTest {
     }
 
     @Test
+    fun `a till that isn't coin holds nothing and doesn't throw`() {
+        val playerData = emptyPlayerData()
+        val npc = npc().copy(wallet = NpcWalletConfig("red_gems", 10L, 60L, 1L, buys = false))
+
+        assertEquals(0L, service.available(playerData, npc, nowMillis = 0L))
+        assertEquals(0.0 to null, service.fill(playerData, npc, nowMillis = 0L))
+    }
+
+    @Test
     fun `native currency mismatch reinitializes wallet`() {
         val playerData = emptyPlayerData().apply {
             setNpcWalletState(

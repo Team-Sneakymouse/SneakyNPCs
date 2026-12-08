@@ -451,6 +451,77 @@ private fun parseDoubleValue(raw: Any?): Double? = when (raw) {
 
 private fun menuTree(menu: NPCMenu): List<NPCMenu> = listOf(menu) + menu.childMenus().flatMap(::menuTree)
 
+/**
+ * An NPC's till (`wallet:`). Its currency must be a coin unit for the NPC to buy from players; a till in anything else
+ * (SneakySneakymon's `red_gems`) loads with buying switched off and a warning, so the rest of the NPC still works.
+ */
+internal fun parseWalletConfig(
+rawWallet: Any?,
+errors: ValidationErrors,
+warnings: MutableList<Component>,
+isCoinUnit: (String) -> Boolean,
+): NpcWalletConfig? {
+    val walletYaml = asConfigMap(rawWallet) ?: run {
+        errors.add("wallet", "Missing or invalid section")
+        return null
+    }
+
+    val allowedKeys = setOf("currency", "max", "restockInterval", "restockAmount")
+    val unknownKeys = walletYaml.keys.filterIsInstance<String>().filterNot { it in allowedKeys }
+    if (unknownKeys.isNotEmpty()) {
+        errors.add("wallet", "Unknown wallet keys ${unknownKeys.joinToString(", ")}")
+    }
+
+    val currencyId = (walletYaml["currency"] as? String)?.takeIf { it.isNotBlank() }
+    if (currencyId == null) {
+        errors.add("wallet.currency", "Missing or invalid field")
+    }
+    val buys = currencyId != null && isCoinUnit(currencyId)
+    if (currencyId != null && !buys) {
+        warnings += validationWarningDetail(
+            "wallet.currency",
+            "'$currencyId' is not a coin unit (penny, silver or gold): this NPC buys nothing from players",
+        )
+    }
+
+    val max = parseLongValue(walletYaml["max"])
+    if (max == null) {
+        errors.add("wallet.max", "Missing or invalid field")
+    } else if (max <= 0L) {
+        errors.add("wallet.max", "Must be > 0")
+    }
+
+    val restockInterval = parseLongValue(walletYaml["restockInterval"])
+    if (restockInterval == null) {
+        errors.add("wallet.restockInterval", "Missing or invalid field")
+    } else if (restockInterval < 0L) {
+        errors.add("wallet.restockInterval", "Must be >= 0")
+    }
+
+    val restockAmount = parseLongValue(walletYaml["restockAmount"])
+    if (restockAmount == null) {
+        errors.add("wallet.restockAmount", "Missing or invalid field")
+    } else if (restockAmount < 0L) {
+        errors.add("wallet.restockAmount", "Must be >= 0")
+    }
+
+    if (restockAmount != null && restockAmount > 0L && (restockInterval == null || restockInterval <= 0L)) {
+        errors.add("wallet.restockInterval", "Must be > 0 when 'restockAmount' is > 0")
+    }
+
+    if (currencyId == null || max == null || max <= 0L || restockInterval == null || restockInterval < 0L || restockAmount == null || restockAmount < 0L) {
+        return null
+    }
+
+    return NpcWalletConfig(
+        currencyId = currencyId,
+        max = max,
+        restockIntervalSeconds = restockInterval,
+        restockAmount = restockAmount,
+        buys = buys,
+    )
+}
+
 internal fun currentShopDate(): LocalDate = LocalDate.now(ZoneOffset.ofHours(-7))
 
 internal fun parseQuestMenuQuestRewardsConfig(
@@ -948,7 +1019,7 @@ internal fun parseShopItemLimitConfig(
     )
 }
 
-private class ValidationErrors(
+internal class ValidationErrors(
     private val entries: MutableList<Component> = mutableListOf()
 ) : List<Component> by entries {
 
@@ -1137,7 +1208,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
         }
 
         val friendship = npcYaml.getBoolean("friendship", false)
-        val wallet = parseWalletConfig(npcYaml.get("wallet"), npcId, errors)
+        val wallet = parseWalletConfig(npcYaml.get("wallet"), errors, warnings, plugin.money::isCoinUnit)
 
         val rootMenuYaml = npcYaml.get("rootMenu")
         val rootMenuMap = asObjectMap(rootMenuYaml)
@@ -1185,61 +1256,6 @@ class ConfigManager(private val plugin: SneakyNPCs) {
         )
     }
 
-    private fun parseWalletConfig(rawWallet: Any?, npcId: String, errors: ValidationErrors): NpcWalletConfig? {
-        val walletYaml = asObjectMap(rawWallet) ?: run {
-            errors.add("wallet", "Missing or invalid section")
-            return null
-        }
-
-        val allowedKeys = setOf("currency", "max", "restockInterval", "restockAmount")
-        val unknownKeys = walletYaml.keys.filterIsInstance<String>().filterNot { it in allowedKeys }
-        if (unknownKeys.isNotEmpty()) {
-            errors.add("wallet", "Unknown wallet keys ${unknownKeys.joinToString(", ")}")
-        }
-
-        val currencyId = (walletYaml["currency"] as? String)?.takeIf { it.isNotBlank() }
-        if (currencyId == null) {
-            errors.add("wallet.currency", "Missing or invalid field")
-        } else if (!plugin.money.isCoinUnit(currencyId)) {
-            errors.add("wallet.currency", "Unknown wallet currency '$currencyId'. Expected a coin unit: penny, silver or gold")
-        }
-
-        val max = parseLongValue(walletYaml["max"])
-        if (max == null) {
-            errors.add("wallet.max", "Missing or invalid field")
-        } else if (max <= 0L) {
-            errors.add("wallet.max", "Must be > 0")
-        }
-
-        val restockInterval = parseLongValue(walletYaml["restockInterval"])
-        if (restockInterval == null) {
-            errors.add("wallet.restockInterval", "Missing or invalid field")
-        } else if (restockInterval < 0L) {
-            errors.add("wallet.restockInterval", "Must be >= 0")
-        }
-
-        val restockAmount = parseLongValue(walletYaml["restockAmount"])
-        if (restockAmount == null) {
-            errors.add("wallet.restockAmount", "Missing or invalid field")
-        } else if (restockAmount < 0L) {
-            errors.add("wallet.restockAmount", "Must be >= 0")
-        }
-
-        if (restockAmount != null && restockAmount > 0L && (restockInterval == null || restockInterval <= 0L)) {
-            errors.add("wallet.restockInterval", "Must be > 0 when 'restockAmount' is > 0")
-        }
-
-        if (currencyId == null || max == null || max <= 0L || restockInterval == null || restockInterval < 0L || restockAmount == null || restockAmount < 0L) {
-            return null
-        }
-
-        return NpcWalletConfig(
-            currencyId = currencyId,
-            max = max,
-            restockIntervalSeconds = restockInterval,
-            restockAmount = restockAmount
-        )
-    }
 
     private fun parseLongValue(raw: Any?): Long? = when (raw) {
         is Int -> raw.toLong()

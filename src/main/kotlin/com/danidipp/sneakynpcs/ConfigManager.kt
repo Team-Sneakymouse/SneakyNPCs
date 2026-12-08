@@ -465,12 +465,6 @@ internal fun oldMoneyRewardsNote(rewards: Int, files: Int): String =
         TypedMoney.money("dragoncoins", null, 300, json = false) + ", for coin " + TypedMoney.money("coin", "gold", 5, json = false) + "."
 
 /**
- * Taxes are not in the first version of the economy (statement 66): the counter has no settings, and an old `payments`
- * or `reward` block still loads and is ignored.
- */
-internal fun parseTaxesMenuConfig(): Pair<TaxesMenu?, List<Component>> = Pair(TaxesMenu(), emptyList())
-
-/**
  * An NPC's till (`wallet:`). Its currency must be a coin unit for the NPC to buy from players; a till in anything else
  * (SneakySneakymon's `red_gems`) loads with buying switched off and a warning, so the rest of the NPC still works.
  */
@@ -1345,7 +1339,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             "custom" -> parseCustomMenu(menuYaml, npcId, path)
             "external" -> parseExternalMenu(menuYaml, path, warnings)
             "tailor" -> parseTailorMenu(menuYaml, path)
-            "taxes" -> parseTaxesMenuConfig()
+            "taxes" -> parseTaxesMenu(menuYaml, path)
             "bank" -> parseBankMenu(menuYaml, path)
             else -> Pair(null, listOf(validationDetail("$path.type", "Unknown menu type '$type'")))
         }
@@ -1868,6 +1862,9 @@ class ConfigManager(private val plugin: SneakyNPCs) {
     fun parseTailorMenu(menuYaml: Map<*, *>, path: String): Pair<TailorMenu?, List<Component>> {
         return parseTailorMenuConfig(menuYaml, path, plugin.money::knowsUnit)
     }
+
+    /** Taxes are not in the first version of the economy (statement 66): the menu only says they are coming soon. */
+    fun parseTaxesMenu(menuYaml: Map<*, *>, path: String): Pair<TaxesMenu?, List<Component>> = Pair(TaxesMenu(), emptyList())
 
     fun parseBankMenu(menuYaml: Map<*, *>, path: String): Pair<BankMenu?, List<Component>> {
         val (config, errors) = parseBankMenuSettings(menuYaml = menuYaml, path = path)

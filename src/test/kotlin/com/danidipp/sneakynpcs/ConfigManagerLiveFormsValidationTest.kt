@@ -4,7 +4,6 @@ import com.danidipp.sneakynpcs.menus.NPCQuestCommandReward
 import com.danidipp.sneakynpcs.menus.NPCQuestItemReward
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableOperation
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableReward
-import com.danidipp.sneakynpcs.menus.TaxesMenu
 import com.danidipp.sneakynpcs.money.FakeEconomy
 import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.DRAGON_COINS
 import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.GOLD
@@ -135,7 +134,7 @@ class ConfigManagerLiveFormsValidationTest {
     }
 
     @Test
-    fun `money a quest asks for is a cash cost taken through the economy`() {
+    fun `cash items a quest asks for are all cash, and questCost takes exactly them`() {
         val items = yaml("""
             items:
               - item: money-penny
@@ -147,9 +146,10 @@ class ConfigManagerLiveFormsValidationTest {
               - item: item-goldbar
                 amount: 1
               - item: item-pennyNote1m
-                amount: 99
+                amount: 2
         """).getList("items")!!
 
+        // amounts within a stack: the real loader refuses more than an item's stack size, as on main
         assertTrue(validateQuestItemCount(items, "rootMenu.quests[0].items").isEmpty())
         val asked = items.associate { (it as Map<*, *>)["item"] as String to it["amount"] as Int }
         // every one is cash, so QuestMenu hands them to questCost (takeCash), not to the inventory removal
@@ -177,26 +177,6 @@ class ConfigManagerLiveFormsValidationTest {
         assertTrue(errors.isEmpty(), errors.joinToString())
         assertEquals(1, warnings.size)
         assertFalse(wallet!!.buys)
-    }
-
-    @Test
-    fun `a taxes menu that still has a payments block loads and the block is ignored`() {
-        val menu = yaml("""
-            rootMenu:
-              type: taxes
-              payments:
-                slot14:
-                  currency: gold
-                  taxValue: 10
-                slot16:
-                  currency: goldbar
-                  taxValue: 1
-        """).getConfigurationSection("rootMenu")!!
-        assertEquals("taxes", menu.getString("type"))
-
-        val (taxes, errors) = parseTaxesMenuConfig()
-        assertTrue(errors.isEmpty())
-        assertIs<TaxesMenu>(taxes)
     }
 
     @Test

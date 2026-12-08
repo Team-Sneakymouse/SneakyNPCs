@@ -403,3 +403,25 @@ object MoneyVariables {
 
     private val COIN_UNITS = setOf("penny", "silver", "gold")
 }
+
+/**
+ * The typed money rewards NPC authors write, which load without a warning: a currency id (and, for coin, a unit) and an
+ * amount, or a cash item id and a count. In a quest's YAML: `currency: coin, unit: gold, amount: 5`,
+ * `currency: dragoncoins, amount: 300`, `item: money-gold, amount: 3`. In a dialogue file:
+ * `{"type": "money", "currency": "coin", "unit": "gold", "amount": 5}`, `{"type": "money", "currency": "dragoncoins",
+ * "amount": 300}`, `{"type": "item", "item": "money-gold", "amount": 3}`.
+ */
+object TypedMoney {
+    fun money(currency: String, unit: String?, amount: Long, json: Boolean): String {
+        val withUnit = unit != null && unit != currency
+        return if (json) {
+            "{\"type\": \"money\", \"currency\": \"$currency\"" + (if (withUnit) ", \"unit\": \"$unit\"" else "") + ", \"amount\": $amount}"
+        } else {
+            // a flow map: valid YAML exactly as printed, after the list's "- "
+            "`{currency: $currency" + (if (withUnit) ", unit: $unit" else "") + ", amount: $amount}`"
+        }
+    }
+
+    fun item(item: String, amount: Long, json: Boolean): String =
+        if (json) "{\"type\": \"item\", \"item\": \"$item\", \"amount\": $amount}" else "`{item: $item, amount: $amount}`"
+}

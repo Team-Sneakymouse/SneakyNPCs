@@ -68,14 +68,12 @@ data class NPCQuestCommandReward(
     val asConsole: Boolean,
 ) : NPCQuestReward
 /**
- * A reward line from the NPC file that moved old money ([line]): an `ms` command, or a money variable the economy can't
- * pay as written. It runs as [reward] (the economy payment it maps to), or not at all when that is null; [how] says
- * which, for the load warning.
+ * A reward on an old money variable that the economy can't pay as written ([line]: not a plain add of a whole amount).
+ * It pays nothing; [how] says how to write it, for its load warning.
  */
-data class NPCQuestMappedReward(
+data class NPCQuestSkippedReward(
     val line: String,
     val how: String,
-    val reward: NPCQuestReward?,
 ) : NPCQuestReward
 enum class NPCQuestVariableOperation {
     SET,
@@ -301,13 +299,13 @@ class QuestMenu(val quests: List<NPCQuest>) : NPCMenu(MenuType.QUEST) {
     }
 
     private fun applyQuestRewards(player: Player, playerData: PlayerData, rewards: List<NPCQuestReward>, npcId: String) {
-        for (reward in rewards.map { if (it is NPCQuestMappedReward) it.reward else it }.filterNotNull()) {
+        for (reward in rewards) {
             when (reward) {
                 is NPCQuestItemReward -> deliverItemReward(player, reward)
                 is NPCQuestReputationReward -> playerData.addReputation(npcId, reward.amount)
                 is NPCQuestVariableReward -> applyVariableReward(player, reward)
                 is NPCQuestCommandReward -> executeCommandReward(player, reward)
-                is NPCQuestMappedReward -> Unit
+                is NPCQuestSkippedReward -> Unit
                 is NPCQuestMoneyReward -> payMoneyReward(player, reward.unit, reward.amount)
             }
         }

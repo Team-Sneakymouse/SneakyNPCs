@@ -16,7 +16,7 @@ import com.danidipp.sneakynpcs.menus.NPCQuestReputationReward
 import com.danidipp.sneakynpcs.menus.NPCQuestReward
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableOperation
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableReward
-import com.danidipp.sneakynpcs.menus.NPCQuestMappedReward
+import com.danidipp.sneakynpcs.menus.NPCQuestSkippedReward
 import com.danidipp.sneakynpcs.menus.NPCQuestMoneyReward
 import com.danidipp.sneakynpcs.menus.QuestMenu
 import com.danidipp.sneakynpcs.menus.SelectionMenu
@@ -25,7 +25,6 @@ import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.menus.TailorButtonConfig
 import com.danidipp.sneakynpcs.menus.TailorMenu
 import com.danidipp.sneakynpcs.menus.TaxesMenu
-import com.danidipp.sneakynpcs.money.MoneyCommands
 import com.danidipp.sneakynpcs.money.MoneyVariables
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.ShopPrices
@@ -530,7 +529,6 @@ internal fun parseQuestMenuQuestRewardsConfig(
     path: String,
     itemLookup: (String) -> MagicItem?,
     hasVariable: (String) -> Boolean,
-    isCash: (String) -> Boolean = { false },
     knowsUnit: (currency: String, unit: String) -> Boolean = { _, _ -> true },
 ): Pair<List<NPCQuestReward>, List<Component>> {
     val errors = ValidationErrors()
@@ -555,7 +553,6 @@ internal fun parseQuestMenuQuestRewardsConfig(
             path = "$path[$rewardIndex]",
             itemLookup = itemLookup,
             hasVariable = hasVariable,
-            isCash = isCash,
             knowsUnit = knowsUnit,
         )
         errors.addAll(rewardErrors)
@@ -570,7 +567,6 @@ internal fun parseQuestMenuQuestRewardConfig(
     path: String,
     itemLookup: (String) -> MagicItem?,
     hasVariable: (String) -> Boolean,
-    isCash: (String) -> Boolean = { false },
     knowsUnit: (currency: String, unit: String) -> Boolean = { _, _ -> true },
 ): Pair<NPCQuestReward?, List<Component>> {
     val errors = ValidationErrors()
@@ -594,7 +590,7 @@ internal fun parseQuestMenuQuestRewardConfig(
     } else if (hasReputation) {
         parseQuestMenuQuestReputationRewardConfig(rewardYaml, path)
     } else {
-        parseQuestMenuQuestCommandRewardConfig(rewardYaml, path, itemLookup, isCash)
+        parseQuestMenuQuestCommandRewardConfig(rewardYaml, path)
     }
 }
 
@@ -675,11 +671,10 @@ private fun parseQuestMenuQuestVariableRewardConfig(
     // is skipped with a warning, so one such line doesn't take the whole NPC out.
     if (MoneyVariables.isMoney(variableName) && (operation != NPCQuestVariableOperation.ADD || amount < 0 || amount % 1.0 != 0.0)) {
         return Pair(
-            NPCQuestMappedReward(
+            NPCQuestSkippedReward(
                 "variable: $variableName, operation: ${operation.name.lowercase()}, amount: $amount",
                 "skipped: '$variableName' is money now; write the payment as " +
                     MoneyVariables.typed(variableName, maxOf(1L, amount.toLong()), json = false),
-                null,
             ),
             errors.toList(),
         )
@@ -742,8 +737,6 @@ private fun parseQuestMenuQuestMoneyRewardConfig(
 private fun parseQuestMenuQuestCommandRewardConfig(
     rewardYaml: Map<*, *>,
     path: String,
-    itemLookup: (String) -> MagicItem?,
-    isCash: (String) -> Boolean,
 ): Pair<NPCQuestReward?, List<Component>> {
     val errors = ValidationErrors()
     val allowedKeys = setOf("command", "asConsole")
@@ -769,17 +762,7 @@ private fun parseQuestMenuQuestCommandRewardConfig(
     if (errors.isNotEmpty() || command.isNullOrBlank()) {
         return Pair(null, errors.toList())
     }
-    // A command that moved old money is not run: it becomes the economy payment a typed reward makes, or is skipped.
-    val found = MoneyCommands.classify(command, isCash)
-    val mapped: NPCQuestReward? = when (found) {
-        MoneyCommands.Found.NotMoney -> return Pair(NPCQuestCommandReward(command = command, asConsole = asConsole), errors.toList())
-        is MoneyCommands.Found.Variable -> NPCQuestVariableReward(found.variable, NPCQuestVariableOperation.ADD, found.amount.toDouble())
-        is MoneyCommands.Found.Cash -> itemLookup(found.item)?.let { NPCQuestItemReward(it, found.amount) }
-        is MoneyCommands.Found.Skip -> null
-    }
-    val how = if (mapped == null && found !is MoneyCommands.Found.Skip) "skipped (unknown item); write it as an item reward"
-    else MoneyCommands.howToWrite(found, json = false)
-    return Pair(NPCQuestMappedReward("command: $command", how, mapped), errors.toList())
+    return Pair(NPCQuestCommandReward(command = command, asConsole = asConsole), errors.toList())
 }
 
 internal fun validateShopItemIdForStockPersistence(itemId: String): String? {
@@ -1268,7 +1251,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
         val moneyLines = quests.flatMap { quest ->
             quest.rewards.mapNotNull { reward ->
                 when {
-                    reward is NPCQuestMappedReward -> "quest ${quest.quest}: `${reward.line}` is ${reward.how}"
+                    reward is NPCQuestSkippedReward -> "quest ${quest.quest}: `${reward.line}` is ${reward.how}"
                     reward is NPCQuestVariableReward && MoneyVariables.isMoney(reward.variableName) ->
                         "quest ${quest.quest}: `variable: ${reward.variableName}` is paid through the economy " +
                             "(coins into the wallet, the rest into the bank); write it as " +
@@ -1601,7 +1584,6 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             path = path,
             itemLookup = { itemId -> MagicItems.getMagicItemFromString(itemId) },
             hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
-            isCash = plugin.money::isCash,
             knowsUnit = ::knowsUnit,
         )
     }
@@ -1612,7 +1594,6 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             path = path,
             itemLookup = { itemId -> MagicItems.getMagicItemFromString(itemId) },
             hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
-            isCash = plugin.money::isCash,
             knowsUnit = ::knowsUnit,
         )
     }

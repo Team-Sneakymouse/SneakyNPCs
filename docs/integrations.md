@@ -25,7 +25,7 @@ Prices and item stored values (`store_value_currency`) name a unit of an economy
 
 Coin units are `penny`, `silver` and `gold`; the player currencies are `dragoncoins`, `streetcred` and `medals`.
 
-The old forms keep working, paid exactly like the typed form, with one reload warning per NPC or dialogue file that names the typed form to write: quest rewards `variable: bankPenny|bankSilver|bankGold|bankDragonCoin|bankStreetCred|leaderboardMedals, operation: add` (a `set`, `subtract`, negative or fractional one is skipped), and quest or dialogue commands `ms variable modify <that variable> %player% <n>` or `ms magicitem <cash item> [n] [%player%]` (one that names another player, or does anything else with those variables, is skipped). A shop requirement on one of those variables reads the player's bank in that unit.
+The old form keeps working, paid exactly like the typed form, with one reload warning per NPC file that names the typed form to write: quest rewards `variable: bankPenny|bankSilver|bankGold|bankDragonCoin|bankStreetCred|leaderboardMedals, operation: add` (a `set`, `subtract`, negative or fractional one is skipped). A console command in a quest reward or dialogue runs as written, whatever it names. A shop requirement on one of those variables reads the player's bank in that unit.
 
 ## Commands and placeholders
 

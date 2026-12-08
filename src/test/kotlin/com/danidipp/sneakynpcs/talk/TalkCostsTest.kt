@@ -47,7 +47,6 @@ class TalkCostsTest {
 
     @Test
     fun `the typed money action loads without a warning and is what the warnings suggest`() {
-        Dialogue.isCash = isCash
         Dialogue.knowsUnit = { currency, unit -> (currency == "coin" && unit in setOf("penny", "silver", "gold")) || (currency != "coin" && currency == unit) }
         try {
             val json = """{"nodes":{"a":{"text":"hi","options":[{"id":"o","text":"Bye.","do":[
@@ -57,33 +56,12 @@ class TalkCostsTest {
             assertEquals(listOf(Action.Money("gold", 5), Action.Money("dragoncoins", 300)), d.nodes["a"]!!.options.single().actions)
             assertEquals(emptyList(), d.warnings)
 
-            val old = """{"nodes":{"a":{"text":"hi","options":[{"id":"o","text":"Bye.","do":[
-                {"type":"command","command":"ms variable modify bankGold %player% 5"}]}]}}}"""
-            val warning = Dialogue.parse("x", old.byteInputStream()).warnings.single()
-            assertTrue("{\"type\": \"money\", \"currency\": \"coin\", \"unit\": \"gold\", \"amount\": 5}" in warning, warning)
+            val bad = """{"nodes":{"a":{"text":"hi","options":[{"id":"o","text":"Bye.","do":[
+                {"type":"money","currency":"coin","amount":5}]}]}}}"""
+            val warning = Dialogue.parse("x", bad.byteInputStream()).warnings.single()
+            assertTrue("{\"type\": \"money\", \"currency\": \"coin\", \"unit\": \"gold\", \"amount\": 1}" in warning, warning)
         } finally {
-            Dialogue.isCash = { false }
             Dialogue.knowsUnit = { _, _ -> true }
-        }
-    }
-
-    @Test
-    fun `dialogue commands that moved old money become economy actions, with one warning`() {
-        Dialogue.isCash = isCash
-        try {
-            val json = """{"nodes":{"a":{"text":"hi","options":[{"id":"o","text":"Bye.","do":[
-                {"type":"command","command":"ms variable modify bankGold %player% 2"},
-                {"type":"command","command":"ms magicitem money-gold 3 %player%"},
-                {"type":"command","command":"ms variable modify bankGold %player% *2"},
-                {"type":"command","command":"say hi"}]}]}}}"""
-            val d = Dialogue.parse("x", json.byteInputStream())
-            assertEquals(
-                listOf(Action.Money("gold", 2), Action.GiveItem("money-gold", 3), Action.Command("say hi", true)),
-                d.nodes["a"]!!.options.single().actions,
-            )
-            assertEquals(1, d.warnings.count { it.startsWith("commands that moved old money") })
-        } finally {
-            Dialogue.isCash = { false }
         }
     }
 }

@@ -1,7 +1,5 @@
 package com.danidipp.sneakynpcs.talk
 
-import com.danidipp.sneakynpcs.money.MoneyCommands
-import com.danidipp.sneakynpcs.money.MoneyVariables
 import com.danidipp.sneakynpcs.money.TypedMoney
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
@@ -53,8 +51,6 @@ data class Dialogue(
 
         private val cache = ConcurrentHashMap<String, Result<Dialogue?>>()
         var logger: Logger? = null
-        /** Which item ids are cash of SneakyEconomy; set on enable, so a command that gives cash is caught at load. */
-        var isCash: (String) -> Boolean = { false }
         /** Whether an economy currency has a unit (`coin`/`gold`, `dragoncoins`/`dragoncoins`); set on enable. */
         var knowsUnit: (currency: String, unit: String) -> Boolean = { _, _ -> true }
 
@@ -116,7 +112,7 @@ data class Dialogue(
             }.ifEmpty { listOfNotNull(root.str("start")?.let { Entry(it, emptyList()) }) }
                 .ifEmpty { listOfNotNull(nodes.keys.firstOrNull()?.let { Entry(it, emptyList()) }) }
 
-            if (moneyLines.isNotEmpty()) warnings += "commands that moved old money: " + moneyLines.joinToString("; ")
+            if (moneyLines.isNotEmpty()) warnings += "money actions that can't be paid: " + moneyLines.joinToString("; ")
             // checks: links to missing nodes, too many options, repeated once ids
             entries.flatMap { it.pool }.filter { it !in nodes }.forEach { warnings += "entry points at missing node '$it'" }
             val onceIds = HashSet<String>()
@@ -213,25 +209,7 @@ data class Dialogue(
         /** an action with `"once": true` is wrapped in [Action.Once], keyed by [where] and its place in the list */
         private fun actions(arr: List<JsonElement>, where: String, moneyLines: MutableList<String>) = arr.mapIndexedNotNull { i, el ->
             val o = el.asJsonObject
-            moneyCommand(action(o, "$where#$i", moneyLines), "$where#$i", moneyLines)?.let { if (o.bool("once")) Action.Once("$where#$i", it) else it }
-        }
-
-        /**
-         * A command that moved old money ([com.danidipp.sneakynpcs.money.MoneyCommands]) becomes the economy payment an
-         * item or money action makes, or is dropped; either way [moneyLines] gets a line for the load warning.
-         */
-        internal fun moneyCommand(action: Action?, where: String, moneyLines: MutableList<String>): Action? {
-            if (action !is Action.Command) return action
-            val found = MoneyCommands.classify(action.command, isCash)
-            val mapped = when (found) {
-                MoneyCommands.Found.NotMoney -> return action
-                is MoneyCommands.Found.Variable -> Action.Money(MoneyVariables.unitOf(found.variable)!!, found.amount)
-                is MoneyCommands.Found.Cash -> Action.GiveItem(found.item, found.amount)
-                is MoneyCommands.Found.Skip -> null
-            }
-            val how = MoneyCommands.howToWrite(found, json = true)
-            moneyLines += "$where `${action.command}` is $how"
-            return mapped
+            action(o, "$where#$i", moneyLines)?.let { if (o.bool("once")) Action.Once("$where#$i", it) else it }
         }
 
         private fun action(o: JsonObject, where: String, moneyLines: MutableList<String>): Action? {
@@ -355,7 +333,7 @@ sealed interface Action {
     data class SetFlag(val flag: String, val set: Boolean) : Action
     /** %player% is the player's name; PlaceholderAPI placeholders are filled in */
     data class Command(val command: String, val console: Boolean) : Action
-    /** pays [amount] of [unit] (`gold`, `dragoncoins`) through the economy: a typed money action, or an old money command */
+    /** pays [amount] of [unit] (`gold`, `dragoncoins`) through the economy: a typed money action */
     data class Money(val unit: String, val amount: Long) : Action
     data class Sound(val sound: String, val pitch: Float, val volume: Float) : Action
     /** [action] runs only the first time this character gets here ([key]: the answer or node and the action's place) */

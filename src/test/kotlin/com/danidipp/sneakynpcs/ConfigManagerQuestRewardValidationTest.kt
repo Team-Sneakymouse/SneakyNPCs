@@ -267,6 +267,26 @@ class ConfigManagerQuestRewardValidationTest {
     }
 
     @Test
+    fun `quest rewards that add an old money variable load without SneakyVariables knowing it`() {
+        val (reward, errors) = parseReward(mapOf("variable" to "bankDragonCoin", "operation" to "add", "amount" to 300))
+
+        assertTrue(errors.isEmpty(), errors.joinToString())
+        assertEquals("bankDragonCoin", assertIs<NPCQuestVariableReward>(reward).variableName)
+    }
+
+    @Test
+    fun `quest rewards can only add whole amounts of an old money variable`() {
+        val (set, setErrors) = parseReward(mapOf("variable" to "bankGold", "operation" to "set", "amount" to 5))
+        val (half, halfErrors) = parseReward(mapOf("variable" to "bankGold", "operation" to "add", "amount" to 1.5))
+
+        assertNull(set)
+        assertNull(half)
+        val expected = listOf(" - rootMenu.quests[0].reward[0].variable: 'bankGold' is money now; a reward can only add a whole, positive amount of it")
+        assertEquals(expected, setErrors.map(serializer::serialize))
+        assertEquals(expected, halfErrors.map(serializer::serialize))
+    }
+
+    @Test
     fun `quest rewards reject unknown operation`() {
         val (reward, errors) = parseReward(mapOf("variable" to "shop_lumberjack_unlocked", "operation" to "multiply", "amount" to 1))
 

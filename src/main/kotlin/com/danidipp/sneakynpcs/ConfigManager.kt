@@ -23,6 +23,7 @@ import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.menus.TailorButtonConfig
 import com.danidipp.sneakynpcs.menus.TailorMenu
 import com.danidipp.sneakynpcs.menus.TaxesMenu
+import com.danidipp.sneakynpcs.money.MoneyVariables
 import com.danidipp.sneakynpcs.shop.CurrencyLookup
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.VariableShopRequirement
@@ -476,6 +477,8 @@ private fun parseDoubleValue(raw: Any?): Double? = when (raw) {
     else -> null
 }
 
+private fun menuTree(menu: NPCMenu): List<NPCMenu> = listOf(menu) + menu.childMenus().flatMap(::menuTree)
+
 internal fun currentShopDate(): LocalDate = LocalDate.now(ZoneOffset.ofHours(-7))
 
 internal fun parseQuestMenuQuestRewardsConfig(
@@ -593,7 +596,7 @@ private fun parseQuestMenuQuestVariableRewardConfig(
     val variableName = rewardYaml["variable"] as? String
     if (variableName.isNullOrBlank()) {
         errors.add("$path.variable", "Missing or invalid field")
-    } else if (!hasVariable(variableName)) {
+    } else if (!MoneyVariables.isMoney(variableName) && !hasVariable(variableName)) {
         errors.add("$path.variable", "Unknown MagicVariable '$variableName'")
     }
 
@@ -610,6 +613,13 @@ private fun parseQuestMenuQuestVariableRewardConfig(
     val amount = parseDoubleValue(rewardYaml["amount"])
     if (amount == null) {
         errors.add("$path.amount", "Missing or invalid field")
+    }
+
+    // An old money variable is paid through SneakyEconomy now: it can only be added to, in whole units.
+    if (variableName != null && MoneyVariables.isMoney(variableName) && operation != null && amount != null &&
+        (operation != NPCQuestVariableOperation.ADD || amount < 0 || amount % 1.0 != 0.0)
+    ) {
+        errors.add("$path.variable", "'$variableName' is money now; a reward can only add a whole, positive amount of it")
     }
 
     if (errors.isNotEmpty() || variableName.isNullOrBlank() || operation == null || amount == null) {
@@ -1167,6 +1177,16 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             )
         }
         errors.addAll(menuErrors)
+        val moneyRewards = rootMenu?.let(::menuTree).orEmpty().filterIsInstance<QuestMenu>()
+            .flatMap { it.quests }.flatMap { it.rewards }.filterIsInstance<NPCQuestVariableReward>()
+            .map { it.variableName }.filter(MoneyVariables::isMoney).distinct()
+        if (moneyRewards.isNotEmpty()) {
+            warnings += validationWarningDetail(
+                "rootMenu",
+                "Quest rewards name the old money variables ${moneyRewards.joinToString(", ")}. They are paid through " +
+                    "SneakyEconomy (coins into the wallet, the rest into the bank); rewrite them as item rewards or another reward.",
+            )
+        }
 
         return Pair(
             NPC(
@@ -1542,7 +1562,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             rawRewards = rawRewards,
             path = path,
             itemLookup = { itemId -> MagicItems.getMagicItemFromString(itemId) },
-            hasVariable = { variableName -> Variables.defined(variableName) },
+            hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
         )
     }
 
@@ -1551,7 +1571,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             rewardYaml = rewardYaml,
             path = path,
             itemLookup = { itemId -> MagicItems.getMagicItemFromString(itemId) },
-            hasVariable = { variableName -> Variables.defined(variableName) },
+            hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
         )
     }
 
@@ -1685,7 +1705,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                     val (requirement, requirementErrors) = parseShopRequirementConfig(
                         requirementYaml = reqMap,
                         path = "$path.requirements[$reqIndex]",
-                        hasVariable = { variableName -> Variables.defined(variableName) },
+                        hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
                     )
                     errors.addAll(requirementErrors)
                     if (requirement != null) requirements.add(requirement)

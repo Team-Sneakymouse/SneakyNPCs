@@ -61,7 +61,8 @@ class SneakyNPCs : JavaPlugin() {
         persistenceManager = PersistenceManager(this)
         currencyGraphService = CurrencyGraphService(this)
         balanceService = BalanceService()
-        requirementService = RequirementService()
+        // a requirement on an old money variable reads the player's bank through the economy
+        requirementService = RequirementService { player, name -> money.moneyVariableValue(player.uniqueId, name) ?: Variables.getNumber(player, name) }
         npcWalletService = NpcWalletService(currencyGraphService)
         shopItemStockService = ShopItemStockService()
         inventoryTransactionLogger = CoreProtectInventoryTransactionLogger.create(this) ?: NoOpInventoryTransactionLogger

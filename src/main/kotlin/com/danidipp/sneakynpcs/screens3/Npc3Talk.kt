@@ -3,6 +3,8 @@ package com.danidipp.sneakynpcs.screens3
 
 import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.SneakyNPCs
+import com.danidipp.sneakynpcs.money.NpcMoney
+import com.danidipp.sneakynpcs.money.Pockets
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
@@ -401,6 +403,17 @@ internal class Npc3Talk(
         .groupBy { it.item }.all { (item, takes) -> carried(item) >= takes.sumOf { it.amount } }
 
     private fun take(a: Action.TakeItem) {
+        // a coin, note or gold bar is taken through the economy, into world/sneakynpcs:quest-cost
+        if (plugin.money.isCash(a.item)) {
+            val have = minOf(a.amount, carried(a.item))
+            if (have < a.amount) plugin.logger.warning("Dialogue '${npc.id}': ${player.name} was ${a.amount - have} short of ${a.item}")
+            if (have <= 0) return
+            NpcMoney.message(plugin.money.questCost(player.uniqueId, mapOf(a.item to have)))?.let { message ->
+                plugin.logger.warning("Dialogue '${npc.id}': taking ${have}x ${a.item} from ${player.name} failed: $message")
+                player.sendMessage(plugin.prefix.append(Component.text(message, NamedTextColor.RED)))
+            }
+            return
+        }
         val removed = com.danidipp.sneakynpcs.talk.QuestBook.take(player, a.item, a.amount)
         val short = a.amount - removed.sumOf { it.amount }
         if (short > 0) plugin.logger.warning("Dialogue '${npc.id}': ${player.name} was $short short of ${a.item}")
@@ -408,6 +421,18 @@ internal class Npc3Talk(
     }
 
     private fun give(a: Action.GiveItem) {
+        // a coin, note or gold bar is still handed over as the item, made by the economy from world/sneakynpcs:quest
+        if (plugin.money.isCash(a.item)) {
+            when (val answer = plugin.money.questCash(player.uniqueId, mapOf(a.item to a.amount))) {
+                is NpcMoney.Answer.Done -> plugin.inventoryTransactionLogger.log(player = player, addedItems = Pockets.give(player, answer.items))
+                else -> {
+                    val message = NpcMoney.message(answer)
+                    plugin.logger.severe("Dialogue '${npc.id}': ${a.amount}x ${a.item} for ${player.name} was not handed over: $message")
+                    player.sendMessage(plugin.prefix.append(Component.text("Your ${a.amount}x ${a.item} was not handed over: $message", NamedTextColor.RED)))
+                }
+            }
+            return
+        }
         val given = com.danidipp.sneakynpcs.talk.QuestBook.give(player, a.item, a.amount) ?: run {
             plugin.logger.warning("Dialogue '${npc.id}': item '${a.item}' doesn't exist; ${player.name} got nothing")
             return

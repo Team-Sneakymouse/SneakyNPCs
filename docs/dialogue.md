@@ -101,6 +101,9 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 - **do** actions: `item` (`item`: MagicItem id, `amount`), `take` (`item`, `amount`: removes them; logged to CoreProtect
   like gifts), `rep` (`amount`), `flag` / `unflag` (`flag`), `command` (`command`, `%player%` and placeholders filled
   in, `console`: default true), `sound` (`sound`, `pitch`, `volume`).
+  A coin, bank note or gold bar (`money-*`, `item-*Note*`, `item-goldbar`) is cash of SneakyEconomy: `item` still hands
+  it over, made by the economy from `world/sneakynpcs:quest`, and `take` gives it to the economy
+  (`world/sneakynpcs:quest-cost`). `has` counts what the player carries.
 - **once** on an action (`{"type": "rep", "amount": 2, "once": true}`): that action runs only the first time this
   character picks the answer (or hears the node); the answer itself stays. Keyed by the answer id and the action's
   place in the list, so don't reorder a shipped answer's actions. Every positive `rep` is once-only, on the answer or

@@ -117,12 +117,17 @@ class ShopTransactionService(
             is Answer.Done -> PurchaseResult.Success(effectiveQuantity)
             is Answer.OnCard -> PurchaseResult.Success(effectiveQuantity, CardCharge(answer.card, creditCards.cardName(answer.card), answer.gold))
             is Answer.Undelivered -> {
-                answer.refund?.whenComplete { posted, error ->
-                    if (error == null && posted.ok()) return@whenComplete
+                val refund = answer.refund ?: return PurchaseResult.Failure("The purchase couldn't be handed over, so it was taken back off your card.")
+                // the player hears that the money is back only once the economy answered
+                refund.whenComplete { posted, error ->
+                    if (error == null && posted.ok()) {
+                        if (player.isOnline) player.sendMessage("You got your ${price.longForm()} back.")
+                        return@whenComplete
+                    }
                     log?.severe("SneakyNPCs: refunding $price to ${player.name} for an undelivered ${shopItem.itemId} failed: ${error ?: posted}")
                     if (player.isOnline) player.sendMessage("Your refund of ${price.longForm()} failed. Please tell Dani.")
                 }
-                PurchaseResult.Failure("The purchase couldn't be handed over, so you got your money back.")
+                PurchaseResult.Failure("The purchase couldn't be handed over; your money is on its way back.")
             }
             else -> PurchaseResult.Failure(NpcMoney.message(answer) ?: "You don't have enough money.")
         }

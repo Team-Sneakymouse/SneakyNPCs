@@ -54,7 +54,7 @@ class NpcMoney(
         /** The NPC's till can't pay that much. */
         data object TillShort : Answer
         /** It happened. [items]: cash items the caller now hands out; [paid]: the charge, if one was made. */
-        data class Done(val items: Map<String, Int> = emptyMap(), val paid: Counter.Paid? = null) : Answer
+        data class Done(val items: Map<String, Int> = emptyMap()) : Answer
         /** A carried credit card paid [gold] whole gold as debt. */
         data class OnCard(val card: String, val gold: Long) : Answer
         /** Paid, but the purchase couldn't be handed over: a card's charge was credited back; cash and wallet money are kept. */
@@ -146,7 +146,7 @@ class NpcMoney(
             return failed("charging $player $price for $reason", e)
         }
         if (!paid.paid()) return paid.refused().map<Answer> { Answer.Refused(it) }.orElse(Answer.Short(paid.missing()))
-        return Answer.Done(paid = paid)
+        return Answer.Done()
     }
 
     /** Gives a payment back, each part where it came from (cash as wallet money). Completes on the server thread. */

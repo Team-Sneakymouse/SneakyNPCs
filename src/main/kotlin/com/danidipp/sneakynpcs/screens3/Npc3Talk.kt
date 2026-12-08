@@ -413,7 +413,12 @@ internal class Npc3Talk(
     private fun cashCost(actions: List<Action>) =
         TalkCosts.cash(actions, plugin.money::isCash) { DialogueMemory.pickedOnce(player, npc.id, "do/${it.key}") }
 
-    private fun payCash(cost: Map<String, Int>) = QuestCash.take(plugin, player, cost, "Dialogue '${npc.id}'")
+    /** An answer's cash; a refusal is only logged, because an answer that can't be paid shows its node again silently. */
+    private fun payCash(cost: Map<String, Int>): Boolean {
+        val why = QuestCash.takeOrWhy(plugin, player, cost) ?: return true
+        plugin.logger.warning("Dialogue '${npc.id}': taking $cost from ${player.name} failed: $why")
+        return false
+    }
 
     /** A typed money action, paid through the economy. */
     private fun moneyReward(a: Action.Money) {

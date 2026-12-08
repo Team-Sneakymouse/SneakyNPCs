@@ -9,7 +9,6 @@ import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.danidipp.sneakynpcs.money.Pockets
 import com.nisovin.magicspells.MagicSpells
-import com.sneakyeconomy.api.money.Money
 import com.sneakyitems.util.magicitems.MagicItems
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.Player

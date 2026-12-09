@@ -29,6 +29,8 @@ import com.danidipp.sneakynpcs.money.MoneyVariables
 import com.danidipp.sneakynpcs.money.TypedMoney
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.ShopPrices
+import com.danidipp.sneakynpcs.shop.ShopSale
+import com.danidipp.sneakynpcs.shop.applyTo
 import com.danidipp.sneakynpcs.shop.VariableShopRequirement
 import com.danidipp.sneakynpcs.shop.ShopItemRequirement
 import com.danidipp.sneakynpcs.shop.ReputationShopRequirement
@@ -857,6 +859,47 @@ internal fun parseShopConfiguredPrice(
     }
     if (errors.isNotEmpty() || currencyId == null || amount == null) return Pair(null, errors)
     return Pair(ShopPrice(currencyId = currencyId, amount = amount), emptyList())
+}
+
+/**
+ * Parses a shop item's `sale`: `{ percent: 25 }` takes 25% off, `{ price: 40 }` sells it for 40 of the regular
+ * price's currency. Exactly one of the two; a sale price must be below the regular price.
+ */
+internal fun parseShopSaleConfig(
+    rawSale: Any?,
+    path: String,
+    regular: ShopPrice,
+): Pair<ShopSale?, List<Component>> {
+    val saleMap = rawSale as? Map<*, *>
+        ?: return Pair(null, listOf(validationDetail(path, "Must be an object with percent or price")))
+    val errors = mutableListOf<Component>()
+    val unknownKeys = saleMap.keys.map { it.toString() }.filterNot { it == "percent" || it == "price" }
+    if (unknownKeys.isNotEmpty()) {
+        errors.add(validationDetail(path, "Unknown sale keys ${unknownKeys.joinToString(", ")}"))
+    }
+    val hasPercent = saleMap.containsKey("percent")
+    val hasPrice = saleMap.containsKey("price")
+    val sale: ShopSale? = when {
+        hasPercent && hasPrice -> {
+            errors.add(validationDetail(path, "Set percent or price, not both"))
+            null
+        }
+        hasPercent -> when (val percent = saleMap["percent"] as? Int) {
+            null -> null.also { errors.add(validationDetail("$path.percent", "Must be a whole number")) }
+            !in 1..100 -> null.also { errors.add(validationDetail("$path.percent", "Must be between 1 and 100 (got $percent)")) }
+            else -> ShopSale.PercentOff(percent)
+        }
+        hasPrice -> when (val amount = saleMap["price"] as? Int) {
+            null -> null.also { errors.add(validationDetail("$path.price", "Must be a whole number")) }
+            !in 0 until regular.amount -> null.also {
+                errors.add(validationDetail("$path.price", "Must be >= 0 and below the regular price ${regular.amount} (got $amount)"))
+            }
+            else -> ShopSale.FixedPrice(amount)
+        }
+        else -> null.also { errors.add(validationDetail(path, "Missing percent or price")) }
+    }
+    if (errors.isNotEmpty()) return Pair(null, errors)
+    return Pair(sale, emptyList())
 }
 
 internal fun parseShopOfferAvailabilityConfig(
@@ -1691,7 +1734,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
 
     internal fun parseShopMenuItem(itemYaml: Map<*, *>, npcId: String, path: String): Pair<ParsedShopMenuItem?, List<Component>> {
         val errors = ValidationErrors()
-        val allowedKeys = setOf("item", "buyStacks", "requirements", "limits", "availability", "price")
+        val allowedKeys = setOf("item", "buyStacks", "requirements", "limits", "availability", "price", "sale")
         val unknownKeys = itemYaml.keys.filterIsInstance<String>().filterNot { it in allowedKeys }
         if (unknownKeys.isNotEmpty()) {
             errors.add(path, "Unknown item keys ${unknownKeys.joinToString(", ")}")
@@ -1791,6 +1834,16 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             ShopPrice(currencyId = currencyId, amount = amount)
         }
 
+        // A sale lowers what the shop charges; the regular price is kept to show struck through.
+        val sale = itemYaml["sale"]?.let { rawSale ->
+            val (parsedSale, saleErrors) = parseShopSaleConfig(rawSale, "$path.sale", price)
+            if (saleErrors.isNotEmpty() || parsedSale == null) {
+                errors.addAll(saleErrors)
+                return Pair(null, errors)
+            }
+            parsedSale
+        }
+
         val (limits, limitErrors) = when (val rawLimits = itemYaml["limits"]) {
             null -> Pair(null, emptyList())
             else -> parseShopItemLimitConfig(rawLimits, "$path.limits")
@@ -1817,7 +1870,8 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                     stockEntryId = buildShopStockEntryId(path, itemId),
                     buyStacks = buyStacks,
                     requirements = requirements,
-                    price = price,
+                    price = sale?.applyTo(price) ?: price,
+                    regularPrice = if (sale != null) price else null,
                     priceFromConfig = priceFromConfig,
                     limits = limits,
                 ),

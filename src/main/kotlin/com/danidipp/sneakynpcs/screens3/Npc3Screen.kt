@@ -216,15 +216,27 @@ internal class Npc3Screen(
         return items
     }
 
-    /** The player's bank balance of [id], or null if that currency doesn't exist. */
-    private fun bankBalance(id: String): Long? {
-        val currency = plugin.currencyGraphService.getCurrency(id) ?: return null
-        return plugin.balanceService.getBankCurrencyUnits(player, currency)
-    }
-
-    /** (currency id, "Name: amount") for each of this NPC's wallet currencies that exists (Npc3Config.wallet) */
-    private fun purse(): List<Pair<String, String>> = config.wallet.mapNotNull { id ->
-        bankBalance(id)?.let { id to "${currencyName(id)}: ${formatBankDisplayAmount(it)}" }
+    /**
+     * (unit id, "Name: amount") for each of this NPC's wallet lines (Npc3Config.wallet): a coin unit shows its part of
+     * the worn character's wallet (gold, then silver, then pennies), a player currency (Dragon Coins) the player's bank.
+     */
+    private fun purse(): List<Pair<String, String>> {
+        val money = plugin.money
+        // a balance that isn't loaded yet shows as "?", never as 0
+        var rest = money.walletBalance(player.uniqueId)?.amount()
+        val coinParts: Map<String, Long?> = money.coin.units().associate { unit ->
+            val r = rest ?: return@associate unit.id() to null
+            rest = r % unit.value()
+            unit.id() to r / unit.value()
+        }
+        return config.wallet.mapNotNull { id ->
+            val shown = when {
+                id in coinParts -> coinParts[id]?.let(::formatBankDisplayAmount) ?: "?"
+                else -> money.currency(id)?.takeIf(money::isPlayerCurrency)
+                    ?.let { money.bankBalance(player.uniqueId, it)?.amount()?.let(::formatBankDisplayAmount) ?: "?" }
+            }
+            shown?.let { id to "${currencyName(id)}: $it" }
+        }
     }
 
     private fun purseLines() = purse().map { it.second }
@@ -263,7 +275,7 @@ internal class Npc3Screen(
         t.right(Npc3Layout.RIGHT, 6, if (offers.isEmpty()) "Nothing for sale" else Npc3Text.fit(shopLabel, 80), MUTED)
         t.art(Npc3Layout.SHOP_BOTTOM, 0)
 
-        val purse = bankBalance(PURSE_DEFAULT)?.let { "${formatBankDisplayAmount(it)} ${currencyName(PURSE_DEFAULT)}" } ?: "-"
+        val purse = plugin.money.walletBalance(player.uniqueId)?.shortForm() ?: "-"
         val till = tillLines().firstOrNull()?.let(::amountFirst) ?: "-"
         val left = Npc3Layout.PANEL_LEFT
         t.text(left, 94, "Wallet", GOLD)
@@ -349,9 +361,8 @@ internal class Npc3Screen(
 
     private fun sell(offered: ItemStack, onSuccess: () -> Unit) {
         val playerData = plugin.persistenceManager.dataCache[player.uniqueId] ?: return fail("Failed to fetch your data. Please tell Dani.")
-        when (val result = plugin.shopTransactionService.sell(player, playerData, npc, offered)) {
+        when (val result = plugin.shopTransactionService.sell(player, playerData, npc, offered, onSuccess)) {
             is ShopTransactionService.SellResult.Success -> {
-                onSuccess()
                 plugin.inventoryTransactionLogger.log(player = player, removedItems = listOf(offered.clone()))
                 player.playSound(player.location, "lom:buy", 1f, 1f)
                 player.sendMessage(Component.text("You sold ${offered.amount}x ${itemName(offered)} for ${result.payoutAmount} ${ShopMessageFormatter.formatCurrencyId(result.currencyId)}", NamedTextColor.GRAY))
@@ -458,8 +469,7 @@ internal class Npc3Screen(
     companion object Listener : org.bukkit.event.Listener {
         private const val HOTBAR = 27
         private const val OPTION_WIDTH = Npc3Layout.RIGHT - Npc3Layout.OPTION_TEXT_X - 4
-        /** the hub purse comes from Npc3Config.wallet (Penny, Silver, Gold unless screens.yml says otherwise); the shop's purse line shows [PURSE_DEFAULT] */
-        private const val PURSE_DEFAULT = "gold"
+        /** the hub purse comes from Npc3Config.wallet (Penny, Silver, Gold unless screens.yml says otherwise); the shop's purse line shows the whole wallet */
         private val CURRENCY_NAMES = mapOf("dragoncoins" to "Dragon Coins")
 
         private fun currencyName(id: String) = CURRENCY_NAMES[id] ?: ShopMessageFormatter.formatCurrencyId(id)

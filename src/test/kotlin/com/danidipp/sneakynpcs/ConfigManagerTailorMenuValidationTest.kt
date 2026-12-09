@@ -1,9 +1,6 @@
 package com.danidipp.sneakynpcs
 
-import com.danidipp.sneakynpcs.shop.CurrencyDefinition
-import com.danidipp.sneakynpcs.shop.CurrencyLookup
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
-import java.math.BigInteger
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -12,14 +9,14 @@ import kotlin.test.assertTrue
 
 class ConfigManagerTailorMenuValidationTest {
     private val serializer = PlainTextComponentSerializer.plainText()
-    private val currencyLookup = FakeCurrencyLookup()
+    private val hasCurrency: (String) -> Boolean = { it == "gold" }
 
     @Test
     fun `tailor menu accepts configured buttons`() {
         val (menu, errors) = parseTailorMenuConfig(
             menuYaml = validTailorMenuYaml(),
             path = "rootMenu",
-            currencyLookup = currencyLookup,
+            hasCurrency = hasCurrency,
         )
 
         assertNotNull(menu)
@@ -31,7 +28,7 @@ class ConfigManagerTailorMenuValidationTest {
         val (menu, errors) = parseTailorMenuConfig(
             menuYaml = validTailorMenuYaml() + mapOf("gui" to "unused"),
             path = "rootMenu",
-            currencyLookup = currencyLookup,
+            hasCurrency = hasCurrency,
         )
 
         assertNull(menu)
@@ -48,7 +45,7 @@ class ConfigManagerTailorMenuValidationTest {
                 shirt = validButtonYaml() + mapOf("priceCurrency" to "voucher")
             ),
             path = "rootMenu",
-            currencyLookup = currencyLookup,
+            hasCurrency = hasCurrency,
         )
 
         assertNull(menu)
@@ -65,7 +62,7 @@ class ConfigManagerTailorMenuValidationTest {
                 shirt = validButtonYaml() + mapOf("priceAmount" to "50")
             ),
             path = "rootMenu",
-            currencyLookup = currencyLookup,
+            hasCurrency = hasCurrency,
         )
 
         assertNull(menu)
@@ -96,24 +93,4 @@ class ConfigManagerTailorMenuValidationTest {
         "priceCurrency" to "gold",
         "priceAmount" to 50,
     )
-
-    private class FakeCurrencyLookup : CurrencyLookup {
-        private val currencies = mapOf(
-            "gold" to CurrencyDefinition("gold", null, null, "bankGold", null, null, true)
-        )
-
-        override fun getCurrency(currencyId: String): CurrencyDefinition? = currencies[currencyId]
-
-        override fun hasCurrency(currencyId: String): Boolean = currencies.containsKey(currencyId)
-
-        override fun getAtomicValue(currencyId: String): BigInteger? = BigInteger.ONE
-
-        override fun getConvertibleCurrencies(currencyId: String): Set<String> = currencies.keys
-
-        override fun getWalletCurrencies(nativeCurrencyId: String): List<CurrencyDefinition> = emptyList()
-
-        override fun isConvertible(fromCurrencyId: String, toCurrencyId: String): Boolean {
-            return currencies.containsKey(fromCurrencyId) && currencies.containsKey(toCurrencyId)
-        }
-    }
 }

@@ -1,10 +1,31 @@
 # NPC integrations
 
-## MagicSpells currencies
+## Money: SneakyEconomy
 
-[`currencies.yml`](../src/resources/currencies.yml) owns the mappings from currency IDs to MagicSpells MagicItem IDs (`item`) and player variables (`variable`). The deployed items and variables are defined in [MagicSpells-Data](https://github.com/Team-Sneakymouse/MagicSpells-Data), on branch `dev`; check those definitions when changing a mapping.
+Every price, payout, bank balance and cash item goes through [SneakyEconomy](https://github.com/Team-Sneakymouse/SneakyEconomy), a required dependency; `money/NpcMoney.kt` is the one place that calls it. SneakyNPCs reads no money variables and makes or removes no coin, note or gold-bar item itself. Its world accounts and reasons:
 
-Currency IDs also occur in MagicItem stored-value PDC and persisted NPC Wallet balances and native-currency fields. Renaming an ID requires preserving compatibility with existing items and player data or migrating them, as well as updating deployed configurations. The stored-value keys and currency configuration format are described in [Shop Feature Design](shop-feature-design.md); NPC Wallet persistence is described in [Shop Feature Design V2](shop-feature-design-v2.md).
+| Flow | From | To | Reason |
+| --- | --- | --- | --- |
+| Buying at a shop or the tailor | carried cash, then the worn character's wallet (a player currency: the bank) | `world/sneakynpcs:buy` | `sneakynpcs:buy` |
+| Selling to an NPC | `world/sneakynpcs:sell` | the worn character's wallet | `sneakynpcs:sell` |
+| Bank deposit | carried coins and notes, or the wallet | `bank/<player>` | `sneakynpcs:bank-deposit` |
+| Bank withdrawal | `bank/<player>` | coins or notes in hand, or the wallet | `sneakynpcs:bank-withdraw` |
+| Quest and dialogue cash, money-variable rewards | `world/sneakynpcs:quest` | items in hand; the wallet (coin) or the bank (Dragon Coins, Street Cred, medals) | `sneakynpcs:quest` |
+| Quest and dialogue cash costs | carried cash items | `world/sneakynpcs:quest-cost` | `sneakynpcs:quest-cost` |
+
+Prices and item stored values (`store_value_currency`) name a unit of an economy currency (`penny`, `silver`, `gold`, `dragoncoins`, `streetcred`, `medals`, `goldbar`). `holywrit` (and, on Dev, `red_gems`) stays an item price outside the economy: the shop takes those items (`ShopPrices.ITEM_PRICES`). Only items priced in coin can be sold. An NPC's `wallet.currency` is a coin unit; an NPC whose till is in anything else (SneakySneakymon's `red_gems`) loads with a warning and buys nothing from players. `currencies.yml` is gone; a copy left in the data folder is not read. A shop menu's `bankDisplay` key is accepted and ignored.
+
+**Money rewards** are typed: a currency id (for coin, also a unit) and a whole amount, or a cash item id and a count. They load without a warning and are paid from `world/sneakynpcs:quest`, coin into the wallet of the character worn and Dragon Coins, Street Cred and medals into the player's bank; a cash item is issued and handed over.
+
+| | Quest reward (NPC YAML) | Dialogue action (JSON) |
+| --- | --- | --- |
+| Coin | `- currency: coin`<br>`  unit: gold`<br>`  amount: 5` | `{"type": "money", "currency": "coin", "unit": "gold", "amount": 5}` |
+| Dragon Coins, Street Cred, medals | `- currency: dragoncoins`<br>`  amount: 300` | `{"type": "money", "currency": "dragoncoins", "amount": 300}` |
+| A cash item | `- item: money-gold`<br>`  amount: 3` | `{"type": "item", "item": "money-gold", "amount": 3}` |
+
+Coin units are `penny`, `silver` and `gold`; the player currencies are `dragoncoins`, `streetcred` and `medals`.
+
+The old form keeps working, paid exactly like the typed form: quest rewards `variable: bankPenny|bankSilver|bankGold|bankDragonCoin|bankStreetCred|leaderboardMedals, operation: add` with a whole amount above zero. A reload logs one info line for all of them, saying how many rewards in how many NPC files still name an old money variable and how the typed form is written. One that is a `set` or `subtract`, or adds zero, a negative or a fractional amount, is skipped alone, with a warning for its NPC file. A console command in a quest reward or dialogue runs as written, whatever it names. A shop requirement on one of those variables reads the player's bank in that unit.
 
 ## Commands and placeholders
 
@@ -17,16 +38,14 @@ Currency IDs also occur in MagicItem stored-value PDC and persisted NPC Wallet b
 
 Configured Quest command rewards choose console or player execution through `asConsole` and expand placeholders through PlaceholderAPI when available. Without PlaceholderAPI, the command is dispatched unchanged and unresolved placeholders produce a warning; there is no separate `%player%` replacement in SneakyNPCs.
 
-`TailorMenu` depends on [SneakyMannequins](https://github.com/Team-Sneakymouse/SneakyMannequins): it reads `%sneakymannequins_skin_session_uid%` and invokes `sneakymannequins:mannequin item shirt`, `pants`, or `shirt pants` as the player. Missing mannequin/item permissions are granted temporarily around dispatch and removed afterward. The external and tailor handoffs close the Menu before dispatching on the next tick.
+`TailorMenu` depends on [SneakyMannequins](https://github.com/Team-Sneakymouse/SneakyMannequins): it reads `%sneakymannequins_skin_session_uid%` and invokes `sneakymannequins:mannequin item shirt`, `pants`, or `shirt pants` as the player. Missing mannequin/item permissions are granted temporarily around dispatch and removed afterward. The external and tailor handoffs close the Menu before dispatching on the next tick. The tailor's price is kept when the player goes offline before that tick or the command can't be dispatched, as before the economy.
 
 ## Bank
 
-The bank menu (`type: bank`) reads and writes these SneakyVariables variables, defined in MagicSpells-Data's `spells-city/spells-city-bank.yml`: the coin balances from `currencies.yml` (`bankPenny`, `bankSilver`, `bankGold`), the display-only balances `bankDiamond`, `bankMythril` and `bankDragonCoin` (read directly, so they need no currency, and left blank if undefined) and the loans `bankLoanPenny`, `bankLoanSilver` and `bankLoanGold`. Deposits never push a balance past its variable's `max`; the menu refuses them instead. Its default Bank Gates read the Trading skill variables `skillTradingTier6A` (Bank Voucher: withdrawing notes), `skillTradingTier3A` (Loans License) and `skillTradingTier9C` (Trade Mule: exchanges) from `spells-skillTree/spells-skillTree-Trading.yml`.
-
-The bank note MagicItems (`item-pennyNote1k` … `item-goldNote1m`, in `spells-items/spells-item-bankNote.yml`) and `item-holyWrit` (5 per loan) stay registered by MagicSpells. Reload fails for an NPC whose bank menu needs a variable, item or currency that isn't there.
+The bank menu (`type: bank`) moves money through [SneakyEconomy](https://github.com/Team-Sneakymouse/SneakyEconomy) and reads no variables. Deposits take exactly the carried coins and notes the player picks (`Counter.takeCash` into `bank/<player>`, reason `sneakynpcs:bank-deposit`); withdrawals hand out the coins or notes the player names (`Counter.issue` from the bank, reason `sneakynpcs:bank-withdraw`); the wallet button moves wallet money of the character worn into the bank and back (`Books.post`, the same two reasons). Nothing at the bank is unlocked by a skill; an old `gates:` key still loads and is ignored. The coin and note items are SneakyEconomy's cash items. Depositing coins makes only the sound; depositing notes, or Deposit Everything, also says what went in. The main page shows the bank's coin balance and its Dragon Coins.
 
 Right-clicking a bank note deposits it while the player stands in the WorldGuard region named by the first loaded bank menu's `noteDepositRegion` (default `world:bank`). It goes through SneakyItems' `MagicItemClickEvent`. Without WorldGuard, notes are only deposited from the menu.
 
 ## Pony credit cards
 
-Shop purchases priced in the gold family (`penny`, `silver`, `gold`) go on a pony credit card the player carries before any coins or bank are touched, the same order as a SneakyHorses auction bid. The cards are [SneakyHorses](https://github.com/Team-Sneakymouse/SneakyHorses) items; the debt is kept in [SneakyMobile](https://github.com/Team-Sneakymouse/SneakyMobile)'s one debt ledger (since 2026-12-06), where it's paid off through the Banking app. `shop/CreditCardPayments.kt` calls `com.sneakymouse.sneakymobile.api.DebtApi` (`charge`, `refund`, `cardName`). The ledger counts whole gold, so a price that isn't whole gold rounds up. SneakyMobile is an optional dependency joined to the classpath; without it shops pay as before. A purchase that can't be delivered is refunded off the card. Tailor and taxes payments don't use cards.
+Shop purchases priced in coin go on a pony credit card the player carries that takes the whole price, before carried cash or the wallet are touched, the same order as a SneakyHorses auction bid. The cards are [SneakyHorses](https://github.com/Team-Sneakymouse/SneakyHorses) items; the debt is kept in [SneakyMobile](https://github.com/Team-Sneakymouse/SneakyMobile)'s one debt ledger (since 2026-12-06), where it's paid off through the Banking app. `shop/CreditCardPayments.kt` calls `com.sneakymouse.sneakymobile.api.DebtApi` (`charge`, `refund`, `cardName`). The ledger counts whole gold, so a price that isn't whole gold rounds up. SneakyMobile is an optional dependency joined to the classpath; without it no card pays. A card purchase that can't be delivered has its charge credited back to the card and what arrived taken back. A purchase paid with cash or the wallet (or Holy Writ) that can't be delivered keeps the payment and what arrived, as before the economy. The tailor doesn't use cards.

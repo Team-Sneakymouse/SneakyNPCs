@@ -5,7 +5,7 @@ import com.danidipp.sneakynpcs.NpcWalletConfig
 import com.danidipp.sneakynpcs.NpcWalletState
 import com.danidipp.sneakynpcs.PlayerData
 import com.danidipp.sneakynpcs.menus.CustomMenu
-import java.math.BigInteger
+import com.danidipp.sneakynpcs.money.FakeEconomy
 import java.util.UUID
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -13,8 +13,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 
 class NpcWalletServiceTest {
-    private val lookup = FakeCurrencyLookup()
-    private val service = NpcWalletService(lookup)
+    private val service = NpcWalletService(FakeEconomy.COIN)
 
     @Test
     fun `first access initializes full wallet`() {
@@ -67,11 +66,30 @@ class NpcWalletServiceTest {
     fun `selling debits wallet and leaves lower denomination remainder`() {
         val playerData = emptyPlayerData()
 
-        val result = service.spendForSale(playerData, npc(), saleCurrencyId = "silver", saleUnits = 30L, nowMillis = 0L)
+        val result = service.spendForSale(playerData, npc(), saleBase = 30 * 50L, nowMillis = 0L)
 
         assertIs<NpcWalletService.SpendResult.Success>(result)
         val state = assertNotNull(playerData.getNpcWalletState("merchant"))
         assertEquals(mapOf("gold" to 9L, "silver" to 20L), state.balances)
+    }
+
+    @Test
+    fun `a sale the till can't pay leaves it as it was`() {
+        val playerData = emptyPlayerData()
+
+        val result = service.spendForSale(playerData, npc(), saleBase = 11 * 2500L, nowMillis = 0L)
+
+        assertIs<NpcWalletService.SpendResult.Failure>(result)
+        assertEquals(10 * 2500L, service.available(playerData, npc(), nowMillis = 0L))
+    }
+
+    @Test
+    fun `a till that isn't coin holds nothing and doesn't throw`() {
+        val playerData = emptyPlayerData()
+        val npc = npc().copy(wallet = NpcWalletConfig("red_gems", 10L, 60L, 1L, buys = false))
+
+        assertEquals(0L, service.available(playerData, npc, nowMillis = 0L))
+        assertEquals(0.0 to null, service.fill(playerData, npc, nowMillis = 0L))
     }
 
     @Test
@@ -135,43 +153,5 @@ class NpcWalletServiceTest {
             ),
             rootMenu = CustomMenu("root")
         )
-    }
-
-    private class FakeCurrencyLookup : CurrencyLookup {
-        private val currencies = mapOf(
-            "gold" to CurrencyDefinition("gold", null, null, "bankGold", "silver", 50, true),
-            "silver" to CurrencyDefinition("silver", null, null, "bankSilver", "penny", 50, true),
-            "penny" to CurrencyDefinition("penny", null, null, "bankPenny", null, null, true)
-        )
-
-        private val atomic = mapOf(
-            "gold" to BigInteger.valueOf(2500L),
-            "silver" to BigInteger.valueOf(50L),
-            "penny" to BigInteger.ONE
-        )
-
-        private val component = setOf("gold", "silver", "penny")
-
-        override fun getCurrency(currencyId: String): CurrencyDefinition? = currencies[currencyId]
-
-        override fun hasCurrency(currencyId: String): Boolean = currencies.containsKey(currencyId)
-
-        override fun getAtomicValue(currencyId: String): BigInteger? = atomic[currencyId]
-
-        override fun getConvertibleCurrencies(currencyId: String): Set<String> {
-            return if (currencyId in component) component else emptySet()
-        }
-
-        override fun getWalletCurrencies(nativeCurrencyId: String): List<CurrencyDefinition> {
-            val native = currencies[nativeCurrencyId] ?: return emptyList()
-            val orderedOthers = component.filter { it != nativeCurrencyId }
-                .sortedWith(compareByDescending<String> { atomic[it] ?: BigInteger.ZERO }.thenBy { it })
-                .mapNotNull(currencies::get)
-            return listOf(native) + orderedOthers
-        }
-
-        override fun isConvertible(fromCurrencyId: String, toCurrencyId: String): Boolean {
-            return fromCurrencyId in component && toCurrencyId in component
-        }
     }
 }

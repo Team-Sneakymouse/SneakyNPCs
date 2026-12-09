@@ -4,7 +4,6 @@ import com.danidipp.sneakynpcs.NPCGui
 import com.danidipp.sneakynpcs.PlayerData
 import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
 import com.danidipp.sneakynpcs.shop.ShopPrice
-import com.danidipp.sneakynpcs.shop.ShopTransactionService
 import me.clip.placeholderapi.PlaceholderAPI
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -69,15 +68,11 @@ class TailorMenu(
             return
         }
 
-        when (val chargeResult = gui.plugin.shopTransactionService.charge(player, buttonConfig.price)) {
-            is ShopTransactionService.PurchaseResult.Failure -> {
-                player.sendMessage(Component.text(chargeResult.message, NamedTextColor.RED))
-                return
-            }
-            is ShopTransactionService.PurchaseResult.Success -> {
-                ShopMessageFormatter.buildSpentTotalsMessage(gui.plugin.currencyGraphService, chargeResult.spent)?.let(player::sendMessage)
-            }
+        gui.plugin.shopTransactionService.charge(player, buttonConfig.price).failure?.let { message ->
+            player.sendMessage(Component.text(message, NamedTextColor.RED))
+            return
         }
+        ShopMessageFormatter.buildSpentTotalsMessage(buttonConfig.price)?.let(player::sendMessage)
 
         gui.closeAllLevels()
         gui.plugin.server.scheduler.runTaskLater(gui.plugin, Runnable {

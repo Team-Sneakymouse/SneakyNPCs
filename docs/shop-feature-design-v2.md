@@ -1,5 +1,7 @@
 # Shop Feature Design V2
 
+> Historical design. Money now goes through SneakyEconomy and `currencies.yml`, the exchange graph and the bank as a payment source are gone; see [integrations](integrations.md).
+
 ## Summary
 V2 adds sell-side transactions and player-specific NPC wallets on top of the existing buy-side shop system.
 Wallets are stored in player data, keyed by NPC id, and restock over real time even while the player is offline.

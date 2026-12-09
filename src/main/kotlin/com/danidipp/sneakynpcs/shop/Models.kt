@@ -1,17 +1,6 @@
 package com.danidipp.sneakynpcs.shop
 
-import com.sneakyitems.util.magicitems.MagicItem
-
-data class CurrencyDefinition(
-    val id: String,
-    val itemId: String?,
-    val itemMagicItem: MagicItem?,
-    val variableId: String?,
-    val exchangeToCurrency: String?,
-    val exchangeRate: Int?,
-    val sellable: Boolean,
-)
-
+/** A price as config and item data write it: a unit id (`gold`, `dragoncoins`, or the item price `holywrit`) and a count. */
 data class ShopPrice(
     val currencyId: String,
     val amount: Int,
@@ -36,8 +25,3 @@ data class ShopRequirementEvaluation(
     val player: org.bukkit.entity.Player,
     val owningNpcReputation: Double,
 )
-
-enum class PaymentSource {
-    INVENTORY,
-    BANK,
-}

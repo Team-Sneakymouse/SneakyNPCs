@@ -5,6 +5,10 @@ import com.danidipp.sneakynpcs.NPCGui
 import com.danidipp.sneakynpcs.PlayerData
 import com.danidipp.sneakynpcs.SneakyNPCs
 import com.danidipp.sneakynpcs.Variables
+import com.danidipp.sneakynpcs.money.MoneyVariables
+import com.danidipp.sneakynpcs.money.NpcMoney
+import com.danidipp.sneakynpcs.money.Pockets
+import com.danidipp.sneakynpcs.money.QuestCash
 import com.sneakyitems.util.magicitems.MagicItem
 import me.clip.placeholderapi.PlaceholderAPI
 import net.kyori.adventure.text.Component
@@ -51,12 +55,25 @@ data class NPCQuestVariableReward(
     val operation: NPCQuestVariableOperation,
     val amount: Double,
 ) : NPCQuestReward
+/** [amount] of unit [unit] (`gold`, `dragoncoins`) paid through the economy: a typed money reward. */
+data class NPCQuestMoneyReward(
+    val unit: String,
+    val amount: Long,
+) : NPCQuestReward
 data class NPCQuestReputationReward(
     val amount: Double,
 ) : NPCQuestReward
 data class NPCQuestCommandReward(
     val command: String,
     val asConsole: Boolean,
+) : NPCQuestReward
+/**
+ * A reward on an old money variable that the economy can't pay as written ([line]: not a plain add of a whole amount).
+ * It pays nothing; [how] says how to write it, for its load warning.
+ */
+data class NPCQuestSkippedReward(
+    val line: String,
+    val how: String,
 ) : NPCQuestReward
 enum class NPCQuestVariableOperation {
     SET,
@@ -179,9 +196,9 @@ class QuestMenu(val quests: List<NPCQuest>) : NPCMenu(MenuType.QUEST) {
         val missingItems = mutableListOf<Component>()
 
         for (questItem in questItems) {
-            val ownedAmount = player.inventory.sumOf { stack ->
-                if (magicItemId(stack) == questItem.magicItemId) stack?.amount ?: 0 else 0
-            }
+            // cash counts where the economy takes it from, so the hand-in isn't offered and then refused
+            val ownedAmount = if (plugin.money.isCash(questItem.magicItemId)) Pockets.count(player, questItem.magicItemId)
+            else player.inventory.sumOf { stack -> if (magicItemId(stack) == questItem.magicItemId) stack?.amount ?: 0 else 0 }
             if (ownedAmount < questItem.amount) {
                 val itemName = questItem.magicItem.itemStack.displayName()
                 val plainItemName = PlainTextComponentSerializer.plainText().serialize(itemName)
@@ -208,7 +225,7 @@ class QuestMenu(val quests: List<NPCQuest>) : NPCMenu(MenuType.QUEST) {
     private fun completeQuest(player: Player, playerData: PlayerData, npcId: String, quest: NPCQuest) {
         val missingRewardVariable = quest.rewards
             .filterIsInstance<NPCQuestVariableReward>()
-            .firstOrNull { !Variables.defined(it.variableName) }
+            .firstOrNull { !MoneyVariables.isMoney(it.variableName) && !Variables.defined(it.variableName) }
         if (missingRewardVariable != null) {
             plugin.logger.warning(
                 "Failed to complete quest '${quest.quest}' for player '${player.name}': " +
@@ -225,8 +242,15 @@ class QuestMenu(val quests: List<NPCQuest>) : NPCMenu(MenuType.QUEST) {
             tallyQuestItems(quest) ?: return
         }
 
-        // Remove Quest Items from the player's inventory
-        for (questItem in questItems) {
+        // Coins, notes and gold bars among the Quest Items go to the economy first (world/sneakynpcs:quest-cost); if it
+        // refuses, nothing is taken and the quest stays open.
+        val cashItems = questItems.filter { plugin.money.isCash(it.magicItemId) }
+        if (cashItems.isNotEmpty() &&
+            !QuestCash.take(plugin, player, cashItems.associate { it.magicItemId to it.amount }, "Quest '${quest.quest}'")
+        ) return
+
+        // Remove the other Quest Items from the player's inventory
+        for (questItem in questItems - cashItems.toSet()) {
             var remaining = questItem.amount
             val inv = player.inventory
 
@@ -281,6 +305,8 @@ class QuestMenu(val quests: List<NPCQuest>) : NPCMenu(MenuType.QUEST) {
                 is NPCQuestReputationReward -> playerData.addReputation(npcId, reward.amount)
                 is NPCQuestVariableReward -> applyVariableReward(player, reward)
                 is NPCQuestCommandReward -> executeCommandReward(player, reward)
+                is NPCQuestSkippedReward -> Unit
+                is NPCQuestMoneyReward -> payMoneyReward(player, reward.unit, reward.amount)
             }
         }
     }
@@ -322,13 +348,34 @@ class QuestMenu(val quests: List<NPCQuest>) : NPCMenu(MenuType.QUEST) {
         }
     }
 
+    private fun payMoneyReward(player: Player, unit: String, amount: Long) {
+        NpcMoney.message(plugin.money.questReward(player.uniqueId, unit, amount))?.let { message ->
+            plugin.logger.severe("Quest reward $amount $unit for ${player.name} was not paid: $message")
+            player.sendMessage(plugin.prefix.append(Component.text("Your $amount $unit reward was not paid: $message", NamedTextColor.RED)))
+        }
+    }
+
     private fun applyVariableReward(player: Player, reward: NPCQuestVariableReward) {
+        // An old money variable (NPC files on the server may still name one) is paid through the economy.
+        plugin.money.questVariableReward(player.uniqueId, reward.variableName, reward.amount.toLong())?.let { answer ->
+            NpcMoney.message(answer)?.let { message ->
+                plugin.logger.severe("Quest reward ${reward.amount} ${reward.variableName} for ${player.name} was not paid: $message")
+                player.sendMessage(plugin.prefix.append(Component.text("Your ${reward.variableName} reward was not paid: $message", NamedTextColor.RED)))
+            }
+            return
+        }
         val current = Variables.getNumber(player, reward.variableName)
         val next = applyQuestVariableOperation(current, reward.operation, reward.amount)
         Variables.setNumber(player, reward.variableName, next)
     }
 
     private fun deliverItemReward(player: Player, reward: NPCQuestItemReward) {
+        // A coin, note or gold bar is still handed over as the item, made by the economy from world/sneakynpcs:quest.
+        val id = magicItemId(reward.magicItem.itemStack)
+        if (id != null && plugin.money.isCash(id)) {
+            QuestCash.give(plugin, player, id, reward.amount, "Quest reward")
+            return
+        }
         val item = reward.magicItem.createFor(player, reward.amount)
         for (stack in splitRewardItem(item, reward.amount)) {
             val leftovers = player.inventory.addItem(stack)

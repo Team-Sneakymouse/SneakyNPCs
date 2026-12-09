@@ -11,6 +11,7 @@ plugins {
 group = "io.github.team-sneakymouse"
 
 val sneakyVariablesVersion = "2026.11.17-8fcaabc393e3"
+val sneakyEconomyVersion = "2026.12.08-309b0fb5c3e3"
 
 version =
 	providers.exec {
@@ -53,12 +54,16 @@ dependencies {
 	// Shops: purchases go on a carried pony credit card (SneakyMobile's DebtApi, the one debt ledger); optional at runtime
 	compileOnly("io.github.team-sneakymouse:sneakymobile:2026.12.07-f9d1d134995e") { isTransitive = false }
 	compileOnly("io.github.team-sneakymouse:sneakyvariables:$sneakyVariablesVersion")
+	// All money goes through SneakyEconomy (required at runtime); the build compiles against its API only
+	compileOnly("io.github.team-sneakymouse:sneakyeconomy-api:$sneakyEconomyVersion")
 	// Bank: right-clicking a note in the bank region deposits it; optional at runtime
 	compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.18") { isTransitive = false }
 	compileOnly("com.sk89q.worldguard:worldguard-core:7.0.18") { isTransitive = false }
 	compileOnly("com.sk89q.worldedit:worldedit-core:7.4.0") { isTransitive = false }
 	compileOnly("com.sk89q.worldedit:worldedit-bukkit:7.4.0") { isTransitive = false }
 	testImplementation(kotlin("test"))
+	// money rules run against an in-memory stand-in for the economy (FakeEconomy)
+	testImplementation("io.github.team-sneakymouse:sneakyeconomy-api:$sneakyEconomyVersion")
 	testCompileOnly("io.papermc.paper:paper-api:26.2.build.121-stable")
 	testCompileOnly("io.github.team-sneakymouse:magicspells:2026.11.08-eca39854a666") {
 		isTransitive = false

@@ -1,5 +1,6 @@
 package com.danidipp.sneakynpcs.talk
 
+import com.danidipp.sneakynpcs.money.TypedMoney
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
@@ -50,6 +51,8 @@ data class Dialogue(
 
         private val cache = ConcurrentHashMap<String, Result<Dialogue?>>()
         var logger: Logger? = null
+        /** Whether an economy currency has a unit (`coin`/`gold`, `dragoncoins`/`dragoncoins`); set on enable. */
+        var knowsUnit: (currency: String, unit: String) -> Boolean = { _, _ -> true }
 
         /** The NPC's dialogue from the jar, or null if it has none (or its file is broken: the console says why). */
         fun of(npcId: String): Dialogue? = cache.getOrPut(npcId.lowercase()) {
@@ -76,6 +79,7 @@ data class Dialogue(
         fun parse(npcId: String, stream: InputStream): Dialogue {
             val root = stream.use { JsonParser.parseReader(InputStreamReader(it, Charsets.UTF_8)).asJsonObject }
             val warnings = mutableListOf<String>()
+            val moneyLines = mutableListOf<String>()
             val voiceJson = root.obj("voice")
             val voice = Voice(
                 sound = voiceJson?.str("sound") ?: "minecraft:block.note_block.bit",
@@ -96,11 +100,11 @@ data class Dialogue(
                         once = opt.bool("once"),
                         daily = opt.num("daily")?.toInt()?.takeIf { it > 0 },
                         conditions = conditions(opt.arr("if"), "opt/$id/${opt.str("id") ?: i}"),
-                        actions = actions(opt.arr("do"), "opt/$id/${opt.str("id") ?: i}"),
+                        actions = actions(opt.arr("do"), "opt/$id/${opt.str("id") ?: i}", moneyLines),
                     )
                 }
                 val alt = n.arr("alt").mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString?.let(::clean) }
-                nodes[id] = DialogueNode(id, clean(n.str("text") ?: ""), options, actions(n.arr("do"), "node/$id"), n.bool("once"), alt)
+                nodes[id] = DialogueNode(id, clean(n.str("text") ?: ""), options, actions(n.arr("do"), "node/$id", moneyLines), n.bool("once"), alt)
             }
             val entries = root.arr("entries").map { e ->
                 val o = e.asJsonObject
@@ -108,6 +112,7 @@ data class Dialogue(
             }.ifEmpty { listOfNotNull(root.str("start")?.let { Entry(it, emptyList()) }) }
                 .ifEmpty { listOfNotNull(nodes.keys.firstOrNull()?.let { Entry(it, emptyList()) }) }
 
+            if (moneyLines.isNotEmpty()) warnings += "money actions that can't be paid: " + moneyLines.joinToString("; ")
             // checks: links to missing nodes, too many options, repeated once ids
             entries.flatMap { it.pool }.filter { it !in nodes }.forEach { warnings += "entry points at missing node '$it'" }
             val onceIds = HashSet<String>()
@@ -202,13 +207,14 @@ data class Dialogue(
         }
 
         /** an action with `"once": true` is wrapped in [Action.Once], keyed by [where] and its place in the list */
-        private fun actions(arr: List<JsonElement>, where: String) = arr.mapIndexedNotNull { i, el ->
+        private fun actions(arr: List<JsonElement>, where: String, moneyLines: MutableList<String>) = arr.mapIndexedNotNull { i, el ->
             val o = el.asJsonObject
-            action(o)?.let { if (o.bool("once")) Action.Once("$where#$i", it) else it }
+            action(o, "$where#$i", moneyLines)?.let { if (o.bool("once")) Action.Once("$where#$i", it) else it }
         }
 
-        private fun action(o: JsonObject): Action? {
+        private fun action(o: JsonObject, where: String, moneyLines: MutableList<String>): Action? {
             return when (o.str("type")) {
+                "money" -> money(o, where, moneyLines)
                 "item" -> Action.GiveItem(o.str("item") ?: return null, o.num("amount")?.toInt()?.coerceAtLeast(1) ?: 1)
                 "take" -> Action.TakeItem(o.str("item") ?: return null, o.num("amount")?.toInt()?.coerceAtLeast(1) ?: 1)
                 "rep" -> Action.Reputation(o.num("amount")?.toDouble() ?: 0.0)
@@ -218,6 +224,22 @@ data class Dialogue(
                 "sound" -> Action.Sound(o.str("sound") ?: return null, o.num("pitch")?.toFloat() ?: 1f, o.num("volume")?.toFloat() ?: 1f)
                 else -> null
             }
+        }
+
+        /**
+         * A typed money action, `{"type": "money", "currency": "coin", "unit": "gold", "amount": 5}` or
+         * `{"type": "money", "currency": "dragoncoins", "amount": 300}`; one the economy doesn't know is dropped with a line.
+         */
+        private fun money(o: JsonObject, where: String, moneyLines: MutableList<String>): Action? {
+            val currency = o.str("currency")
+            val unit = o.str("unit") ?: currency
+            val amount = o.num("amount")?.toDouble()
+            if (currency == null || unit == null || !knowsUnit(currency, unit) || amount == null || amount <= 0 || amount % 1.0 != 0.0) {
+                moneyLines += "$where money action $o is not a currency (and, for coin, a unit) with a whole amount > 0; " +
+                    "write it as ${TypedMoney.money("coin", "gold", 1, json = true)}"
+                return null
+            }
+            return Action.Money(unit, amount.toLong())
         }
 
         /** Smart quotes, dashes and ellipses from editors become the plain ones the screen font has. */
@@ -311,6 +333,8 @@ sealed interface Action {
     data class SetFlag(val flag: String, val set: Boolean) : Action
     /** %player% is the player's name; PlaceholderAPI placeholders are filled in */
     data class Command(val command: String, val console: Boolean) : Action
+    /** pays [amount] of [unit] (`gold`, `dragoncoins`) through the economy: a typed money action */
+    data class Money(val unit: String, val amount: Long) : Action
     data class Sound(val sound: String, val pitch: Float, val volume: Float) : Action
     /** [action] runs only the first time this character gets here ([key]: the answer or node and the action's place) */
     data class Once(val key: String, val action: Action) : Action

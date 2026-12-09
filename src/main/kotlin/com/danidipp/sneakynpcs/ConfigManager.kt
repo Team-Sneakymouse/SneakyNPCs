@@ -1,10 +1,7 @@
 package com.danidipp.sneakynpcs
 
-import com.danidipp.sneakynpcs.bank.BankFeature
-import com.danidipp.sneakynpcs.bank.BankGate
 import com.danidipp.sneakynpcs.bank.BankMenuConfig
 import com.danidipp.sneakynpcs.bank.BankRegion
-import com.danidipp.sneakynpcs.bank.BankRules
 import com.danidipp.sneakynpcs.menus.BankMenu
 import com.danidipp.sneakynpcs.menus.CustomMenu
 import com.danidipp.sneakynpcs.menus.ExternalMenu
@@ -19,6 +16,8 @@ import com.danidipp.sneakynpcs.menus.NPCQuestReputationReward
 import com.danidipp.sneakynpcs.menus.NPCQuestReward
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableOperation
 import com.danidipp.sneakynpcs.menus.NPCQuestVariableReward
+import com.danidipp.sneakynpcs.menus.NPCQuestSkippedReward
+import com.danidipp.sneakynpcs.menus.NPCQuestMoneyReward
 import com.danidipp.sneakynpcs.menus.QuestMenu
 import com.danidipp.sneakynpcs.menus.SelectionMenu
 import com.danidipp.sneakynpcs.menus.ShopMenu
@@ -26,12 +25,10 @@ import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.menus.TailorButtonConfig
 import com.danidipp.sneakynpcs.menus.TailorMenu
 import com.danidipp.sneakynpcs.menus.TaxesMenu
-import com.danidipp.sneakynpcs.menus.TaxesMenuConfig
-import com.danidipp.sneakynpcs.menus.TaxesPaymentConfig
-import com.danidipp.sneakynpcs.menus.TaxesRewardConfig
-import com.danidipp.sneakynpcs.menus.calculateTaxesCurrencyUnits
-import com.danidipp.sneakynpcs.shop.CurrencyLookup
+import com.danidipp.sneakynpcs.money.MoneyVariables
+import com.danidipp.sneakynpcs.money.TypedMoney
 import com.danidipp.sneakynpcs.shop.ShopPrice
+import com.danidipp.sneakynpcs.shop.ShopPrices
 import com.danidipp.sneakynpcs.shop.VariableShopRequirement
 import com.danidipp.sneakynpcs.shop.ShopItemRequirement
 import com.danidipp.sneakynpcs.shop.ReputationShopRequirement
@@ -141,36 +138,6 @@ private fun describeConfigValue(value: Any?): String = when (value) {
     is List<*> -> "List(size=${value.size})"
     is String -> "String('$value')"
     else -> "${value::class.simpleName}($value)"
-}
-
-internal fun parseBankDisplayConfig(
-    rawBankDisplay: Any?,
-    path: String,
-    currencyLookup: CurrencyLookup,
-): Pair<List<String>, List<Component>> {
-    val errors = ValidationErrors()
-    val bankDisplay = when (rawBankDisplay) {
-        null -> emptyList()
-        is List<*> -> buildList {
-            for ((index, entry) in rawBankDisplay.withIndex()) {
-                when (entry) {
-                    !is String -> errors.add("$path.bankDisplay[$index]", "Invalid field. Expected string, got ${describeConfigValue(entry)}")
-                    else -> when {
-                        entry.isBlank() -> errors.add("$path.bankDisplay[$index]", "Cannot be blank")
-                        !currencyLookup.hasCurrency(entry) -> errors.add("$path.bankDisplay[$index]", "Unknown bank display currency '$entry'")
-                        currencyLookup.getCurrency(entry)?.variableId == null ->
-                            errors.add("$path.bankDisplay[$index]", "Currency '$entry' does not define a bank variable")
-                        else -> add(entry)
-                    }
-                }
-            }
-        }
-        else -> {
-            errors.add("$path.bankDisplay", "Invalid field. Expected list, got ${describeConfigValue(rawBankDisplay)}")
-            emptyList()
-        }
-    }
-    return Pair(bankDisplay, errors.toList())
 }
 
 internal fun parseShopRequirementConfig(
@@ -312,7 +279,7 @@ internal fun parseExternalMenuConfig(
 internal fun parseTailorMenuConfig(
     menuYaml: Map<*, *>,
     path: String,
-    currencyLookup: CurrencyLookup,
+    hasCurrency: (String) -> Boolean,
 ): Pair<TailorMenu?, List<Component>> {
     val errors = ValidationErrors()
     val allowedKeys = setOf("type", "shirt", "pants", "both")
@@ -321,9 +288,9 @@ internal fun parseTailorMenuConfig(
         errors.add(path, "Unknown tailor menu keys ${unknownKeys.joinToString(", ")}")
     }
 
-    val (shirt, shirtErrors) = parseTailorButtonConfig(menuYaml["shirt"], "$path.shirt", currencyLookup)
-    val (pants, pantsErrors) = parseTailorButtonConfig(menuYaml["pants"], "$path.pants", currencyLookup)
-    val (both, bothErrors) = parseTailorButtonConfig(menuYaml["both"], "$path.both", currencyLookup)
+    val (shirt, shirtErrors) = parseTailorButtonConfig(menuYaml["shirt"], "$path.shirt", hasCurrency)
+    val (pants, pantsErrors) = parseTailorButtonConfig(menuYaml["pants"], "$path.pants", hasCurrency)
+    val (both, bothErrors) = parseTailorButtonConfig(menuYaml["both"], "$path.both", hasCurrency)
     errors.addAll(shirtErrors)
     errors.addAll(pantsErrors)
     errors.addAll(bothErrors)
@@ -338,7 +305,7 @@ internal fun parseTailorMenuConfig(
 internal fun parseTailorButtonConfig(
     rawButton: Any?,
     path: String,
-    currencyLookup: CurrencyLookup,
+    hasCurrency: (String) -> Boolean,
 ): Pair<TailorButtonConfig?, List<Component>> {
     val errors = ValidationErrors()
     val buttonYaml = when (rawButton) {
@@ -383,7 +350,7 @@ internal fun parseTailorButtonConfig(
     val priceCurrency = buttonYaml["priceCurrency"] as? String
     if (priceCurrency.isNullOrBlank()) {
         errors.add("$path.priceCurrency", "Missing or invalid field")
-    } else if (!currencyLookup.hasCurrency(priceCurrency)) {
+    } else if (!hasCurrency(priceCurrency)) {
         errors.add("$path.priceCurrency", "Unknown currency '$priceCurrency'")
     }
 
@@ -412,144 +379,20 @@ internal fun parseTailorButtonConfig(
     )
 }
 
-internal fun parseTaxesMenuConfig(
-    menuYaml: Map<*, *>,
-    path: String,
-    currencyLookup: CurrencyLookup,
-    hasVariable: (String) -> Boolean,
-    rewardItemLookup: (String) -> MagicItem?,
-): Pair<TaxesMenu?, List<Component>> {
-    val (taxesConfig, errors) = parseTaxesMenuSettings(
-        menuYaml = menuYaml,
-        path = path,
-        currencyLookup = currencyLookup,
-        hasVariable = hasVariable,
-        hasRewardItem = { itemId -> rewardItemLookup(itemId) != null },
-    )
-    if (errors.isNotEmpty()) {
-        return Pair(null, errors)
-    }
-
-    val rewardItem = rewardItemLookup(taxesConfig!!.reward.itemId) ?: return Pair(
-        null,
-        listOf(validationDetail("$path.reward.item", "Required MagicItem '${taxesConfig.reward.itemId}' is not configured"))
-    )
-
-    return Pair(TaxesMenu(rewardItem, taxesConfig), errors)
-}
-
-internal fun parseTaxesMenuSettings(
-    menuYaml: Map<*, *>,
-    path: String,
-    currencyLookup: CurrencyLookup,
-    hasVariable: (String) -> Boolean,
-    hasRewardItem: (String) -> Boolean,
-): Pair<TaxesMenuConfig?, List<Component>> {
-    val errors = ValidationErrors()
-    val allowedKeys = setOf("type", "payments", "reward")
-    val unknownKeys = menuYaml.keys.filterIsInstance<String>().filterNot { it in allowedKeys }
-    if (unknownKeys.isNotEmpty()) {
-        errors.add(path, "Unknown taxes menu keys ${unknownKeys.joinToString(", ")}")
-    }
-
-    val payments = mutableMapOf<Int, TaxesPaymentConfig>()
-    val paymentsYaml = asConfigMap(menuYaml["payments"])
-    if (menuYaml.containsKey("payments") && paymentsYaml == null) {
-        errors.add("$path.payments", "Invalid field. Expected object, got ${describeConfigValue(menuYaml["payments"])}")
-    } else if (!menuYaml.containsKey("payments")) {
-        errors.add("$path.payments", "Missing or invalid section")
-    }
-
-    if (paymentsYaml != null) {
-        val allowedPaymentKeys = setOf("slot14", "slot16")
-        val unknownPaymentKeys = paymentsYaml.keys.filterIsInstance<String>().filterNot { it in allowedPaymentKeys }
-        if (unknownPaymentKeys.isNotEmpty()) {
-            errors.add("$path.payments", "Unknown taxes payment keys ${unknownPaymentKeys.joinToString(", ")}")
-        }
-
-        parseTaxesPaymentConfig(paymentsYaml["slot14"], "$path.payments.slot14", currencyLookup, errors)
-            ?.let { payments[14] = it }
-        parseTaxesPaymentConfig(paymentsYaml["slot16"], "$path.payments.slot16", currencyLookup, errors)
-            ?.let { payments[16] = it }
-    }
-
-    val reward = parseTaxesRewardConfig(menuYaml["reward"], "$path.reward", hasRewardItem, errors)
-
-    if (!hasVariable("bankTax")) {
-        errors.add("$path.bankTax", "Required MagicSpells variable 'bankTax' is not configured")
-    }
-
-    if (reward != null) {
-        for ((slot, payment) in payments) {
-            if (calculateTaxesCurrencyUnits(reward.taxValue, payment.taxValuePerUnit) == null) {
-                errors.add(
-                    "$path.payments.slot$slot.taxValue",
-                    "Reward tax value ${reward.taxValue} must be divisible by currency tax value ${payment.taxValuePerUnit}"
-                )
-            }
-        }
-    }
-
-    if (errors.isNotEmpty() || reward == null) {
-        return Pair(null, errors.toList())
-    }
-
-    return Pair(TaxesMenuConfig(payments = payments.toMap(), reward = reward), errors.toList())
-}
-
 /**
- * Parses a bank menu. Every key is optional: the defaults gate notes, loans and exchanges on the old
- * Trading skills and deposit right-clicked notes inside the `bank` region of world `world`.
+ * Parses a bank menu. Every key is optional: right-clicked notes are deposited inside the `bank` region of world
+ * `world` unless `noteDepositRegion` names another or is false. `gates` is accepted and ignored: no bank feature is
+ * unlocked by a skill any more.
  */
 internal fun parseBankMenuSettings(
     menuYaml: Map<*, *>,
     path: String,
-    currencyLookup: CurrencyLookup,
-    hasVariable: (String) -> Boolean,
-    hasItem: (String) -> Boolean,
 ): Pair<BankMenuConfig?, List<Component>> {
     val errors = ValidationErrors()
     val allowedKeys = setOf("type", "gates", "noteDepositRegion")
     val unknownKeys = menuYaml.keys.filterIsInstance<String>().filterNot { it in allowedKeys }
     if (unknownKeys.isNotEmpty()) {
         errors.add(path, "Unknown bank menu keys ${unknownKeys.joinToString(", ")}")
-    }
-
-    val gates = BankFeature.entries.associateWith<BankFeature, BankGate?> { it.defaultGate }.toMutableMap()
-    if (menuYaml.containsKey("gates")) {
-        val gatesYaml = asConfigMap(menuYaml["gates"])
-        if (gatesYaml == null) {
-            errors.add("$path.gates", "Invalid field. Expected object, got ${describeConfigValue(menuYaml["gates"])}")
-        } else {
-            for ((rawKey, rawValue) in gatesYaml) {
-                val feature = BankFeature.entries.firstOrNull { it.key == rawKey }
-                if (feature == null) {
-                    errors.add("$path.gates", "Unknown bank gate '$rawKey'. Expected one of ${BankFeature.entries.joinToString(", ") { it.key }}")
-                    continue
-                }
-                gates[feature] = when (rawValue) {
-                    false -> null
-                    is String -> if (rawValue.isBlank()) {
-                        errors.add("$path.gates.${feature.key}", "Cannot be blank")
-                        null
-                    } else {
-                        BankGate(rawValue, feature.defaultGate.skillName.takeIf { rawValue == feature.defaultGate.variable })
-                    }
-                    else -> {
-                        errors.add(
-                            "$path.gates.${feature.key}",
-                            "Invalid field. Expected a variable name or false, got ${describeConfigValue(rawValue)}"
-                        )
-                        null
-                    }
-                }
-            }
-        }
-    }
-    for ((feature, gate) in gates) {
-        if (gate != null && !hasVariable(gate.variable)) {
-            errors.add("$path.gates.${feature.key}", "Required variable '${gate.variable}' is not configured")
-        }
     }
 
     var region: BankRegion? = BankMenuConfig.DEFAULT_NOTE_DEPOSIT_REGION
@@ -569,128 +412,8 @@ internal fun parseBankMenuSettings(
         }
     }
 
-    // The bank's coins, notes and loans are fixed (BankRules); check that what they rely on exists.
-    for (coin in BankRules.COINS) {
-        val currency = currencyLookup.getCurrency(coin.currencyId)
-        when {
-            currency == null -> errors.add(path, "Currency '${coin.currencyId}' is not configured in currencies.yml")
-            currency.itemId == null || currency.variableId == null ->
-                errors.add(path, "Currency '${coin.currencyId}' must define both an item and a bank variable")
-        }
-        if (!hasVariable(coin.loanVariable)) errors.add(path, "Required variable '${coin.loanVariable}' is not configured")
-        for (note in coin.notes) {
-            if (!hasItem(note.itemId)) errors.add(path, "Required MagicItem '${note.itemId}' is not configured")
-        }
-    }
-    for (exchange in BankRules.EXCHANGES) {
-        val from = currencyLookup.getCurrency(exchange.from.currencyId) ?: continue
-        if (from.exchangeToCurrency != exchange.to.currencyId || (from.exchangeRate ?: 0) <= 0) {
-            errors.add(
-                path,
-                "Bank exchange needs currency '${from.id}' to exchange to '${exchange.to.currencyId}' at a positive rate"
-            )
-        }
-    }
-    if (!hasItem(BankRules.LOAN_COST_ITEM)) {
-        errors.add(path, "Required MagicItem '${BankRules.LOAN_COST_ITEM}' is not configured")
-    }
-
     if (errors.isNotEmpty()) return Pair(null, errors.toList())
-    return Pair(BankMenuConfig(gates = gates.filterValues { it != null }.mapValues { it.value!! }, noteDepositRegion = region), errors.toList())
-}
-
-internal fun validateTaxesMenuConfig(
-    menuYaml: Map<*, *>,
-    path: String,
-    currencyLookup: CurrencyLookup,
-    hasVariable: (String) -> Boolean,
-    hasRewardItem: (String) -> Boolean,
-): List<Component> {
-    return parseTaxesMenuSettings(
-        menuYaml = menuYaml,
-        path = path,
-        currencyLookup = currencyLookup,
-        hasVariable = hasVariable,
-        hasRewardItem = hasRewardItem,
-    ).second
-}
-
-private fun parseTaxesPaymentConfig(
-    rawPayment: Any?,
-    path: String,
-    currencyLookup: CurrencyLookup,
-    errors: ValidationErrors,
-): TaxesPaymentConfig? {
-    val paymentYaml = when (rawPayment) {
-        null -> null
-        else -> asConfigMap(rawPayment)
-    } ?: run {
-        errors.add(path, "Missing or invalid section")
-        return null
-    }
-
-    val allowedKeys = setOf("currency", "taxValue")
-    val unknownKeys = paymentYaml.keys.filterIsInstance<String>().filterNot { it in allowedKeys }
-    if (unknownKeys.isNotEmpty()) {
-        errors.add(path, "Unknown taxes payment config keys ${unknownKeys.joinToString(", ")}")
-    }
-
-    val rawCurrencyId = paymentYaml["currency"]
-    val currencyId = (rawCurrencyId as? String)?.takeIf { it.isNotBlank() }
-    if (currencyId == null) {
-        errors.add("$path.currency", "Missing or invalid field")
-    } else {
-        validateTaxesCurrency(currencyId, "$path.currency", currencyLookup, errors)
-    }
-
-    val taxValue = parseLongValue(paymentYaml["taxValue"])
-    if (taxValue == null) {
-        errors.add("$path.taxValue", "Missing or invalid field")
-    } else if (taxValue <= 0L) {
-        errors.add("$path.taxValue", "Must be > 0")
-    }
-
-    if (currencyId == null || taxValue == null || taxValue <= 0L) return null
-    return TaxesPaymentConfig(currencyId = currencyId, taxValuePerUnit = taxValue)
-}
-
-private fun parseTaxesRewardConfig(
-    rawReward: Any?,
-    path: String,
-    hasRewardItem: (String) -> Boolean,
-    errors: ValidationErrors,
-): TaxesRewardConfig? {
-    val rewardYaml = when (rawReward) {
-        null -> null
-        else -> asConfigMap(rawReward)
-    } ?: run {
-        errors.add(path, "Missing or invalid section")
-        return null
-    }
-
-    val allowedKeys = setOf("item", "taxValue")
-    val unknownKeys = rewardYaml.keys.filterIsInstance<String>().filterNot { it in allowedKeys }
-    if (unknownKeys.isNotEmpty()) {
-        errors.add(path, "Unknown taxes reward config keys ${unknownKeys.joinToString(", ")}")
-    }
-
-    val rawItemId = rewardYaml["item"]
-    val itemId = (rawItemId as? String)?.takeIf { it.isNotBlank() }
-    if (itemId == null) {
-        errors.add("$path.item", "Missing or invalid field")
-    } else if (!hasRewardItem(itemId)) {
-        errors.add("$path.item", "Required MagicItem '$itemId' is not configured")
-    }
-
-    val taxValue = parseLongValue(rewardYaml["taxValue"])
-    if (taxValue == null) {
-        errors.add("$path.taxValue", "Missing or invalid field")
-    } else if (taxValue <= 0L) {
-        errors.add("$path.taxValue", "Must be > 0")
-    }
-
-    if (itemId == null || taxValue == null || taxValue <= 0L) return null
-    return TaxesRewardConfig(itemId = itemId, taxValue = taxValue)
+    return Pair(BankMenuConfig(noteDepositRegion = region), errors.toList())
 }
 
 private fun asConfigMap(value: Any?): Map<*, *>? {
@@ -698,21 +421,6 @@ private fun asConfigMap(value: Any?): Map<*, *>? {
         is Map<*, *> -> value
         is ConfigurationSection -> value.getValues(false)
         else -> null
-    }
-}
-
-private fun validateTaxesCurrency(
-    currencyId: String,
-    path: String,
-    currencyLookup: CurrencyLookup,
-    errors: ValidationErrors,
-) {
-    val currency = currencyLookup.getCurrency(currencyId) ?: run {
-        errors.add(path, "Required currency '$currencyId' is not configured")
-        return
-    }
-    if (currency.itemMagicItem == null && currency.variableId == null) {
-        errors.add(path, "Required currency '$currencyId' must define an item or bank variable")
     }
 }
 
@@ -742,6 +450,91 @@ private fun parseDoubleValue(raw: Any?): Double? = when (raw) {
     else -> null
 }
 
+private fun menuTree(menu: NPCMenu): List<NPCMenu> = listOf(menu) + menu.childMenus().flatMap(::menuTree)
+
+private fun questsOf(menu: NPCMenu): List<NPCQuest> = menuTree(menu).filterIsInstance<QuestMenu>().flatMap { it.quests }
+
+/** Whether [reward] still names an old money variable and is paid through the economy (a plain add of a whole amount). */
+internal fun paysOldMoney(reward: NPCQuestReward): Boolean =
+    reward is NPCQuestVariableReward && MoneyVariables.isMoney(reward.variableName)
+
+/** The one reload line, at info, for every quest reward that still names an old money variable. */
+internal fun oldMoneyRewardsNote(rewards: Int, files: Int): String =
+    "$rewards quest rewards in $files NPC files still name an old money variable; they are paid through the economy " +
+        "(coins into the wallet, the rest into the bank). The typed form is " +
+        TypedMoney.money("dragoncoins", null, 300, json = false) + ", for coin " + TypedMoney.money("coin", "gold", 5, json = false) + "."
+
+/**
+ * An NPC's till (`wallet:`). Its currency must be a coin unit for the NPC to buy from players; a till in anything else
+ * (SneakySneakymon's `red_gems`) loads with buying switched off and a warning, so the rest of the NPC still works.
+ */
+internal fun parseWalletConfig(
+rawWallet: Any?,
+errors: ValidationErrors,
+warnings: MutableList<Component>,
+isCoinUnit: (String) -> Boolean,
+): NpcWalletConfig? {
+    val walletYaml = asConfigMap(rawWallet) ?: run {
+        errors.add("wallet", "Missing or invalid section")
+        return null
+    }
+
+    val allowedKeys = setOf("currency", "max", "restockInterval", "restockAmount")
+    val unknownKeys = walletYaml.keys.filterIsInstance<String>().filterNot { it in allowedKeys }
+    if (unknownKeys.isNotEmpty()) {
+        errors.add("wallet", "Unknown wallet keys ${unknownKeys.joinToString(", ")}")
+    }
+
+    val currencyId = (walletYaml["currency"] as? String)?.takeIf { it.isNotBlank() }
+    if (currencyId == null) {
+        errors.add("wallet.currency", "Missing or invalid field")
+    }
+    val buys = currencyId != null && isCoinUnit(currencyId)
+    if (currencyId != null && !buys) {
+        warnings += validationWarningDetail(
+            "wallet.currency",
+            "'$currencyId' is not a coin unit (penny, silver or gold): this NPC buys nothing from players",
+        )
+    }
+
+    val max = parseLongValue(walletYaml["max"])
+    if (max == null) {
+        errors.add("wallet.max", "Missing or invalid field")
+    } else if (max <= 0L) {
+        errors.add("wallet.max", "Must be > 0")
+    }
+
+    val restockInterval = parseLongValue(walletYaml["restockInterval"])
+    if (restockInterval == null) {
+        errors.add("wallet.restockInterval", "Missing or invalid field")
+    } else if (restockInterval < 0L) {
+        errors.add("wallet.restockInterval", "Must be >= 0")
+    }
+
+    val restockAmount = parseLongValue(walletYaml["restockAmount"])
+    if (restockAmount == null) {
+        errors.add("wallet.restockAmount", "Missing or invalid field")
+    } else if (restockAmount < 0L) {
+        errors.add("wallet.restockAmount", "Must be >= 0")
+    }
+
+    if (restockAmount != null && restockAmount > 0L && (restockInterval == null || restockInterval <= 0L)) {
+        errors.add("wallet.restockInterval", "Must be > 0 when 'restockAmount' is > 0")
+    }
+
+    if (currencyId == null || max == null || max <= 0L || restockInterval == null || restockInterval < 0L || restockAmount == null || restockAmount < 0L) {
+        return null
+    }
+
+    return NpcWalletConfig(
+        currencyId = currencyId,
+        max = max,
+        restockIntervalSeconds = restockInterval,
+        restockAmount = restockAmount,
+        buys = buys,
+    )
+}
+
 internal fun currentShopDate(): LocalDate = LocalDate.now(ZoneOffset.ofHours(-7))
 
 internal fun parseQuestMenuQuestRewardsConfig(
@@ -749,6 +542,7 @@ internal fun parseQuestMenuQuestRewardsConfig(
     path: String,
     itemLookup: (String) -> MagicItem?,
     hasVariable: (String) -> Boolean,
+    knowsUnit: (currency: String, unit: String) -> Boolean = { _, _ -> true },
 ): Pair<List<NPCQuestReward>, List<Component>> {
     val errors = ValidationErrors()
     val rewardsYaml = rawRewards as? List<*> ?: run {
@@ -772,6 +566,7 @@ internal fun parseQuestMenuQuestRewardsConfig(
             path = "$path[$rewardIndex]",
             itemLookup = itemLookup,
             hasVariable = hasVariable,
+            knowsUnit = knowsUnit,
         )
         errors.addAll(rewardErrors)
         if (reward != null) rewards.add(reward)
@@ -785,19 +580,23 @@ internal fun parseQuestMenuQuestRewardConfig(
     path: String,
     itemLookup: (String) -> MagicItem?,
     hasVariable: (String) -> Boolean,
+    knowsUnit: (currency: String, unit: String) -> Boolean = { _, _ -> true },
 ): Pair<NPCQuestReward?, List<Component>> {
     val errors = ValidationErrors()
     val hasItem = rewardYaml["item"] != null
+    val hasMoney = rewardYaml["currency"] != null
     val hasVariableKey = rewardYaml["variable"] != null
     val hasReputation = rewardYaml["reputation"] != null
     val hasCommand = rewardYaml["command"] != null
 
-    if (listOf(hasItem, hasVariableKey, hasReputation, hasCommand).count { it } != 1) {
-        errors.add(path, "Reward must define exactly one of 'item', 'variable', 'reputation', or 'command'")
+    if (listOf(hasItem, hasVariableKey, hasReputation, hasCommand, hasMoney).count { it } != 1) {
+        errors.add(path, "Reward must define exactly one of 'item', 'currency', 'variable', 'reputation', or 'command'")
         return Pair(null, errors.toList())
     }
 
-    return if (hasItem) {
+    return if (hasMoney) {
+        parseQuestMenuQuestMoneyRewardConfig(rewardYaml, path, knowsUnit)
+    } else if (hasItem) {
         parseQuestMenuQuestItemRewardConfig(rewardYaml, path, itemLookup)
     } else if (hasVariableKey) {
         parseQuestMenuQuestVariableRewardConfig(rewardYaml, path, hasVariable)
@@ -859,7 +658,7 @@ private fun parseQuestMenuQuestVariableRewardConfig(
     val variableName = rewardYaml["variable"] as? String
     if (variableName.isNullOrBlank()) {
         errors.add("$path.variable", "Missing or invalid field")
-    } else if (!hasVariable(variableName)) {
+    } else if (!MoneyVariables.isMoney(variableName) && !hasVariable(variableName)) {
         errors.add("$path.variable", "Unknown MagicVariable '$variableName'")
     }
 
@@ -880,6 +679,18 @@ private fun parseQuestMenuQuestVariableRewardConfig(
 
     if (errors.isNotEmpty() || variableName.isNullOrBlank() || operation == null || amount == null) {
         return Pair(null, errors.toList())
+    }
+    // An old money variable is paid through SneakyEconomy now: it can only be added to, in whole units above zero. Any other use
+    // is skipped with a warning, so one such line doesn't take the whole NPC out.
+    if (MoneyVariables.isMoney(variableName) && (operation != NPCQuestVariableOperation.ADD || amount <= 0 || amount % 1.0 != 0.0)) {
+        return Pair(
+            NPCQuestSkippedReward(
+                "variable: $variableName, operation: ${operation.name.lowercase()}, amount: $amount",
+                "skipped: '$variableName' is money now; write the payment as " +
+                    MoneyVariables.typed(variableName, maxOf(1L, amount.toLong()), json = false),
+            ),
+            errors.toList(),
+        )
     }
     return Pair(
         NPCQuestVariableReward(variableName = variableName, operation = operation, amount = amount),
@@ -909,6 +720,31 @@ private fun parseQuestMenuQuestReputationRewardConfig(
         return Pair(null, errors.toList())
     }
     return Pair(NPCQuestReputationReward(amount = amount), errors.toList())
+}
+
+/**
+ * A typed money reward (`currency: coin, unit: gold, amount: 5`; `currency: dragoncoins, amount: 300`), paid through the
+ * economy from `world/sneakynpcs:quest` into the wallet (coin) or the bank (a player currency).
+ */
+private fun parseQuestMenuQuestMoneyRewardConfig(
+    rewardYaml: Map<*, *>,
+    path: String,
+    knowsUnit: (currency: String, unit: String) -> Boolean,
+): Pair<NPCQuestReward?, List<Component>> {
+    val errors = ValidationErrors()
+    val unknownKeys = rewardYaml.keys.filterIsInstance<String>().filterNot { it in setOf("currency", "unit", "amount") }
+    if (unknownKeys.isNotEmpty()) errors.add(path, "Unknown quest reward money keys ${unknownKeys.joinToString(", ")}")
+    val currency = (rewardYaml["currency"] as? String)?.takeIf { it.isNotBlank() }
+    val unit = (rewardYaml["unit"] as? String)?.takeIf { it.isNotBlank() } ?: currency
+    if (currency == null) {
+        errors.add("$path.currency", "Missing or invalid field")
+    } else if (!knowsUnit(currency, unit!!)) {
+        errors.add("$path.unit", "Currency '$currency' has no unit '$unit' (coin needs a unit: penny, silver or gold)")
+    }
+    val amount = parseDoubleValue(rewardYaml["amount"])
+    if (amount == null || amount <= 0 || amount % 1.0 != 0.0) errors.add("$path.amount", "Must be a whole number > 0")
+    if (errors.isNotEmpty() || unit == null || amount == null) return Pair(null, errors.toList())
+    return Pair(NPCQuestMoneyReward(unit = unit, amount = amount.toLong()), errors.toList())
 }
 
 private fun parseQuestMenuQuestCommandRewardConfig(
@@ -1212,7 +1048,7 @@ internal fun parseShopItemLimitConfig(
     )
 }
 
-private class ValidationErrors(
+internal class ValidationErrors(
     private val entries: MutableList<Component> = mutableListOf()
 ) : List<Component> by entries {
 
@@ -1245,32 +1081,23 @@ class ConfigManager(private val plugin: SneakyNPCs) {
     private val storeCurrencyKey = NamespacedKey(MagicSpells.getInstance(), "magicspellpermanentdata_store_value_currency")
     private val storeAmountKey = NamespacedKey(MagicSpells.getInstance(), "magicspellpermanentdata_store_value_amount")
 
+    /** Whether economy currency [currency] has unit [unit] (`coin`/`gold`, `dragoncoins`/`dragoncoins`). */
+    private fun knowsUnit(currency: String, unit: String): Boolean = plugin.money.currency(currency)?.unit(unit)?.isPresent == true
+
+    /** A shop price's currency: a unit of an economy currency, or an item price outside the economy (Holy Writ). */
+    private fun isShopCurrency(id: String): Boolean = plugin.money.knowsUnit(id) || id in ShopPrices.ITEM_PRICES
+
     // Currency errors abort the batch; NPC errors retain source IDs so reload can
     // keep each working NPC whose replacement failed validation.
     fun loadConfigs(): CompletableFuture<ConfigLoadResult> {
         configs.clear()
         return CompletableFuture.supplyAsync {
-            plugin.logger.info("Loading currencies and NPC configs...")
+            plugin.logger.info("Loading NPC configs...")
             val shopDate = currentShopDate()
             val availabilityReport = ShopOfferAvailabilityReportAccumulator(shopDate)
             latestAvailabilityReport = availabilityReport.toReport()
 
             ensureDataFolders()
-            val currenciesFile = ensureResourceConfig("currencies.yml", plugin.dataFolder)
-            val currencyErrors = plugin.currencyGraphService.loadCurrencies(currenciesFile)
-            if (currencyErrors.isNotEmpty()) {
-                val errorInfo = ConfigErrorInfo(
-                    sourceId = "currencies",
-                    title = validationTitle("Currency config", currenciesFile.absolutePath),
-                    errors = currencyErrors.map { validationDetail("currencies", it) }
-                )
-                logValidationError(errorInfo)
-                throw ConfigValidationException(
-                    validationErrors = listOf(errorInfo),
-                    message = "Currency config validation failed in ${currenciesFile.absolutePath}"
-                )
-            }
-
             val npcFolder = plugin.dataFolder.resolve("npc")
             if (!npcFolder.exists() && !npcFolder.mkdirs()) {
                 throw IllegalStateException("Failed to create npc directory at ${npcFolder.absolutePath}")
@@ -1290,6 +1117,8 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             val loadedConfigs = mutableMapOf<String, NPC>()
             val allErrors = mutableListOf<ConfigErrorInfo>()
             val allWarnings = mutableListOf<ConfigErrorInfo>()
+            var oldMoneyRewards = 0
+            var oldMoneyFiles = 0
 
             for (file in files) {
                 try {
@@ -1318,6 +1147,11 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                         continue
                     }
                     loadedConfigs[npcId] = config
+                    val oldMoney = questsOf(config.rootMenu).sumOf { quest -> quest.rewards.count(::paysOldMoney) }
+                    if (oldMoney > 0) {
+                        oldMoneyRewards += oldMoney
+                        oldMoneyFiles++
+                    }
                     availabilityReport.merge(npcAvailabilityReport)
                 } catch (e: Exception) {
                     val errorInfo = ConfigErrorInfo(
@@ -1331,6 +1165,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                 }
             }
 
+            if (oldMoneyRewards > 0) plugin.logger.info(oldMoneyRewardsNote(oldMoneyRewards, oldMoneyFiles))
             plugin.logger.info(
                 "Config loading complete: ${loadedConfigs.size} successful, ${allErrors.size} errors, " +
                     "${allWarnings.size} with warnings"
@@ -1413,7 +1248,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
         }
 
         val friendship = npcYaml.getBoolean("friendship", false)
-        val wallet = parseWalletConfig(npcYaml.get("wallet"), npcId, errors)
+        val wallet = parseWalletConfig(npcYaml.get("wallet"), errors, warnings, plugin.money::isCoinUnit)
 
         val rootMenuYaml = npcYaml.get("rootMenu")
         val rootMenuMap = asObjectMap(rootMenuYaml)
@@ -1433,6 +1268,13 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             )
         }
         errors.addAll(menuErrors)
+        // a reward on an old money variable that pays is counted in loadConfigs' one line; one that can't pay warns here
+        val skipped = rootMenu?.let(::questsOf).orEmpty().flatMap { quest ->
+            quest.rewards.filterIsInstance<NPCQuestSkippedReward>().map { "quest ${quest.quest}: `${it.line}` is ${it.how}" }
+        }
+        if (skipped.isNotEmpty()) {
+            warnings += validationWarningDetail("rootMenu", "Quest rewards on old money that can't be paid: " + skipped.joinToString("; "))
+        }
 
         return Pair(
             NPC(
@@ -1446,61 +1288,6 @@ class ConfigManager(private val plugin: SneakyNPCs) {
         )
     }
 
-    private fun parseWalletConfig(rawWallet: Any?, npcId: String, errors: ValidationErrors): NpcWalletConfig? {
-        val walletYaml = asObjectMap(rawWallet) ?: run {
-            errors.add("wallet", "Missing or invalid section")
-            return null
-        }
-
-        val allowedKeys = setOf("currency", "max", "restockInterval", "restockAmount")
-        val unknownKeys = walletYaml.keys.filterIsInstance<String>().filterNot { it in allowedKeys }
-        if (unknownKeys.isNotEmpty()) {
-            errors.add("wallet", "Unknown wallet keys ${unknownKeys.joinToString(", ")}")
-        }
-
-        val currencyId = (walletYaml["currency"] as? String)?.takeIf { it.isNotBlank() }
-        if (currencyId == null) {
-            errors.add("wallet.currency", "Missing or invalid field")
-        } else if (!plugin.currencyGraphService.hasCurrency(currencyId)) {
-            errors.add("wallet.currency", "Unknown wallet currency '$currencyId'")
-        }
-
-        val max = parseLongValue(walletYaml["max"])
-        if (max == null) {
-            errors.add("wallet.max", "Missing or invalid field")
-        } else if (max <= 0L) {
-            errors.add("wallet.max", "Must be > 0")
-        }
-
-        val restockInterval = parseLongValue(walletYaml["restockInterval"])
-        if (restockInterval == null) {
-            errors.add("wallet.restockInterval", "Missing or invalid field")
-        } else if (restockInterval < 0L) {
-            errors.add("wallet.restockInterval", "Must be >= 0")
-        }
-
-        val restockAmount = parseLongValue(walletYaml["restockAmount"])
-        if (restockAmount == null) {
-            errors.add("wallet.restockAmount", "Missing or invalid field")
-        } else if (restockAmount < 0L) {
-            errors.add("wallet.restockAmount", "Must be >= 0")
-        }
-
-        if (restockAmount != null && restockAmount > 0L && (restockInterval == null || restockInterval <= 0L)) {
-            errors.add("wallet.restockInterval", "Must be > 0 when 'restockAmount' is > 0")
-        }
-
-        if (currencyId == null || max == null || max <= 0L || restockInterval == null || restockInterval < 0L || restockAmount == null || restockAmount < 0L) {
-            return null
-        }
-
-        return NpcWalletConfig(
-            currencyId = currencyId,
-            max = max,
-            restockIntervalSeconds = restockInterval,
-            restockAmount = restockAmount
-        )
-    }
 
     private fun parseLongValue(raw: Any?): Long? = when (raw) {
         is Int -> raw.toLong()
@@ -1808,7 +1595,8 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             rawRewards = rawRewards,
             path = path,
             itemLookup = { itemId -> MagicItems.getMagicItemFromString(itemId) },
-            hasVariable = { variableName -> Variables.defined(variableName) },
+            hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
+            knowsUnit = ::knowsUnit,
         )
     }
 
@@ -1817,7 +1605,8 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             rewardYaml = rewardYaml,
             path = path,
             itemLookup = { itemId -> MagicItems.getMagicItemFromString(itemId) },
-            hasVariable = { variableName -> Variables.defined(variableName) },
+            hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
+            knowsUnit = ::knowsUnit,
         )
     }
 
@@ -1835,12 +1624,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             errors.add(path, "Unknown shop menu keys ${unknownKeys.joinToString(", ")}")
         }
 
-        val (bankDisplayCurrencyIds, bankDisplayErrors) = parseBankDisplayConfig(
-            rawBankDisplay = menuYaml["bankDisplay"],
-            path = path,
-            currencyLookup = plugin.currencyGraphService,
-        )
-        errors.addAll(bankDisplayErrors)
+        // `bankDisplay` is accepted and ignored: nothing showed it since NPC Screens 3, and balances are the economy's now.
 
         val itemsYaml = menuYaml["items"] as? List<*> ?: run {
             errors.add("$path.items", "Missing or invalid field")
@@ -1902,7 +1686,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             .filter { it.offerId in visibleOfferIds }
             .map { it.menuItem }
 
-        return Pair(ShopMenu(items = visibleItems, bankDisplayCurrencyIds = bankDisplayCurrencyIds), errors.toList())
+        return Pair(ShopMenu(items = visibleItems), errors.toList())
     }
 
     internal fun parseShopMenuItem(itemYaml: Map<*, *>, npcId: String, path: String): Pair<ParsedShopMenuItem?, List<Component>> {
@@ -1951,7 +1735,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                     val (requirement, requirementErrors) = parseShopRequirementConfig(
                         requirementYaml = reqMap,
                         path = "$path.requirements[$reqIndex]",
-                        hasVariable = { variableName -> Variables.defined(variableName) },
+                        hasVariable = { variableName -> MoneyVariables.isMoney(variableName) || Variables.defined(variableName) },
                     )
                     errors.addAll(requirementErrors)
                     if (requirement != null) requirements.add(requirement)
@@ -1966,7 +1750,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
             val (configuredPrice, priceErrors) = parseShopConfiguredPrice(
                 rawPrice = itemYaml["price"],
                 path = "$path.price",
-                hasCurrency = plugin.currencyGraphService::hasCurrency,
+                hasCurrency = ::isShopCurrency,
             )
             if (priceErrors.isNotEmpty() || configuredPrice == null) {
                 errors.addAll(priceErrors)
@@ -1984,7 +1768,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                 errors.add("$path.price.currency", "Missing price currency PDC '$msKey' on '$itemId'")
                 return Pair(null, errors)
             }
-            if (!plugin.currencyGraphService.hasCurrency(currencyId)) {
+            if (!isShopCurrency(currencyId)) {
                 errors.add("$path.price.currency", "Unknown currency '$currencyId' in item '$itemId'")
                 return Pair(null, errors)
             }
@@ -2076,27 +1860,14 @@ class ConfigManager(private val plugin: SneakyNPCs) {
     }
 
     fun parseTailorMenu(menuYaml: Map<*, *>, path: String): Pair<TailorMenu?, List<Component>> {
-        return parseTailorMenuConfig(menuYaml, path, plugin.currencyGraphService)
+        return parseTailorMenuConfig(menuYaml, path, plugin.money::knowsUnit)
     }
 
-    fun parseTaxesMenu(menuYaml: Map<*, *>, path: String): Pair<TaxesMenu?, List<Component>> {
-        return parseTaxesMenuConfig(
-            menuYaml = menuYaml,
-            path = path,
-            currencyLookup = plugin.currencyGraphService,
-            hasVariable = { variableId -> Variables.defined(variableId) },
-            rewardItemLookup = { itemId -> MagicItems.getMagicItemByInternalName(itemId) },
-        )
-    }
+    /** Taxes are not in the first version of the economy (statement 66): the menu only says they are coming soon. */
+    fun parseTaxesMenu(menuYaml: Map<*, *>, path: String): Pair<TaxesMenu?, List<Component>> = Pair(TaxesMenu(), emptyList())
 
     fun parseBankMenu(menuYaml: Map<*, *>, path: String): Pair<BankMenu?, List<Component>> {
-        val (config, errors) = parseBankMenuSettings(
-            menuYaml = menuYaml,
-            path = path,
-            currencyLookup = plugin.currencyGraphService,
-            hasVariable = { variableId -> Variables.defined(variableId) },
-            hasItem = { itemId -> MagicItems.getMagicItemByInternalName(itemId) != null },
-        )
+        val (config, errors) = parseBankMenuSettings(menuYaml = menuYaml, path = path)
         return Pair(config?.let(::BankMenu), errors)
     }
 }

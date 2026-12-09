@@ -32,7 +32,7 @@ class BankNoteListener(private val plugin: SneakyNPCs) : Listener {
 
         event.isCancelled = true
         val limit = if (player.isSneaking) Long.MAX_VALUE else 1L
-        plugin.bankService.feedback(player, plugin.bankService.depositNotes(player, coin, note, limit))
+        plugin.bankService.feedback(player, plugin.bankService.depositItems(player, note.itemId, limit))
     }
 }
 

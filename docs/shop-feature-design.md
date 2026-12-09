@@ -1,5 +1,7 @@
 # Shop Feature Design Document (MVP + V2 Notes)
 
+> Historical design. Money now goes through SneakyEconomy and `currencies.yml`, the exchange graph and the bank as a payment source are gone; see [integrations](integrations.md).
+
 ## Summary
 This document specifies the MVP shop system for SneakyNPCs and the high-level V2 direction.
 MVP is buy-only, uses strict greenfield configs, and integrates with MagicItems + MagicVariables.

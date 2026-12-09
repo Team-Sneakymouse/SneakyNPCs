@@ -3,6 +3,9 @@ package com.danidipp.sneakynpcs.screens3
 
 import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.SneakyNPCs
+import com.danidipp.sneakynpcs.money.NpcMoney
+import com.danidipp.sneakynpcs.money.QuestCash
+import com.danidipp.sneakynpcs.talk.TalkCosts
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
@@ -313,11 +316,16 @@ internal class Npc3Talk(
         val from = node?.id ?: ""
         // a turn-in: the items must still be there (they may have been dropped since the answers showed)
         if (!passes(option.conditions.filterIsInstance<Condition.Has>()) || !canPay(option.actions)) return enter(from)
+        // the answer's coins, notes and gold bars go to the economy first; refused, it goes as if they were missing
+        if (!TalkCosts.step(cashCost(option.actions), ::payCash) { picked(option, from) }) enter(from)
+    }
+
+    private fun picked(option: DialogueOption, from: String) {
         if (option.once) DialogueMemory.markPicked(player, npc.id, option.id)
         if (option.daily != null) DialogueMemory.markPickedToday(player, npc.id, option.id, today())
         ChronicleEvent.of("sneakynpcs.talk_choice").actor(player).targetNamed("npc:${npc.id.lowercase()}")
             .detail("node", from).detail("option", option.id).detail("once", option.once).text(option.text).fire()
-        run(option.actions)
+        run(option.actions, cashPaid = true)
         when (val next = option.next) {
             null -> leave()
             Dialogue.HUB -> backToHub()
@@ -369,15 +377,17 @@ internal class Npc3Talk(
         }
     }
 
-    private fun run(actions: List<Action>) {
+    /** [cashPaid]: an answer's actions, whose cash takes were paid before they run; a node's cash takes run in their place. */
+    private fun run(actions: List<Action>, cashPaid: Boolean = false) {
         for (a in actions) {
             when (a) {
                 is Action.Once -> if (!DialogueMemory.pickedOnce(player, npc.id, "do/${a.key}")) {
                     DialogueMemory.markPicked(player, npc.id, "do/${a.key}")
-                    run(listOf(a.action))
+                    run(listOf(a.action), cashPaid)
                 }
                 is Action.GiveItem -> give(a)
-                is Action.TakeItem -> take(a)
+                is Action.TakeItem -> if (!plugin.money.isCash(a.item)) take(a) else if (!cashPaid) takeCash(a)
+                is Action.Money -> moneyReward(a)
                 is Action.Reputation -> plugin.persistenceManager.dataCache[player.uniqueId]?.addReputation(npc.id, a.amount)
                 is Action.SetFlag -> {
                     if (a.set && a.flag.endsWith(Dialogue.DONE) && !DialogueMemory.hasFlag(player, a.flag)) questCompleted = true
@@ -400,6 +410,24 @@ internal class Npc3Talk(
     private fun canPay(actions: List<Action>) = actions.map { if (it is Action.Once) it.action else it }.filterIsInstance<Action.TakeItem>()
         .groupBy { it.item }.all { (item, takes) -> carried(item) >= takes.sumOf { it.amount } }
 
+    private fun cashCost(actions: List<Action>) =
+        TalkCosts.cash(actions, plugin.money::isCash) { DialogueMemory.pickedOnce(player, npc.id, "do/${it.key}") }
+
+    /** An answer's cash; a refusal is only logged, because an answer that can't be paid shows its node again silently. */
+    private fun payCash(cost: Map<String, Int>): Boolean {
+        val why = QuestCash.takeOrWhy(plugin, player, cost) ?: return true
+        plugin.logger.warning("Dialogue '${npc.id}': taking $cost from ${player.name} failed: $why")
+        return false
+    }
+
+    /** A typed money action, paid through the economy. */
+    private fun moneyReward(a: Action.Money) {
+        NpcMoney.message(plugin.money.questReward(player.uniqueId, a.unit, a.amount))?.let { message ->
+            plugin.logger.severe("Dialogue '${npc.id}': ${a.amount} ${a.unit} for ${player.name} was not paid: $message")
+            player.sendMessage(plugin.prefix.append(Component.text("Your ${a.amount} ${a.unit} reward was not paid: $message", NamedTextColor.RED)))
+        }
+    }
+
     private fun take(a: Action.TakeItem) {
         val removed = com.danidipp.sneakynpcs.talk.QuestBook.take(player, a.item, a.amount)
         val short = a.amount - removed.sumOf { it.amount }
@@ -407,7 +435,19 @@ internal class Npc3Talk(
         if (removed.isNotEmpty()) plugin.inventoryTransactionLogger.log(player = player, removedItems = removed, addedItems = emptyList())
     }
 
+    /** A node's `take` of coins, notes or gold bars: what is carried, up to the amount; a shortfall or a refusal is logged and the node goes on. */
+    private fun takeCash(a: Action.TakeItem) {
+        TalkCosts.takeCarried(player.name, a.item, a.amount, carried(a.item)) { n -> QuestCash.takeOrWhy(plugin, player, mapOf(a.item to n)) }
+            .forEach { plugin.logger.warning("Dialogue '${npc.id}': $it") }
+    }
+
     private fun give(a: Action.GiveItem) {
+        // a coin, note or gold bar is still handed over as the item, made by the economy from world/sneakynpcs:quest
+        if (plugin.money.isCash(a.item)) {
+            val given = QuestCash.give(plugin, player, a.item, a.amount, "Dialogue '${npc.id}'")
+            if (given.isNotEmpty()) plugin.inventoryTransactionLogger.log(player = player, addedItems = given)
+            return
+        }
         val given = com.danidipp.sneakynpcs.talk.QuestBook.give(player, a.item, a.amount) ?: run {
             plugin.logger.warning("Dialogue '${npc.id}': item '${a.item}' doesn't exist; ${player.name} got nothing")
             return

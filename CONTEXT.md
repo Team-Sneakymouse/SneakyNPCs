@@ -45,32 +45,20 @@ A completed or attempted transaction where the player buys a Shop Offer from an 
 _Avoid_: Buy transaction, sale
 
 **Currency**:
-An abstract unit of value that may be stored as physical items, bank balance, or both.
-_Avoid_: Money item, coin
+A kind of money of SneakyEconomy: coin (penny, silver and gold are 1, 50 and 2500 of it), Dragon Coins, Street Cred, medals and gold bars. SneakyEconomy owns the ids, the units and the cash items.
+_Avoid_: Money item
 
-**Physical Currency**:
-Currency stored as item stacks in a player's inventory.
-_Avoid_: Item currency, money item
-
-**Banked Currency**:
-Currency stored as a player's non-inventory balance.
-_Avoid_: Bank currency, variable currency
+**Wallet**:
+The coin balance of the character a player wears, kept by SneakyEconomy. Shops and the tailor take carried cash first and the wallet second; sales pay into it.
+_Avoid_: Purse, bank
 
 **NPC Wallet**:
-The player-specific pool of currency an NPC uses to pay for Sell Transactions.
+An NPC's till: the player-specific amount of coin an NPC still pays that player for Sell Transactions, restocked over time. SneakyNPCs' own number in the player file, not money of the economy.
 _Avoid_: Wallet, player wallet, shop balance, NPC bank
 
 **Native Currency**:
-The primary currency of an NPC Wallet.
+The coin unit (penny, silver or gold) an NPC Wallet's size and restock are written in.
 _Avoid_: Wallet currency
-
-**Currency Exchange**:
-Converting value between currencies according to configured exchange rates.
-_Avoid_: Conversion
-
-**Exchange Path**:
-The chain of Currency Exchanges used to compare or spend one currency as another.
-_Avoid_: Currency graph
 
 **Stored Value**:
 The currency and amount attached to a MagicItem that determine purchase price and sell payout.
@@ -137,7 +125,7 @@ The first incomplete Quest in a Quest Chain.
 _Avoid_: Current quest
 
 **Quest Reward**:
-An item, variable change, reputation change, or command applied when a Quest is completed.
+An item, money, variable change, reputation change, or command applied when a Quest is completed. Money is typed: a currency (and, for coin, a unit) and an amount, paid through SneakyEconomy.
 _Avoid_: Prize, completion output
 
 **Reputation**:
@@ -157,45 +145,13 @@ A menu where a player pays to edit clothing through the tailor service.
 _Avoid_: Mannequin menu, clothing GUI
 
 **Taxes Menu**:
-A menu where a player pays currency to reduce outstanding taxes and receive the configured tax-payment item.
+The tax counter. There is no tax in the first version of the economy, so it only says that taxes are coming soon.
 _Avoid_: Tax shop, writ shop
 
-**Outstanding Taxes**:
-A player's unpaid tax amount.
-_Avoid_: Bank tax, tax balance
-
-**Tax Reward**:
-The item granted when a player pays down Outstanding Taxes.
-_Avoid_: Tax writ, quest reward
-
-**Tax Reward Value**:
-The amount of Outstanding Taxes reduced by one Tax Reward.
-_Avoid_: Tax value, price, stored value
-
-**Bank Display**:
-The Shop Menu display of selected Banked Currency balances.
-_Avoid_: Balance tooltip, currency tooltip
-
-**Change**:
-Leftover value returned to the player after paying a Price through Currency Exchange.
-_Avoid_: Refund
-
 **Bank Menu**:
-A menu where a player moves Physical Currency to and from Banked Currency, withdraws and deposits Bank Notes, takes out Bank Loans and makes Bank Exchanges. It has a page for notes and one for loans and exchanges; its coins, note denominations and loan amounts are fixed in code (`BankRules`), carried over from the MagicSpells bank.
+The bank counter, the only place in the game that names a player's bank (SneakyEconomy). A player deposits carried coins and Bank Notes into their bank, withdraws coins and Bank Notes they name from it into their hands, and moves money between the bank and the wallet of the character they wear. It also shows the bank's Dragon Coins. Its coins and note denominations are fixed in code (`BankRules`); their worth is the economy's.
 _Avoid_: Bank GUI, bank account screen
 
 **Bank Note**:
-A MagicItem worth a fixed amount of one coin's Banked Currency (1k, 10k, 100k or 1M Penny, Silver or Gold), withdrawn from and deposited at the bank. Right-clicking one inside the bank's note deposit region deposits it.
+A cash item of SneakyEconomy worth a fixed amount of coin (1k, 10k, 100k or 1M Penny, Silver or Gold), withdrawn from and deposited at the bank. Right-clicking one inside the bank's note deposit region deposits it.
 _Avoid_: Check, voucher, banknote item
-
-**Bank Loan**:
-Banked Currency lent for Holy Writs, at most one outstanding per coin and without interest. While it is outstanding, coin deposits of that coin pay it off before anything reaches the balance; that is the only way to repay it.
-_Avoid_: Debt, credit
-
-**Bank Exchange**:
-A Currency Exchange a player makes in the Bank Menu, turning banked coins into the next coin up at the currencies.yml rate. Players see it as "Convert".
-_Avoid_: Conversion
-
-**Bank Gate**:
-A player variable that must not be 0 before a player may withdraw Bank Notes, take out Bank Loans or make Bank Exchanges. Each defaults to the old Trading skill for that feature.
-_Avoid_: Skill requirement, Shop Item Requirement

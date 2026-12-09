@@ -42,7 +42,6 @@ internal fun <T> shopOfferPage(offers: List<T>, requestedPage: Int, pageSize: In
  */
 class ShopMenu(
     internal val items: List<ShopMenuItem>,
-    internal val bankDisplayCurrencyIds: List<String>,
 ) : NPCMenu(MenuType.SHOP) {
     override fun open(gui: NPCGui, player: Player, playerData: PlayerData?) {}
     override fun onClick(gui: NPCGui, event: InventoryClickEvent) {}

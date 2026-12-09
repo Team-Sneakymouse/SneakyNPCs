@@ -701,10 +701,8 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=True, indent=1) + "\n", encoding="utf-8")
 
 
-def build(assets: Path, systems: Path):
+def build(assets: Path):
     tex = assets / "textures/font/npc3"
-    kept = systems / "textures/font/npc3"  # name.png and the ur_ portraits are still tracked in resources/systems
-    kept.mkdir(parents=True, exist_ok=True)
     tex.mkdir(parents=True, exist_ok=True)
     (hub_top, hub_bottom), (shop_top, shop_bottom) = hub(), shop()
     talk_top, *talk_bottoms = talk()
@@ -733,7 +731,7 @@ def build(assets: Path, systems: Path):
                 code += 1
     pics = portraits()
     for i, name in enumerate(PORTRAIT_ORDER):
-        pics[name].save((kept if name.startswith("ur_") else tex) / f"portrait_{name}.png", optimize=True)
+        pics[name].save(tex / f"portrait_{name}.png", optimize=True)
         providers.append({"type": "bitmap", "file": f"lom:font/npc3/portrait_{name}.png", "height": 52, "ascent": 13 - PORTRAIT[1], "chars": [chr(PORTRAIT_BASE + i)]})
         widths[PORTRAIT_BASE + i] = 53
     # jars from before 2026-11-27 put default and carl at E210/E211; keep those chars working until live has this build
@@ -755,7 +753,7 @@ def build(assets: Path, systems: Path):
             space, {"type": "bitmap", "file": "lom:font/npc3/text.png", "height": LINE_H, "ascent": 13 - y, "chars": sheet_rows(codes)}]})
     name_codes = list(range(33, 127))
     name_sheet, name_cells = sheet(name_codes, NAME_CELL, NAME_BASE, NAME_SIZE)
-    name_sheet.save(kept / "name.png", optimize=True)
+    name_sheet.save(tex / "name.png", optimize=True)
     write_json(assets / "font/npc3/name.json", {"providers": [
         space, {"type": "bitmap", "file": "lom:font/npc3/name.png", "height": NAME_H, "ascent": 13 - NAME_Y, "chars": sheet_rows(name_codes)}]})
 
@@ -1085,7 +1083,7 @@ def icon_wares(pal=GOATTOWN):
 HUB_ICONS = {"talk": icon_talk, "quests": icon_quests, "wares": icon_wares}
 
 
-def hub_icons(assets: Path, systems: Path):
+def hub_icons(assets: Path):
     """lom:npc3_icon_<name>: flat item models, 64 px textures in the window's brass-and-cream style."""
     out = {}
     for name, fn in HUB_ICONS.items():
@@ -1094,7 +1092,7 @@ def hub_icons(assets: Path, systems: Path):
         tex.parent.mkdir(parents=True, exist_ok=True)
         im.save(tex, optimize=True)
         write_json(assets / "models/item/npc3" / f"icon_{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"lom:item/npc3/icon_{name}"}})
-        write_json(systems / "items" / f"npc3_icon_{name}.json", {"model": {"type": "minecraft:model", "model": f"lom:item/npc3/icon_{name}"}})
+        write_json(assets / "items" / f"npc3_icon_{name}.json", {"model": {"type": "minecraft:model", "model": f"lom:item/npc3/icon_{name}"}})
         out[name] = im
     return out
 
@@ -1153,9 +1151,8 @@ def editor_assets(path, built):
 
 if __name__ == "__main__":
     assets = Path(sys.argv[1]) / "plugins/sneakynpcs/resourcepack/assets/lom"
-    systems = Path(sys.argv[1]) / "resources/systems/resourcepack/assets/lom"  # the npc3_icon_* item definitions stayed here
-    built = build(assets, systems)
-    icons = hub_icons(assets, systems)
+    built = build(assets)
+    icons = hub_icons(assets)
     if len(sys.argv) > 2:
         preview(sys.argv[2], built)
         quest_preview(str(Path(sys.argv[2]).with_name("npc3_quests_preview.png")), built)

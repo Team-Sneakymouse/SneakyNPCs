@@ -1075,7 +1075,7 @@ def bank_preview(path, built, assets):
     for x, words in ((43, GOLD), (133, GOLD)):
         C(x + 5, 58, "Deposit", words)
         C(x + 5, 76, "Withdraw", words)
-    C(43, 96, "Lionel carries", MUTED)
+    C(43, 96, "You carry", MUTED)
     C(43, 108, "1k" + gold, CREAM)                   # 1,003 gold 12 silver
     C(133, 96, "Wallet", MUTED)
     C(133, 108, "1.28k" + gold, CREAM)               # 1,288 gold 20 silver

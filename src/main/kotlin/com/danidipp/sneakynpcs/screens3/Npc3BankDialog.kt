@@ -45,15 +45,14 @@ internal object Npc3BankDialog {
     private val CALLBACK_LIFETIME: Duration = Duration.ofMinutes(3)
 
     /**
-     * Shows [action]'s dialog to [player]. [name] is the worn character's (the player's without one); [bank], [wallet]
-     * and [carried] are what the page showed, null while not loaded. [wearing] is the wallet of the character worn
-     * when the dialog first opened; a button pressed while another is worn does nothing but reopen the page.
+     * Shows [action]'s dialog to [player]. [bank], [wallet] and [carried] are what the page showed, null while not
+     * loaded. [wearing] is the wallet of the character worn when the dialog first opened; a button pressed while another
+     * is worn does nothing but reopen the page.
      */
     fun show(
         plugin: SneakyNPCs,
         player: Player,
         action: Action,
-        name: String,
         bank: Money?,
         wallet: Money?,
         carried: Money,
@@ -72,7 +71,7 @@ internal object Npc3BankDialog {
             service.feedback(who, outcome)
         }
         val holds = when (action) {
-            Action.DEPOSIT_CASH, Action.CASH_TO_WALLET -> "$name carries ${MoneyText.fullString(carried)}"
+            Action.DEPOSIT_CASH, Action.CASH_TO_WALLET -> "You carry ${MoneyText.fullString(carried)}"
             Action.WITHDRAW_CASH, Action.WITHDRAW_WALLET -> "In the bank: ${bank?.let(MoneyText::fullString) ?: "not loaded yet"}"
             Action.DEPOSIT_WALLET -> "Wallet: ${wallet?.let(MoneyText::fullString) ?: "not loaded yet"}"
         }
@@ -87,7 +86,7 @@ internal object Npc3BankDialog {
             when (val amount = service.read(text)) {
                 TypedAmount.Unreadable -> {
                     who.playSound(who.location, "lom:fail_wrong", 1f, 1f)
-                    show(plugin, who, action, name, bank, wallet, carried, BankRules.UNREADABLE, text, wearing, back)
+                    show(plugin, who, action, bank, wallet, carried, BankRules.UNREADABLE, text, wearing, back)
                 }
                 TypedAmount.All -> finish(who) { run(service, who, null) }
                 is TypedAmount.Of -> finish(who) { run(service, who, amount.money) }
@@ -95,7 +94,7 @@ internal object Npc3BankDialog {
         }
 
         fun everythingButton(run: (BankService, Player) -> BankOutcome) =
-            button("Everything $name carries") { who, _ -> finish(who) { run(service, who) } }
+            button("Everything you carry") { who, _ -> finish(who) { run(service, who) } }
 
         val cancel = button("Cancel") { who, _ -> back(who) }
         val type = when (action) {

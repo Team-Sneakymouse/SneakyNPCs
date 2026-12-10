@@ -106,7 +106,7 @@ internal class Npc3Bank(
         t.center(WALLET_X + ARROW_ROOM, DEPOSIT_Y, "Deposit", words)
         t.center(WALLET_X + ARROW_ROOM, WITHDRAW_Y, "Withdraw", words)
 
-        t.center(CASH_X, BOX_LABEL_Y, Npc3Text.fit("${s.name} carries", BOX_ROOM), MUTED)
+        t.center(CASH_X, BOX_LABEL_Y, "You carry", MUTED)
         amount(t, CASH_X, BOX_AMOUNT_Y, s.carried.total, BOX_ROOM)
         t.center(WALLET_X, BOX_LABEL_Y, "Wallet", MUTED)
         if (s.character) amount(t, WALLET_X, BOX_AMOUNT_Y, s.wallet, BOX_ROOM)
@@ -130,7 +130,7 @@ internal class Npc3Bank(
 
     private fun fill(inv: Inventory, s: Shown) {
         inv.clear()
-        val bankBox = tip("In the bank", amountLines(s.bank))
+        val bankBox = tip("In the bank", sub("Accessible to all characters") + amountLines(s.bank))
         for (row in 0..1) for (col in 2..6) inv.setItem(Npc3Layout.slot(col, row), bankBox)
 
         val noCharacter = if (s.character) emptyList() else listOf(Line(NO_CHARACTER, NamedTextColor.RED))
@@ -153,7 +153,7 @@ internal class Npc3Bank(
             Line("${MoneyText.fullString(c.coins)} in coins", NamedTextColor.GRAY),
             Line("${MoneyText.fullString(c.notes)} in bank notes", NamedTextColor.GRAY),
         ))
-        val walletBox = tip("Wallet", if (s.character) amountLines(s.wallet) else listOf(Line(NO_CHARACTER, NamedTextColor.RED)))
+        val walletBox = if (s.character) tip("${s.name}'s wallet", amountLines(s.wallet)) else tip("Wallet", noCharacter)
         val cashToWallet = tip("Cash into wallet", sub("Puts the coins and notes you carry", "into your wallet, without the bank.") + noCharacter)
         for (row in 4..5) {
             for (col in 0..3) inv.setItem(Npc3Layout.slot(col, row), cashBox)
@@ -214,7 +214,7 @@ internal class Npc3Bank(
         val s = shown()
         ended = true
         player.closeInventory()
-        Npc3BankDialog.show(plugin, player, action, s.name, s.bank, s.wallet, s.carried.total) { who ->
+        Npc3BankDialog.show(plugin, player, action, s.bank, s.wallet, s.carried.total) { who ->
             if (who.isOnline) Npc3Bank(plugin, who, from).open()
         }
     }

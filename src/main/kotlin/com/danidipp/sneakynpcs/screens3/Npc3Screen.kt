@@ -209,7 +209,7 @@ internal class Npc3Screen(
     /** The 36 items shown over the hidden inventory: purse and till tooltips, and the close button. */
     private fun hubLedgerItems(): Array<ItemStack?> {
         val items = arrayOfNulls<ItemStack>(36)
-        val purse = button("Your wallet", purseLines().ifEmpty { listOf("Coins on hand pay first") })
+        val purse = button("Your wallet", purseLines().ifEmpty { listOf("What you carry pays first") })
         val till = button("${firstName()}'s wallet", walletLore())
         for (row in 0..2) {
             for (col in 0..3) items[row * 9 + col] = purse
@@ -309,7 +309,7 @@ internal class Npc3Screen(
         shownOffers = shown
         val playerData = plugin.persistenceManager.dataCache[player.uniqueId]
         shown.forEachIndexed { i, offer -> inv.setItem(PRODUCT_SLOTS[i], displayItem(offer, playerData)) }
-        val purse = button("Your purse", purseLines().ifEmpty { listOf("Coins on hand pay first") })
+        val purse = button("Your wallet", purseLines().ifEmpty { listOf("What you carry pays first") })
         val till = button("${firstName()}'s till", tillLines().ifEmpty { listOf("Empty") } + listOfNotNull(tillPerHour()))
         for (col in 0..4) inv.setItem(Npc3Layout.slot(col, 4), purse)
         for (col in 5..8) inv.setItem(Npc3Layout.slot(col, 4), till)
@@ -318,7 +318,7 @@ internal class Npc3Screen(
             inv.setItem(PREV_SLOT, button("Previous page"))
             inv.setItem(NEXT_SLOT, button("Next page"))
         }
-        inv.setItem(SELL_SLOT, button("Sell", listOf("Drop an item here to sell it", "Right-click drops one", "Or shift-click it in your inventory")))
+        inv.setItem(SELL_SLOT, button("Sell", listOf("Drop an item here to sell it", "Right-click drops one", "Or shift-click it in your inventory", "You are paid into your wallet")))
     }
 
     private fun displayItem(offer: ShopMenuItem, playerData: PlayerData?): ItemStack {
@@ -381,7 +381,7 @@ internal class Npc3Screen(
                 player.sendMessage(Component.text("You bought ${result.deliveredQuantity}x $name for $total ${ShopMessageFormatter.formatCurrencyId(offer.price.currencyId)}$saved$paid", NamedTextColor.GRAY))
                 show(Page.SHOP)
             }
-            is ShopTransactionService.PurchaseResult.Failure -> fail(result.message)
+            is ShopTransactionService.PurchaseResult.Failure -> fail(result.message, result.lines)
         }
     }
 
@@ -391,16 +391,18 @@ internal class Npc3Screen(
             is ShopTransactionService.SellResult.Success -> {
                 plugin.inventoryTransactionLogger.log(player = player, removedItems = listOf(offered.clone()))
                 player.playSound(player.location, "lom:buy", 1f, 1f)
-                player.sendMessage(Component.text("You sold ${offered.amount}x ${itemName(offered)} for ${result.payoutAmount} ${ShopMessageFormatter.formatCurrencyId(result.currencyId)}", NamedTextColor.GRAY))
+                player.sendMessage(Component.text("You sold ${offered.amount}x ${itemName(offered)} for ${result.payoutAmount} ${ShopMessageFormatter.formatCurrencyId(result.currencyId)}, paid into your wallet", NamedTextColor.GRAY))
                 show(Page.SHOP)
             }
             is ShopTransactionService.SellResult.Failure -> fail(result.message)
         }
     }
 
-    private fun fail(message: String) {
+    /** [lines], when there are any, are the refusal in the economy's words, shown instead of [message]. */
+    private fun fail(message: String, lines: List<Component> = emptyList()) {
         player.playSound(player.location, "lom:fail_wrong", 1f, 1f)
-        player.sendMessage(plugin.prefix.append(Component.text(message, NamedTextColor.RED)))
+        if (lines.isEmpty()) return player.sendMessage(plugin.prefix.append(Component.text(message, NamedTextColor.RED)))
+        lines.forEach { player.sendMessage(plugin.prefix.append(it.color(NamedTextColor.RED))) }
     }
 
     private fun navigate(next: Page) {

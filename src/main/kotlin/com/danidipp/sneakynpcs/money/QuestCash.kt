@@ -34,6 +34,8 @@ object QuestCash {
         val message = takeOrWhy(plugin, player, items) ?: return true
         plugin.logger.warning("$source: taking $items from ${player.name} failed: $message")
         player.sendMessage(plugin.prefix.append(Component.text(message, NamedTextColor.RED)))
+        // a cost that only carried cash pays: say where the bank could cover it
+        plugin.money.carriedShortHint(player.uniqueId, items)?.let { player.sendMessage(plugin.prefix.append(it.color(NamedTextColor.RED))) }
         return false
     }
 

@@ -6,6 +6,8 @@ import com.sneakyeconomy.api.Charge
 import com.sneakyeconomy.api.Counter
 import com.sneakyeconomy.api.Entry
 import com.sneakyeconomy.api.Posted
+import com.sneakyeconomy.api.ShortfallText
+import net.kyori.adventure.text.Component
 import com.sneakyeconomy.api.Transfer
 import com.sneakyeconomy.api.money.CashItem
 import com.sneakyeconomy.api.money.Currencies
@@ -177,6 +179,37 @@ class NpcMoney(
         }
         if (!paid.paid()) return paid.refused().map<Answer> { Answer.Refused(it) }.orElse(Answer.Short(paid.missing()))
         return Answer.Done()
+    }
+
+    /**
+     * Why [player] couldn't pay [price] as [buy] and [charge] ask for it, with what they carry and what their wallet holds
+     * and, when the bank could cover it, the bank counter's way (statement 95); null when they aren't short or the economy
+     * can't say. Moves nothing.
+     */
+    fun shortfall(player: UUID, price: Money, reason: String = BUY): Counter.Shortfall? = try {
+        counter.shortfall(Charge.of(player, price, Account.world(reason), reason)).orElse(null)
+    } catch (e: RuntimeException) {
+        log?.log(Level.WARNING, "SneakyNPCs: the economy couldn't say what $player is short of for $reason", e)
+        null
+    }
+
+    /**
+     * The bank counter's line for [player] who carries too little of the cash [items] a quest or dialogue takes (nothing
+     * but carried cash pays it), when their bank could cover the coin value that is missing; null otherwise.
+     */
+    fun carriedShortHint(player: UUID, items: Map<String, Int>): Component? =
+        carriedShortfall(player, items)?.let { ShortfallText.bankHint(it).orElse(null) }
+
+    /** What [player] is short of for the coin value of cash [items] that only carried cash pays; null when not short. */
+    fun carriedShortfall(player: UUID, items: Map<String, Int>, reason: String = QUEST_COST): Counter.Shortfall? {
+        val worth = items.entries.sumOf { (id, n) -> faceValue(id)?.takeIf { it.currency() == coin }?.amount()?.times(n) ?: 0L }
+        if (worth <= 0L) return null
+        return try {
+            counter.shortfall(Charge.of(player, coin.amount(worth), Account.world(reason), reason).withoutWallet()).orElse(null)
+        } catch (e: RuntimeException) {
+            log?.log(Level.WARNING, "SneakyNPCs: the economy couldn't say what $player is short of for $reason", e)
+            null
+        }
     }
 
     /** Gives a payment back, each part where it came from (cash as wallet money). Completes on the server thread. */

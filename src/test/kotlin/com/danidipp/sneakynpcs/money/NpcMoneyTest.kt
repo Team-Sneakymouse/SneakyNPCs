@@ -9,6 +9,7 @@ import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.gold
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.sneakyeconomy.api.Account
 import com.sneakyeconomy.api.Posted
+import com.sneakyeconomy.api.ShortfallText
 import java.util.Optional
 import java.util.UUID
 import java.util.logging.Handler
@@ -66,6 +67,36 @@ class NpcMoneyTest {
         assertFalse(delivered)
         assertEquals(GOLD, eco.carriedValue(player, COIN))
         assertEquals(GOLD, eco.get(wallet))
+    }
+
+    @Test
+    fun `a short purchase says what is missing, what is carried and in the wallet, and that the bank counter can cover it`() {
+        eco.give(player, "money-gold", 1)
+        eco.set(wallet, GOLD)
+        eco.set(bank, 100 * GOLD)
+        val lines = ShortfallText.lineStrings(money.shortfall(player, gold(5))!!)
+        assertEquals(3, lines.size)
+        assertTrue(lines[0].startsWith("You need ") && lines[0].endsWith(" more."), lines[0])
+        assertTrue(lines[1].startsWith("You carry ") && "your wallet holds" in lines[1], lines[1])
+        assertTrue(lines[2].startsWith("Your bank holds ") && lines[2].endsWith("move some into your wallet at the bank counter."), lines[2])
+    }
+
+    @Test
+    fun `a short purchase with a bank that can't cover it has no bank line, and an affordable one is not short`() {
+        eco.set(wallet, GOLD)
+        eco.set(bank, GOLD)
+        assertEquals(2, ShortfallText.lineStrings(money.shortfall(player, gold(5))!!).size)
+        eco.set(wallet, 5 * GOLD)
+        assertNull(money.shortfall(player, gold(5)))
+    }
+
+    @Test
+    fun `a quest cost that only carried cash pays gets the bank's way of taking coins out`() {
+        eco.give(player, "money-gold", 1)
+        eco.set(wallet, 100 * GOLD)
+        eco.set(bank, 100 * GOLD)
+        val hint = ShortfallText.bankHintString(money.carriedShortfall(player, mapOf("money-gold" to 5))!!)
+        assertTrue(hint.orElseThrow().endsWith("take some out as coins at the bank counter."), hint.toString())
     }
 
     @Test

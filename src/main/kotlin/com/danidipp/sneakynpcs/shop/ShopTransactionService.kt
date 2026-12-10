@@ -9,6 +9,9 @@ import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.danidipp.sneakynpcs.money.Pockets
 import com.nisovin.magicspells.MagicSpells
+import com.sneakyeconomy.api.ShortfallText
+import com.sneakyeconomy.api.money.Money
+import net.kyori.adventure.text.Component
 import com.sneakyitems.util.magicitems.MagicItems
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.Player
@@ -48,7 +51,8 @@ class ShopTransactionService(
             /** Set when a pony credit card paid it all. */
             val card: CardCharge? = null,
         ) : PurchaseResult()
-        data class Failure(val message: String) : PurchaseResult()
+        /** [message] in words; [lines], when the economy said more (statement 95), are what the player is shown instead. */
+        data class Failure(val message: String, val lines: List<Component> = emptyList()) : PurchaseResult()
     }
 
     /** [gold] charged as debt to the card [cardName]. */
@@ -61,7 +65,7 @@ class ShopTransactionService(
     }
 
     /** The tailor's charge: paid when [failure] is null, otherwise why not (main's wording where main had the case). */
-    data class ChargeResult(val failure: String? = null)
+    data class ChargeResult(val failure: String? = null, val lines: List<Component> = emptyList())
 
     /** The tailor's price: carried cash, then the worn character's wallet, into `world/sneakynpcs:buy`. */
     fun charge(player: Player, price: ShopPrice): ChargeResult {
@@ -70,12 +74,24 @@ class ShopTransactionService(
         val amount = money.price(price.currencyId, price.amount.toLong())
             ?: return ChargeResult("This action has an invalid currency.")
         if (!amount.isPositive) return ChargeResult()
-        return ChargeResult(moneyFailure(money.charge(player.uniqueId, amount)))
+        val answer = money.charge(player.uniqueId, amount)
+        val (message, lines) = moneyFailure(player, amount, answer) ?: return ChargeResult()
+        return ChargeResult(message, lines)
     }
 
-    /** Why a payment didn't go through: main's "You don't have enough money." when short, else the economy's reason. */
-    private fun moneyFailure(answer: Answer): String? =
-        if (answer is Answer.Short) "You don't have enough money." else NpcMoney.message(answer)
+    /**
+     * Why a payment didn't go through, null when it did not fail here: when short, what is missing, what the player
+     * carries and what their wallet holds and where the bank could cover it (the economy's words, statement 95); else
+     * the economy's reason.
+     */
+    private fun moneyFailure(player: Player, price: Money, answer: Answer): Pair<String, List<Component>>? {
+        if (answer is Answer.Short) {
+            val shortfall = money.shortfall(player.uniqueId, price)
+                ?: return (NpcMoney.message(answer) ?: "You don't have enough money.") to emptyList()
+            return ShortfallText.lineStrings(shortfall).joinToString(" ") to ShortfallText.lines(shortfall)
+        }
+        return NpcMoney.message(answer)?.let { it to emptyList() }
+    }
 
     fun purchase(
         player: Player,
@@ -129,7 +145,8 @@ class ShopTransactionService(
             is Answer.OnCard -> PurchaseResult.Success(effectiveQuantity, CardCharge(answer.card, creditCards.cardName(answer.card), answer.gold))
             // paid and not handed over: the card's charge was credited back, cash and wallet money are kept (as on main)
             Answer.Undelivered -> PurchaseResult.Failure(undelivered)
-            else -> PurchaseResult.Failure(moneyFailure(answer) ?: "You don't have enough money.")
+            else -> moneyFailure(player, price, answer)?.let { (message, lines) -> PurchaseResult.Failure(message, lines) }
+                ?: PurchaseResult.Failure("Your payment didn't go through.")
         }
     }
 

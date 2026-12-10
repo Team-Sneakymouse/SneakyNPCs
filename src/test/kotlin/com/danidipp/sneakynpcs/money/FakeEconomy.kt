@@ -228,6 +228,26 @@ class FakeEconomy : Books, Counter, Currencies {
     override fun funds(player: UUID, currency: Currency): Money = throw UnsupportedOperationException()
     override fun quote(charge: Charge): Counter.Quote = throw UnsupportedOperationException()
 
+    /** Short of a coin or player-currency price: what is carried and held at home (coin: the wallet), the bank of a coin. */
+    override fun shortfall(charge: Charge): Optional<Counter.Shortfall> {
+        val player = charge.player()
+        worn(player)
+        val c = charge.price().currency()
+        val carriedHeld = if (charge.coins()) carriedValue(player, c) else null
+        val home = home(player, c).orElse(null)
+        val homeHeld = if (charge.wallet() && home != null) get(home, c) else null
+        val missing = charge.price().amount() - (carriedHeld ?: 0L) - (homeHeld ?: 0L)
+        if (missing <= 0L) return Optional.empty()
+        val walletHeld = homeHeld.takeIf { c.scope() == Scope.CHARACTER }
+        val bank = if (c.scope() == Scope.CHARACTER && (carriedHeld != null || homeHeld != null)) get(Account.bank(player), c) else null
+        return Optional.of(Counter.Shortfall(
+            charge.price(), c.amount(missing),
+            Optional.ofNullable(carriedHeld?.let { c.amount(it) }),
+            Optional.ofNullable(walletHeld?.let { c.amount(it) }),
+            Optional.ofNullable(bank?.let { c.amount(it) }),
+        ))
+    }
+
     override fun charge(charge: Charge): Counter.Paid = charge(charge, listOf())
 
     override fun charge(charge: Charge, then: List<Transfer>): Counter.Paid {

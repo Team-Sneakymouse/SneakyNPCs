@@ -68,8 +68,10 @@ class TailorMenu(
             return
         }
 
-        gui.plugin.shopTransactionService.charge(player, buttonConfig.price).failure?.let { message ->
-            player.sendMessage(Component.text(message, NamedTextColor.RED))
+        val charged = gui.plugin.shopTransactionService.charge(player, buttonConfig.price)
+        charged.failure?.let { message ->
+            if (charged.lines.isEmpty()) player.sendMessage(Component.text(message, NamedTextColor.RED))
+            else charged.lines.forEach { player.sendMessage(it.color(NamedTextColor.RED)) }
             return
         }
         ShopMessageFormatter.buildSpentTotalsMessage(buttonConfig.price)?.let(player::sendMessage)

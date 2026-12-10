@@ -29,6 +29,9 @@ class PlayerData(
     @Volatile
     var isDirty = false
 
+    /** Held for a whole save (snapshot and file write), so two saves of one player never write the same temp file at once. */
+    internal val saveLock = Any()
+
     @Synchronized
     fun getCompletedQuests(prefix: String?): Set<String> {
         if (prefix == null) return completedQuests.toSet()
@@ -308,7 +311,11 @@ class PersistenceManager(val plugin: SneakyNPCs): Listener {
         return playerData
     }
 
-    private fun savePlayerData(data: PlayerData) {
+    // The autosave and a quit save both run async and can overlap for one player; they share the temp file name, so
+    // they take turns. The snapshot is taken inside the turn, so the newer snapshot is always the one left on disk.
+    private fun savePlayerData(data: PlayerData) = synchronized(data.saveLock) { savePlayerDataLocked(data) }
+
+    private fun savePlayerDataLocked(data: PlayerData) {
         var config: YamlConfiguration
         synchronized(data) {
             if (!data.isDirty) return // lost race condition

@@ -279,7 +279,16 @@ class FakeEconomy : Books, Counter, Currencies {
         return Counter.Issued(r, if (r.ok()) items else mapOf())
     }
 
+    override fun issue(by: UUID, amount: Money, from: Account, reason: String): Counter.Issued = throw UnsupportedOperationException()
+
+    override fun issue(by: UUID, items: Map<String, Int>, from: Account, reason: String): Counter.Issued {
+        val worth = worth(items)
+        val r = post(Transfer.of(reason, from, Account.CASH, worth).by(by))
+        return Counter.Issued(r, if (r.ok()) items else mapOf())
+    }
+
     override fun retire(items: Map<String, Int>, to: Account, reason: String): Posted = throw UnsupportedOperationException()
+    override fun retire(by: UUID, items: Map<String, Int>, to: Account, reason: String): Posted = throw UnsupportedOperationException()
 
     override fun takeCash(player: UUID, items: Map<String, Int>, to: Account, reason: String): Counter.Paid {
         val character = worn(player)

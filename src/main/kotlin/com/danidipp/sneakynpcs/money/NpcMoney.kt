@@ -203,7 +203,7 @@ class NpcMoney(
     /** The coins or notes [player] names come out of their bank as items, which the caller hands over. */
     fun withdrawCash(player: UUID, items: Map<String, Int>): Answer {
         if (wallet(player) == null) return Answer.NoCharacter
-        return issue(items, Account.bank(player), BANK_WITHDRAW)
+        return issue(player, items, Account.bank(player), BANK_WITHDRAW)
     }
 
     // ------------------------------------------------------------------ quests
@@ -211,7 +211,7 @@ class NpcMoney(
     /** Cash items a quest or a dialogue gives [player], made from `world/sneakynpcs:quest`; the caller hands them over. */
     fun questCash(player: UUID, items: Map<String, Int>): Answer {
         if (wallet(player) == null) return Answer.NoCharacter
-        return issue(items, Account.world(QUEST), QUEST)
+        return issue(player, items, Account.world(QUEST), QUEST)
     }
 
     /** Cash items a quest or a dialogue takes from [player], into `world/sneakynpcs:quest-cost`. */
@@ -286,13 +286,13 @@ class NpcMoney(
     }
 
     /** Makes named cash items, one economy call per currency; if a later one is refused, the earlier ones are undone. */
-    private fun issue(items: Map<String, Int>, from: Account, reason: String): Answer {
+    private fun issue(by: UUID, items: Map<String, Int>, from: Account, reason: String): Answer {
         val groups = byCurrency(items) ?: return Answer.Failed(IllegalArgumentException("not cash: $items"))
         val made = LinkedHashMap<String, Int>()
         val entries = ArrayList<Entry>()
         for ((_, group) in groups) {
             val issued = try {
-                counter.issue(group, from, reason)
+                counter.issue(by, group, from, reason)
             } catch (e: RuntimeException) {
                 undoIssue(entries)
                 return failed("issuing $group from $from for $reason", e)

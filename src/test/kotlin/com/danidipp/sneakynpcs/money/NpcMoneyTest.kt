@@ -9,6 +9,7 @@ import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.gold
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.sneakyeconomy.api.Account
 import com.sneakyeconomy.api.Posted
+import java.util.Optional
 import java.util.UUID
 import java.util.logging.Handler
 import java.util.logging.LogRecord
@@ -229,6 +230,7 @@ class NpcMoneyTest {
         val answer = money.withdrawCash(player, mapOf("item-goldNote1k" to 1, "money-silver" to 2))
         assertEquals(Answer.Done(items = mapOf("item-goldNote1k" to 1, "money-silver" to 2)), answer)
         assertEquals(1000 * GOLD - 100, eco.get(bank))
+        assertEquals(Optional.of(player), eco.journal.single().by())
     }
 
     @Test
@@ -277,6 +279,7 @@ class NpcMoneyTest {
         assertEquals(Answer.Done(items = mapOf("money-silver" to 3, "item-goldbar" to 2)), answer)
         val froms = eco.journal.flatMap { it.legs() }.map { it.from() }.toSet()
         assertEquals(setOf(Account.world("sneakynpcs:quest")), froms)
+        assertEquals(setOf(Optional.of(player)), eco.journal.map { it.by() }.toSet())
     }
 
     @Test

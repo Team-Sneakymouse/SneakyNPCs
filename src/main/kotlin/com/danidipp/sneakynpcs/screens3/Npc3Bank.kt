@@ -116,8 +116,9 @@ internal class Npc3Bank(
         val dragon = s.dragonCoins
         if (dragon != null) t.moneyRight(Npc3Layout.PANEL_RIGHT, DRAGON_Y, MoneyText.compactString(dragon), CREAM)
         else t.right(Npc3Layout.PANEL_RIGHT, DRAGON_Y, NOT_LOADED, MUTED)
-        t.center(88, 160, "Hover a box for the exact amount.", MUTED)
-        t.center(88, 170, "Hover a button to see what it does.", MUTED)
+        t.center(88, 158, "Prices are paid from what you carry,", CREAM)
+        t.center(88, 168, "then from your wallet. Never the bank.", CREAM)
+        t.center(88, 184, "Hover a box or a button for more.", MUTED)
         return t.build()
     }
 
@@ -130,7 +131,7 @@ internal class Npc3Bank(
 
     private fun fill(inv: Inventory, s: Shown) {
         inv.clear()
-        val bankBox = tip("In the bank", sub("Accessible to all characters") + amountLines(s.bank))
+        val bankBox = tip("In the bank", sub("Accessible to all characters", "Prices are never paid from it") + amountLines(s.bank))
         for (row in 0..1) for (col in 2..6) inv.setItem(Npc3Layout.slot(col, row), bankBox)
 
         val noCharacter = if (s.character) emptyList() else listOf(Line(NO_CHARACTER, NamedTextColor.RED))
@@ -153,7 +154,7 @@ internal class Npc3Bank(
             Line(MoneyText.full(c.coins).append(Component.text(" in coins")), NamedTextColor.GRAY),
             Line(MoneyText.full(c.notes).append(Component.text(" in bank notes")), NamedTextColor.GRAY),
         ))
-        val walletBox = if (s.character) tip("${s.name}'s wallet", amountLines(s.wallet)) else tip("Wallet", noCharacter)
+        val walletBox = if (s.character) tip("${s.name}'s wallet", amountLines(s.wallet) + listOf(Line(""), Line("Pays prices after what you carry", NamedTextColor.GRAY))) else tip("Wallet", noCharacter)
         val cashToWallet = tip("Cash into wallet", sub("Puts the coins and notes you carry", "into your wallet, without the bank.") + noCharacter)
         for (row in 4..5) {
             for (col in 0..3) inv.setItem(Npc3Layout.slot(col, row), cashBox)

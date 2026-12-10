@@ -1082,8 +1082,9 @@ def bank_preview(path, built, assets):
     T(8, 128, "Inventory", LABEL_GREY)
     T(10, 143, "Dragon Coins", MUTED)
     R(166, 143, "417" + dragon, CREAM)
-    C(88, 160, "Hover a box for the exact amount.", MUTED)
-    C(88, 170, "Hover a button to see what it does.", MUTED)
+    C(88, 158, "Prices are paid from what you carry,", CREAM)
+    C(88, 168, "then from your wallet. Never the bank.", CREAM)
+    C(88, 184, "Hover a box or a button for more.", MUTED)
     out.save(path)
 
 

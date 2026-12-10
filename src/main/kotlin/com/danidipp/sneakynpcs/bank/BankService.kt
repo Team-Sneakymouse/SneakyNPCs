@@ -2,12 +2,12 @@ package com.danidipp.sneakynpcs.bank
 
 import com.danidipp.sneakynpcs.InventoryAuditItems
 import com.danidipp.sneakynpcs.SneakyNPCs
-import com.danidipp.sneakynpcs.menus.formatBankDisplayAmount
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.danidipp.sneakynpcs.money.Pockets
 import com.sneakyeconomy.api.money.Currency
 import com.sneakyeconomy.api.money.Money
+import com.sneakyeconomy.api.money.MoneyText
 import com.sneakyitems.util.magicitems.MagicItems
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -53,10 +53,13 @@ class BankService(private val plugin: SneakyNPCs) {
     fun read(text: String): TypedAmount = BankRules.readAmount(text, coin, money::parse)
 
     /** The coins and the bank notes the player carries where the counter takes them from, by the economy's worth. */
-    fun carried(player: Player): Carried {
+    fun carried(player: Player): Carried = worth(Pockets.counts(player, BankRules.CASH_ITEMS))
+
+    /** What carried cash items ([items]: item id to count) are worth, coins and notes apart. */
+    private fun worth(items: Map<String, Int>): Carried {
         var coins = coin.zero()
         var notes = coin.zero()
-        for ((itemId, count) in Pockets.counts(player, BankRules.CASH_ITEMS)) {
+        for ((itemId, count) in items) {
             val worth = money.faceValue(itemId)?.takeIf { it.currency() == coin }?.times(count.toLong()) ?: continue
             if (BankRules.COINS.any { it.itemId == itemId }) coins = coins.plus(worth) else notes = notes.plus(worth)
         }
@@ -92,7 +95,7 @@ class BankService(private val plugin: SneakyNPCs) {
         return when (val answer = money.depositCash(player.uniqueId, amount)) {
             is Answer.Done -> {
                 logCharged(player, answer)
-                BankOutcome.done("You deposited ${amount.longForm()} into the bank." + banked(answer))
+                BankOutcome.done("You deposited ${MoneyText.fullString(amount)} into the bank." + banked(answer))
             }
             else -> refused(answer)
         }
@@ -105,18 +108,18 @@ class BankService(private val plugin: SneakyNPCs) {
             return when (val answer = money.cashToWallet(player.uniqueId, amount)) {
                 is Answer.Done -> {
                     logCharged(player, answer)
-                    BankOutcome.done("You put ${amount.longForm()} into your wallet." + banked(answer))
+                    BankOutcome.done("You put ${MoneyText.fullString(amount)} into your wallet." + banked(answer))
                 }
                 else -> refused(answer)
             }
         }
-        val carried = Pockets.counts(player, BankRules.CASH_ITEMS)
-        if (carried.isEmpty()) return BankOutcome.failed("You have no coins or bank notes to put in your wallet.")
-        val worth = carried(player).total
-        return when (val answer = money.cashToWallet(player.uniqueId, carried)) {
+        val items = Pockets.counts(player, BankRules.CASH_ITEMS)
+        if (items.isEmpty()) return BankOutcome.failed("You have no coins or bank notes to put in your wallet.")
+        val worth = worth(items).total
+        return when (val answer = money.cashToWallet(player.uniqueId, items)) {
             is Answer.Done -> {
-                logRemoved(player, carried)
-                BankOutcome.done("You put ${worth.longForm()} into your wallet.")
+                logRemoved(player, items)
+                BankOutcome.done("You put ${MoneyText.fullString(worth)} into your wallet.")
             }
             else -> refused(answer)
         }
@@ -130,7 +133,7 @@ class BankService(private val plugin: SneakyNPCs) {
         val moved = amount ?: walletBalance(player) ?: return notLoaded()
         if (!moved.isPositive) return BankOutcome.failed("Your wallet is empty.")
         return when (val answer = money.depositWallet(player.uniqueId, moved)) {
-            is Answer.Done -> BankOutcome.done("You paid ${moved.longForm()} from your wallet into the bank.")
+            is Answer.Done -> BankOutcome.done("You paid ${MoneyText.fullString(moved)} from your wallet into the bank.")
             else -> refused(answer)
         }
     }
@@ -141,7 +144,7 @@ class BankService(private val plugin: SneakyNPCs) {
         val moved = amount ?: bankBalance(player) ?: return notLoaded()
         if (!moved.isPositive) return BankOutcome.failed("Your bank account is empty.")
         return when (val answer = money.withdrawToWallet(player.uniqueId, moved)) {
-            is Answer.Done -> BankOutcome.done("You took ${moved.longForm()} from the bank into your wallet.")
+            is Answer.Done -> BankOutcome.done("You took ${MoneyText.fullString(moved)} from the bank into your wallet.")
             else -> refused(answer)
         }
     }
@@ -159,7 +162,7 @@ class BankService(private val plugin: SneakyNPCs) {
         } catch (tooMany: ArithmeticException) { // more of one coin than an inventory count can say
             return BankOutcome.failed(INVENTORY_FULL)
         }
-        return handOut(player, coins, "You withdrew ${wanted.longForm()} as coins.")
+        return handOut(player, coins, "You withdrew ${MoneyText.fullString(wanted)} as coins.")
     }
 
     /**
@@ -169,6 +172,8 @@ class BankService(private val plugin: SneakyNPCs) {
     fun withdrawNotes(player: Player, amount: Money?): BankOutcome {
         val bank = bankBalance(player) ?: return notLoaded()
         val wanted = amount ?: bank
+        if (!wanted.isPositive) return BankOutcome.failed("Your bank account is empty.")
+        if (wanted > bank) return refused(Answer.Short(wanted.minus(bank)))
         val goldValue = money.coinUnitValue("gold") ?: return misconfigured()
         val split = try {
             BankRules.notesWithdrawal(wanted, goldValue, money::faceValue, money::coinsFor)
@@ -176,10 +181,9 @@ class BankService(private val plugin: SneakyNPCs) {
             return BankOutcome.failed(INVENTORY_FULL)
         }
         val (items, rest) = split
-            ?: return BankOutcome.failed("Bank notes start at ${formatBankDisplayAmount(BankRules.NOTES_FROM_GOLD)} Gold.")
-        if (wanted > bank) return refused(Answer.Short(wanted.minus(bank)))
-        val restText = if (rest.isPositive) ", ${rest.longForm()} of it as coins" else ""
-        return handOut(player, items, "You withdrew ${wanted.longForm()} in bank notes$restText.")
+            ?: return BankOutcome.failed("Bank notes start at ${MoneyText.fullString(coin.of(BankRules.NOTES_FROM_GOLD, "gold"))}.")
+        val restText = if (rest.isPositive) ", ${MoneyText.fullString(rest)} of it as coins" else ""
+        return handOut(player, items, "You withdrew ${MoneyText.fullString(wanted)} in bank notes$restText.")
     }
 
     /** The bank makes [items] and they go into the inventory; nothing moves unless all of them fit. */
@@ -203,21 +207,21 @@ class BankService(private val plugin: SneakyNPCs) {
 
     /** The change of a broken bank note, which the counter put into the wallet, in words. */
     private fun banked(answer: Answer.Done): String =
-        answer.banked?.let { " The change of a bank note, ${it.longForm()}, went into your wallet." } ?: ""
+        answer.banked?.let { " The change of a bank note, ${MoneyText.fullString(it)}, went into your wallet." } ?: ""
 
     private fun refused(answer: Answer) = BankOutcome.failed(NpcMoney.message(answer) ?: "That didn't work.")
 
-    private fun stacks(player: Player, items: Map<String, Int>): List<ItemStack> = items.flatMap { (id, n) ->
+    private fun stacks(items: Map<String, Int>): List<ItemStack> = items.flatMap { (id, n) ->
         MagicItems.getMagicItemFromString(id)?.itemStack?.let { InventoryAuditItems.split(it, n.toLong()) }.orEmpty()
     }
 
     private fun logRemoved(player: Player, items: Map<String, Int>) {
-        plugin.inventoryTransactionLogger.log(player, removedItems = stacks(player, items))
+        plugin.inventoryTransactionLogger.log(player, removedItems = stacks(items))
     }
 
     /** An amount the counter took from carried cash: the coins and notes it removed, and the coins it gave back. */
     private fun logCharged(player: Player, answer: Answer.Done) {
-        plugin.inventoryTransactionLogger.log(player, addedItems = stacks(player, answer.change), removedItems = stacks(player, answer.taken))
+        plugin.inventoryTransactionLogger.log(player, addedItems = stacks(answer.change), removedItems = stacks(answer.taken))
     }
 
     private fun notLoaded() = BankOutcome.failed("Your bank account isn't loaded yet; try again in a moment.")

@@ -3,6 +3,7 @@ package com.danidipp.sneakynpcs.screens3
 
 import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.SneakyNPCs
+import com.danidipp.sneakynpcs.bank.BankOutcome
 import com.danidipp.sneakynpcs.bank.BankService
 import com.danidipp.sneakynpcs.bank.Carried
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
@@ -98,11 +99,12 @@ internal class Npc3Bank(
         t.center(BANK_X, 24, "In the bank", MUTED)
         amount(t, BANK_X, 36, s.bank, BANK_ROOM)
 
-        val walletWords = if (s.character) GOLD else MUTED
-        t.center(CASH_X + ARROW_ROOM, DEPOSIT_Y, "Deposit", GOLD)
-        t.center(CASH_X + ARROW_ROOM, WITHDRAW_Y, "Withdraw", GOLD)
-        t.center(WALLET_X + ARROW_ROOM, DEPOSIT_Y, "Deposit", walletWords)
-        t.center(WALLET_X + ARROW_ROOM, WITHDRAW_Y, "Withdraw", walletWords)
+        // every button needs a character worn; without one its words are greyed
+        val words = if (s.character) GOLD else MUTED
+        t.center(CASH_X + ARROW_ROOM, DEPOSIT_Y, "Deposit", words)
+        t.center(CASH_X + ARROW_ROOM, WITHDRAW_Y, "Withdraw", words)
+        t.center(WALLET_X + ARROW_ROOM, DEPOSIT_Y, "Deposit", words)
+        t.center(WALLET_X + ARROW_ROOM, WITHDRAW_Y, "Withdraw", words)
 
         t.center(CASH_X, BOX_LABEL_Y, Npc3Text.fit("${s.name} carries", BOX_ROOM), MUTED)
         amount(t, CASH_X, BOX_AMOUNT_Y, s.carried.total, BOX_ROOM)
@@ -132,8 +134,8 @@ internal class Npc3Bank(
         for (row in 0..1) for (col in 2..6) inv.setItem(Npc3Layout.slot(col, row), bankBox)
 
         val noCharacter = if (s.character) emptyList() else listOf(Line(NO_CHARACTER, NamedTextColor.RED))
-        val depositCash = tip("Deposit cash", sub("Everything you carry, or an amount you type."))
-        val withdrawCash = tip("Withdraw cash", sub("As coins or as bank notes. Asks how much."))
+        val depositCash = tip("Deposit cash", sub("Everything you carry, or an amount you type.") + noCharacter)
+        val withdrawCash = tip("Withdraw cash", sub("As coins or as bank notes. Asks how much.") + noCharacter)
         val depositWallet = tip("Deposit from wallet", sub("Asks how much.") + noCharacter)
         val withdrawWallet = tip("Withdraw to wallet", sub("Asks how much.") + noCharacter)
         for (col in 0..3) {
@@ -204,8 +206,8 @@ internal class Npc3Bank(
             row >= 4 && col == 4 -> Npc3BankDialog.Action.CASH_TO_WALLET
             else -> return
         }
-        if (action.wallet && !bank.hasCharacter(player)) {
-            bank.feedback(player, com.danidipp.sneakynpcs.bank.BankOutcome.failed(NO_CHARACTER))
+        if (!bank.hasCharacter(player)) {
+            bank.feedback(player, BankOutcome.failed(NO_CHARACTER))
             return
         }
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)

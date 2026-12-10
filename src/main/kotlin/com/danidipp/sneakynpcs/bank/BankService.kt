@@ -14,11 +14,16 @@ import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 
-/** What a bank action did: [message] is shown to the player, green on success and red on failure. */
-data class BankOutcome(val ok: Boolean, val message: String? = null) {
+/**
+ * What a bank action did: [message] is shown to the player, green on success and red on failure. It has no colour of
+ * its own; an amount in it is [MoneyText]'s component, whose money symbols stay in their own colours.
+ */
+data class BankOutcome(val ok: Boolean, val message: Component? = null) {
     companion object {
-        fun done(message: String? = null) = BankOutcome(true, message)
-        fun failed(message: String) = BankOutcome(false, message)
+        fun done(message: Component? = null) = BankOutcome(true, message)
+        fun done(message: String) = done(Component.text(message))
+        fun failed(message: Component) = BankOutcome(false, message)
+        fun failed(message: String) = failed(Component.text(message))
     }
 }
 
@@ -95,7 +100,7 @@ class BankService(private val plugin: SneakyNPCs) {
         return when (val answer = money.depositCash(player.uniqueId, amount)) {
             is Answer.Done -> {
                 logCharged(player, answer)
-                BankOutcome.done("You deposited ${MoneyText.fullString(amount)} into the bank." + banked(answer))
+                BankOutcome.done(words("You deposited ", amount, " into the bank.", banked(answer)))
             }
             else -> refused(answer)
         }
@@ -108,7 +113,7 @@ class BankService(private val plugin: SneakyNPCs) {
             return when (val answer = money.cashToWallet(player.uniqueId, amount)) {
                 is Answer.Done -> {
                     logCharged(player, answer)
-                    BankOutcome.done("You put ${MoneyText.fullString(amount)} into your wallet." + banked(answer))
+                    BankOutcome.done(words("You put ", amount, " into your wallet.", banked(answer)))
                 }
                 else -> refused(answer)
             }
@@ -119,7 +124,7 @@ class BankService(private val plugin: SneakyNPCs) {
         return when (val answer = money.cashToWallet(player.uniqueId, items)) {
             is Answer.Done -> {
                 logRemoved(player, items)
-                BankOutcome.done("You put ${MoneyText.fullString(worth)} into your wallet.")
+                BankOutcome.done(words("You put ", worth, " into your wallet."))
             }
             else -> refused(answer)
         }
@@ -133,7 +138,7 @@ class BankService(private val plugin: SneakyNPCs) {
         val moved = amount ?: walletBalance(player) ?: return notLoaded()
         if (!moved.isPositive) return BankOutcome.failed("Your wallet is empty.")
         return when (val answer = money.depositWallet(player.uniqueId, moved)) {
-            is Answer.Done -> BankOutcome.done("You paid ${MoneyText.fullString(moved)} from your wallet into the bank.")
+            is Answer.Done -> BankOutcome.done(words("You paid ", moved, " from your wallet into the bank."))
             else -> refused(answer)
         }
     }
@@ -144,7 +149,7 @@ class BankService(private val plugin: SneakyNPCs) {
         val moved = amount ?: bankBalance(player) ?: return notLoaded()
         if (!moved.isPositive) return BankOutcome.failed("Your bank account is empty.")
         return when (val answer = money.withdrawToWallet(player.uniqueId, moved)) {
-            is Answer.Done -> BankOutcome.done("You took ${MoneyText.fullString(moved)} from the bank into your wallet.")
+            is Answer.Done -> BankOutcome.done(words("You took ", moved, " from the bank into your wallet."))
             else -> refused(answer)
         }
     }
@@ -162,7 +167,7 @@ class BankService(private val plugin: SneakyNPCs) {
         } catch (tooMany: ArithmeticException) { // more of one coin than an inventory count can say
             return BankOutcome.failed(INVENTORY_FULL)
         }
-        return handOut(player, coins, "You withdrew ${MoneyText.fullString(wanted)} as coins.")
+        return handOut(player, coins, words("You withdrew ", wanted, " as coins."))
     }
 
     /**
@@ -181,13 +186,13 @@ class BankService(private val plugin: SneakyNPCs) {
             return BankOutcome.failed(INVENTORY_FULL)
         }
         val (items, rest) = split
-            ?: return BankOutcome.failed("Bank notes start at ${MoneyText.fullString(coin.of(BankRules.NOTES_FROM_GOLD, "gold"))}.")
-        val restText = if (rest.isPositive) ", ${MoneyText.fullString(rest)} of it as coins" else ""
-        return handOut(player, items, "You withdrew ${MoneyText.fullString(wanted)} in bank notes$restText.")
+            ?: return BankOutcome.failed(words("Bank notes start at ", coin.of(BankRules.NOTES_FROM_GOLD, "gold"), "."))
+        val restWords = if (rest.isPositive) words(", ", rest, " of it as coins") else Component.empty()
+        return handOut(player, items, words("You withdrew ", wanted, " in bank notes", restWords, "."))
     }
 
     /** The bank makes [items] and they go into the inventory; nothing moves unless all of them fit. */
-    private fun handOut(player: Player, items: Map<String, Int>, message: String): BankOutcome {
+    private fun handOut(player: Player, items: Map<String, Int>, message: Component): BankOutcome {
         if (!Pockets.fits(player, items)) return BankOutcome.failed(INVENTORY_FULL)
         return when (val answer = money.withdrawCash(player.uniqueId, items)) {
             is Answer.Done -> {
@@ -202,12 +207,27 @@ class BankService(private val plugin: SneakyNPCs) {
     fun feedback(player: Player, outcome: BankOutcome) {
         player.playSound(player.location, if (outcome.ok) "lom:buy" else "lom:fail_wrong", 1f, 1f)
         val message = outcome.message ?: return
-        player.sendMessage(Component.text(message, if (outcome.ok) NamedTextColor.GREEN else NamedTextColor.RED))
+        player.sendMessage(message.color(if (outcome.ok) NamedTextColor.GREEN else NamedTextColor.RED))
     }
 
+    /**
+     * A message of words and amounts in the order given: a [Money] is written in the economy's full form
+     * ([MoneyText.full]), so a colour put on the message colours the numbers and leaves the money symbols their own.
+     */
+    private fun words(vararg parts: Any): Component = Component.text().apply {
+        for (part in parts) it.append(
+            when (part) {
+                is Money -> MoneyText.full(part)
+                is Component -> part
+                is String -> Component.text(part)
+                else -> throw IllegalArgumentException("not words or an amount: $part")
+            },
+        )
+    }.build()
+
     /** The change of a broken bank note, which the counter put into the wallet, in words. */
-    private fun banked(answer: Answer.Done): String =
-        answer.banked?.let { " The change of a bank note, ${MoneyText.fullString(it)}, went into your wallet." } ?: ""
+    private fun banked(answer: Answer.Done): Component =
+        answer.banked?.let { words(" The change of a bank note, ", it, ", went into your wallet.") } ?: Component.empty()
 
     private fun refused(answer: Answer) = BankOutcome.failed(NpcMoney.message(answer) ?: "That didn't work.")
 

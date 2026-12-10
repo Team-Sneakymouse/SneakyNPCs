@@ -150,8 +150,8 @@ internal class Npc3Bank(
         val c = s.carried
         val cashBox = tip("${s.name} carries", amountLines(c.total) + listOf(
             Line(""),
-            Line("${MoneyText.fullString(c.coins)} in coins", NamedTextColor.GRAY),
-            Line("${MoneyText.fullString(c.notes)} in bank notes", NamedTextColor.GRAY),
+            Line(MoneyText.full(c.coins).append(Component.text(" in coins")), NamedTextColor.GRAY),
+            Line(MoneyText.full(c.notes).append(Component.text(" in bank notes")), NamedTextColor.GRAY),
         ))
         val walletBox = if (s.character) tip("${s.name}'s wallet", amountLines(s.wallet)) else tip("Wallet", noCharacter)
         val cashToWallet = tip("Cash into wallet", sub("Puts the coins and notes you carry", "into your wallet, without the bank.") + noCharacter)
@@ -171,19 +171,22 @@ internal class Npc3Bank(
         return items
     }
 
-    private class Line(val text: String, val color: TextColor = TextColor.color(CREAM))
+    /** A hover text line. Its [color] colours the words and numbers; a money symbol in it keeps its own colours. */
+    private class Line(val text: Component, val color: TextColor = TextColor.color(CREAM)) {
+        constructor(text: String, color: TextColor = TextColor.color(CREAM)) : this(Component.text(text), color)
+    }
 
     private fun sub(vararg lines: String) = lines.map { Line(it, NamedTextColor.GRAY) }
 
-    /** The exact amount, a line for each unit ([MoneyText.lineStrings]); one that isn't loaded yet says so. */
+    /** The exact amount, a line for each unit ([MoneyText.lines]); one that isn't loaded yet says so. */
     private fun amountLines(money: Money?): List<Line> =
-        money?.let { MoneyText.lineStrings(it).map(::Line) } ?: listOf(Line(UNKNOWN, NamedTextColor.GRAY))
+        money?.let { MoneyText.lines(it).map { line -> Line(line) } } ?: listOf(Line(UNKNOWN, NamedTextColor.GRAY))
 
     private fun tip(name: String, lore: List<Line>) = ItemStack(Material.PAPER).apply {
         setData(DataComponentTypes.ITEM_MODEL, NamespacedKey("lom", "invisible"))
         editMeta { meta ->
             meta.displayName(Component.text(name, TextColor.color(GOLD)).decoration(TextDecoration.ITALIC, false))
-            meta.lore(lore.map { Component.text(it.text, it.color).decoration(TextDecoration.ITALIC, false) })
+            meta.lore(lore.map { it.text.color(it.color).decoration(TextDecoration.ITALIC, false) })
         }
     }
 

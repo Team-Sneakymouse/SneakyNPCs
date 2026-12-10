@@ -1,47 +1,95 @@
 package com.danidipp.sneakynpcs.bank
 
+import com.danidipp.sneakynpcs.money.FakeEconomy
+import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.COIN
+import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.GOLD
+import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.gold
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class BankRulesTest {
+    private val eco = FakeEconomy()
+
+    private fun read(text: String) = BankRules.readAmount(text, COIN) { eco.parse(it).orElse(null) }
+
     @Test
-    fun `wallet step cycles through the steps and wraps`() {
-        assertEquals(10, BankRules.cycleStep(1, 1))
-        assertEquals(1, BankRules.cycleStep(100_000, 1))
-        assertEquals(100_000, BankRules.cycleStep(1, -1))
-        assertEquals(1, BankRules.cycleStep(7, 1))
+    fun `a bare whole number is gold, with or without thousands commas`() {
+        assertEquals(TypedAmount.Of(gold(500)), read("500"))
+        assertEquals(TypedAmount.Of(gold(1_000)), read(" 1,000 "))
+        assertEquals(TypedAmount.Of(gold(1_234_567)), read("1,234,567"))
     }
 
     @Test
-    fun `withdrawals are limited by request, balance and space`() {
-        assertEquals(1, BankRules.withdrawCount(requested = 1, balance = 5_000, value = 1_000, space = 64))
-        assertEquals(5, BankRules.withdrawCount(requested = 99, balance = 5_999, value = 1_000, space = 64))
-        assertEquals(2, BankRules.withdrawCount(requested = 99, balance = 5_999, value = 1_000, space = 2))
-        assertEquals(0, BankRules.withdrawCount(requested = 99, balance = 999, value = 1_000, space = 64))
+    fun `all is everything the source holds`() {
+        assertEquals(TypedAmount.All, read("all"))
+        assertEquals(TypedAmount.All, read(" ALL "))
     }
 
     @Test
-    fun `note item ids map back to their coin`() {
-        val (coin, note) = BankRules.noteByItemId("item-silverNote100k")!!
-        assertEquals("silver", coin.unitId)
-        assertEquals("100k", note.label)
-        assertNull(BankRules.noteByItemId("item-curlyCheck"))
+    fun `mixed amounts are read by the economy`() {
+        assertEquals(TypedAmount.Of(COIN.amount(2 * GOLD + 30 * 50)), read("2g 30s"))
+        assertEquals(TypedAmount.Of(gold(5)), read("5 gold"))
+        assertEquals(TypedAmount.Of(COIN.amount(3 * 50 + 10)), read("3 silver, 10 pennies"))
     }
 
     @Test
-    fun `a coin deposit makes only the sound and a note deposit says what it was worth`() {
-        assertNull(BankRules.depositMessage("money-gold", 5))
-        assertEquals("You deposited 2,000 Gold into your bank account!", BankRules.depositMessage("item-goldNote1k", 2_000))
+    fun `anything unreadable, zero, negative or another currency moves nothing`() {
+        for (text in listOf("", "lots", "1.5k", "0", "0 gold", "-5", "-5 gold", "1,00", "150 dragoncoins", "99999999999999999999")) {
+            assertEquals(TypedAmount.Unreadable, read(text), "'$text'")
+        }
     }
 
     @Test
-    fun `the bank's messages keep main's wording`() {
-        assertEquals("You don't have any Pennies on you.", BankRules.nothingToDeposit("money-penny"))
-        assertEquals("You don't have a 10k Silver note.", BankRules.nothingToDeposit("item-silverNote10k"))
-        assertEquals("You don't have any Gold in the bank.", BankRules.tooLittleInBank("money-gold", 1))
-        assertEquals("You need 1,000,000 Gold in the bank for that note.", BankRules.tooLittleInBank("item-goldNote1m", 1_000_000))
+    fun `the whole thousands of gold come out as the fewest gold notes, the rest as coins`() {
+        val notes = BankRules.GOLD.notes.map { it to eco.faceValue(it).get().amount() }
+        val (items, rest) = BankRules.goldNotes(gold(1_234_567).plus(COIN.amount(60)), GOLD, notes)!!
+        assertEquals(
+            mapOf("item-goldNote1m" to 1, "item-goldNote100k" to 2, "item-goldNote10k" to 3, "item-goldNote1k" to 4),
+            items,
+        )
+        assertEquals(gold(567).plus(COIN.amount(60)), rest)
+
+        val (exact, none) = BankRules.goldNotes(gold(2_000), GOLD, notes)!!
+        assertEquals(mapOf("item-goldNote1k" to 2), exact)
+        assertEquals(COIN.zero(), none)
+    }
+
+    @Test
+    fun `bank notes start at a thousand gold`() {
+        val notes = BankRules.GOLD.notes.map { it to eco.faceValue(it).get().amount() }
+        assertNull(BankRules.goldNotes(gold(999).plus(COIN.amount(2_499)), GOLD, notes))
+    }
+
+    @Test
+    fun `a withdrawal as notes hands out the notes and the fewest coins for the rest`() {
+        val (items, rest) = BankRules.notesWithdrawal(gold(3_005).plus(COIN.amount(51)), GOLD, { eco.faceValue(it).orElse(null) }, eco::coinsFor)!!
+        assertEquals(mapOf("item-goldNote1k" to 3, "money-gold" to 5, "money-silver" to 1, "money-penny" to 1), items)
+        assertEquals(gold(5).plus(COIN.amount(51)), rest)
+    }
+
+    @Test
+    fun `items fit by topping up their stacks first, then taking empty slots`() {
+        val max = mapOf("money-gold" to 99, "item-goldNote1k" to 64)
+        val full = List(36) { Stack(null, 1) }
+        assertFalse(BankRules.fits(full, mapOf("money-gold" to 1), max))
+        assertTrue(BankRules.fits(full, emptyMap(), max))
+
+        val oneGap = List(35) { Stack(null, 1) } + listOf<Stack?>(null)
+        assertTrue(BankRules.fits(oneGap, mapOf("money-gold" to 99), max))
+        assertFalse(BankRules.fits(oneGap, mapOf("money-gold" to 100), max))
+        // the two items can't share the one empty slot
+        assertFalse(BankRules.fits(oneGap, mapOf("money-gold" to 1, "item-goldNote1k" to 1), max))
+
+        val topUp = List(35) { Stack(null, 1) } + listOf(Stack("money-gold", 90))
+        assertTrue(BankRules.fits(topUp, mapOf("money-gold" to 9), max))
+        assertFalse(BankRules.fits(topUp, mapOf("money-gold" to 10), max))
+    }
+
+    @Test
+    fun `deposit everything keeps main's wording`() {
         assertEquals(
             "You deposited 12 Pennies, 1,000 Gold.",
             BankRules.depositEverythingMessage(mapOf(BankRules.PENNY to 12L, BankRules.SILVER to 0L, BankRules.GOLD to 1_000L)),
@@ -50,7 +98,8 @@ class BankRulesTest {
 
     @Test
     fun `the bank takes every coin and note of the economy's coin currency`() {
-        assertEquals(15, BankRules.CASH_ITEMS.size)
-        assertTrue("money-penny" in BankRules.CASH_ITEMS && "item-goldNote1m" in BankRules.CASH_ITEMS)
+        assertEquals(eco.cash(COIN).map { it.itemId() }.toSet(), BankRules.CASH_ITEMS.toSet())
+        assertEquals(BankRules.GOLD, BankRules.coinOf("item-goldNote10k"))
+        assertNull(BankRules.coinOf("item-curlyCheck"))
     }
 }

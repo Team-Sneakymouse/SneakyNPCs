@@ -3,6 +3,9 @@
 ## What it is
 Reimagined NPC menus that run beside the old `NPCGui` menus, which stay untouched until Rob swaps them. Each screen is a 6-row chest whose **title draws the whole window** as font glyphs: art, portrait and live text. **opengui3** is the current one and copies SneakyRoamin's `/roamin` technique: smooth 4x art drawn as two title glyphs (top 128 px, bottom 100 px) covering both the chest and the player inventory, with items sitting in drawn sockets. opengui2 (`screens2/`) is the earlier take; Rob called it "cheap" and it stays as it is.
 
+## Status (2026-12-10): bank page
+The bank row opens a new bank page (`screens3/Npc3Bank.kt`, art E20D-E20E, preview `docs/npc3_bank_preview.png`), laid out like Dani's approved mock-up (rawbtv-memes `pages/bank-mockup`): boxes for the bank, what the player carries and the wallet, word buttons that ask for an amount in a Paper dialog (`Npc3BankDialog.kt`), the cash-into-wallet arrow, and the bank's Dragon Coins over the hidden inventory. Amounts use SneakyEconomy's `MoneyText`; its money symbols are in the line fonts from y 6 down (`Npc3Text.money`). The old chest bank (`BankMenu` pages, `BankNoteListener`) is gone; what each button does is in `docs/integrations.md` ("Bank"). Untested in game: the dialog, the fonts and the symbols have only been seen as code and the preview.
+
 ## Status (2026-12-03, polish round): Quest Complete, cross-Jimmy steps, book polish
 Rob's round: finishing a quest in talk plays a **Quest Complete** totem pop (`screens3/QuestComplete.kt`, model `lom:quest_complete`, sound `lom:questcomplete`, technique from SneakyLeveling `LevelUpFx`) when the talk window closes. Cross-Jimmy arc steps (`jfeud_*` etc., 60 `xq_*` steps in the 11 Jimmy files) are real quests now: a `quests` entry may name its own `taken`/`done` flags and hand-in NPC (`at`), see `docs/dialogue.md`. Book redrawn, quest names light green / gold when ready, no "X of N", softer 50% grey text shadow on every npc3 screen (also fixes stray dots over letters), talk numbers drawn on the badges, "Quests and Shop" always answer 1. Untested in game.
 
@@ -64,9 +67,9 @@ Rob confirmed opengui3 works in game ("really good"), so the MythicHUD tile fix 
 - Commit straight to `main` in both repos (Rob: "dani wont mind").
 
 ## Gotchas
-- Regenerate: `uv run --no-project --with pillow python tools/npc3_art.py ../craftengine-resources docs/npc3_preview.png`, then commit both repos.
+- Regenerate: `uv run --no-project --with pillow python tools/npc3_art.py ../craftengine-resources docs/npc3_preview.png`, then commit both repos. Without the skin sources (another checkout or a worktree) the portraits already in the pack are kept.
 - Layout numbers live in both `npc3_art.py` and `Npc3Layout`; change them together. Slot math: chest rows y 18+18r, player rows 139+18r, hotbar 197. Glyph ascent = 13 - y.
-- Text fonts `lom:npc3/line_<y>` (y 5..222) and `lom:npc3/name` (y 4). Every glyph is followed by KERN (-1). ASCII 32-126 plus `BAR` only.
+- Text fonts `lom:npc3/line_<y>` (y 5..222) and `lom:npc3/name` (y 4). Every glyph is followed by KERN (-1). ASCII 32-126 plus `BAR`, and in the line fonts from y 6 SneakyEconomy's money symbols (its PNGs, one pixel above the text, drawn white by `Npc3Text.money`).
 - **Widths gotcha**: if a font's space advance in `npc3_font.txt` differs from the provider's `space` advance, every later glyph drifts. That caused round 1's misalignment.
 - The preview font bakes a shadow, so the stand-in "Inventory" shows faintly in the preview only.
 - The title root colour must be white, or the art gets tinted.

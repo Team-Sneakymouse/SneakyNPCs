@@ -1,0 +1,273 @@
+@file:Suppress("UnstableApiUsage")
+package com.danidipp.sneakynpcs.screens3
+
+import com.danidipp.sneakynpcs.NPC
+import com.danidipp.sneakynpcs.SneakyNPCs
+import com.danidipp.sneakynpcs.bank.BankService
+import com.danidipp.sneakynpcs.bank.Carried
+import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
+import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
+import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
+import com.sneakyeconomy.api.money.Money
+import com.sneakyeconomy.api.money.MoneyText
+import com.sneakyutils.util.DisplayOnlyInventoryHolder
+import com.sneakyutils.util.PlayerUtil
+import io.papermc.paper.datacomponent.DataComponentTypes
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.format.NamedTextColor
+import net.kyori.adventure.text.format.TextColor
+import net.kyori.adventure.text.format.TextDecoration
+import org.bukkit.Bukkit
+import org.bukkit.Material
+import org.bukkit.NamespacedKey
+import org.bukkit.entity.Player
+import org.bukkit.event.EventHandler
+import org.bukkit.event.inventory.InventoryClickEvent
+import org.bukkit.event.inventory.InventoryCloseEvent
+import org.bukkit.event.inventory.InventoryDragEvent
+import org.bukkit.event.inventory.InventoryType
+import org.bukkit.inventory.Inventory
+import org.bukkit.inventory.ItemStack
+
+/**
+ * The bank page (an NPC's bank row): three boxes always in sight, what is in the bank, what the player carries in
+ * coins and notes, and the worn character's wallet, with word buttons between them that move money, and the bank's
+ * Dragon Coins, which stay here. Drawn like the other NPC screens: the window and the words are the title
+ * (tools/npc3_art.py), the player's inventory is hidden under it ([Npc3Mask]), and the exact amounts and what each
+ * button does are in the hover texts. A button asks how much in a dialog ([Npc3BankDialog]), which closes the window;
+ * after the dialog the page opens again with the new amounts. No hidden keys: every click on a button is the same.
+ * Esc goes back to the NPC's hub.
+ */
+internal class Npc3Bank(
+    private val plugin: SneakyNPCs,
+    private val player: Player,
+    private val from: Pair<Npc3Config, NPC>,
+) : DisplayOnlyInventoryHolder {
+    private var inventory: Inventory = Bukkit.createInventory(this, 54, Component.empty())
+    private var switching = false
+    private var ended = false
+
+    override fun getInventory() = inventory
+
+    private val bank: BankService get() = plugin.bankService
+
+    /** What the page shows, read once per drawing. A balance that isn't loaded yet is null: never shown as zero. */
+    private class Shown(
+        val character: Boolean,
+        /** the worn character's name, or without one the player's own */
+        val name: String,
+        val bank: Money?,
+        val wallet: Money?,
+        val carried: Carried,
+        val dragonCoins: Money?,
+    )
+
+    private fun shown(): Shown {
+        val character = bank.hasCharacter(player)
+        return Shown(
+            character = character,
+            name = if (character) PlayerUtil.getCharacterName(player) else player.name,
+            bank = bank.bankBalance(player),
+            wallet = bank.walletBalance(player),
+            carried = bank.carried(player),
+            dragonCoins = bank.currency("dragoncoins")?.let { bank.bankBalance(player, it) },
+        )
+    }
+
+    fun open() {
+        val s = shown()
+        val fresh = Bukkit.createInventory(this, 54, title(s))
+        inventory = fresh
+        fill(fresh, s)
+        switching = true
+        mask.opening(player, 54)
+        player.openInventory(fresh)
+        mask.opened(player)
+        mask.show(player, bottomItems(s))
+        player.updateInventory()
+        switching = false
+    }
+
+    // --- drawing
+
+    private fun title(s: Shown): Component {
+        val t = Npc3Text().art(Npc3Layout.BANK_TOP).name(Npc3Layout.NAME_X, "Bank", GOLD)
+        t.right(Npc3Layout.RIGHT, 6, Npc3Text.fit(s.name, NAME_ROOM), MUTED)
+        t.art(Npc3Layout.BANK_BOTTOM, 0)
+
+        t.center(BANK_X, 24, "In the bank", MUTED)
+        amount(t, BANK_X, 36, s.bank, BANK_ROOM)
+
+        val walletWords = if (s.character) GOLD else MUTED
+        t.center(CASH_X + ARROW_ROOM, DEPOSIT_Y, "Deposit", GOLD)
+        t.center(CASH_X + ARROW_ROOM, WITHDRAW_Y, "Withdraw", GOLD)
+        t.center(WALLET_X + ARROW_ROOM, DEPOSIT_Y, "Deposit", walletWords)
+        t.center(WALLET_X + ARROW_ROOM, WITHDRAW_Y, "Withdraw", walletWords)
+
+        t.center(CASH_X, BOX_LABEL_Y, Npc3Text.fit("${s.name} carries", BOX_ROOM), MUTED)
+        amount(t, CASH_X, BOX_AMOUNT_Y, s.carried.total, BOX_ROOM)
+        t.center(WALLET_X, BOX_LABEL_Y, "Wallet", MUTED)
+        if (s.character) amount(t, WALLET_X, BOX_AMOUNT_Y, s.wallet, BOX_ROOM)
+        else t.center(WALLET_X, BOX_AMOUNT_Y, "No character", MUTED)
+
+        t.text(Npc3Layout.PANEL_LEFT, DRAGON_Y, "Dragon Coins", MUTED)
+        val dragon = s.dragonCoins
+        if (dragon != null) t.moneyRight(Npc3Layout.PANEL_RIGHT, DRAGON_Y, MoneyText.compactString(dragon), CREAM)
+        else t.right(Npc3Layout.PANEL_RIGHT, DRAGON_Y, NOT_LOADED, MUTED)
+        t.center(88, 160, "Hover a box for the exact amount.", MUTED)
+        t.center(88, 170, "Hover a button to see what it does.", MUTED)
+        return t.build()
+    }
+
+    /** An amount in a box, short ([MoneyText.compactString]); one that isn't loaded yet says so. */
+    private fun amount(t: Npc3Text, x: Int, y: Int, money: Money?, room: Int) {
+        val text = money?.let(MoneyText::compactString)
+        if (text == null || Npc3Text.width(text) > room) t.center(x, y, if (text == null) NOT_LOADED else "Hover to see", MUTED)
+        else t.moneyCenter(x, y, text, CREAM)
+    }
+
+    private fun fill(inv: Inventory, s: Shown) {
+        inv.clear()
+        val bankBox = tip("In the bank", amountLines(s.bank))
+        for (row in 0..1) for (col in 2..6) inv.setItem(Npc3Layout.slot(col, row), bankBox)
+
+        val noCharacter = if (s.character) emptyList() else listOf(Line(NO_CHARACTER, NamedTextColor.RED))
+        val depositCash = tip("Deposit cash", sub("Everything you carry, or an amount you type."))
+        val withdrawCash = tip("Withdraw cash", sub("As coins or as bank notes. Asks how much."))
+        val depositWallet = tip("Deposit from wallet", sub("Asks how much.") + noCharacter)
+        val withdrawWallet = tip("Withdraw to wallet", sub("Asks how much.") + noCharacter)
+        for (col in 0..3) {
+            inv.setItem(Npc3Layout.slot(col, 2), depositCash)
+            inv.setItem(Npc3Layout.slot(col, 3), withdrawCash)
+        }
+        for (col in 5..8) {
+            inv.setItem(Npc3Layout.slot(col, 2), depositWallet)
+            inv.setItem(Npc3Layout.slot(col, 3), withdrawWallet)
+        }
+
+        val c = s.carried
+        val cashBox = tip("${s.name} carries", amountLines(c.total) + listOf(
+            Line(""),
+            Line("${MoneyText.fullString(c.coins)} in coins", NamedTextColor.GRAY),
+            Line("${MoneyText.fullString(c.notes)} in bank notes", NamedTextColor.GRAY),
+        ))
+        val walletBox = tip("Wallet", if (s.character) amountLines(s.wallet) else listOf(Line(NO_CHARACTER, NamedTextColor.RED)))
+        val cashToWallet = tip("Cash into wallet", sub("Puts the coins and notes you carry", "into your wallet, without the bank.") + noCharacter)
+        for (row in 4..5) {
+            for (col in 0..3) inv.setItem(Npc3Layout.slot(col, row), cashBox)
+            inv.setItem(Npc3Layout.slot(4, row), cashToWallet)
+            for (col in 5..8) inv.setItem(Npc3Layout.slot(col, row), walletBox)
+        }
+    }
+
+    /** The 36 items over the hidden inventory: the Dragon Coins row and the close button. */
+    private fun bottomItems(s: Shown): Array<ItemStack?> {
+        val items = arrayOfNulls<ItemStack>(36)
+        val dragon = tip("Dragon Coins", amountLines(s.dragonCoins) + listOf(Line(""), Line("Cannot be moved here", NamedTextColor.GRAY)))
+        for (col in 0..8) items[col] = dragon
+        items[CLOSE] = tip("Close", emptyList())
+        return items
+    }
+
+    private class Line(val text: String, val color: TextColor = TextColor.color(CREAM))
+
+    private fun sub(vararg lines: String) = lines.map { Line(it, NamedTextColor.GRAY) }
+
+    /** The exact amount, a line for each unit ([MoneyText.lineStrings]); one that isn't loaded yet says so. */
+    private fun amountLines(money: Money?): List<Line> =
+        money?.let { MoneyText.lineStrings(it).map(::Line) } ?: listOf(Line(UNKNOWN, NamedTextColor.GRAY))
+
+    private fun tip(name: String, lore: List<Line>) = ItemStack(Material.PAPER).apply {
+        setData(DataComponentTypes.ITEM_MODEL, NamespacedKey("lom", "invisible"))
+        editMeta { meta ->
+            meta.displayName(Component.text(name, TextColor.color(GOLD)).decoration(TextDecoration.ITALIC, false))
+            meta.lore(lore.map { Component.text(it.text, it.color).decoration(TextDecoration.ITALIC, false) })
+        }
+    }
+
+    // --- clicks
+
+    private fun onClick(event: InventoryClickEvent) {
+        val raw = event.rawSlot
+        if (raw < 0) return
+        if (raw >= 54) {
+            if (raw - 54 == CLOSE) leave()
+            return
+        }
+        val row = raw / 9
+        val col = raw % 9
+        val action = when {
+            row == 2 && col <= 3 -> Npc3BankDialog.Action.DEPOSIT_CASH
+            row == 3 && col <= 3 -> Npc3BankDialog.Action.WITHDRAW_CASH
+            row == 2 && col >= 5 -> Npc3BankDialog.Action.DEPOSIT_WALLET
+            row == 3 && col >= 5 -> Npc3BankDialog.Action.WITHDRAW_WALLET
+            row >= 4 && col == 4 -> Npc3BankDialog.Action.CASH_TO_WALLET
+            else -> return
+        }
+        if (action.wallet && !bank.hasCharacter(player)) {
+            bank.feedback(player, com.danidipp.sneakynpcs.bank.BankOutcome.failed(NO_CHARACTER))
+            return
+        }
+        player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
+        val s = shown()
+        ended = true
+        player.closeInventory()
+        Npc3BankDialog.show(plugin, player, action, s.name, s.bank, s.wallet, s.carried.total) { who ->
+            if (who.isOnline) Npc3Bank(plugin, who, from).open()
+        }
+    }
+
+    private fun leave() {
+        ended = true
+        player.closeInventory()
+    }
+
+    companion object Listener : org.bukkit.event.Listener {
+        private const val CLOSE = 27 + 4
+        /** centres of the bank box, the cash side and the wallet side */
+        private const val BANK_X = 88
+        private const val CASH_X = 43
+        private const val WALLET_X = 133
+        /** the buttons' words sit right of centre, beside the arrow drawn on them */
+        private const val ARROW_ROOM = 5
+        private const val DEPOSIT_Y = 58
+        private const val WITHDRAW_Y = 76
+        private const val BOX_LABEL_Y = 96
+        private const val BOX_AMOUNT_Y = 108
+        private const val DRAGON_Y = 143
+        private const val BANK_ROOM = 84
+        private const val BOX_ROOM = 66
+        private const val NAME_ROOM = 110
+        private const val NOT_LOADED = "Not loaded yet"
+        /** a balance that isn't loaded yet: never shown as zero */
+        private const val UNKNOWN = "Not loaded yet, try again in a moment."
+        private const val NO_CHARACTER = "You need to be playing a character."
+
+        private val mask get() = Npc3Screen.mask
+
+        @EventHandler
+        fun onClick(event: InventoryClickEvent) {
+            val page = event.inventory.holder as? Npc3Bank ?: return
+            event.isCancelled = true
+            page.onClick(event)
+        }
+
+        @EventHandler
+        fun onDrag(event: InventoryDragEvent) {
+            if (event.inventory.holder is Npc3Bank) event.isCancelled = true
+        }
+
+        @EventHandler
+        fun onClose(event: InventoryCloseEvent) {
+            val page = event.inventory.holder as? Npc3Bank ?: return
+            val player = page.player
+            if (mask.closed(player)) Bukkit.getScheduler().runTask(page.plugin, Runnable { if (player.isOnline) player.updateInventory() })
+            if (page.switching || page.ended) return
+            val (config, npc) = page.from
+            // Esc: back to the NPC's hub
+            Bukkit.getScheduler().runTask(page.plugin, Runnable {
+                if (player.isOnline && player.openInventory.topInventory.type == InventoryType.CRAFTING) Npc3Screen(page.plugin, config, npc, player).open()
+            })
+        }
+    }
+}

@@ -11,7 +11,7 @@ plugins {
 group = "io.github.team-sneakymouse"
 
 val sneakyVariablesVersion = "2026.11.17-8fcaabc393e3"
-val sneakyEconomyVersion = "2026.12.10-131791a29718"
+val sneakyEconomyVersion = "2026.12.10-77309617c37f"
 
 version =
 	providers.exec {
@@ -56,11 +56,6 @@ dependencies {
 	compileOnly("io.github.team-sneakymouse:sneakyvariables:$sneakyVariablesVersion")
 	// All money goes through SneakyEconomy (required at runtime); the build compiles against its API only
 	compileOnly("io.github.team-sneakymouse:sneakyeconomy-api:$sneakyEconomyVersion")
-	// Bank: right-clicking a note in the bank region deposits it; optional at runtime
-	compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.18") { isTransitive = false }
-	compileOnly("com.sk89q.worldguard:worldguard-core:7.0.18") { isTransitive = false }
-	compileOnly("com.sk89q.worldedit:worldedit-core:7.4.0") { isTransitive = false }
-	compileOnly("com.sk89q.worldedit:worldedit-bukkit:7.4.0") { isTransitive = false }
 	testImplementation(kotlin("test"))
 	// money rules run against an in-memory stand-in for the economy (FakeEconomy)
 	testImplementation("io.github.team-sneakymouse:sneakyeconomy-api:$sneakyEconomyVersion")

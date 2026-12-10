@@ -1,97 +1,143 @@
 package com.danidipp.sneakynpcs.bank
 
 import com.danidipp.sneakynpcs.menus.formatBankDisplayAmount
-
-/** A bank note: a cash item of SneakyEconomy, drawn in menus by item model [model]. Its worth is the economy's. */
-data class BankNote(
-    val itemId: String,
-    val label: String,
-    val model: String,
-)
+import com.sneakyeconomy.api.money.Currency
+import com.sneakyeconomy.api.money.Money
 
 /**
- * A coin players deposit and withdraw at the bank as items, and the bank notes named after it. [itemId] is the coin's
- * cash item; [unitId] its unit of the economy's coin currency.
+ * A coin players deposit at the bank, and the bank notes named after it, as SneakyEconomy cash item ids. [unitId] is
+ * the coin's unit of the economy's coin currency. Their worth is the economy's.
  */
 data class BankCoin(
     val unitId: String,
     val itemId: String,
-    val name: String,
     val plural: String,
-    val model: String,
-    val notes: List<BankNote>,
+    val notes: List<String>,
 )
 
-/** The bank's fixed layout: which coins and notes it handles, and the steps of a wallet transfer. */
+/** What a player typed into a bank dialog. */
+sealed interface TypedAmount {
+    /** "all": everything the source holds */
+    data object All : TypedAmount
+    data class Of(val money: Money) : TypedAmount
+    /** anything else, zero, a negative amount or another currency than coin */
+    data object Unreadable : TypedAmount
+}
+
+/** What a storage slot holds, for working out what fits: a stack of [amount] of cash item [itemId], or (null) of something else. */
+data class Stack(val itemId: String?, val amount: Int)
+
+/** The bank's fixed rules: which coins and notes it takes, how a typed amount is read, and how notes are handed out. */
 object BankRules {
-    const val STACK = 99L
-
-    /** How much gold one click moves between wallet and bank; Shift+click steps through these. */
-    val WALLET_STEPS = listOf(1L, 10L, 100L, 1_000L, 10_000L, 100_000L)
-
-    val PENNY = coin("penny", "Penny", "Pennies", "copper", "penny")
-    val SILVER = coin("silver", "Silver", "Silver", "silver", "silver")
-    val GOLD = coin("gold", "Gold", "Gold", "gold", "gold")
+    val PENNY = coin("penny", "Pennies", "penny")
+    val SILVER = coin("silver", "Silver", "silver")
+    val GOLD = coin("gold", "Gold", "gold")
     val COINS = listOf(PENNY, SILVER, GOLD)
 
-    private fun coin(unitId: String, name: String, plural: String, coinModel: String, noteName: String) = BankCoin(
+    /** Bank notes start here: the page hands out gold notes only, for the whole thousands of gold. */
+    const val NOTES_FROM_GOLD = 1_000L
+
+    /** The forms a typed amount may take, for the dialog's hint. Every one of them works. */
+    const val HINT = "Type an amount: 500 · 2g 30s · 5 gold · all"
+
+    /** What an amount that can't be read tells the player. */
+    const val UNREADABLE = "Type an amount above zero: a number of gold (500), coins (2g 30s, 3 silver 10 pennies) or all."
+
+    private fun coin(unitId: String, plural: String, noteName: String) = BankCoin(
         unitId = unitId,
         itemId = "money-$unitId",
-        name = name,
         plural = plural,
-        model = "lom:coin_$coinModel",
-        notes = listOf(
-            BankNote("item-${noteName}Note1k", "1k", "lom:monica_note_engraved_${noteName}_1k"),
-            BankNote("item-${noteName}Note10k", "10k", "lom:monica_note_engraved_${noteName}_10k"),
-            BankNote("item-${noteName}Note100k", "100k", "lom:monica_note_engraved_${noteName}_100k"),
-            BankNote("item-${noteName}Note1m", "1M", "lom:monica_note_engraved_${noteName}_1m"),
-        ),
+        notes = listOf("1k", "10k", "100k", "1m").map { "item-${noteName}Note$it" },
     )
 
     /** Every coin and note item the bank takes. */
-    val CASH_ITEMS: List<String> = COINS.flatMap { coin -> listOf(coin.itemId) + coin.notes.map { it.itemId } }
-
-    fun noteByItemId(itemId: String): Pair<BankCoin, BankNote>? {
-        for (coin in COINS) {
-            val note = coin.notes.firstOrNull { it.itemId == itemId } ?: continue
-            return coin to note
-        }
-        return null
-    }
+    val CASH_ITEMS: List<String> = COINS.flatMap { coin -> listOf(coin.itemId) + coin.notes }
 
     /** The coin [itemId] is, or is a note of. */
-    fun coinOf(itemId: String): BankCoin? = COINS.firstOrNull { it.itemId == itemId } ?: noteByItemId(itemId)?.first
+    fun coinOf(itemId: String): BankCoin? = COINS.firstOrNull { it.itemId == itemId || itemId in it.notes }
 
-    // The player's messages below are main's wording.
-
-    /** Depositing [itemId] when the player carries none. */
-    fun nothingToDeposit(itemId: String): String =
-        noteByItemId(itemId)?.let { (coin, note) -> "You don't have a ${note.label} ${coin.name} note." }
-            ?: "You don't have any ${coinOf(itemId)?.plural ?: itemId} on you."
-
-    /** What depositing [itemId], worth [units] of its coin, tells the player: a coin gives only the sound; a note says what went in. */
-    fun depositMessage(itemId: String, units: Long): String? =
-        noteByItemId(itemId)?.let { (coin, _) -> "You deposited ${formatBankDisplayAmount(units)} ${coin.plural} into your bank account!" }
-
-    /** Deposit Everything: what went in, in each coin's unit. */
+    /** Deposit Everything: what went in, in each coin's unit (main's wording). */
     fun depositEverythingMessage(units: Map<BankCoin, Long>): String =
         "You deposited ${units.filterValues { it > 0L }.map { (coin, n) -> "${formatBankDisplayAmount(n)} ${coin.plural}" }.joinToString(", ")}."
 
-    /** Withdrawing one [itemId], worth [units] of its coin, with less than that in the bank. */
-    fun tooLittleInBank(itemId: String, units: Long): String =
-        noteByItemId(itemId)?.let { (coin, _) -> "You need ${formatBankDisplayAmount(units)} ${coin.plural} in the bank for that note." }
-            ?: "You don't have any ${coinOf(itemId)?.plural ?: itemId} in the bank."
+    /** A bare whole number, with or without thousands commas: gold. */
+    private val BARE_NUMBER = Regex("""\d+|\d{1,3}(,\d{3})+""")
 
-    /** The next (or, with [step] -1, previous) wallet step, wrapping around at the ends. */
-    fun cycleStep(current: Long, step: Int): Long {
-        val list = WALLET_STEPS
-        val index = list.indexOf(current).takeIf { it >= 0 } ?: return list.first()
-        return list[Math.floorMod(index + step, list.size)]
+    /**
+     * Reads what a player typed: "all"; a bare whole number, which is gold ("500" is 500 gold); or what the economy
+     * reads ([parse]: "5 gold", "2g 30s", "3 silver, 10 pennies"). Anything else, zero, a negative amount or another
+     * currency than [coin] is [TypedAmount.Unreadable].
+     */
+    fun readAmount(text: String, coin: Currency, parse: (String) -> Money?): TypedAmount {
+        val typed = text.trim()
+        if (typed.equals("all", ignoreCase = true)) return TypedAmount.All
+        val money = if (BARE_NUMBER.matches(typed)) {
+            val gold = typed.replace(",", "").toLongOrNull() ?: return TypedAmount.Unreadable
+            try {
+                coin.of(gold, "gold")
+            } catch (tooLarge: ArithmeticException) {
+                return TypedAmount.Unreadable
+            }
+        } else {
+            parse(typed)
+        }
+        if (money == null || money.currency() != coin || !money.isPositive) return TypedAmount.Unreadable
+        return TypedAmount.Of(money)
     }
 
-    /** How many items worth [value] each can be withdrawn: at most [requested], paid from [balance], fitting in [space]. */
-    fun withdrawCount(requested: Long, balance: Long, value: Long, space: Long): Long {
-        if (value <= 0L) return 0L
-        return minOf(requested, balance.coerceAtLeast(0L) / value, space.coerceAtLeast(0L)).coerceAtLeast(0L)
+    /**
+     * A withdrawal as bank notes: the whole thousands of gold in [amount] as the fewest gold notes ([notes]: item id
+     * and worth in base units), and the rest, which comes out as coins. Null under a thousand gold ([goldValue]: base
+     * units in one gold).
+     */
+    fun goldNotes(amount: Money, goldValue: Long, notes: List<Pair<String, Long>>): Pair<Map<String, Int>, Money>? {
+        val thousand = goldValue * NOTES_FROM_GOLD
+        val inNotes = amount.amount() / thousand * thousand
+        if (inNotes <= 0L) return null
+        var rest = inNotes
+        val out = LinkedHashMap<String, Int>()
+        for ((itemId, worth) in notes.sortedByDescending { it.second }) {
+            if (worth <= 0L) continue
+            val count = (rest / worth).coerceAtMost(Int.MAX_VALUE.toLong())
+            if (count <= 0L) continue
+            out[itemId] = count.toInt()
+            rest -= count * worth
+        }
+        return out to amount.currency().amount(amount.amount() - inNotes + rest)
+    }
+
+    /**
+     * The items a withdrawal of [amount] as bank notes hands out: [goldNotes] for the gold notes, at the economy's worth
+     * ([faceValue]), and the fewest coins for the rest ([coinsFor]); with the part that comes out as coins. Null under a
+     * thousand gold.
+     */
+    fun notesWithdrawal(
+        amount: Money,
+        goldValue: Long,
+        faceValue: (String) -> Money?,
+        coinsFor: (Money) -> Map<String, Int>,
+    ): Pair<Map<String, Int>, Money>? {
+        val notes = GOLD.notes.mapNotNull { id -> faceValue(id)?.let { id to it.amount() } }
+        val (noteItems, rest) = goldNotes(amount, goldValue, notes) ?: return null
+        val items = LinkedHashMap(noteItems)
+        if (rest.isPositive) coinsFor(rest).forEach { (id, n) -> items.merge(id, n, Int::plus) }
+        return items to rest
+    }
+
+    /**
+     * Whether [items] fit into storage slots that hold [slots] (null: an empty slot), topping up stacks of the same item
+     * first and then taking empty slots. [maxStack]: how many of each item one slot holds.
+     */
+    fun fits(slots: List<Stack?>, items: Map<String, Int>, maxStack: Map<String, Int>): Boolean {
+        var empty = slots.count { it == null }.toLong()
+        for ((itemId, count) in items) {
+            if (count <= 0) continue
+            val max = (maxStack[itemId] ?: 1).coerceAtLeast(1).toLong()
+            val topUp = slots.sumOf { if (it != null && it.itemId == itemId) (max - it.amount).coerceAtLeast(0L) else 0L }
+            val left = count - topUp
+            if (left > 0L) empty -= (left + max - 1) / max
+            if (empty < 0L) return false
+        }
+        return true
     }
 }

@@ -8,8 +8,9 @@ Every price, payout, bank balance and cash item goes through [SneakyEconomy](htt
 | --- | --- | --- | --- |
 | Buying at a shop or the tailor | carried cash, then the worn character's wallet (a player currency: the bank) | `world/sneakynpcs:buy` | `sneakynpcs:buy` |
 | Selling to an NPC | `world/sneakynpcs:sell` | the worn character's wallet | `sneakynpcs:sell` |
-| Bank deposit | carried coins and notes, or the wallet | `bank/<player>` | `sneakynpcs:bank-deposit` |
-| Bank withdrawal | `bank/<player>` | coins or notes in hand, or the wallet | `sneakynpcs:bank-withdraw` |
+| Bank deposit | carried coins and notes (all of them, or an amount), or the wallet | `bank/<player>` | `sneakynpcs:bank-deposit` |
+| Bank withdrawal | `bank/<player>` | coins or gold notes in hand, or the wallet | `sneakynpcs:bank-withdraw` |
+| Cash into the wallet, at the bank | carried coins and notes | the worn character's wallet | `sneakynpcs:cash-to-wallet` |
 | Quest and dialogue cash, money-variable rewards | `world/sneakynpcs:quest` | items in hand; the wallet (coin) or the bank (Dragon Coins, Street Cred, medals) | `sneakynpcs:quest` |
 | Quest and dialogue cash costs | carried cash items | `world/sneakynpcs:quest-cost` | `sneakynpcs:quest-cost` |
 
@@ -42,9 +43,14 @@ Configured Quest command rewards choose console or player execution through `asC
 
 ## Bank
 
-The bank menu (`type: bank`) moves money through [SneakyEconomy](https://github.com/Team-Sneakymouse/SneakyEconomy) and reads no variables. Deposits take exactly the carried coins and notes the player picks (`Counter.takeCash` into `bank/<player>`, reason `sneakynpcs:bank-deposit`); withdrawals hand out the coins or notes the player names (`Counter.issue` from the bank, reason `sneakynpcs:bank-withdraw`); the wallet button moves wallet money of the character worn into the bank and back (`Books.post`, the same two reasons). Nothing at the bank is unlocked by a skill; an old `gates:` key still loads and is ignored. The coin and note items are SneakyEconomy's cash items. Depositing coins makes only the sound; depositing notes, or Deposit Everything, also says what went in. The main page shows the bank's coin balance and its Dragon Coins.
+The bank menu (`type: bank`) is a row on the NPC's hub that opens the bank page (`screens3/Npc3Bank.kt`, art and fonts from `tools/npc3_art.py`). It moves money through [SneakyEconomy](https://github.com/Team-Sneakymouse/SneakyEconomy) and reads no variables. The page shows what is in the bank, what the player carries in coins and notes, the worn character's wallet and the bank's Dragon Coins (which can't be moved here), each short (`MoneyText.compactString`) with the exact amount in its hover text. Its five buttons each ask how much in a dialog (`Npc3BankDialog.kt`): a bare whole number is gold, `all` is everything the source holds, anything else is read by `Currencies.parse` (`2g 30s`, `5 gold`).
 
-Right-clicking a bank note deposits it while the player stands in the WorldGuard region named by the first loaded bank menu's `noteDepositRegion` (default `world:bank`). It goes through SneakyItems' `MagicItemClickEvent`. Without WorldGuard, notes are only deposited from the menu.
+- **Deposit** cash: everything carried (`Counter.takeCash` of every coin and note), or an amount, which the counter takes from carried cash (`Counter.charge` into `bank/<player>` without the wallet): a coin worth more than what is left is broken and its change comes back as coins; a note's change goes into the wallet. Reason `sneakynpcs:bank-deposit`.
+- **Withdraw** cash: as coins (`Currencies.coinsFor`), or as gold notes (`item-goldNote1k` to `1m`) for the amount's whole thousands of gold and coins for the rest, made with `Counter.issue` from the bank in the player's name. Nothing moves unless all of it fits in the inventory. Bank notes start at 1,000 gold; silver and penny notes are still taken in deposits but not handed out. Reason `sneakynpcs:bank-withdraw`.
+- **Deposit** and **Withdraw** on the wallet side move any amount between the worn character's wallet and the bank (`Books.post`, the same two reasons).
+- **Cash into wallet** puts carried coins and notes, all or an amount, into the worn character's wallet without the bank (reason `sneakynpcs:cash-to-wallet`).
+
+There are no hidden keys (no Q, no Shift, no right-click meaning) and right-clicking a note no longer deposits it anywhere. An old `gates:` or `noteDepositRegion:` key still loads and is ignored. The coin and note items are SneakyEconomy's cash items.
 
 ## Pony credit cards
 

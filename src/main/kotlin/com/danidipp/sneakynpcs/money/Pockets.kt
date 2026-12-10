@@ -1,5 +1,7 @@
 package com.danidipp.sneakynpcs.money
 
+import com.danidipp.sneakynpcs.bank.BankRules
+import com.danidipp.sneakynpcs.bank.Stack
 import com.sneakyitems.util.magicitems.MagicItemBehaviorKeys
 import com.sneakyitems.util.magicitems.MagicItems
 import org.bukkit.entity.Player
@@ -47,20 +49,16 @@ object Pockets {
         return given
     }
 
-    /** How many copies of [itemId], up to [limit], fit in [player]'s storage slots. */
-    fun room(player: Player, itemId: String, limit: Long): Long {
-        if (limit <= 0L) return 0L
-        val item = MagicItems.getMagicItemFromString(itemId)?.createFor(player, 1) ?: return 0L
-        val maxStack = item.maxStackSize.coerceAtLeast(1).toLong()
-        var space = 0L
-        for (stack in player.inventory.storageContents) {
-            space += when {
-                stack == null || stack.type.isAir -> maxStack
-                stack.isSimilar(item) -> (stack.maxStackSize - stack.amount).coerceAtLeast(0).toLong()
-                else -> 0L
-            }
-            if (space >= limit) return limit
+    /**
+     * Whether all of [items] fit into [player]'s storage slots at once, as [give] would put them there. An item
+     * SneakyItems doesn't know never fits.
+     */
+    fun fits(player: Player, items: Map<String, Int>): Boolean {
+        val templates = items.keys.associateWith { MagicItems.getMagicItemFromString(it)?.createFor(player, 1) ?: return false }
+        val slots = player.inventory.storageContents.map { stack ->
+            if (stack == null || stack.type.isAir) null
+            else Stack(templates.entries.firstOrNull { stack.isSimilar(it.value) }?.key, stack.amount)
         }
-        return space
+        return BankRules.fits(slots, items, templates.mapValues { it.value.maxStackSize })
     }
 }

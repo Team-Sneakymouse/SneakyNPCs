@@ -37,6 +37,23 @@ internal class Npc3Text {
 
     fun center(x: Int, y: Int, text: String, color: Int) = text(x - width(text) / 2, y, text, color)
 
+    /**
+     * An amount as SneakyEconomy's MoneyText writes it: the counts in [color], each money symbol in white, so its
+     * picture keeps its own colours. The symbols are in the line fonts from y 6 down.
+     */
+    fun money(x: Int, y: Int, text: String, color: Int): Npc3Text {
+        var at = x
+        for (run in moneyRuns(text)) {
+            text(at, y, run, if (run.first() in MONEY_SYMBOLS) WHITE_RGB else color)
+            at += width(run)
+        }
+        return this
+    }
+
+    fun moneyRight(x: Int, y: Int, text: String, color: Int) = money(x - width(text), y, text, color)
+
+    fun moneyCenter(x: Int, y: Int, text: String, color: Int) = money(x - width(text) / 2, y, text, color)
+
     /** The header line (name font) at y [Npc3Layout.NAME_Y]. */
     fun name(x: Int, text: String, color: Int): Npc3Text {
         moveTo(x)
@@ -74,6 +91,9 @@ internal class Npc3Text {
         private val ART_FONT = Key.key("lom", "npc3/art")
         private val NAME_FONT = Key.key("lom", "npc3/name")
         const val BAR = ''
+        /** SneakyEconomy's money symbols (gold, silver, penny, Dragon Coin, Street Cred): MoneyText writes them after counts. */
+        const val MONEY_SYMBOLS = "\uED60\uED61\uED62\uED63\uED64"
+        private const val WHITE_RGB = 0xFFFFFF
 
         private val widths = HashMap<Int, Int>()
         private val nameWidths = HashMap<Int, Int>()
@@ -93,8 +113,18 @@ internal class Npc3Text {
                 }
         }
 
-        /** Only the fonts' glyphs: printable ASCII and the bar; anything else becomes '?'. */
-        private fun clean(text: String) = text.map { if (it.code in 32..126 || it == BAR) it else '?' }.joinToString("")
+        /** Only the fonts' glyphs: printable ASCII, the bar and the money symbols; anything else becomes '?'. */
+        private fun clean(text: String) = text.map { if (it.code in 32..126 || it == BAR || it in MONEY_SYMBOLS) it else '?' }.joinToString("")
+
+        /** [text] cut into runs of money symbols and runs of everything else. */
+        private fun moneyRuns(text: String): List<String> {
+            val runs = ArrayList<String>()
+            for (ch in text) {
+                val last = runs.lastOrNull()
+                if (last != null && (last.first() in MONEY_SYMBOLS) == (ch in MONEY_SYMBOLS)) runs[runs.size - 1] = last + ch else runs += ch.toString()
+            }
+            return runs
+        }
 
         private fun kerned(text: String) = buildString { text.forEach { append(it); if (it != ' ') append(KERN) } }
 
@@ -146,6 +176,9 @@ internal object Npc3Layout {
     /** Questing Journal book (Npc3Journal): E20B-E20C, after the quest log; dark inks for its parchment pages */
     const val JOURNAL_TOP = ''
     const val JOURNAL_BOTTOM = ''
+    /** bank page (Npc3Bank): E20D-E20E, after the Questing Journal */
+    const val BANK_TOP = ''
+    const val BANK_BOTTOM = ''
     const val INK = 0x4A2E1A
     const val INK_FADED = 0x8C6C4A
     const val INK_RED = 0x96241E

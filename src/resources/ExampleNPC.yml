@@ -100,8 +100,7 @@ rootMenu:
 #   type: external
 #   command: "nadiyaslots open %player_name%"
 
-# Bank menu (Lionel Barringster's "Access Bank Account"): deposit and withdraw coins and bank notes, and move money
-# between the bank and the wallet, all through SneakyEconomy. Every key is optional; this is the default.
+# Bank menu (Lionel Barringster's "Access Bank Account"): the bank page, where the player deposits and withdraws coins
+# and bank notes and moves money between the bank and the wallet, all through SneakyEconomy. It has no settings.
 # rootMenu:
 #   type: bank
-#   noteDepositRegion: world:bank    # right-clicking a note here deposits it; false turns it off

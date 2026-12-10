@@ -26,7 +26,9 @@ internal sealed interface Npc3Action {
     data object Leave : Npc3Action
     /** talk to the NPC: their dialogue tree (talk/Dialogue.kt) on the talk screen */
     data class Talk(val dialogue: com.danidipp.sneakynpcs.talk.Dialogue) : Npc3Action
-    /** quest, tailor, taxes, bank and external menus: the old chest menu, which returns to the hub on Esc */
+    /** the bank page (Npc3Bank), which returns to the hub on Esc */
+    data object Bank : Npc3Action
+    /** quest, tailor, taxes and external menus: the old chest menu, which returns to the hub on Esc */
     data class Legacy(val menu: NPCMenu) : Npc3Action
 }
 
@@ -142,10 +144,10 @@ internal data class Npc3Config(
                 MenuType.QUEST -> Triple("Work", "Any jobs going?", Material.WRITABLE_BOOK)
                 MenuType.TAILOR -> Triple("Tailoring", "Pack up an outfit", Material.LEATHER_CHESTPLATE)
                 MenuType.TAXES -> Triple("Pay taxes", "Settle up with the city", Material.PAPER)
-                MenuType.BANK -> Triple("Banking", "Your account and notes", Material.GOLD_INGOT)
+                MenuType.BANK -> Triple("Banking", "Your bank and wallet", Material.GOLD_INGOT)
                 else -> Triple(spaced(menu.type.name.lowercase()), "", Material.BOOK)
             }
-            return Npc3Option(custom ?: label, hint, icon, Npc3Action.Legacy(menu))
+            return Npc3Option(custom ?: label, hint, icon, if (menu.type == MenuType.BANK) Npc3Action.Bank else Npc3Action.Legacy(menu))
         }
 
         /** "npc-carlthekobold-gamblingMenu" -> "Gambling"; a command falls back to "More" */

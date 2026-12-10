@@ -11,7 +11,7 @@ plugins {
 group = "io.github.team-sneakymouse"
 
 val sneakyVariablesVersion = "2026.11.17-8fcaabc393e3"
-val sneakyEconomyVersion = "2026.12.08-309b0fb5c3e3"
+val sneakyEconomyVersion = "2026.12.10-131791a29718"
 
 version =
 	providers.exec {

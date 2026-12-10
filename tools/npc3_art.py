@@ -8,7 +8,8 @@ and the items sit in real sockets. On the hub the plugin hides the player's inve
 ledger panel shows there; on the shop the player's own items show in the drawn sockets, so they can sell.
 
 Live text goes on top through `lom:npc3/line_<y>` (8 px, Liberation Sans Narrow Bold with a baked shadow) and
-`lom:npc3/name` (11 px, the header). Their advances go to src/main/resources/npc3_font.txt.
+`lom:npc3/name` (11 px, the header). The line fonts also draw SneakyEconomy's money symbols, from the PNGs in its plugin
+folder beside this one. Their advances go to src/main/resources/npc3_font.txt.
 
 Layout numbers are GUI px and live here and in screens3/Npc3Layout.kt; change them together.
 Slot (col c, row r) holds its item at x = 8 + 18c, y = 18 + 18r; the hidden inventory's rows at y = 139 + 18r, hotbar 197.
@@ -493,6 +494,66 @@ def journal(pal=BOOK):
     return split(im)
 
 
+# Bank page (Npc3Bank), laid out like the approved mock-up (rawbtv-memes pages/bank-mockup) on the slot grid: the bank
+# box over rows 0-1 cols 2-6, word buttons over rows 2-3 (cash: cols 0-3, wallet: cols 5-8), the cash and wallet boxes
+# over rows 4-5 with the cash-into-wallet arrow in col 4 between them, the Dragon Coins row and two hints over the
+# hidden inventory, and the close box on the hotbar.
+BANK_BOX = (42.5, 19.5, 133.5, 51.5)
+BANK_BUTTONS = (((7, 54.5, 79, 69.5), True), ((7, 72.5, 79, 87.5), False),
+                ((97, 54.5, 169, 69.5), True), ((97, 72.5, 169, 87.5), False))   # (box, up: deposit)
+CASH_BOX = (7, 91.5, 79, 121.5)
+WALLET_BOX = (97, 91.5, 169, 121.5)
+BANK_ARROW = (80, 98)   # the arrow button's item corner: a socket over col 4, between the two boxes
+BANK_PIPES = ((42.5, 40), (133.5, 136))   # (box edge, x the pipe runs down at) to the Deposit buttons
+
+
+def money_box(im, box, pal=GOATTOWN):
+    """A box an amount sits in: darker than a button, with a brass rim."""
+    shadow(im, box, 3, blur=6, alpha=120, pal=pal)
+    gradient_fill(im, box, 3, pal["panel"], pal["socket"])
+    metal_ring(im, box, 3, 0.75, pal)
+
+
+def pipe(im, points, pal=GOATTOWN):
+    """A thin brass pipe along GUI px points, from a box to a button."""
+    d = ImageDraw.Draw(im)
+    pts = [(x * S, y * S) for x, y in points]
+    d.line(pts, fill=pal["metal_dark"], width=6, joint="curve")
+    d.line(pts, fill=pal["metal"], width=3, joint="curve")
+
+
+def updown(im, cx, cy, up, pal=GOATTOWN):
+    """A brass arrow pointing up (into the bank) or down (out of it), centred on GUI px (cx, cy)."""
+    d = ImageDraw.Draw(im)
+    k = -1 if up else 1
+    x, y = cx * S, cy * S
+    shaft = [(x, y - 14 * k), (x, y + 12 * k)]
+    head = [(x - 10, y + 4 * k), (x, y + 15 * k), (x + 10, y + 4 * k)]
+    d.line(shaft, fill=pal["metal_dark"], width=11)
+    d.line(head, fill=pal["metal_dark"], width=11, joint="curve")
+    d.line(shaft, fill=pal["metal"], width=6)
+    d.line(head, fill=pal["metal"], width=6, joint="curve")
+
+
+def bank(pal=GOATTOWN):
+    im = window(pal, 29)
+    header(im, pal)
+    y_mid = (BANK_BOX[1] + BANK_BOX[3]) / 2
+    for edge, x in BANK_PIPES:
+        pipe(im, [(edge, y_mid), (x, y_mid), (x, BANK_BUTTONS[0][0][1] + 1)], pal)
+    money_box(im, BANK_BOX, pal)
+    for box, up in BANK_BUTTONS:
+        plaque(im, box, pal)
+        updown(im, box[0] + 10, (box[1] + box[3]) / 2, up, pal)
+    money_box(im, CASH_BOX, pal)
+    money_box(im, WALLET_BOX, pal)
+    socket(im, *BANK_ARROW, pal)
+    chevron(im, *BANK_ARROW, left=False, pal=pal, shaft=True)
+    strap(im, pal)
+    close_box(im, pal)
+    return split(im)
+
+
 def plaque(im, box, pal=GOATTOWN):
     """An option button: a recessed strip with a soft top light and a thin brass rim."""
     shadow(im, box, 2, blur=6, alpha=120, pal=pal)
@@ -580,13 +641,21 @@ def portrait_default(pal=GOATTOWN):
     return im
 
 
-def portraits():
+def portraits(tex):
+    """Every portrait, rendered from its skin; without the skin sources (another checkout, a worktree) the portrait
+    already in the pack at tex is kept."""
     # mirrored so the NPC faces right, toward the option plaques (Rob, 2026-11-02)
-    npcs = {n["id"]: n for n in json.loads((SKINS / "npcs.json").read_text(encoding="utf-8"))}
+    npcs_json = SKINS / "npcs.json"
+    npcs = {n["id"]: n for n in json.loads(npcs_json.read_text(encoding="utf-8"))} if npcs_json.exists() else {}
     out = {}
     for name, npc_id in PORTRAITS.items():
         if npc_id is None:
             out[name] = portrait_default()
+            continue
+        source = UR_SKINS / f"{npc_id[3:]}.png" if isinstance(npc_id, str) and npc_id.startswith("ur:") else (
+            SKINS / npcs[npc_id]["file"] if npc_id in npcs else None)
+        if source is None or not source.exists():
+            out[name] = Image.open(tex / f"portrait_{name}.png").convert("RGBA")
             continue
         if isinstance(npc_id, str) and npc_id.startswith("ur:"):
             slug = npc_id[3:]
@@ -608,7 +677,7 @@ BAR_FULL, BAR_EMPTY = 0xE101, 0xE102
 SHIFT_BASE = 0xE110  # E110-E117: -1 .. -128, E118-E11F: +1 .. +128
 SPACE = 3
 KERN = 0xE120        # -1: the plugin puts it after every glyph, undoing the client's +1, so letters sit at their own spacing
-ART_BASE = 0xE200    # hub top, hub bottom, shop top, shop bottom, talk top, talk bottom (typing, 1, 2, 3 options), quest top/bottom
+ART_BASE = 0xE200    # hub top, hub bottom, shop top, shop bottom, talk top, talk bottom (typing, 1, 2, 3 options), quest, journal, bank top/bottom
 PORTRAIT_BASE = 0xE400  # one glyph per PORTRAITS entry, after the window tiles
 # Each window half is cut into TILE x TILE texel glyphs from TILE_BASE on: the vanilla font atlas is 256x256 per page, so a
 # whole 704 px half only rendered while ImmediatelyFast's atlas resizing was on (it turns off for packs with text shaders).
@@ -714,6 +783,9 @@ def build(assets: Path):
     # the Questing Journal book (E20B-E20C), appended after the quest log
     journal_top, journal_bottom = journal()
     arts += [("journal_top", journal_top, 0), ("journal_bottom", journal_bottom, TOP_H)]
+    # the bank page (E20D-E20E), appended after the journal
+    bank_top, bank_bottom = bank()
+    arts += [("bank_top", bank_top, 0), ("bank_bottom", bank_bottom, TOP_H)]
     providers, widths, art_images, tiles = [], {}, {}, []
     code = TILE_BASE
     for i, (name, im, y) in enumerate(arts):
@@ -729,7 +801,7 @@ def build(assets: Path):
                 widths[code] = advance(tile, tile.height // S)
                 tiles.append((ART_BASE + i, code, tx // S))
                 code += 1
-    pics = portraits()
+    pics = portraits(tex)
     for i, name in enumerate(PORTRAIT_ORDER):
         pics[name].save(tex / f"portrait_{name}.png", optimize=True)
         providers.append({"type": "bitmap", "file": f"lom:font/npc3/portrait_{name}.png", "height": 52, "ascent": 13 - PORTRAIT[1], "chars": [chr(PORTRAIT_BASE + i)]})
@@ -748,9 +820,11 @@ def build(assets: Path):
     codes = list(range(33, 127)) + [BAR_FULL, BAR_EMPTY]
     line_sheet, line_cells = sheet(codes, LINE_CELL, LINE_BASE, LINE_SIZE)
     line_sheet.save(tex / "text.png", optimize=True)
+    money_pics = money_symbols(assets)
     for y in LINES:
         write_json(assets / f"font/npc3/line_{y}.json", {"providers": [
-            space, {"type": "bitmap", "file": "lom:font/npc3/text.png", "height": LINE_H, "ascent": 13 - y, "chars": sheet_rows(codes)}]})
+            space, {"type": "bitmap", "file": "lom:font/npc3/text.png", "height": LINE_H, "ascent": 13 - y, "chars": sheet_rows(codes)}]
+            + money_providers(y)})
     name_codes = list(range(33, 127))
     name_sheet, name_cells = sheet(name_codes, NAME_CELL, NAME_BASE, NAME_SIZE)
     name_sheet.save(tex / "name.png", optimize=True)
@@ -760,6 +834,8 @@ def build(assets: Path):
     widths[32] = SPACE
     for code, c in line_cells.items():
         widths[code] = advance(c, LINE_H) - 1
+    for code, pic in money_pics.items():
+        widths[code] = advance(pic, MONEY_H) - 1
     name_widths = {32: SPACE, **{code: advance(c, NAME_H) - 1 for code, c in name_cells.items()}}
     WIDTHS.write_text(
         "# Generated by tools/npc3_art.py: codepoint and advance (GUI px) of each lom:npc3 glyph (text glyphs net of their KERN); 'name' lines are the header font.\n"
@@ -771,11 +847,36 @@ def build(assets: Path):
     return art_images, pics, widths, line_cells, name_widths, name_cells
 
 
+# SneakyEconomy's money symbols (MoneyText writes them after counts): one 8x8 PNG each in its font lom:money
+# (craftengine-resources plugins/sneakyeconomy, written by its tools/money_glyphs.py). The line fonts reference those
+# PNGs, not copies. Each symbol's bottom row sits on the row the line font's digits end in, so it reaches a pixel above
+# the text's top (ascent 14 - y): from y 6 down, since an ascent can't be more than the glyph's height.
+MONEY_SYMBOLS = {0xED60: "gold", 0xED61: "silver", 0xED62: "penny", 0xED63: "dragon_coin", 0xED64: "street_cred"}
+MONEY_H = 8
+MONEY_RISE = 1          # GUI px the symbol starts above the text's top
+MONEY_FIRST_LINE = 6
+
+
+def money_symbols(assets: Path):
+    """code -> the economy's symbol PNG, read from the sneakyeconomy plugin folder beside this one."""
+    folder = assets.parents[3] / "sneakyeconomy/resourcepack/assets/lom/textures/font/money"
+    return {code: Image.open(folder / f"{name}.png").convert("RGBA") for code, name in MONEY_SYMBOLS.items()}
+
+
+def money_providers(y):
+    if y < MONEY_FIRST_LINE:
+        return []
+    return [{"type": "bitmap", "file": f"lom:font/money/{name}.png", "height": MONEY_H, "ascent": 13 - y + MONEY_RISE,
+             "chars": [chr(code)]} for code, name in MONEY_SYMBOLS.items()]
+
+
 # ------------------------------------------------------------------ preview (sample text placed like Npc3Screen)
 def draw(canvas, cells, widths, x, y, text, color, height=LINE_H, cell=LINE_CELL):
     for ch in text:
         code = ord(ch)
-        if code in cells:
+        if code in MONEY_SYMBOLS and code in cells:  # a money symbol keeps its own colours (the plugin draws it white)
+            canvas.alpha_composite(cells[code], (int(x * S), int((y - MONEY_RISE) * S)))
+        elif code in cells:
             c = cells[code]
             tinted = Image.new("RGBA", c.size)
             r, gg, b, a = c.split()
@@ -952,6 +1053,37 @@ def quest_preview(path, built):
         T(ox, 10, 152 + 10 * k, line, CREAM)
     C(ox, 88, 185, "Take it to Jimmy Brickton", (140, 214, 120))
 
+    out.save(path)
+
+
+def bank_preview(path, built, assets):
+    """The bank page with the mock-up's example amounts, placed like Npc3Bank."""
+    art, pics, widths, cells, nwidths, ncells = built
+    cells = {**cells, **{code: pic.resize((MONEY_H * S, MONEY_H * S), Image.NEAREST) for code, pic in money_symbols(assets).items()}}
+    pad = 8
+    out = Image.new("RGBA", ((W + pad * 2) * S, (TOP_H + BOTTOM_H + pad * 2) * S), (24, 24, 28, 255))
+    T = lambda x, y, s, col: draw(out, cells, widths, pad + x, pad + y, s, col)
+    R = lambda x, y, s, col: T(x - width_of(widths, s), y, s, col)
+    C = lambda x, y, s, col: T(x - width_of(widths, s) // 2, y, s, col)
+    gold, dragon = chr(0xED60), chr(0xED63)
+    out.alpha_composite(art["bank_top"], (pad * S, pad * S))
+    out.alpha_composite(art["bank_bottom"], (pad * S, (pad + TOP_H) * S))
+    draw(out, ncells, nwidths, pad + 9, pad + NAME_Y, "Bank", GOLD, NAME_H, NAME_CELL)
+    R(167, 6, "Lionel", MUTED)
+    C(88, 24, "In the bank", MUTED)
+    C(88, 36, "13.1k" + gold, CREAM)                 # 13,164 gold 5 silver 20 pennies
+    for x, words in ((43, GOLD), (133, GOLD)):
+        C(x + 5, 58, "Deposit", words)
+        C(x + 5, 76, "Withdraw", words)
+    C(43, 96, "Lionel carries", MUTED)
+    C(43, 108, "1k" + gold, CREAM)                   # 1,003 gold 12 silver
+    C(133, 96, "Wallet", MUTED)
+    C(133, 108, "1.28k" + gold, CREAM)               # 1,288 gold 20 silver
+    T(8, 128, "Inventory", LABEL_GREY)
+    T(10, 143, "Dragon Coins", MUTED)
+    R(166, 143, "417" + dragon, CREAM)
+    C(88, 160, "Hover a box for the exact amount.", MUTED)
+    C(88, 170, "Hover a button to see what it does.", MUTED)
     out.save(path)
 
 
@@ -1157,6 +1289,7 @@ if __name__ == "__main__":
         preview(sys.argv[2], built)
         quest_preview(str(Path(sys.argv[2]).with_name("npc3_quests_preview.png")), built)
         journal_preview(str(Path(sys.argv[2]).with_name("npc3_journal_preview.png")), built)
+        bank_preview(str(Path(sys.argv[2]).with_name("npc3_bank_preview.png")), built, assets)
         sheet_im = Image.new("RGBA", (64 * 3 + 32, 96), (24, 24, 28, 255))
         for i, im in enumerate(icons.values()):
             sheet_im.alpha_composite(im, (8 + i * 72, 16))

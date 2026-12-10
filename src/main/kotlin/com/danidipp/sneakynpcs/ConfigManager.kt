@@ -1,7 +1,5 @@
 package com.danidipp.sneakynpcs
 
-import com.danidipp.sneakynpcs.bank.BankMenuConfig
-import com.danidipp.sneakynpcs.bank.BankRegion
 import com.danidipp.sneakynpcs.menus.BankMenu
 import com.danidipp.sneakynpcs.menus.CustomMenu
 import com.danidipp.sneakynpcs.menus.ExternalMenu
@@ -382,40 +380,21 @@ internal fun parseTailorButtonConfig(
 }
 
 /**
- * Parses a bank menu. Every key is optional: right-clicked notes are deposited inside the `bank` region of world
- * `world` unless `noteDepositRegion` names another or is false. `gates` is accepted and ignored: no bank feature is
- * unlocked by a skill any more.
+ * Parses a bank menu. It has no settings: `gates` and `noteDepositRegion` from older NPC files still load and mean
+ * nothing (no bank feature is unlocked by a skill, and right-clicking a note no longer deposits it).
  */
 internal fun parseBankMenuSettings(
     menuYaml: Map<*, *>,
     path: String,
-): Pair<BankMenuConfig?, List<Component>> {
+): Pair<BankMenu?, List<Component>> {
     val errors = ValidationErrors()
     val allowedKeys = setOf("type", "gates", "noteDepositRegion")
     val unknownKeys = menuYaml.keys.filterIsInstance<String>().filterNot { it in allowedKeys }
     if (unknownKeys.isNotEmpty()) {
         errors.add(path, "Unknown bank menu keys ${unknownKeys.joinToString(", ")}")
     }
-
-    var region: BankRegion? = BankMenuConfig.DEFAULT_NOTE_DEPOSIT_REGION
-    if (menuYaml.containsKey("noteDepositRegion")) {
-        val rawRegion = menuYaml["noteDepositRegion"]
-        val parts = (rawRegion as? String)?.split(":", limit = 2)
-        region = when {
-            rawRegion == false -> null
-            parts != null && parts.size == 2 && parts.none { it.isBlank() } -> BankRegion(parts[0], parts[1])
-            else -> {
-                errors.add(
-                    "$path.noteDepositRegion",
-                    "Invalid field. Expected '<world>:<region>' or false, got ${describeConfigValue(rawRegion)}"
-                )
-                null
-            }
-        }
-    }
-
     if (errors.isNotEmpty()) return Pair(null, errors.toList())
-    return Pair(BankMenuConfig(noteDepositRegion = region), errors.toList())
+    return Pair(BankMenu(), errors.toList())
 }
 
 private fun asConfigMap(value: Any?): Map<*, *>? {
@@ -1920,8 +1899,6 @@ class ConfigManager(private val plugin: SneakyNPCs) {
     /** Taxes are not in the first version of the economy (statement 66): the menu only says they are coming soon. */
     fun parseTaxesMenu(menuYaml: Map<*, *>, path: String): Pair<TaxesMenu?, List<Component>> = Pair(TaxesMenu(), emptyList())
 
-    fun parseBankMenu(menuYaml: Map<*, *>, path: String): Pair<BankMenu?, List<Component>> {
-        val (config, errors) = parseBankMenuSettings(menuYaml = menuYaml, path = path)
-        return Pair(config?.let(::BankMenu), errors)
-    }
+    fun parseBankMenu(menuYaml: Map<*, *>, path: String): Pair<BankMenu?, List<Component>> =
+        parseBankMenuSettings(menuYaml = menuYaml, path = path)
 }

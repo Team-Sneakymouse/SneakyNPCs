@@ -97,10 +97,35 @@ class FakeEconomy : Books, Counter, Currencies {
     override fun all(): Collection<Currency> = ALL
     override fun currencyOfUnit(unitId: String): Optional<Currency> = Optional.ofNullable(ALL.firstOrNull { it.unit(unitId).isPresent })
     override fun price(unitId: String, count: Long): Optional<Money> = currencyOfUnit(unitId).map { it.of(count, unitId) }
-    override fun parse(text: String): Optional<Money> = throw UnsupportedOperationException()
+    /** "5 gold", "2g 30s", "3 silver, 10 pennies", "150 dragoncoins": counts with a unit's id, name or symbol, one currency. */
+    override fun parse(text: String): Optional<Money> {
+        var total: Money? = null
+        val rest = text.trim().lowercase()
+        if (rest.isEmpty()) return Optional.empty()
+        for (part in Regex("""(\d+)\s*([a-z]+)[\s,]*""").findAll(rest).also { parts ->
+            if (parts.sumOf { it.value.length } != rest.length) return Optional.empty()
+        }) {
+            val (count, word) = part.destructured
+            val unit = ALL.flatMap { it.units() }.firstOrNull { word in listOf(it.id(), it.symbol(), it.singular().lowercase(), it.plural().lowercase()) }
+                ?: return Optional.empty()
+            val money = currencyOfUnit(unit.id()).get().of(count.toLong(), unit.id())
+            if (total != null && total.currency() != money.currency()) return Optional.empty()
+            total = total?.plus(money) ?: money
+        }
+        return Optional.ofNullable(total)
+    }
     override fun faceValue(itemId: String): Optional<Money> = Optional.ofNullable(CASH.firstOrNull { it.itemId() == itemId }?.value())
     override fun cash(currency: Currency): List<CashItem> = CASH.filter { it.value().currency() == currency }.sortedByDescending { it.value().amount() }
-    override fun coinsFor(amount: Money): Map<String, Int> = throw UnsupportedOperationException()
+    override fun coinsFor(amount: Money): Map<String, Int> {
+        val out = LinkedHashMap<String, Int>()
+        var rest = amount.amount()
+        for (item in cash(amount.currency()).filter { it.issued() }) {
+            val count = rest / item.value().amount()
+            if (count > 0) out[item.itemId()] = Math.toIntExact(count)
+            rest %= item.value().amount()
+        }
+        return out
+    }
 
     // ------------------------------------------------------------------ Books
 

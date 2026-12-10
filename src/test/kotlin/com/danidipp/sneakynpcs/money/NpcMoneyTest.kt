@@ -212,6 +212,88 @@ class NpcMoneyTest {
     }
 
     @Test
+    fun `an amount of carried cash goes into the bank, and the wallet doesn't pay any of it`() {
+        eco.give(player, "money-gold", 3)
+        eco.set(wallet, 10 * GOLD)
+        val answer = money.depositCash(player, COIN.amount(2 * GOLD + 50))
+        assertIs<Answer.Done>(answer)
+        assertEquals(2 * GOLD + 50, eco.get(bank))
+        assertEquals(10 * GOLD, eco.get(wallet))
+        assertEquals(GOLD - 50, eco.carriedValue(player, COIN)) // the change of the broken coin
+        val entry = eco.journal.single()
+        assertEquals(NpcMoney.BANK_DEPOSIT, entry.reason())
+        assertEquals(Optional.of(player), entry.by())
+    }
+
+    @Test
+    fun `an amount of cash the player doesn't carry moves nothing, even with a full wallet`() {
+        eco.give(player, "money-gold", 1)
+        eco.set(wallet, 100 * GOLD)
+        assertEquals(Answer.Short(gold(1)), money.depositCash(player, gold(2)))
+        assertEquals(Answer.Short(gold(1)), money.cashToWallet(player, gold(2)))
+        assertEquals(0, eco.get(bank))
+        assertEquals(100 * GOLD, eco.get(wallet))
+        assertEquals(GOLD, eco.carriedValue(player, COIN))
+    }
+
+    @Test
+    fun `carried cash goes into the wallet without the bank, an amount or exactly the items`() {
+        eco.give(player, "money-gold", 5)
+        eco.give(player, "item-goldNote1k", 1)
+        eco.set(bank, 7 * GOLD)
+        assertIs<Answer.Done>(money.cashToWallet(player, mapOf("item-goldNote1k" to 1)))
+        assertEquals(1000 * GOLD, eco.get(wallet))
+        assertNull(eco.cashOf(player)["item-goldNote1k"])
+        assertIs<Answer.Done>(money.cashToWallet(player, gold(3)))
+        assertEquals(1003 * GOLD, eco.get(wallet))
+        assertEquals(7 * GOLD, eco.get(bank))
+        assertEquals(2 * GOLD, eco.carriedValue(player, COIN))
+        assertTrue(eco.journal.all { it.reason() == NpcMoney.CASH_TO_WALLET })
+    }
+
+    @Test
+    fun `nobody without a character moves cash at the bank`() {
+        val stranger = UUID.randomUUID()
+        eco.present += stranger
+        eco.give(stranger, "money-gold", 5)
+        assertEquals(Answer.NoCharacter, money.depositCash(stranger, gold(1)))
+        assertEquals(Answer.NoCharacter, money.cashToWallet(stranger, gold(1)))
+        assertEquals(Answer.NoCharacter, money.cashToWallet(stranger, mapOf("money-gold" to 1)))
+        assertEquals(5 * GOLD, eco.carriedValue(stranger, COIN))
+    }
+
+    @Test
+    fun `a withdrawal as coins is the fewest coins, made from the bank in the player's name`() {
+        eco.set(bank, 10 * GOLD)
+        val coins = money.coinsFor(COIN.amount(3 * GOLD + 51))
+        assertEquals(mapOf("money-gold" to 3, "money-silver" to 1, "money-penny" to 1), coins)
+        assertEquals(Answer.Done(items = coins), money.withdrawCash(player, coins))
+        assertEquals(7 * GOLD - 51, eco.get(bank))
+        assertEquals(Optional.of(player), eco.journal.single().by())
+        assertEquals(NpcMoney.BANK_WITHDRAW, eco.journal.single().reason())
+    }
+
+    @Test
+    fun `a withdrawal as bank notes takes exactly the amount from the bank`() {
+        eco.set(bank, 5_000 * GOLD)
+        val amount = gold(2_345)
+        val (items, _) = com.danidipp.sneakynpcs.bank.BankRules.notesWithdrawal(amount, GOLD, money::faceValue, money::coinsFor)!!
+        assertEquals(Answer.Done(items = items), money.withdrawCash(player, items))
+        assertEquals(mapOf("item-goldNote1k" to 2, "money-gold" to 345), items)
+        assertEquals(5_000 * GOLD - 2_345 * GOLD, eco.get(bank))
+    }
+
+    @Test
+    fun `wallet money moves into the bank and back in any amount, not only whole gold`() {
+        eco.set(wallet, 10 * GOLD)
+        assertIs<Answer.Done>(money.depositWallet(player, COIN.amount(GOLD + 73)))
+        assertEquals(9 * GOLD - 73, eco.get(wallet))
+        assertIs<Answer.Done>(money.withdrawToWallet(player, COIN.amount(23)))
+        assertEquals(GOLD + 50, eco.get(bank))
+        assertEquals(9 * GOLD - 50, eco.get(wallet))
+    }
+
+    @Test
     fun `wallet money moves into the bank and back`() {
         eco.set(wallet, 10 * GOLD)
         assertIs<Answer.Done>(money.depositWallet(player, gold(4)))

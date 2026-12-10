@@ -43,9 +43,9 @@ import java.util.Locale
  * NPC Screens 3 (/sneakynpcs opengui3): the hub and shop redrawn from the ground up in SneakyRoamin's style. The
  * whole window is art (tools/npc3_art.py): on the hub the player's inventory is hidden under a ledger of purse, till
  * and what you last bought ([Npc3Mask]); on the shop the player's items show in drawn sockets so they can sell.
- * Every NPC has one ([Npc3Config]): its hub rows are the NPC's own menus. Shops open here; quest, tailor, taxes, bank
- * and external rows open the old chest menu, which comes back to this hub on Esc. Esc or a click outside the window
- * from the shop goes back to the hub.
+ * Every NPC has one ([Npc3Config]): its hub rows are the NPC's own menus. Shops open here, the bank row opens the bank
+ * page ([Npc3Bank]); quest, tailor, taxes and external rows open the old chest menu, which comes back to this hub on
+ * Esc. Esc or a click outside the window from the shop goes back to the hub.
  */
 internal class Npc3Screen(
     private val plugin: SneakyNPCs,
@@ -414,6 +414,7 @@ internal class Npc3Screen(
                     Npc3Action.Quests -> openQuests()
                     Npc3Action.Leave -> player.closeInventory()
                     is Npc3Action.Legacy -> openLegacy(action.menu)
+                    Npc3Action.Bank -> openBank()
                     is Npc3Action.Talk -> openTalk(action.dialogue)
                 }
             }
@@ -456,6 +457,14 @@ internal class Npc3Screen(
             if (player.isOnline) Npc3Screen(plugin, config, npc, player).open()
         }
         if (!gui.isDisposed()) player.openInventory(gui.inventory)
+        switching = false
+    }
+
+    /** The bank page; Esc there comes back to this hub. */
+    private fun openBank() {
+        player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
+        switching = true
+        Npc3Bank(plugin, player, config to npc).open()
         switching = false
     }
 

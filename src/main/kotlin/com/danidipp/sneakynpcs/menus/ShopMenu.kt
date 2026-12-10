@@ -16,9 +16,9 @@ data class ShopMenuItem(
     val stockEntryId: String,
     val buyStacks: Boolean,
     val requirements: List<ShopItemRequirement>,
-    /** What the shop charges for one: the sale price when the offer is on sale. */
+    /** What the shop charges for one: the reduced price when the offer has a discount. */
     val price: ShopPrice,
-    /** The price before the sale, shown struck through; null when the offer isn't on sale. */
+    /** The price before the discount, shown struck through; null when the offer has no discount. */
     val regularPrice: ShopPrice? = null,
     /** The price comes from the NPC config, so the item's own lore doesn't show it: the shop adds a cost line. */
     val priceFromConfig: Boolean = false,

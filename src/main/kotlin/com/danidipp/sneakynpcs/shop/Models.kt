@@ -6,33 +6,37 @@ data class ShopPrice(
     val amount: Int,
 )
 
-/** A shop offer's sale: either a percent off its regular price or a set sale price in the same currency. */
-sealed interface ShopSale {
+/** A Shop Offer's discount: either a percent off its regular price or a set reduced price in the same currency. */
+sealed interface ShopDiscount {
     /** [percent] off, 1..100 (100 makes the item free). */
-    data class PercentOff(val percent: Int) : ShopSale
+    data class PercentOff(val percent: Int) : ShopDiscount
 
-    /** A fixed sale [amount] in the regular price's currency, below the regular amount. */
-    data class FixedPrice(val amount: Int) : ShopSale
+    /** A fixed reduced [amount] in the regular price's currency, below the regular amount. */
+    data class FixedPrice(val amount: Int) : ShopDiscount
 }
 
 /**
- * The price [regular] comes to with [sale]. A percent rounds to the nearest whole unit (halves round down, in the
- * buyer's favour), but never down to 0 unless the sale is 100% off.
+ * The price [regular] comes to with this discount. A percent rounds to the nearest whole unit (halves round down, in
+ * the buyer's favour), but never down to 0 unless the discount is 100% off.
  */
-fun ShopSale.applyTo(regular: ShopPrice): ShopPrice = when (this) {
-    is ShopSale.PercentOff -> {
+fun ShopDiscount.applyTo(regular: ShopPrice): ShopPrice = when (this) {
+    is ShopDiscount.PercentOff -> {
         val raw = regular.amount.toLong() * (100 - percent)
         val rounded = ((raw + 49) / 100).toInt()
         val amount = if (percent < 100 && regular.amount > 0) rounded.coerceAtLeast(1) else rounded
         regular.copy(amount = amount)
     }
-    is ShopSale.FixedPrice -> regular.copy(amount = amount)
+    is ShopDiscount.FixedPrice -> regular.copy(amount = amount)
 }
 
-/** The whole percent a sale takes off, for the tooltip's "-25%" tag; null when the regular price is free. */
-fun salePercentOff(regular: ShopPrice, sale: ShopPrice): Int? {
+/**
+ * The whole percent a discount takes off, for the tooltip's "-25%" tag; null (no tag) when the regular price is free
+ * or the percent rounds to 0, so a discount never shows "-0%".
+ */
+fun discountPercentOff(regular: ShopPrice, discounted: ShopPrice): Int? {
     if (regular.amount <= 0) return null
-    return (((regular.amount - sale.amount).toLong() * 100 + regular.amount / 2) / regular.amount).toInt()
+    val percent = (((regular.amount - discounted.amount).toLong() * 100 + regular.amount / 2) / regular.amount).toInt()
+    return percent.takeIf { it > 0 }
 }
 
 sealed interface ShopItemRequirement {

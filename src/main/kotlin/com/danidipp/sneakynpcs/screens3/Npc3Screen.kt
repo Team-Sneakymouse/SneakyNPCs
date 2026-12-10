@@ -16,7 +16,8 @@ import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.ShopRequirementEvaluation
 import com.danidipp.sneakynpcs.shop.ShopTransactionService
-import com.danidipp.sneakynpcs.shop.salePercentOff
+import com.danidipp.sneakynpcs.shop.discountPercentOff
+import com.sneakyeconomy.api.money.MoneyText
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
 import io.papermc.paper.datacomponent.DataComponentTypes
 import net.kyori.adventure.text.Component
@@ -342,18 +343,27 @@ internal class Npc3Screen(
         return stack
     }
 
-    /** "Price: 75 Gold", or on sale "Price: ~~100 Gold~~ 75 Gold -25%" with the regular price struck through. */
+    /** "Price: 75 Gold", or with a discount "Price: ~~100g~~ 75g -25%" with the regular price struck through. */
     private fun priceLine(offer: ShopMenuItem): Component {
-        fun amount(price: ShopPrice) = "${price.amount} ${ShopMessageFormatter.formatCurrencyId(price.currencyId)}"
         val line = Component.text("Price: ", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)
         val regular = offer.regularPrice
-            ?: return line.append(Component.text(amount(offer.price), NamedTextColor.GOLD))
-        val sale = if (offer.price.amount == 0) "Free" else amount(offer.price)
+            ?: return line.append(Component.text("${offer.price.amount} ${ShopMessageFormatter.formatCurrencyId(offer.price.currencyId)}", NamedTextColor.GOLD))
+        val discounted = if (offer.price.amount == 0) "Free" else priceText(offer.price)
         return line
-            .append(Component.text(amount(regular), NamedTextColor.DARK_GRAY).decoration(TextDecoration.STRIKETHROUGH, true))
+            .append(Component.text(priceText(regular), NamedTextColor.DARK_GRAY).decoration(TextDecoration.STRIKETHROUGH, true))
             .append(Component.text(" "))
-            .append(Component.text(sale, NamedTextColor.GOLD))
-            .append(Component.text(salePercentOff(regular, offer.price)?.let { " -$it%" } ?: "", NamedTextColor.RED).decoration(TextDecoration.BOLD, true))
+            .append(Component.text(discounted, NamedTextColor.GOLD))
+            .append(Component.text(discountPercentOff(regular, offer.price)?.let { " -$it%" } ?: "", NamedTextColor.RED).decoration(TextDecoration.BOLD, true))
+    }
+
+    /**
+     * [count] times [price] as players read a price: the economy's full form (`MoneyText`), or "N Holywrit" for an
+     * item price that is not money of the economy.
+     */
+    private fun priceText(price: ShopPrice, count: Long = 1): String {
+        val amount = price.amount.toLong() * count
+        return plugin.money.price(price.currencyId, amount)?.let(MoneyText::fullString)
+            ?: "$amount ${ShopMessageFormatter.formatCurrencyId(price.currencyId)}"
     }
 
     private fun buy(index: Int, click: ClickType) {
@@ -367,7 +377,7 @@ internal class Npc3Screen(
                 player.playSound(player.location, "lom:buy", 1f, 1f)
                 val total = offer.price.amount.toLong() * result.deliveredQuantity
                 val paid = result.card?.let { " on your 💳 ${it.cardName} (${"%,d".format(it.gold)}g princess debt)" } ?: ""
-                val saved = offer.regularPrice?.let { " (on sale, was ${it.amount.toLong() * result.deliveredQuantity})" } ?: ""
+                val saved = offer.regularPrice?.let { " (discounted, was ${priceText(it, result.deliveredQuantity.toLong())})" } ?: ""
                 player.sendMessage(Component.text("You bought ${result.deliveredQuantity}x $name for $total ${ShopMessageFormatter.formatCurrencyId(offer.price.currencyId)}$saved$paid", NamedTextColor.GRAY))
                 show(Page.SHOP)
             }

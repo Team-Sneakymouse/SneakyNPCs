@@ -68,6 +68,10 @@ _Avoid_: PDC price, item price
 The currency amount required to Purchase a Shop Offer.
 _Avoid_: Value
 
+**Discount**:
+A configured reduction of a Shop Offer's Price, either a percent off or a set lower amount in the same currency. The shop charges the reduced Price and shows the regular one struck through.
+_Avoid_: Sale, on sale, markdown
+
 **Shop Offer Availability**:
 A config-load condition set that determines whether a Shop Offer is shown in a Shop Menu at all, independent of player-specific requirements and Stock. A Shop Offer is available when any of its availability conditions are true.
 _Avoid_: Requirement, stock, visibility rule

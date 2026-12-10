@@ -40,19 +40,20 @@ Reverse exchange is auto-generated from configured forward links.
   item PDC (`store_value_currency` / `store_value_amount`). A configured price only sets what the shop charges: the
   shop adds a "Cost:" line to the offer, and selling still uses the item's stored value, so an item without one
   (such as a SneakyPlots deed) stays unsellable.
-- `sale` (optional; exactly one of `{ percent: 25 }` or `{ price: 40 }`). Puts the offer on sale: `percent` (1..100)
-  takes that much off the regular price (configured or stored), rounding to the nearest whole unit with halves
-  rounding down, and never to 0 below 100%; `price` sets a sale amount in the regular price's currency, which must
-  be below the regular amount. The shop charges the sale price, and the offer's tooltip shows the regular price
-  struck through, then the sale price and a "-25%" tag. Selling items to the NPC is unaffected.
+- `discount` (optional; exactly one of `{ percent: 25 }` or `{ price: 40 }`). Gives the offer a discount: `percent`
+  (1..100) takes that much off the regular price (configured or stored), rounding to the nearest whole unit with
+  halves rounding down, and never to 0 below 100%; it needs a regular price above 0. `price` sets a reduced amount in
+  the regular price's currency, which must be below the regular amount. An empty `discount:` is a config error. The
+  shop charges the reduced price, and the offer's tooltip shows the regular price struck through, then the reduced
+  price and a "-25%" tag (no tag when the percent rounds to 0). Selling items to the NPC is unaffected.
 
   ```yaml
   items:
     - item: some-hat
-      sale: { percent: 25 }
+      discount: { percent: 25 }
     - item: other-hat
       price: { currency: gold, amount: 100 }
-      sale: { price: 60 }
+      discount: { price: 60 }
   ```
 
 ## Config Layout

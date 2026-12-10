@@ -10,6 +10,9 @@ import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.sneakyeconomy.api.Account
 import com.sneakyeconomy.api.Posted
 import java.util.UUID
+import java.util.logging.Handler
+import java.util.logging.LogRecord
+import java.util.logging.Logger
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -73,6 +76,24 @@ class NpcMoneyTest {
         assertIs<Answer.Refused>(answer)
         assertIs<Posted.Stopped>(answer.posted)
         assertFalse(delivered)
+    }
+
+    @Test
+    fun `a purchase the economy refuses is logged with who, how much and why`() {
+        val records = mutableListOf<LogRecord>()
+        val log = Logger.getAnonymousLogger().apply {
+            useParentHandlers = false
+            addHandler(object : Handler() {
+                override fun publish(record: LogRecord) { records += record }
+                override fun flush() {}
+                override fun close() {}
+            })
+        }
+        eco.set(wallet, 10 * GOLD)
+        eco.running = false
+        NpcMoney(eco, eco, eco, log).buy(player, gold(5), null) { true }
+        val line = records.single().message
+        assertTrue(player.toString() in line && gold(5).longForm() in line && "Stopped" in line, line)
     }
 
     @Test

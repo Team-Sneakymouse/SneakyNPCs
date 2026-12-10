@@ -24,8 +24,9 @@ import java.time.Duration
 
 /**
  * The bank page's "how much?" dialog (a Paper dialog, like SneakyGroundItems' price gun): what the source holds in the
- * full form, a field for the amount, and the action's buttons. The amount is read by [BankRules.readAmount]; one that
- * can't be read shows the dialog again with what is accepted, and moves nothing. Every button, Cancel and Esc included,
+ * full form, a field for the amount, and the action's buttons: one for the typed amount and one for everything the
+ * source holds. The amount is read by [BankRules.readAmount]; one that can't be read shows the dialog again with what
+ * is accepted, and moves nothing. Every button, Cancel and Esc included,
  * ends in [back], which opens the bank page again; an action's sound and message come after it. Its buttons work for
  * [CALLBACK_LIFETIME] and once, and only for the character worn when it opened.
  */
@@ -93,26 +94,25 @@ internal object Npc3BankDialog {
             }
         }
 
-        fun everythingButton(run: (BankService, Player) -> BankOutcome) =
-            button("Everything you carry") { who, _ -> finish(who) { run(service, who) } }
+        /** A typed-amount button and, beside it, one that moves everything the source holds without typing. */
+        fun pair(label: String, all: String, run: (BankService, Player, Money?) -> BankOutcome) = listOf(
+            typedButton(label, run),
+            button(all) { who, _ -> finish(who) { run(service, who, null) } },
+        )
 
         val cancel = button("Cancel") { who, _ -> back(who) }
-        val type = when (action) {
-            Action.DEPOSIT_CASH -> DialogType.multiAction(listOf(
-                typedButton("Deposit") { s, p, a -> s.depositCash(p, a) },
-                everythingButton { s, p -> s.depositEverything(p) },
-            ), cancel, 2)
-            Action.WITHDRAW_CASH -> DialogType.multiAction(listOf(
-                typedButton("As coins") { s, p, a -> s.withdrawCoins(p, a) },
-                typedButton("As bank notes") { s, p, a -> s.withdrawNotes(p, a) },
-            ), cancel, 2)
-            Action.DEPOSIT_WALLET -> DialogType.confirmation(typedButton("Deposit") { s, p, a -> s.depositWallet(p, a) }, cancel)
-            Action.WITHDRAW_WALLET -> DialogType.confirmation(typedButton("Withdraw") { s, p, a -> s.withdrawToWallet(p, a) }, cancel)
-            Action.CASH_TO_WALLET -> DialogType.multiAction(listOf(
-                typedButton("Put in wallet") { s, p, a -> s.cashToWallet(p, a) },
-                everythingButton { s, p -> s.cashToWallet(p, null) },
-            ), cancel, 2)
+        val buttons = when (action) {
+            Action.DEPOSIT_CASH -> pair("Deposit", "Everything I carry") { s, p, a -> s.depositCash(p, a) }
+            Action.WITHDRAW_CASH -> {
+                val coins = pair("As coins", "Everything as coins") { s, p, a -> s.withdrawCoins(p, a) }
+                val notes = pair("As bank notes", "Everything as notes") { s, p, a -> s.withdrawNotes(p, a) }
+                listOf(coins[0], notes[0], coins[1], notes[1]) // the typed row above the everything row
+            }
+            Action.DEPOSIT_WALLET -> pair("Deposit", "Everything in my wallet") { s, p, a -> s.depositWallet(p, a) }
+            Action.WITHDRAW_WALLET -> pair("Withdraw", "Everything in the bank") { s, p, a -> s.withdrawToWallet(p, a) }
+            Action.CASH_TO_WALLET -> pair("Put in wallet", "Everything I carry") { s, p, a -> s.cashToWallet(p, a) }
         }
+        val type = DialogType.multiAction(buttons, cancel, 2)
         val dialog = Dialog.create { factory ->
             factory.empty()
                 .base(

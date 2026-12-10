@@ -137,13 +137,19 @@ class NpcMoney(
         return if (deliver(false)) charged else Answer.Undelivered
     }
 
-    /** [player] pays [price] into `world/<reason>`: carried cash, then the wallet (a player currency: the bank). */
+    /**
+     * [player] pays [price] into `world/<reason>`: carried cash, then the wallet (a player currency: the bank). A payment
+     * the economy refuses (not one the player is merely short for) is logged: who, how much and why.
+     */
     fun charge(player: UUID, price: Money, reason: String = BUY): Answer {
         if (wallet(player) == null) return Answer.NoCharacter
         val paid = try {
             counter.charge(Charge.of(player, price, Account.world(reason), reason))
         } catch (e: RuntimeException) {
             return failed("charging $player $price for $reason", e)
+        }
+        paid.refused().ifPresent { posted ->
+            log?.warning("SneakyNPCs: the economy refused $player paying ${price.longForm()} for $reason: $posted")
         }
         if (!paid.paid()) return paid.refused().map<Answer> { Answer.Refused(it) }.orElse(Answer.Short(paid.missing()))
         return Answer.Done()

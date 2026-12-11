@@ -58,7 +58,7 @@ MrChapeau:
   name: Mr. Chapeau
   portrait: mrchapeau
   title: Dragon Coin Merchant
-  labels: { shop: Magical Goods }
+  labels: { shop: Magical Goods, shop2: Christmas Supplies }
 NadiyaAzveltara:
   name: Nadiya Azveltara
   portrait: nadiya

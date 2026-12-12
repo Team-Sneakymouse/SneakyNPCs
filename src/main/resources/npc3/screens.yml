@@ -59,6 +59,7 @@ MrChapeau:
   portrait: mrchapeau
   title: Dragon Coin Merchant
   labels: { shop: Magical Goods, shop2: Christmas Supplies }
+  icons: { shop2: "lom:sneakychristmastrees_candy_cane" }
 NadiyaAzveltara:
   name: Nadiya Azveltara
   portrait: nadiya

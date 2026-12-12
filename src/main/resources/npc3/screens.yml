@@ -120,13 +120,3 @@ UrVirgoSunsword: { name: "Virgo Sunsword", title: "Former Grand Paladin", portra
 UrJenathornBarringster: { name: "Jenathorn Barringster", title: "Sandcastle Architect", portrait: ur_jenathorn_barringster }
 UrCeciliaBriggs: { name: "Cecilia Briggs", title: "Dodgeball Champion", portrait: ur_cecilia_briggs }
 UrFoxSunsword: { name: "Fox Sunsword", title: "Mother of Six", portrait: ur_fox_sunsword }
-# DamyZ core cast (world damyz, 2026-12-06). Talk + quests in dialogue/damyz_*.json; no portraits yet (default silhouette).
-damyz_uncle: { name: "Amy's Uncle", title: "Beef Evangelist" }
-damyz_carlos: { name: "Carlos", title: "Psychic. Sort of." }
-damyz_alex: { name: "Alex", title: "Tuna and Guns" }
-damyz_vampire: { name: "Lord Mortimer", title: "Very Old Vampire" }
-damyz_mouse_genius: { name: "Dr. Nibbleton", title: "Lab Mouse, Genius" }
-damyz_mouse_sidekick: { name: "Wobbles", title: "Lab Mouse, Snacks" }
-damyz_rockhound: { name: "Gravel Gertie", title: "Rock Collector" }
-damyz_duckkeeper: { name: "Marguerite", title: "Duck Keeper" }
-damyz_beach: { name: "Sunny Tidewell", title: "Beach Trader" }

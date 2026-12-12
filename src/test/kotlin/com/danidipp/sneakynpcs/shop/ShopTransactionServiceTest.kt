@@ -22,6 +22,24 @@ class ShopTransactionServiceTest {
     )
 
     @Test
+    fun `an item worth exactly 555 gold can be sold`() {
+        assertEquals(false, service.exceedsSellCap(555L, FakeEconomy.GOLD, FakeEconomy.GOLD))
+    }
+
+    @Test
+    fun `an item worth more than 555 gold cannot be sold`() {
+        assertEquals(true, service.exceedsSellCap(556L, FakeEconomy.GOLD, FakeEconomy.GOLD))
+        assertEquals(true, service.exceedsSellCap(107_000_000L, FakeEconomy.GOLD, FakeEconomy.GOLD))
+    }
+
+    @Test
+    fun `silver and penny items are measured in gold`() {
+        assertEquals(false, service.exceedsSellCap(27_750L, 50L, FakeEconomy.GOLD))
+        assertEquals(true, service.exceedsSellCap(27_751L, 50L, FakeEconomy.GOLD))
+        assertEquals(false, service.exceedsSellCap(55_555L, 1L, FakeEconomy.GOLD))
+    }
+
+    @Test
     fun `sell value keeps full amount for non-durable items`() {
         assertEquals(25L, service.calculateDurabilityAdjustedUnits(25L, 0L, 0L))
     }

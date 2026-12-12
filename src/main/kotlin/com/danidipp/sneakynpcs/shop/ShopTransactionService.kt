@@ -13,6 +13,7 @@ import com.sneakyeconomy.api.ShortfallText
 import com.sneakyeconomy.api.money.Money
 import net.kyori.adventure.text.Component
 import com.sneakyitems.util.magicitems.MagicItems
+import java.math.BigInteger
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
@@ -232,6 +233,11 @@ class ShopTransactionService(
         val unitValue = money.coinUnitValue(storedValue.currencyId) ?: return SellResult.Failure("This item cannot be sold.")
         // an NPC whose till isn't in coin (red_gems) can't pay for a coin-priced item
         if (!npc.wallet.buys) return SellResult.Failure("This NPC cannot buy that item.")
+        // Rob, 2026-12-11: no single item worth more than 555 gold can be sold (full value, before wear; stacks are fine).
+        val goldValue = money.coinUnitValue("gold")
+        if (goldValue != null && exceedsSellCap(storedValue.amount.toLong(), unitValue, goldValue)) {
+            return SellResult.Failure(SELL_CAP_MESSAGE)
+        }
 
         val unitsPerItem = calculateSellUnitsPerItem(storedValue.amount.toLong(), offeredStack)
         val totalBase = try {
@@ -271,6 +277,18 @@ class ShopTransactionService(
         return pdc.has(expiresAtKey, PersistentDataType.LONG) ||
             pdc.has(expiresAtKey, PersistentDataType.INTEGER) ||
             pdc.has(expiresAtKey, PersistentDataType.STRING)
+    }
+
+    /** Whether one item priced [amount] × [unitValue] base units is worth more than [SELL_CAP_GOLD] gold. */
+    internal fun exceedsSellCap(amount: Long, unitValue: Long, goldValue: Long): Boolean {
+        val worth = BigInteger.valueOf(amount).multiply(BigInteger.valueOf(unitValue))
+        return worth > BigInteger.valueOf(SELL_CAP_GOLD).multiply(BigInteger.valueOf(goldValue))
+    }
+
+    companion object {
+        /** The most one item may be worth, in gold, and still be sold to an NPC (Rob, 2026-12-11). */
+        const val SELL_CAP_GOLD = 555L
+        const val SELL_CAP_MESSAGE = "The Grand Paladin Order forbids the sale of items worth more than 555 gold"
     }
 
     internal fun calculateSellUnitsPerItem(baseUnits: Long, stack: ItemStack): Long {

@@ -496,7 +496,7 @@ def journal(pal=BOOK):
 
 # Bank page (Npc3Bank), laid out on the slot grid: the bank box over row 0 cols 1-7 (label and amount on one line),
 # word buttons over rows 1-2 (cash: cols 0-3, wallet: cols 5-8), the cash and wallet boxes over rows 3-5 with two arrow
-# buttons in col 4 between them (row 3: cash into wallet, row 5: wallet into cash), the Dragon Coins row and two hints
+# buttons in col 4 between them (row 4: cash into wallet, row 5: wallet into cash), the Dragon Coins row and two hints
 # over the hidden inventory, and the close box on the hotbar.
 BANK_BOX = (25.5, 19.5, 150.5, 33.5)
 BANK_BUTTONS = (((7, 36.5, 79, 51.5), True), ((7, 54.5, 79, 69.5), False),
@@ -504,7 +504,7 @@ BANK_BUTTONS = (((7, 36.5, 79, 51.5), True), ((7, 54.5, 79, 69.5), False),
 CASH_BOX = (7, 72.5, 79, 123.5)
 WALLET_BOX = (97, 72.5, 169, 123.5)
 BOX_RULE_Y = 99   # the rule in the cash and wallet boxes, under the amount
-BANK_ARROWS = (((80, 72), False), ((80, 108), True))   # (item corner, left): one socket each over col 4, rows 3 and 5
+BANK_ARROWS = (((80, 90), False), ((80, 108), True))   # (item corner, left): one socket each over col 4, rows 4 and 5
 BANK_PIPES = ((25.5, 16), (150.5, 160))   # (box edge, x the pipe runs down at) to the Deposit buttons
 
 

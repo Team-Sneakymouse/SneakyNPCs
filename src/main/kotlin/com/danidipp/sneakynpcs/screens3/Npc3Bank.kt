@@ -253,7 +253,7 @@ internal class Npc3Bank(
         /** the rows of the buttons and of the two arrows (col 4) between the cash and wallet boxes */
         private const val DEPOSIT_ROW = 1
         private const val WITHDRAW_ROW = 2
-        private const val CASH_TO_WALLET_ROW = 3
+        private const val CASH_TO_WALLET_ROW = 4
         private const val WALLET_TO_CASH_ROW = 5
         /** the bank box's one line: its label from the left, the amount to the right */
         private const val BANK_LEFT = 32

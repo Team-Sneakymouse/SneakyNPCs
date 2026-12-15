@@ -15,6 +15,17 @@ class JarOffersTest {
     }
 
     @Test
+    fun `the florist sells the garden goods in this order at Rob's prices`() {
+        assertEquals(
+            listOf("item-gardenPlotSmall" to 500, "item-gardenPlotMedium" to 1200, "item-gardenPlotLarge" to 8750, "item-wateringCan" to 300, "item-scythe" to 1000),
+            JarOffers.firstIn("PosyThistledown", "shop").map { it.itemId to it.price.amount },
+        )
+        for (id in com.danidipp.sneakynpcs.ConfigManager.JAR_NPCS) {
+            assertEquals(true, javaClass.getResource("/npc/$id.yml") != null, "$id.yml ships in the jar")
+        }
+    }
+
+    @Test
     fun `the lead item goes first once and the rest keep their order`() {
         assertEquals(listOf("log", "a", "b"), JarOffers.lead(listOf("a", "b"), { it == "log" }) { "log" })
         assertEquals(listOf("log", "a", "b"), JarOffers.lead(listOf("a", "log", "b"), { it == "log" }) { error("the yml's entry wins") })

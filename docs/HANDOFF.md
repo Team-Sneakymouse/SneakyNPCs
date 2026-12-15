@@ -6,6 +6,9 @@ Reimagined NPC menus that run beside the old `NPCGui` menus, which stay untouche
 ## Status (2026-12-10): bank page
 The bank row opens a new bank page (`screens3/Npc3Bank.kt`, art E20D-E20E, preview `docs/npc3_bank_preview.png`), after Dani's approved mock-up (rawbtv-memes `pages/bank-mockup`): a one-row bank box (label and amount on one line), word buttons under it that ask for an amount in a Paper dialog (`Npc3BankDialog.kt`), three-row boxes for what the player carries (with its coins and notes) and the wallet, two arrows between them (row 4: cash into wallet, row 5: wallet into cash), and the bank's Dragon Coins over the hidden inventory. Amounts use SneakyEconomy's `MoneyText`; its money symbols are in the line fonts from y 6 down (`Npc3Text.money`). The old chest bank (`BankMenu` pages, `BankNoteListener`) is gone; what each button does is in `docs/integrations.md` ("Bank"). Untested in game: the dialog, the fonts and the symbols have only been seen as code and the preview.
 
+## Status (2026-12-15): Posy Thistledown, the Grove's florist
+The first NPC that ships whole in the jar: `src/main/resources/npc/PosyThistledown.yml`, listed in `ConfigManager.JAR_NPCS` (a server file of the same name replaces it). She sells SneakyGardening's plots, can and scythe (`JarOffers`, Rob's prices: 500 / 1,200 / 8,750 / 300 / 1,000 gold) and seeds at 10 pennies. Those items have no stored value, so no shop buys them back. Her skin is drawn by `skins/npc/posy_thistledown.py` in the workspace. Not placed in game yet, untested.
+
 ## Status (2026-12-15): offers from the jar
 `screens3/JarOffers.kt` hard-codes offers that lead a shop, ahead of the server's `npc/<id>.yml` items: Mr. Chapeau's Christmas Supplies (`shop2`) opens with SneakyChristmas's Home Yule Log, 1,555 gold. Untested in game.
 

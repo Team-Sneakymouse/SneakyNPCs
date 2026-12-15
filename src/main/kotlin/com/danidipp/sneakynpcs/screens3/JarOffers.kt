@@ -16,6 +16,13 @@ internal object JarOffers {
         // Mr. Chapeau's Christmas Supplies open with the Home Yule Log (Rob, 2026-12-15), SneakyChristmas's placeable
         // log at its own value (its yule/item/ItemPrices.kt)
         JarOffer("MrChapeau", "shop2", "item-sneakyyule-home-log", ShopPrice("gold", 1555)),
+        // Posy's garden goods, SneakyGardening's items (prices Rob, 2026-12-15). They carry no stored value, so no NPC
+        // buys them back.
+        JarOffer("PosyThistledown", "shop", "item-gardenPlotSmall", ShopPrice("gold", 500)),
+        JarOffer("PosyThistledown", "shop", "item-gardenPlotMedium", ShopPrice("gold", 1200)),
+        JarOffer("PosyThistledown", "shop", "item-gardenPlotLarge", ShopPrice("gold", 8750)),
+        JarOffer("PosyThistledown", "shop", "item-wateringCan", ShopPrice("gold", 300)),
+        JarOffer("PosyThistledown", "shop", "item-scythe", ShopPrice("gold", 1000)),
     )
 
     fun firstIn(npcId: String, shopKey: String?): List<JarOffer> =

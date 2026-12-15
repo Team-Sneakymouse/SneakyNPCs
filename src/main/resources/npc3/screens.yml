@@ -121,3 +121,4 @@ UrVirgoSunsword: { name: "Virgo Sunsword", title: "Former Grand Paladin", portra
 UrJenathornBarringster: { name: "Jenathorn Barringster", title: "Sandcastle Architect", portrait: ur_jenathorn_barringster }
 UrCeciliaBriggs: { name: "Cecilia Briggs", title: "Dodgeball Champion", portrait: ur_cecilia_briggs }
 UrFoxSunsword: { name: "Fox Sunsword", title: "Mother of Six", portrait: ur_fox_sunsword }
+PosyThistledown: { name: "Posy Thistledown", title: "Grove Florist", portrait: posy }

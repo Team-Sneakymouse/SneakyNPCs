@@ -1,0 +1,129 @@
+{
+  "npc": "PosyThistledown",
+  "label": "Talk",
+  "hint": "Have a word with Posy",
+  "voice": {
+    "sound": "minecraft:block.note_block.bit",
+    "pitch": 1.3,
+    "variance": 0.15,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "posy_met"
+        }
+      ]
+    },
+    {
+      "node": "greet"
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Mind the seedlings! Oh, you're fine. I'm Posy Thistledown. If it grows, I've either sold it or apologised to it. And you are?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "posy_met"
+        }
+      ],
+      "options": [
+        {
+          "id": "fm_name",
+          "text": "I'm {name}. I like flowers.",
+          "next": "greet"
+        },
+        {
+          "id": "fm_how",
+          "text": "How do I grow things?",
+          "next": "grow"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "Hello again, {name}! Everything's blooming except the rent. What can I do for you?",
+      "options": [
+        {
+          "id": "gr_wares",
+          "text": "Show me your wares.",
+          "next": "@hub"
+        },
+        {
+          "id": "gr_grow",
+          "text": "How do I grow things?",
+          "next": "grow"
+        },
+        {
+          "id": "gr_bye",
+          "text": "Just smelling the flowers."
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "grow": {
+      "text": "Seed in the soil, one good drink, then leave it be for an hour. It won't tell you what it is until it's nearly done. Neither will I. I never know either.",
+      "options": [
+        {
+          "id": "gw_whole",
+          "text": "Can I keep a flower whole?",
+          "next": "whole"
+        },
+        {
+          "id": "gw_odd",
+          "text": "Grown anything odd?",
+          "next": "odd"
+        },
+        {
+          "id": "gw_back",
+          "text": "Let's talk about something else.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "whole": {
+      "text": "Hit it and you get petals. Crouch down and be polite about it, and it comes up roots and all. Looks lovely in a pot.",
+      "options": [
+        {
+          "id": "wh_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "odd": {
+      "text": "Grapes, but only here in the Grove. And once a plant that made the whole street very relaxed. The paladins took that one. They were gone for hours.",
+      "options": [
+        {
+          "id": "od_back",
+          "text": "I'll bet they were.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    }
+  }
+}

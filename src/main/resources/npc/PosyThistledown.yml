@@ -1,0 +1,17 @@
+# The Grove's florist. Ships in the jar (ConfigManager.JAR_NPCS); a plugins/SneakyNPCs/npc/PosyThistledown.yml on the
+# server would replace it. Her garden plots, watering can and scythe are SneakyGardening's: screens3/JarOffers.kt, so the
+# shop still opens without that plugin.
+style: posythistledown
+friendship: false # not implemented
+wallet: # small on purpose: enough for an afternoon's petals
+  currency: gold
+  max: 100
+  restockInterval: 1800
+  restockAmount: 1
+rootMenu:
+  type: shop
+  bankDisplay: [gold, silver, penny]
+  items:
+    - item: item-seeds # worth 1 penny, which is what any shop pays for one
+      buyStacks: true
+      price: { currency: penny, amount: 10 }

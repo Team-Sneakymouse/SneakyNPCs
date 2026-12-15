@@ -1116,6 +1116,11 @@ internal data class ParsedShopMenuItem(
 )
 
 class ConfigManager(private val plugin: SneakyNPCs) {
+    companion object {
+        /** NPCs whose file ships in the jar (`src/main/resources/npc/<id>.yml`), not on the server. */
+        val JAR_NPCS = listOf("PosyThistledown")
+    }
+
     val configs: MutableMap<String, NPC> = mutableMapOf()
     var latestAvailabilityReport: ShopOfferAvailabilityReport = ShopOfferAvailabilityReport(currentShopDate())
         private set
@@ -1155,17 +1160,23 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                 plugin.logger.info("Created example NPC file at ${exampleFile.absolutePath}")
             }
 
-            plugin.logger.info("Processing ${files.size} NPC config files")
+            // NPCs that ship in the jar, so dev and live get them with the plugin; a server file of the same name replaces one
+            val jarNpcs = JAR_NPCS.filter { id -> files.none { it.nameWithoutExtension.equals(id, ignoreCase = true) } }
+            val sources = files.map { file ->
+                NpcSource(file.nameWithoutExtension, file.name, file.absolutePath) { YamlConfiguration.loadConfiguration(file) }
+            } + jarNpcs.map { id -> NpcSource(id, "$id.yml", "jar: npc/$id.yml") { jarNpc(id) } }
+
+            plugin.logger.info("Processing ${files.size} NPC config files and ${jarNpcs.size} from the jar")
             val loadedConfigs = mutableMapOf<String, NPC>()
             val allErrors = mutableListOf<ConfigErrorInfo>()
             val allWarnings = mutableListOf<ConfigErrorInfo>()
             var oldMoneyRewards = 0
             var oldMoneyFiles = 0
 
-            for (file in files) {
+            for (file in sources) {
                 try {
-                    val npcYaml = YamlConfiguration.loadConfiguration(file)
-                    val npcId = file.nameWithoutExtension
+                    val npcYaml = file.read()
+                    val npcId = file.npcId
                     val npcAvailabilityReport = ShopOfferAvailabilityReportAccumulator(shopDate)
                     val warnings = mutableListOf<Component>()
                     val (config, errors) = parseNPC(npcId, npcYaml, shopDate, npcAvailabilityReport, warnings)
@@ -1197,8 +1208,8 @@ class ConfigManager(private val plugin: SneakyNPCs) {
                     availabilityReport.merge(npcAvailabilityReport)
                 } catch (e: Exception) {
                     val errorInfo = ConfigErrorInfo(
-                        sourceId = file.nameWithoutExtension,
-                        title = validationTitle("Config file '${file.name}'", file.absolutePath),
+                        sourceId = file.npcId,
+                        title = validationTitle("Config file '${file.name}'", file.path),
                         errors = listOf(validationDetail("load", "Exception: ${e.message ?: "Unknown error"}")),
                         exception = e
                     )
@@ -1254,6 +1265,13 @@ class ConfigManager(private val plugin: SneakyNPCs) {
         if (!plugin.dataFolder.mkdirs()) {
             throw IllegalStateException("Failed to create data folder ${plugin.dataFolder.absolutePath}")
         }
+    }
+
+    private class NpcSource(val npcId: String, val name: String, val path: String, val read: () -> YamlConfiguration)
+
+    private fun jarNpc(id: String): YamlConfiguration {
+        val stream = plugin.getResource("npc/$id.yml") ?: throw IllegalStateException("npc/$id.yml is not in the plugin jar")
+        return stream.reader(Charsets.UTF_8).use(YamlConfiguration::loadConfiguration)
     }
 
     private fun ensureResourceConfig(resourceName: String, outputDir: File): File {

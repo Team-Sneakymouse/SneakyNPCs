@@ -16,8 +16,8 @@ import java.io.InputStreamReader
 
 /** What a hub row does when it's clicked. */
 internal sealed interface Npc3Action {
-    /** opens the Screens 3 shop on this shop menu */
-    data class Shop(val menu: ShopMenu) : Npc3Action
+    /** opens the Screens 3 shop on this shop menu; [key] is its screens.yml name (shop, shop2, shop3) */
+    data class Shop(val menu: ShopMenu, val key: String) : Npc3Action
     /**
      * the quest log; if this NPC has a quest the character can hand in right now, their talk at its turn-in instead.
      * It took Sell's place (Rob, 2026-12-03): selling works in Browse wares.
@@ -95,7 +95,7 @@ internal data class Npc3Config(
                 when (menu) {
                     is ShopMenu -> {
                         shopIndex++
-                        options += Npc3Option(custom ?: if (shops.size > 1) "Wares $shopIndex" else "Browse wares", "See what's for sale", Material.CHEST, Npc3Action.Shop(menu), icons?.getString(key) ?: WARES_ICON)
+                        options += Npc3Option(custom ?: if (shops.size > 1) "Wares $shopIndex" else "Browse wares", "See what's for sale", Material.CHEST, Npc3Action.Shop(menu, key), icons?.getString(key) ?: WARES_ICON)
                     }
                     is ExternalMenu -> others += Npc3Option(custom ?: externalLabel(menu), labels?.getString("${key}_hint") ?: "Step this way", Material.ENDER_EYE, Npc3Action.Legacy(menu))
                     else -> others += legacy(menu, custom)

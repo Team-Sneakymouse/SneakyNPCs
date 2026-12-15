@@ -1,0 +1,49 @@
+package com.danidipp.sneakynpcs.screens3
+
+import com.danidipp.sneakynpcs.menus.ShopMenuItem
+import com.danidipp.sneakynpcs.shop.ShopPrice
+import com.sneakyitems.api.SneakyItemsAPI
+
+/**
+ * Offers hard-coded here instead of in the server's npc/<id>.yml, so they ship to dev and live with the jar. Each one
+ * leads its shop; the yml's own offers keep their order behind it. Shops are named like the rows in npc3/screens.yml
+ * (shop, shop2, shop3).
+ */
+internal object JarOffers {
+    data class JarOffer(val npcId: String, val shopKey: String, val itemId: String, val price: ShopPrice)
+
+    val FIRST = listOf(
+        // Mr. Chapeau's Christmas Supplies open with the Home Yule Log (Rob, 2026-12-15), SneakyChristmas's placeable
+        // log at its own value (its yule/item/ItemPrices.kt)
+        JarOffer("MrChapeau", "shop2", "item-sneakyyule-home-log", ShopPrice("gold", 1555)),
+    )
+
+    fun firstIn(npcId: String, shopKey: String?): List<JarOffer> =
+        FIRST.filter { it.npcId.equals(npcId, ignoreCase = true) && it.shopKey == shopKey }
+
+    /** [offers] led by this shop's jar offers. One whose item SneakyItems doesn't know (its plugin is off) isn't shown. */
+    fun withFirst(npcId: String, shopKey: String?, offers: List<ShopMenuItem>): List<ShopMenuItem> =
+        firstIn(npcId, shopKey).asReversed().fold(offers) { list, jar ->
+            lead(list, { it.itemId.equals(jar.itemId, ignoreCase = true) }) { offer(jar) }
+        }
+
+    /** [items] with the one that [matches] moved to the front (the yml's own entry wins), else [make]'s put there. */
+    fun <T : Any> lead(items: List<T>, matches: (T) -> Boolean, make: () -> T?): List<T> {
+        val first = items.firstOrNull(matches) ?: make() ?: return items
+        return listOf(first) + items.filterNot(matches)
+    }
+
+    private fun offer(jar: JarOffer): ShopMenuItem? {
+        val item = SneakyItemsAPI.getByInternalName(jar.itemId) ?: return null
+        return ShopMenuItem(
+            itemId = jar.itemId,
+            magicItem = item,
+            stockEntryId = "jar_" + jar.itemId,
+            buyStacks = false,
+            requirements = emptyList(),
+            price = jar.price,
+            priceFromConfig = true,
+            limits = null,
+        )
+    }
+}

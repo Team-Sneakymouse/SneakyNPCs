@@ -65,5 +65,6 @@ class Npc3ConfigTest {
         assertEquals(Npc3Config.QUESTS_ICON, config.options[0].iconModel)
         assertEquals(Npc3Config.WARES_ICON, config.options[1].iconModel)
         assertEquals("lom:district_crest_brickton", config.options[2].iconModel)
+        assertEquals(listOf("shop", "shop2"), config.options.mapNotNull { (it.action as? Npc3Action.Shop)?.key })
     }
 }

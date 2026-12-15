@@ -264,7 +264,8 @@ internal class Npc3Screen(
     private fun visibleOffers(): List<ShopMenuItem> {
         val shop = shop ?: return emptyList()
         val evaluation = ShopRequirementEvaluation(player, reputation())
-        val offers = shop.items.filter { plugin.requirementService.offerVisible(it.requirements, evaluation) }
+        val key = config.options.firstNotNullOfOrNull { (it.action as? Npc3Action.Shop)?.takeIf { a -> a.menu === shop }?.key }
+        val offers = JarOffers.withFirst(npc.id, key, shop.items.filter { plugin.requirementService.offerVisible(it.requirements, evaluation) })
         // every NPC sells the Questing Journal at the end of their first shop (Rob, 2026-12-03)
         return if (shop === firstShop) QuestingJournal.withJournal(offers) else offers
     }

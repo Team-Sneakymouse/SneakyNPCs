@@ -32,9 +32,10 @@ import org.bukkit.inventory.ItemStack
 
 /**
  * The bank page (an NPC's bank row): three boxes always in sight, what is in the bank, what the player carries in
- * coins and notes, and the worn character's wallet, with word buttons between them that move money, and the bank's
- * Dragon Coins, which stay here. Drawn like the other NPC screens: the window and the words are the title
- * (tools/npc3_art.py), the player's inventory is hidden under it ([Npc3Mask]), and the exact amounts and what each
+ * coins and notes, and the worn character's wallet, with word buttons between them that move money, two arrows between
+ * the cash and the wallet (cash into wallet, wallet into cash), and the bank's Dragon Coins, which stay here. Drawn
+ * like the other NPC screens: the window and the words are the title (tools/npc3_art.py), the player's inventory is
+ * hidden under it ([Npc3Mask]), and the exact amounts and what each
  * button does are in the hover texts. A button asks how much in a dialog ([Npc3BankDialog]), which closes the window;
  * after the dialog the page opens again with the new amounts. No hidden keys: every click on a button is the same.
  * Esc goes back to the NPC's hub.
@@ -96,8 +97,11 @@ internal class Npc3Bank(
         t.right(Npc3Layout.RIGHT, 6, Npc3Text.fit(s.name, NAME_ROOM), MUTED)
         t.art(Npc3Layout.BANK_BOTTOM, 0)
 
-        t.center(BANK_X, 24, "In the bank", MUTED)
-        amount(t, BANK_X, 36, s.bank, BANK_ROOM)
+        // the bank box is one line: its label on the left, the amount on the right
+        t.text(BANK_LEFT, BANK_Y, "In the bank", MUTED)
+        val banked = s.bank?.let(MoneyText::compactString)
+        if (banked == null || Npc3Text.width(banked) > BANK_ROOM) t.right(BANK_RIGHT, BANK_Y, if (banked == null) NOT_LOADED else "Hover to see", MUTED)
+        else t.moneyRight(BANK_RIGHT, BANK_Y, banked, CREAM)
 
         // every button needs a character worn; without one its words are greyed
         val words = if (s.character) GOLD else MUTED
@@ -108,9 +112,13 @@ internal class Npc3Bank(
 
         t.center(CASH_X, BOX_LABEL_Y, "You carry", MUTED)
         amount(t, CASH_X, BOX_AMOUNT_Y, s.carried.total, BOX_ROOM)
+        split(t, SPLIT_Y, "Coins", s.carried.coins)
+        split(t, SPLIT_Y + SPLIT_STEP, "Notes", s.carried.notes)
         t.center(WALLET_X, BOX_LABEL_Y, "Wallet", MUTED)
         if (s.character) amount(t, WALLET_X, BOX_AMOUNT_Y, s.wallet, BOX_ROOM)
         else t.center(WALLET_X, BOX_AMOUNT_Y, "No character", MUTED)
+        t.center(WALLET_X, SPLIT_Y, "Pays prices after", MUTED)
+        t.center(WALLET_X, SPLIT_Y + SPLIT_STEP, "what you carry", MUTED)
 
         t.text(Npc3Layout.PANEL_LEFT, DRAGON_Y, "Dragon Coins", MUTED)
         val dragon = s.dragonCoins
@@ -129,10 +137,18 @@ internal class Npc3Bank(
         else t.moneyCenter(x, y, text, CREAM)
     }
 
+    /** A line under the cash box's rule: what part of the carried cash is [label], its amount on the right. */
+    private fun split(t: Npc3Text, y: Int, label: String, money: Money) {
+        t.text(CASH_LEFT, y, label, MUTED)
+        val text = MoneyText.compactString(money)
+        if (Npc3Text.width(text) > SPLIT_ROOM) t.right(CASH_RIGHT, y, "Hover", MUTED)
+        else t.moneyRight(CASH_RIGHT, y, text, CREAM)
+    }
+
     private fun fill(inv: Inventory, s: Shown) {
         inv.clear()
         val bankBox = tip("In the bank", sub("Accessible to all characters", "Prices are never paid from it") + amountLines(s.bank))
-        for (row in 0..1) for (col in 2..6) inv.setItem(Npc3Layout.slot(col, row), bankBox)
+        for (col in 1..7) inv.setItem(Npc3Layout.slot(col, 0), bankBox)
 
         val noCharacter = if (s.character) emptyList() else listOf(Line(NO_CHARACTER, NamedTextColor.RED))
         val depositCash = tip("Deposit cash", sub("Everything you carry, or an amount you type.") + noCharacter)
@@ -140,12 +156,12 @@ internal class Npc3Bank(
         val depositWallet = tip("Deposit from wallet", sub("Asks how much.") + noCharacter)
         val withdrawWallet = tip("Withdraw to wallet", sub("Asks how much.") + noCharacter)
         for (col in 0..3) {
-            inv.setItem(Npc3Layout.slot(col, 2), depositCash)
-            inv.setItem(Npc3Layout.slot(col, 3), withdrawCash)
+            inv.setItem(Npc3Layout.slot(col, DEPOSIT_ROW), depositCash)
+            inv.setItem(Npc3Layout.slot(col, WITHDRAW_ROW), withdrawCash)
         }
         for (col in 5..8) {
-            inv.setItem(Npc3Layout.slot(col, 2), depositWallet)
-            inv.setItem(Npc3Layout.slot(col, 3), withdrawWallet)
+            inv.setItem(Npc3Layout.slot(col, DEPOSIT_ROW), depositWallet)
+            inv.setItem(Npc3Layout.slot(col, WITHDRAW_ROW), withdrawWallet)
         }
 
         val c = s.carried
@@ -156,11 +172,14 @@ internal class Npc3Bank(
         ))
         val walletBox = if (s.character) tip("${s.name}'s wallet", amountLines(s.wallet) + listOf(Line(""), Line("Pays prices after what you carry", NamedTextColor.GRAY))) else tip("Wallet", noCharacter)
         val cashToWallet = tip("Cash into wallet", sub("Puts the coins and notes you carry", "into your wallet, without the bank.") + noCharacter)
-        for (row in 4..5) {
+        val walletToCash = tip("Wallet into cash", sub("Takes money from your wallet as coins", "or as bank notes. Asks how much.") + noCharacter)
+        for (row in 3..5) {
             for (col in 0..3) inv.setItem(Npc3Layout.slot(col, row), cashBox)
-            inv.setItem(Npc3Layout.slot(4, row), cashToWallet)
             for (col in 5..8) inv.setItem(Npc3Layout.slot(col, row), walletBox)
         }
+        // the two arrows between the boxes, one slot each
+        inv.setItem(Npc3Layout.slot(4, CASH_TO_WALLET_ROW), cashToWallet)
+        inv.setItem(Npc3Layout.slot(4, WALLET_TO_CASH_ROW), walletToCash)
     }
 
     /** The 36 items over the hidden inventory: the Dragon Coins row and the close button. */
@@ -203,11 +222,12 @@ internal class Npc3Bank(
         val row = raw / 9
         val col = raw % 9
         val action = when {
-            row == 2 && col <= 3 -> Npc3BankDialog.Action.DEPOSIT_CASH
-            row == 3 && col <= 3 -> Npc3BankDialog.Action.WITHDRAW_CASH
-            row == 2 && col >= 5 -> Npc3BankDialog.Action.DEPOSIT_WALLET
-            row == 3 && col >= 5 -> Npc3BankDialog.Action.WITHDRAW_WALLET
-            row >= 4 && col == 4 -> Npc3BankDialog.Action.CASH_TO_WALLET
+            row == DEPOSIT_ROW && col <= 3 -> Npc3BankDialog.Action.DEPOSIT_CASH
+            row == WITHDRAW_ROW && col <= 3 -> Npc3BankDialog.Action.WITHDRAW_CASH
+            row == DEPOSIT_ROW && col >= 5 -> Npc3BankDialog.Action.DEPOSIT_WALLET
+            row == WITHDRAW_ROW && col >= 5 -> Npc3BankDialog.Action.WITHDRAW_WALLET
+            row == CASH_TO_WALLET_ROW && col == 4 -> Npc3BankDialog.Action.CASH_TO_WALLET
+            row == WALLET_TO_CASH_ROW && col == 4 -> Npc3BankDialog.Action.WALLET_TO_CASH
             else -> return
         }
         if (!bank.hasCharacter(player)) {
@@ -230,19 +250,33 @@ internal class Npc3Bank(
 
     companion object Listener : org.bukkit.event.Listener {
         private const val CLOSE = 27 + 4
-        /** centres of the bank box, the cash side and the wallet side */
-        private const val BANK_X = 88
+        /** the rows of the buttons and of the two arrows (col 4) between the cash and wallet boxes */
+        private const val DEPOSIT_ROW = 1
+        private const val WITHDRAW_ROW = 2
+        private const val CASH_TO_WALLET_ROW = 3
+        private const val WALLET_TO_CASH_ROW = 5
+        /** the bank box's one line: its label from the left, the amount to the right */
+        private const val BANK_LEFT = 32
+        private const val BANK_RIGHT = 144
+        private const val BANK_Y = 23
+        /** centres of the cash side and the wallet side */
         private const val CASH_X = 43
         private const val WALLET_X = 133
+        /** the cash box's coins and notes lines, under its rule */
+        private const val CASH_LEFT = 12
+        private const val CASH_RIGHT = 74
         /** the buttons' words sit right of centre, beside the arrow drawn on them */
         private const val ARROW_ROOM = 5
-        private const val DEPOSIT_Y = 58
-        private const val WITHDRAW_Y = 76
-        private const val BOX_LABEL_Y = 96
-        private const val BOX_AMOUNT_Y = 108
+        private const val DEPOSIT_Y = 40
+        private const val WITHDRAW_Y = 58
+        private const val BOX_LABEL_Y = 77
+        private const val BOX_AMOUNT_Y = 88
+        private const val SPLIT_Y = 103
+        private const val SPLIT_STEP = 10
         private const val DRAGON_Y = 143
-        private const val BANK_ROOM = 84
+        private const val BANK_ROOM = 67
         private const val BOX_ROOM = 66
+        private const val SPLIT_ROOM = 38
         private const val NAME_ROOM = 110
         private const val NOT_LOADED = "Not loaded yet"
         /** a balance that isn't loaded yet: never shown as zero */

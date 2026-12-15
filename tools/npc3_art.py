@@ -494,17 +494,18 @@ def journal(pal=BOOK):
     return split(im)
 
 
-# Bank page (Npc3Bank), laid out like the approved mock-up (rawbtv-memes pages/bank-mockup) on the slot grid: the bank
-# box over rows 0-1 cols 2-6, word buttons over rows 2-3 (cash: cols 0-3, wallet: cols 5-8), the cash and wallet boxes
-# over rows 4-5 with the cash-into-wallet arrow in col 4 between them, the Dragon Coins row and two hints over the
-# hidden inventory, and the close box on the hotbar.
-BANK_BOX = (42.5, 19.5, 133.5, 51.5)
-BANK_BUTTONS = (((7, 54.5, 79, 69.5), True), ((7, 72.5, 79, 87.5), False),
-                ((97, 54.5, 169, 69.5), True), ((97, 72.5, 169, 87.5), False))   # (box, up: deposit)
-CASH_BOX = (7, 91.5, 79, 121.5)
-WALLET_BOX = (97, 91.5, 169, 121.5)
-BANK_ARROW = (80, 98)   # the arrow button's item corner: a socket over col 4, between the two boxes
-BANK_PIPES = ((42.5, 40), (133.5, 136))   # (box edge, x the pipe runs down at) to the Deposit buttons
+# Bank page (Npc3Bank), laid out on the slot grid: the bank box over row 0 cols 1-7 (label and amount on one line),
+# word buttons over rows 1-2 (cash: cols 0-3, wallet: cols 5-8), the cash and wallet boxes over rows 3-5 with two arrow
+# buttons in col 4 between them (row 3: cash into wallet, row 5: wallet into cash), the Dragon Coins row and two hints
+# over the hidden inventory, and the close box on the hotbar.
+BANK_BOX = (25.5, 19.5, 150.5, 33.5)
+BANK_BUTTONS = (((7, 36.5, 79, 51.5), True), ((7, 54.5, 79, 69.5), False),
+                ((97, 36.5, 169, 51.5), True), ((97, 54.5, 169, 69.5), False))   # (box, up: deposit)
+CASH_BOX = (7, 72.5, 79, 123.5)
+WALLET_BOX = (97, 72.5, 169, 123.5)
+BOX_RULE_Y = 99   # the rule in the cash and wallet boxes, under the amount
+BANK_ARROWS = (((80, 72), False), ((80, 108), True))   # (item corner, left): one socket each over col 4, rows 3 and 5
+BANK_PIPES = ((25.5, 16), (150.5, 160))   # (box edge, x the pipe runs down at) to the Deposit buttons
 
 
 def money_box(im, box, pal=GOATTOWN):
@@ -545,10 +546,12 @@ def bank(pal=GOATTOWN):
     for box, up in BANK_BUTTONS:
         plaque(im, box, pal)
         updown(im, box[0] + 10, (box[1] + box[3]) / 2, up, pal)
-    money_box(im, CASH_BOX, pal)
-    money_box(im, WALLET_BOX, pal)
-    socket(im, *BANK_ARROW, pal)
-    chevron(im, *BANK_ARROW, left=False, pal=pal, shaft=True)
+    for box in (CASH_BOX, WALLET_BOX):
+        money_box(im, box, pal)
+        rule(im, box[0] + 8, box[2] - 8, BOX_RULE_Y, pal)
+    for (x, y), left in BANK_ARROWS:
+        socket(im, x, y, pal)
+        chevron(im, x, y, left=left, pal=pal, shaft=True)
     strap(im, pal)
     close_box(im, pal)
     return split(im)
@@ -1070,15 +1073,21 @@ def bank_preview(path, built, assets):
     out.alpha_composite(art["bank_bottom"], (pad * S, (pad + TOP_H) * S))
     draw(out, ncells, nwidths, pad + 9, pad + NAME_Y, "Bank", GOLD, NAME_H, NAME_CELL)
     R(167, 6, "Lionel", MUTED)
-    C(88, 24, "In the bank", MUTED)
-    C(88, 36, "13.1k" + gold, CREAM)                 # 13,164 gold 5 silver 20 pennies
+    T(32, 23, "In the bank", MUTED)
+    R(144, 23, "13.1k" + gold, CREAM)                # 13,164 gold 5 silver 20 pennies
     for x, words in ((43, GOLD), (133, GOLD)):
-        C(x + 5, 58, "Deposit", words)
-        C(x + 5, 76, "Withdraw", words)
-    C(43, 96, "You carry", MUTED)
-    C(43, 108, "1k" + gold, CREAM)                   # 1,003 gold 12 silver
-    C(133, 96, "Wallet", MUTED)
-    C(133, 108, "1.28k" + gold, CREAM)               # 1,288 gold 20 silver
+        C(x + 5, 40, "Deposit", words)
+        C(x + 5, 58, "Withdraw", words)
+    C(43, 77, "You carry", MUTED)
+    C(43, 88, "1k" + gold, CREAM)                    # 1,003 gold 12 silver
+    T(12, 103, "Coins", MUTED)
+    R(74, 103, "3" + gold, CREAM)                    # 3 gold 12 silver
+    T(12, 113, "Notes", MUTED)
+    R(74, 113, "1k" + gold, CREAM)                   # a 1k Gold note
+    C(133, 77, "Wallet", MUTED)
+    C(133, 88, "1.28k" + gold, CREAM)                # 1,288 gold 20 silver
+    C(133, 103, "Pays prices after", MUTED)
+    C(133, 113, "what you carry", MUTED)
     T(8, 128, "Inventory", LABEL_GREY)
     T(10, 143, "Dragon Coins", MUTED)
     R(166, 143, "417" + dragon, CREAM)

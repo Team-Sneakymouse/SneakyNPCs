@@ -290,6 +290,7 @@ class NpcMoneyTest {
         assertEquals(Answer.NoCharacter, money.depositCash(stranger, gold(1)))
         assertEquals(Answer.NoCharacter, money.cashToWallet(stranger, gold(1)))
         assertEquals(Answer.NoCharacter, money.cashToWallet(stranger, mapOf("money-gold" to 1)))
+        assertEquals(Answer.NoCharacter, money.walletToCash(stranger, mapOf("money-gold" to 1)))
         assertEquals(5 * GOLD, eco.carriedValue(stranger, COIN))
     }
 
@@ -302,6 +303,20 @@ class NpcMoneyTest {
         assertEquals(7 * GOLD - 51, eco.get(bank))
         assertEquals(Optional.of(player), eco.journal.single().by())
         assertEquals(NpcMoney.BANK_WITHDRAW, eco.journal.single().reason())
+    }
+
+    @Test
+    fun `coins and notes come out of the worn character's wallet, and the bank stays as it was`() {
+        eco.set(wallet, 2000 * GOLD)
+        eco.set(bank, 7 * GOLD)
+        val items = mapOf("item-goldNote1k" to 1, "money-silver" to 2)
+        assertEquals(Answer.Done(items = items), money.walletToCash(player, items))
+        assertEquals(1000 * GOLD - 100, eco.get(wallet))
+        assertEquals(7 * GOLD, eco.get(bank))
+        assertEquals(Optional.of(player), eco.journal.single().by())
+        assertEquals(NpcMoney.WALLET_TO_CASH, eco.journal.single().reason())
+        assertIs<Answer.Refused>(money.walletToCash(player, mapOf("item-goldNote1k" to 1)))
+        assertEquals(1000 * GOLD - 100, eco.get(wallet))
     }
 
     @Test

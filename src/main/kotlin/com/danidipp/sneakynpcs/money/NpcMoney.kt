@@ -32,7 +32,7 @@ import java.util.logging.Logger
  *   the NPC's till allows. The till is SneakyNPCs' own number, not an account (statement 67).
  * - **The bank counter** is the only place that names the bank (statement 21): carried cash in, all of it
  *   ([Counter.takeCash]) or an amount ([Counter.charge] without the wallet), wallet money in and out ([Books.post]),
- *   coins and notes out ([Counter.issue] from their bank), and carried cash into the wallet without the bank.
+ *   coins and notes out ([Counter.issue] from their bank or the wallet), and carried cash into the wallet without the bank.
  * - **Quests** hand out cash items from `world/sneakynpcs:quest`, take them into `world/sneakynpcs:quest-cost`, and
  *   pay rewards that name an old money variable from `world/sneakynpcs:quest`.
  *
@@ -283,6 +283,12 @@ class NpcMoney(
         return issue(player, items, Account.bank(player), BANK_WITHDRAW)
     }
 
+    /** The coins or notes [player] names come out of the worn character's wallet as items, which the caller hands over. */
+    fun walletToCash(player: UUID, items: Map<String, Int>): Answer {
+        val wallet = wallet(player) ?: return Answer.NoCharacter
+        return issue(player, items, wallet, WALLET_TO_CASH)
+    }
+
     // ------------------------------------------------------------------ quests
 
     /** Cash items a quest or a dialogue gives [player], made from `world/sneakynpcs:quest`; the caller hands them over. */
@@ -445,6 +451,7 @@ class NpcMoney(
         const val BANK_DEPOSIT = "sneakynpcs:bank-deposit"
         const val BANK_WITHDRAW = "sneakynpcs:bank-withdraw"
         const val CASH_TO_WALLET = "sneakynpcs:cash-to-wallet"
+        const val WALLET_TO_CASH = "sneakynpcs:wallet-to-cash"
         const val QUEST = "sneakynpcs:quest"
         const val QUEST_COST = "sneakynpcs:quest-cost"
 

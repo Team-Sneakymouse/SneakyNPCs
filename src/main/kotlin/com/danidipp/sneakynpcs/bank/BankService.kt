@@ -36,7 +36,7 @@ data class Carried(val coins: Money, val notes: Money) {
 /**
  * The bank counter (statements 12, 21, 65): the only place in the game that names the bank. Carried coins and notes go
  * into the player's bank, all of them or an amount; wallet money of the character worn goes in and out; carried cash
- * goes into the wallet without the bank; and an amount comes out of the bank as coins or as bank notes. Everything goes
+ * goes into the wallet without the bank; and an amount comes out of the bank or the wallet as coins or as bank notes. Everything goes
  * through SneakyEconomy ([NpcMoney]). An amount of null means everything the source holds. Every method runs on the
  * main thread, and every answer is immediate.
  */
@@ -157,30 +157,44 @@ class BankService(private val plugin: SneakyNPCs) {
 
     // ------------------------------------------------------------------ cash out
 
-    /** Withdraws [amount] (the whole bank when null) as the fewest coins, if they all fit in the inventory. */
-    fun withdrawCoins(player: Player, amount: Money?): BankOutcome {
-        val bank = bankBalance(player) ?: return notLoaded()
-        val wanted = amount ?: bank
-        if (!wanted.isPositive) return BankOutcome.failed("Your bank account is empty.")
-        if (wanted > bank) return refused(Answer.Short(wanted.minus(bank)))
+    /** Where cash comes out of: the player's bank, or the worn character's wallet. */
+    enum class Source(val from: String, val empty: String, val notLoaded: String) {
+        BANK("from the bank", "Your bank account is empty.", "Your bank account isn't loaded yet; try again in a moment."),
+        WALLET("from your wallet", "Your wallet is empty.", "Your wallet isn't loaded yet; try again in a moment."),
+    }
+
+    /** What [source] holds; null while it isn't loaded yet. */
+    private fun balance(player: Player, source: Source): Money? = when (source) {
+        Source.BANK -> bankBalance(player)
+        Source.WALLET -> walletBalance(player)
+    }
+
+    /** Withdraws [amount] (all of [source] when null) as the fewest coins, if they all fit in the inventory. */
+    fun withdrawCoins(player: Player, amount: Money?, source: Source): BankOutcome {
+        if (!hasCharacter(player)) return refused(Answer.NoCharacter)
+        val holds = balance(player, source) ?: return BankOutcome.failed(source.notLoaded)
+        val wanted = amount ?: holds
+        if (!wanted.isPositive) return BankOutcome.failed(source.empty)
+        if (wanted > holds) return refused(Answer.Short(wanted.minus(holds)))
         val coins = try {
             money.coinsFor(wanted)
         } catch (tooMany: ArithmeticException) { // more of one coin than an inventory count can say
             return BankOutcome.failed(INVENTORY_FULL)
         }
-        return handOut(player, coins, words("You withdrew ", wanted, " as coins."))
+        return handOut(player, coins, source, words("You withdrew ", wanted, " ${source.from} as coins."))
     }
 
     /**
-     * Withdraws [amount] (the whole bank, as gold, when null): of each coin typed, its whole thousands as the fewest of
+     * Withdraws [amount] (all of [source], as gold, when null): of each coin typed, its whole thousands as the fewest of
      * that coin's notes, the rest as coins, if they all fit in the inventory. If no coin reaches a thousand nothing moves.
      */
-    fun withdrawNotes(player: Player, amount: TypedAmount.Of?): BankOutcome {
-        val bank = bankBalance(player) ?: return notLoaded()
-        val wanted = amount?.money ?: bank
+    fun withdrawNotes(player: Player, amount: TypedAmount.Of?, source: Source): BankOutcome {
+        if (!hasCharacter(player)) return refused(Answer.NoCharacter)
+        val holds = balance(player, source) ?: return BankOutcome.failed(source.notLoaded)
+        val wanted = amount?.money ?: holds
         val parts = amount?.parts ?: mapOf(BankRules.GOLD to wanted)
-        if (!wanted.isPositive) return BankOutcome.failed("Your bank account is empty.")
-        if (wanted > bank) return refused(Answer.Short(wanted.minus(bank)))
+        if (!wanted.isPositive) return BankOutcome.failed(source.empty)
+        if (wanted > holds) return refused(Answer.Short(wanted.minus(holds)))
         val unitValues = parts.keys.associateWith { money.coinUnitValue(it.unitId) ?: return misconfigured() }
         val split = try {
             BankRules.notesWithdrawal(parts, unitValues, money::faceValue, money::coinsFor)
@@ -190,7 +204,7 @@ class BankService(private val plugin: SneakyNPCs) {
         val (items, rest) = split
             ?: return BankOutcome.failed(notesStart(parts.keys))
         val restWords = if (rest.isPositive) words(", ", rest, " of it as coins") else Component.empty()
-        return handOut(player, items, words("You withdrew ", wanted, " in bank notes", restWords, "."))
+        return handOut(player, items, source, words("You withdrew ", wanted, " ${source.from} in bank notes", restWords, "."))
     }
 
     /** Why no notes came out: a coin's notes start at a thousand of it. */
@@ -200,10 +214,14 @@ class BankService(private val plugin: SneakyNPCs) {
         return "${coin.plural} notes start at $thousand ${coin.plural}."
     }
 
-    /** The bank makes [items] and they go into the inventory; nothing moves unless all of them fit. */
-    private fun handOut(player: Player, items: Map<String, Int>, message: Component): BankOutcome {
+    /** [items] are made from [source] and go into the inventory; nothing moves unless all of them fit. */
+    private fun handOut(player: Player, items: Map<String, Int>, source: Source, message: Component): BankOutcome {
         if (!Pockets.fits(player, items)) return BankOutcome.failed(INVENTORY_FULL)
-        return when (val answer = money.withdrawCash(player.uniqueId, items)) {
+        val answer = when (source) {
+            Source.BANK -> money.withdrawCash(player.uniqueId, items)
+            Source.WALLET -> money.walletToCash(player.uniqueId, items)
+        }
+        return when (answer) {
             is Answer.Done -> {
                 val given = Pockets.give(player, answer.items)
                 plugin.inventoryTransactionLogger.log(player, addedItems = given)

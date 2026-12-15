@@ -1,7 +1,7 @@
-# The Grove's florist. Ships in the jar (ConfigManager.JAR_NPCS); a plugins/SneakyNPCs/npc/PosyThistledown.yml on the
-# server would replace it. Her garden plots, watering can and scythe are SneakyGardening's: screens3/JarOffers.kt, so the
+# The Grove's florist. Ships in the jar (ConfigManager.JAR_NPCS); a plugins/SneakyNPCs/npc/JessebelleBellini.yml on the
+# server would replace it. The garden plots, watering can and scythe are SneakyGardening's: screens3/JarOffers.kt, so the
 # shop still opens without that plugin.
-style: posythistledown
+style: jessebellebellini
 friendship: false # not implemented
 wallet: # small on purpose: enough for an afternoon's petals
   currency: gold

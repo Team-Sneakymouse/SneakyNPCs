@@ -1,6 +1,7 @@
 @file:Suppress("UnstableApiUsage")
 package com.danidipp.sneakynpcs.commands
 
+import com.danidipp.sneakynpcs.ConfigManager
 import com.danidipp.sneakynpcs.SneakyNPCs
 import com.danidipp.sneakynpcs.screens3.Npc3Config
 import com.danidipp.sneakynpcs.screens3.Npc3Screen
@@ -56,7 +57,8 @@ object OpenGUI3Command {
         )
     }
 
-    private fun open(sender: CommandSender, id: String, player: Player, talk: Boolean) {
+    private fun open(sender: CommandSender, typed: String, player: Player, talk: Boolean) {
+        val id = ConfigManager.currentId(typed)
         val npc = plugin.npcs[id] ?: plugin.npcs.entries.firstOrNull { it.key.equals(id, ignoreCase = true) }?.value ?: run {
             sender.sendMessage(plugin.prefix.append(Component.text("NPC with ID '$id' not found.", NamedTextColor.RED)))
             return

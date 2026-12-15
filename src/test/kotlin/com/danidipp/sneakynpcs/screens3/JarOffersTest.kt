@@ -18,7 +18,7 @@ class JarOffersTest {
     fun `the florist sells the garden goods in this order at Rob's prices`() {
         assertEquals(
             listOf("item-gardenPlotSmall" to 500, "item-gardenPlotMedium" to 12000, "item-gardenPlotLarge" to 87000, "item-wateringCan" to 300, "item-scythe" to 1000),
-            JarOffers.firstIn("PosyThistledown", "shop").map { it.itemId to it.price.amount },
+            JarOffers.firstIn("JessebelleBellini", "shop").map { it.itemId to it.price.amount },
         )
         for (id in com.danidipp.sneakynpcs.ConfigManager.JAR_NPCS) {
             assertEquals(true, javaClass.getResource("/npc/$id.yml") != null, "$id.yml ships in the jar")
@@ -40,5 +40,11 @@ class JarOffersTest {
             kegs.map { it.itemId to it.price.amount },
         )
         assertEquals(true, kegs.all { it.price.amount > com.danidipp.sneakynpcs.shop.ShopTransactionService.SELL_CAP_GOLD })
+    }
+
+    @Test
+    fun `an NPC placed under an old id opens the renamed one`() {
+        assertEquals("JessebelleBellini", com.danidipp.sneakynpcs.ConfigManager.currentId("posythistledown"))
+        assertEquals("Carl", com.danidipp.sneakynpcs.ConfigManager.currentId("Carl"))
     }
 }

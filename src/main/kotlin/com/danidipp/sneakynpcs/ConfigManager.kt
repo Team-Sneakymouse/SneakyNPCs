@@ -1118,7 +1118,12 @@ internal data class ParsedShopMenuItem(
 class ConfigManager(private val plugin: SneakyNPCs) {
     companion object {
         /** NPCs whose file ships in the jar (`src/main/resources/npc/<id>.yml`), not on the server. */
-        val JAR_NPCS = listOf("PosyThistledown", "BroganMaltbeard")
+        val JAR_NPCS = listOf("JessebelleBellini", "BroganMaltbeard")
+
+        /** Old ids of renamed NPCs, so a Citizens NPC placed with the old command still opens the same window. */
+        val RENAMED = mapOf("PosyThistledown" to "JessebelleBellini")
+
+        fun currentId(id: String): String = RENAMED.entries.firstOrNull { it.key.equals(id, ignoreCase = true) }?.value ?: id
     }
 
     val configs: MutableMap<String, NPC> = mutableMapOf()

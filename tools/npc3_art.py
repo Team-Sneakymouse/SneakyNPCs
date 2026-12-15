@@ -719,7 +719,7 @@ PORTRAITS = {
     "ur_jenathorn_barringster": "ur:jenathorn_barringster",
     "ur_cecilia_briggs": "ur:cecilia_briggs",
     "ur_fox_sunsword": "ur:fox_sunsword",
-    "posy": "ur:posy_thistledown",  # the Grove's florist (slim; not on MineSkin)
+    "jessebelle": "ur:jessebelle_bellini",  # the Grove's florist (slim; not on MineSkin)
     "brogan": "ur:brogan_maltbeard",  # the Dwarven brewmaster (classic; not on MineSkin)
 }
 PORTRAIT_ORDER = list(PORTRAITS)  # Npc3Portraits

@@ -211,7 +211,7 @@ internal object Npc3Layout {
         "ur_jenathorn_barringster",
         "ur_cecilia_briggs",
         "ur_fox_sunsword",
-        "posy",
+        "jessebelle",
         "brogan",
     )
 

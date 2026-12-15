@@ -1,7 +1,7 @@
 {
-  "npc": "PosyThistledown",
+  "npc": "JessebelleBellini",
   "label": "Talk",
-  "hint": "Have a word with Posy",
+  "hint": "Have a word with Jessebelle",
   "voice": {
     "sound": "minecraft:block.note_block.bit",
     "pitch": 1.3,
@@ -16,7 +16,7 @@
       "if": [
         {
           "type": "noflag",
-          "flag": "posy_met"
+          "flag": "jessebelle_met"
         }
       ]
     },
@@ -26,11 +26,11 @@
   ],
   "nodes": {
     "first_meeting": {
-      "text": "Mind the seedlings! Oh, you're fine. I'm Posy Thistledown. If it grows, I've either sold it or apologised to it. And you are?",
+      "text": "Mind the seedlings! Oh, you're fine. Jessebelle Bellini, like the drink, only with more compost. If it grows, I've either sold it or apologised to it. And you are?",
       "do": [
         {
           "type": "flag",
-          "flag": "posy_met"
+          "flag": "jessebelle_met"
         }
       ],
       "options": [

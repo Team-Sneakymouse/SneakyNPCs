@@ -16,13 +16,13 @@ internal object JarOffers {
         // Mr. Chapeau's Christmas Supplies open with the Home Yule Log (Rob, 2026-12-15), SneakyChristmas's placeable
         // log at its own value (its yule/item/ItemPrices.kt)
         JarOffer("MrChapeau", "shop2", "item-sneakyyule-home-log", ShopPrice("gold", 1555)),
-        // Posy's garden goods, SneakyGardening's items (prices Rob, 2026-12-15). They carry no stored value, so no NPC
+        // Jessebelle's garden goods, SneakyGardening's items (prices Rob, 2026-12-15). They carry no stored value, so no NPC
         // buys them back.
-        JarOffer("PosyThistledown", "shop", "item-gardenPlotSmall", ShopPrice("gold", 500)),
-        JarOffer("PosyThistledown", "shop", "item-gardenPlotMedium", ShopPrice("gold", 12000)),
-        JarOffer("PosyThistledown", "shop", "item-gardenPlotLarge", ShopPrice("gold", 87000)),
-        JarOffer("PosyThistledown", "shop", "item-wateringCan", ShopPrice("gold", 300)),
-        JarOffer("PosyThistledown", "shop", "item-scythe", ShopPrice("gold", 1000)),
+        JarOffer("JessebelleBellini", "shop", "item-gardenPlotSmall", ShopPrice("gold", 500)),
+        JarOffer("JessebelleBellini", "shop", "item-gardenPlotMedium", ShopPrice("gold", 12000)),
+        JarOffer("JessebelleBellini", "shop", "item-gardenPlotLarge", ShopPrice("gold", 87000)),
+        JarOffer("JessebelleBellini", "shop", "item-wateringCan", ShopPrice("gold", 300)),
+        JarOffer("JessebelleBellini", "shop", "item-scythe", ShopPrice("gold", 1000)),
         // Brogan's kegs, SneakyBrewing's items (prices Rob, 2026-12-15; its service/KegSize.kt has the same values). Far
         // over the 555 gold an NPC pays for one item, so none buys them back.
         JarOffer("BroganMaltbeard", "shop", "item-kegSmall", ShopPrice("gold", 15_000)),

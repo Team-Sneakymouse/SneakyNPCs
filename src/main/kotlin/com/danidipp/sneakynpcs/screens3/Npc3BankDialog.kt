@@ -106,7 +106,7 @@ internal object Npc3BankDialog {
             Action.DEPOSIT_CASH -> pair("Deposit", "Everything I carry") { s, p, a -> s.depositCash(p, a?.money) }
             Action.WITHDRAW_CASH -> {
                 val coins = pair("As coins", "Everything as coins") { s, p, a -> s.withdrawCoins(p, a?.money) }
-                val notes = pair("As bank notes", "Everything as notes") { s, p, a -> s.withdrawNotes(p, a?.money, a?.notes ?: BankRules.GOLD) }
+                val notes = pair("As bank notes", "Everything as notes") { s, p, a -> s.withdrawNotes(p, a) }
                 listOf(coins[0], notes[0], coins[1], notes[1]) // the typed row above the everything row
             }
             Action.DEPOSIT_WALLET -> pair("Deposit", "Everything in my wallet") { s, p, a -> s.depositWallet(p, a?.money) }

@@ -19,8 +19,8 @@ data class BankCoin(
 sealed interface TypedAmount {
     /** "all": everything the source holds */
     data object All : TypedAmount
-    /** [money]; [notes] is the coin whose bank notes a withdrawal as notes hands out: the largest unit typed */
-    data class Of(val money: Money, val notes: BankCoin = BankRules.GOLD) : TypedAmount
+    /** [money], and its [parts] by the coin they were typed in, whose notes a withdrawal as notes hands out */
+    data class Of(val money: Money, val parts: Map<BankCoin, Money> = mapOf(BankRules.GOLD to money)) : TypedAmount
     /** anything else, zero, a negative amount or another currency than coin */
     data object Unreadable : TypedAmount
 }
@@ -42,7 +42,7 @@ object BankRules {
     const val HINT = "Type an amount: 500 · 2g 30s · 5 gold · all"
 
     /** Which notes a withdrawal as notes hands out, for the withdrawal dialog. */
-    const val NOTES_HINT = "Bank notes come in the largest coin you type: 1000s is a Silver note, 500 or 5000g Gold notes."
+    const val NOTES_HINT = "Each coin you type comes out as its own notes: 1000s is a Silver note, 5000 or 5000g Gold notes."
 
     /** What an amount that can't be read tells the player. */
     const val UNREADABLE = "Type an amount above zero: a number of gold (500), coins (2g 30s, 3 silver 10 pennies) or all."
@@ -73,8 +73,8 @@ object BankRules {
     /**
      * Reads what a player typed: "all"; a bare whole number, which is gold ("500" is 500 gold); or what the economy
      * reads ([parse]: "5 gold", "2g 30s", "3 silver, 10 pennies"). Anything else, zero, a negative amount or another
-     * currency than [coin] is [TypedAmount.Unreadable]. Its notes are those of the largest unit typed ("1000s": silver,
-     * "2g 30s": gold), and gold for a bare number.
+     * currency than [coin] is [TypedAmount.Unreadable]. Its parts are what was typed of each coin ("1000g 1000s": a
+     * thousand gold and a thousand silver); a bare number is all gold.
      */
     fun readAmount(text: String, coin: Currency, parse: (String) -> Money?): TypedAmount {
         val typed = text.trim()
@@ -91,14 +91,24 @@ object BankRules {
             parse(typed)
         }
         if (money == null || money.currency() != coin || !money.isPositive) return TypedAmount.Unreadable
-        return TypedAmount.Of(money, if (bare) GOLD else largestCoin(typed, parse) ?: GOLD)
+        val parts = if (bare) null else partsByCoin(typed, money, parse)
+        return TypedAmount.Of(money, parts ?: mapOf(GOLD to money))
     }
 
-    /** The bank coin of the largest unit in [typed], by the economy's worth of one of each unit. */
-    private fun largestCoin(typed: String, parse: (String) -> Money?): BankCoin? {
-        val one = PART.findAll(typed.lowercase()).mapNotNull { parse("1 ${it.groupValues[1]}") }.maxByOrNull { it.amount() }
-            ?: return null
-        return COINS.firstOrNull { parse("1 ${it.unitId}") == one }
+    /**
+     * What [typed] holds of each bank coin, each part read by the economy and its unit matched to a coin by the worth
+     * of one. Null unless the parts add up to [money].
+     */
+    private fun partsByCoin(typed: String, money: Money, parse: (String) -> Money?): Map<BankCoin, Money>? {
+        val parts = LinkedHashMap<BankCoin, Money>()
+        for (part in PART.findAll(typed.lowercase())) {
+            val one = parse("1 ${part.groupValues[1]}") ?: return null
+            val coin = COINS.firstOrNull { parse("1 ${it.unitId}") == one } ?: return null
+            val worth = parse(part.value) ?: return null
+            parts.merge(coin, worth, Money::plus)
+        }
+        val total = parts.values.reduceOrNull(Money::plus) ?: return null
+        return parts.takeIf { total == money }
     }
 
     /**
@@ -123,20 +133,28 @@ object BankRules {
     }
 
     /**
-     * The items a withdrawal of [amount] as [coin]'s bank notes hands out: [coinNotes] for the notes, at the economy's
-     * worth ([faceValue]), and the fewest coins for the rest ([coinsFor]); with the part that comes out as coins. Null
-     * under a thousand of the coin ([unitValue]: base units in one of it).
+     * The items a withdrawal as bank notes hands out: for each of [parts] (what was typed of a coin), [coinNotes] for
+     * that coin's notes, at the economy's worth ([faceValue]); and the fewest coins for what is left of all parts
+     * ([coinsFor]); with that part that comes out as coins. Null if no part reaches a thousand of its coin
+     * ([unitValues]: base units in one of each coin).
      */
     fun notesWithdrawal(
-        amount: Money,
-        coin: BankCoin,
-        unitValue: Long,
+        parts: Map<BankCoin, Money>,
+        unitValues: Map<BankCoin, Long>,
         faceValue: (String) -> Money?,
         coinsFor: (Money) -> Map<String, Int>,
     ): Pair<Map<String, Int>, Money>? {
-        val notes = coin.notes.mapNotNull { id -> faceValue(id)?.let { id to it.amount() } }
-        val (noteItems, rest) = coinNotes(amount, unitValue, notes) ?: return null
-        val items = LinkedHashMap(noteItems)
+        val items = LinkedHashMap<String, Int>()
+        var rest: Money? = null
+        for ((coin, part) in parts) {
+            val notes = coin.notes.mapNotNull { id -> faceValue(id)?.let { id to it.amount() } }
+            val unitValue = unitValues[coin] ?: throw IllegalArgumentException("no worth for ${coin.unitId}")
+            val split = coinNotes(part, unitValue, notes)
+            split?.first?.forEach { (id, n) -> items.merge(id, n, Int::plus) }
+            val left = split?.second ?: part
+            rest = rest?.plus(left) ?: left
+        }
+        if (items.isEmpty() || rest == null) return null
         if (rest.isPositive) coinsFor(rest).forEach { (id, n) -> items.merge(id, n, Int::plus) }
         return items to rest
     }

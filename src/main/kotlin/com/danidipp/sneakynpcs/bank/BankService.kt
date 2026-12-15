@@ -172,24 +172,32 @@ class BankService(private val plugin: SneakyNPCs) {
     }
 
     /**
-     * Withdraws [amount] (the whole bank when null): its whole thousands of [coin] as the fewest of [coin]'s notes, the
-     * rest as coins, if they all fit in the inventory. Under a thousand of the coin nothing moves.
+     * Withdraws [amount] (the whole bank, as gold, when null): of each coin typed, its whole thousands as the fewest of
+     * that coin's notes, the rest as coins, if they all fit in the inventory. If no coin reaches a thousand nothing moves.
      */
-    fun withdrawNotes(player: Player, amount: Money?, coin: BankCoin = BankRules.GOLD): BankOutcome {
+    fun withdrawNotes(player: Player, amount: TypedAmount.Of?): BankOutcome {
         val bank = bankBalance(player) ?: return notLoaded()
-        val wanted = amount ?: bank
+        val wanted = amount?.money ?: bank
+        val parts = amount?.parts ?: mapOf(BankRules.GOLD to wanted)
         if (!wanted.isPositive) return BankOutcome.failed("Your bank account is empty.")
         if (wanted > bank) return refused(Answer.Short(wanted.minus(bank)))
-        val unitValue = money.coinUnitValue(coin.unitId) ?: return misconfigured()
+        val unitValues = parts.keys.associateWith { money.coinUnitValue(it.unitId) ?: return misconfigured() }
         val split = try {
-            BankRules.notesWithdrawal(wanted, coin, unitValue, money::faceValue, money::coinsFor)
+            BankRules.notesWithdrawal(parts, unitValues, money::faceValue, money::coinsFor)
         } catch (tooMany: ArithmeticException) { // more of one coin than an inventory count can say
             return BankOutcome.failed(INVENTORY_FULL)
         }
         val (items, rest) = split
-            ?: return BankOutcome.failed("${coin.plural} notes start at ${formatBankDisplayAmount(BankRules.NOTES_FROM)} ${coin.plural}.")
+            ?: return BankOutcome.failed(notesStart(parts.keys))
         val restWords = if (rest.isPositive) words(", ", rest, " of it as coins") else Component.empty()
         return handOut(player, items, words("You withdrew ", wanted, " in bank notes", restWords, "."))
+    }
+
+    /** Why no notes came out: a coin's notes start at a thousand of it. */
+    private fun notesStart(coins: Set<BankCoin>): String {
+        val thousand = formatBankDisplayAmount(BankRules.NOTES_FROM)
+        val coin = coins.singleOrNull() ?: return "Bank notes start at $thousand of one coin: ${thousand}g, ${thousand}s or ${thousand}p."
+        return "${coin.plural} notes start at $thousand ${coin.plural}."
     }
 
     /** The bank makes [items] and they go into the inventory; nothing moves unless all of them fit. */

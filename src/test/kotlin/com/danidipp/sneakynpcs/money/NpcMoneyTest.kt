@@ -308,7 +308,7 @@ class NpcMoneyTest {
     fun `a withdrawal as bank notes takes exactly the amount from the bank`() {
         eco.set(bank, 5_000 * GOLD)
         val amount = gold(2_345)
-        val (items, _) = com.danidipp.sneakynpcs.bank.BankRules.notesWithdrawal(amount, com.danidipp.sneakynpcs.bank.BankRules.GOLD, GOLD, money::faceValue, money::coinsFor)!!
+        val (items, _) = com.danidipp.sneakynpcs.bank.BankRules.notesWithdrawal(mapOf(com.danidipp.sneakynpcs.bank.BankRules.GOLD to amount), mapOf(com.danidipp.sneakynpcs.bank.BankRules.GOLD to GOLD), money::faceValue, money::coinsFor)!!
         assertEquals(Answer.Done(items = items), money.withdrawCash(player, items))
         assertEquals(mapOf("item-goldNote1k" to 2, "money-gold" to 345), items)
         assertEquals(5_000 * GOLD - 2_345 * GOLD, eco.get(bank))

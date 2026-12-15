@@ -30,29 +30,40 @@ class BankRulesTest {
 
     @Test
     fun `mixed amounts are read by the economy`() {
-        assertEquals(TypedAmount.Of(COIN.amount(2 * GOLD + 30 * 50)), read("2g 30s"))
+        assertEquals(TypedAmount.Of(COIN.amount(2 * GOLD + 30 * 50), mapOf(BankRules.GOLD to gold(2), BankRules.SILVER to COIN.amount(30 * 50))), read("2g 30s"))
         assertEquals(TypedAmount.Of(gold(5)), read("5 gold"))
-        assertEquals(TypedAmount.Of(COIN.amount(3 * 50 + 10), BankRules.SILVER), read("3 silver, 10 pennies"))
+        assertEquals(TypedAmount.Of(COIN.amount(3 * 50 + 10), mapOf(BankRules.SILVER to COIN.amount(3 * 50), BankRules.PENNY to COIN.amount(10))), read("3 silver, 10 pennies"))
+    }
+
+    private val silver = 50L
+    private fun coins(n: Long) = COIN.amount(n)
+    private fun withdraw(parts: Map<BankCoin, com.sneakyeconomy.api.money.Money>) = BankRules.notesWithdrawal(
+        parts, mapOf(BankRules.PENNY to 1L, BankRules.SILVER to silver, BankRules.GOLD to GOLD), { eco.faceValue(it).orElse(null) }, eco::coinsFor,
+    )
+
+    @Test
+    fun `an amount's parts are what was typed of each coin, and a bare number is gold`() {
+        assertEquals(TypedAmount.Of(coins(1_000 * silver), mapOf(BankRules.SILVER to coins(1_000 * silver))), read("1000s"))
+        assertEquals(TypedAmount.Of(coins(1_000 * silver), mapOf(BankRules.SILVER to coins(1_000 * silver))), read("1,000s"))
+        assertEquals(TypedAmount.Of(coins(1_000 * silver), mapOf(BankRules.SILVER to coins(1_000 * silver))), read("1,000 silver"))
+        assertEquals(
+            mapOf(BankRules.GOLD to gold(10_000), BankRules.SILVER to coins(10_000 * silver), BankRules.PENNY to coins(10_000)),
+            (read("10000g 10000s 10000p") as TypedAmount.Of).parts,
+        )
+        assertEquals(mapOf(BankRules.GOLD to gold(5_000)), (read("5000") as TypedAmount.Of).parts)
     }
 
     @Test
-    fun `the notes are those of the largest unit typed, and gold for a bare number`() {
-        assertEquals(TypedAmount.Of(COIN.amount(1_000 * 50), BankRules.SILVER), read("1000s"))
-        assertEquals(TypedAmount.Of(COIN.amount(1_000 * 50), BankRules.SILVER), read("1,000s"))
-        assertEquals(TypedAmount.Of(COIN.amount(1_000 * 50), BankRules.SILVER), read("1,000 silver"))
-        assertEquals(BankRules.PENNY, (read("3000 pennies") as TypedAmount.Of).notes)
-        assertEquals(BankRules.SILVER, (read("1000s 20p") as TypedAmount.Of).notes)
-        assertEquals(BankRules.GOLD, (read("2g 30s") as TypedAmount.Of).notes)
-        assertEquals(BankRules.GOLD, (read("5000") as TypedAmount.Of).notes)
-    }
+    fun `each coin typed comes out as its own notes, and what is left of all of them as the fewest coins`() {
+        val (all, none) = withdraw(mapOf(BankRules.GOLD to gold(10_000), BankRules.SILVER to coins(10_000 * silver), BankRules.PENNY to coins(10_000)))!!
+        assertEquals(mapOf("item-goldNote10k" to 1, "item-silverNote10k" to 1, "item-pennyNote10k" to 1), all)
+        assertEquals(COIN.zero(), none)
 
-    @Test
-    fun `silver and penny notes come out for the whole thousands of their coin`() {
-        val silver = BankRules.notesWithdrawal(COIN.amount(2_345 * 50), BankRules.SILVER, 50, { eco.faceValue(it).orElse(null) }, eco::coinsFor)!!
-        assertEquals(mapOf("item-silverNote1k" to 2, "money-gold" to 6, "money-silver" to 45), silver.first)
-        val penny = BankRules.notesWithdrawal(COIN.amount(10_000), BankRules.PENNY, 1, { eco.faceValue(it).orElse(null) }, eco::coinsFor)!!
-        assertEquals(mapOf("item-pennyNote10k" to 1), penny.first)
-        assertNull(BankRules.notesWithdrawal(COIN.amount(999 * 50), BankRules.SILVER, 50, { eco.faceValue(it).orElse(null) }, eco::coinsFor))
+        val (items, rest) = withdraw(mapOf(BankRules.SILVER to coins(1_500 * silver), BankRules.PENNY to coins(20)))!!
+        assertEquals(mapOf("item-silverNote1k" to 1, "money-gold" to 10, "money-penny" to 20), items)
+        assertEquals(coins(500 * silver + 20), rest)
+
+        assertNull(withdraw(mapOf(BankRules.SILVER to coins(999 * silver), BankRules.PENNY to coins(999))))
     }
 
     @Test
@@ -85,7 +96,7 @@ class BankRulesTest {
 
     @Test
     fun `a withdrawal as notes hands out the notes and the fewest coins for the rest`() {
-        val (items, rest) = BankRules.notesWithdrawal(gold(3_005).plus(COIN.amount(51)), BankRules.GOLD, GOLD, { eco.faceValue(it).orElse(null) }, eco::coinsFor)!!
+        val (items, rest) = withdraw(mapOf(BankRules.GOLD to gold(3_005).plus(COIN.amount(51))))!!
         assertEquals(mapOf("item-goldNote1k" to 3, "money-gold" to 5, "money-silver" to 1, "money-penny" to 1), items)
         assertEquals(gold(5).plus(COIN.amount(51)), rest)
     }

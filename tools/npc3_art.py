@@ -504,7 +504,7 @@ BANK_BUTTONS = (((7, 36.5, 79, 51.5), True), ((7, 54.5, 79, 69.5), False),
 CASH_BOX = (7, 72.5, 79, 123.5)
 WALLET_BOX = (97, 72.5, 169, 123.5)
 BOX_RULE_Y = 99   # the rule in the cash and wallet boxes, under the amount
-BANK_ARROWS = (((80, 90), False), ((80, 108), True))   # (item corner, left): one socket each over col 4, rows 4 and 5
+BANK_ARROWS = (((80, 90), False), ((80, 108), True))   # (item corner, left): one plaque each over col 4, rows 4 and 5
 BANK_PIPES = ((25.5, 16), (150.5, 160))   # (box edge, x the pipe runs down at) to the Deposit buttons
 
 
@@ -523,13 +523,17 @@ def pipe(im, points, pal=GOATTOWN):
     d.line(pts, fill=pal["metal"], width=3, joint="curve")
 
 
-def updown(im, cx, cy, up, pal=GOATTOWN):
-    """A brass arrow pointing up (into the bank) or down (out of it), centred on GUI px (cx, cy)."""
+def brass_arrow(im, cx, cy, dx, dy, pal=GOATTOWN):
+    """A brass arrow pointing along (dx, dy), one of up (0, -1), down (0, 1), left (-1, 0) or right (1, 0), centred on GUI
+    px (cx, cy): the bank page's button arrows."""
     d = ImageDraw.Draw(im)
-    k = -1 if up else 1
     x, y = cx * S, cy * S
-    shaft = [(x, y - 14 * k), (x, y + 12 * k)]
-    head = [(x - 10, y + 4 * k), (x, y + 15 * k), (x + 10, y + 4 * k)]
+
+    def at(along, across):
+        return (x + along * dx - across * dy, y + along * dy + across * dx)
+
+    shaft = [at(-14, 0), at(12, 0)]
+    head = [at(4, -10), at(15, 0), at(4, 10)]
     d.line(shaft, fill=pal["metal_dark"], width=11)
     d.line(head, fill=pal["metal_dark"], width=11, joint="curve")
     d.line(shaft, fill=pal["metal"], width=6)
@@ -545,13 +549,13 @@ def bank(pal=GOATTOWN):
     money_box(im, BANK_BOX, pal)
     for box, up in BANK_BUTTONS:
         plaque(im, box, pal)
-        updown(im, box[0] + 10, (box[1] + box[3]) / 2, up, pal)
+        brass_arrow(im, box[0] + 10, (box[1] + box[3]) / 2, 0, -1 if up else 1, pal)
     for box in (CASH_BOX, WALLET_BOX):
         money_box(im, box, pal)
         rule(im, box[0] + 8, box[2] - 8, BOX_RULE_Y, pal)
-    for (x, y), left in BANK_ARROWS:
-        socket(im, x, y, pal)
-        chevron(im, x, y, left=left, pal=pal, shaft=True)
+    for (x, y), left in BANK_ARROWS:   # plaques like the word buttons, with the same arrows
+        plaque(im, (x + 0.5, y + 0.5, x + 15.5, y + 15.5), pal)
+        brass_arrow(im, x + 8, y + 8, -1 if left else 1, 0, pal)
     strap(im, pal)
     close_box(im, pal)
     return split(im)
@@ -1078,7 +1082,7 @@ def bank_preview(path, built, assets):
     for x, words in ((43, GOLD), (133, GOLD)):
         C(x + 5, 40, "Deposit", words)
         C(x + 5, 58, "Withdraw", words)
-    C(43, 77, "You carry", MUTED)
+    C(43, 77, "Inventory", MUTED)
     C(43, 88, "1k" + gold, CREAM)                    # 1,003 gold 12 silver
     T(12, 103, "Coins", MUTED)
     R(74, 103, "3" + gold, CREAM)                    # 3 gold 12 silver

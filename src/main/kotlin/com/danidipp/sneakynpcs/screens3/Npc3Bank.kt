@@ -110,7 +110,7 @@ internal class Npc3Bank(
         t.center(WALLET_X + ARROW_ROOM, DEPOSIT_Y, "Deposit", words)
         t.center(WALLET_X + ARROW_ROOM, WITHDRAW_Y, "Withdraw", words)
 
-        t.center(CASH_X, BOX_LABEL_Y, "You carry", MUTED)
+        t.center(CASH_X, BOX_LABEL_Y, "Inventory", MUTED)
         amount(t, CASH_X, BOX_AMOUNT_Y, s.carried.total, BOX_ROOM)
         split(t, SPLIT_Y, "Coins", s.carried.coins)
         split(t, SPLIT_Y + SPLIT_STEP, "Notes", s.carried.notes)

@@ -1,0 +1,129 @@
+{
+  "npc": "BroganMaltbeard",
+  "label": "Talk",
+  "hint": "Have a word with Brogan",
+  "voice": {
+    "sound": "minecraft:block.note_block.bass",
+    "pitch": 0.9,
+    "variance": 0.12,
+    "volume": 0.45,
+    "every": 2
+  },
+  "speed": 1,
+  "entries": [
+    {
+      "node": "first_meeting",
+      "if": [
+        {
+          "type": "noflag",
+          "flag": "brogan_met"
+        }
+      ]
+    },
+    {
+      "node": "greet"
+    }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Don't lean on that one, it's thinking. Brogan Maltbeard, brewmaster. The beard's real and so is the foam. And you are?",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "brogan_met"
+        }
+      ],
+      "options": [
+        {
+          "id": "fm_name",
+          "text": "I'm {name}. I'm thirsty.",
+          "next": "greet"
+        },
+        {
+          "id": "fm_how",
+          "text": "How do kegs work?",
+          "next": "brew"
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    "greet": {
+      "text": "{name}! Good. You look like someone who doesn't own a keg yet. I can fix that.",
+      "options": [
+        {
+          "id": "gr_wares",
+          "text": "Show me your kegs.",
+          "next": "@hub"
+        },
+        {
+          "id": "gr_brew",
+          "text": "How do kegs work?",
+          "next": "brew"
+        },
+        {
+          "id": "gr_bye",
+          "text": "Just here for the smell."
+        }
+      ],
+      "editor": {
+        "x": 40,
+        "y": 290
+      }
+    },
+    "brew": {
+      "text": "Put it down, fill it with one thing, and leave it alone. Ten of whatever you've got makes one drink. Then bring a bottle and fill it up.",
+      "options": [
+        {
+          "id": "br_what",
+          "text": "What can I brew?",
+          "next": "what"
+        },
+        {
+          "id": "br_price",
+          "text": "Why so expensive?",
+          "next": "price"
+        },
+        {
+          "id": "br_back",
+          "text": "Let's talk about something else.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 410,
+        "y": 40
+      }
+    },
+    "what": {
+      "text": "Seeds are beer, honey's mead, grapes are wine. Petals all make something. A lad tried goo once. We call it Grog, because he can't call it anything now.",
+      "options": [
+        {
+          "id": "wh_back",
+          "text": "Good to know.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 40
+      }
+    },
+    "price": {
+      "text": "The small one's a hobby. The medium one's a business. The big one's a marriage, and I don't do refunds on any of them.",
+      "options": [
+        {
+          "id": "pr_back",
+          "text": "Fair enough.",
+          "next": "greet"
+        }
+      ],
+      "editor": {
+        "x": 780,
+        "y": 290
+      }
+    }
+  }
+}

@@ -23,6 +23,11 @@ internal object JarOffers {
         JarOffer("PosyThistledown", "shop", "item-gardenPlotLarge", ShopPrice("gold", 87000)),
         JarOffer("PosyThistledown", "shop", "item-wateringCan", ShopPrice("gold", 300)),
         JarOffer("PosyThistledown", "shop", "item-scythe", ShopPrice("gold", 1000)),
+        // Brogan's kegs, SneakyBrewing's items (prices Rob, 2026-12-15; its service/KegSize.kt has the same values). Far
+        // over the 555 gold an NPC pays for one item, so none buys them back.
+        JarOffer("BroganMaltbeard", "shop", "item-kegSmall", ShopPrice("gold", 15_000)),
+        JarOffer("BroganMaltbeard", "shop", "item-kegMedium", ShopPrice("gold", 150_000)),
+        JarOffer("BroganMaltbeard", "shop", "item-kegLarge", ShopPrice("gold", 1_500_000)),
     )
 
     fun firstIn(npcId: String, shopKey: String?): List<JarOffer> =

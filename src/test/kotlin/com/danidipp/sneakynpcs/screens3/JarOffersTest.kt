@@ -31,4 +31,14 @@ class JarOffersTest {
         assertEquals(listOf("log", "a", "b"), JarOffers.lead(listOf("a", "log", "b"), { it == "log" }) { error("the yml's entry wins") })
         assertEquals(listOf("a", "b"), JarOffers.lead(listOf("a", "b"), { it == "log" }) { null })
     }
+
+    @Test
+    fun `the brewmaster sells the kegs at Rob's prices, too dear to be sold back`() {
+        val kegs = JarOffers.firstIn("BroganMaltbeard", "shop")
+        assertEquals(
+            listOf("item-kegSmall" to 15_000, "item-kegMedium" to 150_000, "item-kegLarge" to 1_500_000),
+            kegs.map { it.itemId to it.price.amount },
+        )
+        assertEquals(true, kegs.all { it.price.amount > com.danidipp.sneakynpcs.shop.ShopTransactionService.SELL_CAP_GOLD })
+    }
 }

@@ -122,3 +122,4 @@ UrJenathornBarringster: { name: "Jenathorn Barringster", title: "Sandcastle Arch
 UrCeciliaBriggs: { name: "Cecilia Briggs", title: "Dodgeball Champion", portrait: ur_cecilia_briggs }
 UrFoxSunsword: { name: "Fox Sunsword", title: "Mother of Six", portrait: ur_fox_sunsword }
 PosyThistledown: { name: "Posy Thistledown", title: "Grove Florist", portrait: posy }
+BroganMaltbeard: { name: "Brogan Maltbeard", title: "Dwarven Brewmaster", portrait: brogan }

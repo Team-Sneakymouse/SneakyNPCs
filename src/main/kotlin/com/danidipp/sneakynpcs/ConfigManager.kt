@@ -1118,7 +1118,7 @@ internal data class ParsedShopMenuItem(
 class ConfigManager(private val plugin: SneakyNPCs) {
     companion object {
         /** NPCs whose file ships in the jar (`src/main/resources/npc/<id>.yml`), not on the server. */
-        val JAR_NPCS = listOf("PosyThistledown")
+        val JAR_NPCS = listOf("PosyThistledown", "BroganMaltbeard")
     }
 
     val configs: MutableMap<String, NPC> = mutableMapOf()

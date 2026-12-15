@@ -666,7 +666,9 @@ def portraits(tex):
             continue
         if isinstance(npc_id, str) and npc_id.startswith("ur:"):
             slug = npc_id[3:]
-            slim = json.loads((UR_SKINS / "mineskin.json").read_text(encoding="utf-8")).get(slug, {"variant": "slim"})["variant"] == "slim"
+            slim = json.loads((UR_SKINS / "mineskin.json").read_text(encoding="utf-8")).get(slug, {}).get("variant")
+            # not on MineSkin: slim skins leave the arm's fourth column empty
+            slim = slim == "slim" if slim else Image.open(source).convert("RGBA").getpixel((55, 25))[3] == 0
             out[name] = ImageOps.mirror(portrait_from_skin(UR_SKINS / f"{slug}.png", background=portrait_bg(), slim=slim))
             continue
         npc = npcs[npc_id]
@@ -718,6 +720,7 @@ PORTRAITS = {
     "ur_cecilia_briggs": "ur:cecilia_briggs",
     "ur_fox_sunsword": "ur:fox_sunsword",
     "posy": "ur:posy_thistledown",  # the Grove's florist (slim; not on MineSkin)
+    "brogan": "ur:brogan_maltbeard",  # the Dwarven brewmaster (classic; not on MineSkin)
 }
 PORTRAIT_ORDER = list(PORTRAITS)  # Npc3Portraits
 

@@ -19,7 +19,8 @@ data class BankCoin(
 sealed interface TypedAmount {
     /** "all": everything the source holds */
     data object All : TypedAmount
-    data class Of(val money: Money) : TypedAmount
+    /** [money]; [notes] is the coin whose bank notes a withdrawal as notes hands out: the largest unit typed */
+    data class Of(val money: Money, val notes: BankCoin = BankRules.GOLD) : TypedAmount
     /** anything else, zero, a negative amount or another currency than coin */
     data object Unreadable : TypedAmount
 }
@@ -34,11 +35,14 @@ object BankRules {
     val GOLD = coin("gold", "Gold", "gold")
     val COINS = listOf(PENNY, SILVER, GOLD)
 
-    /** Bank notes start here: the page hands out gold notes only, for the whole thousands of gold. */
-    const val NOTES_FROM_GOLD = 1_000L
+    /** Bank notes start here: a withdrawal as notes hands out the whole thousands of the note's coin as notes. */
+    const val NOTES_FROM = 1_000L
 
     /** The forms a typed amount may take, for the dialog's hint. Every one of them works. */
     const val HINT = "Type an amount: 500 · 2g 30s · 5 gold · all"
+
+    /** Which notes a withdrawal as notes hands out, for the withdrawal dialog. */
+    const val NOTES_HINT = "Bank notes come in the largest coin you type: 1000s is a Silver note, 500 or 5000g Gold notes."
 
     /** What an amount that can't be read tells the player. */
     const val UNREADABLE = "Type an amount above zero: a number of gold (500), coins (2g 30s, 3 silver 10 pennies) or all."
@@ -63,15 +67,20 @@ object BankRules {
     /** A bare whole number, with or without thousands commas: gold. */
     private val BARE_NUMBER = Regex("""\d+|\d{1,3}(,\d{3})+""")
 
+    /** A number and its unit word in a typed amount ("30s", "3 silver"), as the economy reads them. */
+    private val PART = Regex("""\d[\d,_]*\s*([a-z]+)""")
+
     /**
      * Reads what a player typed: "all"; a bare whole number, which is gold ("500" is 500 gold); or what the economy
      * reads ([parse]: "5 gold", "2g 30s", "3 silver, 10 pennies"). Anything else, zero, a negative amount or another
-     * currency than [coin] is [TypedAmount.Unreadable].
+     * currency than [coin] is [TypedAmount.Unreadable]. Its notes are those of the largest unit typed ("1000s": silver,
+     * "2g 30s": gold), and gold for a bare number.
      */
     fun readAmount(text: String, coin: Currency, parse: (String) -> Money?): TypedAmount {
         val typed = text.trim()
         if (typed.equals("all", ignoreCase = true)) return TypedAmount.All
-        val money = if (BARE_NUMBER.matches(typed)) {
+        val bare = BARE_NUMBER.matches(typed)
+        val money = if (bare) {
             val gold = typed.replace(",", "").toLongOrNull() ?: return TypedAmount.Unreadable
             try {
                 coin.of(gold, "gold")
@@ -82,16 +91,23 @@ object BankRules {
             parse(typed)
         }
         if (money == null || money.currency() != coin || !money.isPositive) return TypedAmount.Unreadable
-        return TypedAmount.Of(money)
+        return TypedAmount.Of(money, if (bare) GOLD else largestCoin(typed, parse) ?: GOLD)
+    }
+
+    /** The bank coin of the largest unit in [typed], by the economy's worth of one of each unit. */
+    private fun largestCoin(typed: String, parse: (String) -> Money?): BankCoin? {
+        val one = PART.findAll(typed.lowercase()).mapNotNull { parse("1 ${it.groupValues[1]}") }.maxByOrNull { it.amount() }
+            ?: return null
+        return COINS.firstOrNull { parse("1 ${it.unitId}") == one }
     }
 
     /**
-     * A withdrawal as bank notes: the whole thousands of gold in [amount] as the fewest gold notes ([notes]: item id
-     * and worth in base units), and the rest, which comes out as coins. Null under a thousand gold ([goldValue]: base
-     * units in one gold).
+     * A withdrawal as bank notes: the whole thousands of a coin in [amount] as the fewest of its notes ([notes]: item id
+     * and worth in base units), and the rest, which comes out as coins. Null under a thousand of the coin ([unitValue]:
+     * base units in one of it).
      */
-    fun goldNotes(amount: Money, goldValue: Long, notes: List<Pair<String, Long>>): Pair<Map<String, Int>, Money>? {
-        val thousand = goldValue * NOTES_FROM_GOLD
+    fun coinNotes(amount: Money, unitValue: Long, notes: List<Pair<String, Long>>): Pair<Map<String, Int>, Money>? {
+        val thousand = unitValue * NOTES_FROM
         val inNotes = amount.amount() / thousand * thousand
         if (inNotes <= 0L) return null
         var rest = inNotes
@@ -107,18 +123,19 @@ object BankRules {
     }
 
     /**
-     * The items a withdrawal of [amount] as bank notes hands out: [goldNotes] for the gold notes, at the economy's worth
-     * ([faceValue]), and the fewest coins for the rest ([coinsFor]); with the part that comes out as coins. Null under a
-     * thousand gold.
+     * The items a withdrawal of [amount] as [coin]'s bank notes hands out: [coinNotes] for the notes, at the economy's
+     * worth ([faceValue]), and the fewest coins for the rest ([coinsFor]); with the part that comes out as coins. Null
+     * under a thousand of the coin ([unitValue]: base units in one of it).
      */
     fun notesWithdrawal(
         amount: Money,
-        goldValue: Long,
+        coin: BankCoin,
+        unitValue: Long,
         faceValue: (String) -> Money?,
         coinsFor: (Money) -> Map<String, Int>,
     ): Pair<Map<String, Int>, Money>? {
-        val notes = GOLD.notes.mapNotNull { id -> faceValue(id)?.let { id to it.amount() } }
-        val (noteItems, rest) = goldNotes(amount, goldValue, notes) ?: return null
+        val notes = coin.notes.mapNotNull { id -> faceValue(id)?.let { id to it.amount() } }
+        val (noteItems, rest) = coinNotes(amount, unitValue, notes) ?: return null
         val items = LinkedHashMap(noteItems)
         if (rest.isPositive) coinsFor(rest).forEach { (id, n) -> items.merge(id, n, Int::plus) }
         return items to rest

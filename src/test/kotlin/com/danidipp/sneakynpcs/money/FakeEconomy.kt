@@ -102,13 +102,13 @@ class FakeEconomy : Books, Counter, Currencies {
         var total: Money? = null
         val rest = text.trim().lowercase()
         if (rest.isEmpty()) return Optional.empty()
-        for (part in Regex("""(\d+)\s*([a-z]+)[\s,]*""").findAll(rest).also { parts ->
+        for (part in Regex("""(\d[\d,_]*)\s*([a-z]+)[\s,]*""").findAll(rest).also { parts ->
             if (parts.sumOf { it.value.length } != rest.length) return Optional.empty()
         }) {
             val (count, word) = part.destructured
             val unit = ALL.flatMap { it.units() }.firstOrNull { word in listOf(it.id(), it.symbol(), it.singular().lowercase(), it.plural().lowercase()) }
                 ?: return Optional.empty()
-            val money = currencyOfUnit(unit.id()).get().of(count.toLong(), unit.id())
+            val money = currencyOfUnit(unit.id()).get().of(count.replace(",", "").replace("_", "").toLong(), unit.id())
             if (total != null && total.currency() != money.currency()) return Optional.empty()
             total = total?.plus(money) ?: money
         }

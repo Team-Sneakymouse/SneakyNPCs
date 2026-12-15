@@ -2,6 +2,7 @@ package com.danidipp.sneakynpcs.bank
 
 import com.danidipp.sneakynpcs.InventoryAuditItems
 import com.danidipp.sneakynpcs.SneakyNPCs
+import com.danidipp.sneakynpcs.menus.formatBankDisplayAmount
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.danidipp.sneakynpcs.money.Pockets
@@ -35,7 +36,7 @@ data class Carried(val coins: Money, val notes: Money) {
 /**
  * The bank counter (statements 12, 21, 65): the only place in the game that names the bank. Carried coins and notes go
  * into the player's bank, all of them or an amount; wallet money of the character worn goes in and out; carried cash
- * goes into the wallet without the bank; and an amount comes out of the bank as coins or as gold notes. Everything goes
+ * goes into the wallet without the bank; and an amount comes out of the bank as coins or as bank notes. Everything goes
  * through SneakyEconomy ([NpcMoney]). An amount of null means everything the source holds. Every method runs on the
  * main thread, and every answer is immediate.
  */
@@ -171,22 +172,22 @@ class BankService(private val plugin: SneakyNPCs) {
     }
 
     /**
-     * Withdraws [amount] (the whole bank when null): its whole thousands of gold as the fewest gold notes, the rest as
-     * coins, if they all fit in the inventory. Under a thousand gold nothing moves.
+     * Withdraws [amount] (the whole bank when null): its whole thousands of [coin] as the fewest of [coin]'s notes, the
+     * rest as coins, if they all fit in the inventory. Under a thousand of the coin nothing moves.
      */
-    fun withdrawNotes(player: Player, amount: Money?): BankOutcome {
+    fun withdrawNotes(player: Player, amount: Money?, coin: BankCoin = BankRules.GOLD): BankOutcome {
         val bank = bankBalance(player) ?: return notLoaded()
         val wanted = amount ?: bank
         if (!wanted.isPositive) return BankOutcome.failed("Your bank account is empty.")
         if (wanted > bank) return refused(Answer.Short(wanted.minus(bank)))
-        val goldValue = money.coinUnitValue("gold") ?: return misconfigured()
+        val unitValue = money.coinUnitValue(coin.unitId) ?: return misconfigured()
         val split = try {
-            BankRules.notesWithdrawal(wanted, goldValue, money::faceValue, money::coinsFor)
+            BankRules.notesWithdrawal(wanted, coin, unitValue, money::faceValue, money::coinsFor)
         } catch (tooMany: ArithmeticException) { // more of one coin than an inventory count can say
             return BankOutcome.failed(INVENTORY_FULL)
         }
         val (items, rest) = split
-            ?: return BankOutcome.failed(words("Bank notes start at ", coin.of(BankRules.NOTES_FROM_GOLD, "gold"), "."))
+            ?: return BankOutcome.failed("${coin.plural} notes start at ${formatBankDisplayAmount(BankRules.NOTES_FROM)} ${coin.plural}.")
         val restWords = if (rest.isPositive) words(", ", rest, " of it as coins") else Component.empty()
         return handOut(player, items, words("You withdrew ", wanted, " in bank notes", restWords, "."))
     }

@@ -79,38 +79,39 @@ internal object Npc3BankDialog {
         val body = buildList {
             add(DialogBody.plainMessage(Component.text(holds)))
             add(DialogBody.plainMessage(Component.text(BankRules.HINT, NamedTextColor.GRAY)))
+            if (action == Action.WITHDRAW_CASH) add(DialogBody.plainMessage(Component.text(BankRules.NOTES_HINT, NamedTextColor.GRAY)))
             if (error != null) add(DialogBody.plainMessage(Component.text(error, NamedTextColor.RED)))
         }
 
         /** A button that reads the typed amount (null: "all") and runs [run] with it. */
-        fun typedButton(label: String, run: (BankService, Player, Money?) -> BankOutcome) = button(label) { who, text ->
+        fun typedButton(label: String, run: (BankService, Player, TypedAmount.Of?) -> BankOutcome) = button(label) { who, text ->
             when (val amount = service.read(text)) {
                 TypedAmount.Unreadable -> {
                     who.playSound(who.location, "lom:fail_wrong", 1f, 1f)
                     show(plugin, who, action, bank, wallet, carried, BankRules.UNREADABLE, text, wearing, back)
                 }
                 TypedAmount.All -> finish(who) { run(service, who, null) }
-                is TypedAmount.Of -> finish(who) { run(service, who, amount.money) }
+                is TypedAmount.Of -> finish(who) { run(service, who, amount) }
             }
         }
 
         /** A typed-amount button and, beside it, one that moves everything the source holds without typing. */
-        fun pair(label: String, all: String, run: (BankService, Player, Money?) -> BankOutcome) = listOf(
+        fun pair(label: String, all: String, run: (BankService, Player, TypedAmount.Of?) -> BankOutcome) = listOf(
             typedButton(label, run),
             button(all) { who, _ -> finish(who) { run(service, who, null) } },
         )
 
         val cancel = button("Cancel") { who, _ -> back(who) }
         val buttons = when (action) {
-            Action.DEPOSIT_CASH -> pair("Deposit", "Everything I carry") { s, p, a -> s.depositCash(p, a) }
+            Action.DEPOSIT_CASH -> pair("Deposit", "Everything I carry") { s, p, a -> s.depositCash(p, a?.money) }
             Action.WITHDRAW_CASH -> {
-                val coins = pair("As coins", "Everything as coins") { s, p, a -> s.withdrawCoins(p, a) }
-                val notes = pair("As bank notes", "Everything as notes") { s, p, a -> s.withdrawNotes(p, a) }
+                val coins = pair("As coins", "Everything as coins") { s, p, a -> s.withdrawCoins(p, a?.money) }
+                val notes = pair("As bank notes", "Everything as notes") { s, p, a -> s.withdrawNotes(p, a?.money, a?.notes ?: BankRules.GOLD) }
                 listOf(coins[0], notes[0], coins[1], notes[1]) // the typed row above the everything row
             }
-            Action.DEPOSIT_WALLET -> pair("Deposit", "Everything in my wallet") { s, p, a -> s.depositWallet(p, a) }
-            Action.WITHDRAW_WALLET -> pair("Withdraw", "Everything in the bank") { s, p, a -> s.withdrawToWallet(p, a) }
-            Action.CASH_TO_WALLET -> pair("Put in wallet", "Everything I carry") { s, p, a -> s.cashToWallet(p, a) }
+            Action.DEPOSIT_WALLET -> pair("Deposit", "Everything in my wallet") { s, p, a -> s.depositWallet(p, a?.money) }
+            Action.WITHDRAW_WALLET -> pair("Withdraw", "Everything in the bank") { s, p, a -> s.withdrawToWallet(p, a?.money) }
+            Action.CASH_TO_WALLET -> pair("Put in wallet", "Everything I carry") { s, p, a -> s.cashToWallet(p, a?.money) }
         }
         val type = DialogType.multiAction(buttons, cancel, 2)
         val dialog = Dialog.create { factory ->

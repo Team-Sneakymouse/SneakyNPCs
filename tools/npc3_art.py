@@ -659,6 +659,11 @@ def portraits(tex):
         if npc_id is None:
             out[name] = portrait_default()
             continue
+        if isinstance(npc_id, str) and npc_id.startswith("pic:"):  # a drawn picture, see-through, already facing right
+            bg = portrait_bg().convert("RGBA")
+            bg.alpha_composite(Image.open(ROOT / "npc3_art" / f"{npc_id[4:]}.png").convert("RGBA").resize(bg.size, Image.NEAREST))
+            out[name] = bg
+            continue
         source = UR_SKINS / f"{npc_id[3:]}.png" if isinstance(npc_id, str) and npc_id.startswith("ur:") else (
             SKINS / npcs[npc_id]["file"] if npc_id in npcs else None)
         if source is None or not source.exists():
@@ -720,7 +725,7 @@ PORTRAITS = {
     "ur_cecilia_briggs": "ur:cecilia_briggs",
     "ur_fox_sunsword": "ur:fox_sunsword",
     "jessebelle": "ur:jessebelle_bellini",  # the Grove's florist (slim; not on MineSkin)
-    "brogan": "ur:brogan_maltbeard",  # the Dwarven brewmaster (classic; not on MineSkin)
+    "ursa": "pic:ursa",  # Ursa Arkadios is a ModelEngine bear, so his picture is npc3_art/ursa.png (workspace models/ursa_arkadios)
 }
 PORTRAIT_ORDER = list(PORTRAITS)  # Npc3Portraits
 

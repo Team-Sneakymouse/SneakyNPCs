@@ -33,8 +33,8 @@ class JarOffersTest {
     }
 
     @Test
-    fun `the brewmaster sells the kegs at Rob's prices, too dear to be sold back`() {
-        val kegs = JarOffers.firstIn("BroganMaltbeard", "shop")
+    fun `Ursa sells the kegs at Rob's prices, too dear to be sold back`() {
+        val kegs = JarOffers.firstIn("UrsaArkadios", "shop")
         assertEquals(
             listOf("item-kegSmall" to 15_000, "item-kegMedium" to 150_000, "item-kegLarge" to 1_500_000),
             kegs.map { it.itemId to it.price.amount },

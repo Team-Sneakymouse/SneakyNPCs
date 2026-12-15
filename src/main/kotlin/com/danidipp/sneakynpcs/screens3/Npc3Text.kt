@@ -212,7 +212,7 @@ internal object Npc3Layout {
         "ur_cecilia_briggs",
         "ur_fox_sunsword",
         "jessebelle",
-        "brogan",
+        "ursa",
     )
 
     fun portrait(name: String): Char = (0xE400 + portraits.indexOf(name).coerceAtLeast(0)).toChar()

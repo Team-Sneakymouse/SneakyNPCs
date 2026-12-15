@@ -1118,7 +1118,7 @@ internal data class ParsedShopMenuItem(
 class ConfigManager(private val plugin: SneakyNPCs) {
     companion object {
         /** NPCs whose file ships in the jar (`src/main/resources/npc/<id>.yml`), not on the server. */
-        val JAR_NPCS = listOf("JessebelleBellini", "BroganMaltbeard")
+        val JAR_NPCS = listOf("JessebelleBellini", "UrsaArkadios")
 
         /** Old ids of renamed NPCs, so a Citizens NPC placed with the old command still opens the same window. */
         val RENAMED = mapOf("PosyThistledown" to "JessebelleBellini")

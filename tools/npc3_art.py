@@ -522,11 +522,16 @@ def money(pal=GOATTOWN):
         plaque(im, (x - 0.5, y - 0.5, x + 33.5, y + 16.5), pal)
         for c in range(MONEY_FIRST_COL, 9):
             socket(im, *slot_xy(c, r), pal)
-    strap(im, pal)
+    # the same board runs on into the inventory: only a rule between. The client's own "Inventory" label isn't drawn:
+    # the pack blanks `container.inventory` (resources/base .../minecraft/lang/en_*.json)
+    rule(im, 6, W - 6, 132.5, pal)
     for r in range(4):
         for c in range(9):
             socket(im, *bottom_xy(c, r), pal)
-    return split(im)
+    # solid to the last texel: the frame's highlight is drawn see-through, and the game's own window would tint it
+    solid = Image.new("RGBA", im.size, pal["metal"] + (255,))
+    solid.alpha_composite(im)
+    return split(solid)
 
 
 def plaque(im, box, pal=GOATTOWN):
@@ -1093,7 +1098,6 @@ def money_preview(path, built, assets, wallet, message=None):
         T(x + 3, y + 4, label, GOLD)
         for c in range(7):
             put(pictures[coin, c], slot_xy(MONEY_FIRST_COL + c, r))
-    T(8, 128, "Inventory", LABEL_GREY)
     for (c, r), pic, count in (((0, 3), ("gold", 0), 42), ((1, 3), ("silver", 0), 17), ((0, 0), ("gold", 3), 3), ((1, 0), ("penny", 5), 1),
                                ((4, 1), ("silver", 4), 2)):
         x, y = bottom_xy(c, r)

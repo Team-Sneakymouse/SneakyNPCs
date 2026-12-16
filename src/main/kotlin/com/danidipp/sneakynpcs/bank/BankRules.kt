@@ -10,11 +10,11 @@ data class Offer(val itemId: String, val label: String)
 /** A coin's row on a money screen: the coin itself and its bank notes. [plural]: what several of the coin are called. */
 data class MoneyRow(val unitId: String, val label: String, val plural: String, val offers: List<Offer>)
 
-/** [units] of a row's coin, the way a bank note counts: a 1k Penny note is 1000 pennies, never 20 silver. */
+/** [units] of a row's coin, the way a bank note counts: a 1k Penny note is 1,000 pennies, never 20 silver. */
 data class Coins(val row: MoneyRow, val units: Long) {
-    /** "1000 pennies", "1 penny", "10,000 gold": commas from ten thousand up. */
+    /** "1,000 pennies", "1 penny", "99 gold". */
     val words: String
-        get() = (if (units < 10_000) "$units" else String.format(Locale.ROOT, "%,d", units)) + " " + if (units == 1L) row.unitId else row.plural
+        get() = String.format(Locale.ROOT, "%,d ", units) + if (units == 1L) row.unitId else row.plural
 }
 
 /** What a player typed into the bank's dialog. */

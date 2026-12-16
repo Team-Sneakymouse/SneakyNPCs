@@ -90,7 +90,7 @@ class BankService(private val plugin: SneakyNPCs) {
      */
     fun withdraw(player: Player, offer: Offer, from: Place, stack: Boolean): BankOutcome {
         val face = worth(offer.itemId) ?: return BankOutcome(false, MISCONFIGURED)
-        val count = if (stack) Pockets.stackSize(player, offer.itemId, funds(player, from), face.amount()) else 1
+        val count = if (stack) stackSize(player, offer, from) else 1
         val items = mapOf(offer.itemId to count)
         if (!Pockets.fits(player, items)) return BankOutcome(false, "Your inventory is full.")
         val answer = when (from) {
@@ -102,6 +102,12 @@ class BankService(private val plugin: SneakyNPCs) {
         plugin.inventoryTransactionLogger.log(player, addedItems = given)
         val rest = answer.fromWallet?.let { ", ${MoneyText.compactString(it)} from wallet" }.orEmpty()
         return BankOutcome(true, "You took out ${coins(offer.itemId, count)?.words}$rest.")
+    }
+
+    /** How many of [offer] a shift-click takes out of [from] right now: a stack, or what the money and the room allow. */
+    fun stackSize(player: Player, offer: Offer, from: Place): Int {
+        val face = worth(offer.itemId) ?: return 1
+        return Pockets.stackSize(player, offer.itemId, funds(player, from), face.amount())
     }
 
     /** What a withdrawal from [from] can draw on, in base units: the bank page also draws on the wallet. */

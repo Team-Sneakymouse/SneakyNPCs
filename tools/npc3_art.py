@@ -1091,13 +1091,13 @@ def money_preview(path, built, assets, wallet, message=None, arrow_left=True):
         R(int(x1) - 4, 22, amount, CREAM)
     for c, label in enumerate(MONEY_LABELS, MONEY_FIRST_COL):
         C(slot_xy(c, 0)[0] + 8, 91, label, MUTED)
-    said, colour = message or ("Click for one, shift-click for a stack.", CREAM)
+    said, colour = message or ("", CREAM)
     if wallet:
         T(30, 106, said, colour)
-        T(30, 117, "Drop money here to put it in.", MUTED)
+        T(30, 117 if said else 112, "Drop money here to put it in.", MUTED)
     else:
         C(88, 105, said, colour)
-        C(88, 116, "Shift-click your money to put it in.", MUTED)
+        C(88, 116 if said else 110, "Shift-click your money to put it in.", MUTED)
         arrow = icon_arrow(arrow_left).resize((16 * S, 16 * S), Image.LANCZOS)
         x, y = slot_xy(4, 0)
         out.alpha_composite(arrow, ((pad + x) * S, (pad + y) * S))

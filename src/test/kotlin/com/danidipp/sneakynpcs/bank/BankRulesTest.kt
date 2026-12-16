@@ -33,7 +33,8 @@ class BankRulesTest {
     @Test
     fun `a note counts in its own coin`() {
         fun words(itemId: String, units: Long) = Coins(BankRules.rowOf(itemId)!!, units).words
-        assertEquals("1000 pennies", words("item-pennyNote1k", 1_000))
+        assertEquals("1,000 pennies", words("item-pennyNote1k", 1_000))
+        assertEquals("99,000 pennies", words("item-pennyNote1k", 99_000)) // a stack
         assertEquals("1 penny", words("money-penny", 1))
         assertEquals("10,000 silver", words("item-silverNote10k", 10_000))
         assertEquals("1,000,000 gold", words("item-goldNote1m", 1_000_000))

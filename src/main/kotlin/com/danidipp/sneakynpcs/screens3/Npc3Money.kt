@@ -106,22 +106,22 @@ internal class Npc3Money(
         t.right(Npc3Layout.RIGHT, 6, Npc3Text.fit(name, NAME_ROOM), MUTED)
         t.art(Npc3Layout.MONEY_BOTTOM, 0)
 
-        val line = said ?: BankOutcome(true, HINT)
-        val colour = if (said == null) CREAM else if (line.ok) GREEN else RED
+        // what the last click did stands over the hint; until then the hint stands alone, in the middle
+        val line = said
+        val colour = if (line?.ok == true) GREEN else RED
         if (place == Place.BANK) {
             box(t, 0, Place.BANK, GOLD)
             box(t, 1, Place.WALLET, MUTED)
-            val text = Npc3Text.fit(line.message, LINE_ROOM)
-            t.moneyCenter(MIDDLE, SAID_Y, text, colour)
-            t.center(MIDDLE, SECOND_Y, "Shift-click your money to put it in.", MUTED)
+            if (line != null) t.moneyCenter(MIDDLE, SAID_Y, Npc3Text.fit(line.message, LINE_ROOM), colour)
+            t.center(MIDDLE, if (line == null) ALONE_Y else SECOND_Y, "Shift-click your money to put it in.", MUTED)
         } else {
             // the exact amount while it fits: this page has no hover text for it
             t.text(BOX_X[0], BOX_Y, "Wallet", GOLD)
             val held = balance(Place.WALLET)
             val exact = held?.let(MoneyText::fullString) ?: "..."
             t.moneyRight(WALLET_RIGHT, BOX_Y, if (held == null || Npc3Text.width(exact) <= WALLET_ROOM) exact else MoneyText.compactString(held), CREAM)
-            t.money(DROP_TEXT_X, DROP_SAID_Y, Npc3Text.fit(line.message, DROP_ROOM), colour)
-            t.text(DROP_TEXT_X, DROP_Y, "Drop money here to put it in.", MUTED)
+            if (line != null) t.money(DROP_TEXT_X, DROP_SAID_Y, Npc3Text.fit(line.message, DROP_ROOM), colour)
+            t.text(DROP_TEXT_X, if (line == null) DROP_ALONE_Y else DROP_Y, "Drop money here to put it in.", MUTED)
         }
 
         BankRules.LABELS.forEachIndexed { i, label -> t.center(8 + 18 * (FIRST_COL + i) + 8, LABEL_Y, label, MUTED) }
@@ -152,6 +152,10 @@ internal class Npc3Money(
         } else {
             inv.setItem(DROP_SLOT, null)
         }
+        pictures(inv)
+    }
+
+    private fun pictures(inv: Inventory) {
         BankRules.ROWS.forEachIndexed { r, row ->
             row.offers.forEachIndexed { c, offer -> inv.setItem(Npc3Layout.slot(FIRST_COL + c, FIRST_ROW + r), picture(offer)) }
         }
@@ -170,14 +174,18 @@ internal class Npc3Money(
             .apply { setData(DataComponentTypes.ITEM_MODEL, Key.key("lom", if (toBank) "npc3_icon_arrow_left" else "npc3_icon_arrow_right")) }
     }
 
-    /** "<mouse symbol> [words]". */
-    private fun click(symbol: String, words: String) =
-        Line(Component.empty().append(Component.text("$symbol ", NamedTextColor.WHITE)).append(Component.text(words)))
+    /** "[key]<mouse symbol> [words]". The pack has no picture of the Shift key. */
+    private fun click(symbol: String, words: String, key: String = "") =
+        Line(Component.text(key).append(Component.text("$symbol ", NamedTextColor.WHITE)).append(Component.text(words)))
 
     /** The coin or note as the inventory shows it, but only a picture: paper with its look, no magic item. */
     private fun picture(offer: Offer): ItemStack {
         val real = SneakyItemsAPI.getItemStack(offer.itemId)
-        val lines = listOfNotNull(bank.coins(offer.itemId, 1)?.let { click(LEFT_CLICK, it.words) })
+        // what a click and a shift-click hand out, the latter as many as the money and the room allow right now
+        val lines = listOfNotNull(
+            bank.coins(offer.itemId, 1)?.let { click(LEFT_CLICK, it.words) },
+            bank.coins(offer.itemId, bank.stackSize(player, offer, place))?.let { click(LEFT_CLICK, it.words, "Shift + ") },
+        )
         return tip("", lines).apply {
             setData(DataComponentTypes.ITEM_MODEL, real?.getData(DataComponentTypes.ITEM_MODEL) ?: INVISIBLE)
             editMeta { it.displayName(Component.empty().color(TextColor.color(GOLD)).append(real?.effectiveName() ?: Component.text(offer.itemId)).decoration(TextDecoration.ITALIC, false)) }
@@ -254,6 +262,11 @@ internal class Npc3Money(
         })
     }
 
+    /** The player moved their own things about: there may be room for another number of coins now. */
+    private fun roomChanged() {
+        Bukkit.getScheduler().runTask(plugin, Runnable { if (isOpen && !left) pictures(inventory) })
+    }
+
     private fun sound(ok: Boolean) = player.playSound(player.location, if (ok) "lom:buy" else "lom:fail_wrong", 1f, 1f)
 
     /** Right-click: the arrow turns around. Left-click: asks how much to move, then opens this page anew. */
@@ -291,7 +304,6 @@ internal class Npc3Money(
         private const val RIGHT_CLICK = "\uE001"
         /** the wallet page's empty slot, bottom left: money dropped on it goes in */
         private val DROP_SLOT = Npc3Layout.slot(0, 5)
-        private const val HINT = "Click for one, shift-click for a stack."
         /** the money pictures' first row and column */
         private const val FIRST_ROW = 1
         private const val FIRST_COL = 4
@@ -307,10 +319,12 @@ internal class Npc3Money(
         private const val LABEL_Y = 91
         private const val SAID_Y = 105
         private const val SECOND_Y = 116
+        private const val ALONE_Y = 110
         /** the wallet page's two lines, beside the empty slot */
         private const val DROP_TEXT_X = 30
         private const val DROP_SAID_Y = 106
         private const val DROP_Y = 117
+        private const val DROP_ALONE_Y = 112
         private const val DROP_ROOM = 138
         private const val ROW_LABEL_X = 11
         private const val LINE_ROOM = 156
@@ -342,13 +356,16 @@ internal class Npc3Money(
                 if (!stopped) screen.putIn(event.slot)
             } else if (event.action == InventoryAction.COLLECT_TO_CURSOR || event.action == InventoryAction.MOVE_TO_OTHER_INVENTORY) {
                 event.isCancelled = true // a double-click gathers from the pictures too
+            } else if (!stopped) {
+                screen.roomChanged()
             }
         }
 
         @EventHandler
         fun onDrag(event: InventoryDragEvent) {
             val top = event.view.topInventory
-            if (of(top) != null && event.rawSlots.any { it < top.size }) event.isCancelled = true
+            val screen = of(top) ?: return
+            if (event.rawSlots.any { it < top.size }) event.isCancelled = true else screen.roomChanged()
         }
 
         @EventHandler

@@ -29,17 +29,34 @@ class BankRulesTest {
     }
 
     @Test
+    fun `a shift-click takes a stack, or what the money and the room allow`() {
+        val empty = List<Stack?>(36) { null }
+        fun size(funds: Long, slots: List<Stack?> = empty) = BankRules.stackSize("money-silver", funds, 50, slots, 99)
+        assertEquals(99, size(1_000_000))
+        assertEquals(99, size(99 * 50))
+        assertEquals(98, size(99 * 50 - 1))
+        assertEquals(1, size(0)) // refused for the money
+        val full = List(35) { Stack(null, 1) }
+        assertEquals(9, size(1_000_000, full + Stack("money-silver", 90)))
+        assertEquals(1, size(1_000_000, full + Stack("money-gold", 1))) // refused for the room
+        for (slots in listOf(empty, full + Stack("money-silver", 90), full + null)) {
+            assertTrue(BankRules.fits(slots, mapOf("money-silver" to size(1_000_000, slots)), mapOf("money-silver" to 99)))
+        }
+    }
+
+    @Test
     fun `the counter takes every coin and note of the economy's coin currency, and nothing else`() {
         assertEquals(eco.cash(COIN).map { it.itemId() }.toSet(), BankRules.CASH_ITEMS)
     }
 
     @Test
     fun `every picture is worth what its column says`() {
-        val columns = listOf(1L, 10L, 100L, 1_000L, 10_000L, 100_000L, 1_000_000L)
-        assertEquals(listOf("1", "10", "100", "1k", "10k", "100k", "1m"), BankRules.LABELS)
+        val columns = listOf(1L, 1_000L, 10_000L, 100_000L, 1_000_000L)
+        assertEquals(listOf("penny", "silver", "gold"), BankRules.ROWS.map { it.unitId })
+        assertEquals(listOf("1", "1k", "10k", "100k", "1m"), BankRules.LABELS)
         for (row in BankRules.ROWS) {
             assertEquals(BankRules.LABELS, row.offers.map { it.label })
-            assertEquals(columns.map { eco.price(row.unitId, it).get() }, row.offers.map { eco.faceValue(it.itemId).get().times(it.count.toLong()) })
+            assertEquals(columns.map { eco.price(row.unitId, it).get() }, row.offers.map { eco.faceValue(it.itemId).get() })
         }
     }
 }

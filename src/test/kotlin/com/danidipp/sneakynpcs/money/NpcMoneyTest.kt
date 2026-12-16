@@ -314,6 +314,16 @@ class NpcMoneyTest {
     }
 
     @Test
+    fun `a stack of notes comes out whole, the bank first and the wallet for the rest`() {
+        eco.set(bank, 50_000 * GOLD)
+        eco.set(wallet, 60_000 * GOLD)
+        val items = mapOf("item-goldNote1k" to 99)
+        assertEquals(Answer.Done(items = items, fromWallet = gold(49_000)), money.withdrawCash(player, items))
+        assertEquals(0, eco.get(bank))
+        assertEquals(11_000 * GOLD, eco.get(wallet))
+    }
+
+    @Test
     fun `an empty bank leaves it all to the wallet`() {
         eco.set(wallet, 3 * GOLD)
         assertEquals(Answer.Done(items = mapOf("money-gold" to 1), fromWallet = gold(1)), money.withdrawCash(player, mapOf("money-gold" to 1)))

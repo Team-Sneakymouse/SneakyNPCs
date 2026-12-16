@@ -157,7 +157,7 @@ The bank counter. It opens the Bank Page, where a player puts carried coins and 
 _Avoid_: Bank GUI, bank account screen
 
 **Wallet Page**:
-The same page for the wallet of the worn character, opened anywhere from `/char` or a purse. It only shows what the bank holds.
+The same page for the wallet of the worn character, opened anywhere from `/char` or a purse. It says nothing about the bank.
 _Avoid_: Wallet GUI, NPC wallet (that is an NPC's till)
 
 **Bank Note**:

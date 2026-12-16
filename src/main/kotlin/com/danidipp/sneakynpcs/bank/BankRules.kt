@@ -1,9 +1,9 @@
 package com.danidipp.sneakynpcs.bank
 
-/** One picture on a money screen: a click takes [count] of cash item [itemId] out. [label] heads its column. */
-data class Offer(val itemId: String, val count: Int, val label: String)
+/** One picture on a money screen: a click takes one of cash item [itemId] out, a shift-click a stack. [label] heads its column. */
+data class Offer(val itemId: String, val label: String)
 
-/** A coin's row on a money screen: the coins and bank notes it comes out as. */
+/** A coin's row on a money screen: the coin itself and its bank notes. */
 data class MoneyRow(val unitId: String, val label: String, val offers: List<Offer>)
 
 /** What a storage slot holds, for working out what fits: a stack of [amount] of cash item [itemId], or (null) of something else. */
@@ -11,21 +11,30 @@ data class Stack(val itemId: String?, val amount: Int)
 
 /** The money screens' fixed rules: which coins and notes they take, and what they hand out. Their worth is the economy's. */
 object BankRules {
-    private val COINS = listOf(1, 10, 100)
     private val NOTES = listOf("1k", "10k", "100k", "1m")
 
-    val ROWS = listOf(row("gold", "Gold"), row("silver", "Silver"), row("penny", "Penny"))
+    val ROWS = listOf(row("penny", "Penny"), row("silver", "Silver"), row("gold", "Gold"))
 
     /** The columns' headings, the same for every row. */
-    val LABELS: List<String> = COINS.map { it.toString() } + NOTES
+    val LABELS: List<String> = listOf("1") + NOTES
 
     /** Every coin and bank note item that goes into the bank or a wallet. */
     val CASH_ITEMS: Set<String> = ROWS.flatMap { row -> row.offers.map { it.itemId } }.toSet()
 
     private fun row(unitId: String, label: String) = MoneyRow(
         unitId, label,
-        COINS.map { Offer("money-$unitId", it, it.toString()) } + NOTES.map { Offer("item-${unitId}Note$it", 1, it) },
+        listOf(Offer("money-$unitId", "1")) + NOTES.map { Offer("item-${unitId}Note$it", it) },
     )
+
+    /**
+     * How many a shift-click takes out: a stack of [maxStack], or as many of it as [funds] pay for at [face] each and as
+     * the storage slots [slots] have room for. At least one, so that a click that can't be met is refused for its reason.
+     */
+    fun stackSize(itemId: String, funds: Long, face: Long, slots: List<Stack?>, maxStack: Int): Int {
+        val max = maxStack.coerceAtLeast(1).toLong()
+        val room = slots.sumOf { if (it == null) max else if (it.itemId == itemId) (max - it.amount).coerceAtLeast(0L) else 0L }
+        return minOf(max, funds / face, room).coerceAtLeast(1L).toInt()
+    }
 
     /**
      * Whether [items] fit into storage slots that hold [slots] (null: an empty slot), topping up stacks of the same item

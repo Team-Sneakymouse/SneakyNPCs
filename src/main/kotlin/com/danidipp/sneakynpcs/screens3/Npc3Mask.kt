@@ -140,7 +140,13 @@ internal class Npc3Mask(private val plugin: Plugin) {
      */
     fun retitle(p: Player, title: Component): Boolean {
         val o = open[p.uniqueId] ?: return false
-        if (broken || o[0] == ANY || titling == false) return false
+        if (broken || o[0] == ANY) return false
+        return retitleOpen(p, title, o[0])
+    }
+
+    /** [retitle] for the window [p] has open, masked or not; the caller knows it is theirs. [only]: just this container. */
+    fun retitleOpen(p: Player, title: Component, only: Int? = null): Boolean {
+        if (titling == false) return false
         try {
             if (titling == null) {
                 val l = MethodHandles.publicLookup()
@@ -157,13 +163,13 @@ internal class Npc3Mask(private val plugin: Plugin) {
             val sp = p.javaClass.getMethod("getHandle").invoke(p)
             val menu = sp.javaClass.getField("containerMenu").get(sp)
             val id = menu.javaClass.getField("containerId").getInt(menu)
-            if (id != o[0]) return false   // not our window any more
+            if (only != null && id != only) return false   // not our window any more
             val type = menu.javaClass.getMethod("getType").invoke(menu)
             send.invoke(sp.javaClass.getField("connection").get(sp), newOpenScreen.invoke(id, type, asVanilla.invoke(title)))
             return true
         } catch (ex: Throwable) {
             titling = false
-            plugin.logger.warning("Couldn't retitle the NPC talk window ($ex); its text shows all at once instead.")
+            plugin.logger.warning("Couldn't retitle an open NPC window ($ex); it opens anew instead.")
             return false
         }
     }

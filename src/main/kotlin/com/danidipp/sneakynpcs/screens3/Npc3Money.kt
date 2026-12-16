@@ -17,6 +17,7 @@ import com.sneakyitems.api.SneakyItemsAPI
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
 import com.sneakyutils.util.PlayerUtil
 import io.papermc.paper.datacomponent.DataComponentTypes
+import io.papermc.paper.datacomponent.item.TooltipDisplay
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -37,13 +38,15 @@ import org.bukkit.inventory.ItemStack
 
 /**
  * The two money screens, one window: the bank page (an NPC's bank row, [Place.BANK]) and the wallet page ([Place.WALLET],
- * opened from /char and from purses). A picture of every coin and bank note: a click takes that one out. The player's own
- * inventory is below, real and usable, and a shift-click on money in it puts that stack in. Nothing else leaves the
- * inventory. The bank page takes what the bank is short of from the wallet; the wallet page only shows the bank.
+ * opened from /char and from purses). A picture of every coin and bank note: a click takes one out, a shift-click a
+ * stack. The player's own inventory is below, real and usable: a shift-click on money in it puts that stack in, and so
+ * does dropping it on the wallet page's empty slot ([DROP_SLOT]). Nothing else leaves the inventory. The bank page takes
+ * what the bank is short of from the wallet; the wallet page shows only the wallet.
  *
- * The art and the words are the title (tools/npc3_art.py), so every change opens the window anew, a tick after the click.
- * The top holds only pictures, never an item of value: no click, drag or double-click moves anything in or out of it.
- * What happened stands on the screen, never in the chat. Esc and the arrow run [back].
+ * The art and the words are the title (tools/npc3_art.py), drawn again a tick after every click in the open window
+ * ([Npc3Mask.retitleOpen]), so the cursor keeps its place and what it holds. The top holds only pictures and blanks, never
+ * an item of value: money dropped on the empty slot is booked at once, and no click, drag or double-click moves anything
+ * in or out. What happened stands on the screen, never in the chat. Esc and the bank page's arrow run [back].
  */
 internal class Npc3Money(
     private val plugin: SneakyNPCs,
@@ -69,6 +72,11 @@ internal class Npc3Money(
 
     fun open() {
         wallet = bank.wallet(player)
+        if (isOpen && Npc3Screen.mask.retitleOpen(player, title())) {
+            fill(inventory)
+            player.updateInventory()
+            return
+        }
         val fresh = Bukkit.createInventory(this, SIZE, title())
         inventory = fresh
         fill(fresh)
@@ -86,23 +94,29 @@ internal class Npc3Money(
     // --- drawing
 
     private fun title(): Component {
-        val t = Npc3Text().art(Npc3Layout.MONEY_TOP).name(Npc3Layout.NAME_X, if (place == Place.BANK) "Bank" else "Wallet", GOLD)
+        val t = Npc3Text().art(if (place == Place.BANK) Npc3Layout.BANK_TOP else Npc3Layout.WALLET_TOP).name(Npc3Layout.NAME_X, if (place == Place.BANK) "Bank" else "Wallet", GOLD)
         val name = if (wallet != null) PlayerUtil.getCharacterName(player) else player.name
         t.right(Npc3Layout.RIGHT, 6, Npc3Text.fit(name, NAME_ROOM), MUTED)
         t.art(Npc3Layout.MONEY_BOTTOM, 0)
 
-        box(t, 0, place, GOLD)
-        box(t, 1, if (place == Place.BANK) Place.WALLET else Place.BANK, MUTED)
-
-        val line = said
-        if (line == null) t.center(MIDDLE, SAID_Y, HINT, CREAM)
-        else if (Npc3Text.width(line.message) > LINE_ROOM) t.center(MIDDLE, SAID_Y, Npc3Text.fit(line.message, LINE_ROOM), if (line.ok) GREEN else RED)
-        else t.moneyCenter(MIDDLE, SAID_Y, line.message, if (line.ok) GREEN else RED)
+        val line = said ?: BankOutcome(true, HINT)
+        val colour = if (said == null) CREAM else if (line.ok) GREEN else RED
         if (place == Place.BANK) {
+            box(t, 0, Place.BANK, GOLD)
+            box(t, 1, Place.WALLET, MUTED)
+            val text = Npc3Text.fit(line.message, LINE_ROOM)
+            t.moneyCenter(MIDDLE, SAID_Y, text, colour)
+            t.center(MIDDLE, SECOND_Y, "Shift-click your money to put it in.", MUTED)
             val dragon = bank.currency("dragoncoins")?.let { bank.bankBalance(player, it) }
-            t.moneyCenter(MIDDLE, SECOND_Y, "Dragon Coins  " + (dragon?.let(MoneyText::compactString) ?: "..."), MUTED)
+            t.moneyCenter(MIDDLE, THIRD_Y, "Dragon Coins  " + (dragon?.let(MoneyText::compactString) ?: "..."), MUTED)
         } else {
-            t.center(MIDDLE, SECOND_Y, "Your wallet pays after what you carry.", MUTED)
+            // the exact amount while it fits: this page has no hover text for it
+            t.text(BOX_X[0], BOX_Y, "Wallet", GOLD)
+            val held = balance(Place.WALLET)
+            val exact = held?.let(MoneyText::fullString) ?: "..."
+            t.moneyRight(WALLET_RIGHT, BOX_Y, if (held == null || Npc3Text.width(exact) <= WALLET_ROOM) exact else MoneyText.compactString(held), CREAM)
+            t.money(DROP_TEXT_X, DROP_SAID_Y, Npc3Text.fit(line.message, DROP_ROOM), colour)
+            t.text(DROP_TEXT_X, DROP_Y, "Drop money here to put it in.", MUTED)
         }
 
         BankRules.LABELS.forEachIndexed { i, label -> t.center(8 + 18 * (FIRST_COL + i) + 8, LABEL_Y, label, MUTED) }
@@ -123,14 +137,25 @@ internal class Npc3Money(
     private fun balance(which: Place): Money? = if (which == Place.BANK) bank.bankBalance(player) else bank.walletBalance(player)
 
     private fun fill(inv: Inventory) {
-        val bankTip = tip("Bank", gray("Shared by all your characters.", "Prices are never paid from it.") + amountLines(Place.BANK))
-        val walletTip = tip("Wallet", gray("This character's own money.", "Prices are paid from what you", "carry, then from here.") + amountLines(Place.WALLET))
-        for (col in 0..3) inv.setItem(Npc3Layout.slot(col, 0), if (place == Place.BANK) bankTip else walletTip)
-        for (col in 4..7) inv.setItem(Npc3Layout.slot(col, 0), if (place == Place.BANK) walletTip else bankTip)
-        inv.setItem(BACK_SLOT, tip("Back", emptyList()))
+        for (slot in 0 until SIZE) inv.setItem(slot, blank())
+        if (place == Place.BANK) {
+            val bankTip = tip("Bank", gray("Shared by all your characters.", "Prices are never paid from it.") + amountLines(Place.BANK))
+            val walletTip = tip("Wallet", gray("This character's own money.", "Prices are paid from what you", "carry, then from here.") + amountLines(Place.WALLET))
+            for (col in 0..3) inv.setItem(Npc3Layout.slot(col, 0), bankTip)
+            for (col in 4..7) inv.setItem(Npc3Layout.slot(col, 0), walletTip)
+            inv.setItem(BACK_SLOT, tip("Back", emptyList()))
+        } else {
+            inv.setItem(DROP_SLOT, null)
+        }
         BankRules.ROWS.forEachIndexed { r, row ->
             row.offers.forEachIndexed { c, offer -> inv.setItem(Npc3Layout.slot(FIRST_COL + c, FIRST_ROW + r), picture(offer)) }
         }
+    }
+
+    /** An empty-looking slot without a tooltip. It is taken, so the client never shows an item landing in it. */
+    private fun blank() = ItemStack(Material.PAPER).apply {
+        setData(DataComponentTypes.ITEM_MODEL, INVISIBLE)
+        setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().hideTooltip(true).build())
     }
 
     /** The coin or note as the inventory shows it, but only a picture: paper with its look, no magic item. */
@@ -143,14 +168,13 @@ internal class Npc3Money(
         if (worth != null) lines += Line(MoneyText.full(worth))
         lines += when {
             worth == null || own == null || have == null -> Line("Not loaded yet.", NamedTextColor.GRAY)
-            worth <= own -> Line("Click to take it out.", NamedTextColor.GRAY)
-            worth <= have -> Line(Component.text("Click to take it out, ").append(MoneyText.full(worth.minus(own))).append(Component.text(" of it from your wallet.")), NamedTextColor.GRAY)
+            worth <= own -> Line(HINT, NamedTextColor.GRAY)
+            worth <= have -> Line(Component.text(HINT_SHORT).append(MoneyText.full(worth.minus(own))).append(Component.text(" of one comes from your wallet.")), NamedTextColor.GRAY)
             else -> Line("You don't have that much.", NamedTextColor.RED)
         }
-        val name = if (offer.count > 1) "${offer.count} x " else ""
         return tip("", lines).apply {
             setData(DataComponentTypes.ITEM_MODEL, real?.getData(DataComponentTypes.ITEM_MODEL) ?: INVISIBLE)
-            editMeta { it.displayName(Component.text(name, TextColor.color(GOLD)).append(real?.effectiveName() ?: Component.text(offer.itemId)).decoration(TextDecoration.ITALIC, false)) }
+            editMeta { it.displayName(Component.empty().color(TextColor.color(GOLD)).append(real?.effectiveName() ?: Component.text(offer.itemId)).decoration(TextDecoration.ITALIC, false)) }
         }
     }
 
@@ -175,19 +199,25 @@ internal class Npc3Money(
 
     // --- clicks
 
-    private fun clickedTop(slot: Int, holding: Boolean) {
-        if (slot == BACK_SLOT) return leave()
+    private fun clickedTop(slot: Int, click: ClickType, holding: Boolean) {
+        if (slot == BACK_SLOT && place == Place.BANK) return leave()
+        if (slot == DROP_SLOT && place == Place.WALLET) {
+            if (holding) putIn { bank.depositCursor(player, click.isRightClick, place) }
+            return
+        }
         val offer = BankRules.ROWS.getOrNull(slot / 9 - FIRST_ROW)?.offers?.getOrNull(slot % 9 - FIRST_COL) ?: return
-        // with an item on the cursor what fits can't be told: the cursor goes back into the inventory on the redraw
+        // with an item on the cursor what fits can't be told: where the window has to open anew it goes into the inventory
         if (holding) return sound(false)
         if (changedCharacter()) return
-        show(bank.withdraw(player, offer, place))
+        show(bank.withdraw(player, offer, place, stack = click.isShiftClick))
     }
 
-    /** A shift-click in the player's own inventory: money goes in, anything else stays put. */
-    private fun putIn(slot: Int) {
+    /** A stack from the player's own inventory: money goes in, anything else stays put. */
+    private fun putIn(slot: Int) = putIn { bank.deposit(player, slot, place) }
+
+    private fun putIn(deposit: () -> Pair<Answer, Money>?) {
         if (changedCharacter()) return
-        val (answer, worth) = bank.deposit(player, slot, place) ?: return
+        val (answer, worth) = deposit() ?: return
         if (answer !is Answer.Done) return show(BankOutcome(false, BankService.refusal(answer)))
         val total = putIn?.plus(worth) ?: worth
         putIn = total
@@ -237,10 +267,13 @@ internal class Npc3Money(
         private const val SIZE = 54
         private val INVISIBLE = Key.key("lom", "invisible")
         private val BACK_SLOT = Npc3Layout.slot(8, 0)
-        private const val HINT = "Click to take out. Shift-click to put in."
+        /** the wallet page's empty slot, bottom left: money dropped on it goes in */
+        private val DROP_SLOT = Npc3Layout.slot(0, 5)
+        private const val HINT = "Click for one, shift-click for a stack."
+        private const val HINT_SHORT = "Click to take out: "
         /** the money pictures' first row and column */
-        private const val FIRST_ROW = 3
-        private const val FIRST_COL = 2
+        private const val FIRST_ROW = 1
+        private const val FIRST_COL = 4
         private const val MIDDLE = 88
         private const val NAME_ROOM = 110
         /** the balance boxes' text: left edges, width, and the room an amount has beside "Wallet" */
@@ -248,9 +281,17 @@ internal class Npc3Money(
         private const val BOX_WIDTH = 62
         private const val BOX_ROOM = 38
         private const val BOX_Y = 22
-        private const val SAID_Y = 38
-        private const val SECOND_Y = 49
-        private const val LABEL_Y = 62
+        private const val WALLET_RIGHT = 164
+        private const val WALLET_ROOM = 112
+        private const val LABEL_Y = 91
+        private const val SAID_Y = 101
+        private const val SECOND_Y = 110
+        private const val THIRD_Y = 119
+        /** the wallet page's two lines, beside the empty slot */
+        private const val DROP_TEXT_X = 30
+        private const val DROP_SAID_Y = 106
+        private const val DROP_Y = 117
+        private const val DROP_ROOM = 138
         private const val ROW_LABEL_X = 11
         private const val LINE_ROOM = 156
         private const val GREEN = Npc3Layout.READY_GREEN
@@ -268,7 +309,9 @@ internal class Npc3Money(
                 event.isCancelled = true
                 when (event.click) {
                     ClickType.LEFT, ClickType.SHIFT_LEFT, ClickType.RIGHT, ClickType.SHIFT_RIGHT ->
-                        screen.clickedTop(event.rawSlot, !event.cursor.type.isAir)
+                        screen.clickedTop(event.rawSlot, event.click, !event.cursor.type.isAir)
+                    // the hotbar stack of that number, over the empty slot
+                    ClickType.NUMBER_KEY -> if (event.rawSlot == DROP_SLOT && screen.place == Place.WALLET) screen.putIn(event.hotbarButton)
                     else -> {}
                 }
                 return

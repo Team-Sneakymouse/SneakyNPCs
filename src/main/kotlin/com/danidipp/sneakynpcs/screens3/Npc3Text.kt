@@ -177,7 +177,8 @@ internal object Npc3Layout {
     const val JOURNAL_TOP = ''
     const val JOURNAL_BOTTOM = ''
     /** the money screens (Npc3Money: bank and wallet): E20D-E20E, after the Questing Journal */
-    const val MONEY_TOP = ''
+    const val BANK_TOP = ''
+    const val WALLET_TOP = '\uE20F'
     const val MONEY_BOTTOM = ''
     const val INK = 0x4A2E1A
     const val INK_FADED = 0x8C6C4A

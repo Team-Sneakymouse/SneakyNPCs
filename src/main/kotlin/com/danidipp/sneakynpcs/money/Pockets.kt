@@ -55,10 +55,17 @@ object Pockets {
      */
     fun fits(player: Player, items: Map<String, Int>): Boolean {
         val templates = items.keys.associateWith { MagicItems.getMagicItemFromString(it)?.createFor(player, 1) ?: return false }
-        val slots = player.inventory.storageContents.map { stack ->
-            if (stack == null || stack.type.isAir) null
-            else Stack(templates.entries.firstOrNull { stack.isSimilar(it.value) }?.key, stack.amount)
-        }
-        return BankRules.fits(slots, items, templates.mapValues { it.value.maxStackSize })
+        return BankRules.fits(slots(player, templates), items, templates.mapValues { it.value.maxStackSize })
+    }
+
+    /** How many of [itemId], worth [face] each, a shift-click takes out of [funds] ([BankRules.stackSize]). */
+    fun stackSize(player: Player, itemId: String, funds: Long, face: Long): Int {
+        val template = MagicItems.getMagicItemFromString(itemId)?.createFor(player, 1) ?: return 1
+        return BankRules.stackSize(itemId, funds, face, slots(player, mapOf(itemId to template)), template.maxStackSize)
+    }
+
+    private fun slots(player: Player, templates: Map<String, ItemStack>): List<Stack?> = player.inventory.storageContents.map { stack ->
+        if (stack == null || stack.type.isAir) null
+        else Stack(templates.entries.firstOrNull { stack.isSimilar(it.value) }?.key, stack.amount)
     }
 }

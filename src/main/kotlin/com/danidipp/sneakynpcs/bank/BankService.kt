@@ -12,6 +12,7 @@ import com.sneakyeconomy.api.money.Money
 import com.sneakyeconomy.api.money.MoneyText
 import com.sneakyitems.util.magicitems.MagicItemBehaviorKeys
 import org.bukkit.entity.Player
+import org.bukkit.inventory.ItemStack
 
 /** What a click on a money screen did: one short line for the screen, with the economy's money symbols in it. */
 data class BankOutcome(val ok: Boolean, val message: String)
@@ -35,30 +36,45 @@ class BankService(private val plugin: SneakyNPCs) {
     /** The account of the worn character's wallet, or null while the player wears none. */
     fun wallet(player: Player): Account? = money.wallet(player.uniqueId)
 
-    fun worth(offer: Offer): Money? = money.worth(mapOf(offer.itemId to offer.count))
+    fun worth(offer: Offer): Money? = money.worth(mapOf(offer.itemId to 1))
 
     /**
      * Puts the stack in [player]'s inventory slot [slot] into [into], and answers with what it was worth; null when the
      * stack isn't a coin or bank note the counter takes, which stays where it is.
      */
     fun deposit(player: Player, slot: Int, into: Place): Pair<Answer, Money>? {
-        val inventory = player.inventory
-        val stack = inventory.getItem(slot)?.takeUnless { it.type.isAir }?.clone() ?: return null
+        val stack = player.inventory.getItem(slot)?.clone() ?: return null
+        return deposit(player, stack, stack.amount, into) { player.inventory.setItem(slot, it) }
+    }
+
+    /** Puts what [player] holds on the cursor, or only one of it, into [into]; answers like [deposit]. */
+    fun depositCursor(player: Player, one: Boolean, into: Place): Pair<Answer, Money>? {
+        val stack = player.itemOnCursor.clone()
+        return deposit(player, stack, if (one) 1 else stack.amount, into) { player.setItemOnCursor(it) }
+    }
+
+    /** [count] of [stack], which [set] replaces where it lies: first with what is left of it, and whole again if refused. */
+    private fun deposit(player: Player, stack: ItemStack, count: Int, into: Place, set: (ItemStack?) -> Unit): Pair<Answer, Money>? {
+        if (stack.type.isAir) return null
         val itemId = MagicItemBehaviorKeys.readMagicItemName(stack)?.takeIf { it in BankRules.CASH_ITEMS } ?: return null
-        val worth = money.worth(mapOf(itemId to stack.amount)) ?: return null
+        val worth = money.worth(mapOf(itemId to count)) ?: return null
         val answer = money.depositStack(
-            player.uniqueId, itemId, stack.amount, into,
-            take = { inventory.setItem(slot, null) },
-            putBack = { inventory.setItem(slot, stack) },
+            player.uniqueId, itemId, count, into,
+            take = { set(if (count < stack.amount) stack.asQuantity(stack.amount - count) else null) },
+            putBack = { set(stack) },
         )
-        if (answer is Answer.Done) plugin.inventoryTransactionLogger.log(player, removedItems = listOf(stack))
+        if (answer is Answer.Done) plugin.inventoryTransactionLogger.log(player, removedItems = listOf(stack.asQuantity(count)))
         return answer to worth
     }
 
-    /** Takes [offer] out of [from] into the inventory. Nothing moves unless all of it fits and is paid for. */
-    fun withdraw(player: Player, offer: Offer, from: Place): BankOutcome {
-        val items = mapOf(offer.itemId to offer.count)
-        val worth = worth(offer) ?: return BankOutcome(false, MISCONFIGURED)
+    /**
+     * Takes one of [offer], or with [stack] as much of a stack as the money and the room allow, out of [from] into the
+     * inventory. Nothing moves unless all of it fits and is paid for.
+     */
+    fun withdraw(player: Player, offer: Offer, from: Place, stack: Boolean): BankOutcome {
+        val face = worth(offer) ?: return BankOutcome(false, MISCONFIGURED)
+        val count = if (stack) Pockets.stackSize(player, offer.itemId, funds(player, from), face.amount()) else 1
+        val items = mapOf(offer.itemId to count)
         if (!Pockets.fits(player, items)) return BankOutcome(false, "Your inventory is full.")
         val answer = when (from) {
             Place.BANK -> money.withdrawCash(player.uniqueId, items)
@@ -68,7 +84,13 @@ class BankService(private val plugin: SneakyNPCs) {
         val given = Pockets.give(player, answer.items)
         plugin.inventoryTransactionLogger.log(player, addedItems = given)
         val rest = answer.fromWallet?.let { ", ${MoneyText.compactString(it)} from your wallet" }.orEmpty()
-        return BankOutcome(true, "You took out ${MoneyText.compactString(worth)}$rest.")
+        return BankOutcome(true, "You took out ${MoneyText.compactString(face.times(count.toLong()))}$rest.")
+    }
+
+    /** What a withdrawal from [from] can draw on, in base units: the bank page also draws on the wallet. */
+    private fun funds(player: Player, from: Place): Long {
+        val wallet = walletBalance(player)?.amount() ?: 0L
+        return if (from == Place.WALLET) wallet else wallet + (bankBalance(player)?.amount() ?: 0L)
     }
 
     companion object {

@@ -1069,7 +1069,7 @@ def money_pictures(assets: Path):
     return out
 
 
-def money_preview(path, built, assets, wallet, message=None, arrow_left=True):
+def money_preview(path, built, assets, wallet, message=None, arrow_left=False):
     """The bank page or ([wallet]) the wallet page with example amounts and some items carried, placed like Npc3Money."""
     art, pics, widths, cells, nwidths, ncells = built
     cells = {**cells, **{code: pic.resize((MONEY_H * S, MONEY_H * S), Image.NEAREST) for code, pic in money_symbols(assets).items()}}

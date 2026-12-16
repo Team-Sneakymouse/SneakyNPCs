@@ -2,6 +2,7 @@ package com.danidipp.sneakynpcs.screens3
 
 import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.NpcWalletConfig
+import com.danidipp.sneakynpcs.menus.BankMenu
 import com.danidipp.sneakynpcs.menus.CustomMenu
 import com.danidipp.sneakynpcs.menus.ExternalMenu
 import com.danidipp.sneakynpcs.menus.ExternalMenuAction
@@ -68,5 +69,13 @@ class Npc3ConfigTest {
         assertEquals(Npc3Config.WARES_ICON, config.options[1].iconModel)
         assertEquals("lom:district_crest_brickton", config.options[2].iconModel)
         assertEquals(listOf("shop", "shop2"), config.options.mapNotNull { (it.action as? Npc3Action.Shop)?.key })
+    }
+
+    @Test
+    fun `the bank row wears the 10k gold note`() {
+        val bank = Npc3Config.build(npc("LionelBarringster", BankMenu()), null).options.single { it.action == Npc3Action.Bank }
+
+        assertEquals("Banking", bank.label)
+        assertEquals("lom:monica_note_engraved_gold_10k", bank.iconModel)
     }
 }

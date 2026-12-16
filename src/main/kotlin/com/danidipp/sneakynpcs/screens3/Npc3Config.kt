@@ -125,6 +125,8 @@ internal data class Npc3Config(
         const val TALK_ICON = "lom:npc3_icon_talk"
         const val QUESTS_ICON = "lom:npc3_icon_quests"
         const val WARES_ICON = "lom:npc3_icon_wares"
+        /** the 10,000 gold note, as SneakyEconomy's item-goldNote10k looks (Rob, 2026-12-16) */
+        const val BANK_ICON = "lom:monica_note_engraved_gold_10k"
 
         /**
          * The NPC's name for lists like the quest log: the jar table's name, with its title in front when other NPCs
@@ -146,7 +148,8 @@ internal data class Npc3Config(
                 MenuType.BANK -> Triple("Banking", "Your bank and wallet", Material.GOLD_INGOT)
                 else -> Triple(spaced(menu.type.name.lowercase()), "", Material.BOOK)
             }
-            return Npc3Option(custom ?: label, hint, icon, if (menu.type == MenuType.BANK) Npc3Action.Bank else Npc3Action.Legacy(menu))
+            return Npc3Option(custom ?: label, hint, icon, if (menu.type == MenuType.BANK) Npc3Action.Bank else Npc3Action.Legacy(menu),
+                iconModel = if (menu.type == MenuType.BANK) BANK_ICON else null)
         }
 
         /** "npc-carlthekobold-gamblingMenu" -> "Gambling"; a command falls back to "More" */

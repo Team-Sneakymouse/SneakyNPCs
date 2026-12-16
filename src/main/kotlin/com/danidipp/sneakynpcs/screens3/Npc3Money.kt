@@ -57,8 +57,8 @@ internal class Npc3Money(
     private val plugin: SneakyNPCs,
     private val player: Player,
     private val place: Place,
-    /** what the bank page's arrow moves money out of; it starts pointing left, from the wallet into the bank */
-    private var source: Place = Place.WALLET,
+    /** what the bank page's arrow moves money out of; it starts pointing right, from the bank into the wallet (Rob, 2026-12-16) */
+    private var source: Place = Place.BANK,
     /** what the last click did, until the next one */
     private var said: BankOutcome? = null,
     /** Opens the screen this one was opened from; the window just closes if it opens none. */

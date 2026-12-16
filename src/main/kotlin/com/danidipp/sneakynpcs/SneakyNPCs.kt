@@ -95,7 +95,8 @@ class SneakyNPCs : JavaPlugin() {
         Bukkit.getServer().pluginManager.registerEvents(persistenceManager, this)
         Bukkit.getServer().pluginManager.registerEvents(questDebugService, this)
         Bukkit.getServer().pluginManager.registerEvents(MagicSpellsListener(this), this)
-        Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Bank.Listener, this)
+        Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Money.Listener, this)
+        registerWalletScreen()
         Bukkit.getServer().pluginManager.registerEvents(NameplateLift(this), this)
 
         logger.info("Plugin initialized. Waiting for MagicSpellsLoadedEvent before loading NPC configs.")
@@ -110,6 +111,19 @@ class SneakyNPCs : JavaPlugin() {
             Placeholders().register();
         }
     }
+
+    /** The wallet page, for the plugins that have a button for it: /char (SneakyCharacterManager) and purses (SneakyWishes). */
+    private fun registerWalletScreen() {
+        try {
+            val screen = net.sneakycharactermanager.paper.api.wallet.WalletScreen { player, back ->
+                com.danidipp.sneakynpcs.screens3.Npc3Money(this, player, NpcMoney.Place.WALLET) { back.run() }.open()
+            }
+            server.servicesManager.register(net.sneakycharactermanager.paper.api.wallet.WalletScreen::class.java, screen, this, org.bukkit.plugin.ServicePriority.Normal)
+        } catch (missing: NoClassDefFoundError) {
+            logger.severe("This SneakyCharacterManager is too old for the wallet screen; /char and purses can't open it. The bank works.")
+        }
+    }
+
     override fun onDisable() {
         logger.warning("Disabling SneakyNPCs")
         runCatching { com.sneakyitems.api.SneakyItemsAPI.clearOwner(this) } // the Questing Journal definition

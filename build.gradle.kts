@@ -56,6 +56,8 @@ dependencies {
 	compileOnly("io.github.team-sneakymouse:sneakyvariables:$sneakyVariablesVersion")
 	// All money goes through SneakyEconomy (required at runtime); the build compiles against its API only
 	compileOnly("io.github.team-sneakymouse:sneakyeconomy-api:$sneakyEconomyVersion")
+	// WalletScreen, the service that opens the wallet page from /char and from purses
+	compileOnly("io.github.team-sneakymouse:sneakycharactermanager-paper:2026.12.16-81967ead90a3") { isTransitive = false }
 	testImplementation(kotlin("test"))
 	// money rules run against an in-memory stand-in for the economy (FakeEconomy)
 	testImplementation("io.github.team-sneakymouse:sneakyeconomy-api:$sneakyEconomyVersion")

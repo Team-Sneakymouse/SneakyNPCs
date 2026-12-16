@@ -153,9 +153,13 @@ The tax counter. There is no tax in the first version of the economy, so it only
 _Avoid_: Tax shop, writ shop
 
 **Bank Menu**:
-The bank counter, the only place in the game that names a player's bank (SneakyEconomy). It opens the bank page, where a player deposits carried coins and Bank Notes into their bank (all or an amount), withdraws an amount as coins or gold Bank Notes, moves money between the bank and the wallet of the character they wear, puts carried cash straight into that wallet, and takes money out of that wallet as coins or Bank Notes. It also shows the bank's Dragon Coins. Its coins and note denominations are fixed in code (`BankRules`); their worth is the economy's.
+The bank counter. It opens the Bank Page, where a player puts carried coins and Bank Notes into their bank and takes them out of it; what the bank is short of comes out of the wallet of the character they wear. It also shows the bank's Dragon Coins. The coins and notes on it are fixed in code (`BankRules`); their worth is the economy's.
 _Avoid_: Bank GUI, bank account screen
 
+**Wallet Page**:
+The same page for the wallet of the worn character, opened anywhere from `/char` or a purse. It only shows what the bank holds.
+_Avoid_: Wallet GUI, NPC wallet (that is an NPC's till)
+
 **Bank Note**:
-A cash item of SneakyEconomy worth a fixed amount of coin (1k, 10k, 100k or 1M Penny, Silver or Gold). Every one is deposited at the bank; the bank hands out only Gold ones.
+A cash item of SneakyEconomy worth a fixed amount of coin (1k, 10k, 100k or 1M Penny, Silver or Gold). The Bank Page and the Wallet Page take and hand out every one.
 _Avoid_: Check, voucher, banknote item

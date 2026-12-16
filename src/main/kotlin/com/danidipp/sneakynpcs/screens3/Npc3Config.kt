@@ -26,7 +26,7 @@ internal sealed interface Npc3Action {
     data object Leave : Npc3Action
     /** talk to the NPC: their dialogue tree (talk/Dialogue.kt) on the talk screen */
     data class Talk(val dialogue: com.danidipp.sneakynpcs.talk.Dialogue) : Npc3Action
-    /** the bank page (Npc3Bank), which returns to the hub on Esc */
+    /** the bank page (Npc3Money), which returns to the hub on Esc */
     data object Bank : Npc3Action
     /** quest, tailor, taxes and external menus: the old chest menu, which returns to the hub on Esc */
     data class Legacy(val menu: NPCMenu) : Npc3Action

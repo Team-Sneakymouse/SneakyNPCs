@@ -9,7 +9,6 @@ import com.sneakyeconomy.api.Posted
 import com.sneakyeconomy.api.ShortfallText
 import net.kyori.adventure.text.Component
 import com.sneakyeconomy.api.Transfer
-import com.sneakyeconomy.api.money.CashItem
 import com.sneakyeconomy.api.money.Currencies
 import com.sneakyeconomy.api.money.Currency
 import com.sneakyeconomy.api.money.Money
@@ -30,9 +29,9 @@ import java.util.logging.Logger
  *   purchase on a card that can't be delivered is credited back to the card; cash and wallet money are kept, as on main.
  * - **Selling** to an NPC is new money from `world/sneakynpcs:sell` into the wallet of the character worn, at most what
  *   the NPC's till allows. The till is SneakyNPCs' own number, not an account (statement 67).
- * - **The bank counter** is the only place that names the bank (statement 21): carried cash in, all of it
- *   ([Counter.takeCash]) or an amount ([Counter.charge] without the wallet), wallet money in and out ([Books.post]),
- *   coins and notes out ([Counter.issue] from their bank or the wallet), and carried cash into the wallet without the bank.
+ * - **The bank page** is the only place that names the bank (statement 21): a carried stack in ([Counter.retire]), coins
+ *   and notes out ([Counter.issue]), with the wallet paying what the bank is short. **The wallet page** does the same
+ *   with the worn character's wallet alone.
  * - **Quests** hand out cash items from `world/sneakynpcs:quest`, take them into `world/sneakynpcs:quest-cost`, and
  *   pay rewards that name an old money variable from `world/sneakynpcs:quest`.
  *
@@ -58,15 +57,12 @@ class NpcMoney(
         /** The NPC's till can't pay that much. */
         data object TillShort : Answer
         /**
-         * It happened. [items]: cash items the caller now hands out. For an amount taken from carried cash: [taken] the
-         * coins and notes the counter removed, [change] the coins it gave back, and [banked] the change of a broken
-         * note, which went into the worn character's wallet.
+         * It happened. [items]: cash items the caller now hands out. [fromWallet]: what of a bank withdrawal the wallet
+         * paid, because the bank held too little.
          */
         data class Done(
             val items: Map<String, Int> = emptyMap(),
-            val taken: Map<String, Int> = emptyMap(),
-            val change: Map<String, Int> = emptyMap(),
-            val banked: Money? = null,
+            val fromWallet: Money? = null,
         ) : Answer
         /** A carried credit card paid [gold] whole gold as debt. */
         data class OnCard(val card: String, val gold: Long) : Answer
@@ -103,19 +99,6 @@ class NpcMoney(
     fun faceValue(itemId: String): Money? = currencies.faceValue(itemId).orElse(null)
 
     fun isCash(itemId: String): Boolean = faceValue(itemId) != null
-
-    /** The cash items of the coin currency, most valuable first: coins are issued, bank notes are not. */
-    fun coinCash(): List<CashItem> = currencies.cash(coin)
-
-    /** The fewest coins that make up [amount] exactly, item id to count (never a note). */
-    fun coinsFor(amount: Money): Map<String, Int> = currencies.coinsFor(amount)
-
-    /** What a person typed ("5 gold", "2g 30s"), read by the economy; null when it can't be read. */
-    fun parse(text: String): Money? = try {
-        currencies.parse(text).orElse(null)
-    } catch (e: RuntimeException) { // an amount too large to be money
-        null
-    }
 
     // ------------------------------------------------------------------ who and how much
 
@@ -241,52 +224,67 @@ class NpcMoney(
 
     // ------------------------------------------------------------------ the bank counter
 
-    /** Exactly these carried cash items (coins, notes) go into [player]'s bank. */
-    fun depositCash(player: UUID, items: Map<String, Int>): Answer =
-        takeCash(player, items, Account.bank(player), BANK_DEPOSIT)
+    /** A balance a money screen puts cash into and takes it out of. */
+    enum class Place { BANK, WALLET }
 
     /**
-     * [amount] of the coins and notes [player] carries goes into their bank. The counter picks the coins and notes and
-     * breaks one that is worth more than what is left ([Counter.charge] without the wallet): a coin's change comes back
-     * as coins, a note's goes into the worn character's wallet. Carrying less, nothing moves ([Answer.Short]).
+     * One carried stack, [count] of cash item [itemId], goes into [player]'s bank or the worn character's wallet.
+     * [take] removes exactly that stack from the inventory and [putBack] returns it to where it was: the stack is gone
+     * before the books have its worth, and back in the same step when they refuse it, so it never counts twice.
+     * ([Counter.takeCash] would pick which stacks go; here the player has clicked one.)
      */
-    fun depositCash(player: UUID, amount: Money): Answer =
-        chargeCash(player, amount, Account.bank(player), BANK_DEPOSIT)
-
-    /** [amount] of the coins and notes [player] carries goes into the worn character's wallet, as [depositCash]. */
-    fun cashToWallet(player: UUID, amount: Money): Answer {
+    fun depositStack(player: UUID, itemId: String, count: Int, into: Place, take: () -> Unit, putBack: () -> Unit): Answer {
         val wallet = wallet(player) ?: return Answer.NoCharacter
-        return chargeCash(player, amount, wallet, CASH_TO_WALLET)
+        if (count < 1 || faceValue(itemId)?.currency() != coin) return Answer.Failed(IllegalArgumentException("not coin cash: $itemId x$count"))
+        val (to, reason) = when (into) {
+            Place.BANK -> Account.bank(player) to BANK_DEPOSIT
+            Place.WALLET -> wallet to CASH_TO_WALLET
+        }
+        take()
+        val posted = try {
+            counter.retire(player, mapOf(itemId to count), to, reason)
+        } catch (e: RuntimeException) {
+            putBack()
+            return failed("taking $itemId x$count from $player for $reason", e)
+        }
+        if (posted.ok()) return Answer.Done()
+        putBack()
+        return Answer.Refused(posted)
     }
 
-    /** Exactly these carried cash items go into the worn character's wallet. */
-    fun cashToWallet(player: UUID, items: Map<String, Int>): Answer {
-        val wallet = wallet(player) ?: return Answer.NoCharacter
-        return takeCash(player, items, wallet, CASH_TO_WALLET)
-    }
-
-    /** [amount] of the worn character's wallet goes into [player]'s bank. */
-    fun depositWallet(player: UUID, amount: Money): Answer {
-        val wallet = wallet(player) ?: return Answer.NoCharacter
-        return post(player, Transfer.of(BANK_DEPOSIT, wallet, Account.bank(player), amount).by(player))
-    }
-
-    /** [amount] of [player]'s bank goes into the worn character's wallet (a puppet's: the worn character's). */
-    fun withdrawToWallet(player: UUID, amount: Money): Answer {
-        val wallet = wallet(player) ?: return Answer.NoCharacter
-        return post(player, Transfer.of(BANK_WITHDRAW, Account.bank(player), wallet, amount).by(player))
-    }
-
-    /** The coins or notes [player] names come out of their bank as items, which the caller hands over. */
+    /**
+     * [items] (coins or notes) come out of [player]'s bank as items, which the caller hands over. What the bank doesn't
+     * hold comes out of the worn character's wallet ([Answer.Done.fromWallet]): one transfer, all of it or nothing.
+     * [Answer.Short] when the two together hold too little.
+     */
     fun withdrawCash(player: UUID, items: Map<String, Int>): Answer {
-        if (wallet(player) == null) return Answer.NoCharacter
-        return issue(player, items, Account.bank(player), BANK_WITHDRAW)
+        val wallet = wallet(player) ?: return Answer.NoCharacter
+        val account = Account.bank(player)
+        val bank = balanceOf(account, coin) ?: return Answer.Refused(Posted.Away(account))
+        val worth = worth(items) ?: return Answer.Failed(IllegalArgumentException("not coin cash: $items"))
+        if (worth <= bank) return issue(player, items, account, BANK_WITHDRAW)
+        val rest = worth.minus(bank)
+        val held = balanceOf(wallet, coin) ?: return Answer.Refused(Posted.Away(wallet))
+        if (rest > held) return Answer.Short(rest.minus(held))
+        val transfer = if (bank.isPositive) Transfer.of(BANK_WITHDRAW, account, Account.CASH, bank).and(wallet, Account.CASH, rest)
+        else Transfer.of(BANK_WITHDRAW, wallet, Account.CASH, rest)
+        val posted = post(player, transfer.by(player))
+        return if (posted is Answer.Done) Answer.Done(items = items, fromWallet = rest) else posted
     }
 
     /** The coins or notes [player] names come out of the worn character's wallet as items, which the caller hands over. */
     fun walletToCash(player: UUID, items: Map<String, Int>): Answer {
         val wallet = wallet(player) ?: return Answer.NoCharacter
+        val worth = worth(items) ?: return Answer.Failed(IllegalArgumentException("not coin cash: $items"))
+        val held = balanceOf(wallet, coin) ?: return Answer.Refused(Posted.Away(wallet))
+        if (worth > held) return Answer.Short(worth.minus(held))
         return issue(player, items, wallet, WALLET_TO_CASH)
+    }
+
+    /** What [items] are worth together; null when one isn't coin cash or a count is below one. */
+    fun worth(items: Map<String, Int>): Money? = items.entries.fold(coin.zero()) { sum, (id, n) ->
+        val face = faceValue(id)?.takeIf { n > 0 && it.currency() == coin } ?: return null
+        sum.plus(face.times(n.toLong()))
     }
 
     // ------------------------------------------------------------------ quests
@@ -342,21 +340,6 @@ class NpcMoney(
     }
 
     // ------------------------------------------------------------------ the counter's cash calls, by currency
-
-    /** [amount] of carried cash, and only carried cash, into [to]: the counter's own way of taking an amount. */
-    private fun chargeCash(player: UUID, amount: Money, to: Account, reason: String): Answer {
-        if (wallet(player) == null) return Answer.NoCharacter
-        val paid = try {
-            counter.charge(Charge.of(player, amount, to, reason).withoutWallet())
-        } catch (e: RuntimeException) {
-            return failed("taking $amount of $player's cash for $reason", e)
-        }
-        paid.refused().ifPresent { posted ->
-            log?.warning("SneakyNPCs: the economy refused $player paying ${amount.longForm()} of cash for $reason: $posted")
-        }
-        if (!paid.paid()) return paid.refused().map<Answer> { Answer.Refused(it) }.orElse(Answer.Short(paid.missing()))
-        return Answer.Done(taken = paid.coins(), change = paid.change(), banked = paid.banked().takeIf { it.isPositive })
-    }
 
     /** Takes named cash items, one economy call per currency; if a later one fails, the earlier ones are given back. */
     private fun takeCash(player: UUID, items: Map<String, Int>, to: Account, reason: String): Answer {

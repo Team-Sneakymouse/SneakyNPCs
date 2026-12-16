@@ -494,18 +494,12 @@ def journal(pal=BOOK):
     return split(im)
 
 
-# Bank page (Npc3Bank), laid out on the slot grid: the bank box over row 0 cols 1-7 (label and amount on one line),
-# word buttons over rows 1-2 (cash: cols 0-3, wallet: cols 5-8), the cash and wallet boxes over rows 3-5 with two arrow
-# buttons in col 4 between them (row 4: cash into wallet, row 5: wallet into cash), the Dragon Coins row and two hints
-# over the hidden inventory, and the close box on the hotbar.
-BANK_BOX = (25.5, 19.5, 150.5, 33.5)
-BANK_BUTTONS = (((7, 36.5, 79, 51.5), True), ((7, 54.5, 79, 69.5), False),
-                ((97, 36.5, 169, 51.5), True), ((97, 54.5, 169, 69.5), False))   # (box, up: deposit)
-CASH_BOX = (7, 72.5, 79, 123.5)
-WALLET_BOX = (97, 72.5, 169, 123.5)
-BOX_RULE_Y = 99   # the rule in the cash and wallet boxes, under the amount
-BANK_ARROWS = (((80, 90), False), ((80, 108), True))   # (item corner, left): one plaque each over col 4, rows 4 and 5
-BANK_PIPES = ((25.5, 16), (150.5, 160))   # (box edge, x the pipe runs down at) to the Deposit buttons
+# Money screens (Npc3Money: the bank page and the wallet page share this art), laid out on the slot grid: two balance
+# boxes and the back button over row 0, two text lines over row 1, the value headings over row 2, a row of money for
+# gold, silver and pennies over rows 3-5 (label over cols 0-1, coins and notes in cols 2-8), and a socket for every slot
+# of the player's own inventory below.
+MONEY_BOXES = ((7.5, 18, 78.5, 33.5), (79.5, 18, 150.5, 33.5))   # cols 0-3: the one this page is for; cols 4-7: the other
+MONEY_FIRST_ROW, MONEY_FIRST_COL = 3, 2
 
 
 def money_box(im, box, pal=GOATTOWN):
@@ -515,49 +509,23 @@ def money_box(im, box, pal=GOATTOWN):
     metal_ring(im, box, 3, 0.75, pal)
 
 
-def pipe(im, points, pal=GOATTOWN):
-    """A thin brass pipe along GUI px points, from a box to a button."""
-    d = ImageDraw.Draw(im)
-    pts = [(x * S, y * S) for x, y in points]
-    d.line(pts, fill=pal["metal_dark"], width=6, joint="curve")
-    d.line(pts, fill=pal["metal"], width=3, joint="curve")
-
-
-def brass_arrow(im, cx, cy, dx, dy, pal=GOATTOWN):
-    """A brass arrow pointing along (dx, dy), one of up (0, -1), down (0, 1), left (-1, 0) or right (1, 0), centred on GUI
-    px (cx, cy): the bank page's button arrows."""
-    d = ImageDraw.Draw(im)
-    x, y = cx * S, cy * S
-
-    def at(along, across):
-        return (x + along * dx - across * dy, y + along * dy + across * dx)
-
-    shaft = [at(-14, 0), at(12, 0)]
-    head = [at(4, -10), at(15, 0), at(4, 10)]
-    d.line(shaft, fill=pal["metal_dark"], width=11)
-    d.line(head, fill=pal["metal_dark"], width=11, joint="curve")
-    d.line(shaft, fill=pal["metal"], width=6)
-    d.line(head, fill=pal["metal"], width=6, joint="curve")
-
-
-def bank(pal=GOATTOWN):
+def money(pal=GOATTOWN):
     im = window(pal, 29)
     header(im, pal)
-    y_mid = (BANK_BOX[1] + BANK_BOX[3]) / 2
-    for edge, x in BANK_PIPES:
-        pipe(im, [(edge, y_mid), (x, y_mid), (x, BANK_BUTTONS[0][0][1] + 1)], pal)
-    money_box(im, BANK_BOX, pal)
-    for box, up in BANK_BUTTONS:
-        plaque(im, box, pal)
-        brass_arrow(im, box[0] + 10, (box[1] + box[3]) / 2, 0, -1 if up else 1, pal)
-    for box in (CASH_BOX, WALLET_BOX):
+    for box in MONEY_BOXES:
         money_box(im, box, pal)
-        rule(im, box[0] + 8, box[2] - 8, BOX_RULE_Y, pal)
-    for (x, y), left in BANK_ARROWS:   # plaques like the word buttons, with the same arrows
-        plaque(im, (x + 0.5, y + 0.5, x + 15.5, y + 15.5), pal)
-        brass_arrow(im, x + 8, y + 8, -1 if left else 1, 0, pal)
+    x, y = slot_xy(8, 0)
+    socket(im, x, y, pal)
+    chevron(im, x, y, True, pal, shaft=True)
+    for r in range(MONEY_FIRST_ROW, 6):
+        x, y = slot_xy(0, r)
+        plaque(im, (x - 0.5, y - 0.5, x + 33.5, y + 16.5), pal)
+        for c in range(MONEY_FIRST_COL, 9):
+            socket(im, *slot_xy(c, r), pal)
     strap(im, pal)
-    close_box(im, pal)
+    for r in range(4):
+        for c in range(9):
+            socket(im, *bottom_xy(c, r), pal)
     return split(im)
 
 
@@ -691,7 +659,7 @@ BAR_FULL, BAR_EMPTY = 0xE101, 0xE102
 SHIFT_BASE = 0xE110  # E110-E117: -1 .. -128, E118-E11F: +1 .. +128
 SPACE = 3
 KERN = 0xE120        # -1: the plugin puts it after every glyph, undoing the client's +1, so letters sit at their own spacing
-ART_BASE = 0xE200    # hub top, hub bottom, shop top, shop bottom, talk top, talk bottom (typing, 1, 2, 3 options), quest, journal, bank top/bottom
+ART_BASE = 0xE200    # hub top, hub bottom, shop top, shop bottom, talk top, talk bottom (typing, 1, 2, 3 options), quest, journal, money screens top/bottom
 PORTRAIT_BASE = 0xE400  # one glyph per PORTRAITS entry, after the window tiles
 # Each window half is cut into TILE x TILE texel glyphs from TILE_BASE on: the vanilla font atlas is 256x256 per page, so a
 # whole 704 px half only rendered while ImmediatelyFast's atlas resizing was on (it turns off for packs with text shaders).
@@ -799,9 +767,9 @@ def build(assets: Path):
     # the Questing Journal book (E20B-E20C), appended after the quest log
     journal_top, journal_bottom = journal()
     arts += [("journal_top", journal_top, 0), ("journal_bottom", journal_bottom, TOP_H)]
-    # the bank page (E20D-E20E), appended after the journal
-    bank_top, bank_bottom = bank()
-    arts += [("bank_top", bank_top, 0), ("bank_bottom", bank_bottom, TOP_H)]
+    # the money screens (E20D-E20E): the bank page and the wallet page, appended after the journal
+    money_top, money_bottom = money()
+    arts += [("bank_top", money_top, 0), ("bank_bottom", money_bottom, TOP_H)]
     providers, widths, art_images, tiles = [], {}, {}, []
     code = TILE_BASE
     for i, (name, im, y) in enumerate(arts):
@@ -1072,8 +1040,30 @@ def quest_preview(path, built):
     out.save(path)
 
 
-def bank_preview(path, built, assets):
-    """The bank page with the mock-up's example amounts, placed like Npc3Bank."""
+MONEY_LABELS = ("1", "10", "100", "1k", "10k", "100k", "1m")
+MONEY_ROWS = (("gold", "Gold", 0xED60), ("silver", "Silver", 0xED61), ("penny", "Penny", 0xED62))
+
+
+def money_pictures(assets: Path):
+    """(coin, column) -> the coin's or note's inventory picture, for the previews only: the game draws the items' own models."""
+    root = assets.parents[4] / "resources/items/resourcepack/assets/lom/textures/item"
+    out = {}
+    for coin, _, _ in MONEY_ROWS:
+        flat = Image.open(root / f"items/{'copper' if coin == 'penny' else coin}_coin.png").convert("RGBA").resize((16 * S, 16 * S), Image.LANCZOS)
+        for c in range(3):
+            out[coin, c] = flat
+        for c, size in enumerate(MONEY_LABELS[3:], 3):
+            sheet = Image.open(root / f"monica_note/engraved_{coin}_{size}.png").convert("RGBA")
+            note = sheet.crop((0, 0, 120, 56)).resize((60, 28), Image.LANCZOS)
+            im = Image.new("RGBA", (16 * S, 16 * S), (0, 0, 0, 0))
+            for k in range({"1k": 1, "10k": 1, "100k": 4, "1m": 7}[size] - 1, -1, -1):   # a wad is a stack of notes
+                im.alpha_composite(note, (2, 18 + k))
+            out[coin, c] = im.rotate(6, Image.BICUBIC)
+    return out
+
+
+def money_preview(path, built, assets, wallet, message=None):
+    """The bank page or ([wallet]) the wallet page with example amounts and some items carried, placed like Npc3Money."""
     art, pics, widths, cells, nwidths, ncells = built
     cells = {**cells, **{code: pic.resize((MONEY_H * S, MONEY_H * S), Image.NEAREST) for code, pic in money_symbols(assets).items()}}
     pad = 8
@@ -1084,29 +1074,32 @@ def bank_preview(path, built, assets):
     gold, dragon = chr(0xED60), chr(0xED63)
     out.alpha_composite(art["bank_top"], (pad * S, pad * S))
     out.alpha_composite(art["bank_bottom"], (pad * S, (pad + TOP_H) * S))
-    draw(out, ncells, nwidths, pad + 9, pad + NAME_Y, "Bank", GOLD, NAME_H, NAME_CELL)
+    draw(out, ncells, nwidths, pad + 9, pad + NAME_Y, "Wallet" if wallet else "Bank", GOLD, NAME_H, NAME_CELL)
     R(167, 6, "Lionel", MUTED)
-    T(32, 23, "In the bank", MUTED)
-    R(144, 23, "13.1k" + gold, CREAM)                # 13,164 gold 5 silver 20 pennies
-    for x, words in ((43, GOLD), (133, GOLD)):
-        C(x + 5, 40, "Deposit", words)
-        C(x + 5, 58, "Withdraw", words)
-    C(43, 77, "Inventory", MUTED)
-    C(43, 88, "1k" + gold, CREAM)                    # 1,003 gold 12 silver
-    T(12, 103, "Coins", MUTED)
-    R(74, 103, "3" + gold, CREAM)                    # 3 gold 12 silver
-    T(12, 113, "Notes", MUTED)
-    R(74, 113, "1k" + gold, CREAM)                   # a 1k Gold note
-    C(133, 77, "Wallet", MUTED)
-    C(133, 88, "1.28k" + gold, CREAM)                # 1,288 gold 20 silver
-    C(133, 103, "Pays prices after", MUTED)
-    C(133, 113, "what you carry", MUTED)
+    boxes = [("Bank", "13.1k" + gold), ("Wallet", "1.28k" + gold)]
+    if wallet:
+        boxes.reverse()
+    for (x0, _, x1, _), (label, amount), colour in zip(MONEY_BOXES, boxes, (GOLD, MUTED)):
+        T(int(x0) + 5, 22, label, colour)
+        R(int(x1) - 4, 22, amount, CREAM)
+    C(88, 38, *(message or ("Click to take out. Shift-click to put in.", CREAM)))
+    C(88, 49, "Your wallet pays after what you carry." if wallet else "Dragon Coins  417" + dragon, MUTED)
+    for c, label in enumerate(MONEY_LABELS, MONEY_FIRST_COL):
+        C(slot_xy(c, 0)[0] + 8, 62, label, MUTED)
+    pictures = money_pictures(assets)
+    put = lambda pic, xy: out.alpha_composite(pic, ((pad + xy[0]) * S, (pad + xy[1]) * S))
+    for r, (coin, label, symbol) in enumerate(MONEY_ROWS, MONEY_FIRST_ROW):
+        x, y = slot_xy(0, r)
+        T(x + 3, y + 4, label, GOLD)
+        for c in range(7):
+            put(pictures[coin, c], slot_xy(MONEY_FIRST_COL + c, r))
     T(8, 128, "Inventory", LABEL_GREY)
-    T(10, 143, "Dragon Coins", MUTED)
-    R(166, 143, "417" + dragon, CREAM)
-    C(88, 158, "Prices are paid from what you carry,", CREAM)
-    C(88, 168, "then from your wallet. Never the bank.", CREAM)
-    C(88, 184, "Hover a box or a button for more.", MUTED)
+    for (c, r), pic, count in (((0, 3), ("gold", 0), 42), ((1, 3), ("silver", 0), 17), ((0, 0), ("gold", 3), 3), ((1, 0), ("penny", 5), 1),
+                               ((4, 1), ("silver", 4), 2)):
+        x, y = bottom_xy(c, r)
+        put(pictures[pic], (x, y))
+        if count > 1:
+            R(x + 17, y + 9, str(count), (255, 255, 255))
     out.save(path)
 
 
@@ -1312,7 +1305,8 @@ if __name__ == "__main__":
         preview(sys.argv[2], built)
         quest_preview(str(Path(sys.argv[2]).with_name("npc3_quests_preview.png")), built)
         journal_preview(str(Path(sys.argv[2]).with_name("npc3_journal_preview.png")), built)
-        bank_preview(str(Path(sys.argv[2]).with_name("npc3_bank_preview.png")), built, assets)
+        money_preview(str(Path(sys.argv[2]).with_name("npc3_bank_preview.png")), built, assets, wallet=False)
+        money_preview(str(Path(sys.argv[2]).with_name("npc3_wallet_preview.png")), built, assets, wallet=True)
         sheet_im = Image.new("RGBA", (64 * 3 + 32, 96), (24, 24, 28, 255))
         for i, im in enumerate(icons.values()):
             sheet_im.alpha_composite(im, (8 + i * 72, 16))

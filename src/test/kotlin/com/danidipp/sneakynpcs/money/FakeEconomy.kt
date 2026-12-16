@@ -73,6 +73,8 @@ class FakeEconomy : Books, Counter, Currencies {
     private val refunded = HashSet<UUID>()
     private val reversed = HashSet<UUID>()
     var running = true
+    /** [retire] throws */
+    var broken = false
 
     fun online(player: UUID, character: UUID) {
         wearing[player] = character
@@ -333,7 +335,12 @@ class FakeEconomy : Books, Counter, Currencies {
     }
 
     override fun retire(items: Map<String, Int>, to: Account, reason: String): Posted = throw UnsupportedOperationException()
-    override fun retire(by: UUID, items: Map<String, Int>, to: Account, reason: String): Posted = throw UnsupportedOperationException()
+
+    /** Cash the caller has taken away itself: only the books move. */
+    override fun retire(by: UUID, items: Map<String, Int>, to: Account, reason: String): Posted {
+        if (broken) throw IllegalStateException("broken")
+        return post(Transfer.of(reason, Account.CASH, to, worth(items)).by(by))
+    }
 
     override fun takeCash(player: UUID, items: Map<String, Int>, to: Account, reason: String): Counter.Paid {
         val character = worn(player)

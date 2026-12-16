@@ -176,9 +176,9 @@ internal object Npc3Layout {
     /** Questing Journal book (Npc3Journal): E20B-E20C, after the quest log; dark inks for its parchment pages */
     const val JOURNAL_TOP = ''
     const val JOURNAL_BOTTOM = ''
-    /** bank page (Npc3Bank): E20D-E20E, after the Questing Journal */
-    const val BANK_TOP = ''
-    const val BANK_BOTTOM = ''
+    /** the money screens (Npc3Money: bank and wallet): E20D-E20E, after the Questing Journal */
+    const val MONEY_TOP = ''
+    const val MONEY_BOTTOM = ''
     const val INK = 0x4A2E1A
     const val INK_FADED = 0x8C6C4A
     const val INK_RED = 0x96241E

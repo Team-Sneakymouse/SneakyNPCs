@@ -45,7 +45,7 @@ import java.util.Locale
  * whole window is art (tools/npc3_art.py): on the hub the player's inventory is hidden under a ledger of purse, till
  * and what you last bought ([Npc3Mask]); on the shop the player's items show in drawn sockets so they can sell.
  * Every NPC has one ([Npc3Config]): its hub rows are the NPC's own menus. Shops open here, the bank row opens the bank
- * page ([Npc3Money]); quest, tailor, taxes and external rows open the old chest menu, which comes back to this hub on
+ * page ([Npc3Money]); quest, tailor and external rows open the old chest menu, which comes back to this hub on
  * Esc. Esc or a click outside the window from the shop goes back to the hub.
  */
 internal class Npc3Screen(

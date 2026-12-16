@@ -8,6 +8,7 @@ import com.danidipp.sneakynpcs.menus.ExternalMenuAction
 import com.danidipp.sneakynpcs.menus.NPCMenu
 import com.danidipp.sneakynpcs.menus.SelectionMenu
 import com.danidipp.sneakynpcs.menus.ShopMenu
+import com.danidipp.sneakynpcs.menus.TaxesMenu
 import org.bukkit.configuration.file.YamlConfiguration
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -18,9 +19,10 @@ class Npc3ConfigTest {
     private fun npc(id: String, root: NPCMenu) = NPC(id, id.lowercase(), false, NpcWalletConfig("gold", 10L, 60L, 1L), root)
 
     @Test
-    fun `rows come from the root menu, custom rows are skipped and spare rows stay empty`() {
+    fun `rows come from the root menu, custom and taxes rows are skipped and spare rows stay empty`() {
         val root = SelectionMenu("main", listOf(
             CustomMenu("alt"),
+            TaxesMenu(),
             ExternalMenu(ExternalMenuAction.ConsoleCommand("nadiyaslots open %player_name%")),
             ExternalMenu(ExternalMenuAction.MagicSpell("npc-carlthekobold-gamblingMenu")),
         ))

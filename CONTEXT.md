@@ -149,7 +149,7 @@ A menu where a player pays to edit clothing through the tailor service.
 _Avoid_: Mannequin menu, clothing GUI
 
 **Taxes Menu**:
-The tax counter. There is no tax in the first version of the economy, so it only says that taxes are coming soon.
+The tax counter. There is no tax in the first version of the economy, so NPC Screens 3 never shows a row for it (Rob, 2026-12-16).
 _Avoid_: Tax shop, writ shop
 
 **Bank Menu**:

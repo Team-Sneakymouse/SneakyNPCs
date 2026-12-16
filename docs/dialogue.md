@@ -132,7 +132,7 @@ that nothing reads and on an answer that sets a quest `_done` without taking any
 ## Quest log and Quests row (2026-12-03)
 
 Rob (2026-12-03): the hub's **Sell goods** row is now **Quests** (selling stays in Browse wares). Hub order: **Talk,
-Quests, Browse wares**, then tailor/taxes/bank/external rows. The old "Work" row (the legacy quest menu) is gone and
+Quests, Browse wares**, then tailor/bank/external rows ("Pay taxes" is never shown). The old "Work" row (the legacy quest menu) is gone and
 spare rows stay empty (no Farewell; the X closes). Talk, Quests and Browse wares have their own icons
 (`lom:npc3_icon_talk/quests/wares`, drawn by `tools/npc3_art.py` `hub_icons`, sheet `docs/npc3_hub_icons.png`); a
 `screens.yml` `icons` entry (e.g. a district crest) still wins. Quests shows for NPCs with a shop or with quests in

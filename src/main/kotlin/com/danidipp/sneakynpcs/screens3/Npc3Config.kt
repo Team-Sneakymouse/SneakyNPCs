@@ -28,7 +28,7 @@ internal sealed interface Npc3Action {
     data class Talk(val dialogue: com.danidipp.sneakynpcs.talk.Dialogue) : Npc3Action
     /** the bank page (Npc3Money), which returns to the hub on Esc */
     data object Bank : Npc3Action
-    /** quest, tailor, taxes and external menus: the old chest menu, which returns to the hub on Esc */
+    /** quest, tailor and external menus: the old chest menu, which returns to the hub on Esc */
     data class Legacy(val menu: NPCMenu) : Npc3Action
 }
 
@@ -73,8 +73,8 @@ internal data class Npc3Config(
             val icons = entry?.getConfigurationSection("icons")
             val roots = (npc.rootMenu as? SelectionMenu)?.childMenus() ?: listOf(npc.rootMenu)
 
-            // hub order (Rob, 2026-12-03): Talk, Quests, the shops, then tailor/taxes/bank/external rows. The old "Work"
-            // (quest menu) row is gone and spare rows stay empty: no Farewell (the X closes the window).
+            // hub order (Rob, 2026-12-03): Talk, Quests, the shops, then tailor/bank/external rows. The old "Work"
+            // (quest menu) row and "Pay taxes" (there is no tax, Rob 2026-12-16) are gone and spare rows stay empty: no Farewell (the X closes the window).
             val options = mutableListOf<Npc3Option>()
             val dialogue = com.danidipp.sneakynpcs.talk.Dialogue.of(npc.id)
             dialogue?.let { d ->
@@ -88,7 +88,7 @@ internal data class Npc3Config(
             val typeCounts = mutableMapOf<MenuType, Int>()
             val others = mutableListOf<Npc3Option>()
             for (menu in roots) {
-                if (menu is CustomMenu || menu is SelectionMenu || menu.type == MenuType.QUEST) continue
+                if (menu is CustomMenu || menu is SelectionMenu || menu.type == MenuType.QUEST || menu.type == MenuType.TAXES) continue
                 val n = typeCounts.merge(menu.type, 1, Int::plus)!!
                 val key = menu.type.name.lowercase() + if (n > 1) n else ""
                 val custom = labels?.getString(key)
@@ -143,7 +143,6 @@ internal data class Npc3Config(
             val (label, hint, icon) = when (menu.type) {
                 MenuType.QUEST -> Triple("Work", "Any jobs going?", Material.WRITABLE_BOOK)
                 MenuType.TAILOR -> Triple("Tailoring", "Pack up an outfit", Material.LEATHER_CHESTPLATE)
-                MenuType.TAXES -> Triple("Pay taxes", "Settle up with the city", Material.PAPER)
                 MenuType.BANK -> Triple("Banking", "Your bank and wallet", Material.GOLD_INGOT)
                 else -> Triple(spaced(menu.type.name.lowercase()), "", Material.BOOK)
             }

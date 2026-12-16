@@ -494,11 +494,11 @@ def journal(pal=BOOK):
     return split(im)
 
 
-# Money screens (Npc3Money), laid out on the slot grid: the balances over row 0 (bank page: bank, wallet and the back
-# button; wallet page: only the wallet, full width), pennies, silver and gold over rows 1-3 (label over cols 0-3, the coin
+# Money screens (Npc3Money), laid out on the slot grid: the balances over row 0 (bank page: bank, the arrow's socket and
+# wallet, the arrow itself is an item that turns, icon_arrow; wallet page: only the wallet, full width), pennies, silver and gold over rows 1-3 (label over cols 0-3, the coin
 # and its notes in cols 4-8), the value headings and the text under them, and a socket for every slot of the player's own
 # inventory below. The wallet page has one more socket, in the corner of row 5: money dropped there goes in.
-MONEY_BOXES = ((7.5, 18, 78.5, 33.5), (79.5, 18, 150.5, 33.5))   # bank page, cols 0-3: the bank; cols 4-7: the wallet
+MONEY_BOXES = ((7.5, 18, 78.5, 33.5), (97.5, 18, 168.5, 33.5))   # bank page, cols 0-3: the bank; cols 5-8: the wallet
 WALLET_BOX = (7.5, 18, 168.5, 33.5)
 MONEY_FIRST_ROW, MONEY_FIRST_COL = 1, 4
 MONEY_DROP = (0, 5)
@@ -519,9 +519,7 @@ def money(wallet, pal=GOATTOWN):
     if wallet:
         socket(im, *slot_xy(*MONEY_DROP), pal)
     else:
-        x, y = slot_xy(8, 0)
-        socket(im, x, y, pal)
-        chevron(im, x, y, True, pal, shaft=True)
+        socket(im, *slot_xy(4, 0), pal)
     for r in range(MONEY_FIRST_ROW, MONEY_FIRST_ROW + 3):
         x, y = slot_xy(0, r)
         plaque(im, (x - 0.5, y - 0.5, x + 69.5, y + 16.5), pal)
@@ -1071,7 +1069,7 @@ def money_pictures(assets: Path):
     return out
 
 
-def money_preview(path, built, assets, wallet, message=None):
+def money_preview(path, built, assets, wallet, message=None, arrow_left=True):
     """The bank page or ([wallet]) the wallet page with example amounts and some items carried, placed like Npc3Money."""
     art, pics, widths, cells, nwidths, ncells = built
     cells = {**cells, **{code: pic.resize((MONEY_H * S, MONEY_H * S), Image.NEAREST) for code, pic in money_symbols(assets).items()}}
@@ -1080,7 +1078,7 @@ def money_preview(path, built, assets, wallet, message=None):
     T = lambda x, y, s, col: draw(out, cells, widths, pad + x, pad + y, s, col)
     R = lambda x, y, s, col: T(x - width_of(widths, s), y, s, col)
     C = lambda x, y, s, col: T(x - width_of(widths, s) // 2, y, s, col)
-    gold, dragon = chr(0xED60), chr(0xED63)
+    gold = chr(0xED60)
     out.alpha_composite(art["wallet_top" if wallet else "bank_top"], (pad * S, pad * S))
     out.alpha_composite(art["bank_bottom"], (pad * S, (pad + TOP_H) * S))
     draw(out, ncells, nwidths, pad + 9, pad + NAME_Y, "Wallet" if wallet else "Bank", GOLD, NAME_H, NAME_CELL)
@@ -1098,9 +1096,11 @@ def money_preview(path, built, assets, wallet, message=None):
         T(30, 106, said, colour)
         T(30, 117, "Drop money here to put it in.", MUTED)
     else:
-        C(88, 101, said, colour)
-        C(88, 110, "Shift-click your money to put it in.", MUTED)
-        C(88, 119, "Dragon Coins  417" + dragon, MUTED)
+        C(88, 105, said, colour)
+        C(88, 116, "Shift-click your money to put it in.", MUTED)
+        arrow = icon_arrow(arrow_left).resize((16 * S, 16 * S), Image.LANCZOS)
+        x, y = slot_xy(4, 0)
+        out.alpha_composite(arrow, ((pad + x) * S, (pad + y) * S))
     pictures = money_pictures(assets)
     put = lambda pic, xy: out.alpha_composite(pic, ((pad + xy[0]) * S, (pad + xy[1]) * S))
     for r, (coin, label) in enumerate(MONEY_ROWS, MONEY_FIRST_ROW):
@@ -1242,7 +1242,20 @@ def icon_wares(pal=GOATTOWN):
     return im
 
 
-HUB_ICONS = {"talk": icon_talk, "quests": icon_quests, "wares": icon_wares}
+def icon_arrow(left, pal=GOATTOWN):
+    """The bank page's arrow between bank and wallet (Npc3Money)."""
+    def shape(d, rim):
+        k = (0, 0, 0, 255) if rim else pal["metal"]
+        pts = [(5, 32), (29, 9), (29, 23), (59, 23), (59, 41), (29, 41), (29, 55)]
+        d.polygon(pts if left else [(63 - x, y) for x, y in pts], fill=k)
+    im = _outlined(shape)
+    pts = [(9, 31), (29, 12), (29, 25), (57, 25)]
+    ImageDraw.Draw(im).line(pts if left else [(63 - x, y) for x, y in pts], fill=pal["metal_light"], width=3)
+    return im
+
+
+HUB_ICONS = {"talk": icon_talk, "quests": icon_quests, "wares": icon_wares,
+             "arrow_left": lambda: icon_arrow(True), "arrow_right": lambda: icon_arrow(False)}
 
 
 def hub_icons(assets: Path):
@@ -1321,7 +1334,7 @@ if __name__ == "__main__":
         journal_preview(str(Path(sys.argv[2]).with_name("npc3_journal_preview.png")), built)
         money_preview(str(Path(sys.argv[2]).with_name("npc3_bank_preview.png")), built, assets, wallet=False)
         money_preview(str(Path(sys.argv[2]).with_name("npc3_wallet_preview.png")), built, assets, wallet=True)
-        sheet_im = Image.new("RGBA", (64 * 3 + 32, 96), (24, 24, 28, 255))
+        sheet_im = Image.new("RGBA", (72 * len(icons) + 8, 96), (24, 24, 28, 255))
         for i, im in enumerate(icons.values()):
             sheet_im.alpha_composite(im, (8 + i * 72, 16))
         sheet_im.save(Path(sys.argv[2]).with_name("npc3_hub_icons.png"))

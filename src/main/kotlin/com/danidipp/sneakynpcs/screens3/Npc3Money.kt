@@ -5,6 +5,8 @@ import com.danidipp.sneakynpcs.SneakyNPCs
 import com.danidipp.sneakynpcs.bank.BankOutcome
 import com.danidipp.sneakynpcs.bank.BankRules
 import com.danidipp.sneakynpcs.bank.BankService
+import com.danidipp.sneakynpcs.bank.Coins
+import com.danidipp.sneakynpcs.bank.MoneyRow
 import com.danidipp.sneakynpcs.bank.Offer
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.danidipp.sneakynpcs.money.NpcMoney.Place
@@ -43,15 +45,22 @@ import org.bukkit.inventory.ItemStack
  * does dropping it on the wallet page's empty slot ([DROP_SLOT]). Nothing else leaves the inventory. The bank page takes
  * what the bank is short of from the wallet; the wallet page shows only the wallet.
  *
+ * Between the bank page's two balances sits an arrow, pointing where the money goes: left to the bank, right to the
+ * wallet. A right-click turns it, a left-click asks how much to move that way ([Npc3BankDialog]) and comes back here.
+ *
  * The art and the words are the title (tools/npc3_art.py), drawn again a tick after every click in the open window
  * ([Npc3Mask.retitleOpen]), so the cursor keeps its place and what it holds. The top holds only pictures and blanks, never
  * an item of value: money dropped on the empty slot is booked at once, and no click, drag or double-click moves anything
- * in or out. What happened stands on the screen, never in the chat. Esc and the bank page's arrow run [back].
+ * in or out. What happened stands on the screen, never in the chat. Esc runs [back].
  */
 internal class Npc3Money(
     private val plugin: SneakyNPCs,
     private val player: Player,
     private val place: Place,
+    /** what the bank page's arrow moves money out of; it starts pointing left, from the wallet into the bank */
+    private var source: Place = Place.WALLET,
+    /** what the last click did, until the next one */
+    private var said: BankOutcome? = null,
     /** Opens the screen this one was opened from; the window just closes if it opens none. */
     private val back: () -> Unit,
 ) : DisplayOnlyInventoryHolder {
@@ -61,10 +70,8 @@ internal class Npc3Money(
     private var redrawing = false
     /** the wallet on show; a click does nothing but redraw once the player wears another character */
     private var wallet = plugin.bankService.wallet(player)
-    /** what the last click did, until the next one */
-    private var said: BankOutcome? = null
     /** put in since the last redraw: a shift-double-click puts in every stack of a kind at once */
-    private var putIn: Money? = null
+    private val putIn = LinkedHashMap<MoneyRow, Long>()
 
     override fun getInventory() = inventory
 
@@ -107,8 +114,6 @@ internal class Npc3Money(
             val text = Npc3Text.fit(line.message, LINE_ROOM)
             t.moneyCenter(MIDDLE, SAID_Y, text, colour)
             t.center(MIDDLE, SECOND_Y, "Shift-click your money to put it in.", MUTED)
-            val dragon = bank.currency("dragoncoins")?.let { bank.bankBalance(player, it) }
-            t.moneyCenter(MIDDLE, THIRD_Y, "Dragon Coins  " + (dragon?.let(MoneyText::compactString) ?: "..."), MUTED)
         } else {
             // the exact amount while it fits: this page has no hover text for it
             t.text(BOX_X[0], BOX_Y, "Wallet", GOLD)
@@ -142,8 +147,8 @@ internal class Npc3Money(
             val bankTip = tip("Bank", gray("Shared by all your characters.", "Prices are never paid from it.") + amountLines(Place.BANK))
             val walletTip = tip("Wallet", gray("This character's own money.", "Prices are paid from what you", "carry, then from here.") + amountLines(Place.WALLET))
             for (col in 0..3) inv.setItem(Npc3Layout.slot(col, 0), bankTip)
-            for (col in 4..7) inv.setItem(Npc3Layout.slot(col, 0), walletTip)
-            inv.setItem(BACK_SLOT, tip("Back", emptyList()))
+            for (col in 5..8) inv.setItem(Npc3Layout.slot(col, 0), walletTip)
+            inv.setItem(ARROW_SLOT, arrow())
         } else {
             inv.setItem(DROP_SLOT, null)
         }
@@ -158,20 +163,21 @@ internal class Npc3Money(
         setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().hideTooltip(true).build())
     }
 
+    /** The arrow between the balances: it points from [source] to where the money goes. */
+    private fun arrow(): ItemStack {
+        val toBank = source == Place.WALLET
+        return tip(if (toBank) "Wallet to bank" else "Bank to wallet", listOf(click(LEFT_CLICK, "Move money"), click(RIGHT_CLICK, "Turn around")))
+            .apply { setData(DataComponentTypes.ITEM_MODEL, Key.key("lom", if (toBank) "npc3_icon_arrow_left" else "npc3_icon_arrow_right")) }
+    }
+
+    /** "<mouse symbol> [words]". */
+    private fun click(symbol: String, words: String) =
+        Line(Component.empty().append(Component.text("$symbol ", NamedTextColor.WHITE)).append(Component.text(words)))
+
     /** The coin or note as the inventory shows it, but only a picture: paper with its look, no magic item. */
     private fun picture(offer: Offer): ItemStack {
         val real = SneakyItemsAPI.getItemStack(offer.itemId)
-        val own = balance(place)
-        val have = if (place == Place.BANK) own?.let { b -> balance(Place.WALLET)?.let(b::plus) } else own
-        val worth = bank.worth(offer)
-        val lines = ArrayList<Line>()
-        if (worth != null) lines += Line(MoneyText.full(worth))
-        lines += when {
-            worth == null || own == null || have == null -> Line("Not loaded yet.", NamedTextColor.GRAY)
-            worth <= own -> Line(HINT, NamedTextColor.GRAY)
-            worth <= have -> Line(Component.text(HINT_SHORT).append(MoneyText.full(worth.minus(own))).append(Component.text(" of one comes from your wallet.")), NamedTextColor.GRAY)
-            else -> Line("You don't have that much.", NamedTextColor.RED)
-        }
+        val lines = listOfNotNull(bank.coins(offer.itemId, 1)?.let { click(LEFT_CLICK, it.words) })
         return tip("", lines).apply {
             setData(DataComponentTypes.ITEM_MODEL, real?.getData(DataComponentTypes.ITEM_MODEL) ?: INVISIBLE)
             editMeta { it.displayName(Component.empty().color(TextColor.color(GOLD)).append(real?.effectiveName() ?: Component.text(offer.itemId)).decoration(TextDecoration.ITALIC, false)) }
@@ -200,7 +206,7 @@ internal class Npc3Money(
     // --- clicks
 
     private fun clickedTop(slot: Int, click: ClickType, holding: Boolean) {
-        if (slot == BACK_SLOT && place == Place.BANK) return leave()
+        if (slot == ARROW_SLOT && place == Place.BANK) return clickedArrow(click, holding)
         if (slot == DROP_SLOT && place == Place.WALLET) {
             if (holding) putIn { bank.depositCursor(player, click.isRightClick, place) }
             return
@@ -215,13 +221,12 @@ internal class Npc3Money(
     /** A stack from the player's own inventory: money goes in, anything else stays put. */
     private fun putIn(slot: Int) = putIn { bank.deposit(player, slot, place) }
 
-    private fun putIn(deposit: () -> Pair<Answer, Money>?) {
+    private fun putIn(deposit: () -> Pair<Answer, Coins>?) {
         if (changedCharacter()) return
-        val (answer, worth) = deposit() ?: return
+        val (answer, coins) = deposit() ?: return
         if (answer !is Answer.Done) return show(BankOutcome(false, BankService.refusal(answer)))
-        val total = putIn?.plus(worth) ?: worth
-        putIn = total
-        show(BankOutcome(true, "You put in ${MoneyText.compactString(total)}."))
+        putIn.merge(coins.row, coins.units, Long::plus)
+        show(BankOutcome(true, "You put in ${putIn.entries.joinToString(", ") { (row, units) -> Coins(row, units).words }}."))
     }
 
     private fun changedCharacter(): Boolean {
@@ -242,7 +247,7 @@ internal class Npc3Money(
         redrawing = true
         Bukkit.getScheduler().runTask(plugin, Runnable {
             redrawing = false
-            putIn = null
+            putIn.clear()
             if (!isOpen || left) return@Runnable
             said?.let { sound(it.ok) }
             open()
@@ -251,42 +256,57 @@ internal class Npc3Money(
 
     private fun sound(ok: Boolean) = player.playSound(player.location, if (ok) "lom:buy" else "lom:fail_wrong", 1f, 1f)
 
-    /** Back to where the screen was opened from, a tick later. */
-    private fun leave() {
+    /** Right-click: the arrow turns around. Left-click: asks how much to move, then opens this page anew. */
+    private fun clickedArrow(click: ClickType, holding: Boolean) {
+        if (click.isRightClick) {
+            source = if (source == Place.BANK) Place.WALLET else Place.BANK
+            player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
+            inventory.setItem(ARROW_SLOT, arrow())
+            return
+        }
+        if (holding) return sound(false)
+        if (changedCharacter()) return
+        val wearing = wallet ?: return show(BankOutcome(false, BankService.NO_CHARACTER))
         if (left) return
         left = true
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
         Bukkit.getScheduler().runTask(plugin, Runnable {
             if (!isOpen) return@Runnable
-            back()
-            if (isOpen) player.closeInventory()
+            player.closeInventory()
+            Npc3BankDialog.show(plugin, player, source, wearing) { who, outcome ->
+                if (!who.isOnline || who.isDead) return@show
+                Npc3Money(plugin, who, place, source, outcome, back).open()
+                if (outcome != null) sound(outcome.ok)
+            }
         })
     }
 
     companion object Listener : org.bukkit.event.Listener {
         private const val SIZE = 54
         private val INVISIBLE = Key.key("lom", "invisible")
-        private val BACK_SLOT = Npc3Layout.slot(8, 0)
+        /** the bank page's arrow, between the two balances */
+        private val ARROW_SLOT = Npc3Layout.slot(4, 0)
+        /** the pack's mouse symbols in the default font (lom:default), as SneakyItems' magic-items.yml writes them */
+        private const val LEFT_CLICK = "\uE000"
+        private const val RIGHT_CLICK = "\uE001"
         /** the wallet page's empty slot, bottom left: money dropped on it goes in */
         private val DROP_SLOT = Npc3Layout.slot(0, 5)
         private const val HINT = "Click for one, shift-click for a stack."
-        private const val HINT_SHORT = "Click to take out: "
         /** the money pictures' first row and column */
         private const val FIRST_ROW = 1
         private const val FIRST_COL = 4
         private const val MIDDLE = 88
         private const val NAME_ROOM = 110
         /** the balance boxes' text: left edges, width, and the room an amount has beside "Wallet" */
-        private val BOX_X = intArrayOf(12, 84)
+        private val BOX_X = intArrayOf(12, 102)
         private const val BOX_WIDTH = 62
         private const val BOX_ROOM = 38
         private const val BOX_Y = 22
         private const val WALLET_RIGHT = 164
         private const val WALLET_ROOM = 112
         private const val LABEL_Y = 91
-        private const val SAID_Y = 101
-        private const val SECOND_Y = 110
-        private const val THIRD_Y = 119
+        private const val SAID_Y = 105
+        private const val SECOND_Y = 116
         /** the wallet page's two lines, beside the empty slot */
         private const val DROP_TEXT_X = 30
         private const val DROP_SAID_Y = 106

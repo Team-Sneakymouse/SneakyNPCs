@@ -459,4 +459,37 @@ class NpcMoneyTest {
         assertEquals(GOLD_BARS.amount(1), money.faceValue("item-goldbar"))
         assertNull(money.faceValue("item-holyWrit"))
     }
+
+    @Test
+    fun `wallet money moves into the bank and back in any amount, not only whole gold`() {
+        eco.set(wallet, 10 * GOLD)
+        assertIs<Answer.Done>(money.depositWallet(player, COIN.amount(GOLD + 73)))
+        assertEquals(9 * GOLD - 73, eco.get(wallet))
+        assertIs<Answer.Done>(money.withdrawToWallet(player, COIN.amount(23)))
+        assertEquals(GOLD + 50, eco.get(bank))
+        assertEquals(9 * GOLD - 50, eco.get(wallet))
+    }
+
+    @Test
+    fun `wallet money moves into the bank and back`() {
+        eco.set(wallet, 10 * GOLD)
+        assertIs<Answer.Done>(money.depositWallet(player, gold(4)))
+        assertEquals(6 * GOLD, eco.get(wallet))
+        assertEquals(4 * GOLD, eco.get(bank))
+        assertIs<Answer.Done>(money.withdrawToWallet(player, gold(1)))
+        assertEquals(7 * GOLD, eco.get(wallet))
+        assertEquals(3 * GOLD, eco.get(bank))
+        assertIs<Answer.Refused>(money.withdrawToWallet(player, gold(4)))
+        assertEquals(3 * GOLD, eco.get(bank))
+    }
+
+    @Test
+    fun `more than the source holds moves nothing between wallet and bank`() {
+        eco.set(wallet, 2 * GOLD)
+        eco.set(bank, 3 * GOLD)
+        assertIs<Answer.Refused>(money.depositWallet(player, gold(3)))
+        assertIs<Answer.Refused>(money.withdrawToWallet(player, gold(4)))
+        assertEquals(2 * GOLD, eco.get(wallet))
+        assertEquals(3 * GOLD, eco.get(bank))
+    }
 }

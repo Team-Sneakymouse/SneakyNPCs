@@ -10,6 +10,8 @@ Every price, payout, bank balance and cash item goes through [SneakyEconomy](htt
 | Selling to an NPC | `world/sneakynpcs:sell` | the worn character's wallet | `sneakynpcs:sell` |
 | Money put in on the bank page | a carried stack of coins or notes | `bank/<player>` | `sneakynpcs:bank-deposit` |
 | Money taken out on the bank page | `bank/<player>`, then the worn character's wallet | coins or notes in hand | `sneakynpcs:bank-withdraw` |
+| The bank page's arrow, wallet to bank | the worn character's wallet | `bank/<player>` | `sneakynpcs:bank-deposit` |
+| The bank page's arrow, bank to wallet | `bank/<player>` | the worn character's wallet | `sneakynpcs:bank-withdraw` |
 | Money put in on the wallet page | a carried stack of coins or notes | the worn character's wallet | `sneakynpcs:cash-to-wallet` |
 | Money taken out on the wallet page | the worn character's wallet | coins or notes in hand | `sneakynpcs:wallet-to-cash` |
 | Quest and dialogue cash, money-variable rewards | `world/sneakynpcs:quest` | items in hand; the wallet (coin) or the bank (Dragon Coins, Street Cred, medals) | `sneakynpcs:quest` |
@@ -44,12 +46,14 @@ Configured Quest command rewards choose console or player execution through `asC
 
 ## Bank and wallet pages
 
-Two pages of one window (`screens3/Npc3Money.kt`, art and fonts from `tools/npc3_art.py`). The bank page opens from an NPC's `type: bank` row. The wallet page opens from any plugin through SneakyCharacterManager's `WalletScreen` service (`net.sneakycharactermanager.paper.api.wallet`), which this plugin registers: the wallet row of `/char` and the purses of SneakyWishes use it. Both move money through [SneakyEconomy](https://github.com/Team-Sneakymouse/SneakyEconomy) and read no variables. The bank page shows what the bank and the worn character's wallet hold, short (`MoneyText.compactString`) with the exact amount in the hover text, and the bank's Dragon Coins, which can't be moved here. The wallet page shows only the wallet, exact while it fits.
+Two pages of one window (`screens3/Npc3Money.kt`, art and fonts from `tools/npc3_art.py`). The bank page opens from an NPC's `type: bank` row. The wallet page opens from any plugin through SneakyCharacterManager's `WalletScreen` service (`net.sneakycharactermanager.paper.api.wallet`), which this plugin registers: the wallet row of `/char` and the purses of SneakyWishes use it. Both move money through [SneakyEconomy](https://github.com/Team-Sneakymouse/SneakyEconomy) and read no variables. The bank page shows what the bank and the worn character's wallet hold, short (`MoneyText.compactString`) with the exact amount in the hover text. The wallet page shows only the wallet, exact while it fits.
 
 - **Out:** a click on a picture takes one of that coin or note out (the coin, or a note of 1k, 10k, 100k or 1m, in pennies, silver or gold). A shift-click takes a stack, or as much of one as the money and the room allow. The wallet page takes it from the wallet. The bank page takes it from the bank, and what the bank is short of from the wallet, in one transfer. Nothing moves unless all of it is paid for and fits in the inventory.
 - **In:** a shift-click on a stack of coins or notes in the player's own inventory puts that stack into the bank (bank page) or the wallet (wallet page). On the wallet page, money dropped on the empty slot goes in too: left-click the whole stack, right-click one, a number key that hotbar stack. The stack is removed, booked with `Counter.retire` and put back at once when the economy refuses it; it never lies in the slot. Every other item stays where it is, also special money (casino dollars, checks, gold bars).
+- **Between bank and wallet:** the arrow between the two balances of the bank page points where the money goes: left into the bank (how it starts), right into the wallet. A right-click turns it, a left-click opens a dialog (`Npc3BankDialog`) for the amount: a number of gold, "2g 30s", or all. It is one transfer between the two accounts, all of it or nothing, and only for the character worn when the dialog opened. Cancel, Esc and every answer open the bank page again with the arrow as it was; closing the game moves nothing.
+- A coin or note counts in its own coin everywhere on both pages: "1000 pennies", never 20 silver. Its hover text is that one line after the left-click symbol.
 - The inventory below is the player's own and works as usual. The upper part holds only pictures and blanks: nothing can be placed in, dragged across or collected from it. A click another plugin has cancelled moves no money.
-- What happened stands on the page, never in the chat. Esc, or the bank page's arrow, goes back to where the page was opened from.
+- What happened stands on the page, never in the chat. Esc goes back to where the page was opened from.
 
 An old `gates:` or `noteDepositRegion:` key on a bank menu still loads and is ignored. The coin and note items are SneakyEconomy's cash items.
 

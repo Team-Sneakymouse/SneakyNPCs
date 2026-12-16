@@ -153,7 +153,7 @@ The tax counter. There is no tax in the first version of the economy, so NPC Scr
 _Avoid_: Tax shop, writ shop
 
 **Bank Menu**:
-The bank counter. It opens the Bank Page, where a player puts carried coins and Bank Notes into their bank and takes them out of it; what the bank is short of comes out of the wallet of the character they wear. It also shows the bank's Dragon Coins. The coins and notes on it are fixed in code (`BankRules`); their worth is the economy's.
+The bank counter. It opens the Bank Page, where a player puts carried coins and Bank Notes into their bank and takes them out of it; what the bank is short of comes out of the wallet of the character they wear. An arrow between the two balances moves an amount from one to the other. The coins and notes on it are fixed in code (`BankRules`); their worth is the economy's.
 _Avoid_: Bank GUI, bank account screen
 
 **Wallet Page**:

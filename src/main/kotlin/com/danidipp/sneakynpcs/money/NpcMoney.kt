@@ -100,6 +100,13 @@ class NpcMoney(
 
     fun isCash(itemId: String): Boolean = faceValue(itemId) != null
 
+    /** What a person typed ("5 gold", "2g 30s"), read by the economy; null when it can't be read. */
+    fun parse(text: String): Money? = try {
+        currencies.parse(text).orElse(null)
+    } catch (e: RuntimeException) { // an amount too large to be money
+        null
+    }
+
     // ------------------------------------------------------------------ who and how much
 
     /** The wallet of the character [player] wears, or null while they wear none. */
@@ -279,6 +286,18 @@ class NpcMoney(
         val held = balanceOf(wallet, coin) ?: return Answer.Refused(Posted.Away(wallet))
         if (worth > held) return Answer.Short(worth.minus(held))
         return issue(player, items, wallet, WALLET_TO_CASH)
+    }
+
+    /** [amount] of the worn character's wallet goes into [player]'s bank. */
+    fun depositWallet(player: UUID, amount: Money): Answer {
+        val wallet = wallet(player) ?: return Answer.NoCharacter
+        return post(player, Transfer.of(BANK_DEPOSIT, wallet, Account.bank(player), amount).by(player))
+    }
+
+    /** [amount] of [player]'s bank goes into the worn character's wallet (a puppet's: the worn character's). */
+    fun withdrawToWallet(player: UUID, amount: Money): Answer {
+        val wallet = wallet(player) ?: return Answer.NoCharacter
+        return post(player, Transfer.of(BANK_WITHDRAW, Account.bank(player), wallet, amount).by(player))
     }
 
     /** What [items] are worth together; null when one isn't coin cash or a count is below one. */

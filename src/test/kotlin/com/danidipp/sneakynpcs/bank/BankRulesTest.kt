@@ -2,6 +2,8 @@ package com.danidipp.sneakynpcs.bank
 
 import com.danidipp.sneakynpcs.money.FakeEconomy
 import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.COIN
+import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.GOLD
+import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.gold
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -9,6 +11,33 @@ import kotlin.test.assertTrue
 
 class BankRulesTest {
     private val eco = FakeEconomy()
+
+    private fun read(text: String) = BankRules.readAmount(text, COIN) { eco.parse(it).orElse(null) }
+
+    @Test
+    fun `an amount typed is gold, all, or what the economy reads`() {
+        assertEquals(TypedAmount.Of(gold(500)), read("500"))
+        assertEquals(TypedAmount.Of(gold(1_234_567)), read(" 1,234,567 "))
+        assertEquals(TypedAmount.All, read(" ALL "))
+        assertEquals(TypedAmount.Of(COIN.amount(2 * GOLD + 30 * 50)), read("2g 30s"))
+        assertEquals(TypedAmount.Of(COIN.amount(3 * 50 + 10)), read("3 silver, 10 pennies"))
+    }
+
+    @Test
+    fun `anything unreadable, zero, negative or another currency moves nothing`() {
+        for (text in listOf("", "lots", "1.5k", "0", "0 gold", "-5", "-5 gold", "1,00", "150 dragoncoins", "99999999999999999999")) {
+            assertEquals(TypedAmount.Unreadable, read(text), "'$text'")
+        }
+    }
+
+    @Test
+    fun `a note counts in its own coin`() {
+        fun words(itemId: String, units: Long) = Coins(BankRules.rowOf(itemId)!!, units).words
+        assertEquals("1000 pennies", words("item-pennyNote1k", 1_000))
+        assertEquals("1 penny", words("money-penny", 1))
+        assertEquals("10,000 silver", words("item-silverNote10k", 10_000))
+        assertEquals("1,000,000 gold", words("item-goldNote1m", 1_000_000))
+    }
 
     @Test
     fun `items fit by topping up their stacks first, then taking empty slots`() {

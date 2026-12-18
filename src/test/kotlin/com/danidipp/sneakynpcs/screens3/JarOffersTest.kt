@@ -10,13 +10,20 @@ class JarOffersTest {
         val offer = JarOffers.firstIn("mrchapeau", "shop2").single()
         assertEquals("item-sneakyyule-home-log", offer.itemId)
         assertEquals(ShopPrice("gold", 1555), offer.price)
-        assertEquals(listOf("item-sneakytoys-stim_clicky_pen", "item-sneakytoys-stim_pop_it"), JarOffers.firstIn("MrChapeau", "shop").map { it.itemId })
+        assertEquals(listOf("item-sneakytoys-stim_clicky_pen", "item-sneakytoys-stim_pop_it", "item-princessFlip"), JarOffers.firstIn("MrChapeau", "shop").map { it.itemId })
         assertEquals(emptyList(), JarOffers.firstIn("CarlTheKobold", "shop2"))
     }
 
     @Test
     fun `the Clicky Pen and Pop-It Pad lead Mr Chapeau's Magical Goods at 2,500 Dragon Coins`() {
-        for (offer in JarOffers.firstIn("MrChapeau", "shop")) assertEquals(ShopPrice("dragoncoins", 2500), offer.price)
+        for (offer in JarOffers.firstIn("MrChapeau", "shop").filter { it.itemId.startsWith("item-sneakytoys-") })
+            assertEquals(ShopPrice("dragoncoins", 2500), offer.price)
+    }
+
+    @Test
+    fun `Mr Chapeau sells the Princess Flip for 55,555 Dragon Coins`() {
+        val offer = JarOffers.firstIn("MrChapeau", "shop").single { it.itemId == "item-princessFlip" }
+        assertEquals(ShopPrice("dragoncoins", 55555), offer.price)
     }
 
     @Test

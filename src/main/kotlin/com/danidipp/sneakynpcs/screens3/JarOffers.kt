@@ -21,6 +21,8 @@ internal object JarOffers {
         JarOffer("MrChapeau", "shop", "item-sneakytoys-stim_clicky_pen", ShopPrice("dragoncoins", 2500)),
         // the Pop-It Pad is a Dragon Coin item too, same terms (Rob, 2026-12-18)
         JarOffer("MrChapeau", "shop", "item-sneakytoys-stim_pop_it", ShopPrice("dragoncoins", 2500)),
+        // the Princess Flip (SneakyMobile's pink flip phone) is a Dragon Coin item at 55,555 (Rob, 2026-12-18)
+        JarOffer("MrChapeau", "shop", "item-princessFlip", ShopPrice("dragoncoins", 55555)),
         // Jessebelle's garden goods, SneakyGardening's items (prices Rob, 2026-12-15). They carry no stored value, so no NPC
         // buys them back.
         JarOffer("JessebelleBellini", "shop", "item-gardenPlotSmall", ShopPrice("gold", 500)),

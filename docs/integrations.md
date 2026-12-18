@@ -72,4 +72,5 @@ sells differently (`shop/DragonCoinItems.kt`, called from `ShopTransactionServic
 - without SneakyDragonCoins marked items aren't handed out at all.
 
 `DragonCoinsApi` is called by reflection (`ReflectiveDragonCoinUnlocks`). Mr. Chapeau's Magical Goods lead with the
-Clicky Pen and the Pop-It Pad at 2,500 Dragon Coins each (`screens3/JarOffers.kt`).
+Clicky Pen and the Pop-It Pad at 2,500 Dragon Coins each, then SneakyMobile's Princess Flip at 55,555
+(`screens3/JarOffers.kt`).

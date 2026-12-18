@@ -12,6 +12,8 @@ import com.danidipp.sneakynpcs.NPCGui
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
+import com.danidipp.sneakynpcs.shop.DragonCoinMerchant
+import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
 import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.ShopRequirementEvaluation
@@ -337,11 +339,29 @@ internal class Npc3Screen(
         stack.editMeta { meta ->
             val lore = meta.lore()?.toMutableList() ?: mutableListOf()
             lore.add(Component.empty())
-            lore.add(priceLine(offer))
+            lore.addAll(dragonCoinLines(offer) ?: listOf(priceLine(offer)))
             if (offer.buyStacks) lore.add(Component.text("Shift-click to buy a stack", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
             meta.lore(lore)
         }
         return stack
+    }
+
+    /**
+     * A Dragon Coin item's lines: before it is unlocked its price and what buying does; after, that it is free and how
+     * many are left today. Null for any other offer.
+     */
+    private fun dragonCoinLines(offer: ShopMenuItem): List<Component>? {
+        if (!DragonCoinUnlocks.isMarked(offer.magicItem.itemStack)) return null
+        val dc = plugin.dragonCoinItems
+        fun gray(text: String) = Component.text(text, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)
+        if (!dc.available || !dc.has(player, offer.itemId)) {
+            return listOf(priceLine(offer), gray("Buying unlocks it for your account:"), gray("then up to ${DragonCoinMerchant.DAILY} a day for free."))
+        }
+        val left = dc.left(player, offer.itemId)
+        return listOf(
+            gray("Unlocked: ").append(Component.text("Free", NamedTextColor.GOLD)),
+            gray("$left of ${DragonCoinMerchant.DAILY} left today"),
+        )
     }
 
     /** "Price: 75 Gold", or with a discount "Price: ~~100g~~ 75g -25%" with the regular price struck through. */
@@ -376,6 +396,13 @@ internal class Npc3Screen(
                 val name = itemName(offer.magicItem.itemStack)
                 Npc3Memory.rememberPurchase(player, npc.id, name)
                 player.playSound(player.location, "lom:buy", 1f, 1f)
+                result.dragonCoin?.let { dc ->
+                    player.sendMessage(Component.text(
+                        if (dc.unlocked) "You bought and unlocked $name for ${priceText(offer.price)}. You can take ${dc.leftToday} more today for free, and more every day."
+                        else "You took ${result.deliveredQuantity}x $name (unlocked, free). ${dc.leftToday} more today.",
+                        NamedTextColor.GRAY))
+                    return show(Page.SHOP)
+                }
                 val total = offer.price.amount.toLong() * result.deliveredQuantity
                 val paid = result.card?.let { " on your 💳 ${it.cardName} (${"%,d".format(it.gold)}g princess debt)" } ?: ""
                 val saved = offer.regularPrice?.let { " (discounted, was ${priceText(it, result.deliveredQuantity.toLong())})" } ?: ""

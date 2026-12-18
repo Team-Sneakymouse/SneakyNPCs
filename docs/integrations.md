@@ -60,3 +60,16 @@ An old `gates:` or `noteDepositRegion:` key on a bank menu still loads and is ig
 ## Pony credit cards
 
 Shop purchases priced in coin go on a pony credit card the player carries that takes the whole price, before carried cash or the wallet are touched, the same order as a SneakyHorses auction bid. The cards are [SneakyHorses](https://github.com/Team-Sneakymouse/SneakyHorses) items; the debt is kept in [SneakyMobile](https://github.com/Team-Sneakymouse/SneakyMobile)'s one debt ledger (since 2026-12-06), where it's paid off through the Banking app. `shop/CreditCardPayments.kt` calls `com.sneakymouse.sneakymobile.api.DebtApi` (`charge`, `refund`, `cardName`). The ledger counts whole gold, so a price that isn't whole gold rounds up. SneakyMobile is an optional dependency joined to the classpath; without it no card pays. A card purchase that can't be delivered has its charge credited back to the card and what arrived taken back. A purchase paid with cash or the wallet (or Holy Writ) that can't be delivered keeps the payment and what arrived, as before the economy. The tailor doesn't use cards.
+
+## Dragon Coin items (SneakyDragonCoins, optional)
+
+An offer whose item is marked `pdc-permanent.dragon_coin_item` (SneakyDragonCoins' Dragon Coin items, Rob 2026-12-18)
+sells differently (`shop/DragonCoinItems.kt`, called from `ShopTransactionService.purchase`):
+
+- not yet unlocked by the account: one copy for the shop price, which unlocks it (`DragonCoinsApi.unlock`);
+- unlocked: free, at most 5 a day per item per account, the unlocking purchase included; the sixth gets
+  `DragonCoinMerchant.CAP_LINE` ("...you'll need to come back tomorrow").
+- without SneakyDragonCoins marked items aren't handed out at all.
+
+`DragonCoinsApi` is called by reflection (`ReflectiveDragonCoinUnlocks`). Mr. Chapeau's Magical Goods lead with the
+Clicky Pen at 2,500 Dragon Coins (`screens3/JarOffers.kt`).

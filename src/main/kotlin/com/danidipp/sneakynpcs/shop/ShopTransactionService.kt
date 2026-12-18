@@ -35,6 +35,7 @@ class ShopTransactionService(
     private val shopItemStockService: ShopItemStockService,
     private val inventoryTransactionLogger: InventoryTransactionLogger,
     private val creditCards: CreditCardPayments = NoCreditCards,
+    private val dragonCoinItems: DragonCoinUnlocks = NoDragonCoinUnlocks,
 ) {
     private val storeCurrencyKey by lazy(LazyThreadSafetyMode.NONE) {
         NamespacedKey(MagicSpells.getInstance(), "magicspellpermanentdata_store_value_currency")
@@ -51,10 +52,14 @@ class ShopTransactionService(
             val deliveredQuantity: Int,
             /** Set when a pony credit card paid it all. */
             val card: CardCharge? = null,
+            /** Set for a Dragon Coin item: whether this purchase unlocked it (else it was free), and how many are left today. */
+            val dragonCoin: DragonCoinOutcome? = null,
         ) : PurchaseResult()
         /** [message] in words; [lines], when the economy said more (statement 95), are what the player is shown instead. */
         data class Failure(val message: String, val lines: List<Component> = emptyList()) : PurchaseResult()
     }
+
+    data class DragonCoinOutcome(val unlocked: Boolean, val leftToday: Int)
 
     /** [gold] charged as debt to the card [cardName]. */
     data class CardCharge(val cardId: String, val cardName: String, val gold: Long)
@@ -106,7 +111,41 @@ class ShopTransactionService(
         if (!requirementService.requirementsMet(shopItem.requirements, requirementEvaluation)) {
             return PurchaseResult.Failure("You do not meet the requirements.")
         }
+        if (DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) return purchaseDragonCoinItem(player, playerData, npc, shopItem, quantity)
+        return purchasePaid(player, playerData, npc, shopItem, quantity)
+    }
 
+    /**
+     * A Dragon Coin item (SneakyDragonCoins): the first one costs the shop price and unlocks it for the account; after
+     * that the merchant hands them out for free, five a day per item per account, the unlocking purchase included.
+     */
+    private fun purchaseDragonCoinItem(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem, quantity: Int): PurchaseResult {
+        val dc = dragonCoinItems
+        if (!dc.available) return PurchaseResult.Failure(DragonCoinMerchant.UNAVAILABLE)
+        val id = shopItem.itemId
+        val left = dc.left(player, id)
+        return when (val plan = DragonCoinMerchant.plan(dc.has(player, id), left, quantity)) {
+            DragonCoinMerchant.Plan.Capped -> PurchaseResult.Failure(DragonCoinMerchant.CAP_LINE)
+            DragonCoinMerchant.Plan.Buy -> when (val paid = purchasePaid(player, playerData, npc, shopItem, 1)) {
+                is PurchaseResult.Success -> {
+                    dc.unlock(player, id)
+                    dc.take(player, id, paid.deliveredQuantity)
+                    paid.copy(dragonCoin = DragonCoinOutcome(unlocked = true, leftToday = dc.left(player, id)))
+                }
+                is PurchaseResult.Failure -> paid
+            }
+            is DragonCoinMerchant.Plan.Free -> {
+                val stack = shopItem.magicItem.itemStack.clone().apply { amount = plan.count }
+                if (!balanceService.canFitItem(player.inventory, stack, plan.count)) return PurchaseResult.Failure("Not enough inventory space.")
+                deliver(player, playerData, npc, shopItem, stack, plan.count, takeBack = false)?.let { return PurchaseResult.Failure(it) }
+                dc.take(player, id, plan.count)
+                PurchaseResult.Success(plan.count, dragonCoin = DragonCoinOutcome(unlocked = false, leftToday = dc.left(player, id)))
+            }
+        }
+    }
+
+    /** A purchase for money (or Holy Writ), after the requirements were checked. */
+    private fun purchasePaid(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem, quantity: Int): PurchaseResult {
         val effectiveQuantity = resolveEffectivePurchaseQuantity(
             playerData = playerData,
             npcId = npc.id,

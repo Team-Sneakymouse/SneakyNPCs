@@ -19,6 +19,8 @@ internal object JarOffers {
         // Mr. Chapeau's Magical Goods open with the Clicky Pen, the first Dragon Coin item (Rob, 2026-12-18): 2,500 Dragon
         // Coins unlock it for the account, then he hands out 5 a day for free (shop/DragonCoinItems.kt)
         JarOffer("MrChapeau", "shop", "item-sneakytoys-stim_clicky_pen", ShopPrice("dragoncoins", 2500)),
+        // the Pop-It Pad is a Dragon Coin item too, same terms (Rob, 2026-12-18)
+        JarOffer("MrChapeau", "shop", "item-sneakytoys-stim_pop_it", ShopPrice("dragoncoins", 2500)),
         // Jessebelle's garden goods, SneakyGardening's items (prices Rob, 2026-12-15). They carry no stored value, so no NPC
         // buys them back.
         JarOffer("JessebelleBellini", "shop", "item-gardenPlotSmall", ShopPrice("gold", 500)),

@@ -34,6 +34,14 @@ object DialogueMemory {
     private fun npc(id: String) = id.lowercase()
 
     fun hasFlag(player: Player, flag: String) = has(player, "flag/${flag.lowercase()}")
+
+    /** The current character's flags, read once: for checking many of them in one go. */
+    fun flags(player: Player): Flags = Flags(read(player))
+
+    class Flags internal constructor(private val entries: Set<String>) {
+        fun has(flag: String) = "flag/${flag.lowercase()}" in entries
+    }
+
     fun setFlag(player: Player, flag: String, on: Boolean) = set(player, "flag/${flag.lowercase()}", on)
 
     fun pickedOnce(player: Player, npcId: String, optionId: String) = has(player, "once/${npc(npcId)}/$optionId")

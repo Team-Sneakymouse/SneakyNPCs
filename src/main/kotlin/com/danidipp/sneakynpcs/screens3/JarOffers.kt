@@ -42,6 +42,8 @@ internal object JarOffers {
         JarOffer("MrChapeau", "shop", "item-sneakytoys-stim_slinky", ShopPrice("dragoncoins", 4500)),
         // the Parachute Army Man is a Dragon Coin item too, at 4,000 (Rob, 2026-12-21)
         JarOffer("MrChapeau", "shop", "item-sneakytoys-army_man", ShopPrice("dragoncoins", 4000)),
+        // the Paper Airplane Kit at 3,000 (Rob, 2026-12-21)
+        JarOffer("MrChapeau", "shop", "item-sneakytoys-plane_kit", ShopPrice("dragoncoins", 3000)),
         // the Princess Flip (SneakyMobile's pink flip phone) is a Dragon Coin item at 55,555 (Rob, 2026-12-18)
         JarOffer("MrChapeau", "shop", "item-princessFlip", ShopPrice("dragoncoins", 55555)),
         // Jessebelle's garden goods, SneakyGardening's items (prices Rob, 2026-12-15). They carry no stored value, so no NPC

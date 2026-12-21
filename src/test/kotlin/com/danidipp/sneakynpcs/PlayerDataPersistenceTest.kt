@@ -61,16 +61,14 @@ class PlayerDataPersistenceTest {
     }
 
     @Test
-    fun `player data drops legacy reputation keys when known npc ids are provided`() {
+    fun `reputation with an NPC that isn't loaded survives a load and a save`() {
         val uuid = UUID.randomUUID()
         val config = YamlConfiguration()
-        config.set("reputation.CopperGuild", 12)
+        config.set("reputation.brokennpc", 12)
         config.set("reputation.jacktimbers", 4.5)
 
-        val reloaded = loadPlayerDataFromConfig(uuid, config, knownNpcIds = setOf("jacktimbers"))
+        val saved = loadPlayerDataFromConfig(uuid, config).toYaml()
 
-        assertEquals(4.5, reloaded.getReputation("jacktimbers"))
-        assertEquals(0.0, reloaded.getReputation("CopperGuild"))
-        assertEquals(mapOf("jacktimbers" to 4.5), reloaded.getReputationEntries())
+        assertEquals(mapOf("brokennpc" to 12.0, "jacktimbers" to 4.5), loadPlayerDataFromConfig(uuid, saved).getReputationEntries())
     }
 }

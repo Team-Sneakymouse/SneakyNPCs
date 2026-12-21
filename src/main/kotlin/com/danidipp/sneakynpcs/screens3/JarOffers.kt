@@ -72,14 +72,24 @@ internal object JarOffers {
         JarOffer("UrsaArkadios", "shop", "item-kegLarge", ShopPrice("gold", 1_500_000)),
     )
 
+    /**
+     * Items that stay at the very front of a shop, ahead of the jar offers above (npc id lowercase to shop key). Mr.
+     * Chapeau's Magical Goods open with the Character Crystal, then the Prototype Kit (Rob, 2026-12-21).
+     */
+    private val FRONT = mapOf(("mrchapeau" to "shop") to listOf("item-characterCrystal", "item-prototypekit"))
+
     fun firstIn(npcId: String, shopKey: String?): List<JarOffer> =
         FIRST.filter { it.npcId.equals(npcId, ignoreCase = true) && it.shopKey == shopKey }
 
     /** [offers] led by this shop's jar offers. One whose item SneakyItems doesn't know (its plugin is off) isn't shown. */
-    fun withFirst(npcId: String, shopKey: String?, offers: List<ShopMenuItem>): List<ShopMenuItem> =
-        firstIn(npcId, shopKey).asReversed().fold(offers) { list, jar ->
+    fun withFirst(npcId: String, shopKey: String?, offers: List<ShopMenuItem>): List<ShopMenuItem> {
+        val led = firstIn(npcId, shopKey).asReversed().fold(offers) { list, jar ->
             lead(list, { it.itemId.equals(jar.itemId, ignoreCase = true) }) { offer(jar) }
         }
+        return FRONT[npcId.lowercase() to shopKey].orEmpty().asReversed().fold(led) { list, id ->
+            lead(list, { it.itemId.equals(id, ignoreCase = true) }) { null }
+        }
+    }
 
     /** [items] with the one that [matches] moved to the front (the yml's own entry wins), else [make]'s put there. */
     fun <T : Any> lead(items: List<T>, matches: (T) -> Boolean, make: () -> T?): List<T> {

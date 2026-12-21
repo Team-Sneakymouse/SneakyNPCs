@@ -145,14 +145,13 @@ class PlayerData(
 internal fun loadPlayerDataFromConfig(
     uuid: UUID,
     config: YamlConfiguration,
-    knownNpcIds: Set<String>? = null,
 ): PlayerData {
     val completedQuests = config.getStringList("completedQuests").toMutableSet()
 
     val reputation = mutableMapOf<String, Double>()
+    // every key is kept, also of an NPC that isn't loaded right now: the next save writes only what was read here
     config.getConfigurationSection("reputation")?.let { section ->
         for (key in section.getKeys(false)) {
-            if (knownNpcIds != null && key !in knownNpcIds) continue
             val amount = section.getDouble(key)
             if (amount != 0.0) {
                 reputation[key] = amount
@@ -302,7 +301,7 @@ class PersistenceManager(val plugin: SneakyNPCs): Listener {
             }
         }
 
-        val playerData = loadPlayerDataFromConfig(uuid, config, plugin.npcs.keys)
+        val playerData = loadPlayerDataFromConfig(uuid, config)
         plugin.logger.fine(
             "Loaded player data for $uuid: ${playerData.getCompletedQuests(null).size} completed quests, " +
                 "${playerData.getReputationEntries().size} reputation entries, ${playerData.getNpcWalletCount()} npc wallets, " +

@@ -766,6 +766,15 @@ internal fun validateShopItemIdForStockPersistence(itemId: String): String? {
     return null
 }
 
+private val STACKED_BLOCKS = listOf("_sign", "_fence", "_fence_gate", "_trapdoor")
+
+/**
+ * Whether a shop sells [itemId] by the stack when its entry doesn't say `buyStacks`: signs, fences, gates and trapdoors
+ * do, like the blocks they match. Doors and other pricier things stay one at a time.
+ */
+internal fun stacksByDefault(itemId: String): Boolean =
+    itemId.startsWith("item-block-") && STACKED_BLOCKS.any(itemId::endsWith)
+
 internal fun buildShopStockEntryId(path: String, itemId: String): String {
     val normalizedPath = normalizeConfigPath(path)
     val lastSeparatorIndex = normalizedPath.lastIndexOf('/')
@@ -1777,7 +1786,7 @@ class ConfigManager(private val plugin: SneakyNPCs) {
         }
 
         val buyStacks = when (val raw = itemYaml["buyStacks"]) {
-            null -> false
+            null -> stacksByDefault(itemId)
             is Boolean -> raw
             else -> {
                 errors.add("$path.buyStacks", "Must be a boolean")

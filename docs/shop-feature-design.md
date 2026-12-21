@@ -34,7 +34,7 @@ Reverse exchange is auto-generated from configured forward links.
 
 ### ShopMenuItem
 - `item` (MagicItem id)
-- `buyStacks` (bool, default false)
+- `buyStacks` (bool; default false, but true for signs, fences, fence gates and trapdoors, `item-block-*`)
 - `requirements` (optional list of `{ variable, min, hideOffer }`; `hideOffer` defaults false)
 - `price` (optional `{ currency, amount }`; `amount` a whole number >= 0). Without it the price is derived from the
   item PDC (`store_value_currency` / `store_value_amount`). A configured price only sets what the shop charges: the

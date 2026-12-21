@@ -44,6 +44,18 @@ internal object JarOffers {
         JarOffer("MrChapeau", "shop", "item-sneakytoys-army_man", ShopPrice("dragoncoins", 4000)),
         // the Paper Airplane Kit at 3,000 (Rob, 2026-12-21)
         JarOffer("MrChapeau", "shop", "item-sneakytoys-plane_kit", ShopPrice("dragoncoins", 3000)),
+        // the ten macro keyboards are Dragon Coin items at 1,000 to 4,000, the big blue Dip at 18,000 (Rob, 2026-12-21);
+        // SneakyKeyboards' service/Keyboard.kt has the same prices
+        JarOffer("MrChapeau", "shop", "item-sneakykeyboards-office", ShopPrice("dragoncoins", 1000)),
+        JarOffer("MrChapeau", "shop", "item-sneakykeyboards-beige", ShopPrice("dragoncoins", 1250)),
+        JarOffer("MrChapeau", "shop", "item-sneakykeyboards-ghost", ShopPrice("dragoncoins", 1500)),
+        JarOffer("MrChapeau", "shop", "item-sneakykeyboards-shadow", ShopPrice("dragoncoins", 1800)),
+        JarOffer("MrChapeau", "shop", "item-sneakykeyboards-neon", ShopPrice("dragoncoins", 2200)),
+        JarOffer("MrChapeau", "shop", "item-sneakykeyboards-carbon", ShopPrice("dragoncoins", 2500)),
+        JarOffer("MrChapeau", "shop", "item-sneakykeyboards-midnight", ShopPrice("dragoncoins", 3000)),
+        JarOffer("MrChapeau", "shop", "item-sneakykeyboards-rgb", ShopPrice("dragoncoins", 3500)),
+        JarOffer("MrChapeau", "shop", "item-sneakykeyboards-obsidian", ShopPrice("dragoncoins", 4000)),
+        JarOffer("MrChapeau", "shop", "item-sneakykeyboards-dip", ShopPrice("dragoncoins", 18000)),
         // the Princess Flip (SneakyMobile's pink flip phone) is a Dragon Coin item at 55,555 (Rob, 2026-12-18)
         JarOffer("MrChapeau", "shop", "item-princessFlip", ShopPrice("dragoncoins", 55555)),
         // Jessebelle's garden goods, SneakyGardening's items (prices Rob, 2026-12-15). They carry no stored value, so no NPC

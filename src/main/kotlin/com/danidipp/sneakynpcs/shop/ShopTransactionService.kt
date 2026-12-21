@@ -161,6 +161,8 @@ class ShopTransactionService(
         if (!balanceService.canFitItem(player.inventory, purchasableStack, effectiveQuantity)) {
             return PurchaseResult.Failure("Not enough inventory space.")
         }
+        // a colourable item gets the colour picker once it's handed over (SneakyColours; nothing if the sale falls through)
+        ColourOffers.offer(player, purchasableStack)
         // null when handed over, otherwise why not; a purchase on a card takes back what arrived, any other drops what doesn't fit
         val deliver = { onCard: Boolean -> deliver(player, playerData, npc, shopItem, purchasableStack, effectiveQuantity, takeBack = onCard) }
 

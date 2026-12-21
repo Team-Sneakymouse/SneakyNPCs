@@ -41,6 +41,10 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: true
+    # Colourable items open the colour picker after a sale (shop/ColourOffers.kt, by reflection)
+    SneakyColours:
+      load: BEFORE
+      required: false
     # Dragon Coin items: unlocks and the daily five (shop/DragonCoinItems.kt, by reflection)
     SneakyDragonCoins:
       load: BEFORE

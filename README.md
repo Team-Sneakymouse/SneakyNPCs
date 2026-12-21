@@ -14,6 +14,10 @@ All money goes through SneakyEconomy; see [integrations](docs/integrations.md) f
 - When a cost in two currencies (coins and gold bars) is refused at the second, the first comes back: coins as wallet money (not as the items), gold bars as the items.
 - A quest reward on an old money variable that is not a plain `add` of a positive whole amount (a `set`, a `subtract`, a negative or a fractional amount) is skipped with a warning; before the economy it was applied to the variable. The live server's NPC files have none.
 
+## Colour picker after a sale
+
+A shop item whose plugin registered it with SneakyColours as colourable (the Clicky Pen) opens SneakyColours' colour picker once it's bought: `shop/ColourOffers.kt` passes the stack to `SneakyColoursAPI.offerAfterPurchase` before it's handed over (by reflection; SneakyColours is optional). Nothing happens if the sale falls through.
+
 ## Chronicle events
 
 | Type | Actor | Target | Details | Text |

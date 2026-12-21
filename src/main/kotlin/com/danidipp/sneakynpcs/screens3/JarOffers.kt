@@ -13,7 +13,24 @@ internal object JarOffers {
     data class JarOffer(val npcId: String, val shopKey: String, val itemId: String, val price: ShopPrice)
 
     val FIRST = listOf(
-        // Mr. Chapeau's Christmas Supplies open with the Home Yule Log (Rob, 2026-12-15), SneakyChristmas's placeable
+        // Mr. Chapeau's Christmas Supplies open with the Christmas feast (Rob, 2026-12-20): turkey, plate, then the dishes,
+        // each at its own value (SneakyChristmas feast/service/Feast.kt)
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-turkey", ShopPrice("gold", 1255)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-plate", ShopPrice("gold", 65)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-cranberry", ShopPrice("gold", 85)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-gravy", ShopPrice("gold", 85)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-mash", ShopPrice("gold", 95)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-peas", ShopPrice("gold", 75)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-carrots", ShopPrice("gold", 75)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-stuffing", ShopPrice("gold", 115)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-roast_potatoes", ShopPrice("gold", 105)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-sprouts", ShopPrice("gold", 75)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-pigs_in_blankets", ShopPrice("gold", 125)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-yorkshire_puddings", ShopPrice("gold", 105)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-sweet_potato", ShopPrice("gold", 105)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-green_beans", ShopPrice("gold", 95)),
+        JarOffer("MrChapeau", "shop2", "item-sneakychristmas-feast-rolls", ShopPrice("gold", 65)),
+        // then the Home Yule Log (Rob, 2026-12-15), SneakyChristmas's placeable
         // log at its own value (its yule/item/ItemPrices.kt)
         JarOffer("MrChapeau", "shop2", "item-sneakyyule-home-log", ShopPrice("gold", 1555)),
         // Mr. Chapeau's Magical Goods open with the Clicky Pen, the first Dragon Coin item (Rob, 2026-12-18): 2,500 Dragon

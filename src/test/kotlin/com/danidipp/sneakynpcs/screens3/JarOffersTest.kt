@@ -6,8 +6,29 @@ import kotlin.test.assertEquals
 
 class JarOffersTest {
     @Test
-    fun `the Home Yule Log leads Mr Chapeau's Christmas shop only`() {
-        val offer = JarOffers.firstIn("mrchapeau", "shop2").single()
+    fun `the feast then the Home Yule Log lead Mr Chapeau's Christmas shop only`() {
+        val offers = JarOffers.firstIn("mrchapeau", "shop2")
+        assertEquals(
+            listOf(
+                "turkey" to 1255,
+                "plate" to 65,
+                "cranberry" to 85,
+                "gravy" to 85,
+                "mash" to 95,
+                "peas" to 75,
+                "carrots" to 75,
+                "stuffing" to 115,
+                "roast_potatoes" to 105,
+                "sprouts" to 75,
+                "pigs_in_blankets" to 125,
+                "yorkshire_puddings" to 105,
+                "sweet_potato" to 105,
+                "green_beans" to 95,
+                "rolls" to 65,
+            ).map { (id, gold) -> "item-sneakychristmas-feast-$id" to ShopPrice("gold", gold) },
+            offers.dropLast(1).map { it.itemId to it.price },
+        )
+        val offer = offers.last()
         assertEquals("item-sneakyyule-home-log", offer.itemId)
         assertEquals(ShopPrice("gold", 1555), offer.price)
         assertEquals(listOf("item-sneakytoys-stim_clicky_pen", "item-sneakytoys-stim_pop_it", "item-sneakytoys-stim_slinky", "item-princessFlip"), JarOffers.firstIn("MrChapeau", "shop").map { it.itemId })

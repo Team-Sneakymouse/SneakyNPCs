@@ -161,7 +161,7 @@ class ShopTransactionService(
         if (!balanceService.canFitItem(player.inventory, purchasableStack, effectiveQuantity)) {
             return PurchaseResult.Failure("Not enough inventory space.")
         }
-        // null when handed over, otherwise why not; only a purchase on a card takes back what arrived (as on main)
+        // null when handed over, otherwise why not; a purchase on a card takes back what arrived, any other drops what doesn't fit
         val deliver = { onCard: Boolean -> deliver(player, playerData, npc, shopItem, purchasableStack, effectiveQuantity, takeBack = onCard) }
 
         if (totalAmount == 0L) {
@@ -192,8 +192,9 @@ class ShopTransactionService(
 
     /**
      * Hands the purchase over and counts it against the Stock; null when both worked, otherwise the message for the
-     * player. With [takeBack] (a purchase on a card, whose charge is then credited back) what arrived is taken back; a
-     * paid purchase keeps what arrived, as on main.
+     * player. With [takeBack] (a purchase on a card, whose charge is then credited back) what arrived is taken back when
+     * not all of it fits. Any other purchase is already paid, and the change of a broken coin may have taken the slot it
+     * needed: what doesn't fit drops at the player's feet.
      */
     private fun deliver(
         player: Player,
@@ -207,7 +208,7 @@ class ShopTransactionService(
         val leftovers = player.inventory.addItem(purchasableStack.clone())
         val delivered = quantity - leftovers.values.sumOf { it.amount }
         val giveBack = { if (takeBack && delivered > 0) player.inventory.removeItem(purchasableStack.clone().apply { amount = delivered }) }
-        if (leftovers.isNotEmpty()) {
+        if (takeBack && leftovers.isNotEmpty()) {
             giveBack()
             return "Not enough inventory space."
         }
@@ -218,8 +219,20 @@ class ShopTransactionService(
             }
             is ShopItemStockService.ConsumeResult.Success -> Unit
         }
+        leftovers.values.forEach { drop(player, it) }
         inventoryTransactionLogger.log(player = player, addedItems = listOf(purchasableStack.clone()))
         return null
+    }
+
+    /** Drops [stack] at [player]'s feet, in stacks of a legal size. */
+    private fun drop(player: Player, stack: ItemStack) {
+        val max = stack.maxStackSize.coerceAtLeast(1)
+        var remaining = stack.amount
+        while (remaining > 0) {
+            val part = stack.clone().apply { amount = minOf(max, remaining) }
+            remaining -= part.amount
+            player.world.dropItemNaturally(player.location, part)
+        }
     }
 
     /**

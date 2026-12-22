@@ -145,7 +145,6 @@ internal object OldNpcConverter {
             "title" to look?.getString("title")?.takeIf { it.isNotBlank() },
             "portrait" to look?.getString("portrait")?.lowercase(),
             "style" to style,
-            "aliases" to JarContent.RENAMED[id]?.let(::array),
             "wallet" to wallet?.take(NpcDocumentParser.MAX_WALLET)?.let(::array),
             "till" to till,
             "journal" to if (JarContent.WITHOUT_JOURNAL.any { it.equals(id, ignoreCase = true) }) false else null,

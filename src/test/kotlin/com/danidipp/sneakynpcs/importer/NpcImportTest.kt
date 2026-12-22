@@ -87,7 +87,6 @@ class NpcImportTest {
 
     @Test
     fun `NPCs of the jar come along, with a file or without`() {
-        assertEquals(listOf("PosyThistledown"), document("JessebelleBellini").getAsJsonArray("aliases").map { it.asString })
         assertEquals("jar_item-gardenPlotSmall", offers("JessebelleBellini", 2).first().get("id").asString)
         // a conversation without a file: quests of others may be handed in there
         assertEquals(listOf("talk", "quests"), rows("JimmySlums").map { it.get("type").asString })

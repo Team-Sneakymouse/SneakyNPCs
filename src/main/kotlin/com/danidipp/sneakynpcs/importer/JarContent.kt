@@ -23,9 +23,6 @@ internal object JarContent {
             "urvirgosunsword", "urxaviusbarringster",
     )
 
-    /** NPC id to its old ids. */
-    val RENAMED = mapOf("JessebelleBellini" to listOf("PosyThistledown"))
-
     /**
      * Ids whose files are spelled differently on Dev and Live. Always Live's spelling, as players' standing, stock and
      * finished quests are saved under it there.

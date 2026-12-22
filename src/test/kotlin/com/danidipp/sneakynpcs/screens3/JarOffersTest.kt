@@ -60,7 +60,7 @@ class JarOffersTest {
     @Test
     fun `the florist sells the garden goods in this order at Rob's prices`() {
         assertEquals(
-            listOf("item-gardenPlotSmall" to 500, "item-gardenPlotMedium" to 12000, "item-gardenPlotLarge" to 87000, "item-wateringCan" to 300, "item-scythe" to 1000),
+            listOf("item-gardenPlotSmall" to 500, "item-gardenPlotMedium" to 12000, "item-gardenPlotLarge" to 87000, "item-wateringCan" to 300, "item-scythe" to 1000, "item-gardeningGuide" to 10),
             JarOffers.firstIn("JessebelleBellini", "shop").map { it.itemId to it.price.amount },
         )
         for (id in com.danidipp.sneakynpcs.ConfigManager.JAR_NPCS) {
@@ -88,6 +88,12 @@ class JarOffersTest {
     @Test
     fun `Ursa sells the Brewing Guide at its stored value`() {
         val guide = JarOffers.firstIn("UrsaArkadios", "shop").single { it.itemId == "item-brewingGuide" }
+        assertEquals("silver" to 10, guide.price.currencyId to guide.price.amount)
+    }
+
+    @Test
+    fun `Jessebelle sells the Gardening Guide`() {
+        val guide = JarOffers.firstIn("JessebelleBellini", "shop").single { it.itemId == "item-gardeningGuide" }
         assertEquals("silver" to 10, guide.price.currencyId to guide.price.amount)
     }
 

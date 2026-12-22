@@ -65,6 +65,8 @@ internal object JarOffers {
         JarOffer("JessebelleBellini", "shop", "item-gardenPlotLarge", ShopPrice("gold", 87000)),
         JarOffer("JessebelleBellini", "shop", "item-wateringCan", ShopPrice("gold", 300)),
         JarOffer("JessebelleBellini", "shop", "item-scythe", ShopPrice("gold", 1000)),
+        // the Gardening Guide book; like her other goods it has no stored value, so no NPC buys it back
+        JarOffer("JessebelleBellini", "shop", "item-gardeningGuide", ShopPrice("silver", 10)),
         // Ursa's kegs, SneakyBrewing's items (prices Rob, 2026-12-15; its service/KegSize.kt has the same values). Far
         // over the 555 gold an NPC pays for one item, so none buys them back.
         JarOffer("UrsaArkadios", "shop", "item-kegSmall", ShopPrice("gold", 15_000)),

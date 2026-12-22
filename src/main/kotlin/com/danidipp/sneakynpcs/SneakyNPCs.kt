@@ -4,7 +4,9 @@ import com.danidipp.sneakynpcs.bank.BankService
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.shop.BalanceService
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
+import com.danidipp.sneakynpcs.shop.GiftWrap
 import com.danidipp.sneakynpcs.shop.ReflectiveDragonCoinUnlocks
+import com.danidipp.sneakynpcs.shop.ReflectiveGiftWrap
 import com.danidipp.sneakynpcs.shop.NpcWalletService
 import com.danidipp.sneakynpcs.shop.RequirementService
 import com.danidipp.sneakynpcs.shop.ShopItemStockService
@@ -40,6 +42,8 @@ class SneakyNPCs : JavaPlugin() {
     lateinit var shopTransactionService: ShopTransactionService
     /** SneakyDragonCoins' Dragon Coin item unlocks (optional plugin, by reflection). */
     val dragonCoinItems: DragonCoinUnlocks = ReflectiveDragonCoinUnlocks()
+    /** SneakyChristmas' presents, for Dragon Coin items bought as a gift (optional plugin, by reflection). */
+    val giftWrap: GiftWrap = ReflectiveGiftWrap()
     lateinit var questDebugService: QuestDebugService
     lateinit var bankService: BankService
     /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
@@ -76,6 +80,7 @@ class SneakyNPCs : JavaPlugin() {
             inventoryTransactionLogger,
             SneakyMobileCreditCards(),
             dragonCoinItems,
+            giftWrap,
         )
         bankService = BankService(this)
 
@@ -89,6 +94,7 @@ class SneakyNPCs : JavaPlugin() {
         Bukkit.getServer().pluginManager.registerEvents(NPCGui.GuiListener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Screen.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Talk.Listener, this)
+        Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Gift.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Journal.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.QuestingJournal, this)

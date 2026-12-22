@@ -18,7 +18,6 @@ data class NpcDocument(
     val title: String,
     val portrait: String?,
     val style: String,
-    val aliases: List<String>,
     val wallet: List<String>?,
     val till: Till?,
     val journal: Boolean,

@@ -22,6 +22,14 @@ SELECT server, loaded, problems FROM sneakynpcs.npc_status WHERE npc_id = 'MrCha
 `save_npc` answers `ok`, `unchanged`, or `conflict` (someone saved meanwhile: read again and redo the change). The
 third query says what the game made of it, a moment later.
 
+## Changing an NPC's id
+
+What players read is `name`, which can change at any time. The id is another matter: a new one is a new NPC, saved under
+the new id while the old one is deleted. Whatever names the old id is edited in the same go, on every server: the
+Citizens NPC's command (`sneakynpcs opengui <id> <p>`), a MythicMobs mob or MagicSpell that opens it, and the `at` of
+other NPCs' quests. Don't add backwards compatibility for old ids to the plugin or the documents. Players' stock,
+reputation and finished quests stay under the old id, so they start over with the NPC.
+
 ## The document
 
 Fields marked * are required. An unknown key is a problem that is reported, and otherwise ignored.
@@ -33,7 +41,6 @@ Fields marked * are required. An unknown key is a problem that is reported, and 
   "title": "Dragon Coin Merchant",
   "portrait": "mrchapeau",
   "style": "mrchapeau",
-  "aliases": [],
   "wallet": ["penny", "silver", "gold"],
   "till": { "currency": "gold", "max": 1000, "restockSeconds": 1800, "restockAmount": 1 },
   "journal": false,
@@ -51,7 +58,6 @@ Fields marked * are required. An unknown key is a problem that is reported, and 
 | `title` | The line under the name |
 | `portrait` | A portrait of the interface font; the default silhouette without it |
 | `style`* | Lower case; the art of the tailor's chest menu, `lom:npcs/gui-<style>` |
-| `aliases` | Old ids of a renamed NPC, any case; commands with them open this NPC |
 | `wallet` | 1 to 3 currency units under "Your Wallet"; penny, silver and gold without it |
 | `till` | What the NPC can pay out per player; without it, or in anything but coin, the NPC buys nothing |
 | `journal` | `false`: the first shop doesn't sell the Questing Journal |

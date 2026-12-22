@@ -15,8 +15,6 @@ data class NPC(
     /** a portrait of the interface font */
     val portrait: String = DEFAULT_PORTRAIT,
     val style: String,
-    /** old ids, still opened by commands that name them */
-    val aliases: List<String> = emptyList(),
     /** currency units shown under "Your Wallet" on the hub, in order */
     val walletUnits: List<String> = DEFAULT_WALLET,
     /** the till */

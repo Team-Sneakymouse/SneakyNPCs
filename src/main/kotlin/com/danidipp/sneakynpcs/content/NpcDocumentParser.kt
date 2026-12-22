@@ -65,7 +65,6 @@ object NpcDocumentParser {
             title = f.text("title") ?: "",
             portrait = f.text("portrait"),
             style = style,
-            aliases = f.texts("aliases") ?: emptyList(),
             wallet = wallet,
             till = f.obj("till")?.let(::till),
             journal = f.flag("journal") ?: true,

@@ -131,13 +131,13 @@ class NpcResolverTest {
     }
 
     @Test
-    fun `names and old ids`() {
-        fun npc(id: String, name: String, title: String, aliases: List<String> = emptyList()) = NPC(id, name, title, style = "x", aliases = aliases)
-        val npcs = NpcSnapshot(listOf(npc("JimmyRoyal", "Jimmy", "Royal"), npc("JimmySlums", "Jimmy", "Slums"), npc("JessebelleBellini", "Jessebelle Bellini", "Grove Florist", listOf("PosyThistledown"))))
+    fun `names and ids`() {
+        fun npc(id: String, name: String, title: String) = NPC(id, name, title, style = "x")
+        val npcs = NpcSnapshot(listOf(npc("JimmyRoyal", "Jimmy", "Royal"), npc("JimmySlums", "Jimmy", "Slums"), npc("JessebelleBellini", "Jessebelle Bellini", "Grove Florist")))
         assertEquals("Royal Jimmy", npcs.nameOf("jimmyroyal"))
         assertEquals("Jessebelle Bellini", npcs.nameOf("JessebelleBellini"))
         assertEquals("Carl The Kobold", npcs.nameOf("CarlTheKobold"))
-        assertEquals("JessebelleBellini", npcs.find("posythistledown")?.id)
+        assertEquals("JessebelleBellini", npcs.find("jessebellebellini")?.id)
         assertEquals(null, npcs["jimmyroyal"])
         assertEquals(listOf("JessebelleBellini", "JimmyRoyal", "JimmySlums"), npcs.ids.toList())
     }

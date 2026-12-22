@@ -7,8 +7,7 @@ import com.danidipp.sneakynpcs.talk.Dialogue
 class NpcSnapshot(npcs: Collection<NPC>) {
     /** by id, in the order of their lower-case ids */
     private val byId: Map<String, NPC> = npcs.sortedBy { it.id.lowercase() }.associateBy { it.id }
-    private val byAnyCase: Map<String, NPC> =
-        npcs.flatMap { npc -> npc.aliases.map { it.lowercase() to npc } }.toMap() + npcs.associateBy { it.id.lowercase() }
+    private val byAnyCase: Map<String, NPC> = npcs.associateBy { it.id.lowercase() }
     private val sharedNames: Set<String> = npcs.groupingBy { it.name }.eachCount().filterValues { it > 1 }.keys
 
     val ids: Set<String> get() = byId.keys
@@ -19,7 +18,7 @@ class NpcSnapshot(npcs: Collection<NPC>) {
 
     operator fun get(id: String): NPC? = byId[id]
 
-    /** The NPC with [id] in any case, or the one that had it before it was renamed. */
+    /** The NPC with [id] in any case. */
     fun find(id: String): NPC? = byAnyCase[id.lowercase()]
 
     /**

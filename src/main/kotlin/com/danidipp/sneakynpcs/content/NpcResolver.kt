@@ -54,7 +54,6 @@ class NpcResolver(private val things: ServerThings, private val shopDate: LocalD
                 title = document.title,
                 portrait = portrait ?: NPC.DEFAULT_PORTRAIT,
                 style = document.style,
-                aliases = document.aliases,
                 walletUnits = document.wallet ?: NPC.DEFAULT_WALLET,
                 wallet = document.till?.let(::till) ?: NpcWalletConfig.NONE,
                 sellsJournal = document.journal,

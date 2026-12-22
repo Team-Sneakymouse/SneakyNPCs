@@ -47,7 +47,8 @@ CREATE TABLE sneakynpcs.catalogue (
     updated_at timestamptz NOT NULL DEFAULT now()
 );
 
--- Raises 22023 unless the comment and editor label are usable.
+-- Raises 22023 unless the comment and editor label are usable and the transaction is READ COMMITTED: at a stricter level
+-- a save would check the revision against a snapshot from before it got the lock.
 CREATE FUNCTION sneakynpcs.check_edit(p_comment text, p_editor text) RETURNS void
 LANGUAGE plpgsql SET search_path = pg_catalog, pg_temp AS $$
 BEGIN

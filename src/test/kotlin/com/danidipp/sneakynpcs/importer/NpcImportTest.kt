@@ -72,7 +72,7 @@ class NpcImportTest {
     fun `the jar's offers lead their shop, the server's own entry of one at its place, and the front items before them`() {
         val magical = offers("MrChapeau", 1).map { it.get("id").asString }
         assertEquals(listOf("rootMenu/options/1/items/item-characterCrystal", "rootMenu/options/1/items/item-prototypekit", "jar_item-sneakytoys-stim_clicky_pen"), magical.take(3))
-        assertEquals(listOf("jar_item-sneakychristmas-dynamite_slingshot", "rootMenu/options/1/items/item-princessFlip", "rootMenu/options/1/items/item-own"), magical.takeLast(3))
+        assertEquals(listOf("jar_item-breadstickBasket", "rootMenu/options/1/items/item-princessFlip", "rootMenu/options/1/items/item-own"), magical.takeLast(3))
         assertEquals(5, offers("MrChapeau", 1).first { it.get("item").asString == "item-princessFlip" }.getAsJsonObject("price").get("amount").asInt)
         val christmas = offers("MrChapeau", 2)
         assertEquals("jar_item-sneakychristmas-feast-turkey", christmas.first().get("id").asString)

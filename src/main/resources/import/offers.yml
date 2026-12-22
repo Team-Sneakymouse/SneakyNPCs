@@ -41,6 +41,7 @@ offers:
   - { npc: MrChapeau, shop: shop, item: item-sneakydrugs-lighter-ankh, currency: dragoncoins, amount: 4500, note: "Same price as in SneakyDrugs weed/LighterDesign.kt" }
   - { npc: MrChapeau, shop: shop, item: item-sneakydrugs-lighter-arcane, currency: dragoncoins, amount: 5500, note: "Same price as in SneakyDrugs weed/LighterDesign.kt" }
   - { npc: MrChapeau, shop: shop, item: item-sneakychristmas-dynamite_slingshot, currency: dragoncoins, amount: 12000, note: "Same price as in SneakyChristmas SlingshotItem.kt; the dynamite isn't included" }
+  - { npc: MrChapeau, shop: shop, item: item-breadstickBasket, currency: dragoncoins, amount: 500, note: "Same price as in SneakyWishes BreadstickBasket.java; the single breadstick isn't sold" }
   - { npc: MrChapeau, shop: shop, item: item-princessFlip, currency: dragoncoins, amount: 55555 }
   - { npc: JessebelleBellini, shop: shop, item: item-gardenPlotSmall, currency: gold, amount: 500, note: "No stored value, so no NPC buys it back" }
   - { npc: JessebelleBellini, shop: shop, item: item-gardenPlotMedium, currency: gold, amount: 12000, note: "No stored value, so no NPC buys it back" }

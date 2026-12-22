@@ -69,6 +69,9 @@ internal object JarOffers {
         // the Dynamite Slingshot is a Dragon Coin item at 12,000 (Rob, 2026-12-22); SneakyChristmas' SlingshotItem.kt has the
         // same price. The dynamite isn't included.
         JarOffer("MrChapeau", "shop", "item-sneakychristmas-dynamite_slingshot", ShopPrice("dragoncoins", 12000)),
+        // Unlimited Breadsticks is a Dragon Coin item at 500 (Rob, 2026-12-22); SneakyWishes' BreadstickBasket.java has the
+        // same price. The single breadstick isn't sold.
+        JarOffer("MrChapeau", "shop", "item-breadstickBasket", ShopPrice("dragoncoins", 500)),
         // the Princess Flip (SneakyMobile's pink flip phone) is a Dragon Coin item at 55,555 (Rob, 2026-12-18)
         JarOffer("MrChapeau", "shop", "item-princessFlip", ShopPrice("dragoncoins", 55555)),
         // Jessebelle's garden goods, SneakyGardening's items (prices Rob, 2026-12-15). They carry no stored value, so no NPC

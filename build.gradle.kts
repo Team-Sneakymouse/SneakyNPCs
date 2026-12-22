@@ -103,6 +103,8 @@ tasks.jar {
 
 tasks.test {
 	useJUnitPlatform()
+	// -PnpcFiles=<folder>: also run the importer's tests on a server's plugins/SneakyNPCs/npc (several: separated by ;)
+	providers.gradleProperty("npcFiles").orNull?.let { systemProperty("npcFiles", it) }
 }
 
 configure<JavaPluginExtension> {

@@ -1,0 +1,5 @@
+style: x
+wallet: { currency: gold, max: 1, restockInterval: 0, restockAmount: 0 }
+rootMenu:
+  type: shop
+  itemz: []

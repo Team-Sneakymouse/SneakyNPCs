@@ -1,0 +1,58 @@
+# The offers that were hard-coded in screens3/JarOffers.kt, in their order. Each leads its shop; an entry of the same
+# item in the server's own file replaces it. Read by the importer only.
+offers:
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-turkey, currency: gold, amount: 1255, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-plate, currency: gold, amount: 65, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-cranberry, currency: gold, amount: 85, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-gravy, currency: gold, amount: 85, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-mash, currency: gold, amount: 95, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-peas, currency: gold, amount: 75, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-carrots, currency: gold, amount: 75, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-stuffing, currency: gold, amount: 115, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-roast_potatoes, currency: gold, amount: 105, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-sprouts, currency: gold, amount: 75, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-pigs_in_blankets, currency: gold, amount: 125, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-yorkshire_puddings, currency: gold, amount: 105, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-sweet_potato, currency: gold, amount: 105, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-green_beans, currency: gold, amount: 95, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakychristmas-feast-rolls, currency: gold, amount: 65, note: "Same value as in SneakyChristmas feast/service/Feast.kt" }
+  - { npc: MrChapeau, shop: shop2, item: item-sneakyyule-home-log, currency: gold, amount: 1555, note: "Same value as in SneakyChristmas yule/item/ItemPrices.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakytoys-stim_clicky_pen, currency: dragoncoins, amount: 2500 }
+  - { npc: MrChapeau, shop: shop, item: item-sneakytoys-stim_pop_it, currency: dragoncoins, amount: 2500 }
+  - { npc: MrChapeau, shop: shop, item: item-sneakytoys-stim_slinky, currency: dragoncoins, amount: 4500 }
+  - { npc: MrChapeau, shop: shop, item: item-sneakytoys-army_man, currency: dragoncoins, amount: 4000 }
+  - { npc: MrChapeau, shop: shop, item: item-sneakytoys-plane_kit, currency: dragoncoins, amount: 3000 }
+  - { npc: MrChapeau, shop: shop, item: item-sneakykeyboards-office, currency: dragoncoins, amount: 1000, note: "Same price as in SneakyKeyboards service/Keyboard.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakykeyboards-beige, currency: dragoncoins, amount: 1250, note: "Same price as in SneakyKeyboards service/Keyboard.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakykeyboards-ghost, currency: dragoncoins, amount: 1500, note: "Same price as in SneakyKeyboards service/Keyboard.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakykeyboards-shadow, currency: dragoncoins, amount: 1800, note: "Same price as in SneakyKeyboards service/Keyboard.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakykeyboards-neon, currency: dragoncoins, amount: 2200, note: "Same price as in SneakyKeyboards service/Keyboard.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakykeyboards-carbon, currency: dragoncoins, amount: 2500, note: "Same price as in SneakyKeyboards service/Keyboard.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakykeyboards-midnight, currency: dragoncoins, amount: 3000, note: "Same price as in SneakyKeyboards service/Keyboard.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakykeyboards-rgb, currency: dragoncoins, amount: 3500, note: "Same price as in SneakyKeyboards service/Keyboard.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakykeyboards-obsidian, currency: dragoncoins, amount: 4000, note: "Same price as in SneakyKeyboards service/Keyboard.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakykeyboards-dip, currency: dragoncoins, amount: 18000, note: "Same price as in SneakyKeyboards service/Keyboard.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakydrugs-lighter-waves, currency: dragoncoins, amount: 1500, note: "Same price as in SneakyDrugs weed/LighterDesign.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakydrugs-lighter-leopard, currency: dragoncoins, amount: 2000, note: "Same price as in SneakyDrugs weed/LighterDesign.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakydrugs-lighter-flames, currency: dragoncoins, amount: 2500, note: "Same price as in SneakyDrugs weed/LighterDesign.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakydrugs-lighter-kiss, currency: dragoncoins, amount: 3000, note: "Same price as in SneakyDrugs weed/LighterDesign.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakydrugs-lighter-lacka, currency: dragoncoins, amount: 3500, note: "Same price as in SneakyDrugs weed/LighterDesign.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakydrugs-lighter-ace, currency: dragoncoins, amount: 4000, note: "Same price as in SneakyDrugs weed/LighterDesign.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakydrugs-lighter-ankh, currency: dragoncoins, amount: 4500, note: "Same price as in SneakyDrugs weed/LighterDesign.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakydrugs-lighter-arcane, currency: dragoncoins, amount: 5500, note: "Same price as in SneakyDrugs weed/LighterDesign.kt" }
+  - { npc: MrChapeau, shop: shop, item: item-sneakychristmas-dynamite_slingshot, currency: dragoncoins, amount: 12000, note: "Same price as in SneakyChristmas SlingshotItem.kt; the dynamite isn't included" }
+  - { npc: MrChapeau, shop: shop, item: item-princessFlip, currency: dragoncoins, amount: 55555 }
+  - { npc: JessebelleBellini, shop: shop, item: item-gardenPlotSmall, currency: gold, amount: 500, note: "No stored value, so no NPC buys it back" }
+  - { npc: JessebelleBellini, shop: shop, item: item-gardenPlotMedium, currency: gold, amount: 12000, note: "No stored value, so no NPC buys it back" }
+  - { npc: JessebelleBellini, shop: shop, item: item-gardenPlotLarge, currency: gold, amount: 87000, note: "No stored value, so no NPC buys it back" }
+  - { npc: JessebelleBellini, shop: shop, item: item-wateringCan, currency: gold, amount: 300, note: "No stored value, so no NPC buys it back" }
+  - { npc: JessebelleBellini, shop: shop, item: item-scythe, currency: gold, amount: 1000, note: "No stored value, so no NPC buys it back" }
+  - { npc: JessebelleBellini, shop: shop, item: item-gardeningGuide, currency: silver, amount: 10, note: "No stored value, so no NPC buys it back" }
+  - { npc: UrsaArkadios, shop: shop, item: item-kegSmall, currency: gold, amount: 15000, note: "Same price as in SneakyBrewing service/KegSize.kt; far over what an NPC pays for one item, so none buys it back" }
+  - { npc: UrsaArkadios, shop: shop, item: item-kegMedium, currency: gold, amount: 150000, note: "Same price as in SneakyBrewing service/KegSize.kt; far over what an NPC pays for one item, so none buys it back" }
+  - { npc: UrsaArkadios, shop: shop, item: item-kegLarge, currency: gold, amount: 1500000, note: "Same price as in SneakyBrewing service/KegSize.kt; far over what an NPC pays for one item, so none buys it back" }
+  - { npc: UrsaArkadios, shop: shop, item: item-brewingGuide, currency: silver, amount: 10, note: "Its stored value (SneakyBrewing BrewItems.GUIDE_VALUE), so selling it back gains nothing" }
+
+# For the document's note
+notes:
+  UrsaArkadios: "Not a Citizens NPC: his body is the MythicMobs mob SA_UrsaArkadios (craftengine-resources mythicmobs/packs/SneakyAnimals), whose right click opens this window"

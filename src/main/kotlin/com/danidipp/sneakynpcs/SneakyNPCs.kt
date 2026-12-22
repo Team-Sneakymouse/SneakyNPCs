@@ -8,6 +8,7 @@ import com.danidipp.sneakynpcs.content.LoadReport
 import com.danidipp.sneakynpcs.content.NpcContent
 import com.danidipp.sneakynpcs.content.NpcSnapshot
 import com.danidipp.sneakynpcs.content.NpcStore
+import com.danidipp.sneakynpcs.importer.NpcImport
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.shop.BalanceService
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
@@ -35,6 +36,7 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.plugin.IllegalPluginAccessException
 import org.bukkit.plugin.java.JavaPlugin
+import java.util.concurrent.CompletableFuture
 import java.util.logging.Level
 
 class SneakyNPCs : JavaPlugin() {
@@ -164,8 +166,15 @@ class SneakyNPCs : JavaPlugin() {
         val server = ServerUtil.getServerId()?.takeIf { it in MAIN_SERVERS }
         val npcs = NpcContent(NpcStore(db), LiveServerThings(money), ContentHost(server))
         content = npcs
-        // the first connect loads everything; so does every later one, as notifications in between are lost
-        subscription = db.listen(CHANNEL, { id -> onMain { if (MagicSpells.isLoaded()) npcs.load(id) } }) { onMain(::loadNpcs) }
+        // TEMPORARY, with the importer package: an empty database is filled from the old files first
+        val imported = if (server == null) CompletableFuture.completedFuture(Unit) else NpcImport(db, dataFolder.resolve("npc"), server, logger).run()
+        imported.whenComplete { _, failure ->
+            onMain {
+                if (failure != null) logger.log(Level.SEVERE, "The NPC import failed and stored nothing; it is tried again at the next start", failure.cause ?: failure)
+                // the first connect loads everything; so does every later one, as notifications in between are lost
+                subscription = db.listen(CHANNEL, { id -> onMain { if (MagicSpells.isLoaded()) npcs.load(id) } }) { onMain(::loadNpcs) }
+            }
+        }
     }
 
     /** Loads every NPC, once MagicSpells has its items and spells: its event calls this otherwise. */

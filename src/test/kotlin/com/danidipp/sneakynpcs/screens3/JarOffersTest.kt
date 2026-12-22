@@ -31,7 +31,7 @@ class JarOffersTest {
         val offer = offers.last()
         assertEquals("item-sneakyyule-home-log", offer.itemId)
         assertEquals(ShopPrice("gold", 1555), offer.price)
-        assertEquals(listOf("item-sneakytoys-stim_clicky_pen", "item-sneakytoys-stim_pop_it", "item-sneakytoys-stim_slinky", "item-sneakytoys-army_man", "item-sneakytoys-plane_kit") + KEYBOARDS.map { "item-sneakykeyboards-${it.first}" } + LIGHTERS.map { "item-sneakydrugs-lighter-${it.first}" } + "item-princessFlip", JarOffers.firstIn("MrChapeau", "shop").map { it.itemId })
+        assertEquals(listOf("item-sneakytoys-stim_clicky_pen", "item-sneakytoys-stim_pop_it", "item-sneakytoys-stim_slinky", "item-sneakytoys-army_man", "item-sneakytoys-plane_kit") + KEYBOARDS.map { "item-sneakykeyboards-${it.first}" } + LIGHTERS.map { "item-sneakydrugs-lighter-${it.first}" } + "item-sneakychristmas-dynamite_slingshot" + "item-princessFlip", JarOffers.firstIn("MrChapeau", "shop").map { it.itemId })
         assertEquals(emptyList(), JarOffers.firstIn("CarlTheKobold", "shop2"))
     }
 
@@ -49,6 +49,12 @@ class JarOffersTest {
     fun `Mr Chapeau sells the ten macro keyboards for Dragon Coins, cheapest first`() {
         val prices = JarOffers.firstIn("MrChapeau", "shop").filter { it.itemId.startsWith("item-sneakykeyboards-") }.map { it.itemId to it.price }
         assertEquals(KEYBOARDS.map { (id, coins) -> "item-sneakykeyboards-$id" to ShopPrice("dragoncoins", coins) }, prices)
+    }
+
+    @Test
+    fun `the Dynamite Slingshot costs 12,000 Dragon Coins`() {
+        val offer = JarOffers.firstIn("MrChapeau", "shop").single { it.itemId == "item-sneakychristmas-dynamite_slingshot" }
+        assertEquals(ShopPrice("dragoncoins", 12000), offer.price)
     }
 
     @Test

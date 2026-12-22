@@ -57,7 +57,7 @@ Fields marked * are required. An unknown key is a problem that is reported, and 
 | `journal` | `false`: the first shop doesn't sell the Questing Journal |
 | `rows`* | The hub's rows from the top, at most 4 |
 | `jobs` | The old ordered quests, reached by command and placeholder |
-| `dialogue` | The conversation, in the format of [dialogue.md](dialogue.md) without its `npc` key |
+| `dialogue` | The conversation, in the format of [dialogue.md](dialogue.md). The database keeps no order of keys, so the quest log's order is its `questOrder` |
 
 ### Rows
 
@@ -95,8 +95,10 @@ Every row has a `type`* and may have `label`, `hint` and `icon` (an item model);
 - `item`*: a SneakyItems id. A shop lists an item once.
 - `price`: without it, the item's stored value. `discount`: `percent` (1 to 100) or `price` (below the regular one).
 - `stacks`: sold by the stack; without it signs, fences, gates and trapdoors are.
+- `stock`, like `till`: all of its fields.
 - `requirements`: all must hold. `hide` hides the offer from a player who fails it, instead of greying it.
-- `availability`: decided when the NPC loads, by the Shop Date; any one condition is enough.
+- `availability`: decided when the NPC loads, by the Shop Date; any one condition is enough. A `randomGroup` shows one
+  of its offers a day.
 - `disabled`: kept, not shown.
 
 ### Jobs
@@ -109,12 +111,19 @@ never change.
 
 ## What the game does with a document
 
-- **Can't be read** (not this format, a required field missing or of the wrong type, two offers with one id): the NPC
-  keeps the version it ran before; at startup there is none and the NPC doesn't open. `loaded` is false.
+- **Can't be read** (anything this format doesn't allow: a required field missing, a value of the wrong type or out of
+  range, two offers with one id, five rows): the NPC keeps the version it ran before; at startup there is none and the
+  NPC doesn't open. `loaded` is false.
 - **Names something this server doesn't have** (an item, variable or currency): only that offer, or the whole `jobs`
   list (its order matters), is left out. The rest of the NPC works, so an offer can be published to Live before the
-  plugin that brings its item. An unknown spell only warns, as the button looks it up on each click.
-- Both are in `npc_status` and in the console.
+  plugin that brings its item. The same goes for an offer without a `price` whose item has no stored value, one whose
+  discount isn't below the regular price, a tailor row in an unknown currency and a dialogue's payment in one.
+- **Is only reported:** an unknown key, an unknown spell (the button looks it up on each click), an unknown portrait
+  (the default shows), an unknown item in a dialogue, and what is unwise in one, like a link to a missing node.
+- All of these are in `npc_status` and in the console.
+
+The game reads one NPC when it is saved, and all of them at startup, when it reconnects to the database, when items or
+spells were reloaded, and on `/sneakynpcs reload`. An open window goes on with the NPC as it was.
 
 ## What a server offers to editors
 

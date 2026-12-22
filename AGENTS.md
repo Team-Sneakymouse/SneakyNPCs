@@ -12,6 +12,8 @@ Build commands, architecture facts and recorded local exceptions in this file ar
 
 For domain terminology, read `CONTEXT.md`.
 
+What a single NPC is, sells, asks for or says is in the database, never in a commit: change it in the **Dev** database with `sneakynpcs.save_npc`, as `docs/npc-content.md` says. Read that document too before changing how NPCs are loaded, or the tables.
+
 When changing currencies or cross-plugin commands, read `docs/integrations.md`.
 
 When working on the NPC Screens (`/sneakynpcs opengui`, alias `opengui3`; the only NPC window), read `docs/HANDOFF.md` and check its status date against recent commits.

@@ -12,7 +12,6 @@ import com.danidipp.sneakynpcs.NPCGui
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
-import com.danidipp.sneakynpcs.shop.DragonCoinMerchant
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
 import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
 import com.danidipp.sneakynpcs.shop.ShopPrice
@@ -347,22 +346,73 @@ internal class Npc3Screen(
         return stack
     }
 
-    /**
-     * A Dragon Coin item's lines: before it is unlocked its price and what buying does; after, that it is free and how
-     * many are left today. Null for any other offer.
-     */
+    /** A Dragon Coin item's lines: its price, whether the account has it, and what the clicks do. Null for any other offer. */
     private fun dragonCoinLines(offer: ShopMenuItem): List<Component>? {
         if (!DragonCoinUnlocks.isMarked(offer.magicItem.itemStack)) return null
         val dc = plugin.dragonCoinItems
-        fun gray(text: String) = Component.text(text, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)
-        if (!dc.available || !dc.has(player, offer.itemId)) {
-            return listOf(priceLine(offer), gray("Buying unlocks it for your account:"), gray("then up to ${DragonCoinMerchant.DAILY} a day for free."))
+        fun line(text: String, colour: NamedTextColor) = Component.text(text, colour).decoration(TextDecoration.ITALIC, false)
+        val owned = dc.available && dc.has(player, offer.itemId)
+        return buildList {
+            add(priceLine(offer))
+            if (owned) add(line("Unlocked: it's in your Dragon Coin items", NamedTextColor.GREEN))
+            else {
+                add(line("Unlocks it for your account, with one", NamedTextColor.GRAY))
+                add(line("copy you can always call back.", NamedTextColor.GRAY))
+            }
+            // the pack's mouse button symbols
+            add(line("\uE000 ", NamedTextColor.WHITE).append(line(if (owned) "Your Dragon Coin items" else "Buy it", NamedTextColor.GRAY)))
+            add(line("\uE001 ", NamedTextColor.WHITE).append(line("Buy it as a gift", NamedTextColor.GRAY)))
         }
-        val left = dc.left(player, offer.itemId)
-        return listOf(
-            gray("Unlocked: ").append(Component.text("Free", NamedTextColor.GOLD)),
-            gray("$left of ${DragonCoinMerchant.DAILY} left today"),
-        )
+    }
+
+    /** Buys a Dragon Coin item after a yes; one they have opens the Dragon Coin inventory. */
+    private fun buyDragonCoin(offer: ShopMenuItem) {
+        val dc = plugin.dragonCoinItems
+        if (!dc.available) return fail(DragonCoinUnlocks.UNAVAILABLE)
+        player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
+        if (dc.has(player, offer.itemId)) return leave { dc.openItems(player) }
+        val name = itemName(offer.magicItem.itemStack)
+        leave {
+            Npc3Confirm.ask(player, "Are you sure you want to buy the $name for ${priceText(offer.price)}?",
+                listOf("It's unlocked for your account for good, and you get one copy. Lend it or give it away: you can always call it back."),
+                "Buy it", { show(Page.SHOP) }) {
+                    purchase(offer, 1)
+                    // a refused purchase only says why: the shop was closed for the pop-up
+                    if (player.openInventory.topInventory.holder !== this) show(Page.SHOP)
+                }
+        }
+    }
+
+    /** Buys a Dragon Coin item as a present: paper, tag, yes ([Npc3Gift]). */
+    private fun buyGift(offer: ShopMenuItem) {
+        if (!plugin.dragonCoinItems.available) return fail(DragonCoinUnlocks.UNAVAILABLE)
+        if (plugin.giftWrap.papers().isEmpty()) return fail(DragonCoinUnlocks.NO_GIFTS)
+        player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
+        val name = itemName(offer.magicItem.itemStack)
+        leave {
+            Npc3Gift(plugin, plugin.giftWrap, name, priceText(offer.price), { show(Page.SHOP) }) { _, tag ->
+                val playerData = plugin.persistenceManager.dataCache[player.uniqueId] ?: return@Npc3Gift fail("Failed to fetch your data. Please tell Dani.")
+                when (val result = plugin.shopTransactionService.purchaseGift(player, playerData, npc, offer, tag)) {
+                    is ShopTransactionService.PurchaseResult.Success -> {
+                        player.playSound(player.location, "lom:buy", 1f, 1f)
+                        player.sendMessage(Component.text("You bought the $name as a present for ${priceText(offer.price)}. Whoever unwraps it gets it.", NamedTextColor.GRAY))
+                    }
+                    is ShopTransactionService.PurchaseResult.Failure -> fail(result.message, result.lines)
+                }
+                show(Page.SHOP)
+            }.open(player)
+        }
+    }
+
+    /** Closes the shop without going back to the hub, then runs [next] (not inside the click that asked for it). */
+    private fun leave(next: () -> Unit) {
+        Bukkit.getScheduler().runTask(plugin, Runnable {
+            if (!player.isOnline || player.openInventory.topInventory.holder !== this) return@Runnable
+            switching = true
+            player.closeInventory()
+            switching = false
+            next()
+        })
     }
 
     /** "Price: 75 Gold", or with a discount "Price: ~~100g~~ 75g -25%" with the regular price struck through. */
@@ -390,18 +440,19 @@ internal class Npc3Screen(
 
     private fun buy(index: Int, click: ClickType) {
         val offer = shownOffers.getOrNull(index) ?: return
+        if (DragonCoinUnlocks.isMarked(offer.magicItem.itemStack)) return buyDragonCoin(offer)
+        purchase(offer, if (offer.buyStacks && click == ClickType.SHIFT_LEFT) offer.magicItem.itemStack.maxStackSize.coerceAtLeast(1) else 1)
+    }
+
+    private fun purchase(offer: ShopMenuItem, quantity: Int) {
         val playerData = plugin.persistenceManager.dataCache[player.uniqueId] ?: return fail("Failed to fetch your data. Please tell Dani.")
-        val quantity = if (offer.buyStacks && click == ClickType.SHIFT_LEFT) offer.magicItem.itemStack.maxStackSize.coerceAtLeast(1) else 1
         when (val result = plugin.shopTransactionService.purchase(player, playerData, npc, offer, quantity)) {
             is ShopTransactionService.PurchaseResult.Success -> {
                 val name = itemName(offer.magicItem.itemStack)
                 Npc3Memory.rememberPurchase(player, npc.id, name)
                 player.playSound(player.location, "lom:buy", 1f, 1f)
-                result.dragonCoin?.let { dc ->
-                    player.sendMessage(Component.text(
-                        if (dc.unlocked) "You bought and unlocked $name for ${priceText(offer.price)}. You can take ${dc.leftToday} more today for free, and more every day."
-                        else "You took ${result.deliveredQuantity}x $name (unlocked, free). ${dc.leftToday} more today.",
-                        NamedTextColor.GRAY))
+                if (DragonCoinUnlocks.isMarked(offer.magicItem.itemStack)) {
+                    player.sendMessage(Component.text("You bought and unlocked the $name for ${priceText(offer.price)}. If you lose it, call it back with /dcitems.", NamedTextColor.GRAY))
                     return show(Page.SHOP)
                 }
                 val total = offer.price.amount.toLong() * result.deliveredQuantity
@@ -477,7 +528,12 @@ internal class Npc3Screen(
                         navigate(Page.SHOP)
                     }
                     SELL_SLOT -> sellFromCursor(event)
-                    in PRODUCT_SLOTS -> if (event.click == ClickType.LEFT || event.click == ClickType.SHIFT_LEFT) buy(PRODUCT_SLOTS.indexOf(raw), event.click)
+                    in PRODUCT_SLOTS -> when (event.click) {
+                        ClickType.LEFT, ClickType.SHIFT_LEFT -> buy(PRODUCT_SLOTS.indexOf(raw), event.click)
+                        ClickType.RIGHT, ClickType.SHIFT_RIGHT -> shownOffers.getOrNull(PRODUCT_SLOTS.indexOf(raw))
+                            ?.takeIf { DragonCoinUnlocks.isMarked(it.magicItem.itemStack) }?.let(::buyGift)
+                        else -> Unit
+                    }
                 }
             }
         }

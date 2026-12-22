@@ -66,11 +66,15 @@ Shop purchases priced in coin go on a pony credit card the player carries that t
 An offer whose item is marked `pdc-permanent.dragon_coin_item` (SneakyDragonCoins' Dragon Coin items, Rob 2026-12-18)
 sells differently (`shop/DragonCoinItems.kt`, called from `ShopTransactionService.purchase`):
 
-- not yet unlocked by the account: one copy for the shop price, which unlocks it (`DragonCoinsApi.unlock`);
-- unlocked: free, at most 5 a day per item per account, the unlocking purchase included; the sixth gets
-  `DragonCoinMerchant.CAP_LINE` ("...you'll need to come back tomorrow").
-- without SneakyDragonCoins marked items aren't handed out at all.
+- left-click, not unlocked: after an "Are you sure?" the shop price unlocks it for the account and SneakyDragonCoins
+  hands over its one working copy (`DragonCoinsApi.unlock`). No room is no reason to refuse: the copy waits there.
+- left-click, unlocked: opens the Dragon Coin inventory (`/dcitems`), where the copy is called back.
+- right-click: buys it as a gift (`screens3/Npc3Gift.kt`): pick a wrapping paper, write To and From, say yes. The result
+  is a sealed SneakyChristmas present (`SneakyWrappingPaperApi.dragonCoinGift`) with a one-time gift id
+  (`DragonCoinsApi.newGift`). It unlocks the item for whoever unwraps it, not for the buyer.
+- without SneakyDragonCoins (or while it can't read its unlocks) marked items aren't sold; without SneakyChristmas there
+  are no gifts.
 
-`DragonCoinsApi` is called by reflection (`ReflectiveDragonCoinUnlocks`). Mr. Chapeau's Magical Goods lead with the
+`DragonCoinsApi` is called by reflection (`ReflectiveDragonCoinUnlocks`), like the presents (`ReflectiveGiftWrap`). Mr. Chapeau's Magical Goods lead with the
 Clicky Pen and the Pop-It Pad at 2,500 Dragon Coins each, then SneakyMobile's Princess Flip at 55,555
 (`screens3/JarOffers.kt`).

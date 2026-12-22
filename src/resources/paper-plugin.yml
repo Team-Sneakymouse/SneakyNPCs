@@ -41,8 +41,12 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: true
-    # Dragon Coin items: unlocks and the daily five (shop/DragonCoinItems.kt, by reflection)
+    # Dragon Coin items: unlocks and gifts (shop/DragonCoinItems.kt, by reflection)
     SneakyDragonCoins:
+      load: BEFORE
+      required: false
+    # the presents they go in when bought as a gift (shop/DragonCoinItems.kt, by reflection)
+    SneakyChristmas:
       load: BEFORE
       required: false
     PlaceholderAPI:

@@ -1,8 +1,10 @@
 @file:Suppress("UnstableApiUsage")
 package com.danidipp.sneakynpcs.screens3
 
+import com.danidipp.sneakynpcs.HubRow
 import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.PlayerData
+import com.danidipp.sneakynpcs.RowAction
 import com.danidipp.sneakynpcs.SneakyNPCs
 import com.danidipp.sneakynpcs.menus.ShopMenu
 import com.danidipp.sneakynpcs.menus.ShopMenuItem
@@ -45,13 +47,12 @@ import java.util.Locale
  * NPC Screens 3 (/sneakynpcs opengui3): the hub and shop redrawn from the ground up in SneakyRoamin's style. The
  * whole window is art (tools/npc3_art.py): on the hub the player's inventory is hidden under a ledger of purse, till
  * and what you last bought ([Npc3Mask]); on the shop the player's items show in drawn sockets so they can sell.
- * Every NPC has one ([Npc3Config]): its hub rows are the NPC's own menus. Shops open here, the bank row opens the bank
- * page ([Npc3Money]); quest, tailor and external rows open the old chest menu, which comes back to this hub on
+ * Every NPC has one, with the hub rows its document lists. Shops open here, the bank row opens the bank
+ * page ([Npc3Money]); tailor and external rows open the old chest menu, which comes back to this hub on
  * Esc. Esc or a click outside the window from the shop goes back to the hub.
  */
 internal class Npc3Screen(
     private val plugin: SneakyNPCs,
-    private val config: Npc3Config,
     private val npc: NPC,
     private val player: Player,
 ) : DisplayOnlyInventoryHolder {
@@ -62,8 +63,7 @@ internal class Npc3Screen(
     private var inventory: Inventory = Bukkit.createInventory(this, 54, Component.empty())
     /** set while one screen replaces another, so the old one's close isn't taken as Esc */
     private var switching = false
-    private val firstShop: ShopMenu? = config.options.firstNotNullOfOrNull { (it.action as? Npc3Action.Shop)?.menu }
-        ?: npc.allMenus.filterIsInstance<ShopMenu>().firstOrNull()
+    private val firstShop: ShopMenu? = npc.shops.firstOrNull()
     /** the shop the shop page shows (an NPC may have several) */
     private var shop: ShopMenu? = firstShop
     private var shopLabel = "Wares"
@@ -99,30 +99,30 @@ internal class Npc3Screen(
         switching = false
     }
 
-    private fun header(art: Char) = Npc3Text().art(art).name(Npc3Layout.NAME_X, config.name, GOLD)
+    private fun header(art: Char) = Npc3Text().art(art).name(Npc3Layout.NAME_X, npc.name, GOLD)
 
-    private fun firstName() = config.name.substringBefore(' ')
+    private fun firstName() = npc.name.substringBefore(' ')
 
     // --- the hub: portrait, standing, up to four option plaques, reputation; the ledger over the hidden inventory
 
     private fun hubTitle(): Component {
-        readyQuest = if (config.options.any { it.action == Npc3Action.Quests }) com.danidipp.sneakynpcs.talk.QuestBook.readyAt(player, npc.id) else null
-        questLicensed = config.options.none { it.action == Npc3Action.Quests } || com.danidipp.sneakynpcs.talk.QuestingLicense.has(player)
+        readyQuest = if (npc.rows.any { it.action == RowAction.Quests }) com.danidipp.sneakynpcs.talk.QuestBook.readyAt(player, npc.id) else null
+        questLicensed = npc.rows.none { it.action == RowAction.Quests } || com.danidipp.sneakynpcs.talk.QuestingLicense.has(player)
         val t = header(Npc3Layout.HUB_TOP)
-        val nameEnd = Npc3Layout.NAME_X + Npc3Text.nameWidth(config.name)
-        if (config.title.isNotBlank() && nameEnd + 8 + Npc3Text.width(config.title) <= Npc3Layout.RIGHT) {
-            t.right(Npc3Layout.RIGHT, 6, config.title, MUTED)
+        val nameEnd = Npc3Layout.NAME_X + Npc3Text.nameWidth(npc.name)
+        if (npc.title.isNotBlank() && nameEnd + 8 + Npc3Text.width(npc.title) <= Npc3Layout.RIGHT) {
+            t.right(Npc3Layout.RIGHT, 6, npc.title, MUTED)
         }
         t.art(Npc3Layout.HUB_BOTTOM, 0)
-        t.art(Npc3Layout.portrait(config.portraitName), Npc3Layout.PORTRAIT_X)
+        t.art(Npc3Layout.portrait(npc.portrait), Npc3Layout.PORTRAIT_X)
         val rep = reputation()
         t.center(32, 77, standing(rep), GOLD)
 
-        config.options.forEachIndexed { i, option ->
+        npc.rows.forEachIndexed { i, option ->
             val y = Npc3Layout.rowY(i)
             t.text(Npc3Layout.OPTION_TEXT_X, y, Npc3Text.fit(option.label, OPTION_WIDTH), CREAM)
-            val ready = option.action == Npc3Action.Quests && readyQuest != null
-            val locked = option.action == Npc3Action.Quests && !questLicensed
+            val ready = option.action == RowAction.Quests && readyQuest != null
+            val locked = option.action == RowAction.Quests && !questLicensed
             t.text(Npc3Layout.OPTION_TEXT_X, y + 8, Npc3Text.fit(if (locked) com.danidipp.sneakynpcs.talk.QuestingLicense.NEED else hint(option), OPTION_WIDTH),
                 if (locked) Npc3Layout.LOCKED_RED else if (ready) Npc3Layout.READY_GREEN else MUTED)
         }
@@ -152,8 +152,8 @@ internal class Npc3Screen(
     private var questLicensed = true
 
     /** The row's second line; the Quests row says what's ready or how many are on the go. */
-    private fun hint(option: Npc3Option): String {
-        if (option.action != Npc3Action.Quests) return option.hint
+    private fun hint(option: HubRow): String {
+        if (option.action != RowAction.Quests) return option.hint
         readyQuest?.let { return "Hand in: ${it.quest.title}" }
         val n = com.danidipp.sneakynpcs.talk.QuestBook.active(player).size
         return if (n == 0) "None on the go" else "$n on the go"
@@ -164,8 +164,8 @@ internal class Npc3Screen(
         if (!com.danidipp.sneakynpcs.talk.QuestingLicense.has(player)) return com.danidipp.sneakynpcs.talk.QuestingLicense.refuse(player)
         val ready = com.danidipp.sneakynpcs.talk.QuestBook.readyAt(player, npc.id)
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
-        if (ready != null && Npc3Talk(plugin, config, npc, player, ready.dialogue).open(ready.quest.turnIn)) return
-        Npc3QuestLog(plugin, player, config to npc).open()
+        if (ready != null && Npc3Talk(plugin, npc, player, ready.dialogue).open(ready.quest.turnIn)) return
+        Npc3QuestLog(plugin, player, npc).open()
     }
 
     /** segments of [Npc3Text.BAR] from x: the first fraction of them in colour, the rest empty */
@@ -194,9 +194,9 @@ internal class Npc3Screen(
     private fun reputation() = plugin.persistenceManager.dataCache[player.uniqueId]?.getReputation(npc.id) ?: 0.0
 
     private fun fillHub(inv: Inventory) {
-        val portrait = button(config.name, listOfNotNull(config.title.takeIf { it.isNotBlank() }))
+        val portrait = button(npc.name, listOfNotNull(npc.title.takeIf { it.isNotBlank() }))
         for (row in 0..3) for (col in 0..2) inv.setItem(Npc3Layout.slot(col, row), portrait)
-        config.options.forEachIndexed { i, option ->
+        npc.rows.forEachIndexed { i, option ->
             inv.setItem(Npc3Layout.slot(3, i), optionIcon(option))
             val label = button(option.label, listOf(hint(option)))
             for (col in 4..8) inv.setItem(Npc3Layout.slot(col, i), label)
@@ -221,7 +221,7 @@ internal class Npc3Screen(
     }
 
     /**
-     * (unit id, "Name: amount") for each of this NPC's wallet lines (Npc3Config.wallet): a coin unit shows its part of
+     * (unit id, "Name: amount") for each of this NPC's wallet lines ([NPC.walletUnits]): a coin unit shows its part of
      * the worn character's wallet (gold, then silver, then pennies), a player currency (Dragon Coins) the player's bank.
      */
     private fun purse(): List<Pair<String, String>> {
@@ -233,7 +233,7 @@ internal class Npc3Screen(
             rest = r % unit.value()
             unit.id() to r / unit.value()
         }
-        return config.wallet.mapNotNull { id ->
+        return npc.walletUnits.mapNotNull { id ->
             val shown = when {
                 id in coinParts -> coinParts[id]?.let(::formatBankDisplayAmount) ?: "?"
                 else -> money.currency(id)?.takeIf(money::isPlayerCurrency)
@@ -265,11 +265,9 @@ internal class Npc3Screen(
     private fun visibleOffers(): List<ShopMenuItem> {
         val shop = shop ?: return emptyList()
         val evaluation = ShopRequirementEvaluation(player, reputation())
-        val key = config.options.firstNotNullOfOrNull { (it.action as? Npc3Action.Shop)?.takeIf { a -> a.menu === shop }?.key }
-        val offers = JarOffers.withFirst(npc.id, key, shop.items.filter { plugin.requirementService.offerVisible(it.requirements, evaluation) })
+        val offers = shop.items.filter { plugin.requirementService.offerVisible(it.requirements, evaluation) }
         // every NPC sells the Questing Journal at the end of their first shop (Rob, 2026-12-03)
-        // except Mr. Chapeau, whose shop doesn't carry it (Rob, 2026-12-21)
-        return if (shop === firstShop && !npc.id.equals("MrChapeau", ignoreCase = true)) QuestingJournal.withJournal(offers) else offers
+        return if (shop === firstShop && npc.sellsJournal) QuestingJournal.withJournal(offers) else offers
     }
 
     private fun pageCount(offers: Int) = if (offers == 0) 1 else (offers - 1) / PRODUCT_SLOTS.size + 1
@@ -500,14 +498,13 @@ internal class Npc3Screen(
             Page.HUB -> {
                 if (raw == 54 + HOTBAR + 4) return player.closeInventory()
                 if (raw >= 54 || raw % 9 < 3) return
-                val option = config.options.getOrNull(raw / 9) ?: return
+                val option = npc.rows.getOrNull(raw / 9) ?: return
                 when (val action = option.action) {
-                    is Npc3Action.Shop -> openShop(action.menu, option.label)
-                    Npc3Action.Quests -> openQuests()
-                    Npc3Action.Leave -> player.closeInventory()
-                    is Npc3Action.Legacy -> openLegacy(action.menu)
-                    Npc3Action.Bank -> openBank()
-                    is Npc3Action.Talk -> openTalk(action.dialogue)
+                    is RowAction.Shop -> openShop(action.shop, option.label)
+                    RowAction.Quests -> openQuests()
+                    is RowAction.Menu -> openMenu(action.menu)
+                    RowAction.Bank -> openBank()
+                    RowAction.Talk -> npc.dialogue?.let(::openTalk)
                 }
             }
             Page.SHOP -> {
@@ -547,11 +544,11 @@ internal class Npc3Screen(
     }
 
     /** The old chest menu for this row; Esc (or a click outside) at its first level comes back to this hub. */
-    private fun openLegacy(menu: com.danidipp.sneakynpcs.menus.NPCMenu) {
+    private fun openMenu(menu: com.danidipp.sneakynpcs.menus.NPCMenu) {
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
         switching = true
         val gui = NPCGui(plugin, npc, player, menu) {
-            if (player.isOnline) Npc3Screen(plugin, config, npc, player).open()
+            if (player.isOnline) Npc3Screen(plugin, npc, player).open()
         }
         if (!gui.isDisposed()) player.openInventory(gui.inventory)
         switching = false
@@ -561,13 +558,13 @@ internal class Npc3Screen(
     private fun openBank() {
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
         switching = true
-        Npc3Money(plugin, player, com.danidipp.sneakynpcs.money.NpcMoney.Place.BANK) { Npc3Screen(plugin, config, npc, player).open() }.open()
+        Npc3Money(plugin, player, com.danidipp.sneakynpcs.money.NpcMoney.Place.BANK) { Npc3Screen(plugin, npc, player).open() }.open()
         switching = false
     }
 
     private fun openTalk(dialogue: com.danidipp.sneakynpcs.talk.Dialogue) {
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
-        if (!Npc3Talk(plugin, config, npc, player, dialogue).open()) fail("${firstName()} has nothing to say right now.")
+        if (!Npc3Talk(plugin, npc, player, dialogue).open()) fail("${firstName()} has nothing to say right now.")
     }
 
     private fun sellFromCursor(event: InventoryClickEvent) {
@@ -591,7 +588,6 @@ internal class Npc3Screen(
     companion object Listener : org.bukkit.event.Listener {
         private const val HOTBAR = 27
         private const val OPTION_WIDTH = Npc3Layout.RIGHT - Npc3Layout.OPTION_TEXT_X - 4
-        /** the hub purse comes from Npc3Config.wallet (Penny, Silver, Gold unless screens.yml says otherwise); the shop's purse line shows the whole wallet */
         private val CURRENCY_NAMES = mapOf("dragoncoins" to "Dragon Coins")
 
         private fun currencyName(id: String) = CURRENCY_NAMES[id] ?: ShopMessageFormatter.formatCurrencyId(id)
@@ -615,7 +611,7 @@ internal class Npc3Screen(
         }
 
         /** The row's icon: its material, or a PAPER item wearing the row's item_model (a district crest). */
-        private fun optionIcon(option: Npc3Option): ItemStack {
+        private fun optionIcon(option: HubRow): ItemStack {
             val model = option.iconModel?.let { NamespacedKey.fromString(it) }
             return item(if (model != null) Material.PAPER else option.icon, option.label, listOf(option.hint)).apply {
                 if (model != null) setData(DataComponentTypes.ITEM_MODEL, model)

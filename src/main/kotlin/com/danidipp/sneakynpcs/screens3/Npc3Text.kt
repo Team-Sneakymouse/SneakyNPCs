@@ -189,7 +189,7 @@ internal object Npc3Layout {
     const val QUEST_GOLD = 0xC48C1E
 
     /** in tools/npc3_art.py's PORTRAITS order (rendered from the knowledge base's Citizens NPC skins) */
-    private val portraits = listOf(
+    val portraits = listOf(
         "default", "carl", "mrchapeau", "rina", "valerian", "lyra", "willow", "nadiya", "cindilyn", "valeree", "lionel",
         "cynthia", "talon", "john", "jimmy", "vivian", "darrius", "minotaur",
         "ur_sallazhar_sintour",

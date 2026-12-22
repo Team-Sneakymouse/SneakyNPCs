@@ -10,9 +10,9 @@ import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.event.inventory.InventoryClickEvent
 
-/** What an External Menu does when the player picks it: exactly one of `magicspell` or `command` in the config. */
+/** What an External Menu does when the player picks it: exactly one of `spell` or `command` in its row. */
 sealed interface ExternalMenuAction {
-    /** Casts the MagicSpell as the player. The spell is looked up on every click, not only at config load. */
+    /** Casts the MagicSpell as the player. The spell is looked up on every click, not only when the NPC loads. */
     data class MagicSpell(val spellId: String) : ExternalMenuAction
 
     /** Runs the command from the console after expanding PlaceholderAPI placeholders such as `%player_name%`. */
@@ -66,7 +66,7 @@ class ExternalMenu(val action: ExternalMenuAction) : NPCMenu(MenuType.EXTERNAL) 
         val command = when (dispatch) {
             is ExternalMenuDispatch.Run -> dispatch.command
             ExternalMenuDispatch.SpellUnavailable -> {
-                // Reported as a config warning at reload; the option stays in the menu but does nothing.
+                // Reported when the NPC loads; the option stays in the menu but does nothing.
                 if (!gui.goBackOneLevel()) gui.closeAllLevels()
                 player.sendMessage(plugin.prefix.append(Component.text("This option is unavailable right now.", NamedTextColor.RED)))
                 return

@@ -23,7 +23,7 @@ object WalletCommand {
                 .then(Commands.argument("player", ArgumentTypes.player())
                     .then(Commands.argument("npc", StringArgumentType.word())
                         .suggests { _, builder ->
-                            plugin.npcs.keys
+                            plugin.npcs.ids
                                 .filter { it.startsWith(builder.remaining, ignoreCase = true) }
                                 .forEach { builder.suggest(it) }
                             builder.buildFuture()

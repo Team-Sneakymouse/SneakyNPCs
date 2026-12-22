@@ -1,10 +1,10 @@
-package com.danidipp.sneakynpcs
+package com.danidipp.sneakynpcs.content
 
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-class ShopStacksByDefaultTest {
+class StacksByDefaultTest {
     @Test
     fun signsFencesGatesAndTrapdoorsSellByTheStack() {
         for (block in listOf("cherry_sign", "cherry_hanging_sign", "spruce_fence_gate", "nether_brick_fence", "jungle_fence", "mangrove_trapdoor"))

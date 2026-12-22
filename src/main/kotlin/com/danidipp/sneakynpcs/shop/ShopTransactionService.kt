@@ -40,12 +40,6 @@ class ShopTransactionService(
     private val dragonCoinItems: DragonCoinUnlocks = NoDragonCoinUnlocks,
     private val giftWrap: GiftWrap = NoGiftWrap,
 ) {
-    private val storeCurrencyKey by lazy(LazyThreadSafetyMode.NONE) {
-        NamespacedKey(MagicSpells.getInstance(), "magicspellpermanentdata_store_value_currency")
-    }
-    private val storeAmountKey by lazy(LazyThreadSafetyMode.NONE) {
-        NamespacedKey(MagicSpells.getInstance(), "magicspellpermanentdata_store_value_amount")
-    }
     private val expiresAtKey by lazy(LazyThreadSafetyMode.NONE) {
         NamespacedKey(MagicSpells.getInstance(), "expires_at")
     }
@@ -330,7 +324,7 @@ class ShopTransactionService(
         if (offeredStack.type.isAir || offeredStack.amount <= 0) return SellResult.Failure("There is nothing to sell.")
         if (hasExpirySellBlock(offeredStack)) return SellResult.Failure("This item cannot be sold.")
 
-        val storedValue = resolveStoredValue(offeredStack) ?: return SellResult.Failure("This item has no sell value.")
+        val storedValue = StoredValue.of(offeredStack) ?: return SellResult.Failure("This item has no sell value.")
         if (!money.knowsUnit(storedValue.currencyId) && storedValue.currencyId !in ShopPrices.ITEM_PRICES) {
             return SellResult.Failure("This item has an invalid currency.")
         }
@@ -366,15 +360,6 @@ class ShopTransactionService(
             is Answer.Done -> SellResult.Success(storedValue.currencyId, unitsPerItem * offeredStack.amount)
             else -> SellResult.Failure(NpcMoney.message(answer) ?: "This NPC can't buy that.")
         }
-    }
-
-    private fun resolveStoredValue(stack: ItemStack): ShopPrice? {
-        val itemMeta = stack.itemMeta ?: return null
-        val pdc = itemMeta.persistentDataContainer
-        val currencyId = pdc.get(storeCurrencyKey, PersistentDataType.STRING)?.takeIf { it.isNotBlank() } ?: return null
-        val amount = pdc.get(storeAmountKey, PersistentDataType.STRING)?.toIntOrNull() ?: return null
-        if (amount < 0) return null
-        return ShopPrice(currencyId = currencyId, amount = amount)
     }
 
     private fun hasExpirySellBlock(stack: ItemStack): Boolean {

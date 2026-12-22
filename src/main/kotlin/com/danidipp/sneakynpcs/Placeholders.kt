@@ -1,6 +1,5 @@
 package com.danidipp.sneakynpcs
 
-import com.danidipp.sneakynpcs.menus.QuestMenu
 import me.clip.placeholderapi.expansion.PlaceholderExpansion
 import org.bukkit.entity.Player
 
@@ -19,8 +18,8 @@ class Placeholders : PlaceholderExpansion() {
             val npc = resolveNpc(npcName) ?: return "NPC not found"
             val completedQuests = plugin.persistenceManager
                 .dataCache[player.uniqueId]?.getCompletedQuests(npc.id) ?: return "No data"
-            val questMenu = npc.allMenus.firstOrNull { it is QuestMenu } as? QuestMenu ?: return "No quest menu"
-            val questIndex = questMenu.quests.indexOfFirst { !completedQuests.contains(it.quest) }
+            if (npc.jobs.isEmpty()) return "No quest menu"
+            val questIndex = npc.jobs.indexOfFirst { !completedQuests.contains(it.quest) }
             if (questIndex == -1) return ""
             return questIndex.toString()
         }
@@ -32,16 +31,13 @@ class Placeholders : PlaceholderExpansion() {
             val npc = resolveNpc(npcName) ?: return "NPC not found"
             val completedQuests = plugin.persistenceManager
                 .dataCache[player.uniqueId]?.getCompletedQuests(npc.id) ?: return "No data"
-            val questMenu = npc.allMenus.firstOrNull { it is QuestMenu } as? QuestMenu ?: return "No quest menu"
-            val quest = questMenu.quests.firstOrNull { !completedQuests.contains(it.quest) } ?: return "All quests completed"
+            if (npc.jobs.isEmpty()) return "No quest menu"
+            val quest = npc.jobs.firstOrNull { !completedQuests.contains(it.quest) } ?: return "All quests completed"
             return quest.quest.removePrefix("${npc.id}-")
         }
 
         return null
     }
 
-    private fun resolveNpc(npcName: String): NPC? {
-        return plugin.configManager.configs[npcName]
-            ?: plugin.configManager.configs.entries.firstOrNull { (id, _) -> id.equals(npcName, ignoreCase = true) }?.value
-    }
+    private fun resolveNpc(npcName: String): NPC? = plugin.npcs.find(npcName)
 }

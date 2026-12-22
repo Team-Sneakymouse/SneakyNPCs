@@ -18,7 +18,7 @@ import org.bukkit.inventory.ItemStack
 
 /**
  * The Questing Journal (Rob, 2026-12-03): a 3D book (`lom:questing_journal` in craftengine-resources) that every NPC
- * sells at the end of their first shop. Right-click opens [Npc3Journal], the book-style quest log. It's a SneakyItems
+ * sells at the end of their first shop, unless its document says `"journal": false`. Right-click opens [Npc3Journal], the book-style quest log. It's a SneakyItems
  * magic item ([KEY], registered from code, no file on disk), so the shop's normal purchase path gives it and clicks
  * come in through [MagicItemClickEvent].
  */
@@ -59,7 +59,6 @@ internal object QuestingJournal : Listener {
             buyStacks = false,
             requirements = emptyList(),
             price = PRICE,
-            priceFromConfig = true,
             limits = null,
         )
     }

@@ -28,7 +28,7 @@ object ReputationCommand {
 
                         plugin.persistenceManager.getPlayerData(player.uniqueId).thenAccept { playerData ->
                             val entries = playerData.getReputationEntries()
-                                .filterKeys { it in plugin.npcs.keys }
+                                .filterKeys { it in plugin.npcs.ids }
                                 .toSortedMap()
 
                             if (entries.isEmpty()) {
@@ -141,7 +141,7 @@ object ReputationCommand {
     }
 
     private fun suggestNpcIds(builder: com.mojang.brigadier.suggestion.SuggestionsBuilder) {
-        plugin.npcs.keys
+        plugin.npcs.ids
             .filter { it.startsWith(builder.remaining, ignoreCase = true) }
             .forEach { builder.suggest(it) }
     }

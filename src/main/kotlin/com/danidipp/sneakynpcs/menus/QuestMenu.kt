@@ -69,7 +69,7 @@ data class NPCQuestCommandReward(
 ) : NPCQuestReward
 /**
  * A reward on an old money variable that the economy can't pay as written ([line]: not a plain add of a whole amount).
- * It pays nothing; [how] says how to write it, for its load warning.
+ * It pays nothing; [how] says how to write it.
  */
 data class NPCQuestSkippedReward(
     val line: String,
@@ -356,7 +356,7 @@ class QuestMenu(val quests: List<NPCQuest>) : NPCMenu(MenuType.QUEST) {
     }
 
     private fun applyVariableReward(player: Player, reward: NPCQuestVariableReward) {
-        // An old money variable (NPC files on the server may still name one) is paid through the economy.
+        // An old money variable (an NPC's jobs may still name one) is paid through the economy.
         plugin.money.questVariableReward(player.uniqueId, reward.variableName, reward.amount.toLong())?.let { answer ->
             NpcMoney.message(answer)?.let { message ->
                 plugin.logger.severe("Quest reward ${reward.amount} ${reward.variableName} for ${player.name} was not paid: $message")

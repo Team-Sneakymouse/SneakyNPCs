@@ -49,12 +49,11 @@ import com.danidipp.sneakynpcs.screens3.Npc3TalkLayout.wrap
 /**
  * Talking to an NPC (the hub's Talk row, or /sneakynpcs talk): the NPC's words type out beside their portrait with a
  * little voice blip every few letters, then two or three answers show as buttons over the hidden inventory. The tree
- * comes from the NPC's [Dialogue] file. The text grows by retitling the open window ([Npc3Mask.retitle]), so the cursor
+ * comes from the NPC's [Dialogue]. The text grows by retitling the open window ([Npc3Mask.retitle]), so the cursor
  * never jumps; a click skips the typing. Esc goes back to the hub, the X (or an answer with no next line) leaves.
  */
 internal class Npc3Talk(
     private val plugin: SneakyNPCs,
-    private val config: Npc3Config,
     private val npc: NPC,
     private val player: Player,
     private val dialogue: Dialogue,
@@ -184,14 +183,14 @@ internal class Npc3Talk(
     // --- drawing
 
     private fun title(): Component {
-        val t = Npc3Text().art(TALK_TOP).name(Npc3Layout.NAME_X, config.name, GOLD)
-        val nameEnd = Npc3Layout.NAME_X + Npc3Text.nameWidth(config.name)
-        if (config.title.isNotBlank() && nameEnd + 8 + Npc3Text.width(config.title) <= Npc3Layout.RIGHT) {
-            t.right(Npc3Layout.RIGHT, 6, config.title, MUTED)
+        val t = Npc3Text().art(TALK_TOP).name(Npc3Layout.NAME_X, npc.name, GOLD)
+        val nameEnd = Npc3Layout.NAME_X + Npc3Text.nameWidth(npc.name)
+        if (npc.title.isNotBlank() && nameEnd + 8 + Npc3Text.width(npc.title) <= Npc3Layout.RIGHT) {
+            t.right(Npc3Layout.RIGHT, 6, npc.title, MUTED)
         }
         val choices = if (state == State.CHOOSING) options.size else 0
         t.art((TALK_BOTTOM.code + choices).toChar(), 0)
-        t.art(Npc3Layout.portrait(config.portraitName), Npc3Layout.PORTRAIT_X)
+        t.art(Npc3Layout.portrait(npc.portrait), Npc3Layout.PORTRAIT_X)
         var left = shown
         for ((i, line) in pages[pageIndex].withIndex()) {
             if (left <= 0) break
@@ -238,13 +237,13 @@ internal class Npc3Talk(
 
     /**
      * True when picking [o] accepts a quest the character hasn't taken yet: it sets one of a quest's taken flags
-     * (any dialogue file's, so cross-NPC steps count too). Rob, 2026-12-03: its tooltip says so.
+     * (any NPC's, so cross-NPC steps count too). Rob, 2026-12-03: its tooltip says so.
      */
     private fun startsQuest(o: DialogueOption): Boolean {
         val sets = o.actions.map { if (it is Action.Once) it.action else it }.filterIsInstance<Action.SetFlag>()
             .filter { it.set }.map { it.flag.lowercase() }.toSet()
         if (sets.isEmpty()) return false
-        return Dialogue.all().any { d ->
+        return plugin.npcs.dialogues.any { d ->
             d.quests.any { q -> q.takenFlags.any { f -> f.lowercase() in sets && !DialogueMemory.hasFlag(player, f) } }
         }
     }
@@ -343,7 +342,7 @@ internal class Npc3Talk(
     private fun backToHub() {
         ended = true
         stop()
-        Npc3Screen(plugin, config, npc, player).open()
+        Npc3Screen(plugin, npc, player).open()
     }
 
     private fun stop() {
@@ -522,7 +521,7 @@ internal class Npc3Talk(
             // Esc: back to the hub
             Bukkit.getScheduler().runTask(talk.plugin, Runnable {
                 if (player.isOnline && player.openInventory.topInventory.type == InventoryType.CRAFTING) {
-                    Npc3Screen(talk.plugin, talk.config, talk.npc, player).open()
+                    Npc3Screen(talk.plugin, talk.npc, player).open()
                 }
             })
         }

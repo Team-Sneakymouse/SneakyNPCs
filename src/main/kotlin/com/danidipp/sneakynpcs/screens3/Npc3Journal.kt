@@ -61,7 +61,7 @@ internal class Npc3Journal(
 
     private fun pages() = if (quests.isEmpty()) 1 else (quests.size - 1) / ROWS + 1
 
-    private fun npcName(npcId: String) = Npc3Config.nameOf(npcId)
+    private fun npcName(npcId: String) = plugin.npcs.nameOf(npcId)
 
     /** quest names are light green, gold once everything is carried (no "ready!" or "1 of 2": Rob, 2026-12-03) */
     private fun nameColour(a: QuestBook.Active) = if (QuestBook.ready(player, a.quest)) QUEST_GOLD else QUEST_GREEN

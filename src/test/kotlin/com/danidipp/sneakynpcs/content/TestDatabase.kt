@@ -7,12 +7,13 @@ import java.io.File
 import java.sql.Connection
 import java.sql.PreparedStatement
 import java.util.concurrent.CompletableFuture
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.function.Function
 
 /**
  * A PostgreSQL that lives for the test run, with the plugin's migrations applied to an empty database in order, each in
  * its own transaction. It stands in for SneakyDB with the same binding and row shape, running calls on the caller's
- * thread, each on a connection of its own.
+ * thread; calls at the same time are on connections of their own.
  */
 internal object TestDatabase : SneakyDBApi {
     private val postgres: EmbeddedPostgres = EmbeddedPostgres.builder().start().also { server ->
@@ -47,15 +48,19 @@ internal object TestDatabase : SneakyDBApi {
 
     override fun execute(sql: String, parameters: List<*>): CompletableFuture<Int> = transaction { it.execute(sql, parameters) }
 
-    override fun <T> transaction(work: Function<SneakyDBTransaction, T>): CompletableFuture<T> = connect().use { connection ->
-        connection.autoCommit = false
-        try {
+    private val idle = ConcurrentLinkedQueue<Connection>()
+
+    override fun <T> transaction(work: Function<SneakyDBTransaction, T>): CompletableFuture<T> {
+        val connection = idle.poll() ?: connect().apply { autoCommit = false }
+        return try {
             val result = work.apply(On(connection))
             connection.commit()
             CompletableFuture.completedFuture(result)
         } catch (failure: Exception) {
             connection.rollback()
             CompletableFuture.failedFuture(failure)
+        } finally {
+            idle += connection
         }
     }
 

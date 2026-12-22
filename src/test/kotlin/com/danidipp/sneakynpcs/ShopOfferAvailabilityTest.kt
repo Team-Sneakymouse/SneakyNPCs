@@ -10,22 +10,22 @@ class ShopOfferAvailabilityTest {
         val result = evaluateShopOfferAvailability(
             offers = listOf(
                 ConfiguredShopOfferAvailability(
-                    offerId = "jacktimbers:rootMenu/options/1:item-always",
+                    offerId = "jacktimbers:shop:item-always",
                     itemId = "item-always",
                     availability = null,
                 ),
                 ConfiguredShopOfferAvailability(
-                    offerId = "jacktimbers:rootMenu/options/1:item-disabled",
+                    offerId = "jacktimbers:shop:item-disabled",
                     itemId = "item-disabled",
                     availability = ShopOfferAvailabilityConfig(),
                 ),
                 ConfiguredShopOfferAvailability(
-                    offerId = "jacktimbers:rootMenu/options/1:item-monday",
+                    offerId = "jacktimbers:shop:item-monday",
                     itemId = "item-monday",
                     availability = ShopOfferAvailabilityConfig(weekdays = setOf(ShopWeekday.MONDAY)),
                 ),
                 ConfiguredShopOfferAvailability(
-                    offerId = "jacktimbers:rootMenu/options/1:item-friday",
+                    offerId = "jacktimbers:shop:item-friday",
                     itemId = "item-friday",
                     availability = ShopOfferAvailabilityConfig(weekdays = setOf(ShopWeekday.FRIDAY)),
                 ),
@@ -33,21 +33,21 @@ class ShopOfferAvailabilityTest {
             shopDate = LocalDate.of(2026, 6, 29),
             seedContext = ShopOfferAvailabilitySeedContext(
                 npcId = "jacktimbers",
-                shopMenuPath = "rootMenu/options/1",
+                shopId = "shop",
             ),
         )
 
         assertEquals(
             listOf(
-                "jacktimbers:rootMenu/options/1:item-always",
-                "jacktimbers:rootMenu/options/1:item-monday",
+                "jacktimbers:shop:item-always",
+                "jacktimbers:shop:item-monday",
             ),
             result.visibleOfferIds,
         )
         assertEquals(
             listOf(
-                "jacktimbers:rootMenu/options/1:item-disabled",
-                "jacktimbers:rootMenu/options/1:item-friday",
+                "jacktimbers:shop:item-disabled",
+                "jacktimbers:shop:item-friday",
             ),
             result.hiddenOfferIds,
         )
@@ -58,17 +58,17 @@ class ShopOfferAvailabilityTest {
         val result = evaluateShopOfferAvailability(
             offers = listOf(
                 ConfiguredShopOfferAvailability(
-                    offerId = "jacktimbers:rootMenu/options/1:item-fifth",
+                    offerId = "jacktimbers:shop:item-fifth",
                     itemId = "item-tenth-of-month",
                     availability = ShopOfferAvailabilityConfig(daysOfMonth = setOf(10)),
                 ),
                 ConfiguredShopOfferAvailability(
-                    offerId = "jacktimbers:rootMenu/options/1:item-tenth-day",
+                    offerId = "jacktimbers:shop:item-tenth-day",
                     itemId = "item-tenth-day",
                     availability = ShopOfferAvailabilityConfig(everyNthDayOfYear = 10),
                 ),
                 ConfiguredShopOfferAvailability(
-                    offerId = "jacktimbers:rootMenu/options/1:item-no-match",
+                    offerId = "jacktimbers:shop:item-no-match",
                     itemId = "item-no-match",
                     availability = ShopOfferAvailabilityConfig(
                         daysOfMonth = setOf(6),
@@ -79,19 +79,19 @@ class ShopOfferAvailabilityTest {
             shopDate = LocalDate.of(2026, 1, 10),
             seedContext = ShopOfferAvailabilitySeedContext(
                 npcId = "jacktimbers",
-                shopMenuPath = "rootMenu/options/1",
+                shopId = "shop",
             ),
         )
 
         assertEquals(
             listOf(
-                "jacktimbers:rootMenu/options/1:item-fifth",
-                "jacktimbers:rootMenu/options/1:item-tenth-day",
+                "jacktimbers:shop:item-fifth",
+                "jacktimbers:shop:item-tenth-day",
             ),
             result.visibleOfferIds,
         )
         assertEquals(
-            listOf("jacktimbers:rootMenu/options/1:item-no-match"),
+            listOf("jacktimbers:shop:item-no-match"),
             result.hiddenOfferIds,
         )
     }
@@ -100,29 +100,29 @@ class ShopOfferAvailabilityTest {
     fun `shop offer availability evaluates deterministic random conditions for the shop date`() {
         val offers = listOf(
             ConfiguredShopOfferAvailability(
-                offerId = "jacktimbers:rootMenu/options/1:item-random-a",
+                offerId = "jacktimbers:shop:item-random-a",
                 itemId = "item-random-a",
                 availability = ShopOfferAvailabilityConfig(randomGroup = "special"),
             ),
             ConfiguredShopOfferAvailability(
-                offerId = "jacktimbers:rootMenu/options/1:item-random-b",
+                offerId = "jacktimbers:shop:item-random-b",
                 itemId = "item-random-b",
                 availability = ShopOfferAvailabilityConfig(randomGroup = "special"),
             ),
             ConfiguredShopOfferAvailability(
-                offerId = "jacktimbers:rootMenu/options/1:item-never",
+                offerId = "jacktimbers:shop:item-never",
                 itemId = "item-never",
                 availability = ShopOfferAvailabilityConfig(chance = 0.0),
             ),
             ConfiguredShopOfferAvailability(
-                offerId = "jacktimbers:rootMenu/options/1:item-always",
+                offerId = "jacktimbers:shop:item-always",
                 itemId = "item-always",
                 availability = ShopOfferAvailabilityConfig(chance = 1.0),
             ),
         )
         val seedContext = ShopOfferAvailabilitySeedContext(
             npcId = "jacktimbers",
-            shopMenuPath = "rootMenu/options/1",
+            shopId = "shop",
         )
 
         val first = evaluateShopOfferAvailability(
@@ -142,22 +142,22 @@ class ShopOfferAvailabilityTest {
         assertEquals(
             1,
             first.visibleOfferIds.count {
-                it == "jacktimbers:rootMenu/options/1:item-random-a" ||
-                    it == "jacktimbers:rootMenu/options/1:item-random-b"
+                it == "jacktimbers:shop:item-random-a" ||
+                    it == "jacktimbers:shop:item-random-b"
             },
         )
         assertEquals(
             listOf(
                 ShopOfferRandomGroupSelection(
-                    groupId = "jacktimbers:rootMenu/options/1:special",
+                    groupId = "jacktimbers:shop:special",
                     groupName = "special",
                     selectedOfferId = first.visibleOfferIds.first {
-                        it == "jacktimbers:rootMenu/options/1:item-random-a" ||
-                            it == "jacktimbers:rootMenu/options/1:item-random-b"
+                        it == "jacktimbers:shop:item-random-a" ||
+                            it == "jacktimbers:shop:item-random-b"
                     },
                     selectedItemId = first.visibleOfferIds.first {
-                        it == "jacktimbers:rootMenu/options/1:item-random-a" ||
-                            it == "jacktimbers:rootMenu/options/1:item-random-b"
+                        it == "jacktimbers:shop:item-random-a" ||
+                            it == "jacktimbers:shop:item-random-b"
                     }.substringAfterLast(":"),
                 ),
             ),

@@ -8,7 +8,6 @@ import com.danidipp.sneakynpcs.content.LoadReport
 import com.danidipp.sneakynpcs.content.NpcContent
 import com.danidipp.sneakynpcs.content.NpcSnapshot
 import com.danidipp.sneakynpcs.content.NpcStore
-import com.danidipp.sneakynpcs.importer.NpcImport
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.shop.BalanceService
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
@@ -62,8 +61,6 @@ class SneakyNPCs : JavaPlugin() {
     /** The NPCs of the database; null until its migrations have run, and for good when they fail. */
     @Volatile
     private var content: NpcContent? = null
-    /** TEMPORARY, with the importer package. */
-    private var import: NpcImport? = null
     private var subscription: AutoCloseable? = null
     /** Every NPC as it is now. */
     val npcs: NpcSnapshot get() = content?.snapshot ?: NpcSnapshot.EMPTY
@@ -165,22 +162,8 @@ class SneakyNPCs : JavaPlugin() {
         val server = ServerUtil.getServerId()?.takeIf { it in MAIN_SERVERS }
         val npcs = NpcContent(NpcStore(db), LiveServerThings(money), ContentHost(server))
         content = npcs
-        import = NpcImport(db, dataFolder.resolve("npc"), server, logger)
-        afterImport {
-            // the first connect loads everything; so does every later one, as notifications in between are lost
-            subscription = db.listen(CHANNEL, { id -> onMain { if (MagicSpells.isLoaded()) npcs.load(id) } }) { onMain { loadNpcs(thingsChanged = false) } }
-        }
-    }
-
-    /** TEMPORARY, with the importer package: an empty database is filled from the old files before [then]. */
-    private fun afterImport(then: () -> Unit) {
-        val imported = import?.run() ?: return then()
-        imported.whenComplete { _, failure ->
-            onMain {
-                if (failure != null) logger.log(Level.SEVERE, "The NPC import failed and stored nothing; /sneakynpcs reload or a restart tries it again", failure.cause ?: failure)
-                then()
-            }
-        }
+        // the first connect loads everything; so does every later one, as notifications in between are lost
+        subscription = db.listen(CHANNEL, { id -> onMain { if (MagicSpells.isLoaded()) npcs.load(id) } }) { onMain { loadNpcs(thingsChanged = false) } }
     }
 
     /** Loads every NPC, once MagicSpells has its items and spells: its event calls this otherwise. */
@@ -191,7 +174,7 @@ class SneakyNPCs : JavaPlugin() {
     /** `/sneakynpcs reload`: reads everything again. False when there is no database to read. */
     fun reloadNpcs(done: (LoadReport) -> Unit): Boolean {
         val npcs = content ?: return false
-        afterImport { npcs.loadAll(thingsChanged = true, done) }
+        npcs.loadAll(thingsChanged = true, done)
         return true
     }
 

@@ -1,6 +1,0 @@
-style: jacktimbers
-wallet: { currency: silver, max: 50, restockInterval: 3600, restockAmount: 100 }
-rootMenu:
-  type: shop
-  items:
-    - item: item-wood

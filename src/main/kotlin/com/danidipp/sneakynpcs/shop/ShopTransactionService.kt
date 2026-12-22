@@ -4,6 +4,7 @@ import com.danidipp.sneakynpcs.InventoryAuditItems
 import com.danidipp.sneakynpcs.InventoryTransactionLogger
 import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.PlayerData
+import com.danidipp.sneakynpcs.api.ShopPurchaseEvent
 import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
@@ -14,6 +15,7 @@ import com.sneakyeconomy.api.money.Money
 import net.kyori.adventure.text.Component
 import com.sneakyitems.util.magicitems.MagicItems
 import java.math.BigInteger
+import org.bukkit.Bukkit
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
@@ -111,22 +113,37 @@ class ShopTransactionService(
         if (!requirementService.requirementsMet(shopItem.requirements, requirementEvaluation)) {
             return PurchaseResult.Failure("You do not meet the requirements.")
         }
-        if (DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) return purchaseDragonCoinItem(player, playerData, npc, shopItem, quantity)
-        return purchasePaid(player, playerData, npc, shopItem, quantity)
+        val landed = Landed()
+        val result = if (DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) {
+            purchaseDragonCoinItem(player, playerData, npc, shopItem, quantity, landed)
+        } else {
+            purchasePaid(player, playerData, npc, shopItem, quantity, landed)
+        }
+        // only a purchase that went through, after its own bookkeeping, and only for what is in the inventory
+        if (result is PurchaseResult.Success && landed.slots.isNotEmpty()) {
+            val item = shopItem.magicItem.itemStack.clone().apply { amount = 1 }
+            Bukkit.getPluginManager().callEvent(ShopPurchaseEvent(player, npc.id, shopItem.itemId, item, landed.slots.values.sum(), landed.slots))
+        }
+        return result
+    }
+
+    /** Where the items of one purchase landed in the inventory ([PurchasedSlots]); stays empty until [deliver] handed them over. */
+    private class Landed {
+        var slots: Map<Int, Int> = emptyMap()
     }
 
     /**
      * A Dragon Coin item (SneakyDragonCoins): the first one costs the shop price and unlocks it for the account; after
      * that the merchant hands them out for free, five a day per item per account, the unlocking purchase included.
      */
-    private fun purchaseDragonCoinItem(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem, quantity: Int): PurchaseResult {
+    private fun purchaseDragonCoinItem(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem, quantity: Int, landed: Landed): PurchaseResult {
         val dc = dragonCoinItems
         if (!dc.available) return PurchaseResult.Failure(DragonCoinMerchant.UNAVAILABLE)
         val id = shopItem.itemId
         val left = dc.left(player, id)
         return when (val plan = DragonCoinMerchant.plan(dc.has(player, id), left, quantity)) {
             DragonCoinMerchant.Plan.Capped -> PurchaseResult.Failure(DragonCoinMerchant.CAP_LINE)
-            DragonCoinMerchant.Plan.Buy -> when (val paid = purchasePaid(player, playerData, npc, shopItem, 1)) {
+            DragonCoinMerchant.Plan.Buy -> when (val paid = purchasePaid(player, playerData, npc, shopItem, 1, landed)) {
                 is PurchaseResult.Success -> {
                     dc.unlock(player, id)
                     dc.take(player, id, paid.deliveredQuantity)
@@ -137,7 +154,7 @@ class ShopTransactionService(
             is DragonCoinMerchant.Plan.Free -> {
                 val stack = shopItem.magicItem.itemStack.clone().apply { amount = plan.count }
                 if (!balanceService.canFitItem(player.inventory, stack, plan.count)) return PurchaseResult.Failure("Not enough inventory space.")
-                deliver(player, playerData, npc, shopItem, stack, plan.count, takeBack = false)?.let { return PurchaseResult.Failure(it) }
+                deliver(player, playerData, npc, shopItem, stack, plan.count, takeBack = false, landed)?.let { return PurchaseResult.Failure(it) }
                 dc.take(player, id, plan.count)
                 PurchaseResult.Success(plan.count, dragonCoin = DragonCoinOutcome(unlocked = false, leftToday = dc.left(player, id)))
             }
@@ -145,7 +162,7 @@ class ShopTransactionService(
     }
 
     /** A purchase for money (or Holy Writ), after the requirements were checked. */
-    private fun purchasePaid(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem, quantity: Int): PurchaseResult {
+    private fun purchasePaid(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem, quantity: Int, landed: Landed): PurchaseResult {
         val effectiveQuantity = resolveEffectivePurchaseQuantity(
             playerData = playerData,
             npcId = npc.id,
@@ -162,7 +179,7 @@ class ShopTransactionService(
             return PurchaseResult.Failure("Not enough inventory space.")
         }
         // null when handed over, otherwise why not; a purchase on a card takes back what arrived, any other drops what doesn't fit
-        val deliver = { onCard: Boolean -> deliver(player, playerData, npc, shopItem, purchasableStack, effectiveQuantity, takeBack = onCard) }
+        val deliver = { onCard: Boolean -> deliver(player, playerData, npc, shopItem, purchasableStack, effectiveQuantity, takeBack = onCard, landed) }
 
         if (totalAmount == 0L) {
             return deliver(false)?.let { PurchaseResult.Failure(it) } ?: PurchaseResult.Success(effectiveQuantity)
@@ -204,8 +221,11 @@ class ShopTransactionService(
         purchasableStack: ItemStack,
         quantity: Int,
         takeBack: Boolean,
+        landed: Landed,
     ): String? {
+        val before = PurchasedSlots.amounts(player.inventory.storageContents)
         val leftovers = player.inventory.addItem(purchasableStack.clone())
+        val placed = PurchasedSlots.added(before, PurchasedSlots.amounts(player.inventory.storageContents))
         val delivered = quantity - leftovers.values.sumOf { it.amount }
         val giveBack = { if (takeBack && delivered > 0) player.inventory.removeItem(purchasableStack.clone().apply { amount = delivered }) }
         if (takeBack && leftovers.isNotEmpty()) {
@@ -220,6 +240,7 @@ class ShopTransactionService(
             is ShopItemStockService.ConsumeResult.Success -> Unit
         }
         leftovers.values.forEach { drop(player, it) }
+        landed.slots = placed
         inventoryTransactionLogger.log(player = player, addedItems = listOf(purchasableStack.clone()))
         return null
     }

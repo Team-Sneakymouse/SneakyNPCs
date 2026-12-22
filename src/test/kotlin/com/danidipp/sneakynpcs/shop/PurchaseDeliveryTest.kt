@@ -5,6 +5,7 @@ import com.danidipp.sneakynpcs.NoOpInventoryTransactionLogger
 import com.danidipp.sneakynpcs.NpcWalletConfig
 import com.danidipp.sneakynpcs.PlayerData
 import com.danidipp.sneakynpcs.ShopItemLimitConfig
+import com.danidipp.sneakynpcs.api.ShopPurchaseEvent
 import com.danidipp.sneakynpcs.menus.BankMenu
 import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.money.FakeEconomy
@@ -23,6 +24,8 @@ import kotlin.test.assertIs
 import org.bukkit.Material
 import org.bukkit.entity.Item
 import org.bukkit.entity.Player
+import org.bukkit.event.EventHandler
+import org.bukkit.event.Listener
 import org.bukkit.inventory.ItemStack
 import org.mockbukkit.mockbukkit.MockBukkit
 import org.mockbukkit.mockbukkit.entity.PlayerMock
@@ -116,5 +119,50 @@ class PurchaseDeliveryTest {
         assertEquals(63, carried(Material.APPLE))
         assertEquals(emptyList(), dropped())
         assertEquals(10 * GOLD, eco.get(wallet))
+    }
+
+    private fun heard(): MutableList<ShopPurchaseEvent> {
+        val events = mutableListOf<ShopPurchaseEvent>()
+        MockBukkit.getOrCreateMock().pluginManager.registerEvents(object : Listener {
+            @EventHandler fun on(event: ShopPurchaseEvent) { events += event }
+        }, MockBukkit.createMockPlugin())
+        return events
+    }
+
+    @Test
+    fun `a purchase tells listeners the slots it landed in, merged ones with only what was added`() {
+        player.inventory.setItem(1, ItemStack(Material.APPLE, 60))
+        player.inventory.setItem(2, null)
+        val events = heard()
+
+        service(ItemStack(Material.GOLD_NUGGET, 5)).purchase(player, data, npc, offer(Material.APPLE), 6)
+
+        val event = events.single()
+        assertEquals(player, event.player)
+        assertEquals("merchant", event.npcId)
+        assertEquals("thing", event.shopItemId)
+        assertEquals(Material.APPLE, event.item.type)
+        assertEquals(6, event.quantity)
+        assertEquals(mapOf(1 to 4, 2 to 2), event.slots)
+        assertEquals(64, player.inventory.getItem(1)?.amount)
+        assertEquals(2, player.inventory.getItem(2)?.amount)
+    }
+
+    @Test
+    fun `a purchase that fails or is taken back tells no listener`() {
+        val events = heard()
+        val cards = object : CreditCardPayments {
+            override fun charge(player: Player, gold: Long): String {
+                player.inventory.setItem(0, ItemStack(Material.APPLE, 63))
+                return "pony"
+            }
+            override fun refund(player: Player, cardId: String, gold: Long) = Unit
+            override fun cardName(cardId: String) = cardId
+        }
+        service(ItemStack(Material.GOLD_NUGGET), cards).purchase(player, data, npc, offer(Material.APPLE), 3)
+        eco.set(wallet, 0L)
+        service(ItemStack(Material.GOLD_NUGGET)).purchase(player, data, npc, offer(Material.APPLE), 3)
+
+        assertEquals(emptyList(), events)
     }
 }

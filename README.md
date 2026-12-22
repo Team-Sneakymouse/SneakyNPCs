@@ -19,3 +19,13 @@ All money goes through SneakyEconomy; see [integrations](docs/integrations.md) f
 | Type | Actor | Target | Details | Text |
 |---|---|---|---|---|
 | `sneakynpcs.talk_choice` | the player | `npc:<npc id>` | `node`, `option` (answer id), `once` | the answer the player picked |
+
+## Events
+
+Other plugins can listen to SneakyNPCs events by compiling against the published `SneakyNPCs` artifact (`compileOnly`); SneakyNPCs depends on no listener. The events live in `com.danidipp.sneakynpcs.api`.
+
+### `ShopPurchaseEvent`
+
+Fired on the server thread, once per completed shop purchase, after the money is taken and the bought items are in the player's inventory. It is not cancellable. It is not fired when the purchase fails or is taken back (a pony credit card purchase whose items don't fit is undone). If only part of the purchase fit, the rest is dropped at the player's feet and the event covers only what landed in the inventory; if nothing landed, there is no event.
+
+It carries `player`, `npcId` (the NPC's config id), `shopItemId` (the shop item's SneakyItems id), `item` (a copy of the item as sold, amount 1), `quantity` (items that landed) and `slots`: player inventory slot (0 to 35) to the number of purchased items added to it. When items merged into a partial stack the player already had, that slot is listed with only the amount this purchase added; the stack in the slot is larger and includes the player's earlier identical items.

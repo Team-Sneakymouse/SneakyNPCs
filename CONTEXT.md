@@ -129,7 +129,7 @@ Something an NPC asks for in conversation; the quest log lists it until it is ha
 _Avoid_: Questline, job
 
 **Job**:
-A single completable step in an NPC's old ordered sequence of quests, reached only by command and placeholder, which still call it a quest.
+A step of an NPC's old ordered quests, of which only the id is still used: a command marks it finished and a placeholder names the Active Job. Both still call it a quest.
 _Avoid_: Quest
 
 **Active Job**:
@@ -137,7 +137,7 @@ The first incomplete Job of an NPC.
 _Avoid_: Current quest
 
 **Quest Reward**:
-An item, money, variable change, reputation change, or command applied when a Quest or Job is completed. Money is typed: a currency (and, for coin, a unit) and an amount, paid through SneakyEconomy.
+An item, money, variable change, reputation change, or command applied when a Quest is completed. Money is typed: a currency (and, for coin, a unit) and an amount, paid through SneakyEconomy.
 _Avoid_: Prize, completion output
 
 **Reputation**:

@@ -50,13 +50,13 @@ Fields marked * are required. An unknown key is a problem that is reported, and 
 | `name`* | Shown on the window and in the quest log |
 | `title` | The line under the name |
 | `portrait` | A portrait of the interface font; the default silhouette without it |
-| `style`* | Lower case; the art of the old chest menus, `lom:npcs/gui-<style>` and `quest-<style>` |
+| `style`* | Lower case; the art of the tailor's chest menu, `lom:npcs/gui-<style>` |
 | `aliases` | Old ids of a renamed NPC, any case; commands with them open this NPC |
 | `wallet` | 1 to 3 currency units under "Your Wallet"; penny, silver and gold without it |
 | `till` | What the NPC can pay out per player; without it, or in anything but coin, the NPC buys nothing |
 | `journal` | `false`: the first shop doesn't sell the Questing Journal |
 | `rows`* | The hub's rows from the top, at most 4 |
-| `jobs` | The old ordered quests, reached by command and placeholder |
+| `jobs` | The old ordered quests; the game uses only their ids |
 | `dialogue` | The conversation, in the format of [dialogue.md](dialogue.md). The database keeps no order of keys, so the quest log's order is its `questOrder` |
 
 ### Rows
@@ -96,6 +96,9 @@ Every row has a `type`* and may have `label`, `hint` and `icon` (an item model);
 - `price`: without it, the item's stored value. `discount`: `percent` (1 to 100) or `price` (below the regular one).
 - `stacks`: sold by the stack; without it signs, fences, gates and trapdoors are.
 - `stock`, like `till`: all of its fields.
+- A key of an offer that is there but null or blank makes the document unreadable: it may have been meant as a
+  restriction or a price. To leave something out, leave out its key. The same holds inside a dialogue;
+  elsewhere null is the same as no key.
 - `requirements`: all must hold. `hide` hides the offer from a player who fails it, instead of greying it.
 - `availability`: decided when the NPC loads, by the Shop Date; any one condition is enough. A `randomGroup` shows one
   of its offers a day.
@@ -103,21 +106,22 @@ Every row has a `type`* and may have `label`, `hint` and `icon` (an item model);
 
 ### Jobs
 
-Each is `{ "id"*, "dialogue"*, "hint", "completion", "items"*, "rewards"* }`; `hint` and `completion` are
-`{ "title"*, "body"*: [] }`, `items` at most 10 of `{ "item"*, "amount"* }`, and a reward is one of
-`{ "item", "amount" }`, `{ "currency", "unit", "amount" }`, `{ "variable", "operation", "amount" }`,
-`{ "reputation" }`, `{ "command", "asConsole" }`. A player's finished jobs are saved as `<npc id>-<job id>`, so ids
-never change.
+The old ordered quests. The game reads only each job's `id`*, unique in the NPC, for `/sneakynpcs quest` and the
+`%sneakynpcs_current_quest_<npc>%` placeholders: a player's finished jobs are saved as `<npc id>-<job id>`, so ids never
+change. Nothing opens a job, asks for its items or pays its rewards.
+
+The other keys that the old files had (`dialogue`, `hint`, `completion`, `items`, `rewards`) stay in the document as they
+are. The game ignores them, whatever is in them.
 
 ## What the game does with a document
 
 - **Can't be read** (anything this format doesn't allow: a required field missing, a value of the wrong type or out of
-  range, two offers with one id, five rows): the NPC keeps the version it ran before; at startup there is none and the
-  NPC doesn't open. `loaded` is false.
-- **Names something this server doesn't have** (an item, variable or currency): only that offer, or the whole `jobs`
-  list (its order matters), is left out. The rest of the NPC works, so an offer can be published to Live before the
-  plugin that brings its item. The same goes for an offer without a `price` whose item has no stored value, one whose
-  discount isn't below the regular price, a tailor row in an unknown currency and a dialogue's payment in one.
+  range, two offers or two jobs with one id, five rows): the NPC keeps the version it ran before; at startup there is
+  none and the NPC doesn't open. `loaded` is false.
+- **Names something this server doesn't have** (an item, variable or currency): only that offer is left out. The rest
+  of the NPC works, so an offer can be published to Live before the plugin that brings its item. The same goes for an
+  offer without a `price` whose item has no stored value, one whose discount isn't below the regular price, a tailor row
+  in an unknown currency and a dialogue's payment in one.
 - **Is only reported:** an unknown key, an unknown spell (the button looks it up on each click), an unknown portrait
   (the default shows), an unknown item in a dialogue, and what is unwise in one, like a link to a missing node.
 - All of these are in `npc_status` and in the console.
@@ -127,7 +131,8 @@ spells were reloaded, and on `/sneakynpcs reload`. An open window goes on with t
 
 ## What a server offers to editors
 
-`sneakynpcs.catalogue`, one row per main server, rewritten when it differs after a load:
+`sneakynpcs.catalogue`, one row per main server. It is compared after the first load, after items or spells
+were reloaded and on `/sneakynpcs reload`, and rewritten when it differs:
 
 ```json
 {

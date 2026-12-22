@@ -20,22 +20,22 @@ Every price, payout, bank balance and cash item goes through [SneakyEconomy](htt
 | The bank page's arrow, bank to wallet | `bank/<player>` | the worn character's wallet | `sneakynpcs:bank-withdraw` |
 | Money put in on the wallet page | a carried stack of coins or notes | the worn character's wallet | `sneakynpcs:cash-to-wallet` |
 | Money taken out on the wallet page | the worn character's wallet | coins or notes in hand | `sneakynpcs:wallet-to-cash` |
-| Quest and dialogue cash, money-variable rewards | `world/sneakynpcs:quest` | items in hand; the wallet (coin) or the bank (Dragon Coins, Street Cred, medals) | `sneakynpcs:quest` |
-| Quest and dialogue cash costs | carried cash items | `world/sneakynpcs:quest-cost` | `sneakynpcs:quest-cost` |
+| Dialogue cash and money | `world/sneakynpcs:quest` | items in hand; the wallet (coin) or the bank (Dragon Coins, Street Cred, medals) | `sneakynpcs:quest` |
+| Dialogue cash costs | carried cash items | `world/sneakynpcs:quest-cost` | `sneakynpcs:quest-cost` |
 
 Prices and item stored values (`store_value_currency`) name a unit of an economy currency (`penny`, `silver`, `gold`, `dragoncoins`, `streetcred`, `medals`, `goldbar`). `holywrit` (and, on Dev, `red_gems`) stays an item price outside the economy: the shop takes those items (`ShopPrices.ITEM_PRICES`). Only items priced in coin can be sold. An NPC's `till.currency` is a coin unit; an NPC whose till is in anything else (SneakySneakymon's `red_gems`) buys nothing from players.
 
 **Money rewards** are typed: a currency id (for coin, also a unit) and a whole amount, or a cash item id and a count. They are paid from `world/sneakynpcs:quest`, coin into the wallet of the character worn and Dragon Coins, Street Cred and medals into the player's bank; a cash item is issued and handed over.
 
-| | Job reward | Dialogue action |
-| --- | --- | --- |
-| Coin | `{"currency": "coin", "unit": "gold", "amount": 5}` | `{"type": "money", "currency": "coin", "unit": "gold", "amount": 5}` |
-| Dragon Coins, Street Cred, medals | `{"currency": "dragoncoins", "amount": 300}` | `{"type": "money", "currency": "dragoncoins", "amount": 300}` |
-| A cash item | `{"item": "money-gold", "amount": 3}` | `{"type": "item", "item": "money-gold", "amount": 3}` |
+| | Dialogue action |
+| --- | --- |
+| Coin | `{"type": "money", "currency": "coin", "unit": "gold", "amount": 5}` |
+| Dragon Coins, Street Cred, medals | `{"type": "money", "currency": "dragoncoins", "amount": 300}` |
+| A cash item | `{"type": "item", "item": "money-gold", "amount": 3}` |
 
 Coin units are `penny`, `silver` and `gold`; the player currencies are `dragoncoins`, `streetcred` and `medals`.
 
-The old form keeps working, paid exactly like the typed form: job rewards on the variable `bankPenny`, `bankSilver`, `bankGold`, `bankDragonCoin`, `bankStreetCred` or `leaderboardMedals` that `add` a whole amount above zero. One that is a `set` or `subtract`, or adds zero, a negative or a fractional amount, is skipped alone and reported. A console command in a job reward or dialogue runs as written, whatever it names. A shop requirement on one of those variables reads the player's bank in that unit.
+A shop requirement may name an old money variable (`bankPenny`, `bankSilver`, `bankGold`, `bankDragonCoin`, `bankStreetCred`, `leaderboardMedals`): it reads the player's bank in that unit.
 
 ## Commands and placeholders
 
@@ -43,10 +43,6 @@ An `external` row has exactly one of `spell` or `command`:
 
 - `"spell": "<id>"` invokes `ms cast as <Minecraft player name> <id>` as console. The spell is looked up on each click: if MagicSpells doesn't have it, the player is told the option is unavailable and nothing is dispatched. An unknown id is only reported when the NPC loads.
 - `"command": "<command>"` dispatches the command as console after expanding PlaceholderAPI placeholders, for example `"command": "nadiyaslots open %player_name%"`. External commands always run from the console. Without PlaceholderAPI, a command that contains placeholders is not dispatched and the player is told to report it.
-
-`QuestMenu` invokes the `questcomplete` spell through the same command form after completing a Quest. These depend on the corresponding deployed MagicSpells definitions.
-
-Command rewards of jobs choose console or player execution through `asConsole` and expand placeholders through PlaceholderAPI when available. Without PlaceholderAPI, the command is dispatched unchanged and unresolved placeholders produce a warning; there is no separate `%player%` replacement in SneakyNPCs.
 
 `TailorMenu` depends on [SneakyMannequins](https://github.com/Team-Sneakymouse/SneakyMannequins): it reads `%sneakymannequins_skin_session_uid%` and invokes `sneakymannequins:mannequin item shirt`, `pants`, or `shirt pants` as the player. Missing mannequin/item permissions are granted temporarily around dispatch and removed afterward. The external and tailor handoffs close the Menu before dispatching on the next tick. The tailor's price is kept when the player goes offline before that tick or the command can't be dispatched, as before the economy.
 

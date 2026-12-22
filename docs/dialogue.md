@@ -19,10 +19,7 @@ python tools/dialogue-check.py npcs.json
 
 The checker wants every NPC at once: it checks links, answers, page fit, unreachable nodes, once ids across NPCs, item
 ids against `tools/dialogue-editor/known-items.txt`, takes without has, repeatable +rep and quests that can't be turned
-in. `--layout` lays the trees out for the editor.
-
-`tools/dialogue-editor/index.html` is the old editor for bare dialogue files. It moves to the Dashboard; it doesn't know
-`questOrder` and drops it.
+in. `--layout` lays the trees out for the Dashboard's editor.
 
 `/sneakynpcs talk <npc> [player]` opens a conversation directly; `/sneakynpcs talkreset [player] [npc]` forgets the
 current character's once-only answers and heard nodes (and, without an npc, their flags) for testing.
@@ -83,12 +80,14 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   flag) and the hub's Quests row need a carried Questing License (SneakyWishes type `questing`, read through
   `%sneakywishes_license_questing%`). Without one they show **[Need Questing License!]** in red and clicking plays
   `lom:fail_wrong`; pick another answer. Monica Rupert killing you voids the license.
+- **Empty isn't left out:** a key of an entry, node, answer, condition or action that is there but null or blank makes the
+  document unreadable (only `text` and `next` may be blank), so a slip never lifts a check, a cost or a limit.
 - **once** on an answer: once per character (keyed by its `id`, so never reuse an id or change a shipped one).
   **once** on a node: its `do` actions run only the first time a character hears it.
 - **daily** on an answer (`"daily": 5`, Rob, 2026-12-04): picked at most that many times per character per day,
   then it's gone until tomorrow; the tooltip says how many are left today. Counts reset with **Reset memory**.
   Cecilia Briggs' SEXY ball uses it (5 a day).
-- **if** conditions: `flag` / `noflag` (`flag`), `rep` (`min`, `max`, reputation with this NPC), `permission`,
+- **if** conditions: `flag` / `noflag` (`flag`), `rep` (`min`, `max` or both, reputation with this NPC), `permission`,
   `tag` (a `/chartag` key, `not: true` to invert), `chance` (`percent`), `has` (`item`: MagicItem id, `amount`:
   the character carries at least that many).
 - **chance** is rolled once per character, NPC, spot (that entry or answer, and the condition's place in its list) and
@@ -239,6 +238,7 @@ Each answer picked is reported as `sneakynpcs.talk_choice`: actor the player, ta
 - `screens3/Npc3Talk.kt`: the screen, typewriter, voice, clicks, conditions and actions. It grows the text by retitling
   the open window (`Npc3Mask.retitle`, from SneakyBirds), so the cursor never recentres.
 - `screens3/Npc3TalkLayout.kt`: layout numbers and wrapping, in step with `tools/npc3_art.py` (`TALK_*`, `talk_wrap`)
-  and the editor (which reads the numbers from `npc3-assets.js`).
+  and the Dashboard's editor (which reads the numbers from `npc3-assets.js`).
 - Art: `tools/npc3_art.py` draws the talk window (`talk_top`, `talk_bottom_0..3` = typing, 1, 2, 3 answers; glyphs
-  E204-E208) and writes `tools/dialogue-editor/npc3-assets.js`. Rerun it after art or font changes.
+  E204-E208) and writes `tools/dialogue-editor/npc3-assets.js`, which the Dashboard's editor draws with. Rerun it after art or
+  font changes.

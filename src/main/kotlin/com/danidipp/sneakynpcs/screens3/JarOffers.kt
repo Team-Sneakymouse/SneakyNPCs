@@ -70,6 +70,8 @@ internal object JarOffers {
         JarOffer("UrsaArkadios", "shop", "item-kegSmall", ShopPrice("gold", 15_000)),
         JarOffer("UrsaArkadios", "shop", "item-kegMedium", ShopPrice("gold", 150_000)),
         JarOffer("UrsaArkadios", "shop", "item-kegLarge", ShopPrice("gold", 1_500_000)),
+        // the Brewing Guide book, at its stored value (SneakyBrewing BrewItems.GUIDE_VALUE), so selling it back gains nothing
+        JarOffer("UrsaArkadios", "shop", "item-brewingGuide", ShopPrice("silver", 10)),
     )
 
     /**

@@ -77,12 +77,18 @@ class JarOffersTest {
 
     @Test
     fun `Ursa sells the kegs at Rob's prices, too dear to be sold back`() {
-        val kegs = JarOffers.firstIn("UrsaArkadios", "shop")
+        val kegs = JarOffers.firstIn("UrsaArkadios", "shop").filter { it.itemId.startsWith("item-keg") }
         assertEquals(
             listOf("item-kegSmall" to 15_000, "item-kegMedium" to 150_000, "item-kegLarge" to 1_500_000),
             kegs.map { it.itemId to it.price.amount },
         )
         assertEquals(true, kegs.all { it.price.amount > com.danidipp.sneakynpcs.shop.ShopTransactionService.SELL_CAP_GOLD })
+    }
+
+    @Test
+    fun `Ursa sells the Brewing Guide at its stored value`() {
+        val guide = JarOffers.firstIn("UrsaArkadios", "shop").single { it.itemId == "item-brewingGuide" }
+        assertEquals("silver" to 10, guide.price.currencyId to guide.price.amount)
     }
 
     @Test

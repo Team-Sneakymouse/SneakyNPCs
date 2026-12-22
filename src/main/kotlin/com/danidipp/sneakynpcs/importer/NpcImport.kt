@@ -8,13 +8,17 @@ import java.util.logging.Logger
 
 /**
  * TEMPORARY: fills an empty database once with the NPCs of the server's old files ([folder], left as they are) and of the
- * jar. Delete this package, its call in SneakyNPCs.kt, its tests and `src/main/resources/import` when Live has done it.
+ * jar, on a main server ([server] is null on the others). Delete this package, its call in SneakyNPCs.kt, its tests and `src/main/resources/import` when Live has done it.
  */
-class NpcImport(private val db: SneakyDBApi, private val folder: File, private val server: String, private val log: Logger) {
+class NpcImport(private val db: SneakyDBApi, private val folder: File, private val server: String?, private val log: Logger) {
 
-    /** Completes when there is nothing (more) to import; fails when the import did, with nothing stored. */
+    /** Completes when there is nothing (more) to import; fails when the import did, with nothing stored. Can run again. */
     fun run(): CompletableFuture<Unit> = db.query(ANY, emptyList<Any>()).thenComposeAsync { rows ->
         if (rows.single()["found"] == true) return@thenComposeAsync CompletableFuture.completedFuture(Unit)
+        if (server == null) {
+            log.info("The database has no NPCs yet. This isn't a main server, so it doesn't import the old files; it gets the NPCs once a main server has.")
+            return@thenComposeAsync CompletableFuture.completedFuture(Unit)
+        }
         val files = files()
         if (files.isEmpty()) {
             log.warning("The database has no NPCs, and neither does $folder.")

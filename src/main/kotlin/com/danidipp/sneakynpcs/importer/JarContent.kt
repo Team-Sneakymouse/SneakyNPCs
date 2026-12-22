@@ -26,6 +26,14 @@ internal object JarContent {
     /** NPC id to its old ids. */
     val RENAMED = mapOf("JessebelleBellini" to listOf("PosyThistledown"))
 
+    /**
+     * Ids whose files are spelled differently on Dev and Live. Always Live's spelling, as players' standing, stock and
+     * finished quests are saved under it there.
+     */
+    private val SPELLING = listOf("VivianAzveltara")
+
+    fun spelled(id: String): String = SPELLING.firstOrNull { it.equals(id, ignoreCase = true) } ?: id
+
     /** The first shop of these doesn't carry the Questing Journal (Rob, 2026-12-21). */
     val WITHOUT_JOURNAL = setOf("MrChapeau")
 

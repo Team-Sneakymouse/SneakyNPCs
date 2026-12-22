@@ -14,9 +14,12 @@ import com.sneakydb.SneakyDBTransaction
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import java.io.File
 import java.time.LocalDate
+import java.util.Collections
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.CompletionException
 import java.util.function.Function
+import java.util.logging.Handler
+import java.util.logging.LogRecord
 import java.util.logging.Logger
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -92,6 +95,22 @@ class NpcImportTest {
     }
 
     @Test
+    fun `an NPC that Dev and Live spell differently always gets Live's id`() {
+        val yaml = """
+            style: vivianazveltara
+            wallet: { currency: gold, max: 1, restockInterval: 0, restockAmount: 0 }
+            rootMenu: { type: quest, quests: [{ quest: one, dialogue: d, items: [], reward: [{ reputation: 1 }] }] }
+        """.trimIndent()
+        for (file in listOf("vivianazveltara", "VivianAzveltara")) {
+            val vivian = OldNpcConverter.convert(mapOf(file to yaml)).documents.entries.single { it.key.equals(file, ignoreCase = true) }
+            assertEquals("VivianAzveltara", vivian.key)
+            assertEquals("Vivian Azveltara", vivian.value.get("name").asString)
+            val npc = NpcResolver(FakeThings(), LocalDate.of(2026, 12, 21)).resolve(vivian.key, NpcDocumentParser.parse(vivian.key, vivian.value.toString()).document!!).npc
+            assertEquals("VivianAzveltara-one", npc.finished(npc.jobs.single()))
+        }
+    }
+
+    @Test
     fun `files that can't be read are left out and named`() {
         assertEquals(setOf("NotYaml", "UnknownKey"), converted.leftOut.keys)
         assertEquals("rootMenu: unknown keys itemz", converted.leftOut["UnknownKey"])
@@ -126,7 +145,26 @@ class NpcImportTest {
     }
 
     private fun stored() = TestDatabase.query("select npc_id, editor from sneakynpcs.npc_revisions", listOf<Any>()).join()
-    private fun import(db: SneakyDBApi = TestDatabase, from: File = folder) = NpcImport(db, from, "dev-main", Logger.getAnonymousLogger().apply { useParentHandlers = false }).run()
+    private val logged = Collections.synchronizedList(mutableListOf<String>())
+    private fun import(db: SneakyDBApi = TestDatabase, from: File = folder, server: String? = "dev-main") = NpcImport(db, from, server, Logger.getAnonymousLogger().apply {
+        useParentHandlers = false
+        addHandler(object : Handler() {
+            override fun publish(record: LogRecord) { logged += record.message }
+            override fun flush() = Unit
+            override fun close() = Unit
+        })
+    }).run()
+
+    @Test
+    fun `a server that isn't a main one says once that it leaves an empty database alone`() {
+        import(server = null).join()
+        assertEquals(0, stored().size)
+        assertEquals(1, logged.count { "isn't a main server" in it })
+        import().join()
+        logged.clear()
+        import(server = null).join()
+        assertEquals(emptyList(), logged)
+    }
 
     @Test
     fun `an empty database is filled once`() {
@@ -180,7 +218,7 @@ class NpcImportTest {
             for ((id, document) in converted.documents) {
                 val parsed = NpcDocumentParser.parse(id, document.toString())
                 assertEquals(emptyList(), parsed.problems, id)
-                assertEquals(emptyList(), NpcResolver(FakeThings(stack = 99), LocalDate.of(2026, 12, 21)).resolve(id, assertNotNull(parsed.document)).problems, id)
+                assertEquals(emptyList(), NpcResolver(FakeThings(), LocalDate.of(2026, 12, 21)).resolve(id, assertNotNull(parsed.document)).problems, id)
             }
         }
     }

@@ -47,7 +47,10 @@ internal object OldNpcConverter {
                 leftOut[id] = "not valid YAML: ${e.message}"
             }
         }
-        for ((id, yaml) in files.toSortedMap()) add(id) { npc(id, yaml, remarks) }
+        for ((file, yaml) in files.toSortedMap()) {
+            val id = JarContent.spelled(file)
+            add(id) { npc(id, yaml, remarks) }
+        }
         for (id in JarContent.NPCS) if (!known(id)) add(id) { npc(id, JarContent.npc(id), remarks) }
         for (file in JarContent.DIALOGUES) if (!known(file)) {
             val dialogue = JarContent.dialogue(file)

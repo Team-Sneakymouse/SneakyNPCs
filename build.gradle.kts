@@ -151,3 +151,11 @@ publishing {
 tasks.withType<PublishToMavenRepository>().configureEach {
 	dependsOn(tasks.check)
 }
+
+// See src/test/kotlin/com/danidipp/sneakynpcs/importer/ImportSql.kt
+tasks.register<JavaExec>("npcImportSql") {
+	classpath = sourceSets.test.get().runtimeClasspath
+	mainClass = "com.danidipp.sneakynpcs.importer.ImportSqlKt"
+	javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+	args(listOf("npcFiles", "server", "sqlOut").map { providers.gradleProperty(it).getOrElse("") })
+}

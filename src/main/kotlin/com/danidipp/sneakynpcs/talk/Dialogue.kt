@@ -46,7 +46,7 @@ data class Dialogue(
             val nodes = f.objectsByName("nodes").mapValues { (id, n) -> node(id, n) }
             val entries = (f.objects("entries") ?: emptyList()).map { e ->
                 val node = e.requiredText("node")
-                Entry(node, conditions(e, "entry/$node"), e.texts("also") ?: emptyList()).also { e.done() }
+                Entry(node, conditions(e, "entry/$node"), e.texts("also") ?: emptyList()).also { e.doneExact() }
             }.ifEmpty { listOfNotNull(start?.let { Entry(it, emptyList()) }) }
                 .ifEmpty {
                     f.remark("entries", "none, so the talk starts at any node")
@@ -104,13 +104,13 @@ data class Dialogue(
                     text = clean(o.text("text") ?: ""),
                     next = o.text("next"),
                     once = o.flag("once") ?: false,
-                    daily = o.int("daily")?.takeIf { it > 0 },
+                    daily = o.int("daily", 1..Int.MAX_VALUE),
                     conditions = conditions(o, where),
                     actions = actions(o, where),
-                ).also { o.done() }
+                ).also { o.doneExact("text", "next") }
             }
             val node = DialogueNode(id, clean(f.text("text") ?: ""), options, actions(f, "node/$id"), f.flag("once") ?: false, (f.texts("alt") ?: emptyList()).map(::clean))
-            f.done()
+            f.doneExact("text")
             return node
         }
 
@@ -177,13 +177,14 @@ data class Dialogue(
                 "flag" -> Condition.Flag(c.requiredText("flag"), true)
                 "noflag" -> Condition.Flag(c.requiredText("flag"), false)
                 "rep" -> Condition.Reputation(c.number("min"), c.number("max"))
+                    .also { if (!c.has("min") && !c.has("max")) c.error("needs min or max") }
                 "permission" -> Condition.Permission(c.requiredText("permission"))
                 "tag" -> Condition.Tag(c.requiredText("tag"), !(c.flag("not") ?: false))
                 "chance" -> Condition.Chance(c.number("percent") ?: 50.0, "$where#$i")
                 "has" -> Condition.Has(c.requiredText("item"), c.int("amount", 1..Int.MAX_VALUE) ?: 1)
                 else -> null.also { c.error("type", "is not a condition") }
             }
-            c.done()
+            c.doneExact()
             condition
         }
 
@@ -201,7 +202,7 @@ data class Dialogue(
                 "sound" -> Action.Sound(a.requiredText("sound"), a.number("pitch")?.toFloat() ?: 1f, a.number("volume")?.toFloat() ?: 1f)
                 else -> null.also { a.error("type", "is not an action") }
             }
-            a.done()
+            a.doneExact()
             if (once && action != null) Action.Once("$where#$i", action) else action
         }
 

@@ -3,8 +3,6 @@ package com.danidipp.sneakynpcs.content
 import com.danidipp.sneakynpcs.ShopItemLimitConfig
 import com.danidipp.sneakynpcs.ShopOfferAvailabilityConfig
 import com.danidipp.sneakynpcs.menus.ExternalMenuAction
-import com.danidipp.sneakynpcs.menus.NPCQuestHint
-import com.danidipp.sneakynpcs.menus.NPCQuestReward
 import com.danidipp.sneakynpcs.menus.TailorButtonConfig
 import com.danidipp.sneakynpcs.shop.ShopDiscount
 import com.danidipp.sneakynpcs.shop.ShopItemRequirement
@@ -25,7 +23,8 @@ data class NpcDocument(
     val till: Till?,
     val journal: Boolean,
     val rows: List<Row>,
-    val jobs: List<Job>,
+    /** the ids alone; nothing uses what else a job says */
+    val jobs: List<String>,
     val dialogue: Dialogue?,
 ) {
     data class Till(val currency: String, val max: Long, val restockSeconds: Long, val restockAmount: Long)
@@ -54,22 +53,4 @@ data class NpcDocument(
         val availability: ShopOfferAvailabilityConfig?,
         val disabled: Boolean,
     )
-
-    data class Job(
-        val id: String,
-        val dialogue: String,
-        val hint: NPCQuestHint?,
-        val completion: NPCQuestHint?,
-        val items: List<ItemCount>,
-        val rewards: List<Reward>,
-    )
-
-    data class ItemCount(val item: String, val amount: Int)
-
-    sealed interface Reward {
-        data class Items(val items: ItemCount) : Reward
-        data class Money(val currency: String, val unit: String, val amount: Long) : Reward
-        /** A reward that is complete as written (a variable's name is still checked). */
-        data class Other(val reward: NPCQuestReward) : Reward
-    }
 }

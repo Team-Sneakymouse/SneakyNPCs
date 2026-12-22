@@ -19,7 +19,7 @@ class Placeholders : PlaceholderExpansion() {
             val completedQuests = plugin.persistenceManager
                 .dataCache[player.uniqueId]?.getCompletedQuests(npc.id) ?: return "No data"
             if (npc.jobs.isEmpty()) return "No quest menu"
-            val questIndex = npc.jobs.indexOfFirst { !completedQuests.contains(it.quest) }
+            val questIndex = npc.jobs.indexOfFirst { npc.finished(it) !in completedQuests }
             if (questIndex == -1) return ""
             return questIndex.toString()
         }
@@ -32,8 +32,7 @@ class Placeholders : PlaceholderExpansion() {
             val completedQuests = plugin.persistenceManager
                 .dataCache[player.uniqueId]?.getCompletedQuests(npc.id) ?: return "No data"
             if (npc.jobs.isEmpty()) return "No quest menu"
-            val quest = npc.jobs.firstOrNull { !completedQuests.contains(it.quest) } ?: return "All quests completed"
-            return quest.quest.removePrefix("${npc.id}-")
+            return npc.jobs.firstOrNull { npc.finished(it) !in completedQuests } ?: "All quests completed"
         }
 
         return null

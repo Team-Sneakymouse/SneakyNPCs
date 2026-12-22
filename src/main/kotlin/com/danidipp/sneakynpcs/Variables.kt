@@ -7,7 +7,7 @@ import com.sneakyvariables.api.VariableDefinition
 import com.sneakyvariables.api.VariableOwner
 import org.bukkit.entity.Player
 
-/** SneakyVariables helpers for quest rewards and shop requirements. Money is not here: it is SneakyEconomy's. */
+/** SneakyVariables helpers for shop requirements. Money is not here: it is SneakyEconomy's. */
 object Variables {
     fun defined(name: String): Boolean =
         SneakyVariables.api().definition(name) != null
@@ -15,10 +15,6 @@ object Variables {
     fun getNumber(player: Player, name: String): Double {
         val owner = owner(player, name) ?: return 0.0
         return owner.getNumber(name)
-    }
-
-    fun setNumber(player: Player, name: String, value: Double) {
-        owner(player, name)?.setNumber(name, value)
     }
 
     private fun owner(player: Player, name: String): VariableOwner? {

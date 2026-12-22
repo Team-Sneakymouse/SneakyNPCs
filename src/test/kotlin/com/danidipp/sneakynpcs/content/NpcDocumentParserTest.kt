@@ -3,14 +3,8 @@ package com.danidipp.sneakynpcs.content
 import com.danidipp.sneakynpcs.ShopItemLimitConfig
 import com.danidipp.sneakynpcs.ShopOfferAvailabilityConfig
 import com.danidipp.sneakynpcs.ShopWeekday
-import com.danidipp.sneakynpcs.content.NpcDocument.Reward
 import com.danidipp.sneakynpcs.content.NpcDocument.RowContent
 import com.danidipp.sneakynpcs.menus.ExternalMenuAction
-import com.danidipp.sneakynpcs.menus.NPCQuestCommandReward
-import com.danidipp.sneakynpcs.menus.NPCQuestReputationReward
-import com.danidipp.sneakynpcs.menus.NPCQuestSkippedReward
-import com.danidipp.sneakynpcs.menus.NPCQuestVariableOperation
-import com.danidipp.sneakynpcs.menus.NPCQuestVariableReward
 import com.danidipp.sneakynpcs.shop.ReputationShopRequirement
 import com.danidipp.sneakynpcs.shop.ShopDiscount
 import com.danidipp.sneakynpcs.shop.ShopPrice
@@ -165,51 +159,32 @@ class NpcDocumentParserTest {
     }
 
     @Test
-    fun `a job with every kind of reward`() {
-        val job = read(document(more = """, "jobs": [{"id": "q1", "dialogue": "intro", "hint": {"title": "Hint", "body": ["a"]}, "items": [{"item": "item-a", "amount": 99}],
-            "rewards": [{"item": "money-silver", "amount": 100}, {"currency": "coin", "unit": "gold", "amount": 5}, {"currency": "dragoncoins", "amount": 300},
-                {"variable": "bankBounty", "operation": "subtract", "amount": 0.5}, {"reputation": 12.5}, {"command": "say hi"}, {"command": "say hi", "asConsole": true}]}]""")).jobs.single()
-        assertEquals("Hint", job.hint?.title)
-        assertNull(job.completion)
-        assertEquals(
-            listOf(
-                Reward.Items(NpcDocument.ItemCount("money-silver", 100)),
-                Reward.Money("coin", "gold", 5),
-                Reward.Money("dragoncoins", "dragoncoins", 300),
-                Reward.Other(NPCQuestVariableReward("bankBounty", NPCQuestVariableOperation.SUBTRACT, 0.5)),
-                Reward.Other(NPCQuestReputationReward(12.5)),
-                Reward.Other(NPCQuestCommandReward("say hi", false)),
-                Reward.Other(NPCQuestCommandReward("say hi", true)),
-            ),
-            job.rewards,
-        )
+    fun `of a job only its id is read, whatever else it says`() {
+        fun jobs(jobs: String) = document(more = """, "jobs": [$jobs]""")
+        assertEquals(listOf("goo_1", "goo_2"), read(jobs("""{"id": "goo_1", "dialogue": 5, "items": "none", "mood": null}, {"id": "goo_2"}""")).jobs)
+        assertBroken(jobs("""{"dialogue": "goo"}, {"id": " "}"""), "jobs[0].id: is required", "jobs[1].id: is required")
+        assertBroken(jobs("""{"id": "goo"}, {"id": "goo"}"""), "jobs[1].id: another job has the id 'goo'")
     }
 
     @Test
-    fun `jobs the format doesn't allow`() {
-        assertBrokenJob("{}", ".items: is required", ".id: is required", ".dialogue: is required", ".rewards: is required")
-        assertBrokenJob("""{"id": "a", "dialogue": "b", "items": [], "rewards": [{"item": "a", "reputation": 1, "amount": 1}, {}]}""",
-            ".rewards[0]: must have exactly one of item, currency, variable, reputation and command", ".rewards[1]: must have exactly one of item, currency, variable, reputation and command")
-        assertBrokenJob("""{"id": "a", "dialogue": "b", "items": [], "rewards": [{"variable": "v", "operation": "multiply", "amount": 1}, {"currency": "gold", "amount": 0}, {"reputation": -1}]}""",
-            ".rewards[0].operation: must be set, add or subtract", ".rewards[1].amount: must be at least 1, not 0", ".rewards[2].reputation: must be at least 0")
-        val eleven = List(11) { """{"item": "a", "amount": 1}""" }
-        assertBrokenJob("""{"id": "a", "dialogue": "b", "items": $eleven, "rewards": []}""", ".items: at most 10, not 11")
-    }
+    fun `an empty value never lifts a restriction or a cost`() {
+        val empty = "is empty; give it a value or leave the key out"
+        for (key in listOf("price", "discount", "stock", "requirements", "availability", "disabled", "stacks")) assertBrokenOffer(""""$key": null""", "$key: $empty")
+        assertBrokenOffer(""""requirements": [{"variable": "", "min": 3}]""", "requirements[0].variable: $empty")
+        assertBrokenOffer(""""requirements": [{"variable": "a", "min": null}]""", "requirements[0].min: is required")
+        assertBrokenOffer(""""requirements": [{"reputation": 5, "hide": null}]""", "requirements[0].hide: $empty")
+        assertBrokenOffer(""""availability": {"weekdays": ["monday"], "randomGroup": " "}""", "availability.randomGroup: $empty")
 
-    @Test
-    fun `a reward on an old money variable that can't be paid is skipped alone`() {
-        fun reward(operation: String, amount: Number): Pair<Reward, List<Problem>> {
-            val parsed = parse(document(more = """, "jobs": [{"id": "a", "dialogue": "b", "items": [], "rewards": [{"variable": "bankDragonCoin", "operation": "$operation", "amount": $amount}]}]"""))
-            return parsed.document!!.jobs.single().rewards.single() to parsed.problems
-        }
-        val (paid, none) = reward("add", 300)
-        assertEquals(Reward.Other(NPCQuestVariableReward("bankDragonCoin", NPCQuestVariableOperation.ADD, 300.0)), paid)
-        assertEquals(emptyList(), none)
-        for ((operation, amount) in listOf("set" to 5, "subtract" to 5, "add" to 0, "add" to 1.5)) {
-            val (skipped, problems) = reward(operation, amount)
-            assertIs<NPCQuestSkippedReward>((skipped as Reward.Other).reward)
-            assertEquals("jobs[0].rewards[0].variable", problems.single().path)
-        }
+        fun assertBrokenTalk(node: String, vararg problems: String) = assertBroken(
+            document(more = """, "dialogue": {"entries": [{"node": "a"}], "nodes": {"a": $node}}"""), *problems.map { "dialogue.nodes.a.$it" }.toTypedArray())
+        fun answer(more: String) = """{"text": "hi", "options": [{"id": "o", "text": "Take it", $more}]}"""
+        for (key in listOf("if", "do", "once", "daily")) assertBrokenTalk(answer(""""$key": null"""), "options[0].$key: $empty")
+        assertBrokenTalk(answer(""""daily": 0"""), "options[0].daily: must be at least 1, not 0")
+        assertBrokenTalk(answer(""""if": [{"type": "rep"}]"""), "options[0].if[0]: needs min or max")
+        assertBrokenTalk(answer(""""if": [{"type": "rep", "min": null, "max": 5}]"""), "options[0].if[0].min: $empty")
+        assertBrokenTalk(answer(""""if": [{"type": "has", "item": "goo", "amount": null}], "do": [{"type": "take", "item": "", "amount": 3}]"""), "options[0].if[0].amount: $empty", "options[0].do[0].item: is required")
+        assertBrokenTalk("""{"text": "hi", "once": null, "do": null}""", "once: $empty", "do: $empty")
+        assertBroken(document(more = """, "dialogue": {"entries": [{"node": "a", "if": null}], "nodes": {"a": {"text": "hi"}}}"""), "dialogue.entries[0].if: $empty")
     }
 
     @Test

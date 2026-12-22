@@ -57,7 +57,6 @@ class SneakyNPCs : JavaPlugin() {
     val dragonCoinItems: DragonCoinUnlocks = ReflectiveDragonCoinUnlocks()
     /** SneakyChristmas' presents, for Dragon Coin items bought as a gift (optional plugin, by reflection). */
     val giftWrap: GiftWrap = ReflectiveGiftWrap()
-    lateinit var questDebugService: QuestDebugService
     lateinit var bankService: BankService
     /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
     lateinit var money: NpcMoney
@@ -85,7 +84,6 @@ class SneakyNPCs : JavaPlugin() {
         npcWalletService = NpcWalletService(money.coin)
         shopItemStockService = ShopItemStockService()
         inventoryTransactionLogger = CoreProtectInventoryTransactionLogger.create(this) ?: NoOpInventoryTransactionLogger
-        questDebugService = QuestDebugService()
         shopTransactionService = ShopTransactionService(
             money,
             balanceService,
@@ -116,7 +114,6 @@ class SneakyNPCs : JavaPlugin() {
         com.danidipp.sneakynpcs.screens3.QuestingJournal.register(this)
         com.danidipp.sneakynpcs.talk.QuestBook.isCash = money::isCash
         Bukkit.getServer().pluginManager.registerEvents(persistenceManager, this)
-        Bukkit.getServer().pluginManager.registerEvents(questDebugService, this)
         Bukkit.getServer().pluginManager.registerEvents(ItemListener(), this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Money.Listener, this)
         registerWalletScreen()

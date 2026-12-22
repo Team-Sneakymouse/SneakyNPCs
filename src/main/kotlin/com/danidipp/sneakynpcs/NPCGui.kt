@@ -17,7 +17,8 @@ import org.bukkit.event.inventory.InventoryDragEvent
 import org.bukkit.inventory.Inventory
 
 /**
- * The chest menus behind NPC Screens 3's quest, tailor and external rows. [start] is the row's menu;
+ * What opens behind a tailor or external row of the hub: the tailor's chest menu, or an external row's hand-off, which
+ * closes this window again at once. [start] is the row's menu;
  * [onExit] runs when the player backs out of it (Esc or a click outside) and reopens the Screens 3 hub.
  */
 class NPCGui(

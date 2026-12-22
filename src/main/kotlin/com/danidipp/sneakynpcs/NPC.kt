@@ -1,7 +1,6 @@
 package com.danidipp.sneakynpcs
 
 import com.danidipp.sneakynpcs.menus.NPCMenu
-import com.danidipp.sneakynpcs.menus.NPCQuest
 import com.danidipp.sneakynpcs.menus.ShopMenu
 import com.danidipp.sneakynpcs.talk.Dialogue
 import org.bukkit.Material
@@ -26,8 +25,8 @@ data class NPC(
     val sellsJournal: Boolean = true,
     /** the hub's rows from the top */
     val rows: List<HubRow> = emptyList(),
-    /** the old ordered quests, reached by command and placeholder */
-    val jobs: List<NPCQuest> = emptyList(),
+    /** the ids of the old ordered quests, reached by command and placeholder */
+    val jobs: List<String> = emptyList(),
     val dialogue: Dialogue? = null,
 ) {
     val shops: List<ShopMenu> get() = rows.mapNotNull { (it.action as? RowAction.Shop)?.shop }
@@ -35,8 +34,8 @@ data class NPC(
     val guiModelKey: String
         get() = "lom:npcs/gui-$style"
 
-    val questModelKey: String
-        get() = "lom:npcs/quest-$style"
+    /** What a finished [job] is saved as in the player's data. */
+    fun finished(job: String): String = "$id-$job"
 
     companion object {
         const val DEFAULT_PORTRAIT = "default"

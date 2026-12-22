@@ -18,10 +18,11 @@ internal class Findings {
 /**
  * One JSON object of a document at [path]. Every read names its key and answers null when the key is absent, null or
  * blank; a value of another type or out of range is an error, and answers null too. [done] remarks on the keys nothing
- * asked for.
+ * asked for, [doneExact] refuses empty ones too.
  */
 internal class Fields(private val json: JsonObject, val path: String, private val findings: Findings) {
     private val known = HashSet<String>()
+    private val ignored = HashSet<String>()
 
     fun at(key: String) = if (path.isEmpty()) key else "$path.$key"
     fun error(key: String, message: String) { findings.errors += Problem(at(key), message) }
@@ -112,9 +113,25 @@ internal class Fields(private val json: JsonObject, val path: String, private va
     }
 
     /** Keys that are for editors only. */
-    fun ignore(vararg keys: String) { known += keys }
+    fun ignore(vararg keys: String) {
+        known += keys
+        ignored += keys
+    }
 
     fun done() = json.keySet().filterNot { it in known }.forEach { remark(it, "unknown key, ignored") }
+
+    /**
+     * [done] for objects where a key that is there but empty (null or blank text) may have been meant to restrict or cost
+     * something: that is an error, not a key left out. [mayBeEmpty] are the keys where it can't.
+     */
+    fun doneExact(vararg mayBeEmpty: String) {
+        for ((key, value) in json.entrySet()) {
+            if (key !in known || key in ignored || key in mayBeEmpty) continue
+            val empty = value.isJsonNull || isText(value) && value.asString.isBlank()
+            if (empty && findings.errors.none { it.path == at(key) }) error(key, "is empty; give it a value or leave the key out")
+        }
+        done()
+    }
 
     private fun isNumber(value: JsonElement) = value.isJsonPrimitive && value.asJsonPrimitive.isNumber
     private fun isText(value: JsonElement) = value.isJsonPrimitive && value.asJsonPrimitive.isString

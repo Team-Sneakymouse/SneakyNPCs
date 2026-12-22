@@ -14,7 +14,7 @@ import org.bukkit.entity.Player
 import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.inventory.ItemStack
 
-enum class MenuType { QUEST, EXTERNAL, TAILOR }
+enum class MenuType { EXTERNAL, TAILOR }
 sealed class NPCMenu(val type: MenuType) {
 
     abstract fun open(gui: NPCGui, player: Player, playerData: PlayerData?)

@@ -16,7 +16,6 @@ interface ServerThings {
     fun item(id: String): MagicItem?
     /** The price stamped on an item, or null when it has none. */
     fun storedValue(item: MagicItem): ShopPrice?
-    fun maxStack(item: MagicItem): Int
     fun hasVariable(name: String): Boolean
     fun hasSpell(id: String): Boolean
     /** Whether economy currency [currency] has unit [unit] (`coin`/`gold`, `dragoncoins`/`dragoncoins`). */
@@ -33,7 +32,6 @@ interface ServerThings {
 class LiveServerThings(private val money: NpcMoney) : ServerThings {
     override fun item(id: String): MagicItem? = MagicItems.getMagicItemFromString(id)
     override fun storedValue(item: MagicItem): ShopPrice? = item.itemStack?.let(StoredValue::of)
-    override fun maxStack(item: MagicItem): Int = item.itemStack?.maxStackSize ?: 1
     override fun hasVariable(name: String) = MoneyVariables.isMoney(name) || Variables.defined(name)
     override fun hasSpell(id: String) = MagicSpells.getSpellByInternalName(id) != null
     override fun hasUnit(currency: String, unit: String) = money.currency(currency)?.unit(unit)?.isPresent == true

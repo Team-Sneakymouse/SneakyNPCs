@@ -7,19 +7,11 @@ import com.danidipp.sneakynpcs.NpcWalletConfig
 import com.danidipp.sneakynpcs.RowAction
 import com.danidipp.sneakynpcs.ShopOfferAvailabilityReport
 import com.danidipp.sneakynpcs.ShopOfferAvailabilitySeedContext
-import com.danidipp.sneakynpcs.content.NpcDocument.Job
 import com.danidipp.sneakynpcs.content.NpcDocument.Offer
-import com.danidipp.sneakynpcs.content.NpcDocument.Reward
 import com.danidipp.sneakynpcs.content.NpcDocument.RowContent
 import com.danidipp.sneakynpcs.evaluateShopOfferAvailability
 import com.danidipp.sneakynpcs.menus.ExternalMenu
 import com.danidipp.sneakynpcs.menus.ExternalMenuAction
-import com.danidipp.sneakynpcs.menus.NPCQuest
-import com.danidipp.sneakynpcs.menus.NPCQuestItem
-import com.danidipp.sneakynpcs.menus.NPCQuestItemReward
-import com.danidipp.sneakynpcs.menus.NPCQuestMoneyReward
-import com.danidipp.sneakynpcs.menus.NPCQuestReward
-import com.danidipp.sneakynpcs.menus.NPCQuestVariableReward
 import com.danidipp.sneakynpcs.menus.ShopMenu
 import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.menus.TailorMenu
@@ -37,7 +29,7 @@ data class ResolvedNpc(val npc: NPC, val problems: List<Problem>, val availabili
 
 /**
  * Turns read documents into [NPC]s for this server on Shop Date [shopDate]. An offer or tailor row that names something
- * the server doesn't have is left out, and so is the whole job list (its order matters); the rest of the NPC works.
+ * the server doesn't have is left out; the rest of the NPC works.
  */
 class NpcResolver(private val things: ServerThings, private val shopDate: LocalDate) {
 
@@ -67,7 +59,7 @@ class NpcResolver(private val things: ServerThings, private val shopDate: LocalD
                 wallet = document.till?.let(::till) ?: NpcWalletConfig.NONE,
                 sellsJournal = document.journal,
                 rows = document.rows.mapIndexedNotNull { i, row -> row(row, "rows[$i]") },
-                jobs = jobs(),
+                jobs = document.jobs,
                 dialogue = document.dialogue?.let(::dialogue),
             )
             return ResolvedNpc(npc, problems, ShopOfferAvailabilityReport(shopDate, visible, hidden, picks))
@@ -157,45 +149,6 @@ class NpcResolver(private val things: ServerThings, private val shopDate: LocalD
         private fun discountProblem(discount: ShopDiscount, regular: ShopPrice): String? = when (discount) {
             is ShopDiscount.PercentOff -> if (regular.amount <= 0) "the regular price is 0, so there is nothing to take off" else null
             is ShopDiscount.FixedPrice -> if (discount.amount >= regular.amount) "${discount.amount} is not below the regular price ${regular.amount}" else null
-        }
-
-        // --- jobs
-
-        private fun jobs(): List<NPCQuest> {
-            val before = problems.size
-            val jobs = document.jobs.mapIndexed { i, job -> job(job, "jobs[$i]") }
-            if (problems.size == before) return jobs.filterNotNull()
-            problem("jobs", "none of the jobs work until the problems above are fixed")
-            return emptyList()
-        }
-
-        private fun job(job: Job, path: String): NPCQuest? {
-            val before = problems.size
-            fun item(count: NpcDocument.ItemCount, at: String) = things.item(count.item) ?: null.also { problem("$at.item", "unknown item '${count.item}'") }
-            val items = job.items.mapIndexedNotNull { i, count ->
-                val at = "$path.items[$i]"
-                item(count, at)?.let { item ->
-                    val most = things.maxStack(item)
-                    if (count.amount > most) problem("$at.amount", "must be at most $most (a stack of '${count.item}'); use several entries for more")
-                    NPCQuestItem(item, count.amount)
-                }
-            }
-            val rewards = job.rewards.mapIndexedNotNull { i, reward ->
-                val at = "$path.rewards[$i]"
-                val resolved: NPCQuestReward? = when (reward) {
-                    is Reward.Items -> item(reward.items, at)?.let { NPCQuestItemReward(it, reward.items.amount) }
-                    is Reward.Money -> {
-                        if (!things.hasUnit(reward.currency, reward.unit)) problem("$at.currency", noUnit(reward.currency, reward.unit))
-                        NPCQuestMoneyReward(reward.unit, reward.amount)
-                    }
-                    is Reward.Other -> reward.reward.also {
-                        if (it is NPCQuestVariableReward && !things.hasVariable(it.variableName)) problem("$at.variable", "unknown variable '${it.variableName}'")
-                    }
-                }
-                resolved
-            }
-            if (problems.size > before) return null
-            return NPCQuest("$npcId-${job.id}", job.dialogue, job.hint, job.completion, items, rewards)
         }
 
         private fun noUnit(currency: String, unit: String) = "currency '$currency' has no unit '$unit' (coin needs a unit: penny, silver or gold)"

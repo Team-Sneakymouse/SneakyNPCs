@@ -3,22 +3,12 @@ package com.danidipp.sneakynpcs.content
 import com.danidipp.sneakynpcs.ShopItemLimitConfig
 import com.danidipp.sneakynpcs.ShopOfferAvailabilityConfig
 import com.danidipp.sneakynpcs.ShopWeekday
-import com.danidipp.sneakynpcs.content.NpcDocument.ItemCount
-import com.danidipp.sneakynpcs.content.NpcDocument.Job
 import com.danidipp.sneakynpcs.content.NpcDocument.Offer
-import com.danidipp.sneakynpcs.content.NpcDocument.Reward
 import com.danidipp.sneakynpcs.content.NpcDocument.Row
 import com.danidipp.sneakynpcs.content.NpcDocument.RowContent
 import com.danidipp.sneakynpcs.content.NpcDocument.Till
 import com.danidipp.sneakynpcs.menus.ExternalMenuAction
-import com.danidipp.sneakynpcs.menus.NPCQuestCommandReward
-import com.danidipp.sneakynpcs.menus.NPCQuestHint
-import com.danidipp.sneakynpcs.menus.NPCQuestReputationReward
-import com.danidipp.sneakynpcs.menus.NPCQuestSkippedReward
-import com.danidipp.sneakynpcs.menus.NPCQuestVariableOperation
-import com.danidipp.sneakynpcs.menus.NPCQuestVariableReward
 import com.danidipp.sneakynpcs.menus.TailorButtonConfig
-import com.danidipp.sneakynpcs.money.MoneyVariables
 import com.danidipp.sneakynpcs.shop.ReputationShopRequirement
 import com.danidipp.sneakynpcs.shop.ShopDiscount
 import com.danidipp.sneakynpcs.shop.ShopItemRequirement
@@ -40,7 +30,6 @@ object NpcDocumentParser {
     const val FORMAT = 1
     const val MAX_ROWS = 4
     const val MAX_WALLET = 3
-    const val MAX_JOB_ITEMS = 10
 
     fun parse(npcId: String, json: String): ParsedNpc {
         val root = try {
@@ -81,9 +70,19 @@ object NpcDocumentParser {
             till = f.obj("till")?.let(::till),
             journal = f.flag("journal") ?: true,
             rows = parsed,
-            jobs = f.objects("jobs")?.map(::job) ?: emptyList(),
+            jobs = jobs(f),
             dialogue = dialogue,
         )
+    }
+
+    /** Only the ids: the rest of a job is kept in the document for editors, and nothing here uses it. */
+    private fun jobs(document: Fields): List<String> {
+        val ids = HashSet<String>()
+        return document.objects("jobs").orEmpty().map { f ->
+            val id = f.requiredText("id")
+            if (id.isNotEmpty() && !ids.add(id)) f.error("id", "another job has the id '$id'")
+            id
+        }
     }
 
     private fun till(f: Fields): Till {
@@ -139,7 +138,7 @@ object NpcDocumentParser {
 
     private fun price(f: Fields, least: Int): ShopPrice? = f.obj("price")?.let { p ->
         val price = ShopPrice(p.requiredText("currency"), p.required("amount", least) { p.int(it, least..Int.MAX_VALUE) })
-        p.done()
+        p.doneExact()
         price
     }
 
@@ -172,7 +171,7 @@ object NpcDocumentParser {
             availability = f.obj("availability")?.let(::availability),
             disabled = f.flag("disabled") ?: false,
         )
-        f.done()
+        f.doneExact()
         return offer
     }
 
@@ -180,7 +179,7 @@ object NpcDocumentParser {
         val percent = f.int("percent", 1..100)
         val price = f.int("price")
         if (f.has("percent") == f.has("price")) f.error("must have exactly one of percent and price")
-        f.done()
+        f.doneExact()
         return percent?.let(ShopDiscount::PercentOff) ?: price?.let(ShopDiscount::FixedPrice)
     }
 
@@ -191,22 +190,21 @@ object NpcDocumentParser {
             restockAmount = f.required("restockAmount", 0) { f.int(it) },
         )
         restocks(f, stock.restockIntervalSeconds, stock.restockAmount.toLong())
-        f.done()
+        f.doneExact()
         return stock
     }
 
     private fun requirement(f: Fields): ShopItemRequirement? {
-        val variable = f.text("variable")
         val reputation = f.number("reputation")
         val hide = f.flag("hide") ?: false
         if (f.has("variable") == f.has("reputation")) f.error("must have exactly one of variable and reputation")
         if (reputation != null && reputation < 0) f.error("reputation", "must be at least 0")
         val requirement = when {
-            variable != null -> VariableShopRequirement(variable, f.required("min", 0) { f.int(it, Int.MIN_VALUE..Int.MAX_VALUE) }, hide)
+            f.has("variable") -> VariableShopRequirement(f.text("variable") ?: "", f.required("min", 0) { f.int(it, Int.MIN_VALUE..Int.MAX_VALUE) }, hide)
             reputation != null -> ReputationShopRequirement(reputation, hide)
             else -> null
         }
-        f.done()
+        f.doneExact()
         return requirement
     }
 
@@ -223,66 +221,7 @@ object NpcDocumentParser {
             randomGroup = f.text("randomGroup"),
             chance = chance,
         )
-        f.done()
+        f.doneExact()
         return availability
-    }
-
-    // --- jobs
-
-    private fun job(f: Fields): Job {
-        val items = f.required("items", emptyList(), f::objects)
-        if (items.size > MAX_JOB_ITEMS) f.error("items", "at most $MAX_JOB_ITEMS, not ${items.size}")
-        val job = Job(
-            id = f.requiredText("id"),
-            dialogue = f.requiredText("dialogue"),
-            hint = f.obj("hint")?.let(::tooltip),
-            completion = f.obj("completion")?.let(::tooltip),
-            items = items.map { item -> itemCount(item).also { item.done() } },
-            rewards = f.required("rewards", emptyList(), f::objects).mapNotNull(::reward),
-        )
-        f.done()
-        return job
-    }
-
-    private fun tooltip(f: Fields): NPCQuestHint {
-        val tooltip = NPCQuestHint(f.requiredText("title"), f.required("body", emptyList(), f::texts))
-        f.done()
-        return tooltip
-    }
-
-    private fun itemCount(f: Fields) = ItemCount(f.requiredText("item"), f.required("amount", 1) { f.int(it, 1..Int.MAX_VALUE) })
-
-    private fun reward(f: Fields): Reward? {
-        val kinds = listOf("item", "currency", "variable", "reputation", "command").filter(f::has)
-        val reward = when (kinds.singleOrNull()) {
-            "item" -> Reward.Items(itemCount(f))
-            "currency" -> f.requiredText("currency").let { Reward.Money(it, f.text("unit") ?: it, f.required("amount", 1L) { key -> f.whole(key, 1L..Long.MAX_VALUE) }) }
-            "variable" -> variableReward(f)?.let(Reward::Other)
-            "reputation" -> f.number("reputation")?.let {
-                if (it < 0) f.error("reputation", "must be at least 0")
-                Reward.Other(NPCQuestReputationReward(it))
-            }
-            "command" -> Reward.Other(NPCQuestCommandReward(f.requiredText("command"), f.flag("asConsole") ?: false))
-            else -> null.also { f.ignore("amount", "unit", "operation", "asConsole"); f.error("must have exactly one of item, currency, variable, reputation and command") }
-        }
-        f.done()
-        return reward
-    }
-
-    private fun variableReward(f: Fields) = f.requiredText("variable").let { variable ->
-        val operation = NPCQuestVariableOperation.entries.firstOrNull { it.name.lowercase() == f.text("operation") }
-            ?: null.also { f.error("operation", "must be set, add or subtract") }
-        val amount = f.required("amount", 0.0, f::number)
-        when {
-            operation == null -> null
-            // An old money variable is paid through the economy now: it can only be added to, in whole units above
-            // zero. Any other use pays nothing, and the rest of the job still works.
-            MoneyVariables.isMoney(variable) && (operation != NPCQuestVariableOperation.ADD || amount <= 0 || amount % 1.0 != 0.0) -> {
-                val how = "skipped: '$variable' is money now; write the payment as ${MoneyVariables.typed(variable, maxOf(1L, amount.toLong()), json = false)}"
-                f.remark("variable", how)
-                NPCQuestSkippedReward("variable: $variable, operation: ${operation.name.lowercase()}, amount: $amount", how)
-            }
-            else -> NPCQuestVariableReward(variable, operation, amount)
-        }
     }
 }

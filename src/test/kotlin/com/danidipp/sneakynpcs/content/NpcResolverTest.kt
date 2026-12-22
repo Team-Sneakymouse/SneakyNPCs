@@ -3,8 +3,6 @@ package com.danidipp.sneakynpcs.content
 import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.NpcWalletConfig
 import com.danidipp.sneakynpcs.RowAction
-import com.danidipp.sneakynpcs.menus.NPCQuestItemReward
-import com.danidipp.sneakynpcs.menus.NPCQuestMoneyReward
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.talk.Action
 import java.time.LocalDate
@@ -96,17 +94,10 @@ class NpcResolverTest {
     }
 
     @Test
-    fun `one job that can't work takes the whole list out, and the rest of the NPC stays`() {
-        fun job(id: String, item: String, amount: Int = 1) = """{"id": "$id", "dialogue": "d", "items": [{"item": "$item", "amount": $amount}], "rewards": [{"item": "hat", "amount": 100}, {"currency": "coin", "unit": "gold", "amount": 5}]}"""
-        val good = resolve(document(shop(offer("hat")), """, "jobs": [${job("one", "goo")}, ${job("two", "goo", 64)}]"""), id = "JackTimbers").npc
-        assertEquals(listOf("JackTimbers-one", "JackTimbers-two"), good.jobs.map { it.quest })
-        assertEquals(100, assertIs<NPCQuestItemReward>(good.jobs[0].rewards[0]).amount)
-        assertEquals(NPCQuestMoneyReward("gold", 5), good.jobs[0].rewards[1])
-
-        val bad = resolve(document(shop(offer("hat")), """, "jobs": [${job("one", "goo")}, ${job("two", "ghost")}, ${job("three", "goo", 65)}]"""), FakeThings(missing = setOf("ghost")))
-        assertEquals(emptyList(), bad.npc.jobs)
-        assertEquals(1, bad.npc.offers().size)
-        assertEquals(listOf("jobs[1].items[0].item", "jobs[2].items[0].amount", "jobs"), bad.problems.map { it.path })
+    fun `finished jobs are saved under the NPC's id`() {
+        val npc = resolve(document("", """, "jobs": [{"id": "one", "items": [{"item": "ghost"}]}, {"id": "two"}]"""), FakeThings(missing = setOf("ghost")), id = "JackTimbers")
+        assertEquals(listOf("JackTimbers-one", "JackTimbers-two"), npc.npc.jobs.map(npc.npc::finished))
+        assertEquals(emptyList(), npc.said())
     }
 
     @Test

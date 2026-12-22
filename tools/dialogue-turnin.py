@@ -1,6 +1,10 @@
-"""Adds quest turn-ins to a dialogue file from a small spec, so a quest you took (flag <quest>_taken) can be handed in.
+"""Adds quest turn-ins to an NPC's dialogue from a small spec, so a quest you took (flag <quest>_taken) can be handed in.
 
-    python tools/dialogue-turnin.py src/main/resources/dialogue/jimmyslums.json spec.json
+    psql ... -Atc "SELECT document FROM sneakynpcs.npcs WHERE id = 'JimmySlums'" > JimmySlums.json
+    python tools/dialogue-turnin.py JimmySlums.json spec.json
+
+It rewrites the file (an NPC document, docs/npc-content.md, or a bare dialogue); check it with dialogue-check.py, then
+save it with save_npc.
 
 The spec is a JSON list, one object per quest:
 
@@ -32,7 +36,8 @@ def short(quest):
 
 
 def run(path, spec):
-    d = json.loads(Path(path).read_text(encoding="utf-8"))
+    content = json.loads(Path(path).read_text(encoding="utf-8"))
+    d = content["dialogue"] if "format" in content else content
     nodes, entries = d["nodes"], d["entries"]
     hub = entries[-1]["node"]
     done_log = []
@@ -98,7 +103,7 @@ def run(path, spec):
         at = next(i for i, e in enumerate(entries) if not e.get("if") or any(c.get("type") == "chance" for c in e["if"]))
         entries.insert(at, {"node": tin, "if": gate + json.loads(json.dumps(has))})
         done_log.append(f"{quest}: {tin} -> {give_next} needs and takes {items}")
-    Path(path).write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    Path(path).write_text(json.dumps(content, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("\n".join(done_log))
 
 

@@ -1301,7 +1301,9 @@ def editor_assets(path, built):
             im.alpha_composite(cellmap[code], ((i % COLUMNS) * cell, (i // COLUMNS) * cell))
         return {"sheet": uri(im), "cell": cell, "cols": COLUMNS, "codes": codes, "widths": {str(k): v for k, v in wmap.items() if k < 0xE000 or k in cellmap}}
     npcs, cur = {}, None
-    for line in (ROOT.parent / "src/main/resources/npc3/screens.yml").read_text(encoding="utf-8").splitlines():
+    # NPC names are in the database now; the old editor still shows those of the importer's table while it is there
+    table = ROOT.parent / "src/main/resources/import/screens.yml"
+    for line in table.read_text(encoding="utf-8").splitlines() if table.exists() else []:
         if line and not line[0].isspace() and not line.startswith("#") and line.rstrip().endswith(":"):
             cur = npcs.setdefault(line.rstrip()[:-1], {})
         elif cur is not None and line.startswith("  ") and ":" in line and not line.strip().startswith(("labels", "icons", "#")):

@@ -56,6 +56,16 @@ internal object JarOffers {
         JarOffer("MrChapeau", "shop", "item-sneakykeyboards-rgb", ShopPrice("dragoncoins", 3500)),
         JarOffer("MrChapeau", "shop", "item-sneakykeyboards-obsidian", ShopPrice("dragoncoins", 4000)),
         JarOffer("MrChapeau", "shop", "item-sneakykeyboards-dip", ShopPrice("dragoncoins", 18000)),
+        // the eight flip-top lighters are Dragon Coin items at 1,500 to 5,500 (Rob, 2026-12-22); SneakyDrugs'
+        // weed/LighterDesign.kt has the same prices
+        JarOffer("MrChapeau", "shop", "item-sneakydrugs-lighter-waves", ShopPrice("dragoncoins", 1500)),
+        JarOffer("MrChapeau", "shop", "item-sneakydrugs-lighter-leopard", ShopPrice("dragoncoins", 2000)),
+        JarOffer("MrChapeau", "shop", "item-sneakydrugs-lighter-flames", ShopPrice("dragoncoins", 2500)),
+        JarOffer("MrChapeau", "shop", "item-sneakydrugs-lighter-kiss", ShopPrice("dragoncoins", 3000)),
+        JarOffer("MrChapeau", "shop", "item-sneakydrugs-lighter-lacka", ShopPrice("dragoncoins", 3500)),
+        JarOffer("MrChapeau", "shop", "item-sneakydrugs-lighter-ace", ShopPrice("dragoncoins", 4000)),
+        JarOffer("MrChapeau", "shop", "item-sneakydrugs-lighter-ankh", ShopPrice("dragoncoins", 4500)),
+        JarOffer("MrChapeau", "shop", "item-sneakydrugs-lighter-arcane", ShopPrice("dragoncoins", 5500)),
         // the Princess Flip (SneakyMobile's pink flip phone) is a Dragon Coin item at 55,555 (Rob, 2026-12-18)
         JarOffer("MrChapeau", "shop", "item-princessFlip", ShopPrice("dragoncoins", 55555)),
         // Jessebelle's garden goods, SneakyGardening's items (prices Rob, 2026-12-15). They carry no stored value, so no NPC

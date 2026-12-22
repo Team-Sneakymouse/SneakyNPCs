@@ -24,7 +24,7 @@ object ReloadCommand {
             say(Component.text("Reading the NPCs again...", NamedTextColor.GRAY))
             val started = plugin.reloadNpcs { report ->
                 if (report.failure != null) {
-                    say(Component.text("The NPCs couldn't be read from the database: ${report.failure.message}", NamedTextColor.RED))
+                    say(Component.text("The NPCs couldn't be loaded and stay as they were: ${report.failure.message}", NamedTextColor.RED))
                     return@reloadNpcs
                 }
                 val (withProblems, fine) = report.statuses.partition { it.problems.isNotEmpty() }

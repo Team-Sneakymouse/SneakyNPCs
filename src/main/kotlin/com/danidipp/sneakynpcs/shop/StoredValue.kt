@@ -10,7 +10,7 @@ object StoredValue {
     private val amountKey = NamespacedKey("magicspells", "magicspellpermanentdata_store_value_amount")
 
     fun of(stack: ItemStack): ShopPrice? {
-        val pdc = stack.itemMeta?.persistentDataContainer ?: return null
+        val pdc = stack.persistentDataContainer // a view: reading it copies nothing
         val currencyId = pdc.get(currencyKey, PersistentDataType.STRING)?.takeIf { it.isNotBlank() } ?: return null
         val amount = pdc.get(amountKey, PersistentDataType.STRING)?.toIntOrNull() ?: return null
         if (amount < 0) return null

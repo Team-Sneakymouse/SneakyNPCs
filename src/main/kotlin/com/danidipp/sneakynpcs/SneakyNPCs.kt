@@ -36,7 +36,6 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.plugin.IllegalPluginAccessException
 import org.bukkit.plugin.java.JavaPlugin
-import java.util.concurrent.CompletableFuture
 import java.util.logging.Level
 
 class SneakyNPCs : JavaPlugin() {
@@ -61,7 +60,10 @@ class SneakyNPCs : JavaPlugin() {
     /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
     lateinit var money: NpcMoney
     /** The NPCs of the database; null until its migrations have run, and for good when they fail. */
+    @Volatile
     private var content: NpcContent? = null
+    /** TEMPORARY, with the importer package. */
+    private var import: NpcImport? = null
     private var subscription: AutoCloseable? = null
     /** Every NPC as it is now. */
     val npcs: NpcSnapshot get() = content?.snapshot ?: NpcSnapshot.EMPTY
@@ -163,26 +165,33 @@ class SneakyNPCs : JavaPlugin() {
         val server = ServerUtil.getServerId()?.takeIf { it in MAIN_SERVERS }
         val npcs = NpcContent(NpcStore(db), LiveServerThings(money), ContentHost(server))
         content = npcs
-        // TEMPORARY, with the importer package: an empty database is filled from the old files first
-        val imported = if (server == null) CompletableFuture.completedFuture(Unit) else NpcImport(db, dataFolder.resolve("npc"), server, logger).run()
+        import = NpcImport(db, dataFolder.resolve("npc"), server, logger)
+        afterImport {
+            // the first connect loads everything; so does every later one, as notifications in between are lost
+            subscription = db.listen(CHANNEL, { id -> onMain { if (MagicSpells.isLoaded()) npcs.load(id) } }) { onMain { loadNpcs(thingsChanged = false) } }
+        }
+    }
+
+    /** TEMPORARY, with the importer package: an empty database is filled from the old files before [then]. */
+    private fun afterImport(then: () -> Unit) {
+        val imported = import?.run() ?: return then()
         imported.whenComplete { _, failure ->
             onMain {
-                if (failure != null) logger.log(Level.SEVERE, "The NPC import failed and stored nothing; it is tried again at the next start", failure.cause ?: failure)
-                // the first connect loads everything; so does every later one, as notifications in between are lost
-                subscription = db.listen(CHANNEL, { id -> onMain { if (MagicSpells.isLoaded()) npcs.load(id) } }) { onMain(::loadNpcs) }
+                if (failure != null) logger.log(Level.SEVERE, "The NPC import failed and stored nothing; /sneakynpcs reload or a restart tries it again", failure.cause ?: failure)
+                then()
             }
         }
     }
 
     /** Loads every NPC, once MagicSpells has its items and spells: its event calls this otherwise. */
-    private fun loadNpcs() {
-        if (MagicSpells.isLoaded()) content?.loadAll()
+    private fun loadNpcs(thingsChanged: Boolean) {
+        if (MagicSpells.isLoaded()) content?.loadAll(thingsChanged)
     }
 
     /** `/sneakynpcs reload`: reads everything again. False when there is no database to read. */
     fun reloadNpcs(done: (LoadReport) -> Unit): Boolean {
         val npcs = content ?: return false
-        npcs.loadAll(done)
+        afterImport { npcs.loadAll(thingsChanged = true, done) }
         return true
     }
 
@@ -199,16 +208,9 @@ class SneakyNPCs : JavaPlugin() {
         override fun retryLater(task: () -> Unit) { server.scheduler.runTaskLater(this@SneakyNPCs, Runnable(task), 20L * 30) }
         override fun catalogue() = Catalogue.build(money)
 
-        /** Closes the chest menus of NPCs that changed; the other windows go on with the NPC they were opened with. */
-        override fun swapped() {
-            for (player in server.onlinePlayers) {
-                val gui = player.openInventory.topInventory.holder as? NPCGui ?: continue
-                if (npcs[gui.npc.id] !== gui.npc) gui.closeAllLevels()
-            }
-        }
-
         override fun loaded(report: LoadReport) {
-            if (report.failure != null) return logger.log(Level.SEVERE, "The NPCs couldn't be read from the database; trying again in 30 seconds", report.failure)
+            if (report.failure != null) return logger.log(Level.SEVERE,
+                if (report.retries) "The NPCs couldn't be read from the database; trying again in 30 seconds" else "The NPCs couldn't be loaded and stay as they were", report.failure)
             for (status in report.statuses.filter { it.problems.isNotEmpty() }) {
                 val message = LoadMessages.problems(status, status.id in report.kept)
                 if (status.loaded) componentLogger.warn(message) else componentLogger.error(message)
@@ -221,18 +223,18 @@ class SneakyNPCs : JavaPlugin() {
             offers.randomGroupSelections.forEach { logger.info("Shop offer random group for ${offers.shopDate}: ${it.groupId} -> ${it.selectedItemId}") }
         }
 
-        override fun reportFailed(failure: Throwable) = logger.log(Level.WARNING, "Couldn't write npc_status and catalogue", failure)
+        override fun trouble(what: String, failure: Throwable) = logger.log(Level.WARNING, "$what failed", failure)
     }
 
     /** Items, spells and variables may have changed, and with them what the NPCs can offer. */
     private inner class ItemListener : Listener {
         @EventHandler
         fun onMagicSpellsLoaded(event: MagicSpellsLoadedEvent) {
-            if (event.plugin.name == "MagicSpells") content?.loadAll()
+            if (event.plugin.name == "MagicSpells") content?.loadAll(thingsChanged = true)
         }
 
         @EventHandler
-        fun onItemsChanged(event: SneakyItemsDefinitionsChangedEvent) = loadNpcs()
+        fun onItemsChanged(event: SneakyItemsDefinitionsChangedEvent) = loadNpcs(thingsChanged = true)
     }
 
     companion object {

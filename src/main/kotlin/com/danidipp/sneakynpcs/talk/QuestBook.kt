@@ -1,5 +1,7 @@
 package com.danidipp.sneakynpcs.talk
 
+import com.danidipp.sneakynpcs.SneakyNPCs
+import com.danidipp.sneakynpcs.content.NpcSnapshot
 import com.danidipp.sneakynpcs.money.Pockets
 import com.sneakyitems.util.magicitems.MagicItemBehaviorKeys
 import com.sneakyitems.util.magicitems.MagicItems
@@ -7,12 +9,12 @@ import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 
 /**
- * The quests a character has on the go, read from the dialogue files ([Dialogue.quests]) and their talk memory
+ * The quests a character has on the go, read from the NPCs' dialogues ([Dialogue.quests]) and their talk memory
  * ([DialogueMemory]): accepted (`<quest>_taken`) and not finished (`<quest>_done`). Also the item counting and taking
  * the talk screen and the quest log share.
  */
 object QuestBook {
-    /** [npcId]: the NPC it's handed in at (as in npc/<id>.yml), [dialogue]: that NPC's file */
+    /** [npcId]: the NPC it's handed in at, [dialogue]: that NPC's */
     data class Active(val npcId: String, val dialogue: Dialogue, val quest: Quest)
 
     /** Which item ids are cash of SneakyEconomy; set on enable. */
@@ -21,20 +23,20 @@ object QuestBook {
     private fun taken(flags: DialogueMemory.Flags, quest: Quest) = quest.takenFlags.isNotEmpty() && quest.takenFlags.all(flags::has)
     private fun done(flags: DialogueMemory.Flags, quest: Quest) = quest.doneFlags.any(flags::has)
 
-    /** Every quest the current character accepted and hasn't handed in, NPC by NPC in file order. */
-    fun active(player: Player, dialogues: List<Dialogue> = Dialogue.all()): List<Active> {
+    /** Every quest the current character accepted and hasn't handed in, NPC by NPC. */
+    fun active(player: Player, npcs: NpcSnapshot = SneakyNPCs.getInstance().npcs): List<Active> {
         val flags = DialogueMemory.flags(player)
-        return dialogues.flatMap { d -> (d.quests + d.steps).filter { taken(flags, it) && !done(flags, it) }.map { at(flags, d, it) } }
+        return npcs.dialogues.flatMap { d -> (d.quests + d.steps).filter { taken(flags, it) && !done(flags, it) }.map { at(flags, npcs, d, it) } }
     }
 
     /**
-     * Where [quest] (from [giver]'s file) is handed in: a cross-NPC step goes to its `at` NPC's file, at the first of its
+     * Where [quest] (from [giver]) is handed in: a cross-NPC step goes to its `at` NPC, at the first of its
      * hand-in nodes whose entry flags pass for this character (a node that isn't an entry always counts), with that
      * entry's `has` checks as its items.
      */
-    private fun at(flags: DialogueMemory.Flags, giver: Dialogue, quest: Quest): Active {
+    private fun at(flags: DialogueMemory.Flags, npcs: NpcSnapshot, giver: Dialogue, quest: Quest): Active {
         if (!quest.step) return Active(giver.npcId, giver, quest)
-        val target = quest.at?.let { Dialogue.of(it) } ?: giver
+        val target = quest.at?.let { npcs.find(it)?.dialogue } ?: giver
         val candidates = quest.nodes.ifEmpty {
             target.entries.filter { e -> quest.takenFlags.all { Condition.Flag(it, true) in e.conditions } }.map { it.node }
         }.filter { it in target.nodes }

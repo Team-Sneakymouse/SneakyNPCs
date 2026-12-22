@@ -1,12 +1,9 @@
 @file:Suppress("UnstableApiUsage")
 package com.danidipp.sneakynpcs.commands
 
-import com.danidipp.sneakynpcs.ConfigManager
 import com.danidipp.sneakynpcs.SneakyNPCs
-import com.danidipp.sneakynpcs.screens3.Npc3Config
 import com.danidipp.sneakynpcs.screens3.Npc3Screen
 import com.danidipp.sneakynpcs.screens3.Npc3Talk
-import com.danidipp.sneakynpcs.talk.Dialogue
 import com.danidipp.sneakynpcs.talk.DialogueMemory
 import com.mojang.brigadier.Command
 import com.mojang.brigadier.arguments.StringArgumentType
@@ -23,7 +20,7 @@ import org.bukkit.entity.Player
 
 /**
  * /sneakynpcs opengui <npc> [player] (also opengui3): NPC Screens 3, in SneakyRoamin's style. Works for every loaded
- * NPC; the hub rows come from its npc/<id>.yml menus (see [Npc3Config]). With talk = true it's /sneakynpcs talk, which opens
+ * NPC; the hub rows come from its document. With talk = true it's /sneakynpcs talk, which opens
  * the NPC's conversation straight away.
  */
 object OpenGUI3Command {
@@ -33,7 +30,7 @@ object OpenGUI3Command {
         return Commands.literal(literal).then(Commands
             .argument("npc", StringArgumentType.word())
             .suggests { _, builder ->
-                plugin.npcs.keys.sorted()
+                plugin.npcs.ids.sorted()
                     .filter { it.startsWith(builder.remaining, ignoreCase = true) }
                     .forEach { builder.suggest(it) }
                 builder.buildFuture()
@@ -58,13 +55,10 @@ object OpenGUI3Command {
     }
 
     private fun open(sender: CommandSender, typed: String, player: Player, talk: Boolean) {
-        val id = ConfigManager.currentId(typed)
-        val npc = plugin.npcs[id] ?: plugin.npcs.entries.firstOrNull { it.key.equals(id, ignoreCase = true) }?.value ?: run {
-            sender.sendMessage(plugin.prefix.append(Component.text("NPC with ID '$id' not found.", NamedTextColor.RED)))
+        val npc = plugin.npcs.find(typed) ?: run {
+            sender.sendMessage(plugin.prefix.append(Component.text("NPC with ID '$typed' not found.", NamedTextColor.RED)))
             return
         }
-        val config = Npc3Config.of(npc)
-        config.warnings.forEach { plugin.logger.warning("NPC Screens 3 '${npc.id}': $it") }
         plugin.persistenceManager.getPlayerData(player.uniqueId).whenComplete { _, throwable ->
             Bukkit.getScheduler().runTask(plugin, Runnable {
                 if (!player.isOnline) return@Runnable
@@ -73,10 +67,10 @@ object OpenGUI3Command {
                     player.sendMessage(plugin.prefix.append(Component.text("Failed to fetch your data. Please tell Dani.", NamedTextColor.RED)))
                     return@Runnable
                 }
-                if (!talk) return@Runnable Npc3Screen(plugin, config, npc, player).open()
-                val dialogue = Dialogue.of(npc.id)
-                if (dialogue == null || !Npc3Talk(plugin, config, npc, player, dialogue).open()) {
-                    sender.sendMessage(plugin.prefix.append(Component.text("${npc.id} has no dialogue (src/main/resources/dialogue/${npc.id.lowercase()}.json).", NamedTextColor.RED)))
+                if (!talk) return@Runnable Npc3Screen(plugin, npc, player).open()
+                val dialogue = npc.dialogue
+                if (dialogue == null || !Npc3Talk(plugin, npc, player, dialogue).open()) {
+                    sender.sendMessage(plugin.prefix.append(Component.text("${npc.id} has no dialogue, or none of its entries opens.", NamedTextColor.RED)))
                 }
             })
         }

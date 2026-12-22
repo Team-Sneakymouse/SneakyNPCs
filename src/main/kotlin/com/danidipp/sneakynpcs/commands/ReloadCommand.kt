@@ -3,6 +3,7 @@ package com.danidipp.sneakynpcs.commands
 
 import com.danidipp.sneakynpcs.SneakyNPCs
 import com.danidipp.sneakynpcs.ShopOfferAvailabilityReport
+import com.danidipp.sneakynpcs.content.LoadMessages
 import com.mojang.brigadier.Command
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import io.papermc.paper.command.brigadier.CommandSourceStack
@@ -18,66 +19,23 @@ object ReloadCommand {
         return Commands.literal("reload").executes { command ->
             val sender = command.source.sender
 
-            sender.sendMessage(
-                plugin.prefix.append(Component.text("Reloading configurations...", NamedTextColor.GRAY))
-            )
+            fun say(message: Component) = sender.sendMessage(plugin.prefix.append(message))
 
-            plugin.reloadNpcConfigs("SneakyNPCsReloadCommand") { result ->
-                if (result.throwable != null) {
-                    sender.sendMessage(Component.join(JoinConfiguration.noSeparators(),
-                        plugin.prefix,
-                        Component.text("Failed to load NPC configurations", NamedTextColor.RED),
-                        Component.newline(),
-                        Component.text(result.throwable.message ?: "Unknown error", NamedTextColor.GRAY)
-                    ))
-                    return@reloadNpcConfigs
+            say(Component.text("Reading the NPCs again...", NamedTextColor.GRAY))
+            val started = plugin.reloadNpcs { report ->
+                if (report.failure != null) {
+                    say(Component.text("The NPCs couldn't be loaded and stay as they were: ${report.failure.message}", NamedTextColor.RED))
+                    return@reloadNpcs
                 }
-
-                if (result.errors.isNotEmpty()) {
-                    val summaryText = when {
-                        result.loadedCount == 0 && result.keptCount > 0 ->
-                            "Reload aborted due to validation errors. Kept ${result.keptCount} existing NPC configurations."
-                        result.loadedCount == 0 ->
-                            "Reload found ${result.errors.size} validation error groups."
-                        else ->
-                            "Reload completed with ${result.errors.size} validation error groups."
-                    }
-
-                    sender.sendMessage(Component.join(JoinConfiguration.noSeparators(),
-                        plugin.prefix,
-                        Component.text(summaryText, NamedTextColor.RED),
-                        Component.newline(),
-                        Component.join(JoinConfiguration.newlines(), result.errors.map { it.asComponent() })
-                    ))
-                }
-
-                if (result.warnings.isNotEmpty()) {
-                    sender.sendMessage(Component.join(JoinConfiguration.noSeparators(),
-                        plugin.prefix,
-                        Component.text(
-                            "Reload found ${result.warnings.size} warning groups. Warnings do not stop an NPC from loading.",
-                            NamedTextColor.YELLOW,
-                        ),
-                        Component.newline(),
-                        Component.join(JoinConfiguration.newlines(), result.warnings.map { it.asComponent() })
-                    ))
-                }
-
-                val statusColor =
-                    if (result.errors.isEmpty() && result.warnings.isEmpty()) NamedTextColor.GREEN else NamedTextColor.YELLOW
-                val availabilityReport = plugin.configManager.latestAvailabilityReport
-                sender.sendMessage(Component.join(JoinConfiguration.noSeparators(),
-                    plugin.prefix,
-                    Component.text("Reloaded ${result.loadedCount} NPC configurations.", statusColor),
-                    if (result.keptCount > 0) Component.join(JoinConfiguration.noSeparators(),
-                        Component.text(" Kept ", NamedTextColor.GRAY),
-                        Component.text("${result.keptCount}", NamedTextColor.GOLD),
-                        Component.text(" existing NPCs that failed to reload.", NamedTextColor.GRAY)
-                    ) else Component.empty(),
-                    Component.space(),
-                    buildAvailabilitySummary(availabilityReport)
+                val (withProblems, fine) = report.statuses.partition { it.problems.isNotEmpty() }
+                withProblems.sortedBy { it.loaded }.forEach { say(LoadMessages.problems(it, it.id in report.kept)) }
+                val loaded = report.statuses.count { it.loaded }
+                say(Component.join(JoinConfiguration.separator(Component.space()),
+                    Component.text("Loaded $loaded of ${report.statuses.size} NPCs, ${fine.size} without problems.", if (withProblems.isEmpty()) NamedTextColor.GREEN else NamedTextColor.YELLOW),
+                    buildAvailabilitySummary(report.availability),
                 ))
             }
+            if (!started) say(Component.text("There is no database to read: its migrations haven't run, or failed (see the console).", NamedTextColor.RED))
             Command.SINGLE_SUCCESS
         }
     }

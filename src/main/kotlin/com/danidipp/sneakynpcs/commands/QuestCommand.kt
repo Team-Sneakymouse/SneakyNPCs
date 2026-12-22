@@ -2,7 +2,6 @@
 package com.danidipp.sneakynpcs.commands
 
 import com.danidipp.sneakynpcs.SneakyNPCs
-import com.danidipp.sneakynpcs.menus.QuestMenu
 import com.mojang.brigadier.Command
 import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
@@ -20,24 +19,11 @@ object QuestCommand {
 
     fun createCommand(): LiteralArgumentBuilder<CommandSourceStack> {
         return Commands.literal("quest")
-            .then(Commands.literal("debug")
-                .requires { it.sender is Player }
-                .executes { ctx ->
-                    val player = ctx.source.sender as Player
-                    val enabled = plugin.questDebugService.toggle(player)
-                    val status = if (enabled) "enabled" else "disabled"
-                    val color = if (enabled) NamedTextColor.GREEN else NamedTextColor.RED
-                    player.sendMessage(
-                        plugin.prefix.append(Component.text("Quest debug mode $status.", color))
-                    )
-                    Command.SINGLE_SUCCESS
-                }
-            )
             .then(Commands.literal("list")
                 .then(Commands.argument("player", ArgumentTypes.player())
                     .then(Commands.argument("npc", StringArgumentType.word())
                         .suggests { ctx, builder ->
-                            plugin.npcs.keys
+                            plugin.npcs.ids
                                 .filter { it.startsWith(builder.remaining, ignoreCase = true) }
                                 .forEach { builder.suggest(it) }
                             builder.buildFuture()
@@ -64,24 +50,15 @@ object QuestCommand {
                                     .append(Component.text(player.name, NamedTextColor.GOLD))
                                     .append(Component.text(":", NamedTextColor.GRAY))
 
-                                val questMenus = npc.allMenus.filterIsInstance<QuestMenu>()
-                                if (questMenus.isEmpty()) {
+                                if (npc.jobs.isEmpty()) {
                                     ctx.source.sender.sendMessage(plugin.prefix.append(Component.text("This NPC does not have any quests.", NamedTextColor.RED)))
                                     return@thenAccept
                                 }
 
-                                val questLines = questMenus.map { menu ->
-                                    val entries = menu.quests.map { quest ->
-                                        val questName = quest.quest.removePrefix("${npc.id}-")
-                                        val isCompleted = completedQuests.contains(quest.quest)
-                                        val color = if (isCompleted) NamedTextColor.GREEN else NamedTextColor.RED
-                                        Component.text(questName, color)
-                                    }
-                                    Component.join(JoinConfiguration.separator(Component.space()), entries)
-                                }
+                                val questList = Component.join(JoinConfiguration.separator(Component.space()), npc.jobs.map { job ->
+                                    Component.text(job, if (npc.finished(job) in completedQuests) NamedTextColor.GREEN else NamedTextColor.RED)
+                                })
 
-                                val questList = Component.join(JoinConfiguration.newlines(), questLines)
-                                
                                 ctx.source.sender.sendMessage(plugin.prefix
                                     .append(header)
                                     .append(Component.newline())
@@ -98,7 +75,7 @@ object QuestCommand {
                 .then(Commands.argument("player", ArgumentTypes.player())
                     .then(Commands.argument("npc", StringArgumentType.word())
                         .suggests { ctx, builder ->
-                            plugin.npcs.keys
+                            plugin.npcs.ids
                                 .filter { it.startsWith(builder.remaining, ignoreCase = true) }
                                 .forEach { builder.suggest(it) }
                             builder.buildFuture()
@@ -107,11 +84,9 @@ object QuestCommand {
                             .suggests { ctx, builder ->
                                 val npcId = try { ctx.getArgument("npc", String::class.java) } catch (e: Exception) { null }
                                 val npc = npcId?.let { plugin.npcs[it] }
-                                npc?.allMenus?.filterIsInstance<QuestMenu>()?.forEach { menu ->
-                                    menu.quests.map { it.quest.removePrefix("${npc.id}-") }
-                                        .filter { it.startsWith(builder.remaining, ignoreCase = true) }
-                                        .forEach { builder.suggest(it) }
-                                }
+                                npc?.jobs
+                                    ?.filter { it.startsWith(builder.remaining, ignoreCase = true) }
+                                    ?.forEach { builder.suggest(it) }
                                 builder.buildFuture()
                             }
                             .executes { ctx ->
@@ -125,7 +100,7 @@ object QuestCommand {
                 .then(Commands.argument("player", ArgumentTypes.player())
                     .then(Commands.argument("npc", StringArgumentType.word())
                         .suggests { ctx, builder ->
-                            plugin.npcs.keys
+                            plugin.npcs.ids
                                 .filter { it.startsWith(builder.remaining, ignoreCase = true) }
                                 .forEach { builder.suggest(it) }
                             builder.buildFuture()
@@ -137,11 +112,9 @@ object QuestCommand {
                             .suggests { ctx, builder ->
                                 val npcId = try { ctx.getArgument("npc", String::class.java) } catch (e: Exception) { null }
                                 val npc = npcId?.let { plugin.npcs[it] }
-                                npc?.allMenus?.filterIsInstance<QuestMenu>()?.forEach { menu ->
-                                    menu.quests.map { it.quest.removePrefix("${npc.id}-") }
-                                        .filter { it.startsWith(builder.remaining, ignoreCase = true) }
-                                        .forEach { builder.suggest(it) }
-                                }
+                                npc?.jobs
+                                    ?.filter { it.startsWith(builder.remaining, ignoreCase = true) }
+                                    ?.forEach { builder.suggest(it) }
                                 builder.buildFuture()
                             }
                             .executes { ctx ->
@@ -160,10 +133,7 @@ object QuestCommand {
             return Command.SINGLE_SUCCESS
         }
 
-        val questIds = npc.allMenus
-            .filterIsInstance<QuestMenu>()
-            .flatMap { menu -> menu.quests.map { it.quest } }
-            .toSet()
+        val questIds = npc.jobs.map(npc::finished).toSet()
 
         if (questIds.isEmpty()) {
             ctx.source.sender.sendMessage(plugin.prefix.append(Component.text("This NPC does not have any quests.", NamedTextColor.RED)))
@@ -210,11 +180,7 @@ object QuestCommand {
         }
 
         // Verify quest exists
-        val questExists = npc.allMenus.filterIsInstance<QuestMenu>().any { menu ->
-            menu.quests.any { it.quest == fullQuestId }
-        }
-
-        if (!questExists) {
+        if (questShortId !in npc.jobs) {
             ctx.source.sender.sendMessage(plugin.prefix.append(Component.text("Quest '$questShortId' not found for NPC '$npcId'.", NamedTextColor.RED)))
             return Command.SINGLE_SUCCESS
         }

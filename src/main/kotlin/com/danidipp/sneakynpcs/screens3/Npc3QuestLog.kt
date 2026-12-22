@@ -37,7 +37,7 @@ import org.bukkit.inventory.ItemStack
 internal class Npc3QuestLog(
     private val plugin: SneakyNPCs,
     private val player: Player,
-    private val from: Pair<Npc3Config, NPC>? = null,
+    private val from: NPC? = null,
 ) : DisplayOnlyInventoryHolder {
     private var inventory: Inventory = Bukkit.createInventory(this, 54, Component.empty())
     private var quests: List<QuestBook.Active> = emptyList()
@@ -54,7 +54,7 @@ internal class Npc3QuestLog(
     }
 
     private fun load() {
-        val here = from?.second?.id
+        val here = from?.id
         val all = QuestBook.active(player)
         // this NPC's quests first, and among them the ones ready to hand in
         quests = all.sortedWith(compareBy({ !it.npcId.equals(here, ignoreCase = true) }, { !(it.npcId.equals(here, ignoreCase = true) && QuestBook.ready(player, it.quest)) }))
@@ -64,10 +64,10 @@ internal class Npc3QuestLog(
 
     private fun pages() = if (quests.isEmpty()) 1 else (quests.size - 1) / ROWS + 1
 
-    private fun npcName(npcId: String) = Npc3Config.nameOf(npcId)
+    private fun npcName(npcId: String) = plugin.npcs.nameOf(npcId)
 
     private fun handInHere(a: QuestBook.Active?) =
-        a != null && from != null && a.npcId.equals(from.second.id, ignoreCase = true) && QuestBook.ready(player, a.quest)
+        a != null && from != null && a.npcId.equals(from.id, ignoreCase = true) && QuestBook.ready(player, a.quest)
 
     // --- drawing
 
@@ -128,7 +128,7 @@ internal class Npc3QuestLog(
                 inv.setItem(Npc3Layout.slot(6 + i, row), needIcon(need.item, need.amount))
             }
         }
-        inv.setItem(BACK, button(from?.let { "Back to ${it.first.name}" } ?: "Close"))
+        inv.setItem(BACK, button(from?.let { "Back to ${it.name}" } ?: "Close"))
         if (pages() > 1) {
             inv.setItem(PREV, button("Previous page"))
             inv.setItem(NEXT, button("Next page"))
@@ -222,20 +222,20 @@ internal class Npc3QuestLog(
     }
 
     private fun handIn(a: QuestBook.Active) {
-        val (config, npc) = from ?: return
+        val npc = from ?: return
         click()
         ended = true
-        if (!Npc3Talk(plugin, config, npc, player, a.dialogue).open(a.quest.turnIn)) {
+        if (!Npc3Talk(plugin, npc, player, a.dialogue).open(a.quest.turnIn)) {
             ended = false
-            fail("${config.name} has nothing to say right now.")
+            fail("${npc.name} has nothing to say right now.")
         }
     }
 
     private fun back() {
         ended = true
         click()
-        val (config, npc) = from ?: return leave()
-        Npc3Screen(plugin, config, npc, player).open()
+        val npc = from ?: return leave()
+        Npc3Screen(plugin, npc, player).open()
     }
 
     private fun leave() {
@@ -295,10 +295,10 @@ internal class Npc3QuestLog(
             val player = log.player
             if (mask.closed(player)) Bukkit.getScheduler().runTask(log.plugin, Runnable { if (player.isOnline) player.updateInventory() })
             if (log.switching || log.ended) return
-            val (config, npc) = log.from ?: return
+            val npc = log.from ?: return
             // Esc: back to the NPC's hub
             Bukkit.getScheduler().runTask(log.plugin, Runnable {
-                if (player.isOnline && player.openInventory.topInventory.type == InventoryType.CRAFTING) Npc3Screen(log.plugin, config, npc, player).open()
+                if (player.isOnline && player.openInventory.topInventory.type == InventoryType.CRAFTING) Npc3Screen(log.plugin, npc, player).open()
             })
         }
     }

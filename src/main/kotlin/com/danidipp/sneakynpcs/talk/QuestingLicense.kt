@@ -1,5 +1,6 @@
 package com.danidipp.sneakynpcs.talk
 
+import com.danidipp.sneakynpcs.SneakyNPCs
 import me.clip.placeholderapi.PlaceholderAPI
 import org.bukkit.Bukkit
 import org.bukkit.SoundCategory
@@ -31,7 +32,7 @@ object QuestingLicense {
         val sets = o.actions.map { if (it is Action.Once) it.action else it }.filterIsInstance<Action.SetFlag>()
             .filter { it.set }.map { it.flag.lowercase() }.toSet()
         if (sets.isEmpty()) return false
-        return Dialogue.all().any { d ->
+        return SneakyNPCs.getInstance().npcs.dialogues.any { d ->
             d.quests.any { q -> (q.takenFlags + q.doneFlags).any { it.lowercase() in sets } }
         }
     }

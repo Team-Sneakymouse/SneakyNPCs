@@ -10,8 +10,9 @@ plugins {
 
 group = "io.github.team-sneakymouse"
 
-val sneakyVariablesVersion = "2026.11.17-8fcaabc393e3"
+val sneakyVariablesVersion = "2026.12.16-140bdd9042e1"
 val sneakyEconomyVersion = "2026.12.10-d669acb9b16a"
+val sneakyDbVersion = "2026.11.20-cedce276a7da"
 
 version =
 	providers.exec {
@@ -56,6 +57,8 @@ dependencies {
 	compileOnly("io.github.team-sneakymouse:sneakyvariables:$sneakyVariablesVersion")
 	// All money goes through SneakyEconomy (required at runtime); the build compiles against its API only
 	compileOnly("io.github.team-sneakymouse:sneakyeconomy-api:$sneakyEconomyVersion")
+	// NPC content comes from PostgreSQL through SneakyDB (required at runtime)
+	compileOnly("io.github.team-sneakymouse:sneakydb-api:$sneakyDbVersion")
 	// WalletScreen, the service that opens the wallet page from /char and from purses
 	compileOnly("io.github.team-sneakymouse:sneakycharactermanager-paper:2026.12.16-81967ead90a3") { isTransitive = false }
 	testImplementation(kotlin("test"))
@@ -63,6 +66,10 @@ dependencies {
 	testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v26.2:4.117.0")
 	// money rules run against an in-memory stand-in for the economy (FakeEconomy)
 	testImplementation("io.github.team-sneakymouse:sneakyeconomy-api:$sneakyEconomyVersion")
+	// the migration and the SQL run on a real PostgreSQL that the test run starts itself, without Docker
+	testImplementation("io.github.team-sneakymouse:sneakydb-api:$sneakyDbVersion")
+	testImplementation(enforcedPlatform("io.zonky.test.postgres:embedded-postgres-binaries-bom:16.4.0"))
+	testImplementation("io.zonky.test:embedded-postgres:2.0.7")
 	testCompileOnly("io.papermc.paper:paper-api:26.2.build.121-stable")
 	testCompileOnly("io.github.team-sneakymouse:magicspells:2026.11.08-eca39854a666") {
 		isTransitive = false

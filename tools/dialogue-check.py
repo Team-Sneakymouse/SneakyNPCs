@@ -1,13 +1,17 @@
-"""Checks dialogue files the way the plugin reads them, and can lay out their trees for the editor.
+"""Checks the dialogues of NPC documents the way the plugin reads them, and can lay out their trees for the editor.
 
-    python tools/dialogue-check.py src/main/resources/dialogue/jimmy*.json [--layout]
+    psql ... -Atc "SELECT jsonb_object_agg(id, document) FROM sneakynpcs.npcs" > npcs.json
+    python tools/dialogue-check.py npcs.json [--layout]
+
+A file is one NPC document (docs/npc-content.md; the file's name is the NPC's id), many of them by NPC id, or a bare
+dialogue. Give every NPC at once: quests and flags reach across NPCs.
 
 Errors: bad JSON, links to missing nodes, more than 3 answers, repeated once ids (in a file or across the files given),
 item ids not in tools/dialogue-editor/known-items.txt, answers or speech that don't fit, unreachable nodes, non-ASCII,
 answers that take items without checking for them (has), repeatable +rep (rep farming), and quests (a flag ending in
 _taken) that nothing ever reads, so they can't be turned in. Also the quest log's `quests` block (a title and summary
-per quest that fit its rows), and its cross-NPC steps (entries with `taken`): their flags must be set in some file
-given, their `at` NPC's file must be given too, and their hand-in node(s) must exist there.
+per quest that fit its rows), and its cross-NPC steps (entries with `taken`): their flags must be set by some NPC
+given, their `at` NPC must be given too, and their hand-in node(s) must exist there.
 --layout rewrites each node's editor x/y as a left-to-right tree (what the editor's Auto layout does).
 """
 import json
@@ -22,7 +26,7 @@ for line in (ROOT / "src/main/resources/npc3_font.txt").read_text(encoding="utf-
         W[int(p[0])] = int(p[1])
 KNOWN = {l.strip() for l in (ROOT / "tools/dialogue-editor/known-items.txt").read_text().splitlines() if l.strip() and not l.startswith("#")}
 COND = {"flag", "noflag", "rep", "permission", "tag", "chance", "has"}
-ACT = {"item", "take", "rep", "flag", "unflag", "command", "sound"}
+ACT = {"item", "take", "money", "rep", "flag", "unflag", "command", "sound"}
 
 
 def width(t):
@@ -63,9 +67,17 @@ def pages(text):
     return out
 
 
-def check(path, seen_once):
+def dialogues(path, content):
+    """The dialogues in a file, by NPC id."""
+    if "format" in content:
+        content = {Path(path).stem: content}
+    elif "nodes" in content:
+        return {content.get("npc") or Path(path).stem: content}
+    return {npc: document["dialogue"] for npc, document in content.items() if document.get("dialogue")}
+
+
+def check(npc, d, seen_once):
     errs, warns = [], []
-    d = json.loads(Path(path).read_text(encoding="utf-8"))
     nodes = d.get("nodes", {})
     entries = d.get("entries", [])
     if not entries:
@@ -124,7 +136,7 @@ def check(path, seen_once):
             if o.get("once"):
                 if oid in seen_once:
                     errs.append(f"{where}: once id also used in {seen_once[oid]}")
-                seen_once[oid] = path
+                seen_once[oid] = npc
             conds(where, o.get("if"))
             acts(where, o.get("do"))
             has = {}
@@ -180,9 +192,16 @@ def check(path, seen_once):
         for k in ("title", "summary"):
             if not str(m.get(k, "")).isascii():
                 errs.append(f"quest {q}: {k} isn't plain ASCII")
+    order = d.get("questOrder") or []
+    if len(quests | steps) > 1:
+        for q in sorted((quests | steps) - set(order)):
+            warns.append(f"quest {q} isn't in questOrder: the quest log lists it after the others, in no fixed order")
+    for q in order:
+        if q not in quests | steps:
+            warns.append(f"questOrder names {q}, which isn't a quest here")
     for q in sorted(set(meta) - quests - steps):
         warns.append(f"quests block names {q}, which no answer sets _taken for")
-    # @chat picks a daily opener (the last entry with "also") or a node from the file's "chat" list
+    # @chat picks a daily opener (the last entry with "also") or a node from the "chat" list
     openers = next((e for e in reversed(entries) if e.get("also")), None)
     chat_pool = ([openers["node"]] + openers["also"] if openers else []) + d.get("chat", [])
     for c in d.get("chat", []):
@@ -205,7 +224,7 @@ def check(path, seen_once):
     for nid in nodes:
         if nid not in seen:
             errs.append(f"{nid}: unreachable")
-    return d, errs, warns
+    return errs, warns
 
 
 def pages_of(text, room):
@@ -245,17 +264,16 @@ def as_list(v):
 
 def check_steps(docs):
     """Cross-NPC quest steps (a `quests` entry with `taken`, see docs/dialogue.md "Quest log and Quests row"). Returns
-    {path: [errors]}: flags nobody sets, a hand-in NPC whose file wasn't given, hand-in nodes that don't exist there."""
-    by_npc = {d.get("npc", Path(p).stem).lower(): (p, d) for p, d in docs.items()}
-    by_npc.update({Path(p).stem.lower(): (p, d) for p, d in docs.items()})
+    {npc: [errors]}: flags nobody sets, a hand-in NPC that wasn't given, hand-in nodes that don't exist there."""
+    by_npc = {npc.lower(): (npc, d) for npc, d in docs.items()}
     flags_set = set()
     for d in docs.values():
         for n in d.get("nodes", {}).values():
             for lst in [n.get("do")] + [o.get("do") for o in n.get("options", [])]:
                 flags_set |= {a["flag"] for a in lst or [] if a.get("type") == "flag" and a.get("flag")}
     out = {}
-    for path, d in docs.items():
-        errs = out.setdefault(path, [])
+    for npc, d in docs.items():
+        errs = out.setdefault(npc, [])
         for q, m in (d.get("quests") or {}).items():
             if not isinstance(m, dict) or "taken" not in m:
                 continue
@@ -264,38 +282,40 @@ def check_steps(docs):
                 errs.append(f"quest {q}: empty taken list")
             for f in taken + done:
                 if f not in flags_set:
-                    errs.append(f"quest {q}: flag {f} is never set in the files given")
-            at = m.get("at") or d.get("npc") or Path(path).stem
+                    errs.append(f"quest {q}: flag {f} is never set by the NPCs given")
+            at = m.get("at") or npc
             if at.lower() not in by_npc:
-                errs.append(f"quest {q}: hand-in NPC {at} isn't among the files given"); continue
+                errs.append(f"quest {q}: hand-in NPC {at} isn't among the NPCs given"); continue
             tp, td = by_npc[at.lower()]
             nodes = as_list(m.get("node")) or [e["node"] for e in td.get("entries", []) if all({"type": "flag", "flag": f} in (e.get("if") or []) for f in taken)]
             if not nodes:
                 errs.append(f"quest {q}: no hand-in at {at} (no entry there opens on {', '.join(taken)}; name one with node)")
             for n in nodes:
                 if n not in td.get("nodes", {}):
-                    errs.append(f"quest {q}: hand-in node {n} doesn't exist in {Path(tp).name}")
+                    errs.append(f"quest {q}: hand-in node {n} doesn't exist at {tp}")
     return out
 
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     seen_once, bad = {}, 0
-    docs = {}
+    files, docs = {}, {}
     for path in args:
         try:
-            docs[path] = json.loads(Path(path).read_text(encoding="utf-8"))
-        except Exception:
-            pass
-    step_errs = check_steps(docs)
-    for path in args:
-        try:
-            d, errs, warns = check(path, seen_once)
+            files[path] = json.loads(Path(path).read_text(encoding="utf-8"))
+            docs.update(dialogues(path, files[path]))
         except Exception as ex:
-            print(f"{path}: ERROR {ex}"); bad += 1; continue
-        errs += step_errs.get(path, [])
+            print(f"{path}: ERROR {ex}"); bad += 1
+    step_errs = check_steps(docs)
+    laid_out = set()
+    for npc, d in docs.items():
+        try:
+            errs, warns = check(npc, d, seen_once)
+        except Exception as ex:
+            print(f"{npc}: ERROR {ex}"); bad += 1; continue
+        errs += step_errs.get(npc, [])
         gifts = sum(1 for n in d["nodes"].values() for o in n.get("options", []) for a in o.get("do", []) if a.get("type") == "item")
-        print(f"{path}: {len(d['nodes'])} nodes, {gifts} item rewards, {len(errs)} errors, {len(warns)} warnings")
+        print(f"{npc}: {len(d['nodes'])} nodes, {gifts} item rewards, {len(errs)} errors, {len(warns)} warnings")
         for e in errs:
             print("  ERROR", e)
         for w in warns:
@@ -303,5 +323,8 @@ if __name__ == "__main__":
         bad += len(errs)
         if "--layout" in sys.argv and not errs:
             layout(d)
-            Path(path).write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            laid_out.add(npc)
+    for path, content in files.items():
+        if laid_out & dialogues(path, content).keys():
+            Path(path).write_text(json.dumps(content, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     sys.exit(1 if bad else 0)

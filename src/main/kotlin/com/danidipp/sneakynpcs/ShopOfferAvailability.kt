@@ -2,6 +2,7 @@ package com.danidipp.sneakynpcs
 
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.ZoneOffset
 import kotlin.random.Random
 
 enum class ShopWeekday {
@@ -30,7 +31,7 @@ data class ConfiguredShopOfferAvailability(
 
 data class ShopOfferAvailabilitySeedContext(
     val npcId: String,
-    val shopMenuPath: String,
+    val shopId: String,
 )
 
 data class ShopOfferAvailabilityResult(
@@ -54,35 +55,19 @@ data class ShopOfferAvailabilityReport(
 ) {
     val randomGroupCount: Int
         get() = randomGroupSelections.size
+
+    companion object {
+        fun merge(shopDate: LocalDate, reports: List<ShopOfferAvailabilityReport>) = ShopOfferAvailabilityReport(
+            shopDate,
+            reports.flatMap { it.visibleOfferIds },
+            reports.flatMap { it.hiddenOfferIds },
+            reports.flatMap { it.randomGroupSelections },
+        )
+    }
 }
 
-class ShopOfferAvailabilityReportAccumulator(
-    private val shopDate: LocalDate,
-) {
-    private val visibleOfferIds = mutableListOf<String>()
-    private val hiddenOfferIds = mutableListOf<String>()
-    private val randomGroupSelections = mutableListOf<ShopOfferRandomGroupSelection>()
-
-    fun record(result: ShopOfferAvailabilityResult) {
-        visibleOfferIds.addAll(result.visibleOfferIds)
-        hiddenOfferIds.addAll(result.hiddenOfferIds)
-        randomGroupSelections.addAll(result.randomGroupSelections)
-    }
-
-    fun merge(other: ShopOfferAvailabilityReportAccumulator) {
-        val report = other.toReport()
-        visibleOfferIds.addAll(report.visibleOfferIds)
-        hiddenOfferIds.addAll(report.hiddenOfferIds)
-        randomGroupSelections.addAll(report.randomGroupSelections)
-    }
-
-    fun toReport(): ShopOfferAvailabilityReport = ShopOfferAvailabilityReport(
-        shopDate = shopDate,
-        visibleOfferIds = visibleOfferIds.toList(),
-        hiddenOfferIds = hiddenOfferIds.toList(),
-        randomGroupSelections = randomGroupSelections.toList(),
-    )
-}
+/** The Shop Date now: the calendar date at a fixed UTC-7. */
+internal fun currentShopDate(): LocalDate = LocalDate.now(ZoneOffset.ofHours(-7))
 
 internal fun evaluateShopOfferAvailability(
     offers: List<ConfiguredShopOfferAvailability>,
@@ -100,7 +85,7 @@ internal fun evaluateShopOfferAvailability(
         selectedRandomGroupOfferIds.add(selected.offerId)
         randomGroupSelections.add(
             ShopOfferRandomGroupSelection(
-                groupId = "${seedContext.npcId}:${seedContext.shopMenuPath}:$groupName",
+                groupId = "${seedContext.npcId}:${seedContext.shopId}:$groupName",
                 groupName = groupName,
                 selectedOfferId = selected.offerId,
                 selectedItemId = selected.itemId,
@@ -149,7 +134,7 @@ private fun seed(
     kind: String,
     id: String,
 ): Long {
-    val key = listOf(seedContext.npcId, seedContext.shopMenuPath, shopDate.toString(), kind, id)
+    val key = listOf(seedContext.npcId, seedContext.shopId, shopDate.toString(), kind, id)
         .joinToString("|")
     return key.fold(1125899906842597L) { acc, char -> 31L * acc + char.code.toLong() }
 }

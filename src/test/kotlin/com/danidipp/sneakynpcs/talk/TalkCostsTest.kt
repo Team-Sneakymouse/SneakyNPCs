@@ -46,24 +46,4 @@ class TalkCostsTest {
             TalkCosts.takeCarried("Alex", "money-gold", 4, 4) { "You're short 1 gold." },
         )
     }
-
-    @Test
-    fun `the typed money action loads without a warning and is what the warnings suggest`() {
-        Dialogue.knowsUnit = { currency, unit -> (currency == "coin" && unit in setOf("penny", "silver", "gold")) || (currency != "coin" && currency == unit) }
-        try {
-            val json = """{"nodes":{"a":{"text":"hi","options":[{"id":"o","text":"Bye.","do":[
-                {"type":"money","currency":"coin","unit":"gold","amount":5},
-                {"type":"money","currency":"dragoncoins","amount":300}]}]}}}"""
-            val d = Dialogue.parse("x", json.byteInputStream())
-            assertEquals(listOf(Action.Money("gold", 5), Action.Money("dragoncoins", 300)), d.nodes["a"]!!.options.single().actions)
-            assertEquals(emptyList(), d.warnings)
-
-            val bad = """{"nodes":{"a":{"text":"hi","options":[{"id":"o","text":"Bye.","do":[
-                {"type":"money","currency":"coin","amount":5}]}]}}}"""
-            val warning = Dialogue.parse("x", bad.byteInputStream()).warnings.single()
-            assertTrue("{\"type\": \"money\", \"currency\": \"coin\", \"unit\": \"gold\", \"amount\": 1}" in warning, warning)
-        } finally {
-            Dialogue.knowsUnit = { _, _ -> true }
-        }
-    }
 }

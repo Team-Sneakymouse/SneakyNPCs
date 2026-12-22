@@ -2,7 +2,7 @@ package com.danidipp.sneakynpcs.screens3
 
 /** The talk screen's layout and text wrapping (kept apart from [Npc3Talk] so tests can load it without the server). */
 internal object Npc3TalkLayout {
-    // layout in GUI px: tools/npc3_art.py (TALK_*) draws to the same numbers, and the dialogue editor reads them from there
+    // layout in GUI px: tools/npc3_art.py (TALK_*) draws to the same numbers, and the Dashboard's dialogue editor reads them from there
     const val LINE_Y0 = 21
     const val LINE_STEP = 10
     const val LINES = 10
@@ -16,7 +16,7 @@ internal object Npc3TalkLayout {
 
     fun lineX(i: Int) = if (i < NARROW) NARROW_X else WIDE_X
 
-    /** Speech -> pages of lines; tools/npc3_art.py (talk_wrap) and the dialogue editor wrap the same way. */
+    /** Speech -> pages of lines; tools/npc3_art.py (talk_wrap) and the Dashboard's dialogue editor wrap the same way. */
     fun wrap(text: String): List<List<String>> {
         fun room(i: Int) = RIGHT - lineX(i)
         val pages = mutableListOf<List<String>>()

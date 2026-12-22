@@ -14,13 +14,12 @@ import org.bukkit.entity.Player
 import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.inventory.ItemStack
 
-enum class MenuType { SELECTION, QUEST, SHOP, CUSTOM, EXTERNAL, TAILOR, TAXES, BANK}
+enum class MenuType { EXTERNAL, TAILOR }
 sealed class NPCMenu(val type: MenuType) {
 
     abstract fun open(gui: NPCGui, player: Player, playerData: PlayerData?)
     abstract fun onClick(gui: NPCGui, event: InventoryClickEvent)
     open fun onClose(gui: NPCGui, player: Player) {}
-    open fun childMenus(): List<NPCMenu> = emptyList()
     protected fun shouldHideTooltip(player: Player): Boolean = player.gameMode == GameMode.SURVIVAL
 
     fun makeItem(key: String, data: Any? = null, hideTooltip: Boolean = false) = ItemStack(Material.BRICKS).apply {

@@ -420,30 +420,14 @@ class NpcMoneyTest {
     }
 
     @Test
-    fun `old money variables in quest rewards pay the wallet or the bank`() {
-        assertIs<Answer.Done>(money.questVariableReward(player, "bankGold", 2)!!)
-        assertIs<Answer.Done>(money.questVariableReward(player, "bankSilver", 3)!!)
-        assertIs<Answer.Done>(money.questVariableReward(player, "bankDragonCoin", 100)!!)
-        assertIs<Answer.Done>(money.questVariableReward(player, "leaderboardMedals", 1)!!)
-        assertEquals(2 * GOLD + 150, eco.get(wallet))
-        assertEquals(0, eco.get(bank))
-        assertEquals(100, eco.get(bank, DRAGON_COINS))
-        assertEquals(1, eco.get(bank, MEDALS))
-        assertNull(money.questVariableReward(player, "bankBounty", 50))
-    }
-
-    @Test
-    fun `a typed money reward pays exactly as the old variable it replaces`() {
+    fun `a money reward pays coin into the wallet and the rest into the bank`() {
         // an amount too large to be money is an answer, not a throw, and pays nothing
         assertIs<Answer.Failed>(money.questReward(player, "gold", Long.MAX_VALUE / 2))
         assertIs<Answer.Done>(money.questReward(player, "gold", 2))
         assertIs<Answer.Done>(money.questReward(player, "dragoncoins", 100))
         assertEquals(2 * GOLD, eco.get(wallet))
+        assertEquals(0, eco.get(bank))
         assertEquals(100, eco.get(bank, DRAGON_COINS))
-        assertIs<Answer.Done>(money.questVariableReward(player, "bankGold", 2)!!)
-        assertIs<Answer.Done>(money.questVariableReward(player, "bankDragonCoin", 100)!!)
-        assertEquals(4 * GOLD, eco.get(wallet))
-        assertEquals(200, eco.get(bank, DRAGON_COINS))
     }
 
     @Test

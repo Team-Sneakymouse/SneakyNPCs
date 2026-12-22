@@ -1,18 +1,9 @@
 package com.danidipp.sneakynpcs.talk
 
-import com.danidipp.sneakynpcs.money.TypedMoney
-import com.google.gson.JsonArray
-import com.google.gson.JsonElement
-import com.google.gson.JsonObject
-import com.google.gson.JsonParser
-import java.io.InputStream
-import java.io.InputStreamReader
-import java.util.concurrent.ConcurrentHashMap
-import java.util.logging.Logger
+import com.danidipp.sneakynpcs.content.Fields
 
 /**
- * One NPC's conversation tree, read from the jar (src/main/resources/dialogue/<npc id, lower case>.json). The files are
- * made in tools/dialogue-editor/index.html, which draws the tree and previews the talk screen; see docs/dialogue.md.
+ * One NPC's conversation tree: the `dialogue` of its document (docs/npc-content.md; docs/dialogue.md has the format).
  *
  * A conversation starts at the first [entries] node whose conditions pass. Each node is a line of speech and up to
  * three [DialogueOption]s; an option leads to another node, or ends the talk when it has no `next`.
@@ -26,15 +17,14 @@ data class Dialogue(
     val speed: Int,
     val entries: List<Entry>,
     val nodes: Map<String, DialogueNode>,
-    val warnings: List<String>,
-    /** extra nodes `@chat` may pick besides the daily openers (the file's `chat` list) */
+    /** extra nodes `@chat` may pick besides the daily openers (the `chat` list) */
     val chat: List<String> = emptyList(),
-    /** quests found in this file (flags `<quest>_taken` / `<quest>_done`), with titles from its optional `quests` block */
+    /** quests this dialogue hands out (flags `<quest>_taken` / `<quest>_done`), with titles from its optional `quests` block */
     val quests: List<Quest> = emptyList(),
-    /** cross-NPC arc steps this file hands out (`quests` entries with `taken`), often handed in at another NPC */
+    /** cross-NPC arc steps this dialogue hands out (`quests` entries with `taken`), often handed in at another NPC */
     val steps: List<Quest> = emptyList(),
 ) {
-    /** the nodes `@chat` picks from: the daily openers plus the file's `chat` list */
+    /** the nodes `@chat` picks from: the daily openers plus the `chat` list */
     val chatPool: List<String> get() = ((entries.lastOrNull { it.also.isNotEmpty() }?.pool ?: emptyList()) + chat).distinct().filter { it in nodes }
 
     data class Voice(val sound: String, val pitch: Float, val variance: Float, val volume: Float, val every: Int)
@@ -46,112 +36,99 @@ data class Dialogue(
     companion object {
         const val MAX_OPTIONS = 3
         const val HUB = "@hub"
-        /** an answer's `next`: a random chat, one of the daily openers (the last entry's `also`) or the file's `chat` nodes */
+        /** an answer's `next`: a random chat, one of the daily openers (the last entry's `also`) or the `chat` nodes */
         const val CHAT = "@chat"
 
-        private val cache = ConcurrentHashMap<String, Result<Dialogue?>>()
-        var logger: Logger? = null
-        /** Whether an economy currency has a unit (`coin`/`gold`, `dragoncoins`/`dragoncoins`); set on enable. */
-        var knowsUnit: (currency: String, unit: String) -> Boolean = { _, _ -> true }
-
-        /** The NPC's dialogue from the jar, or null if it has none (or its file is broken: the console says why). */
-        fun of(npcId: String): Dialogue? = cache.getOrPut(npcId.lowercase()) {
-            runCatching {
-                val stream = Dialogue::class.java.getResourceAsStream("/dialogue/${npcId.lowercase()}.json") ?: return@runCatching null
-                parse(npcId, stream).also { d -> d.warnings.forEach { logger?.warning("Dialogue '$npcId': $it") } }
-            }.onFailure { logger?.warning("Dialogue '$npcId' couldn't be read: ${it.message}") }
-        }.getOrNull()
-
-        /** The ids (file names, lower case) of every dialogue in the jar. */
-        val ids: List<String> by lazy {
-            runCatching {
-                val jar = java.io.File(Dialogue::class.java.protectionDomain.codeSource.location.toURI())
-                java.util.jar.JarFile(jar).use { f ->
-                    f.entries().asSequence().map { it.name }.filter { it.startsWith("dialogue/") && it.endsWith(".json") }
-                        .map { it.removePrefix("dialogue/").removeSuffix(".json") }.sorted().toList()
+        /** Reads the dialogue of NPC [npcId]; what it finds wrong goes to the document's problems. */
+        internal fun read(npcId: String, f: Fields): Dialogue {
+            f.ignore("editor")
+            val start = f.text("start")
+            val nodes = f.objectsByName("nodes").mapValues { (id, n) -> node(id, n) }
+            val entries = (f.objects("entries") ?: emptyList()).map { e ->
+                val node = e.requiredText("node")
+                Entry(node, conditions(e, "entry/$node"), e.texts("also") ?: emptyList()).also { e.doneExact() }
+            }.ifEmpty { listOfNotNull(start?.let { Entry(it, emptyList()) }) }
+                .ifEmpty {
+                    f.remark("entries", "none, so the talk starts at any node")
+                    listOfNotNull(nodes.keys.firstOrNull()?.let { Entry(it, emptyList()) })
                 }
-            }.onFailure { logger?.warning("Couldn't list the dialogue files: ${it.message}") }.getOrDefault(emptyList())
-        }
 
-        /** Every dialogue in the jar that loads. */
-        fun all(): List<Dialogue> = ids.mapNotNull { of(it) }
-
-        fun parse(npcId: String, stream: InputStream): Dialogue {
-            val root = stream.use { JsonParser.parseReader(InputStreamReader(it, Charsets.UTF_8)).asJsonObject }
-            val warnings = mutableListOf<String>()
-            val moneyLines = mutableListOf<String>()
-            val voiceJson = root.obj("voice")
-            val voice = Voice(
-                sound = voiceJson?.str("sound") ?: "minecraft:block.note_block.bit",
-                pitch = voiceJson?.num("pitch")?.toFloat() ?: 1.2f,
-                variance = voiceJson?.num("variance")?.toFloat() ?: 0.15f,
-                volume = voiceJson?.num("volume")?.toFloat() ?: 0.5f,
-                every = voiceJson?.num("every")?.toInt()?.coerceAtLeast(1) ?: 2,
-            )
-            val nodes = LinkedHashMap<String, DialogueNode>()
-            root.obj("nodes")?.entrySet()?.forEach { (id, el) ->
-                val n = el.asJsonObject
-                val options = n.arr("options").mapIndexed { i, o ->
-                    val opt = o.asJsonObject
-                    DialogueOption(
-                        id = opt.str("id") ?: "$id.$i",
-                        text = clean(opt.str("text") ?: ""),
-                        next = opt.str("next")?.takeIf { it.isNotBlank() },
-                        once = opt.bool("once"),
-                        daily = opt.num("daily")?.toInt()?.takeIf { it > 0 },
-                        conditions = conditions(opt.arr("if"), "opt/$id/${opt.str("id") ?: i}"),
-                        actions = actions(opt.arr("do"), "opt/$id/${opt.str("id") ?: i}", moneyLines),
-                    )
-                }
-                val alt = n.arr("alt").mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString?.let(::clean) }
-                nodes[id] = DialogueNode(id, clean(n.str("text") ?: ""), options, actions(n.arr("do"), "node/$id", moneyLines), n.bool("once"), alt)
-            }
-            val entries = root.arr("entries").map { e ->
-                val o = e.asJsonObject
-                Entry(o.str("node") ?: "", conditions(o.arr("if"), "entry/${o.str("node")}"), o.arr("also").mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString })
-            }.ifEmpty { listOfNotNull(root.str("start")?.let { Entry(it, emptyList()) }) }
-                .ifEmpty { listOfNotNull(nodes.keys.firstOrNull()?.let { Entry(it, emptyList()) }) }
-
-            if (moneyLines.isNotEmpty()) warnings += "money actions that can't be paid: " + moneyLines.joinToString("; ")
-            // checks: links to missing nodes, too many options, repeated once ids
-            entries.flatMap { it.pool }.filter { it !in nodes }.forEach { warnings += "entry points at missing node '$it'" }
+            entries.flatMap { it.pool }.filter { it !in nodes }.forEach { f.remark("entries", "points at missing node '$it'") }
             val onceIds = HashSet<String>()
             for (node in nodes.values) {
-                if (node.options.size > MAX_OPTIONS) warnings += "node '${node.id}' has ${node.options.size} options; at most $MAX_OPTIONS show at once"
+                if (node.options.size > MAX_OPTIONS) f.remark("nodes.${node.id}", "has ${node.options.size} options; at most $MAX_OPTIONS show at once")
                 for (o in node.options) {
-                    if (o.next != null && o.next != HUB && o.next != CHAT && o.next !in nodes) warnings += "option '${o.id}' in '${node.id}' leads to missing node '${o.next}'"
-                    if (o.once && !onceIds.add(o.id)) warnings += "once-only option id '${o.id}' is used twice; they share one memory"
+                    if (o.next != null && o.next != HUB && o.next != CHAT && o.next !in nodes) f.remark("nodes.${node.id}", "option '${o.id}' leads to missing node '${o.next}'")
+                    if (o.once && !onceIds.add(o.id)) f.remark("nodes.${node.id}", "once-only option id '${o.id}' is used twice; they share one memory")
                 }
             }
-            val (quests, steps) = findQuests(nodes, entries, root.obj("quests"), warnings).partition { !it.step }
-            return Dialogue(
-                chat = root.arr("chat").mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString },
-                quests = quests,
-                steps = steps,
-                npcId = root.str("npc") ?: npcId,
-                label = root.str("label") ?: "Talk",
-                hint = root.str("hint") ?: "Have a word",
-                voice = voice,
-                speed = root.num("speed")?.toInt()?.coerceIn(1, 20) ?: 1,
+            val order = f.texts("questOrder") ?: emptyList()
+            val (quests, steps) = findQuests(nodes, entries, f)
+                .sortedBy { quest -> order.indexOf(quest.id).let { if (it < 0) order.size else it } }
+                .partition { !it.step }
+            val dialogue = Dialogue(
+                npcId = npcId,
+                label = f.text("label") ?: "Talk",
+                hint = f.text("hint") ?: "Have a word",
+                voice = voice(f.obj("voice")),
+                speed = f.int("speed")?.coerceIn(1, 20) ?: 1,
                 entries = entries,
                 nodes = nodes,
-                warnings = warnings,
+                chat = f.texts("chat") ?: emptyList(),
+                quests = quests,
+                steps = steps,
             )
+            f.done()
+            return dialogue
+        }
+
+        private fun voice(f: Fields?): Voice {
+            val voice = Voice(
+                sound = f?.text("sound") ?: "minecraft:block.note_block.bit",
+                pitch = f?.number("pitch")?.toFloat() ?: 1.2f,
+                variance = f?.number("variance")?.toFloat() ?: 0.15f,
+                volume = f?.number("volume")?.toFloat() ?: 0.5f,
+                every = f?.int("every")?.coerceAtLeast(1) ?: 2,
+            )
+            f?.done()
+            return voice
+        }
+
+        private fun node(id: String, f: Fields): DialogueNode {
+            f.ignore("editor")
+            val options = (f.objects("options") ?: emptyList()).mapIndexed { i, o ->
+                val optionId = o.text("id")
+                val where = "opt/$id/${optionId ?: i}"
+                DialogueOption(
+                    id = optionId ?: "$id.$i",
+                    text = clean(o.text("text") ?: ""),
+                    next = o.text("next"),
+                    once = o.flag("once") ?: false,
+                    daily = o.int("daily", 1..Int.MAX_VALUE),
+                    conditions = conditions(o, where),
+                    actions = actions(o, where),
+                ).also { o.doneExact("text", "next") }
+            }
+            val node = DialogueNode(id, clean(f.text("text") ?: ""), options, actions(f, "node/$id"), f.flag("once") ?: false, (f.texts("alt") ?: emptyList()).map(::clean))
+            f.doneExact("text")
+            return node
         }
 
         /**
-         * Every quest the file hands out: an action that sets `<quest>_taken`. Its turn-in is the entry that opens on
+         * Every quest the dialogue hands out: an action that sets `<quest>_taken`. Its turn-in is the entry that opens on
          * `<quest>_taken` with `has` checks (the `<short>_tin` notice, or an older payoff scene), else the answer that
-         * checks `has` and sets `<quest>_done`. Title and summary come from the file's `quests` block.
+         * checks `has` and sets `<quest>_done`. Title and summary come from the `quests` block.
          *
          * A `quests` entry with `taken` is a quest on its own (in [steps], not [quests]), even with no `_taken` action here: a step of an arc that
          * sends the character to another NPC (the `jfeud_*` flags). `taken`: flag(s) that must all be set, `done`:
-         * flag(s) of which any one finishes it, `at`: the NPC (dialogue id) it's handed in at, default this one, `node`:
+         * flag(s) of which any one finishes it, `at`: the NPC it's handed in at, default this one, `node`:
          * the hand-in node(s) there, default its entries that open on every `taken` flag ([QuestBook] picks the first
          * whose flags pass). Its items are those entries' `has` checks; with none, talking to that NPC hands it in.
          */
-        private fun findQuests(nodes: Map<String, DialogueNode>, entries: List<Entry>, meta: JsonObject?, warnings: MutableList<String>): List<Quest> {
+        private fun findQuests(nodes: Map<String, DialogueNode>, entries: List<Entry>, f: Fields): List<Quest> {
             fun flags(actions: List<Action>) = actions.map { if (it is Action.Once) it.action else it }.filterIsInstance<Action.SetFlag>().filter { it.set }.map { it.flag }
+            val hasBlock = f.has("quests")
+            val block = f.objectsByName("quests")
             val ids = LinkedHashSet<String>()
             for (n in nodes.values) {
                 (flags(n.actions) + n.options.flatMap { flags(it.actions) }).filter { it.endsWith(TAKEN) }.forEach { ids += it.removeSuffix(TAKEN) }
@@ -169,21 +146,24 @@ data class Dialogue(
                         break
                     }
                 }
-                val m = meta?.obj(id)
-                if (m == null && meta != null) warnings += "quest '$id' has no title in the quests block"
-                Quest(id, m?.str("title")?.let(::clean) ?: Quest.fallbackTitle(id), m?.str("summary")?.let(::clean) ?: "", node, items)
+                val m = block[id]
+                if (m == null && hasBlock) f.remark("quests", "quest '$id' has no title here")
+                Quest(id, m?.text("title")?.let(::clean) ?: Quest.fallbackTitle(id), m?.text("summary")?.let(::clean) ?: "", node, items)
             }
-            val steps = meta?.entrySet().orEmpty().filter { (id, el) -> id !in ids && el.isJsonObject && el.asJsonObject.has("taken") }.map { (id, el) ->
-                val m = el.asJsonObject
-                val taken = m.strs("taken")
-                val done = m.strs("done").ifEmpty { listOf(id + DONE) }
-                val at = m.str("at")?.takeIf { it.isNotBlank() }
+            val steps = block.filter { (id, m) -> id !in ids && m.has("taken") }.map { (id, m) ->
+                val taken = m.textOrTexts("taken")
+                val done = m.textOrTexts("done").ifEmpty { listOf(id + DONE) }
+                val at = m.text("at")
                 val local = if (at == null) entries.filter { e -> taken.all { Condition.Flag(it, true) in e.conditions } }.map { it.node } else emptyList()
-                val node = m.strs("node").ifEmpty { local }
+                val node = m.textOrTexts("node").ifEmpty { local }
                 val items = entries.firstOrNull { it.node == node.firstOrNull() }?.conditions?.filterIsInstance<Condition.Has>().orEmpty()
-                if (taken.isEmpty()) warnings += "quest '$id' has an empty taken list"
-                Quest(id, m.str("title")?.let(::clean) ?: Quest.fallbackTitle(id), m.str("summary")?.let(::clean) ?: "",
+                if (taken.isEmpty()) f.remark("quests.$id.taken", "is empty")
+                Quest(id, m.text("title")?.let(::clean) ?: Quest.fallbackTitle(id), m.text("summary")?.let(::clean) ?: "",
                     node.firstOrNull(), if (at == null) items else emptyList(), taken, done, at, node, step = true)
+            }
+            block.values.forEach { m ->
+                m.ignore("title", "summary", "taken", "done", "at", "node")
+                m.done()
             }
             return own + steps
         }
@@ -192,54 +172,38 @@ data class Dialogue(
         const val DONE = "_done"
 
         /** [where] names the spot (entry or answer), so a chance roll can be remembered for it */
-        private fun conditions(arr: List<JsonElement>, where: String) = arr.mapIndexedNotNull { i, el ->
-            val o = el.asJsonObject
-            when (o.str("type")) {
-                "flag" -> Condition.Flag(o.str("flag") ?: return@mapIndexedNotNull null, true)
-                "noflag" -> Condition.Flag(o.str("flag") ?: return@mapIndexedNotNull null, false)
-                "rep" -> Condition.Reputation(o.num("min")?.toDouble(), o.num("max")?.toDouble())
-                "permission" -> Condition.Permission(o.str("permission") ?: return@mapIndexedNotNull null)
-                "tag" -> Condition.Tag(o.str("tag") ?: return@mapIndexedNotNull null, !o.bool("not"))
-                "chance" -> Condition.Chance(o.num("percent")?.toDouble() ?: 50.0, "$where#$i")
-                "has" -> Condition.Has(o.str("item") ?: return@mapIndexedNotNull null, o.num("amount")?.toInt()?.coerceAtLeast(1) ?: 1)
-                else -> null
+        private fun conditions(f: Fields, where: String): List<Condition> = (f.objects("if") ?: emptyList()).mapIndexedNotNull { i, c ->
+            val condition = when (c.requiredText("type")) {
+                "flag" -> Condition.Flag(c.requiredText("flag"), true)
+                "noflag" -> Condition.Flag(c.requiredText("flag"), false)
+                "rep" -> Condition.Reputation(c.number("min"), c.number("max"))
+                    .also { if (!c.has("min") && !c.has("max")) c.error("needs min or max") }
+                "permission" -> Condition.Permission(c.requiredText("permission"))
+                "tag" -> Condition.Tag(c.requiredText("tag"), !(c.flag("not") ?: false))
+                "chance" -> Condition.Chance(c.number("percent") ?: 50.0, "$where#$i")
+                "has" -> Condition.Has(c.requiredText("item"), c.int("amount", 1..Int.MAX_VALUE) ?: 1)
+                else -> null.also { c.error("type", "is not a condition") }
             }
+            c.doneExact()
+            condition
         }
 
         /** an action with `"once": true` is wrapped in [Action.Once], keyed by [where] and its place in the list */
-        private fun actions(arr: List<JsonElement>, where: String, moneyLines: MutableList<String>) = arr.mapIndexedNotNull { i, el ->
-            val o = el.asJsonObject
-            action(o, "$where#$i", moneyLines)?.let { if (o.bool("once")) Action.Once("$where#$i", it) else it }
-        }
-
-        private fun action(o: JsonObject, where: String, moneyLines: MutableList<String>): Action? {
-            return when (o.str("type")) {
-                "money" -> money(o, where, moneyLines)
-                "item" -> Action.GiveItem(o.str("item") ?: return null, o.num("amount")?.toInt()?.coerceAtLeast(1) ?: 1)
-                "take" -> Action.TakeItem(o.str("item") ?: return null, o.num("amount")?.toInt()?.coerceAtLeast(1) ?: 1)
-                "rep" -> Action.Reputation(o.num("amount")?.toDouble() ?: 0.0)
-                "flag" -> Action.SetFlag(o.str("flag") ?: return null, true)
-                "unflag" -> Action.SetFlag(o.str("flag") ?: return null, false)
-                "command" -> Action.Command(o.str("command") ?: return null, !o.has("console") || o.bool("console"))
-                "sound" -> Action.Sound(o.str("sound") ?: return null, o.num("pitch")?.toFloat() ?: 1f, o.num("volume")?.toFloat() ?: 1f)
-                else -> null
+        private fun actions(f: Fields, where: String): List<Action> = (f.objects("do") ?: emptyList()).mapIndexedNotNull { i, a ->
+            val once = a.flag("once") ?: false
+            val action = when (a.requiredText("type")) {
+                "money" -> a.requiredText("currency").let { Action.Money(it, a.text("unit") ?: it, a.required("amount", 1L) { key -> a.whole(key, 1L..Long.MAX_VALUE) }) }
+                "item" -> Action.GiveItem(a.requiredText("item"), a.int("amount", 1..Int.MAX_VALUE) ?: 1)
+                "take" -> Action.TakeItem(a.requiredText("item"), a.int("amount", 1..Int.MAX_VALUE) ?: 1)
+                "rep" -> Action.Reputation(a.number("amount") ?: 0.0)
+                "flag" -> Action.SetFlag(a.requiredText("flag"), true)
+                "unflag" -> Action.SetFlag(a.requiredText("flag"), false)
+                "command" -> Action.Command(a.requiredText("command"), a.flag("console") ?: true)
+                "sound" -> Action.Sound(a.requiredText("sound"), a.number("pitch")?.toFloat() ?: 1f, a.number("volume")?.toFloat() ?: 1f)
+                else -> null.also { a.error("type", "is not an action") }
             }
-        }
-
-        /**
-         * A typed money action, `{"type": "money", "currency": "coin", "unit": "gold", "amount": 5}` or
-         * `{"type": "money", "currency": "dragoncoins", "amount": 300}`; one the economy doesn't know is dropped with a line.
-         */
-        private fun money(o: JsonObject, where: String, moneyLines: MutableList<String>): Action? {
-            val currency = o.str("currency")
-            val unit = o.str("unit") ?: currency
-            val amount = o.num("amount")?.toDouble()
-            if (currency == null || unit == null || !knowsUnit(currency, unit) || amount == null || amount <= 0 || amount % 1.0 != 0.0) {
-                moneyLines += "$where money action $o is not a currency (and, for coin, a unit) with a whole amount > 0; " +
-                    "write it as ${TypedMoney.money("coin", "gold", 1, json = true)}"
-                return null
-            }
-            return Action.Money(unit, amount.toLong())
+            a.doneExact()
+            if (once && action != null) Action.Once("$where#$i", action) else action
         }
 
         /** Smart quotes, dashes and ellipses from editors become the plain ones the screen font has. */
@@ -247,25 +211,16 @@ data class Dialogue(
             .replace('‘', '\'').replace('’', '\'').replace('“', '"').replace('”', '"')
             .replace("…", "...").replace('–', '-').replace('—', '-').replace(' ', ' ')
             .replace("\r\n", "\n")
-
-        private fun JsonObject.str(k: String) = get(k)?.takeIf { it.isJsonPrimitive }?.asString
-        private fun JsonObject.num(k: String) = get(k)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asNumber
-        private fun JsonObject.bool(k: String) = get(k)?.takeIf { it.isJsonPrimitive }?.asBoolean ?: false
-        private fun JsonObject.obj(k: String) = get(k)?.takeIf { it.isJsonObject }?.asJsonObject
-        private fun JsonObject.arr(k: String): List<JsonElement> = (get(k) as? JsonArray)?.toList() ?: emptyList()
-        /** a string or a list of strings */
-        private fun JsonObject.strs(k: String): List<String> = str(k)?.let(::listOf)
-            ?: arr(k).mapNotNull { it.takeIf { j -> j.isJsonPrimitive }?.asString }
     }
 }
 
 /**
- * A quest from a dialogue file: accepted when `<id>_taken` is set, finished when `<id>_done` is. [turnIn] is the node
- * the talk opens at when the character can hand it in (null if the file has none), [items] what it asks for.
+ * A quest from a dialogue: accepted when `<id>_taken` is set, finished when `<id>_done` is. [turnIn] is the node
+ * the talk opens at when the character can hand it in (null if there is none), [items] what it asks for.
  *
- * A step of a cross-NPC arc (a `quests` entry with `taken`, see [Dialogue.findQuests]) names its own flags: accepted
+ * A step of a cross-NPC arc (a `quests` entry with `taken`) names its own flags: accepted
  * when every [takenFlags] flag is set, finished when any [doneFlags] flag is. It's handed in at NPC [at] (null: the
- * file's own NPC) at the first of [nodes] whose entry flags pass; [QuestBook.active] fills in [turnIn] and [items] there.
+ * dialogue's own NPC) at the first of [nodes] whose entry flags pass; [QuestBook.active] fills in [turnIn] and [items] there.
  */
 data class Quest(
     val id: String,
@@ -333,8 +288,8 @@ sealed interface Action {
     data class SetFlag(val flag: String, val set: Boolean) : Action
     /** %player% is the player's name; PlaceholderAPI placeholders are filled in */
     data class Command(val command: String, val console: Boolean) : Action
-    /** pays [amount] of [unit] (`gold`, `dragoncoins`) through the economy: a typed money action */
-    data class Money(val unit: String, val amount: Long) : Action
+    /** pays [amount] of [currency]'s [unit] (`coin`/`gold`, `dragoncoins`/`dragoncoins`) through the economy */
+    data class Money(val currency: String, val unit: String, val amount: Long) : Action
     data class Sound(val sound: String, val pitch: Float, val volume: Float) : Action
     /** [action] runs only the first time this character gets here ([key]: the answer or node and the action's place) */
     data class Once(val key: String, val action: Action) : Action

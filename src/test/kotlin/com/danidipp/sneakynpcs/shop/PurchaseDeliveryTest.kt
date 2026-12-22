@@ -6,7 +6,6 @@ import com.danidipp.sneakynpcs.NpcWalletConfig
 import com.danidipp.sneakynpcs.PlayerData
 import com.danidipp.sneakynpcs.ShopItemLimitConfig
 import com.danidipp.sneakynpcs.api.ShopPurchaseEvent
-import com.danidipp.sneakynpcs.menus.BankMenu
 import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.money.FakeEconomy
 import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.GOLD
@@ -34,7 +33,7 @@ import org.mockbukkit.mockbukkit.entity.PlayerMock
 class PurchaseDeliveryTest {
     private val eco = FakeEconomy()
     private val stock = ShopItemStockService()
-    private val npc = NPC("merchant", "merchant", false, NpcWalletConfig("gold", 10L, 60L, 1L), BankMenu())
+    private val npc = NPC("merchant", "Merchant", style = "merchant", wallet = NpcWalletConfig("gold", 10L, 60L, 1L))
     private val data = PlayerData(UUID.randomUUID(), mutableSetOf(), mutableMapOf(), mutableMapOf(), mutableMapOf())
     private val limits = ShopItemLimitConfig(100, 0L, 0)
     private lateinit var player: PlayerMock

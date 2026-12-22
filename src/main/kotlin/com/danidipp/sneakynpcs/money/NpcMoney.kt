@@ -33,7 +33,7 @@ import java.util.logging.Logger
  *   and notes out ([Counter.issue]), with the wallet paying what the bank is short. **The wallet page** does the same
  *   with the worn character's wallet alone.
  * - **Quests** hand out cash items from `world/sneakynpcs:quest`, take them into `world/sneakynpcs:quest-cost`, and
- *   pay rewards that name an old money variable from `world/sneakynpcs:quest`.
+ *   pay money rewards from `world/sneakynpcs:quest`.
  *
  * Nothing pays or charges a player who wears no character: those calls answer [Answer.NoCharacter] and move nothing.
  * A puppet's wallet is the worn character's and its bank the playing player's: that is how the economy answers.
@@ -339,13 +339,6 @@ class NpcMoney(
     }
 
     /**
-     * A quest reward that still names an old money variable ([MoneyVariables]), paid as the typed reward of its unit
-     * ([questReward]). Null for any other variable.
-     */
-    fun questVariableReward(player: UUID, variable: String, amount: Long): Answer? =
-        MoneyVariables.unitOf(variable)?.let { questReward(player, it, amount) }
-
-    /**
      * What a shop requirement on an old money variable reads now: [player]'s bank in that variable's unit, rounded down
      * (the whole coin balance counts, silver and pennies included, for `bankGold`). [Double.NaN] while the bank isn't
      * loaded, which meets no requirement. Null for any other variable.
@@ -480,9 +473,8 @@ class NpcMoney(
 }
 
 /**
- * The old SneakyVariables money variables, which NPC files on the server may still name in quest rewards and shop
- * requirements. Each is now a unit of an economy currency: the coin variables pay into the wallet, the player
- * currencies into the bank.
+ * The old SneakyVariables money variables, which shop requirements may still name. Each is now a unit of
+ * an economy currency.
  */
 object MoneyVariables {
     private val UNITS = mapOf(
@@ -494,40 +486,9 @@ object MoneyVariables {
         "leaderboardMedals" to "medals",
     )
 
+    val names: Set<String> get() = UNITS.keys
+
     fun unitOf(variable: String): String? = UNITS[variable]
 
     fun isMoney(variable: String): Boolean = variable in UNITS
-
-    /** The economy currency of a money variable's unit: `coin` for penny, silver and gold, else the unit itself. */
-    fun currencyOf(unit: String): String = if (unit in COIN_UNITS) "coin" else unit
-
-    /** The typed reward to write instead of [variable] + [amount], in quest YAML or ([json]) a dialogue file. */
-    fun typed(variable: String, amount: Long, json: Boolean): String {
-        val unit = unitOf(variable) ?: return ""
-        return TypedMoney.money(currencyOf(unit), unit, amount, json)
-    }
-
-    private val COIN_UNITS = setOf("penny", "silver", "gold")
-}
-
-/**
- * The typed money rewards NPC authors write, which load without a warning: a currency id (and, for coin, a unit) and an
- * amount, or a cash item id and a count. In a quest's YAML: `currency: coin, unit: gold, amount: 5`,
- * `currency: dragoncoins, amount: 300`, `item: money-gold, amount: 3`. In a dialogue file:
- * `{"type": "money", "currency": "coin", "unit": "gold", "amount": 5}`, `{"type": "money", "currency": "dragoncoins",
- * "amount": 300}`, `{"type": "item", "item": "money-gold", "amount": 3}`.
- */
-object TypedMoney {
-    fun money(currency: String, unit: String?, amount: Long, json: Boolean): String {
-        val withUnit = unit != null && unit != currency
-        return if (json) {
-            "{\"type\": \"money\", \"currency\": \"$currency\"" + (if (withUnit) ", \"unit\": \"$unit\"" else "") + ", \"amount\": $amount}"
-        } else {
-            // a flow map: valid YAML exactly as printed, after the list's "- "
-            "`{currency: $currency" + (if (withUnit) ", unit: $unit" else "") + ", amount: $amount}`"
-        }
-    }
-
-    fun item(item: String, amount: Long, json: Boolean): String =
-        if (json) "{\"type\": \"item\", \"item\": \"$item\", \"amount\": $amount}" else "`{item: $item, amount: $amount}`"
 }

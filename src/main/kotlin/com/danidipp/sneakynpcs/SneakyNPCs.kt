@@ -1,6 +1,13 @@
 package com.danidipp.sneakynpcs
 
 import com.danidipp.sneakynpcs.bank.BankService
+import com.danidipp.sneakynpcs.content.Catalogue
+import com.danidipp.sneakynpcs.content.LiveServerThings
+import com.danidipp.sneakynpcs.content.LoadMessages
+import com.danidipp.sneakynpcs.content.LoadReport
+import com.danidipp.sneakynpcs.content.NpcContent
+import com.danidipp.sneakynpcs.content.NpcSnapshot
+import com.danidipp.sneakynpcs.content.NpcStore
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.shop.BalanceService
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
@@ -13,8 +20,12 @@ import com.danidipp.sneakynpcs.shop.ShopItemStockService
 import com.danidipp.sneakynpcs.shop.ShopTransactionService
 import com.danidipp.sneakynpcs.shop.SneakyMobileCreditCards
 import com.nisovin.magicspells.MagicSpells
+import com.sneakydb.SneakyDBApi
+import com.sneakydb.SneakyDBProvider
 import com.sneakyeconomy.api.SneakyEconomy
 import com.nisovin.magicspells.events.MagicSpellsLoadedEvent
+import com.sneakyitems.events.SneakyItemsDefinitionsChangedEvent
+import com.sneakyutils.util.ServerUtil
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.JoinConfiguration
@@ -22,8 +33,9 @@ import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.Bukkit
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
+import org.bukkit.plugin.IllegalPluginAccessException
 import org.bukkit.plugin.java.JavaPlugin
-import java.util.concurrent.atomic.AtomicBoolean
+import java.util.logging.Level
 
 class SneakyNPCs : JavaPlugin() {
     var prefix = Component.join(JoinConfiguration.noSeparators(),
@@ -32,7 +44,6 @@ class SneakyNPCs : JavaPlugin() {
         Component.text("]", NamedTextColor.GRAY),
         Component.space()
     )
-    lateinit var configManager: ConfigManager
     lateinit var persistenceManager: PersistenceManager
     lateinit var balanceService: BalanceService
     lateinit var requirementService: RequirementService
@@ -44,12 +55,15 @@ class SneakyNPCs : JavaPlugin() {
     val dragonCoinItems: DragonCoinUnlocks = ReflectiveDragonCoinUnlocks()
     /** SneakyChristmas' presents, for Dragon Coin items bought as a gift (optional plugin, by reflection). */
     val giftWrap: GiftWrap = ReflectiveGiftWrap()
-    lateinit var questDebugService: QuestDebugService
     lateinit var bankService: BankService
     /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
     lateinit var money: NpcMoney
-    val npcs = mutableMapOf<String, NPC>()
-    private val configReloadInProgress = AtomicBoolean(false)
+    /** The NPCs of the database; null until its migrations have run, and for good when they fail. */
+    @Volatile
+    private var content: NpcContent? = null
+    private var subscription: AutoCloseable? = null
+    /** Every NPC as it is now. */
+    val npcs: NpcSnapshot get() = content?.snapshot ?: NpcSnapshot.EMPTY
 
     override fun onLoad() {
         instance = this
@@ -62,7 +76,6 @@ class SneakyNPCs : JavaPlugin() {
             return
         }
         money = NpcMoney(SneakyEconomy.books(), SneakyEconomy.counter(), SneakyEconomy.currencies(), logger)
-        configManager = ConfigManager(this)
         persistenceManager = PersistenceManager(this)
         balanceService = BalanceService()
         // a requirement on an old money variable reads the player's bank through the economy
@@ -70,7 +83,6 @@ class SneakyNPCs : JavaPlugin() {
         npcWalletService = NpcWalletService(money.coin)
         shopItemStockService = ShopItemStockService()
         inventoryTransactionLogger = CoreProtectInventoryTransactionLogger.create(this) ?: NoOpInventoryTransactionLogger
-        questDebugService = QuestDebugService()
         shopTransactionService = ShopTransactionService(
             money,
             balanceService,
@@ -99,24 +111,14 @@ class SneakyNPCs : JavaPlugin() {
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Journal.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.QuestingJournal, this)
         com.danidipp.sneakynpcs.screens3.QuestingJournal.register(this)
-        com.danidipp.sneakynpcs.talk.Dialogue.logger = logger
-        com.danidipp.sneakynpcs.talk.Dialogue.knowsUnit = { currency, unit -> money.currency(currency)?.unit(unit)?.isPresent == true }
         com.danidipp.sneakynpcs.talk.QuestBook.isCash = money::isCash
-        com.danidipp.sneakynpcs.screens3.Npc3Config.loadTable(getResource("npc3/screens.yml"))
         Bukkit.getServer().pluginManager.registerEvents(persistenceManager, this)
-        Bukkit.getServer().pluginManager.registerEvents(questDebugService, this)
-        Bukkit.getServer().pluginManager.registerEvents(MagicSpellsListener(this), this)
+        Bukkit.getServer().pluginManager.registerEvents(ItemListener(), this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Money.Listener, this)
         registerWalletScreen()
         Bukkit.getServer().pluginManager.registerEvents(NameplateLift(this), this)
 
-        logger.info("Plugin initialized. Waiting for MagicSpellsLoadedEvent before loading NPC configs.")
-
-        // MagicSpells is a hard dependency and may already be fully loaded before this plugin enables.
-        if (MagicSpells.isLoaded()) {
-            logger.info("MagicSpells is already loaded. Triggering NPC config load immediately.")
-            reloadNpcConfigs("onEnable")
-        }
+        connectDatabase()
 
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             Placeholders().register();
@@ -137,151 +139,95 @@ class SneakyNPCs : JavaPlugin() {
 
     override fun onDisable() {
         logger.warning("Disabling SneakyNPCs")
+        runCatching { subscription?.close() }
+        content = null
         runCatching { com.sneakyitems.api.SneakyItemsAPI.clearOwner(this) } // the Questing Journal definition
         if (this::persistenceManager.isInitialized) {
             persistenceManager.onDisable()
         }
     }
 
-    fun reloadNpcConfigs(trigger: String, callback: ((ConfigReloadResult) -> Unit)? = null) {
-        if (!configReloadInProgress.compareAndSet(false, true)) {
-            deliverReloadResult(
-                ConfigReloadResult(
-                loadedCount = npcs.size,
-                keptCount = 0,
-                errors = emptyList(),
-                throwable = IllegalStateException("Config reload already in progress.")
-                ),
-                callback
-            )
-            return
-        }
-
-        logger.info("Reloading NPC configs (trigger=$trigger)")
-        closeOpenNpcGuis()
-        configManager.loadConfigs().handle { loadResult, throwable ->
-            try {
-                val resolvedThrowable = unwrapAsyncThrowable(throwable)
-                if (resolvedThrowable != null) {
-                    if (resolvedThrowable is ConfigValidationException) {
-                        logger.warning(
-                            "Reload failed validation (trigger=$trigger): ${resolvedThrowable.validationErrors.size} error groups"
-                        )
-                        deliverReloadResult(
-                            ConfigReloadResult(
-                                loadedCount = 0,
-                                keptCount = npcs.size,
-                                errors = resolvedThrowable.validationErrors,
-                                throwable = null
-                            ),
-                            callback
-                        )
-                        return@handle
-                    }
-
-                    logger.severe("Failed to reload NPC configs (trigger=$trigger): ${resolvedThrowable.message}")
-                    deliverReloadResult(
-                        ConfigReloadResult(
-                            loadedCount = npcs.size,
-                            keptCount = 0,
-                            errors = emptyList(),
-                            throwable = resolvedThrowable
-                        ),
-                        callback
-                    )
-                    return@handle
-                }
-
-                val (configs, errors, warnings) = loadResult ?: ConfigLoadResult(
-                    mutableMapOf<String, NPC>(),
-                    emptyList(),
-                    emptyList(),
-                )
-                val loadedCount = configs.size
-                // Keep working NPCs when replacements fail validation; removed files stay removed.
-                for (error in errors) {
-                    configs[error.sourceId] = npcs[error.sourceId] ?: continue
-                }
-
-                npcs.clear()
-                npcs.putAll(configs)
-                val keptCount = npcs.size - loadedCount
-
-                if (errors.isNotEmpty()) {
-                    logger.warning("Encountered ${errors.size} config error groups while reloading (trigger=$trigger).")
-                }
-                logger.info(
-                    "Reload complete (trigger=$trigger): loaded=$loadedCount, kept=$keptCount, total=${npcs.size}"
-                )
-
-                deliverReloadResult(
-                    ConfigReloadResult(
-                        loadedCount = loadedCount,
-                        keptCount = keptCount,
-                        errors = errors,
-                        throwable = null,
-                        warnings = warnings,
-                    ),
-                    callback
-                )
-            } finally {
-                configReloadInProgress.set(false)
+    /** Runs the migrations, then loads the NPCs now and whenever they change. */
+    private fun connectDatabase() {
+        val db = SneakyDBProvider.getApi()
+        db.migrate(IDENTIFIER, SneakyNPCs::class.java).whenComplete { _, failure ->
+            onMain {
+                if (failure != null) logger.severe("The database migrations failed, so there are no NPCs until a restart: ${(failure.cause ?: failure).message}")
+                else startContent(db)
             }
         }
     }
 
-    private fun deliverReloadResult(
-        result: ConfigReloadResult,
-        callback: ((ConfigReloadResult) -> Unit)?,
-    ) {
-        if (callback == null) return
-        if (Bukkit.isPrimaryThread()) {
-            callback(result)
-            return
-        }
-
-        server.scheduler.runTask(this, Runnable {
-            callback(result)
-        })
+    private fun startContent(db: SneakyDBApi) {
+        val server = ServerUtil.getServerId()?.takeIf { it in MAIN_SERVERS }
+        val npcs = NpcContent(NpcStore(db), LiveServerThings(money), ContentHost(server))
+        content = npcs
+        // the first connect loads everything; so does every later one, as notifications in between are lost
+        subscription = db.listen(CHANNEL, { id -> onMain { if (MagicSpells.isLoaded()) npcs.load(id) } }) { onMain { loadNpcs(thingsChanged = false) } }
     }
 
-    private fun closeOpenNpcGuis() {
-        val closeTask = Runnable {
-            for (player in server.onlinePlayers) {
-                val gui = player.openInventory.topInventory.holder as? NPCGui ?: continue
-                gui.closeAllLevels()
+    /** Loads every NPC, once MagicSpells has its items and spells: its event calls this otherwise. */
+    private fun loadNpcs(thingsChanged: Boolean) {
+        if (MagicSpells.isLoaded()) content?.loadAll(thingsChanged)
+    }
+
+    /** `/sneakynpcs reload`: reads everything again. False when there is no database to read. */
+    fun reloadNpcs(done: (LoadReport) -> Unit): Boolean {
+        val npcs = content ?: return false
+        npcs.loadAll(thingsChanged = true, done)
+        return true
+    }
+
+    private fun onMain(task: () -> Unit) {
+        try {
+            server.scheduler.runTask(this, Runnable { if (isEnabled) task() })
+        } catch (_: IllegalPluginAccessException) {
+            // disabled meanwhile
+        }
+    }
+
+    private inner class ContentHost(override val reportsAs: String?) : NpcContent.Host {
+        override fun onMain(task: () -> Unit) = this@SneakyNPCs.onMain(task)
+        override fun retryLater(task: () -> Unit) { server.scheduler.runTaskLater(this@SneakyNPCs, Runnable(task), 20L * 30) }
+        override fun catalogue() = Catalogue.build(money)
+
+        override fun loaded(report: LoadReport) {
+            if (report.failure != null) return logger.log(Level.SEVERE,
+                if (report.retries) "The NPCs couldn't be read from the database; trying again in 30 seconds" else "The NPCs couldn't be loaded and stay as they were", report.failure)
+            for (status in report.statuses.filter { it.problems.isNotEmpty() }) {
+                val message = LoadMessages.problems(status, status.id in report.kept)
+                if (status.loaded) componentLogger.warn(message) else componentLogger.error(message)
             }
+            val broken = report.statuses.count { !it.loaded }
+            if (!report.everything) return logger.info("Reloaded ${report.statuses.joinToString { it.id }.ifEmpty { "a deleted NPC" }}")
+            logger.info("Loaded ${report.statuses.size - broken} NPCs, $broken can't be read (${report.kept.size} of them stay as they were)")
+            val offers = report.availability
+            logger.info("Shop offers for ${offers.shopDate}: ${offers.visibleOfferIds.size} visible, ${offers.hiddenOfferIds.size} hidden, ${offers.randomGroupCount} random groups")
+            offers.randomGroupSelections.forEach { logger.info("Shop offer random group for ${offers.shopDate}: ${it.groupId} -> ${it.selectedItemId}") }
         }
 
-        if (Bukkit.isPrimaryThread()) {
-            closeTask.run()
-            return
-        }
-
-        server.scheduler.runTask(this, closeTask)
+        override fun trouble(what: String, failure: Throwable) = logger.log(Level.WARNING, "$what failed", failure)
     }
 
-    data class ConfigReloadResult(
-        val loadedCount: Int,
-        val keptCount: Int,
-        val errors: List<ConfigErrorInfo>,
-        val throwable: Throwable?,
-        /** Config warnings. Unlike [errors], they don't make reload keep the previous version of an NPC. */
-        val warnings: List<ConfigErrorInfo> = emptyList(),
-    )
-
-    private class MagicSpellsListener(private val plugin: SneakyNPCs) : Listener {
+    /** Items, spells and variables may have changed, and with them what the NPCs can offer. */
+    private inner class ItemListener : Listener {
         @EventHandler
         fun onMagicSpellsLoaded(event: MagicSpellsLoadedEvent) {
-            if (event.plugin.name != "MagicSpells") return
-            plugin.reloadNpcConfigs("MagicSpellsLoadedEvent")
+            if (event.plugin.name == "MagicSpells") content?.loadAll(thingsChanged = true)
         }
+
+        @EventHandler
+        fun onItemsChanged(event: SneakyItemsDefinitionsChangedEvent) = loadNpcs(thingsChanged = true)
     }
 
     companion object {
         const val IDENTIFIER = "sneakynpcs"
         const val AUTHORS = "Team Sneakymouse"
         const val VERSION = "1.0"
+        /** save_npc and delete_npc notify it with the NPC's id. */
+        private const val CHANNEL = "sneakynpcs"
+        /** The servers that fill npc_status and catalogue; others on their databases only read. */
+        private val MAIN_SERVERS = setOf("dev-main", "staging", "live")
         private lateinit var instance: SneakyNPCs
 
         fun getInstance(): SneakyNPCs {

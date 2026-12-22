@@ -4,7 +4,6 @@ import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.NoOpInventoryTransactionLogger
 import com.danidipp.sneakynpcs.NpcWalletConfig
 import com.danidipp.sneakynpcs.PlayerData
-import com.danidipp.sneakynpcs.menus.BankMenu
 import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.money.FakeEconomy
 import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.GOLD
@@ -47,7 +46,7 @@ class DragonCoinPurchaseTest {
     private val eco = FakeEconomy()
     private val dc = Unlocks()
     private val wrap = Wrap()
-    private val npc = NPC("merchant", "merchant", false, NpcWalletConfig("gold", 10L, 60L, 1L), BankMenu())
+    private val npc = NPC("merchant", "Merchant", style = "merchant", wallet = NpcWalletConfig("gold", 10L, 60L, 1L))
     private val data = PlayerData(UUID.randomUUID(), mutableSetOf(), mutableMapOf(), mutableMapOf(), mutableMapOf())
     private val tag = GiftTag("red", "Jimmy", "Santa")
     private lateinit var player: PlayerMock

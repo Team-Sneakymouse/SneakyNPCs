@@ -1,18 +1,15 @@
 package com.danidipp.sneakynpcs.menus
 
-import com.danidipp.sneakynpcs.NPCGui
-import com.danidipp.sneakynpcs.PlayerData
 import com.danidipp.sneakynpcs.ShopItemLimitConfig
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.ShopItemRequirement
 import com.sneakyitems.util.magicitems.MagicItem
-import org.bukkit.entity.Player
-import org.bukkit.event.inventory.InventoryClickEvent
 import java.util.Locale
 
 data class ShopMenuItem(
     val itemId: String,
     val magicItem: MagicItem,
+    /** The offer's id: a player's remaining stock is saved under it. */
     val stockEntryId: String,
     val buyStacks: Boolean,
     val requirements: List<ShopItemRequirement>,
@@ -20,8 +17,6 @@ data class ShopMenuItem(
     val price: ShopPrice,
     /** The price before the discount, shown struck through; null when the offer has no discount. */
     val regularPrice: ShopPrice? = null,
-    /** The price comes from the NPC config, so the item's own lore doesn't show it: the shop adds a cost line. */
-    val priceFromConfig: Boolean = false,
     val limits: ShopItemLimitConfig?,
 )
 
@@ -39,13 +34,5 @@ internal fun <T> shopOfferPage(offers: List<T>, requestedPage: Int, pageSize: In
     return ShopOfferPage(page, offers.drop(page * pageSize).take(pageSize))
 }
 
-/**
- * A shop's offers. NPC Screens 3 ([com.danidipp.sneakynpcs.screens3.Npc3Screen]) shows and sells them; this menu never
- * opens as a chest menu any more.
- */
-class ShopMenu(
-    internal val items: List<ShopMenuItem>,
-) : NPCMenu(MenuType.SHOP) {
-    override fun open(gui: NPCGui, player: Player, playerData: PlayerData?) {}
-    override fun onClick(gui: NPCGui, event: InventoryClickEvent) {}
-}
+/** A shop's offers as they are for sale today. [id] is unique in the NPC. */
+class ShopMenu(val id: String, internal val items: List<ShopMenuItem>)

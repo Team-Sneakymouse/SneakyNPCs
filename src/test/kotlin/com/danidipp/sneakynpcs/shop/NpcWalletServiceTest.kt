@@ -4,7 +4,6 @@ import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.NpcWalletConfig
 import com.danidipp.sneakynpcs.NpcWalletState
 import com.danidipp.sneakynpcs.PlayerData
-import com.danidipp.sneakynpcs.menus.CustomMenu
 import com.danidipp.sneakynpcs.money.FakeEconomy
 import java.util.UUID
 import kotlin.test.Test
@@ -143,15 +142,14 @@ class NpcWalletServiceTest {
     private fun npc(walletMax: Long = 10L): NPC {
         return NPC(
             id = "merchant",
+            name = "Merchant",
             style = "merchant",
-            friendship = false,
             wallet = NpcWalletConfig(
                 currencyId = "gold",
                 max = walletMax,
                 restockIntervalSeconds = 60L,
                 restockAmount = 1L
             ),
-            rootMenu = CustomMenu("root")
         )
     }
 }

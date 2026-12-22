@@ -1,6 +1,6 @@
 # NPC dialogue (Talk)
 
-An NPC with a dialogue file gets a **Talk** row at the top of its NPC Screens hub. Talking opens the talk screen: the
+An NPC whose document has a `dialogue` and a `talk` row ([npc-content.md](npc-content.md)) can be talked to. Talking opens the talk screen: the
 NPC's portrait, their words typing out beside it with a little voice blip every few letters, and then two or three
 answers. Two answers show as side-by-side cards, three as stacked numbered bars, one as a single bar. A click skips the
 typing; long speech runs onto pages with "Click to continue". Esc goes back to the hub, the X leaves.
@@ -9,17 +9,17 @@ typing; long speech runs onto pages with "Click to continue". Esc goes back to t
 
 ## Making a dialogue
 
-1. Open `tools/dialogue-editor/index.html` in Chrome or Edge (double-click it, or serve the folder with
-   `python -m http.server -d tools/dialogue-editor` if your browser blocks local files).
-2. **Open dialogue folder** and pick `src/main/resources/dialogue` in this checkout. Every `*.json` there loads.
-   **New dialogue** asks for the NPC id (as in `npc/<id>.yml`); the file is `<id in lower case>.json`.
-3. Build the tree: drag a node's header to move it, drag an answer's dot onto a node to link it (drop on empty space
-   for a new node), scroll to zoom, drag the background to pan. Edit the selected node on the right.
-4. The preview on the right is the real screen: the same art, portraits, font widths, wrapping and timing as the
-   plugin. **Play node** types the node out with its voice. **Playtest** walks the whole conversation as a character
-   would, with flags, once-only answers and rewards remembered until **Reset memory**.
-5. **Save** (Ctrl+S) writes the file. Commit and push SneakyNPCs; the file ships in the jar (no config on the server),
-   so it's live on dev after the next restart.
+Dialogues are in the database, in their NPC's document; the Dashboard's NPCs page edits them. Without it, export the
+documents, change them, check them, and save them on Dev with `save_npc` ([npc-content.md](npc-content.md)):
+
+```bash
+psql ... -Atc "SELECT jsonb_object_agg(id, document) FROM sneakynpcs.npcs" > npcs.json
+python tools/dialogue-check.py npcs.json
+```
+
+The checker wants every NPC at once: it checks links, answers, page fit, unreachable nodes, once ids across NPCs, item
+ids against `tools/dialogue-editor/known-items.txt`, takes without has, repeatable +rep and quests that can't be turned
+in. `--layout` lays the trees out for the Dashboard's editor.
 
 `/sneakynpcs talk <npc> [player]` opens a conversation directly; `/sneakynpcs talkreset [player] [npc]` forgets the
 current character's once-only answers and heard nodes (and, without an npc, their flags) for testing.
@@ -31,17 +31,15 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 - The 20 UR beach NPCs (Citizens 420-439, ids `Ur<Name>`, 2026-12-03): Unforgotten Realms characters on holiday in
   Thalassa, loyal to Monica's Grand Paladin Order; 12-14 quests and 118-169 nodes each, written from deep lore research on
   Rob's UR wiki. Research notes per character in the workspace `skins/quests/<slug>/lore.md`, overview
-  `skins/quests/overview.html` (`build_overview.py`). Registered by talk-only `npc/Ur*.yml` on dev (`rootMenu: custom`),
-  bound to their Citizens NPCs by `/npcsync apply ur_beach` (SneakyHoldover `click` key). Some files read each other's
+  `skins/quests/overview.html` (`build_overview.py`). They are
+  bound to their Citizens NPCs by `/npcsync apply ur_beach` (SneakyHoldover `click` key). Some read each other's
   flags (Galen's Nisovin census, Templeton/Phinease medicine, Lann watching Sallazhar).
-- `python tools/dialogue-check.py src/main/resources/dialogue/*.json [--layout]` checks every file (links, answers, page fit, unreachable nodes, once ids across files, item ids against `tools/dialogue-editor/known-items.txt`, takes without has, repeatable +rep, quests that can't be turned in) and can lay the trees out for the editor.
 - The editor's playtest has a **Carrying** box (`item-goo x3, item-bowl`) for `has` checks; `take` removes from it. Actions have a **once** box.
 
-## File format
+## Format
 
 ```json
 {
-  "npc": "CarlTheKobold",
   "label": "Talk", "hint": "Have a word with Carl",
   "voice": { "sound": "minecraft:block.note_block.bit", "pitch": 1.45, "variance": 0.18, "volume": 0.45, "every": 2 },
   "speed": 1,
@@ -67,7 +65,7 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 - **Daily chat** (Rob, 2026-12-03): an entry with `also` picks a random chat from `also` only the first time a
   character talks to that NPC each day; after that the talk opens straight at the entry's own `node` (the Jimmys'
   main menu). The chats are still there through an answer whose `next` is **`@chat`** ("Let's chat", "How's life"):
-  it picks one of the last `also` entry's nodes or of the file's **`chat`** list (`"chat": ["news"]`, the topic that
+  it picks one of the last `also` entry's nodes or of the dialogue's **`chat`** list (`"chat": ["news"]`, the topic that
   answer used to lead to). Every Jimmy's main menu has a "Quests and Shop" answer (`@hub`, back to the NPC's hub).
 - **alt** on a node: other ways to say its `text` (`"alt": ["...", "..."]`); each visit picks one at random. Good for
   the hub line you hear every time.
@@ -82,12 +80,14 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   flag) and the hub's Quests row need a carried Questing License (SneakyWishes type `questing`, read through
   `%sneakywishes_license_questing%`). Without one they show **[Need Questing License!]** in red and clicking plays
   `lom:fail_wrong`; pick another answer. Monica Rupert killing you voids the license.
+- **Empty isn't left out:** a key of an entry, node, answer, condition or action that is there but null or blank makes the
+  document unreadable (only `text` and `next` may be blank), so a slip never lifts a check, a cost or a limit.
 - **once** on an answer: once per character (keyed by its `id`, so never reuse an id or change a shipped one).
   **once** on a node: its `do` actions run only the first time a character hears it.
 - **daily** on an answer (`"daily": 5`, Rob, 2026-12-04): picked at most that many times per character per day,
   then it's gone until tomorrow; the tooltip says how many are left today. Counts reset with **Reset memory**.
   Cecilia Briggs' SEXY ball uses it (5 a day).
-- **if** conditions: `flag` / `noflag` (`flag`), `rep` (`min`, `max`, reputation with this NPC), `permission`,
+- **if** conditions: `flag` / `noflag` (`flag`), `rep` (`min`, `max` or both, reputation with this NPC), `permission`,
   `tag` (a `/chartag` key, `not: true` to invert), `chance` (`percent`), `has` (`item`: MagicItem id, `amount`:
   the character carries at least that many).
 - **chance** is rolled once per character, NPC, spot (that entry or answer, and the condition's place in its list) and
@@ -115,8 +115,11 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   per tick (1 = 20 a second). Text pauses after `. ! ?` and `, ; :`.
 - **editor**: node positions for the editor; the plugin ignores them.
 - **quests**: titles and summaries for the quest log (see "Quest log" below).
+- **questOrder** (`["brick_q_lunch", "xq_book_carry"]`): the order of this NPC's quests in the quest log. The database
+  keeps no order of keys, so a quest that isn't in it comes after the others, in no fixed order.
 
-The NPC's name, title and portrait come from `src/main/resources/npc3/screens.yml`, as on the hub.
+An unknown condition or action, or one without its field, makes the whole document unreadable; a link to a missing node
+is only reported. The NPC's name, title and portrait are its document's, as on the hub.
 
 ## Quests and turn-ins
 
@@ -125,7 +128,7 @@ real items: when a character comes back **carrying** them, that Jimmy opens with
 gated on taken, not done and `has`), and handing them over leads to a once-only answer that takes the items, pays the
 reward and sets `_done`. Older payoffs (the Slums/Brickton/Royal check-ins, Goat Town's lawn and wine, Moonbay's snail
 and birthday, Southshire's casino, Sticky's cheese and love letter, Darkvale's tapes, Dwarven's doll) also need and
-take the items now. `python tools/dialogue-turnin.py <file> <spec.json>` adds turn-ins from a short spec (see its
+take the items now. `python tools/dialogue-turnin.py <document.json> <spec.json>` adds turn-ins from a short spec (see its
 docstring); the specs used for the Jimmys are in `tools/turnin-specs/`. The checker errors on a `_taken` flag
 that nothing reads and on an answer that sets a quest `_done` without taking anything.
 
@@ -135,8 +138,8 @@ Rob (2026-12-03): the hub's **Sell goods** row is now **Quests** (selling stays 
 Quests, Browse wares**, then tailor/bank/external rows ("Pay taxes" is never shown). The old "Work" row (the legacy quest menu) is gone and
 spare rows stay empty (no Farewell; the X closes). Talk, Quests and Browse wares have their own icons
 (`lom:npc3_icon_talk/quests/wares`, drawn by `tools/npc3_art.py` `hub_icons`, sheet `docs/npc3_hub_icons.png`); a
-`screens.yml` `icons` entry (e.g. a district crest) still wins. Quests shows for NPCs with a shop or with quests in
-their dialogue. The quest log names an NPC by title + name when the name is shared ("Royal Jimmy").
+row's own `icon` (e.g. a district crest) wins. The document lists the rows; an NPC with a shop or with quests in its
+dialogue should have a `quests` row. The quest log names an NPC by title + name when the name is shared ("Royal Jimmy").
 
 - **Quests row**: if this NPC has a quest the character can hand in now (taken, not done, carries every `has` item of
   its turn-in), the talk opens straight at the turn-in node. Otherwise it opens the quest log. Its hint line says
@@ -153,16 +156,16 @@ their dialogue. The quest log names an NPC by title + name when the name is shar
   log for it and it should be hand inable"): the rivalry arcs run on plain flags (`jfeud_*` and a few others), so a
   `quests` entry can name its own flags: `"xq_book_carry": { "title", "summary", "taken": "jfeud_book_carry", "done":
   "jfeud_book_ms", "at": "JimmyMagicSchool" }`. `taken` (one flag or a list) must all be set, any `done` flag finishes
-  it, `at` is the NPC it's handed in at (default the file's own), `node` (optional, one or a list) the hand-in node there;
-  by default the `at` file's entries that open on every `taken` flag, and the first whose flags pass for the character
+  it, `at` is the NPC it's handed in at (default the dialogue's own), `node` (optional, one or a list) the hand-in node there;
+  by default the `at` NPC's entries that open on every `taken` flag, and the first whose flags pass for the character
   wins. These go in `Dialogue.steps` (not `quests`); `QuestBook.active` lists them under the hand-in NPC, so the log says
   "Magic School Jimmy" and that Jimmy's Quests row opens the arrival scene. Without `has` checks a step is ready as soon
   as it's taken (talking to the NPC is the hand-in). The arc's flags are untouched, so its scenes work as before. 60
   steps across the 11 Jimmys (ids `xq_*`); the checker verifies their flags are set somewhere and their hand-in exists.
-- **Titles**: each file's optional `quests` block, `"quests": { "<quest id>": { "title": "...", "summary": "..." } }`.
+- **Titles**: each dialogue's optional `quests` block, `"quests": { "<quest id>": { "title": "...", "summary": "..." } }`.
   All 124 Jimmy quests have one. Titles must fit 84 px (about 22 letters), summaries 3 lines of 156 px (about 120
-  letters); the checker enforces both and errors on a quest missing from a file that has the block. Without a title the
-  log shows the id ("brick_q_lunch" -> "Lunch"). The editor keeps the block when it saves.
+  letters); the checker enforces both and errors on a quest missing from a dialogue that has the block. Without a title the
+  log shows the id ("brick_q_lunch" -> "Lunch").
 - **No crafting** (Rob, 2026-12-03): players collect the items and bring them to the NPC. A craft screen was built and
   removed the same day.
 - Art: `tools/npc3_art.py` `questlog()` (glyphs E209-E20A, appended after the talk art); preview
@@ -177,7 +180,7 @@ Rob: a quest item every NPC sells, a 3D book that opens a book-style quest log.
   `resources/quests/blueprint/questing_journal.bbmodel` + `configuration/questing_journal.yml`, generated by
   `tools/authoring/questing_journal/build_model.py` there.
 - **Sold by every NPC**: `Npc3Screen.visibleOffers()` adds a hard-coded offer (5 gold, no stock limit) at the end of
-  the NPC's **first** shop, unless that shop already lists the item. It goes through the normal
+  the NPC's **first** shop, unless that shop already lists the item or the document says `"journal": false`. It goes through the normal
   `ShopTransactionService.purchase`. NPCs without a shop don't sell it.
 - **Using it**: right-click (not on an entity, so NPCs still open their hub) opens `screens3/Npc3Journal.kt`: the
   quest log drawn as an open book in the opengui3 title-art style (chest title glyphs + `Npc3Mask`, like
@@ -230,11 +233,12 @@ Each answer picked is reported as `sneakynpcs.talk_choice`: actor the player, ta
 
 ## Code
 
-- `talk/Dialogue.kt`: file model and loader (checks broken links, too many answers, repeated once ids; warnings in the console).
+- `talk/Dialogue.kt`: the model, read from the NPC's document (what it finds wrong is in `npc_status` and the console).
 - `talk/DialogueMemory.kt`: per-character memory.
 - `screens3/Npc3Talk.kt`: the screen, typewriter, voice, clicks, conditions and actions. It grows the text by retitling
   the open window (`Npc3Mask.retitle`, from SneakyBirds), so the cursor never recentres.
 - `screens3/Npc3TalkLayout.kt`: layout numbers and wrapping, in step with `tools/npc3_art.py` (`TALK_*`, `talk_wrap`)
-  and the editor (which reads the numbers from `npc3-assets.js`).
+  and the Dashboard's editor (which reads the numbers from `npc3-assets.js`).
 - Art: `tools/npc3_art.py` draws the talk window (`talk_top`, `talk_bottom_0..3` = typing, 1, 2, 3 answers; glyphs
-  E204-E208) and writes `tools/dialogue-editor/npc3-assets.js`. Rerun it after art or font changes.
+  E204-E208) and writes `tools/dialogue-editor/npc3-assets.js`, which the Dashboard's editor draws with. Rerun it after art or
+  font changes.

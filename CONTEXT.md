@@ -1,35 +1,43 @@
 # SneakyNPCs
 
-SneakyNPCs defines configurable in-game NPC interactions for quests, shops, reputation, taxes, tailoring, and external menu actions.
+SneakyNPCs defines in-game NPC interactions for conversations, quests, shops, reputation, tailoring, banking, and external actions.
 
 ## Language
 
 **NPC**:
-A configured in-game persona that players interact with through menus, shops, quests, taxes, tailoring, or external actions. An NPC is not the live Minecraft entity or mob instance.
+An in-game persona that players interact with through conversations, shops, quests, tailoring, or external actions. An NPC is not the live Minecraft entity or mob instance.
 _Avoid_: Mob, entity, villager, character
 
+**NPC Document**:
+The one JSON document in the database that says everything about an NPC. Each saved version is a revision.
+_Avoid_: NPC file, config, YAML
+
+**Publish**:
+Copying an NPC Document from Dev's database to Live's.
+_Avoid_: Deploy, release
+
+**Import**:
+The one-time conversion of the old NPC files into NPC Documents, when a main server first starts on an empty database.
+_Avoid_: Migration (that is a change of the tables)
+
+**Hub**:
+The first window of an NPC: portrait, Reputation, wallets and up to four Hub Rows.
+_Avoid_: Main GUI, home screen, root menu, selection menu
+
+**Hub Row**:
+One choice on the Hub: talk, quests, a shop, the tailor, the bank or an external action, in the NPC Document's order.
+_Avoid_: Option, submenu
+
 **Menu**:
-A player-facing interaction screen or action node attached to an NPC. Menus include selection, quest, shop, custom, external, tailor, taxes, and bank interactions.
+The chest window behind a tailor Hub Row, or the hand-off behind an external one.
 _Avoid_: GUI, inventory screen
 
-**Root Menu**:
-The entry menu for an NPC interaction, from which any nested menus are reached.
-_Avoid_: Main GUI, home screen
-
-**Selection Menu**:
-A menu whose purpose is to present choices that lead to other menus. Other menu types may also lead to child menus when their own domain requires it.
-_Avoid_: Main menu, hub, submenu selector
-
-**Child Menu**:
-A menu reached from another menu during an NPC interaction.
-_Avoid_: Submenu, nested GUI
-
 **Shop Menu**:
-A menu where players buy offered items from an NPC and may sell eligible items to that NPC.
+A Hub Row's shop, where players buy offered items from an NPC and may sell eligible items to that NPC.
 _Avoid_: Store, market, vendor GUI
 
 **Shop Offer**:
-A configured item listing in a Shop Menu that the NPC sells to the player, including its purchasable item, price, requirements, and stock limits.
+An item listed in a Shop Menu for the player to buy, with its price, requirements, and stock limits. Its id never changes: a player's Stock is saved under it.
 _Avoid_: Shop item, listing, product
 
 **Sellable Item**:
@@ -69,15 +77,15 @@ The currency amount required to Purchase a Shop Offer.
 _Avoid_: Value
 
 **Discount**:
-A configured reduction of a Shop Offer's Price, either a percent off or a set lower amount in the same currency. The shop charges the reduced Price and shows the regular one struck through.
+A reduction of a Shop Offer's Price, either a percent off or a set lower amount in the same currency. The shop charges the reduced Price and shows the regular one struck through.
 _Avoid_: Sale, on sale, markdown
 
 **Shop Offer Availability**:
-A config-load condition set that determines whether a Shop Offer is shown in a Shop Menu at all, independent of player-specific requirements and Stock. A Shop Offer is available when any of its availability conditions are true.
+A set of conditions, evaluated when the NPC loads, that determines whether a Shop Offer is shown in a Shop Menu at all, independent of player-specific requirements and Stock. A Shop Offer is available when any of its availability conditions are true.
 _Avoid_: Requirement, stock, visibility rule
 
 **Disabled Shop Offer**:
-A configured Shop Offer intentionally hidden from a Shop Menu while retained for future use, placeholders, or reference.
+A Shop Offer marked `disabled`, intentionally hidden from a Shop Menu while retained for future use, placeholders, or reference.
 _Avoid_: Removed offer, unavailable stock, failed requirement
 
 **Shop Date**:
@@ -85,7 +93,7 @@ The calendar date used to evaluate Shop Offer Availability, based on a fixed UTC
 _Avoid_: Server date, local date, reset time
 
 **Random Availability Group**:
-A set of Shop Offers where exactly one member is chosen uniformly at config load, seeded with the Shop Date, to satisfy the random-group availability condition. Other Shop Offer Availability conditions may still make other members available.
+A set of Shop Offers where exactly one member is chosen uniformly when the NPC loads, seeded with the Shop Date, to satisfy the random-group availability condition. Other Shop Offer Availability conditions may still make other members available.
 _Avoid_: Weighted group, eligibility pool, random requirement
 
 **Payout**:
@@ -117,15 +125,15 @@ An item required to complete a Quest.
 _Avoid_: Requirement, turn-in item
 
 **Quest**:
-A single completable step in an NPC's ordered quest sequence.
-_Avoid_: Questline
+Something an NPC asks for in conversation; the quest log lists it until it is handed in.
+_Avoid_: Questline, job
 
-**Quest Chain**:
-An NPC's ordered sequence of Quests.
-_Avoid_: Questline
+**Job**:
+A step of an NPC's old ordered quests, of which only the id is still used: a command marks it finished and a placeholder names the Active Job. Both still call it a quest.
+_Avoid_: Quest
 
-**Active Quest**:
-The first incomplete Quest in a Quest Chain.
+**Active Job**:
+The first incomplete Job of an NPC.
 _Avoid_: Current quest
 
 **Quest Reward**:
@@ -136,10 +144,6 @@ _Avoid_: Prize, completion output
 A player's standing with one NPC. A player with no recorded standing for an NPC has zero Reputation with that NPC.
 _Avoid_: Friendship, global reputation
 
-**Custom Menu**:
-A menu that opens a configured custom GUI by id.
-_Avoid_: External menu
-
 **External Menu**:
 A menu action that hands the player off to an interaction outside SneakyNPCs, by casting a MagicSpell or running a console command.
 _Avoid_: Custom menu, spell menu
@@ -147,10 +151,6 @@ _Avoid_: Custom menu, spell menu
 **Tailor Menu**:
 A menu where a player pays to edit clothing through the tailor service.
 _Avoid_: Mannequin menu, clothing GUI
-
-**Taxes Menu**:
-The tax counter. There is no tax in the first version of the economy, so NPC Screens 3 never shows a row for it (Rob, 2026-12-16).
-_Avoid_: Tax shop, writ shop
 
 **Bank Menu**:
 The bank counter. It opens the Bank Page, where a player puts carried coins and Bank Notes into their bank and takes them out of it; what the bank is short of comes out of the wallet of the character they wear. An arrow between the two balances moves an amount from one to the other. The coins and notes on it are fixed in code (`BankRules`); their worth is the economy's.

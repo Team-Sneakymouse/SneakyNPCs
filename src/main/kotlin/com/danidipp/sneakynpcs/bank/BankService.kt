@@ -119,7 +119,7 @@ class BankService(private val plugin: SneakyNPCs) {
     companion object {
         const val NO_CHARACTER = "You need to be playing a character."
         private const val NOT_LOADED = "Not loaded yet, try again in a moment."
-        private const val MISCONFIGURED = "That didn't work. Please tell Dani."
+        const val MISCONFIGURED = "That didn't work. Please tell Dani."
 
         /** Why nothing moved, short enough for the screen's line. */
         fun refusal(answer: Answer): String = when (answer) {

@@ -58,6 +58,9 @@ class SneakyNPCs : JavaPlugin() {
     lateinit var bankService: BankService
     /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
     lateinit var money: NpcMoney
+    /** The wallet's pages of special notes. */
+    lateinit var noteService: com.danidipp.sneakynpcs.bank.NoteService
+        private set
     /** The NPCs of the database; null until its migrations have run, and for good when they fail. */
     @Volatile
     private var content: NpcContent? = null
@@ -76,6 +79,9 @@ class SneakyNPCs : JavaPlugin() {
             return
         }
         money = NpcMoney(SneakyEconomy.books(), SneakyEconomy.counter(), SneakyEconomy.currencies(), logger)
+        noteService = com.danidipp.sneakynpcs.bank.NoteService(SneakyEconomy.notes()) { player, removed, added ->
+            if (removed.isNotEmpty() || added.isNotEmpty()) inventoryTransactionLogger.log(player, removed, added)
+        }
         persistenceManager = PersistenceManager(this)
         balanceService = BalanceService()
         // a requirement on an old money variable reads the player's bank through the economy

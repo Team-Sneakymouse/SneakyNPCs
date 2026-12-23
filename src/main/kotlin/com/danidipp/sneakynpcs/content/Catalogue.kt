@@ -7,6 +7,8 @@ import com.danidipp.sneakynpcs.shop.ShopPrices
 import com.danidipp.sneakynpcs.shop.StoredValue
 import com.google.gson.JsonObject
 import com.google.gson.JsonArray
+import com.sneakyeconomy.api.SneakyEconomy
+import com.sneakyeconomy.api.money.Currency
 import com.sneakyitems.util.magicitems.MagicItems
 import com.sneakyvariables.api.SneakyVariables
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
@@ -14,17 +16,21 @@ import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
 /** What NPC documents can name on this server, for the editors (docs/npc-content.md has the format). Main thread. */
 object Catalogue {
     fun build(money: NpcMoney): JsonObject = JsonObject().apply {
+        val currencies = priced(money.currencies.all(), SneakyEconomy.notes().kinds())
         add("items", items())
-        add("currencies", list(money.currencies.all().sortedBy { it.id() }) { currency ->
+        add("currencies", list(currencies.sortedBy { it.id() }) { currency ->
             add(JsonObject().apply {
                 addProperty("id", currency.id())
                 add("units", list(currency.units()) { add(it.id()) })
             })
         })
-        add("shopCurrencies", list(money.currencies.all().flatMap { it.units() }.map { it.id() } + ShopPrices.ITEM_PRICES.keys) { add(it) })
+        add("shopCurrencies", list(currencies.flatMap { it.units() }.map { it.id() } + ShopPrices.ITEM_PRICES.keys) { add(it) })
         add("portraits", list(Npc3Layout.portraits) { add(it) })
         add("variables", list((SneakyVariables.api().definitionNames() + MoneyVariables.names).distinct().sorted()) { add(it) })
     }
+
+    /** The currencies a price or a reward can be in: not the special notes of a wallet, which nothing pays with. */
+    internal fun priced(all: Collection<Currency>, notes: Collection<Currency>): List<Currency> = all.filter { it !in notes }
 
     private fun items() = JsonObject().apply {
         for ((id, item) in MagicItems.getMagicItems().toSortedMap()) {

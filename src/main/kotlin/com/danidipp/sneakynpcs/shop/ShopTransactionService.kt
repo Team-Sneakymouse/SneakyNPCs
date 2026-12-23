@@ -13,6 +13,7 @@ import com.nisovin.magicspells.MagicSpells
 import com.sneakyeconomy.api.ShortfallText
 import com.sneakyeconomy.api.money.Money
 import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
 import com.sneakyitems.util.magicitems.MagicItems
 import java.math.BigInteger
 import org.bukkit.Bukkit
@@ -73,7 +74,7 @@ class ShopTransactionService(
         val amount = money.price(price.currencyId, price.amount.toLong())
             ?: return ChargeResult("This action has an invalid currency.")
         if (!amount.isPositive) return ChargeResult()
-        val answer = money.charge(player.uniqueId, amount)
+        val answer = money.charge(player.uniqueId, amount, bought = NpcMoney.Bought("Tailor", ""))
         val (message, lines) = moneyFailure(player, amount, answer) ?: return ChargeResult()
         return ChargeResult(message, lines)
     }
@@ -133,7 +134,7 @@ class ShopTransactionService(
         if (dc.has(player, shopItem.itemId)) return PurchaseResult.Failure(DragonCoinUnlocks.OWNED)
         resolveEffectivePurchaseQuantity(playerData, npc.id, shopItem.stockEntryId, shopItem.limits, 1)
             ?: return PurchaseResult.Failure("This item is sold out.")
-        return pay(player, shopItem, 1) {
+        return pay(player, npc, shopItem, 1) {
             val before = PurchasedSlots.amounts(player.inventory.storageContents)
             if (!dc.unlock(player, shopItem.itemId)) return@pay DragonCoinUnlocks.UNAVAILABLE
             countStock(playerData, npc, shopItem)
@@ -162,7 +163,7 @@ class ShopTransactionService(
         try {
             val present = giftWrap.wrap(player, shopItem.magicItem.itemStack.clone().apply { amount = 1 }, tag, giftId)
                 ?: return PurchaseResult.Failure(DragonCoinUnlocks.NO_GIFTS)
-            return pay(player, shopItem, 1) {
+            return pay(player, npc, shopItem, 1) {
                 handedOver = true
                 player.inventory.addItem(present.clone()).values.forEach { drop(player, it) }
                 countStock(playerData, npc, shopItem)
@@ -194,7 +195,7 @@ class ShopTransactionService(
             return PurchaseResult.Failure("Not enough inventory space.")
         }
         // null when handed over, otherwise why not; a purchase on a card takes back what arrived, any other drops what doesn't fit
-        return pay(player, shopItem, effectiveQuantity) { onCard ->
+        return pay(player, npc, shopItem, effectiveQuantity) { onCard ->
             deliver(player, playerData, npc, shopItem, purchasableStack, effectiveQuantity, takeBack = onCard, landed)
         }
     }
@@ -203,7 +204,7 @@ class ShopTransactionService(
      * Takes the price of [effectiveQuantity] of [shopItem] and hands them over with [deliver] (told whether a card paid):
      * null when handed over, otherwise why not.
      */
-    private fun pay(player: Player, shopItem: ShopMenuItem, effectiveQuantity: Int, deliver: (Boolean) -> String?): PurchaseResult {
+    private fun pay(player: Player, npc: NPC, shopItem: ShopMenuItem, effectiveQuantity: Int, deliver: (Boolean) -> String?): PurchaseResult {
         val totalAmount = shopItem.price.amount.toLong() * effectiveQuantity.toLong()
         if (totalAmount < 0L) return PurchaseResult.Failure("Invalid configured price.")
 
@@ -222,7 +223,9 @@ class ShopTransactionService(
             override fun credit(card: String, gold: Long) = creditCards.refund(player, card, gold)
         }
         var undelivered = "Not enough inventory space."
-        val answer = money.buy(player.uniqueId, price, cards) { onCard -> deliver(onCard)?.also { undelivered = it } == null }
+        val name = PlainTextComponentSerializer.plainText().serialize(shopItem.magicItem.itemStack.effectiveName())
+        val bought = NpcMoney.Bought(npc.name, "$name x$effectiveQuantity")
+        val answer = money.buy(player.uniqueId, price, cards, bought) { onCard -> deliver(onCard)?.also { undelivered = it } == null }
         return when (answer) {
             is Answer.Done -> PurchaseResult.Success(effectiveQuantity)
             is Answer.OnCard -> PurchaseResult.Success(effectiveQuantity, CardCharge(answer.card, creditCards.cardName(answer.card), answer.gold))

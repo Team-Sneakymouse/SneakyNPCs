@@ -135,11 +135,12 @@ class NpcMoney(
      * arrived. A coin price goes on a carried card that takes all of it, if [cards] has one; otherwise carried cash, then
      * the worn character's wallet (a player currency: their bank) pay into `world/sneakynpcs:buy`. Nothing is handed over
      * before the payment went through. A card's charge for what can't be handed over is credited back; cash and wallet
-     * money are not given back, as on main. [price] must be more than nothing.
+     * money are not given back, as on main. [price] must be more than nothing. When someone else pays what [player] buys
+     * (a payer of the economy: Mommy's Credit Card), no card of theirs is charged. [bought] says what it is, for whoever pays.
      */
-    fun buy(player: UUID, price: Money, cards: Cards?, deliver: (onCard: Boolean) -> Boolean): Answer {
+    fun buy(player: UUID, price: Money, cards: Cards?, bought: Bought? = null, deliver: (onCard: Boolean) -> Boolean): Answer {
         if (wallet(player) == null) return Answer.NoCharacter
-        if (price.currency() == coin && cards != null) {
+        if (price.currency() == coin && cards != null && !othersPay(player, price, bought)) {
             val gold = Math.floorDiv(price.amount() + goldUnits - 1, goldUnits)
             val card = cards.charge(gold)
             if (card != null) {
@@ -148,7 +149,7 @@ class NpcMoney(
                 return Answer.Undelivered
             }
         }
-        val charged = charge(player, price, BUY)
+        val charged = charge(player, price, BUY, bought)
         if (charged !is Answer.Done) return charged
         return if (deliver(false)) charged else Answer.Undelivered
     }
@@ -157,10 +158,10 @@ class NpcMoney(
      * [player] pays [price] into `world/<reason>`: carried cash, then the wallet (a player currency: the bank). A payment
      * the economy refuses (not one the player is merely short for) is logged: who, how much and why.
      */
-    fun charge(player: UUID, price: Money, reason: String = BUY): Answer {
+    fun charge(player: UUID, price: Money, reason: String = BUY, bought: Bought? = null): Answer {
         if (wallet(player) == null) return Answer.NoCharacter
         val paid = try {
-            counter.charge(Charge.of(player, price, Account.world(reason), reason))
+            counter.charge(chargeOf(player, price, reason, bought))
         } catch (e: RuntimeException) {
             return failed("charging $player $price for $reason", e)
         }
@@ -169,6 +170,22 @@ class NpcMoney(
         }
         if (!paid.paid()) return paid.refused().map<Answer> { Answer.Refused(it) }.orElse(Answer.Short(paid.missing()))
         return Answer.Done()
+    }
+
+    /** What is bought and from whom, in words. */
+    data class Bought(val merchant: String, val what: String)
+
+    private fun chargeOf(player: UUID, price: Money, reason: String, bought: Bought?): Charge {
+        val charge = Charge.of(player, price, Account.world(reason), reason)
+        if (bought == null || PURCHASE == null) return charge
+        return PURCHASE.invoke(charge, bought.merchant, bought.what) as Charge
+    }
+
+    /** Whether the economy takes this price from a world account, so nothing of [player]'s is charged. */
+    private fun othersPay(player: UUID, price: Money, bought: Bought?): Boolean = try {
+        counter.quote(chargeOf(player, price, BUY, bought)).parts().let { parts -> parts.isNotEmpty() && parts.all { it.from().isWorld } }
+    } catch (e: RuntimeException) {
+        false
     }
 
     /**
@@ -440,6 +457,13 @@ class NpcMoney(
     fun isPlayerCurrency(currency: Currency): Boolean = currency.scope() == Scope.PLAYER
 
     companion object {
+        /** `Charge.purchase`, which says in words what a charge is for; null in a SneakyEconomy from before it (PR 87). */
+        private val PURCHASE: java.lang.reflect.Method? = try {
+            Charge::class.java.getMethod("purchase", String::class.java, String::class.java)
+        } catch (older: NoSuchMethodException) {
+            null
+        }
+
         const val COIN = "coin"
         const val BUY = "sneakynpcs:buy"
         const val SELL = "sneakynpcs:sell"

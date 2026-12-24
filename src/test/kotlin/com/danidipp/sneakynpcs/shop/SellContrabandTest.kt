@@ -16,12 +16,14 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
+import net.kyori.adventure.text.Component
 import org.bukkit.Material
 import org.bukkit.NamespacedKey
 import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
 import org.mockbukkit.mockbukkit.MockBukkit
 import org.mockbukkit.mockbukkit.entity.PlayerMock
+import org.mockbukkit.mockbukkit.inventory.ItemStackMock
 
 /** Regular NPCs refuse contraband, underworld ones buy it like anything else. */
 class SellContrabandTest {
@@ -34,6 +36,13 @@ class SellContrabandTest {
     private lateinit var wallet: Account
     private var taken = 0
 
+    // MockBukkit has no effectiveName, and would skip the test that needs it
+    private val dust by lazy {
+        object : ItemStackMock(Material.SUGAR) {
+            override fun effectiveName(): Component = Component.text("Dragon Dust")
+        }
+    }
+
     // dust is contraband; a bundle here has dust in it
     private val service by lazy {
         ShopTransactionService(
@@ -42,7 +51,7 @@ class SellContrabandTest {
             contraband = { stack ->
                 when (stack.type) {
                     Material.SUGAR -> stack
-                    Material.BUNDLE -> ItemStack(Material.SUGAR)
+                    Material.BUNDLE -> dust
                     else -> null
                 }
             },
@@ -82,7 +91,7 @@ class SellContrabandTest {
     @Test
     fun `a regular NPC refuses a bag with contraband in it and names what is inside`() {
         val message = assertIs<SellResult.Failure>(sell(carl, worth(Material.BUNDLE, 2))).message
-        assertEquals("There's contraband inside (Sugar). Carl doesn't buy contraband.", message.replace(Regex("\\([^)]*\\)"), "(Sugar)"))
+        assertEquals("There's contraband inside (Dragon Dust). Carl doesn't buy contraband.", message)
         assertEquals(0, taken)
         assertEquals(0, eco.get(wallet))
     }
@@ -102,7 +111,7 @@ class SellContrabandTest {
     }
 
     @Test
-    fun `beside a SneakyItems without the check only marked items are contraband`() {
+    fun `SneakyItems says what is contraband`() {
         assertNull(SneakyItemsContraband.within(ItemStack(Material.SUGAR)))
         val weed = ItemStack(Material.FLINT)
         weed.editMeta { it.persistentDataContainer.set(NamespacedKey("magicspells", "magicspellpermanentdata_contraband"), PersistentDataType.STRING, "true") }

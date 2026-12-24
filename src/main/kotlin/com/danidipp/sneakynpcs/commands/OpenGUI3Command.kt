@@ -21,10 +21,11 @@ import org.bukkit.entity.Player
 /**
  * /sneakynpcs opengui <npc> [player] (also opengui3): NPC Screens 3, in SneakyRoamin's style. Works for every loaded
  * NPC; the hub rows come from its document. The other [Page]s open one part straight away:
- * /sneakynpcs talk the NPC's conversation, /sneakynpcs backissues the past Gossip Girl issues at their counter.
+ * /sneakynpcs talk the NPC's conversation, /sneakynpcs backissues the past Gossip Girl issues at their counter,
+ * /sneakynpcs weedseeds the weed seeds of the day.
  */
 object OpenGUI3Command {
-    enum class Page { HUB, TALK, BACK_ISSUES }
+    enum class Page { HUB, TALK, BACK_ISSUES, WEED_SEEDS }
 
     val plugin = SneakyNPCs.getInstance()
 
@@ -71,7 +72,8 @@ object OpenGUI3Command {
                 }
                 when (page) {
                     Page.HUB -> return@Runnable Npc3Screen(plugin, npc, player).open()
-                    Page.BACK_ISSUES -> return@Runnable Npc3Screen(plugin, npc, player).openBackIssues()
+                    Page.BACK_ISSUES -> return@Runnable Npc3Screen(plugin, npc, player).openWares("Past issues", plugin.backIssues)
+                    Page.WEED_SEEDS -> return@Runnable Npc3Screen(plugin, npc, player).openWares("Today's seeds", plugin.dailySeeds(player))
                     Page.TALK -> Unit
                 }
                 val dialogue = npc.dialogue

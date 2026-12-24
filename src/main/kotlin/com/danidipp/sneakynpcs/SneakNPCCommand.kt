@@ -24,6 +24,7 @@ object SneakNPCCommand {
                 OpenGUI3Command.createCommand("opengui3"),
                 OpenGUI3Command.createCommand("talk", OpenGUI3Command.Page.TALK),
                 OpenGUI3Command.createCommand("backissues", OpenGUI3Command.Page.BACK_ISSUES),
+                OpenGUI3Command.createCommand("weedseeds", OpenGUI3Command.Page.WEED_SEEDS),
                 OpenGUI3Command.createResetCommand(),
                 QuestCommand.createCommand(),
                 com.danidipp.sneakynpcs.commands.QuestLogCommand.adminCommand(),

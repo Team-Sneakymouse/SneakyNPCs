@@ -28,7 +28,7 @@ class ShopPurchaseEvent(
     player: Player,
     /** The id of the NPC whose shop sold it (the NPC's config id). */
     val npcId: String,
-    /** The id of the shop item in that NPC's shop (the SneakyItems magic item's internal name). */
+    /** The id of the shop item in that NPC's shop (the SneakyItems magic item's internal name; a strain's seed is `weed-seed-<strain>`). */
     val shopItemId: String,
     item: ItemStack,
     /** How many items were added to the player's inventory: the sum of [slots]. */

@@ -10,6 +10,7 @@ import com.danidipp.sneakynpcs.content.NpcSnapshot
 import com.danidipp.sneakynpcs.content.NpcStore
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.shop.BackIssues
+import com.danidipp.sneakynpcs.shop.DailySeeds
 import com.danidipp.sneakynpcs.shop.BalanceService
 import com.danidipp.sneakynpcs.shop.DragonCoinShops
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
@@ -17,6 +18,7 @@ import com.danidipp.sneakynpcs.shop.GiftWrap
 import com.danidipp.sneakynpcs.shop.ReflectiveBackIssues
 import com.danidipp.sneakynpcs.shop.ReflectiveDragonCoinUnlocks
 import com.danidipp.sneakynpcs.shop.ReflectiveGiftWrap
+import com.danidipp.sneakynpcs.shop.ReflectiveOrdinarySeeds
 import com.danidipp.sneakynpcs.shop.NpcWalletService
 import com.danidipp.sneakynpcs.shop.RequirementService
 import com.danidipp.sneakynpcs.shop.ShopItemStockService
@@ -63,6 +65,8 @@ class SneakyNPCs : JavaPlugin() {
     val giftWrap: GiftWrap = ReflectiveGiftWrap()
     /** SneakyGossipGirl's past issues (optional plugin, by reflection). */
     val backIssues: BackIssues = ReflectiveBackIssues()
+    /** SneakyDrugs' seeds that aren't bred (optional plugin, by reflection). */
+    private val ordinarySeeds = ReflectiveOrdinarySeeds()
     lateinit var bankService: BankService
     /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
     lateinit var money: NpcMoney
@@ -75,6 +79,9 @@ class SneakyNPCs : JavaPlugin() {
     private var subscription: AutoCloseable? = null
     /** Every NPC as it is now. */
     val npcs: NpcSnapshot get() = content?.snapshot ?: NpcSnapshot.EMPTY
+
+    /** The weed seeds of the day, as [player] can buy them. */
+    fun dailySeeds(player: org.bukkit.entity.Player) = DailySeeds(ordinarySeeds) { DailySeeds.limitOf(player) }
 
     /** Talks for people who aren't players here; other plugins get it with `TalkScreens.get()`. */
     internal val talkScreens = com.danidipp.sneakynpcs.api.TalkScreens({ npcs })
@@ -96,6 +103,7 @@ class SneakyNPCs : JavaPlugin() {
         SneakyVariables.api().define(this, DragonCoinShops.DEFINITION)
         persistenceManager = PersistenceManager(this)
         balanceService = BalanceService()
+        SneakyVariables.api().define(this, DailySeeds.DEFINITION)
         // a requirement on an old money variable reads the player's bank through the economy
         requirementService = RequirementService { player, name -> money.moneyVariableValue(player.uniqueId, name) ?: Variables.getNumber(player, name) }
         npcWalletService = NpcWalletService(money.coin)

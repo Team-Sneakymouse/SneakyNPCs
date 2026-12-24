@@ -12,7 +12,7 @@ Every price, payout, bank balance and cash item goes through [SneakyEconomy](htt
 
 | Flow | From | To | Reason |
 | --- | --- | --- | --- |
-| Buying at a shop or the tailor | carried cash, then the worn character's wallet (a player currency: the bank) | `world/sneakynpcs:buy` | `sneakynpcs:buy` |
+| Buying at a shop or the tailor | carried cash, then the worn character's wallet (a player currency: the bank); or the world account of a payer (SneakyEconomy statement 102) | `world/sneakynpcs:buy` | `sneakynpcs:buy` |
 | Selling to an NPC | `world/sneakynpcs:sell` | the worn character's wallet | `sneakynpcs:sell` |
 | Money put in on the bank page | a carried stack of coins or notes | `bank/<player>` | `sneakynpcs:bank-deposit` |
 | Money taken out on the bank page | `bank/<player>`, then the worn character's wallet | coins or notes in hand | `sneakynpcs:bank-withdraw` |

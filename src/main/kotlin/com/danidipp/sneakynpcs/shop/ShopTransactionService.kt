@@ -10,6 +10,7 @@ import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.danidipp.sneakynpcs.money.Pockets
 import com.nisovin.magicspells.MagicSpells
+import com.sneakyeconomy.api.Charge
 import com.sneakyeconomy.api.ShortfallText
 import com.sneakyeconomy.api.money.Money
 import net.kyori.adventure.text.Component
@@ -25,7 +26,8 @@ import org.bukkit.persistence.PersistentDataType
 
 /**
  * Shop Menu purchases, sell payouts, and the tailor's charge. The money goes through SneakyEconomy ([NpcMoney]):
- * buying is a charge into `world/sneakynpcs:buy` (carried cash, then the worn character's wallet; never the bank),
+ * buying is a charge into `world/sneakynpcs:buy` (carried cash, then the worn character's wallet; never the bank; or a
+ * payer of the economy in their place),
  * selling is new money from `world/sneakynpcs:sell` into the wallet, at most what the NPC's till allows. A price in
  * Holy Writ (or, on Dev, Red Gems) stays an item price outside the economy ([ShopPrices.ITEM_PRICES]). Purchases update
  * Stock and sells lower the till here; callers own offered-item removal and messages.
@@ -67,14 +69,17 @@ class ShopTransactionService(
     /** The tailor's charge: paid when [failure] is null, otherwise why not (main's wording where main had the case). */
     data class ChargeResult(val failure: String? = null, val lines: List<Component> = emptyList())
 
-    /** The tailor's price: carried cash, then the worn character's wallet, into `world/sneakynpcs:buy`. */
-    fun charge(player: Player, price: ShopPrice): ChargeResult {
+    /**
+     * The tailor's price: carried cash, then the worn character's wallet, into `world/sneakynpcs:buy`. [bought] says who
+     * sells what, for a payer of the economy that pays in their place.
+     */
+    fun charge(player: Player, price: ShopPrice, bought: Charge.Purchase): ChargeResult {
         if (!money.knowsUnit(price.currencyId)) return ChargeResult("This action has an invalid currency.")
         if (price.amount < 0) return ChargeResult("Invalid configured price.")
         val amount = money.price(price.currencyId, price.amount.toLong())
             ?: return ChargeResult("This action has an invalid currency.")
         if (!amount.isPositive) return ChargeResult()
-        val answer = money.charge(player.uniqueId, amount, bought = NpcMoney.Bought("Tailor", ""))
+        val answer = money.charge(player.uniqueId, amount, bought = bought)
         val (message, lines) = moneyFailure(player, amount, answer) ?: return ChargeResult()
         return ChargeResult(message, lines)
     }
@@ -224,7 +229,7 @@ class ShopTransactionService(
         }
         var undelivered = "Not enough inventory space."
         val name = PlainTextComponentSerializer.plainText().serialize(shopItem.magicItem.itemStack.effectiveName())
-        val bought = NpcMoney.Bought(npc.name, "$name x$effectiveQuantity")
+        val bought = Charge.Purchase(npc.name, "$name x$effectiveQuantity")
         val answer = money.buy(player.uniqueId, price, cards, bought) { onCard -> deliver(onCard)?.also { undelivered = it } == null }
         return when (answer) {
             is Answer.Done -> PurchaseResult.Success(effectiveQuantity)

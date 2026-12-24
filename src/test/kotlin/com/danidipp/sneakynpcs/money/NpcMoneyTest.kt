@@ -9,6 +9,7 @@ import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.gold
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.danidipp.sneakynpcs.money.NpcMoney.Place
 import com.sneakyeconomy.api.Account
+import com.sneakyeconomy.api.Charge
 import com.sneakyeconomy.api.Posted
 import com.sneakyeconomy.api.ShortfallText
 import java.util.Optional
@@ -109,7 +110,9 @@ class NpcMoneyTest {
             override fun charge(gold: Long): String = error("their own card was charged")
             override fun credit(card: String, gold: Long) = error("nothing to credit")
         }
-        assertIs<Answer.Done>(money.buy(player, gold(5000), cards, NpcMoney.Bought("Mr Chapeau", "Top Hat x1")) { onCard -> !onCard })
+        val hat = Charge.Purchase("Mr Chapeau", "Top Hat x1")
+        assertIs<Answer.Done>(money.buy(player, gold(5000), cards, hat) { onCard -> !onCard })
+        assertEquals(hat, eco.charges.single().purchase().orElseThrow())
         assertEquals(2 * GOLD, eco.carriedValue(player, COIN))
         assertEquals(10 * GOLD, eco.get(wallet))
     }

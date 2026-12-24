@@ -12,7 +12,7 @@ Every price, payout, bank balance and cash item goes through [SneakyEconomy](htt
 
 | Flow | From | To | Reason |
 | --- | --- | --- | --- |
-| Buying at a shop or the tailor | carried cash, then the worn character's wallet (a player currency: the bank) | `world/sneakynpcs:buy` | `sneakynpcs:buy` |
+| Buying at a shop or the tailor | carried cash, then the worn character's wallet (a player currency: the bank); or the world account of a payer (SneakyEconomy statement 102) | `world/sneakynpcs:buy` | `sneakynpcs:buy` |
 | Selling to an NPC | `world/sneakynpcs:sell` | the worn character's wallet | `sneakynpcs:sell` |
 | Money put in on the bank page | a carried stack of coins or notes | `bank/<player>` | `sneakynpcs:bank-deposit` |
 | Money taken out on the bank page | `bank/<player>`, then the worn character's wallet | coins or notes in hand | `sneakynpcs:bank-withdraw` |
@@ -20,6 +20,8 @@ Every price, payout, bank balance and cash item goes through [SneakyEconomy](htt
 | The bank page's arrow, bank to wallet | `bank/<player>` | the worn character's wallet | `sneakynpcs:bank-withdraw` |
 | Money put in on the wallet page | a carried stack of coins or notes | the worn character's wallet | `sneakynpcs:cash-to-wallet` |
 | Money taken out on the wallet page | the worn character's wallet | coins or notes in hand | `sneakynpcs:wallet-to-cash` |
+| Special notes put in on the wallet page | `world/sneakyeconomy:special-notes` | `sneakyeconomy:notes/<character>` | `sneakyeconomy:notes-in` |
+| Special notes taken out on the wallet page | `sneakyeconomy:notes/<character>`, over `sneakyeconomy:notes-moving` | notes in hand | `sneakyeconomy:notes-out`, `sneakyeconomy:notes-arrived` |
 | Dialogue cash and money | `world/sneakynpcs:quest` | items in hand; the wallet (coin) or the bank (Dragon Coins, Street Cred, medals) | `sneakynpcs:quest` |
 | Dialogue cash costs | carried cash items | `world/sneakynpcs:quest-cost` | `sneakynpcs:quest-cost` |
 
@@ -44,6 +46,8 @@ An `external` row has exactly one of `spell` or `command`:
 - `"spell": "<id>"` invokes `ms cast as <Minecraft player name> <id>` as console. The spell is looked up on each click: if MagicSpells doesn't have it, the player is told the option is unavailable and nothing is dispatched. An unknown id is only reported when the NPC loads.
 - `"command": "<command>"` dispatches the command as console after expanding PlaceholderAPI placeholders, for example `"command": "nadiyaslots open %player_name%"`. External commands always run from the console. Without PlaceholderAPI, a command that contains placeholders is not dispatched and the player is told to report it.
 
+`sneakynpcs backissues <npc> <player>` opens the shop page of that NPC with Gossip Girl's past issues, for an `external` row (below).
+
 `TailorMenu` depends on [SneakyMannequins](https://github.com/Team-Sneakymouse/SneakyMannequins): it reads `%sneakymannequins_skin_session_uid%` and invokes `sneakymannequins:mannequin item shirt`, `pants`, or `shirt pants` as the player. Missing mannequin/item permissions are granted temporarily around dispatch and removed afterward. The external and tailor handoffs close the Menu before dispatching on the next tick. The tailor's price is kept when the player goes offline before that tick or the command can't be dispatched, as before the economy.
 
 ## Bank and wallet pages
@@ -51,17 +55,31 @@ An `external` row has exactly one of `spell` or `command`:
 Two pages of one window (`screens3/Npc3Money.kt`, art and fonts from `tools/npc3_art.py`). The bank page opens from an NPC's `bank` row. The wallet page opens from any plugin through SneakyCharacterManager's `WalletScreen` service (`net.sneakycharactermanager.paper.api.wallet`), which this plugin registers: the wallet row of `/char` and the purses of SneakyWishes use it. Both move money through [SneakyEconomy](https://github.com/Team-Sneakymouse/SneakyEconomy) and read no variables. The bank page shows what the bank and the worn character's wallet hold, short (`MoneyText.compactString`) with the exact amount in the hover text. The wallet page shows only the wallet, exact while it fits.
 
 - **Out:** a click on a picture takes one of that coin or note out (the coin, or a note of 1k, 10k, 100k or 1m, in pennies, silver or gold). A shift-click takes a stack, or as much of one as the money and the room allow. The wallet page takes it from the wallet. The bank page takes it from the bank, and what the bank is short of from the wallet, in one transfer. Nothing moves unless all of it is paid for and fits in the inventory.
-- **In:** a shift-click on a stack of coins or notes in the player's own inventory puts that stack into the bank (bank page) or the wallet (wallet page). On the wallet page, money dropped on the empty slot goes in too: left-click the whole stack, right-click one, a number key that hotbar stack. The stack is removed, booked with `Counter.retire` and put back at once when the economy refuses it; it never lies in the slot. Every other item stays where it is, also special money (casino dollars, checks, gold bars).
+- **In:** a shift-click on a stack of coins or notes in the player's own inventory puts that stack into the bank (bank page) or the wallet (wallet page). On the wallet page, money dropped on the empty slot goes in too: left-click the whole stack, right-click one, a number key that hotbar stack. The stack is removed, booked with `Counter.retire` and put back at once when the economy refuses it; it never lies in the slot. Every other item stays where it is, also special money (casino dollars, checks, gold bars); the wallet's other pages take the special notes.
 - **Between bank and wallet:** the arrow between the two balances of the bank page points where the money goes: right into the wallet (how it starts), left into the bank. A right-click turns it, a left-click opens a dialog (`Npc3BankDialog`) for the amount: a number of gold, "2g 30s", or all. It is one transfer between the two accounts, all of it or nothing, and only for the character worn when the dialog opened. Cancel, Esc and every answer open the bank page again with the arrow as it was; closing the game moves nothing.
 - A coin or note counts in its own coin everywhere on both pages: "1,000 pennies", never 20 silver. Its hover text has two lines: what a click hands out, and what a shift-click does ("Shift +" and the left-click symbol, "99,000 pennies"), which is the number the money and the room allow at that moment.
 - The inventory below is the player's own and works as usual. The upper part holds only pictures and blanks: nothing can be placed in, dragged across or collected from it. A click another plugin has cancelled moves no money.
+- **Special notes:** the wallet page has six tabs in its last row: the coins, and Space Vegas, Lacka, Princess, Mice Bucks (SneakyWishes' Cash notes) and Radical. Each shows that kind's own balance and hands out its own notes, one with a click and a stack with a shift-click. Notes go in with a shift-click on a stack, on the empty slot, or all that is carried with "Put in all you carry"; a page takes only its own kind. The balances are SneakyEconomy's (`SneakyEconomy.notes()`, statement 103), which moves the items itself and answers a few ticks later, when they are safe. A click before that does nothing. No price is paid from them, and they are not offered as currencies to the NPC editors.
 - What happened stands on the page, never in the chat. Esc goes back to where the page was opened from.
 
 The coin and note items are SneakyEconomy's cash items.
 
 ## Pony credit cards
 
-Shop purchases priced in coin go on a pony credit card the player carries that takes the whole price, before carried cash or the wallet are touched, the same order as a SneakyHorses auction bid. The cards are [SneakyHorses](https://github.com/Team-Sneakymouse/SneakyHorses) items; the debt is kept in [SneakyMobile](https://github.com/Team-Sneakymouse/SneakyMobile)'s one debt ledger (since 2026-12-06), where it's paid off through the Banking app. `shop/CreditCardPayments.kt` calls `com.sneakymouse.sneakymobile.api.DebtApi` (`charge`, `refund`, `cardName`). The ledger counts whole gold, so a price that isn't whole gold rounds up. SneakyMobile is an optional dependency joined to the classpath; without it no card pays. A card purchase that can't be delivered has its charge credited back to the card and what arrived taken back. A purchase paid with cash or the wallet (or Holy Writ) that can't be delivered keeps the payment and what arrived, as before the economy. The tailor doesn't use cards.
+Shop purchases priced in coin go on a pony credit card the player carries that takes the whole price, before carried cash or the wallet are touched, the same order as a SneakyHorses auction bid. When a payer of SneakyEconomy pays the price (its statement 102; SneakySDG's Mommy's Credit Card), the shop asks for that first and charges no card of the player's. The shop and the tailor tell the economy who sells and what (`Charge.purchase`), for the payer's list. The cards are [SneakyHorses](https://github.com/Team-Sneakymouse/SneakyHorses) items; the debt is kept in [SneakyMobile](https://github.com/Team-Sneakymouse/SneakyMobile)'s one debt ledger (since 2026-12-06), where it's paid off through the Banking app. `shop/CreditCardPayments.kt` calls `com.sneakymouse.sneakymobile.api.DebtApi` (`charge`, `refund`, `cardName`). The ledger counts whole gold, so a price that isn't whole gold rounds up. SneakyMobile is an optional dependency joined to the classpath; without it no card pays. A card purchase that can't be delivered has its charge credited back to the card and what arrived taken back. A purchase paid with cash or the wallet (or Holy Writ) that can't be delivered keeps the payment and what arrived, as before the economy. The tailor doesn't use cards.
+
+## Gossip Girl's past issues (SneakyGossipGirl, optional)
+
+Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-12-24). Players publish new ones all the time, so they aren't offers in her document: the row runs a command that opens the normal shop page (`Npc3Screen.openBackIssues`) with what SneakyGossipGirl says there is (`com.sneakygossipgirl.api.GossipBackIssues`, by reflection, `shop/BackIssues.kt`).
+
+```json
+{ "type": "external", "label": "Gossip Girl", "hint": "Every past issue", "icon": "lom:sneakygossipgirl_paper", "command": "sneakynpcs backissues CindilynLotus %player_name%" }
+```
+
+- Preview: `docs/npc3_back_issues_preview.png` (papers and sold-out signs made up). Newest first, 36 to a page. Prices, their rise with every new issue and what is sold out for the day are SneakyGossipGirl's (`shop/BackIssues.kt` there). A sold-out one shows the shop's usual sold-out sign and "Sold out today".
+- A click pays like any shop purchase (credit card, carried cash, wallet) and calls `ShopPurchaseEvent`. The issue is looked up again first: gone, sold out or dearer than what was shown, nothing is charged and the page is drawn again.
+- The papers have no stored value, so no shop buys them back.
+- Without SneakyGossipGirl, or with one from before it had past issues, the page says "Nothing for sale".
 
 ## Dragon Coin items (SneakyDragonCoins, optional)
 

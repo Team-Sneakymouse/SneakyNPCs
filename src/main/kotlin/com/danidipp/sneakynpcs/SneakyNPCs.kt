@@ -9,9 +9,11 @@ import com.danidipp.sneakynpcs.content.NpcContent
 import com.danidipp.sneakynpcs.content.NpcSnapshot
 import com.danidipp.sneakynpcs.content.NpcStore
 import com.danidipp.sneakynpcs.money.NpcMoney
+import com.danidipp.sneakynpcs.shop.BackIssues
 import com.danidipp.sneakynpcs.shop.BalanceService
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
 import com.danidipp.sneakynpcs.shop.GiftWrap
+import com.danidipp.sneakynpcs.shop.ReflectiveBackIssues
 import com.danidipp.sneakynpcs.shop.ReflectiveDragonCoinUnlocks
 import com.danidipp.sneakynpcs.shop.ReflectiveGiftWrap
 import com.danidipp.sneakynpcs.shop.NpcWalletService
@@ -55,9 +57,14 @@ class SneakyNPCs : JavaPlugin() {
     val dragonCoinItems: DragonCoinUnlocks = ReflectiveDragonCoinUnlocks()
     /** SneakyChristmas' presents, for Dragon Coin items bought as a gift (optional plugin, by reflection). */
     val giftWrap: GiftWrap = ReflectiveGiftWrap()
+    /** SneakyGossipGirl's past issues (optional plugin, by reflection). */
+    val backIssues: BackIssues = ReflectiveBackIssues()
     lateinit var bankService: BankService
     /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
     lateinit var money: NpcMoney
+    /** The wallet's pages of special notes. */
+    lateinit var noteService: com.danidipp.sneakynpcs.bank.NoteService
+        private set
     /** The NPCs of the database; null until its migrations have run, and for good when they fail. */
     @Volatile
     private var content: NpcContent? = null
@@ -76,6 +83,9 @@ class SneakyNPCs : JavaPlugin() {
             return
         }
         money = NpcMoney(SneakyEconomy.books(), SneakyEconomy.counter(), SneakyEconomy.currencies(), logger)
+        noteService = com.danidipp.sneakynpcs.bank.NoteService(SneakyEconomy.notes()) { player, removed, added ->
+            if (removed.isNotEmpty() || added.isNotEmpty()) inventoryTransactionLogger.log(player, removed, added)
+        }
         persistenceManager = PersistenceManager(this)
         balanceService = BalanceService()
         // a requirement on an old money variable reads the player's bank through the economy

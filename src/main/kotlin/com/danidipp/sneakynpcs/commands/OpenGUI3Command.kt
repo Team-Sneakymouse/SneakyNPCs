@@ -20,13 +20,15 @@ import org.bukkit.entity.Player
 
 /**
  * /sneakynpcs opengui <npc> [player] (also opengui3): NPC Screens 3, in SneakyRoamin's style. Works for every loaded
- * NPC; the hub rows come from its document. With talk = true it's /sneakynpcs talk, which opens
- * the NPC's conversation straight away.
+ * NPC; the hub rows come from its document. The other [Page]s open one part straight away:
+ * /sneakynpcs talk the NPC's conversation, /sneakynpcs backissues the past Gossip Girl issues at their counter.
  */
 object OpenGUI3Command {
+    enum class Page { HUB, TALK, BACK_ISSUES }
+
     val plugin = SneakyNPCs.getInstance()
 
-    fun createCommand(literal: String, talk: Boolean = false): LiteralArgumentBuilder<CommandSourceStack> {
+    fun createCommand(literal: String, page: Page = Page.HUB): LiteralArgumentBuilder<CommandSourceStack> {
         return Commands.literal(literal).then(Commands
             .argument("npc", StringArgumentType.word())
             .suggests { _, builder ->
@@ -39,7 +41,7 @@ object OpenGUI3Command {
                 .argument("player", ArgumentTypes.player())
                 .executes { ctx ->
                     val resolver = ctx.getArgument("player", PlayerSelectorArgumentResolver::class.java)
-                    open(ctx.source.sender, ctx.getArgument("npc", String::class.java), resolver.resolve(ctx.source).first(), talk)
+                    open(ctx.source.sender, ctx.getArgument("npc", String::class.java), resolver.resolve(ctx.source).first(), page)
                     Command.SINGLE_SUCCESS
                 }
             )
@@ -48,13 +50,13 @@ object OpenGUI3Command {
                     ctx.source.sender.sendMessage(plugin.prefix.append(Component.text("Only players can use this command for themselves", NamedTextColor.RED)))
                     return@executes Command.SINGLE_SUCCESS
                 }
-                open(player, ctx.getArgument("npc", String::class.java), player, talk)
+                open(player, ctx.getArgument("npc", String::class.java), player, page)
                 Command.SINGLE_SUCCESS
             }
         )
     }
 
-    private fun open(sender: CommandSender, typed: String, player: Player, talk: Boolean) {
+    private fun open(sender: CommandSender, typed: String, player: Player, page: Page) {
         val npc = plugin.npcs.find(typed) ?: run {
             sender.sendMessage(plugin.prefix.append(Component.text("NPC with ID '$typed' not found.", NamedTextColor.RED)))
             return
@@ -67,7 +69,11 @@ object OpenGUI3Command {
                     player.sendMessage(plugin.prefix.append(Component.text("Failed to fetch your data. Please tell Dani.", NamedTextColor.RED)))
                     return@Runnable
                 }
-                if (!talk) return@Runnable Npc3Screen(plugin, npc, player).open()
+                when (page) {
+                    Page.HUB -> return@Runnable Npc3Screen(plugin, npc, player).open()
+                    Page.BACK_ISSUES -> return@Runnable Npc3Screen(plugin, npc, player).openBackIssues()
+                    Page.TALK -> Unit
+                }
                 val dialogue = npc.dialogue
                 if (dialogue == null || !Npc3Talk(plugin, npc, player, dialogue).open()) {
                     sender.sendMessage(plugin.prefix.append(Component.text("${npc.id} has no dialogue, or none of its entries opens.", NamedTextColor.RED)))

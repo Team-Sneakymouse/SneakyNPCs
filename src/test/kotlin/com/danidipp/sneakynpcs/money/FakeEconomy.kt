@@ -27,12 +27,15 @@ import com.sneakyeconomy.api.money.Unit as MoneyUnit
  * the currency (the worn character's wallet for coin, the player's bank for a player currency), never the bank unless
  * named; `takeCash` takes exactly the named items or nothing; `issue` books the items' worth into cash; a refund
  * returns each part where it came from (cash as wallet money), once; a player who wears no character makes every
- * counter call throw. Carried cash is a count per item id; change of a broken coin comes back as pennies. Not the
+ * counter call throw; a payer pays the whole price of the players in [paidFor]. Carried cash is a count per item id; change of a broken coin comes back as pennies. Not the
  * economy: only what these tests need, and the rest throws.
  */
 class FakeEconomy : Books, Counter, Currencies {
 
     companion object {
+        /** The world account Mommy's Credit Card pays from. */
+        val CARD: Account = Account.world("sneakysdg:mommys-credit-card")
+
         val COIN: Currency = Currency.of(
             "coin", "Coins", Scope.CHARACTER,
             MoneyUnit("penny", 1, "Penny", "Pennies", "p"),
@@ -228,12 +231,32 @@ class FakeEconomy : Books, Counter, Currencies {
     override fun homeLater(player: UUID, currency: Currency): CompletableFuture<Optional<Account>> = throw UnsupportedOperationException()
     override fun own(player: UUID, typeId: String): Account = Account.of(typeId, worn(player))
     override fun funds(player: UUID, currency: Currency): Money = throw UnsupportedOperationException()
-    override fun quote(charge: Charge): Counter.Quote = throw UnsupportedOperationException()
+    /** Players whose prices a payer of the real counter pays (Mommy's Credit Card). */
+    val paidFor = HashSet<UUID>()
+
+    /** Every charge asked for, paid or not. */
+    val charges = mutableListOf<Charge>()
+
+    /** A payer's price is its part alone; else carried cash, then the home. Accounts named first aren't modelled here. */
+    override fun quote(charge: Charge): Counter.Quote {
+        val c = charge.price().currency()
+        if (charge.player() in paidFor) return Counter.Quote(charge.price(), charge.price(), c.zero(), listOf(Counter.Part(CARD, charge.price())))
+        val price = charge.price().amount()
+        val cash = if (charge.coins()) minOf(price, carriedValue(charge.player(), c)) else 0L
+        val home = home(charge.player(), c).orElse(null)
+        val held = if (charge.wallet() && home != null) minOf(price - cash, get(home, c)) else 0L
+        val parts = listOfNotNull(
+            if (cash > 0) Counter.Part(Account.CASH, c.amount(cash)) else null,
+            if (held > 0) Counter.Part(home!!, c.amount(held)) else null,
+        )
+        return Counter.Quote(charge.price(), c.amount(cash + held), c.amount(price - cash - held), parts)
+    }
 
     /** Short of a coin or player-currency price: what is carried and held at home (coin: the wallet), the bank of a coin. */
     override fun shortfall(charge: Charge): Optional<Counter.Shortfall> {
         val player = charge.player()
         worn(player)
+        if (player in paidFor) return Optional.empty()
         val c = charge.price().currency()
         val carriedHeld = if (charge.coins()) carriedValue(player, c) else null
         val home = home(player, c).orElse(null)
@@ -253,11 +276,16 @@ class FakeEconomy : Books, Counter, Currencies {
     override fun charge(charge: Charge): Counter.Paid = charge(charge, listOf())
 
     override fun charge(charge: Charge, then: List<Transfer>): Counter.Paid {
+        charges += charge
         val character = worn(charge.player())
         val c = charge.price().currency()
         val zero = c.zero()
         var need = charge.price().amount()
         val parts = ArrayList<Counter.Part>()
+        if (charge.player() in paidFor) {
+            parts += Counter.Part(CARD, charge.price())
+            need = 0
+        }
         for (s in charge.first()) {
             val a = if (s is Charge.Source.Own) Account.of(s.typeId(), character) else (s as Charge.Source.Of).account()
             val take = minOf(need, get(a, c))

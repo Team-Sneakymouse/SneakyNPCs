@@ -9,7 +9,7 @@ import org.bukkit.entity.Player
  * are SneakyHorses' items, the debt is paid off in SneakyMobile's Banking app); a shop purchase priced in coin goes on a
  * carried card that takes all of it first, the way an auction bid does, and carried cash and the wallet only pay when
  * no card has room ([com.danidipp.sneakynpcs.money.NpcMoney.buy]). Debt is kept in whole gold, so a price that isn't
- * whole gold rounds up. Optional: without SneakyMobile nothing is charged to a card.
+ * whole gold rounds up. A price that a payer of the economy pays goes on no card. Optional: without SneakyMobile nothing is charged to a card.
  */
 interface CreditCardPayments {
     /** Charges [gold] to a card [player] carries; the card id, or null when none fits (nothing changed). */

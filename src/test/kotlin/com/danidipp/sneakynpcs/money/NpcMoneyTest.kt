@@ -9,6 +9,7 @@ import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.gold
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.danidipp.sneakynpcs.money.NpcMoney.Place
 import com.sneakyeconomy.api.Account
+import com.sneakyeconomy.api.Charge
 import com.sneakyeconomy.api.Posted
 import com.sneakyeconomy.api.ShortfallText
 import java.util.Optional
@@ -79,7 +80,7 @@ class NpcMoneyTest {
         assertEquals(3, lines.size)
         assertTrue(lines[0].startsWith("You need ") && lines[0].endsWith(" more."), lines[0])
         assertTrue(lines[1].startsWith("You carry ") && "your wallet holds" in lines[1], lines[1])
-        assertTrue(lines[2].startsWith("Your bank holds ") && lines[2].endsWith("move some into your wallet at the bank counter."), lines[2])
+        assertTrue(lines[2].startsWith("Your bank holds ") && lines[2].endsWith("take some out at the bank counter."), lines[2])
     }
 
     @Test
@@ -97,7 +98,23 @@ class NpcMoneyTest {
         eco.set(wallet, 100 * GOLD)
         eco.set(bank, 100 * GOLD)
         val hint = ShortfallText.bankHintString(money.carriedShortfall(player, mapOf("money-gold" to 5))!!)
-        assertTrue(hint.orElseThrow().endsWith("take some out as coins at the bank counter."), hint.toString())
+        assertTrue(hint.orElseThrow().endsWith("take some out at the bank counter."), hint.toString())
+    }
+
+    @Test
+    fun `a purchase someone else pays takes nothing of the player's, not even their credit card`() {
+        eco.paidFor += player
+        eco.give(player, "money-gold", 2)
+        eco.set(wallet, 10 * GOLD)
+        val cards = object : NpcMoney.Cards {
+            override fun charge(gold: Long): String = error("their own card was charged")
+            override fun credit(card: String, gold: Long) = error("nothing to credit")
+        }
+        val hat = Charge.Purchase("Mr Chapeau", "Top Hat x1")
+        assertIs<Answer.Done>(money.buy(player, gold(5000), cards, hat) { onCard -> !onCard })
+        assertEquals(hat, eco.charges.single().purchase().orElseThrow())
+        assertEquals(2 * GOLD, eco.carriedValue(player, COIN))
+        assertEquals(10 * GOLD, eco.get(wallet))
     }
 
     @Test

@@ -72,6 +72,7 @@ class ShopTransactionService(
      * sells what, for a payer of the economy that pays in their place.
      */
     fun charge(player: Player, price: ShopPrice, bought: Charge.Purchase): ChargeResult {
+        SaleNames.say(player, "Tailor")
         if (!money.knowsUnit(price.currencyId)) return ChargeResult("This action has an invalid currency.")
         if (price.amount < 0) return ChargeResult("Invalid configured price.")
         val amount = money.price(price.currencyId, price.amount.toLong())
@@ -108,6 +109,7 @@ class ShopTransactionService(
         if (!requirementService.requirementsMet(shopItem.requirements, requirementEvaluation)) {
             return PurchaseResult.Failure("You do not meet the requirements.")
         }
+        SaleNames.say(player, npc.name)
         val landed = Landed()
         val result = if (DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) {
             purchaseDragonCoinItem(player, playerData, npc, shopItem, landed)
@@ -152,6 +154,7 @@ class ShopTransactionService(
      * nothing for the buyer; whoever unwraps it gets the item. The present exists before anything is paid.
      */
     fun purchaseGift(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem, tag: GiftTag): PurchaseResult {
+        SaleNames.say(player, npc.name)
         val dc = dragonCoinItems
         if (!DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) return PurchaseResult.Failure("That can't be bought as a gift.")
         if (!requirementService.requirementsMet(shopItem.requirements, ShopRequirementEvaluation(player, playerData.getReputation(npc.id)))) {
@@ -396,6 +399,7 @@ class ShopTransactionService(
 
         val payout = money.coin.amount(totalBase)
         val till = npcWalletService.available(playerData, npc)
+        SaleNames.say(player, npc.name)
         val answer = money.sell(player.uniqueId, payout, till) {
             take()
             npcWalletService.spendForSale(playerData, npc, totalBase)

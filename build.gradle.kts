@@ -11,7 +11,7 @@ plugins {
 group = "io.github.team-sneakymouse"
 
 val sneakyVariablesVersion = "2026.12.16-140bdd9042e1"
-val sneakyEconomyVersion = "2026.12.24-370dc62c7000"
+val sneakyEconomyVersion = "2026.12.24-1d2beb5edec3"
 val sneakyDbVersion = "2026.11.20-cedce276a7da"
 
 version =
@@ -50,7 +50,7 @@ dependencies {
 	compileOnly("io.github.team-sneakymouse:magicspells:2026.11.08-eca39854a666") {
 		isTransitive = false
 	}
-	compileOnly("io.github.team-sneakymouse:sneakyitems:2026.11.20-b1b03c4a324f")
+	compileOnly("io.github.team-sneakymouse:sneakyitems:2026.12.24-7fcb61d5d871")
 	compileOnly("io.github.team-sneakymouse:sneakyutils:2026.11.28-589857918c9b")
 	// Shops: purchases go on a carried pony credit card (SneakyMobile's DebtApi, the one debt ledger); optional at runtime
 	compileOnly("io.github.team-sneakymouse:sneakymobile:2026.12.07-f9d1d134995e") { isTransitive = false }
@@ -74,13 +74,13 @@ dependencies {
 	testCompileOnly("io.github.team-sneakymouse:magicspells:2026.11.08-eca39854a666") {
 		isTransitive = false
 	}
-	testCompileOnly("io.github.team-sneakymouse:sneakyitems:2026.11.20-b1b03c4a324f")
+	testCompileOnly("io.github.team-sneakymouse:sneakyitems:2026.12.24-7fcb61d5d871")
 	testCompileOnly("io.github.team-sneakymouse:sneakyvariables:$sneakyVariablesVersion")
 	testRuntimeOnly("io.papermc.paper:paper-api:26.2.build.121-stable")
 	testRuntimeOnly("io.github.team-sneakymouse:magicspells:2026.11.08-eca39854a666") {
 		isTransitive = false
 	}
-	testRuntimeOnly("io.github.team-sneakymouse:sneakyitems:2026.11.20-b1b03c4a324f")
+	testRuntimeOnly("io.github.team-sneakymouse:sneakyitems:2026.12.24-7fcb61d5d871")
 }
 
 tasks.processResources {

@@ -9,10 +9,11 @@ import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.danidipp.sneakynpcs.money.Pockets
-import com.nisovin.magicspells.MagicSpells
+import com.sneakyeconomy.api.Charge
 import com.sneakyeconomy.api.ShortfallText
 import com.sneakyeconomy.api.money.Money
 import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
 import com.sneakyitems.util.magicitems.MagicItems
 import java.math.BigInteger
 import org.bukkit.Bukkit
@@ -24,7 +25,8 @@ import org.bukkit.persistence.PersistentDataType
 
 /**
  * Shop Menu purchases, sell payouts, and the tailor's charge. The money goes through SneakyEconomy ([NpcMoney]):
- * buying is a charge into `world/sneakynpcs:buy` (carried cash, then the worn character's wallet; never the bank),
+ * buying is a charge into `world/sneakynpcs:buy` (carried cash, then the worn character's wallet; never the bank; or a
+ * payer of the economy in their place),
  * selling is new money from `world/sneakynpcs:sell` into the wallet, at most what the NPC's till allows. A price in
  * Holy Writ (or, on Dev, Red Gems) stays an item price outside the economy ([ShopPrices.ITEM_PRICES]). Purchases update
  * Stock and sells lower the till here; callers own offered-item removal and messages.
@@ -39,10 +41,9 @@ class ShopTransactionService(
     private val creditCards: CreditCardPayments = NoCreditCards,
     private val dragonCoinItems: DragonCoinUnlocks = NoDragonCoinUnlocks,
     private val giftWrap: GiftWrap = NoGiftWrap,
+    private val contraband: Contraband = SneakyItemsContraband,
 ) {
-    private val expiresAtKey by lazy(LazyThreadSafetyMode.NONE) {
-        NamespacedKey(MagicSpells.getInstance(), "expires_at")
-    }
+    private val expiresAtKey = NamespacedKey("magicspells", "expires_at")
 
     sealed class PurchaseResult {
         data class Success(
@@ -66,14 +67,17 @@ class ShopTransactionService(
     /** The tailor's charge: paid when [failure] is null, otherwise why not (main's wording where main had the case). */
     data class ChargeResult(val failure: String? = null, val lines: List<Component> = emptyList())
 
-    /** The tailor's price: carried cash, then the worn character's wallet, into `world/sneakynpcs:buy`. */
-    fun charge(player: Player, price: ShopPrice): ChargeResult {
+    /**
+     * The tailor's price: carried cash, then the worn character's wallet, into `world/sneakynpcs:buy`. [bought] says who
+     * sells what, for a payer of the economy that pays in their place.
+     */
+    fun charge(player: Player, price: ShopPrice, bought: Charge.Purchase): ChargeResult {
         if (!money.knowsUnit(price.currencyId)) return ChargeResult("This action has an invalid currency.")
         if (price.amount < 0) return ChargeResult("Invalid configured price.")
         val amount = money.price(price.currencyId, price.amount.toLong())
             ?: return ChargeResult("This action has an invalid currency.")
         if (!amount.isPositive) return ChargeResult()
-        val answer = money.charge(player.uniqueId, amount)
+        val answer = money.charge(player.uniqueId, amount, bought = bought)
         val (message, lines) = moneyFailure(player, amount, answer) ?: return ChargeResult()
         return ChargeResult(message, lines)
     }
@@ -133,7 +137,7 @@ class ShopTransactionService(
         if (dc.has(player, shopItem.itemId)) return PurchaseResult.Failure(DragonCoinUnlocks.OWNED)
         resolveEffectivePurchaseQuantity(playerData, npc.id, shopItem.stockEntryId, shopItem.limits, 1)
             ?: return PurchaseResult.Failure("This item is sold out.")
-        return pay(player, shopItem.price, 1) {
+        return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, 1) {
             val before = PurchasedSlots.amounts(player.inventory.storageContents)
             if (!dc.unlock(player, shopItem.itemId)) return@pay DragonCoinUnlocks.UNAVAILABLE
             countStock(playerData, npc, shopItem)
@@ -162,7 +166,7 @@ class ShopTransactionService(
         try {
             val present = giftWrap.wrap(player, shopItem.magicItem.itemStack.clone().apply { amount = 1 }, tag, giftId)
                 ?: return PurchaseResult.Failure(DragonCoinUnlocks.NO_GIFTS)
-            return pay(player, shopItem.price, 1) {
+            return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, 1) {
                 handedOver = true
                 player.inventory.addItem(present.clone()).values.forEach { drop(player, it) }
                 countStock(playerData, npc, shopItem)
@@ -185,7 +189,7 @@ class ShopTransactionService(
         val copy = issue.item.clone().apply { amount = 1 }
         if (!balanceService.canFitItem(player.inventory, copy, 1)) return PurchaseResult.Failure("Not enough inventory space.")
         var slots = emptyMap<Int, Int>()
-        val result = pay(player, issue.price, 1) { onCard ->
+        val result = pay(player, npc, issue.price, copy, 1) { onCard ->
             val before = PurchasedSlots.amounts(player.inventory.storageContents)
             val left = player.inventory.addItem(copy.clone()).values
             if (onCard && left.isNotEmpty()) return@pay "Not enough inventory space."
@@ -221,16 +225,23 @@ class ShopTransactionService(
             return PurchaseResult.Failure("Not enough inventory space.")
         }
         // null when handed over, otherwise why not; a purchase on a card takes back what arrived, any other drops what doesn't fit
-        return pay(player, shopItem.price, effectiveQuantity) { onCard ->
+        return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, effectiveQuantity) { onCard ->
             deliver(player, playerData, npc, shopItem, purchasableStack, effectiveQuantity, takeBack = onCard, landed)
         }
     }
 
     /**
-     * Takes [unitPrice] for each of [effectiveQuantity] and hands them over with [deliver] (told whether a card paid):
+     * Takes [unitPrice] for each of [effectiveQuantity] of [ware] (named on the receipt) and hands them over with [deliver] (told whether a card paid):
      * null when handed over, otherwise why not.
      */
-    private fun pay(player: Player, unitPrice: ShopPrice, effectiveQuantity: Int, deliver: (Boolean) -> String?): PurchaseResult {
+    private fun pay(
+        player: Player,
+        npc: NPC,
+        unitPrice: ShopPrice,
+        ware: ItemStack,
+        effectiveQuantity: Int,
+        deliver: (Boolean) -> String?,
+    ): PurchaseResult {
         val totalAmount = unitPrice.amount.toLong() * effectiveQuantity.toLong()
         if (totalAmount < 0L) return PurchaseResult.Failure("Invalid configured price.")
 
@@ -249,7 +260,9 @@ class ShopTransactionService(
             override fun credit(card: String, gold: Long) = creditCards.refund(player, card, gold)
         }
         var undelivered = "Not enough inventory space."
-        val answer = money.buy(player.uniqueId, price, cards) { onCard -> deliver(onCard)?.also { undelivered = it } == null }
+        val name = PlainTextComponentSerializer.plainText().serialize(ware.effectiveName())
+        val bought = Charge.Purchase(npc.name, "$name x$effectiveQuantity")
+        val answer = money.buy(player.uniqueId, price, cards, bought) { onCard -> deliver(onCard)?.also { undelivered = it } == null }
         return when (answer) {
             is Answer.Done -> PurchaseResult.Success(effectiveQuantity)
             is Answer.OnCard -> PurchaseResult.Success(effectiveQuantity, CardCharge(answer.card, creditCards.cardName(answer.card), answer.gold))
@@ -359,6 +372,10 @@ class ShopTransactionService(
         val unitValue = money.coinUnitValue(storedValue.currencyId) ?: return SellResult.Failure("This item cannot be sold.")
         // an NPC whose till isn't in coin (red_gems) can't pay for a coin-priced item
         if (!npc.wallet.buys) return SellResult.Failure("This NPC cannot buy that item.")
+        // Rob, 2026-12-24: contraband, also inside a bag or a box, is only for the underworld
+        if (!npc.buysContraband) contraband.within(offeredStack)?.let { found ->
+            return SellResult.Failure(contrabandRefusal(npc.name.substringBefore(' '), found.takeIf { it !== offeredStack }?.let(::plainName)))
+        }
         // Rob, 2026-12-11: no single item worth more than 555 gold can be sold (full value, before wear; stacks are fine).
         val goldValue = money.coinUnitValue("gold")
         if (goldValue != null && exceedsSellCap(storedValue.amount.toLong(), unitValue, goldValue)) {
@@ -402,7 +419,13 @@ class ShopTransactionService(
         return worth > BigInteger.valueOf(SELL_CAP_GOLD).multiply(BigInteger.valueOf(goldValue))
     }
 
+    private fun plainName(stack: ItemStack) = PlainTextComponentSerializer.plainText().serialize(stack.effectiveName())
+
     companion object {
+        /** What a regular NPC says to contraband, or to an item that has some [inside]. */
+        fun contrabandRefusal(seller: String, inside: String?): String =
+            if (inside == null) "$seller doesn't buy contraband." else "There's contraband inside ($inside). $seller doesn't buy contraband."
+
         /** The most one item may be worth, in gold, and still be sold to an NPC (Rob, 2026-12-11). */
         const val SELL_CAP_GOLD = 555L
         const val SELL_CAP_MESSAGE = "The Grand Paladin Order forbids the sale of items worth more than 555 gold"

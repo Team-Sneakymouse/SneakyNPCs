@@ -12,7 +12,7 @@ Every price, payout, bank balance and cash item goes through [SneakyEconomy](htt
 
 | Flow | From | To | Reason |
 | --- | --- | --- | --- |
-| Buying at a shop or the tailor | carried cash, then the worn character's wallet (a player currency: the bank) | `world/sneakynpcs:buy` | `sneakynpcs:buy` |
+| Buying at a shop or the tailor | carried cash, then the worn character's wallet (a player currency: the bank); or the world account of a payer (SneakyEconomy statement 102) | `world/sneakynpcs:buy` | `sneakynpcs:buy` |
 | Selling to an NPC | `world/sneakynpcs:sell` | the worn character's wallet | `sneakynpcs:sell` |
 | Money put in on the bank page | a carried stack of coins or notes | `bank/<player>` | `sneakynpcs:bank-deposit` |
 | Money taken out on the bank page | `bank/<player>`, then the worn character's wallet | coins or notes in hand | `sneakynpcs:bank-withdraw` |
@@ -66,7 +66,7 @@ The coin and note items are SneakyEconomy's cash items.
 
 ## Pony credit cards
 
-Shop purchases priced in coin go on a pony credit card the player carries that takes the whole price, before carried cash or the wallet are touched, the same order as a SneakyHorses auction bid. The cards are [SneakyHorses](https://github.com/Team-Sneakymouse/SneakyHorses) items; the debt is kept in [SneakyMobile](https://github.com/Team-Sneakymouse/SneakyMobile)'s one debt ledger (since 2026-12-06), where it's paid off through the Banking app. `shop/CreditCardPayments.kt` calls `com.sneakymouse.sneakymobile.api.DebtApi` (`charge`, `refund`, `cardName`). The ledger counts whole gold, so a price that isn't whole gold rounds up. SneakyMobile is an optional dependency joined to the classpath; without it no card pays. A card purchase that can't be delivered has its charge credited back to the card and what arrived taken back. A purchase paid with cash or the wallet (or Holy Writ) that can't be delivered keeps the payment and what arrived, as before the economy. The tailor doesn't use cards.
+Shop purchases priced in coin go on a pony credit card the player carries that takes the whole price, before carried cash or the wallet are touched, the same order as a SneakyHorses auction bid. When a payer of SneakyEconomy pays the price (its statement 102; SneakySDG's Mommy's Credit Card), the shop asks for that first and charges no card of the player's. The shop and the tailor tell the economy who sells and what (`Charge.purchase`), for the payer's list. The cards are [SneakyHorses](https://github.com/Team-Sneakymouse/SneakyHorses) items; the debt is kept in [SneakyMobile](https://github.com/Team-Sneakymouse/SneakyMobile)'s one debt ledger (since 2026-12-06), where it's paid off through the Banking app. `shop/CreditCardPayments.kt` calls `com.sneakymouse.sneakymobile.api.DebtApi` (`charge`, `refund`, `cardName`). The ledger counts whole gold, so a price that isn't whole gold rounds up. SneakyMobile is an optional dependency joined to the classpath; without it no card pays. A card purchase that can't be delivered has its charge credited back to the card and what arrived taken back. A purchase paid with cash or the wallet (or Holy Writ) that can't be delivered keeps the payment and what arrived, as before the economy. The tailor doesn't use cards.
 
 ## Gossip Girl's past issues (SneakyGossipGirl, optional)
 

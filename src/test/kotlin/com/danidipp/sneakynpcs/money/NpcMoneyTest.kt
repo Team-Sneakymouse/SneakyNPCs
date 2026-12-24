@@ -9,6 +9,7 @@ import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.gold
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.danidipp.sneakynpcs.money.NpcMoney.Place
 import com.sneakyeconomy.api.Account
+import com.sneakyeconomy.api.Charge
 import com.sneakyeconomy.api.Posted
 import com.sneakyeconomy.api.ShortfallText
 import java.util.Optional
@@ -98,6 +99,22 @@ class NpcMoneyTest {
         eco.set(bank, 100 * GOLD)
         val hint = ShortfallText.bankHintString(money.carriedShortfall(player, mapOf("money-gold" to 5))!!)
         assertTrue(hint.orElseThrow().endsWith("take some out at the bank counter."), hint.toString())
+    }
+
+    @Test
+    fun `a purchase someone else pays takes nothing of the player's, not even their credit card`() {
+        eco.paidFor += player
+        eco.give(player, "money-gold", 2)
+        eco.set(wallet, 10 * GOLD)
+        val cards = object : NpcMoney.Cards {
+            override fun charge(gold: Long): String = error("their own card was charged")
+            override fun credit(card: String, gold: Long) = error("nothing to credit")
+        }
+        val hat = Charge.Purchase("Mr Chapeau", "Top Hat x1")
+        assertIs<Answer.Done>(money.buy(player, gold(5000), cards, hat) { onCard -> !onCard })
+        assertEquals(hat, eco.charges.single().purchase().orElseThrow())
+        assertEquals(2 * GOLD, eco.carriedValue(player, COIN))
+        assertEquals(10 * GOLD, eco.get(wallet))
     }
 
     @Test

@@ -4,11 +4,13 @@ import com.danidipp.sneakynpcs.NPCGui
 import com.danidipp.sneakynpcs.PlayerData
 import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
 import com.danidipp.sneakynpcs.shop.ShopPrice
+import com.sneakyeconomy.api.Charge
 import me.clip.placeholderapi.PlaceholderAPI
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
 import net.kyori.adventure.text.format.TextDecoration
 import net.kyori.adventure.text.minimessage.MiniMessage
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.event.inventory.InventoryClickEvent
@@ -68,7 +70,8 @@ class TailorMenu(
             return
         }
 
-        val charged = gui.plugin.shopTransactionService.charge(player, buttonConfig.price)
+        val what = PlainTextComponentSerializer.plainText().serialize(miniMessage.deserialize(buttonConfig.title))
+        val charged = gui.plugin.shopTransactionService.charge(player, buttonConfig.price, Charge.Purchase(gui.npc.name, what))
         charged.failure?.let { message ->
             if (charged.lines.isEmpty()) player.sendMessage(Component.text(message, NamedTextColor.RED))
             else charged.lines.forEach { player.sendMessage(it.color(NamedTextColor.RED)) }

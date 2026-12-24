@@ -44,6 +44,10 @@ _Avoid_: Shop item, listing, product
 An item priced in a currency that allows player-to-NPC selling.
 _Avoid_: Offer, shop offer
 
+**Contraband**:
+An item that SneakyItems calls contraband, or one with such an item inside. Only an underworld NPC (`buysContraband` in its document) buys it; any NPC may sell it.
+_Avoid_: Illegal item
+
 **Sell Transaction**:
 A completed or attempted transaction where the player sells a Sellable Item to an NPC.
 _Avoid_: Sale, sell offer, buyback
@@ -57,7 +61,7 @@ A kind of money of SneakyEconomy: coin (penny, silver and gold are 1, 50 and 250
 _Avoid_: Money item
 
 **Wallet**:
-The coin balance of the character a player wears, kept by SneakyEconomy. Shops and the tailor take carried cash first and the wallet second; sales pay into it.
+The coin balance of the character a player wears, kept by SneakyEconomy. Shops and the tailor take carried cash first and the wallet second, unless a payer of the economy pays in the player's place; sales pay into it.
 _Avoid_: Purse, bank
 
 **NPC Wallet**:

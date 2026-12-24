@@ -47,6 +47,13 @@ class NpcDocumentParserTest {
         assertEquals("", npc.title)
         assertNull(npc.till)
         assertEquals(true, npc.journal)
+        assertEquals(false, npc.buysContraband)
+    }
+
+    @Test
+    fun `an underworld NPC says so`() {
+        assertEquals(true, read(document(more = """, "buysContraband": true""")).buysContraband)
+        assertEquals(false, read(document(more = """, "buysContraband": false""")).buysContraband)
     }
 
     @Test

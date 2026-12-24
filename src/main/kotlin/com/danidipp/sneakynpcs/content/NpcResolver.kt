@@ -57,6 +57,7 @@ class NpcResolver(private val things: ServerThings, private val shopDate: LocalD
                 walletUnits = document.wallet ?: NPC.DEFAULT_WALLET,
                 wallet = document.till?.let(::till) ?: NpcWalletConfig.NONE,
                 sellsJournal = document.journal,
+                buysContraband = document.buysContraband,
                 rows = document.rows.mapIndexedNotNull { i, row -> row(row, "rows[$i]") },
                 jobs = document.jobs,
                 dialogue = document.dialogue?.let(::dialogue),

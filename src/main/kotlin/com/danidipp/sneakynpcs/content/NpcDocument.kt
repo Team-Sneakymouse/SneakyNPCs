@@ -21,6 +21,7 @@ data class NpcDocument(
     val wallet: List<String>?,
     val till: Till?,
     val journal: Boolean,
+    val buysContraband: Boolean,
     val rows: List<Row>,
     /** the ids alone; nothing uses what else a job says */
     val jobs: List<String>,

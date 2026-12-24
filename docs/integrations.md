@@ -46,6 +46,8 @@ An `external` row has exactly one of `spell` or `command`:
 - `"spell": "<id>"` invokes `ms cast as <Minecraft player name> <id>` as console. The spell is looked up on each click: if MagicSpells doesn't have it, the player is told the option is unavailable and nothing is dispatched. An unknown id is only reported when the NPC loads.
 - `"command": "<command>"` dispatches the command as console after expanding PlaceholderAPI placeholders, for example `"command": "nadiyaslots open %player_name%"`. External commands always run from the console. Without PlaceholderAPI, a command that contains placeholders is not dispatched and the player is told to report it.
 
+`sneakynpcs backissues <npc> <player>` opens the shop page of that NPC with Gossip Girl's past issues, for an `external` row (below).
+
 `TailorMenu` depends on [SneakyMannequins](https://github.com/Team-Sneakymouse/SneakyMannequins): it reads `%sneakymannequins_skin_session_uid%` and invokes `sneakymannequins:mannequin item shirt`, `pants`, or `shirt pants` as the player. Missing mannequin/item permissions are granted temporarily around dispatch and removed afterward. The external and tailor handoffs close the Menu before dispatching on the next tick. The tailor's price is kept when the player goes offline before that tick or the command can't be dispatched, as before the economy.
 
 ## Bank and wallet pages
@@ -65,6 +67,19 @@ The coin and note items are SneakyEconomy's cash items.
 ## Pony credit cards
 
 Shop purchases priced in coin go on a pony credit card the player carries that takes the whole price, before carried cash or the wallet are touched, the same order as a SneakyHorses auction bid. The cards are [SneakyHorses](https://github.com/Team-Sneakymouse/SneakyHorses) items; the debt is kept in [SneakyMobile](https://github.com/Team-Sneakymouse/SneakyMobile)'s one debt ledger (since 2026-12-06), where it's paid off through the Banking app. `shop/CreditCardPayments.kt` calls `com.sneakymouse.sneakymobile.api.DebtApi` (`charge`, `refund`, `cardName`). The ledger counts whole gold, so a price that isn't whole gold rounds up. SneakyMobile is an optional dependency joined to the classpath; without it no card pays. A card purchase that can't be delivered has its charge credited back to the card and what arrived taken back. A purchase paid with cash or the wallet (or Holy Writ) that can't be delivered keeps the payment and what arrived, as before the economy. The tailor doesn't use cards.
+
+## Gossip Girl's past issues (SneakyGossipGirl, optional)
+
+Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-12-24). Players publish new ones all the time, so they aren't offers in her document: the row runs a command that opens the normal shop page (`Npc3Screen.openBackIssues`) with what SneakyGossipGirl says there is (`com.sneakygossipgirl.api.GossipBackIssues`, by reflection, `shop/BackIssues.kt`).
+
+```json
+{ "type": "external", "label": "Gossip Girl", "hint": "Every past issue", "icon": "lom:sneakygossipgirl_paper", "command": "sneakynpcs backissues CindilynLotus %player_name%" }
+```
+
+- Preview: `docs/npc3_back_issues_preview.png` (papers and sold-out signs made up). Newest first, 36 to a page. Prices, their rise with every new issue and what is sold out for the day are SneakyGossipGirl's (`shop/BackIssues.kt` there). A sold-out one shows the shop's usual sold-out sign and "Sold out today".
+- A click pays like any shop purchase (credit card, carried cash, wallet) and calls `ShopPurchaseEvent`. The issue is looked up again first: gone, sold out or dearer than what was shown, nothing is charged and the page is drawn again.
+- The papers have no stored value, so no shop buys them back.
+- Without SneakyGossipGirl, or with one from before it had past issues, the page says "Nothing for sale".
 
 ## Dragon Coin items (SneakyDragonCoins, optional)
 

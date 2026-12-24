@@ -102,7 +102,10 @@ class SellContrabandTest {
     }
 
     @Test
-    fun `beside a SneakyItems without the check nothing is contraband`() {
+    fun `beside a SneakyItems without the check only marked items are contraband`() {
         assertNull(SneakyItemsContraband.within(ItemStack(Material.SUGAR)))
+        val weed = ItemStack(Material.FLINT)
+        weed.editMeta { it.persistentDataContainer.set(NamespacedKey("magicspells", "magicspellpermanentdata_contraband"), PersistentDataType.STRING, "true") }
+        assertEquals(weed, SneakyItemsContraband.within(weed))
     }
 }

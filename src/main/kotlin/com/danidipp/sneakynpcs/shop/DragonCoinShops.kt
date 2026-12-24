@@ -24,7 +24,7 @@ class DragonCoinShops(private val globals: () -> VariableOwner) {
 
     companion object {
         /** SneakyEconomy's one unit of Dragon Coins. */
-        private const val UNIT = "dragoncoins"
+        const val UNIT = "dragoncoins"
         /** 1 while the shops are closed. A stable id: renaming it opens them. */
         const val VARIABLE = "sneakynpcs_dragoncoin_shops_closed"
         val DEFINITION: VariableDefinition = VariableDefinition.number(VARIABLE, Scope.GLOBAL).min(0.0).max(1.0).build()

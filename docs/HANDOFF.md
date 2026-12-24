@@ -3,6 +3,11 @@
 ## What it is
 The NPC windows. `NPCGui`, the old chest menu, is left only behind the tailor and external rows. Each screen is a 6-row chest whose **title draws the whole window** as font glyphs: art, portrait and live text. **opengui3** is the current one and copies SneakyRoamin's `/roamin` technique: smooth 4x art drawn as two title glyphs (top 128 px, bottom 100 px) covering both the chest and the player inventory, with items sitting in drawn sockets.
 
+## Status (2026-12-24): buying Dragon Coin items, and the drawn list
+Buying a Dragon Coin item asks whom it is for, then confirms with a picture (`docs/integrations.md`, "Dragon Coin items"; previews `docs/npc3_dragoncoin_*_preview.png`, mock-ups of the game's own pop-ups). The wrapping papers are a drawn list, ten to a page by picture and name (`Npc3List`, `Npc3Papers`, previews `docs/npc3_papers_preview*.png`). New art: E3F3 (the list's top, tiles E600-E617; its bottom is E20E) and E640-E645 (a rim per row that the text colour tints, and a close box). **SneakyDragonCoins draws `/dcitems` with the same glyphs**, so keep those codes. It has their widths in `npc3_list.txt`, written by `npc3_art.py ... --dragoncoins <file>`: run that again when the text fonts change. `list_preview` in the tool draws the previews (item pictures from the workspace's `work/chaos-library`). Untested in game.
+
+The tool also writes `models/item/npc3/icon_*.json`; the pack's `icon_quests.json` was slimmed by hand since, so don't commit the tool's version of it.
+
 ## Status (2026-12-23): NPC content in the database
 Everything about one NPC (names, portrait, rows, shops, quests, conversation) is its document in PostgreSQL: [npc-content.md](npc-content.md). The code: `content/` (`NpcDocumentParser` reads a document, `NpcResolver` looks up its items and currencies, `NpcContent` loads and swaps `NpcSnapshot`).
 

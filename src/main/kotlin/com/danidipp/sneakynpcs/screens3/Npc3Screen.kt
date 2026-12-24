@@ -14,8 +14,10 @@ import com.danidipp.sneakynpcs.NPCGui
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
+import com.danidipp.sneakynpcs.shop.CurrentOffer
 import com.danidipp.sneakynpcs.shop.DragonCoinShops
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
+import com.danidipp.sneakynpcs.shop.GiftTag
 import com.danidipp.sneakynpcs.shop.LiveWare
 import com.danidipp.sneakynpcs.shop.LiveWares
 import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
@@ -25,6 +27,7 @@ import com.danidipp.sneakynpcs.shop.ShopTransactionService
 import com.danidipp.sneakynpcs.shop.discountPercentOff
 import com.sneakyeconomy.api.money.MoneyText
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
+import com.sneakyutils.util.PlayerUtil
 import io.papermc.paper.datacomponent.DataComponentTypes
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -409,6 +412,7 @@ internal class Npc3Screen(
         fun line(text: String, colour: NamedTextColor) = Component.text(text, colour).decoration(TextDecoration.ITALIC, false)
         val owned = dc.available && dc.has(player, offer.itemId)
         val closed = isClosed(offer)
+        val gifts = !closed && plugin.giftWrap.papers().isNotEmpty()
         return buildList {
             add(priceLine(offer))
             if (owned) add(line("Unlocked: it's in your Dragon Coin items", NamedTextColor.GREEN))
@@ -417,29 +421,55 @@ internal class Npc3Screen(
                 add(line("copy you can always call back.", NamedTextColor.GRAY))
             }
             // the pack's mouse button symbols
-            if (owned || !closed) add(line("\uE000 ", NamedTextColor.WHITE).append(line(if (owned) "Your Dragon Coin items" else "Buy it", NamedTextColor.GRAY)))
-            if (!closed) add(line("\uE001 ", NamedTextColor.WHITE).append(line("Buy it as a gift", NamedTextColor.GRAY)))
+            if (owned || !closed) add(line("\uE000 ", NamedTextColor.WHITE).append(line(when {
+                !gifts -> if (owned) "Your Dragon Coin items" else "Buy it"
+                owned -> "Get your copy, or buy a gift"
+                else -> "Buy it, for you or as a gift"
+            }, NamedTextColor.GRAY)))
+            if (gifts) add(line("\uE001 ", NamedTextColor.WHITE).append(line("Straight to buying it as a gift", NamedTextColor.GRAY)))
         }
     }
 
-    /** Buys a Dragon Coin item after a yes; one they have opens the Dragon Coin inventory. */
-    private fun buyDragonCoin(offer: ShopMenuItem) {
+    /** Buys a Dragon Coin item, step by step ([DragonCoinFlow]); [asGift] skips the question whom it is for. */
+    private fun buyDragonCoin(offer: ShopMenuItem, asGift: Boolean) {
         val dc = plugin.dragonCoinItems
         if (!dc.available) return fail(DragonCoinUnlocks.UNAVAILABLE)
         val owned = dc.has(player, offer.itemId)
-        if (!owned && isClosed(offer)) return refuseClosed()
+        val closed = isClosed(offer)
+        if (closed && (asGift || !owned)) return refuseClosed()
+        // while the shop is closed an item they have still leads to its copy
+        val papers = if (closed) emptyList() else plugin.giftWrap.papers()
+        if (asGift && papers.isEmpty()) return fail(DragonCoinUnlocks.NO_GIFTS)
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
-        if (owned) return leave { dc.openItems(player) }
-        val name = itemName(offer.magicItem.itemStack)
-        leave {
-            Npc3Confirm.ask(player, "Are you sure you want to buy the $name for ${priceText(offer.price)}?",
-                listOf("It's unlocked for your account for good, and you get one copy. Lend it or give it away: you can always call it back."),
-                "Buy it", { show(Page.SHOP) }) {
-                    purchase(offer, 1)
-                    // a refused purchase only says why: the shop was closed for the pop-up
-                    if (player.openInventory.topInventory.holder !== this) show(Page.SHOP)
-                }
+        val stack = offer.magicItem.itemStack
+        val ui = DragonCoinScreens(plugin, player, plugin.giftWrap, stack, itemName(stack), priceWords(offer.price), object : DragonCoinScreens.Outcome {
+            override fun buyMine() = confirmed(offer) { purchase(it, 1) }
+            override fun buyGift(tag: GiftTag) = confirmed(offer) { purchaseGift(it, tag) }
+            override fun openItems() = dc.openItems(player)
+            override fun shop() = show(Page.SHOP)
+        })
+        val flow = DragonCoinFlow(ui, owned, papers, PlayerUtil.getCharacterName(player))
+        leave { if (asGift) flow.startGift() else flow.start() }
+    }
+
+    /**
+     * The final yes to [shown]: [buy] gets the offer as the NPC has it now. When it's gone or has another price, nothing
+     * is bought, and the NPC opens as it is now.
+     */
+    private fun confirmed(shown: ShopMenuItem, buy: (ShopMenuItem) -> Unit) {
+        val now = plugin.npcs[npc.id]
+        val refused = when (val offer = CurrentOffer.of(now, shown)) {
+            is CurrentOffer.Same -> {
+                buy(offer.offer)
+                // a refused purchase only says why: the shop was closed for the pop-ups
+                if (player.openInventory.topInventory.holder !== this) show(Page.SHOP)
+                return
+            }
+            CurrentOffer.Gone -> "That isn't for sale any more."
+            CurrentOffer.OtherPrice -> "The price has changed. Look again."
         }
+        fail(refused)
+        if (now != null) Npc3Screen(plugin, now, player).open()
     }
 
     /** Says that the Dragon Coin shop is closed, and draws the page again: it may be from before. */
@@ -448,25 +478,14 @@ internal class Npc3Screen(
         show(Page.SHOP)
     }
 
-    /** Buys a Dragon Coin item as a present: paper, tag, yes ([Npc3Gift]). */
-    private fun buyGift(offer: ShopMenuItem) {
-        if (isClosed(offer)) return refuseClosed()
-        if (!plugin.dragonCoinItems.available) return fail(DragonCoinUnlocks.UNAVAILABLE)
-        if (plugin.giftWrap.papers().isEmpty()) return fail(DragonCoinUnlocks.NO_GIFTS)
-        player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
-        val name = itemName(offer.magicItem.itemStack)
-        leave {
-            Npc3Gift(plugin, plugin.giftWrap, name, priceText(offer.price), { show(Page.SHOP) }) { _, tag ->
-                val playerData = plugin.persistenceManager.dataCache[player.uniqueId] ?: return@Npc3Gift fail("Failed to fetch your data. Please tell Dani.")
-                when (val result = plugin.shopTransactionService.purchaseGift(player, playerData, npc, offer, tag)) {
-                    is ShopTransactionService.PurchaseResult.Success -> {
-                        player.playSound(player.location, "lom:buy", 1f, 1f)
-                        player.sendMessage(Component.text("You bought the $name as a present for ${priceText(offer.price)}. Whoever unwraps it gets it.", NamedTextColor.GRAY))
-                    }
-                    is ShopTransactionService.PurchaseResult.Failure -> fail(result.message, result.lines)
-                }
-                show(Page.SHOP)
-            }.open(player)
+    private fun purchaseGift(offer: ShopMenuItem, tag: GiftTag) {
+        val playerData = plugin.persistenceManager.dataCache[player.uniqueId] ?: return fail("Failed to fetch your data. Please tell Dani.")
+        when (val result = plugin.shopTransactionService.purchaseGift(player, playerData, npc, offer, tag)) {
+            is ShopTransactionService.PurchaseResult.Success -> {
+                player.playSound(player.location, "lom:buy", 1f, 1f)
+                player.sendMessage(Component.text("You bought the ${itemName(offer.magicItem.itemStack)} as a present for ${priceText(offer.price)}. Whoever unwraps it gets it.", NamedTextColor.GRAY))
+            }
+            is ShopTransactionService.PurchaseResult.Failure -> fail(result.message, result.lines)
         }
     }
 
@@ -504,9 +523,16 @@ internal class Npc3Screen(
             ?: "$amount ${ShopMessageFormatter.formatCurrencyId(price.currencyId)}"
     }
 
+    /** [priceText], with Dragon Coins by name instead of their symbol: "12,000 Dragon Coins". */
+    private fun priceWords(price: ShopPrice): String = when {
+        price.currencyId != DragonCoinShops.UNIT -> priceText(price)
+        price.amount == 1 -> "1 Dragon Coin"
+        else -> "${formatBankDisplayAmount(price.amount.toLong())} Dragon Coins"
+    }
+
     private fun buy(index: Int, click: ClickType) {
         val offer = shownOffers.getOrNull(index) ?: return
-        if (DragonCoinUnlocks.isMarked(offer.magicItem.itemStack)) return buyDragonCoin(offer)
+        if (DragonCoinUnlocks.isMarked(offer.magicItem.itemStack)) return buyDragonCoin(offer, asGift = false)
         if (isClosed(offer)) return refuseClosed()
         purchase(offer, if (offer.buyStacks && click == ClickType.SHIFT_LEFT) offer.magicItem.itemStack.maxStackSize.coerceAtLeast(1) else 1)
     }
@@ -619,7 +645,7 @@ internal class Npc3Screen(
                     } ?: when (event.click) {
                         ClickType.LEFT, ClickType.SHIFT_LEFT -> buy(PRODUCT_SLOTS.indexOf(raw), event.click)
                         ClickType.RIGHT, ClickType.SHIFT_RIGHT -> shownOffers.getOrNull(PRODUCT_SLOTS.indexOf(raw))
-                            ?.takeIf { DragonCoinUnlocks.isMarked(it.magicItem.itemStack) }?.let(::buyGift)
+                            ?.takeIf { DragonCoinUnlocks.isMarked(it.magicItem.itemStack) }?.let { buyDragonCoin(it, asGift = true) }
                         else -> Unit
                     }
                 }
@@ -691,7 +717,7 @@ internal class Npc3Screen(
 
         internal val mask by lazy { Npc3Mask(SneakyNPCs.getInstance()) }
 
-        private fun button(name: String, lore: List<String> = emptyList()) = item(Material.PAPER, name, lore).apply {
+        internal fun button(name: String, lore: List<String> = emptyList()) = item(Material.PAPER, name, lore).apply {
             setData(DataComponentTypes.ITEM_MODEL, NamespacedKey("lom", "invisible"))
         }
 

@@ -79,7 +79,7 @@ class NpcMoneyTest {
         assertEquals(3, lines.size)
         assertTrue(lines[0].startsWith("You need ") && lines[0].endsWith(" more."), lines[0])
         assertTrue(lines[1].startsWith("You carry ") && "your wallet holds" in lines[1], lines[1])
-        assertTrue(lines[2].startsWith("Your bank holds ") && lines[2].endsWith("move some into your wallet at the bank counter."), lines[2])
+        assertTrue(lines[2].startsWith("Your bank holds ") && lines[2].endsWith("take some out at the bank counter."), lines[2])
     }
 
     @Test
@@ -97,7 +97,7 @@ class NpcMoneyTest {
         eco.set(wallet, 100 * GOLD)
         eco.set(bank, 100 * GOLD)
         val hint = ShortfallText.bankHintString(money.carriedShortfall(player, mapOf("money-gold" to 5))!!)
-        assertTrue(hint.orElseThrow().endsWith("take some out as coins at the bank counter."), hint.toString())
+        assertTrue(hint.orElseThrow().endsWith("take some out at the bank counter."), hint.toString())
     }
 
     @Test

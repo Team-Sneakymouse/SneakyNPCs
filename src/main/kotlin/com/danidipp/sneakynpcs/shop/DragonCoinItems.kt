@@ -66,7 +66,7 @@ object NoGiftWrap : GiftWrap {
 }
 
 /** [className] of the optional plugin [plugin], whose static methods are looked up when used. Failed calls answer null. */
-private class OptionalApi(private val plugin: String, private val className: String) {
+internal class OptionalApi(private val plugin: String, private val className: String) {
     private val methods = HashMap<String, Method>()
 
     fun call(name: String, types: List<Class<*>> = emptyList(), vararg args: Any?): Any? {

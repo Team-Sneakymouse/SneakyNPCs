@@ -137,7 +137,7 @@ class ShopTransactionService(
         if (dc.has(player, shopItem.itemId)) return PurchaseResult.Failure(DragonCoinUnlocks.OWNED)
         resolveEffectivePurchaseQuantity(playerData, npc.id, shopItem.stockEntryId, shopItem.limits, 1)
             ?: return PurchaseResult.Failure("This item is sold out.")
-        return pay(player, npc, shopItem, 1) {
+        return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, 1) {
             val before = PurchasedSlots.amounts(player.inventory.storageContents)
             if (!dc.unlock(player, shopItem.itemId)) return@pay DragonCoinUnlocks.UNAVAILABLE
             countStock(playerData, npc, shopItem)
@@ -166,7 +166,7 @@ class ShopTransactionService(
         try {
             val present = giftWrap.wrap(player, shopItem.magicItem.itemStack.clone().apply { amount = 1 }, tag, giftId)
                 ?: return PurchaseResult.Failure(DragonCoinUnlocks.NO_GIFTS)
-            return pay(player, npc, shopItem, 1) {
+            return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, 1) {
                 handedOver = true
                 player.inventory.addItem(present.clone()).values.forEach { drop(player, it) }
                 countStock(playerData, npc, shopItem)
@@ -176,6 +176,33 @@ class ShopTransactionService(
         } finally {
             if (!handedOver) dc.cancelGift(giftId)
         }
+    }
+
+    /**
+     * One copy of the past issue [shown] at the [npc]'s counter. Whether it is still sold, sold out and costs what the
+     * player saw is asked again now: a new issue or a new day may have come since the page was drawn.
+     */
+    fun purchaseBackIssue(player: Player, npc: NPC, issues: BackIssues, shown: BackIssue): PurchaseResult {
+        val issue = issues.find(shown.id) ?: return PurchaseResult.Failure("That issue isn't for sale any more.")
+        if (issue.soldOut) return PurchaseResult.Failure("This item is sold out.")
+        if (issue.price != shown.price) return PurchaseResult.Failure("A new issue is out, so the prices went up. Look again.")
+        val copy = issue.item.clone().apply { amount = 1 }
+        if (!balanceService.canFitItem(player.inventory, copy, 1)) return PurchaseResult.Failure("Not enough inventory space.")
+        var slots = emptyMap<Int, Int>()
+        val result = pay(player, npc, issue.price, copy, 1) { onCard ->
+            val before = PurchasedSlots.amounts(player.inventory.storageContents)
+            val left = player.inventory.addItem(copy.clone()).values
+            if (onCard && left.isNotEmpty()) return@pay "Not enough inventory space."
+            // paid in cash, whose change may have taken the free slot
+            left.forEach { drop(player, it) }
+            slots = PurchasedSlots.added(before, PurchasedSlots.amounts(player.inventory.storageContents))
+            inventoryTransactionLogger.log(player = player, addedItems = listOf(copy.clone()))
+            null
+        }
+        if (result is PurchaseResult.Success && slots.isNotEmpty()) {
+            Bukkit.getPluginManager().callEvent(ShopPurchaseEvent(player, npc.id, BackIssues.ITEM_ID, copy, slots.values.sum(), slots))
+        }
+        return result
     }
 
     /** Counts one sold [shopItem] against the Stock, which was checked before it was paid. */
@@ -198,35 +225,42 @@ class ShopTransactionService(
             return PurchaseResult.Failure("Not enough inventory space.")
         }
         // null when handed over, otherwise why not; a purchase on a card takes back what arrived, any other drops what doesn't fit
-        return pay(player, npc, shopItem, effectiveQuantity) { onCard ->
+        return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, effectiveQuantity) { onCard ->
             deliver(player, playerData, npc, shopItem, purchasableStack, effectiveQuantity, takeBack = onCard, landed)
         }
     }
 
     /**
-     * Takes the price of [effectiveQuantity] of [shopItem] and hands them over with [deliver] (told whether a card paid):
+     * Takes [unitPrice] for each of [effectiveQuantity] of [ware] (named on the receipt) and hands them over with [deliver] (told whether a card paid):
      * null when handed over, otherwise why not.
      */
-    private fun pay(player: Player, npc: NPC, shopItem: ShopMenuItem, effectiveQuantity: Int, deliver: (Boolean) -> String?): PurchaseResult {
-        val totalAmount = shopItem.price.amount.toLong() * effectiveQuantity.toLong()
+    private fun pay(
+        player: Player,
+        npc: NPC,
+        unitPrice: ShopPrice,
+        ware: ItemStack,
+        effectiveQuantity: Int,
+        deliver: (Boolean) -> String?,
+    ): PurchaseResult {
+        val totalAmount = unitPrice.amount.toLong() * effectiveQuantity.toLong()
         if (totalAmount < 0L) return PurchaseResult.Failure("Invalid configured price.")
 
         if (totalAmount == 0L) {
             return deliver(false)?.let { PurchaseResult.Failure(it) } ?: PurchaseResult.Success(effectiveQuantity)
         }
 
-        ShopPrices.ITEM_PRICES[shopItem.price.currencyId]?.let { itemId ->
+        ShopPrices.ITEM_PRICES[unitPrice.currencyId]?.let { itemId ->
             return payInItems(player, itemId, totalAmount, effectiveQuantity) { deliver(false) }
         }
 
-        val price = money.price(shopItem.price.currencyId, totalAmount)
+        val price = money.price(unitPrice.currencyId, totalAmount)
             ?: return PurchaseResult.Failure("This item has an invalid currency.")
         val cards = object : NpcMoney.Cards {
             override fun charge(gold: Long): String? = creditCards.charge(player, gold)
             override fun credit(card: String, gold: Long) = creditCards.refund(player, card, gold)
         }
         var undelivered = "Not enough inventory space."
-        val name = PlainTextComponentSerializer.plainText().serialize(shopItem.magicItem.itemStack.effectiveName())
+        val name = PlainTextComponentSerializer.plainText().serialize(ware.effectiveName())
         val bought = Charge.Purchase(npc.name, "$name x$effectiveQuantity")
         val answer = money.buy(player.uniqueId, price, cards, bought) { onCard -> deliver(onCard)?.also { undelivered = it } == null }
         return when (answer) {

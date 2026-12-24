@@ -12,6 +12,7 @@ import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.shop.BackIssues
 import com.danidipp.sneakynpcs.shop.DailySeeds
 import com.danidipp.sneakynpcs.shop.BalanceService
+import com.danidipp.sneakynpcs.shop.DragonCoinShops
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
 import com.danidipp.sneakynpcs.shop.GiftWrap
 import com.danidipp.sneakynpcs.shop.ReflectiveBackIssues
@@ -58,6 +59,8 @@ class SneakyNPCs : JavaPlugin() {
     lateinit var shopTransactionService: ShopTransactionService
     /** SneakyDragonCoins' Dragon Coin item unlocks (optional plugin, by reflection). */
     val dragonCoinItems: DragonCoinUnlocks = ReflectiveDragonCoinUnlocks()
+    /** The switch that closes everything sold for Dragon Coins (`/sneakynpcs dragoncoinshops`). */
+    val dragonCoinShops = DragonCoinShops { SneakyVariables.api().global() }
     /** SneakyChristmas' presents, for Dragon Coin items bought as a gift (optional plugin, by reflection). */
     val giftWrap: GiftWrap = ReflectiveGiftWrap()
     /** SneakyGossipGirl's past issues (optional plugin, by reflection). */
@@ -97,6 +100,7 @@ class SneakyNPCs : JavaPlugin() {
         noteService = com.danidipp.sneakynpcs.bank.NoteService(SneakyEconomy.notes()) { player, removed, added ->
             if (removed.isNotEmpty() || added.isNotEmpty()) inventoryTransactionLogger.log(player, removed, added)
         }
+        SneakyVariables.api().define(this, DragonCoinShops.DEFINITION)
         persistenceManager = PersistenceManager(this)
         balanceService = BalanceService()
         SneakyVariables.api().define(this, DailySeeds.DEFINITION)
@@ -115,6 +119,7 @@ class SneakyNPCs : JavaPlugin() {
             SneakyMobileCreditCards(),
             dragonCoinItems,
             giftWrap,
+            isClosed = dragonCoinShops::closes,
         )
         bankService = BankService(this)
 

@@ -42,6 +42,8 @@ class ShopTransactionService(
     private val dragonCoinItems: DragonCoinUnlocks = NoDragonCoinUnlocks,
     private val giftWrap: GiftWrap = NoGiftWrap,
     private val contraband: Contraband = SneakyItemsContraband,
+    /** Whether nothing at this price is sold now ([DragonCoinShops.closes]). */
+    private val isClosed: (ShopPrice) -> Boolean = { false },
 ) {
     private val expiresAtKey = NamespacedKey("magicspells", "expires_at")
 
@@ -74,6 +76,7 @@ class ShopTransactionService(
     fun charge(player: Player, price: ShopPrice, bought: Charge.Purchase): ChargeResult {
         if (!money.knowsUnit(price.currencyId)) return ChargeResult("This action has an invalid currency.")
         if (price.amount < 0) return ChargeResult("Invalid configured price.")
+        if (isClosed(price)) return ChargeResult(DragonCoinShops.CLOSED)
         val amount = money.price(price.currencyId, price.amount.toLong())
             ?: return ChargeResult("This action has an invalid currency.")
         if (!amount.isPositive) return ChargeResult()
@@ -152,6 +155,8 @@ class ShopTransactionService(
      * nothing for the buyer; whoever unwraps it gets the item. The present exists before anything is paid.
      */
     fun purchaseGift(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem, tag: GiftTag): PurchaseResult {
+        // asked here too, not only in pay, so no present is made for nothing
+        if (isClosed(shopItem.price)) return PurchaseResult.Failure(DragonCoinShops.CLOSED)
         val dc = dragonCoinItems
         if (!DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) return PurchaseResult.Failure("That can't be bought as a gift.")
         if (!requirementService.requirementsMet(shopItem.requirements, ShopRequirementEvaluation(player, playerData.getReputation(npc.id)))) {
@@ -233,7 +238,7 @@ class ShopTransactionService(
 
     /**
      * Takes [unitPrice] for each of [effectiveQuantity] of [ware] (named on the receipt) and hands them over with [deliver] (told whether a card paid):
-     * null when handed over, otherwise why not.
+     * null when handed over, otherwise why not. Every purchase comes through here, so a closed shop is refused here.
      */
     private fun pay(
         player: Player,
@@ -243,6 +248,7 @@ class ShopTransactionService(
         effectiveQuantity: Int,
         deliver: (Boolean) -> String?,
     ): PurchaseResult {
+        if (isClosed(unitPrice)) return PurchaseResult.Failure(DragonCoinShops.CLOSED)
         val totalAmount = unitPrice.amount.toLong() * effectiveQuantity.toLong()
         if (totalAmount < 0L) return PurchaseResult.Failure("Invalid configured price.")
 

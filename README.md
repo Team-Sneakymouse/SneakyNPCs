@@ -6,6 +6,13 @@ plus NPC conversations (Talk). See `docs/HANDOFF.md` for the NPC Screens and `do
 What each NPC is, sells and says is in the database, not in this repository: [NPC content](docs/npc-content.md).
 `/sneakynpcs reload` reads all of it again and lists what is wrong with it.
 
+## Permissions
+
+| Permission | Commands |
+| --- | --- |
+| `sneakynpcs` | every `/sneakynpcs` subcommand but the one below |
+| `sneakynpcs.dragoncoinshops` | `/sneakynpcs dragoncoinshops [status\|on\|off\|toggle]`: [closes and opens all Dragon Coin shops](docs/integrations.md#closing-the-dragon-coin-shops); works without `sneakynpcs` |
+
 ## Database
 
 SneakyDB runs `src/main/resources/db/migrations` at startup. Before the first start on a database, its owner creates the

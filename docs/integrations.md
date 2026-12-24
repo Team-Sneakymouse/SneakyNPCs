@@ -46,7 +46,7 @@ An `external` row has exactly one of `spell` or `command`:
 - `"spell": "<id>"` invokes `ms cast as <Minecraft player name> <id>` as console. The spell is looked up on each click: if MagicSpells doesn't have it, the player is told the option is unavailable and nothing is dispatched. An unknown id is only reported when the NPC loads.
 - `"command": "<command>"` dispatches the command as console after expanding PlaceholderAPI placeholders, for example `"command": "nadiyaslots open %player_name%"`. External commands always run from the console. Without PlaceholderAPI, a command that contains placeholders is not dispatched and the player is told to report it.
 
-`sneakynpcs backissues <npc> <player>` opens the shop page of that NPC with Gossip Girl's past issues, for an `external` row (below).
+`sneakynpcs backissues <npc> <player>` opens the shop page of that NPC with Gossip Girl's past issues, and `sneakynpcs weedseeds <npc> <player>` with the weed seeds of the day, both for an `external` row (below).
 
 `TailorMenu` depends on [SneakyMannequins](https://github.com/Team-Sneakymouse/SneakyMannequins): it reads `%sneakymannequins_skin_session_uid%` and invokes `sneakymannequins:mannequin item shirt`, `pants`, or `shirt pants` as the player. Missing mannequin/item permissions are granted temporarily around dispatch and removed afterward. The external and tailor handoffs close the Menu before dispatching on the next tick. The tailor's price is kept when the player goes offline before that tick or the command can't be dispatched, as before the economy.
 
@@ -76,7 +76,7 @@ It's an allow list (`talk/PlainTalk.kt`): the first entry without conditions, no
 
 ## Gossip Girl's past issues (SneakyGossipGirl, optional)
 
-Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-12-24). Players publish new ones all the time, so they aren't offers in her document: the row runs a command that opens the normal shop page (`Npc3Screen.openBackIssues`) with what SneakyGossipGirl says there is (`com.sneakygossipgirl.api.GossipBackIssues`, by reflection, `shop/BackIssues.kt`).
+Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-12-24). Players publish new ones all the time, so they aren't offers in her document: the row runs a command that opens the normal shop page (`Npc3Screen.openWares`) with what SneakyGossipGirl says there is (`com.sneakygossipgirl.api.GossipBackIssues`, by reflection, `shop/BackIssues.kt`).
 
 ```json
 { "type": "external", "label": "Gossip Girl", "hint": "Every past issue", "icon": "lom:sneakygossipgirl_paper", "command": "sneakynpcs backissues CindilynLotus %player_name%" }
@@ -86,6 +86,21 @@ Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-
 - A click pays like any shop purchase (credit card, carried cash, wallet) and calls `ShopPurchaseEvent`. The issue is looked up again first: gone, sold out or dearer than what was shown, nothing is charged and the page is drawn again.
 - The papers have no stored value, so no shop buys them back.
 - Without SneakyGossipGirl, or with one from before it had past issues, the page says "Nothing for sale".
+
+## Weed seeds of the day (SneakyDrugs, optional)
+
+Nadiya Azveltara sells the seeds of five strains a day (Rob, 2026-12-24), on a shop page of their own like the past issues above:
+
+```json
+{ "type": "external", "label": "Weed seeds", "hint": "Five kinds a day", "icon": "lom:sneakydrugs_seed", "command": "sneakynpcs weedseeds NadiyaAzveltara %player_name%" }
+```
+
+- **Which strains:** `SneakyDrugsApi.ordinarySeeds()` (by reflection) names every strain that doesn't have to be bred, so new ones follow by themselves. `shop/DailySeeds.kt` draws five for the Shop Date, the same for everyone. The draw comes from the date and the strain ids, so nothing is saved and a restart changes nothing.
+- **Price:** the value SneakyDrugs stores on the seed. A seed without one isn't sold.
+- **Limit:** each character can buy one of each, so five a day. What they bought today is the SneakyVariables text `sneakynpcs_weed_seeds_bought` (`<date>|<strain>,<strain>`). How many, and whether it counts per character, account or for the whole shop, is in one place: the companion of `DailySeeds`.
+- A click looks the seed up again first, so a page left open past midnight sells nothing that isn't in today's five. `ShopPurchaseEvent` calls a seed `weed-seed-<strain>`.
+- Without SneakyDrugs, or with one from before `ordinarySeeds`, the page says "Nothing for sale". While the character's values are still loading, everything shows as sold out.
+- Anything she should always sell (growing tools, a guide) is a normal offer in her shop's document, no code.
 
 ## Dragon Coin items (SneakyDragonCoins, optional)
 

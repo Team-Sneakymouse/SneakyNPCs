@@ -179,28 +179,29 @@ class ShopTransactionService(
     }
 
     /**
-     * One copy of the past issue [shown] at the [npc]'s counter. Whether it is still sold, sold out and costs what the
-     * player saw is asked again now: a new issue or a new day may have come since the page was drawn.
+     * One of [shown] out of [wares] at the [npc]'s counter. Whether it is still sold, sold out and costs what the player
+     * saw is asked again now: a new issue or a new day may have come since the page was drawn.
      */
-    fun purchaseBackIssue(player: Player, npc: NPC, issues: BackIssues, shown: BackIssue): PurchaseResult {
-        val issue = issues.find(shown.id) ?: return PurchaseResult.Failure("That issue isn't for sale any more.")
-        if (issue.soldOut) return PurchaseResult.Failure("This item is sold out.")
-        if (issue.price != shown.price) return PurchaseResult.Failure("A new issue is out, so the prices went up. Look again.")
-        val copy = issue.item.clone().apply { amount = 1 }
+    fun purchaseLive(player: Player, npc: NPC, wares: LiveWares, shown: LiveWare): PurchaseResult {
+        val ware = wares.find(shown.id) ?: return PurchaseResult.Failure("That isn't for sale any more.")
+        if (ware.soldOut) return PurchaseResult.Failure("This item is sold out.")
+        if (ware.price != shown.price) return PurchaseResult.Failure("The price has changed. Look again.")
+        val copy = ware.item.clone().apply { amount = 1 }
         if (!balanceService.canFitItem(player.inventory, copy, 1)) return PurchaseResult.Failure("Not enough inventory space.")
         var slots = emptyMap<Int, Int>()
-        val result = pay(player, npc, issue.price, copy, 1) { onCard ->
+        val result = pay(player, npc, ware.price, copy, 1) { onCard ->
             val before = PurchasedSlots.amounts(player.inventory.storageContents)
             val left = player.inventory.addItem(copy.clone()).values
             if (onCard && left.isNotEmpty()) return@pay "Not enough inventory space."
             // paid in cash, whose change may have taken the free slot
             left.forEach { drop(player, it) }
+            wares.sold(ware)
             slots = PurchasedSlots.added(before, PurchasedSlots.amounts(player.inventory.storageContents))
             inventoryTransactionLogger.log(player = player, addedItems = listOf(copy.clone()))
             null
         }
         if (result is PurchaseResult.Success && slots.isNotEmpty()) {
-            Bukkit.getPluginManager().callEvent(ShopPurchaseEvent(player, npc.id, BackIssues.ITEM_ID, copy, slots.values.sum(), slots))
+            Bukkit.getPluginManager().callEvent(ShopPurchaseEvent(player, npc.id, wares.itemId(ware), copy, slots.values.sum(), slots))
         }
         return result
     }

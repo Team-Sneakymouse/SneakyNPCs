@@ -15,6 +15,7 @@ import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
 import com.danidipp.sneakynpcs.shop.BackIssue
+import com.danidipp.sneakynpcs.shop.DragonCoinShops
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
 import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
 import com.danidipp.sneakynpcs.shop.ShopPrice
@@ -136,8 +137,9 @@ internal class Npc3Screen(
             t.text(Npc3Layout.OPTION_TEXT_X, y, Npc3Text.fit(option.label, OPTION_WIDTH), CREAM)
             val ready = option.action == RowAction.Quests && readyQuest != null
             val locked = option.action == RowAction.Quests && !questLicensed
+            val closed = isClosed(option)
             t.text(Npc3Layout.OPTION_TEXT_X, y + 8, Npc3Text.fit(if (locked) com.danidipp.sneakynpcs.talk.QuestingLicense.NEED else hint(option), OPTION_WIDTH),
-                if (locked) Npc3Layout.LOCKED_RED else if (ready) Npc3Layout.READY_GREEN else MUTED)
+                if (locked || closed) Npc3Layout.LOCKED_RED else if (ready) Npc3Layout.READY_GREEN else MUTED)
         }
 
         val next = nextStanding(rep)
@@ -164,9 +166,12 @@ internal class Npc3Screen(
     /** carries a Questing License (worked out when the hub draws); without one the Quests row is locked */
     private var questLicensed = true
 
-    /** The row's second line; the Quests row says what's ready or how many are on the go. */
+    /** Whether [option] is a shop with nothing but Dragon Coin offers while those are closed. */
+    private fun isClosed(option: HubRow): Boolean = (option.action as? RowAction.Shop)?.let { allClosed(visibleOffers(it.shop)) } ?: false
+
+    /** The row's second line; a closed shop says so, and the Quests row says what's ready or how many are on the go. */
     private fun hint(option: HubRow): String {
-        if (option.action != RowAction.Quests) return option.hint
+        if (option.action != RowAction.Quests) return if (isClosed(option)) DragonCoinShops.SIGN else option.hint
         readyQuest?.let { return "Hand in: ${it.quest.title}" }
         val n = com.danidipp.sneakynpcs.talk.QuestBook.active(player).size
         return if (n == 0) "None on the go" else "$n on the go"
@@ -210,7 +215,7 @@ internal class Npc3Screen(
         val portrait = button(npc.name, listOfNotNull(npc.title.takeIf { it.isNotBlank() }))
         for (row in 0..3) for (col in 0..2) inv.setItem(Npc3Layout.slot(col, row), portrait)
         npc.rows.forEachIndexed { i, option ->
-            inv.setItem(Npc3Layout.slot(3, i), optionIcon(option))
+            inv.setItem(Npc3Layout.slot(3, i), optionIcon(option, if (isClosed(option)) DragonCoinShops.SIGN else option.hint))
             val label = button(option.label, listOf(hint(option)))
             for (col in 4..8) inv.setItem(Npc3Layout.slot(col, i), label)
         }
@@ -275,13 +280,17 @@ internal class Npc3Screen(
 
     // --- the shop: offers on the shelf, purse and till, back, pages and the sell box; the player's own items below
 
-    private fun visibleOffers(): List<ShopMenuItem> {
-        val shop = shop ?: return emptyList()
+    private fun visibleOffers(shop: ShopMenu? = this.shop): List<ShopMenuItem> {
+        if (shop == null) return emptyList()
         val evaluation = ShopRequirementEvaluation(player, reputation())
         val offers = shop.items.filter { plugin.requirementService.offerVisible(it.requirements, evaluation) }
         // every NPC sells the Questing Journal at the end of their first shop (Rob, 2026-12-03)
         return if (shop === firstShop && npc.sellsJournal) QuestingJournal.withJournal(offers) else offers
     }
+
+    private fun isClosed(offer: ShopMenuItem) = plugin.dragonCoinShops.closes(offer.price)
+
+    private fun allClosed(offers: List<ShopMenuItem>) = offers.isNotEmpty() && offers.all(::isClosed)
 
     private fun wareCount() = if (backIssues) plugin.backIssues.count() else visibleOffers().size
 
@@ -291,7 +300,8 @@ internal class Npc3Screen(
         val offers = wareCount()
         shopPage = shopPage.coerceIn(0, pageCount(offers) - 1)
         val t = header(Npc3Layout.SHOP_TOP)
-        t.right(Npc3Layout.RIGHT, 6, if (offers == 0) "Nothing for sale" else Npc3Text.fit(shopLabel, 80), MUTED)
+        if (allClosed(visibleOffers())) t.right(Npc3Layout.RIGHT, 6, DragonCoinShops.SIGN, Npc3Layout.LOCKED_RED)
+        else t.right(Npc3Layout.RIGHT, 6, if (offers == 0) "Nothing for sale" else Npc3Text.fit(shopLabel, 80), MUTED)
         t.art(Npc3Layout.SHOP_BOTTOM, 0)
 
         val purse = plugin.money.walletBalance(player.uniqueId)?.shortForm() ?: "-"
@@ -383,7 +393,8 @@ internal class Npc3Screen(
             val lore = meta.lore()?.toMutableList() ?: mutableListOf()
             lore.add(Component.empty())
             lore.addAll(dragonCoinLines(offer) ?: listOf(priceLine(offer)))
-            if (offer.buyStacks) lore.add(Component.text("Shift-click to buy a stack", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
+            if (isClosed(offer)) lore.add(Component.text(DragonCoinShops.CLOSED, NamedTextColor.RED).decoration(TextDecoration.ITALIC, false))
+            else if (offer.buyStacks) lore.add(Component.text("Shift-click to buy a stack", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
             meta.lore(lore)
         }
         return stack
@@ -395,6 +406,7 @@ internal class Npc3Screen(
         val dc = plugin.dragonCoinItems
         fun line(text: String, colour: NamedTextColor) = Component.text(text, colour).decoration(TextDecoration.ITALIC, false)
         val owned = dc.available && dc.has(player, offer.itemId)
+        val closed = isClosed(offer)
         return buildList {
             add(priceLine(offer))
             if (owned) add(line("Unlocked: it's in your Dragon Coin items", NamedTextColor.GREEN))
@@ -403,8 +415,8 @@ internal class Npc3Screen(
                 add(line("copy you can always call back.", NamedTextColor.GRAY))
             }
             // the pack's mouse button symbols
-            add(line("\uE000 ", NamedTextColor.WHITE).append(line(if (owned) "Your Dragon Coin items" else "Buy it", NamedTextColor.GRAY)))
-            add(line("\uE001 ", NamedTextColor.WHITE).append(line("Buy it as a gift", NamedTextColor.GRAY)))
+            if (owned || !closed) add(line("\uE000 ", NamedTextColor.WHITE).append(line(if (owned) "Your Dragon Coin items" else "Buy it", NamedTextColor.GRAY)))
+            if (!closed) add(line("\uE001 ", NamedTextColor.WHITE).append(line("Buy it as a gift", NamedTextColor.GRAY)))
         }
     }
 
@@ -412,8 +424,10 @@ internal class Npc3Screen(
     private fun buyDragonCoin(offer: ShopMenuItem) {
         val dc = plugin.dragonCoinItems
         if (!dc.available) return fail(DragonCoinUnlocks.UNAVAILABLE)
+        val owned = dc.has(player, offer.itemId)
+        if (!owned && isClosed(offer)) return refuseClosed()
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
-        if (dc.has(player, offer.itemId)) return leave { dc.openItems(player) }
+        if (owned) return leave { dc.openItems(player) }
         val name = itemName(offer.magicItem.itemStack)
         leave {
             Npc3Confirm.ask(player, "Are you sure you want to buy the $name for ${priceText(offer.price)}?",
@@ -426,8 +440,15 @@ internal class Npc3Screen(
         }
     }
 
+    /** Says that the Dragon Coin shop is closed, and draws the page again: it may be from before. */
+    private fun refuseClosed() {
+        fail(DragonCoinShops.CLOSED)
+        show(Page.SHOP)
+    }
+
     /** Buys a Dragon Coin item as a present: paper, tag, yes ([Npc3Gift]). */
     private fun buyGift(offer: ShopMenuItem) {
+        if (isClosed(offer)) return refuseClosed()
         if (!plugin.dragonCoinItems.available) return fail(DragonCoinUnlocks.UNAVAILABLE)
         if (plugin.giftWrap.papers().isEmpty()) return fail(DragonCoinUnlocks.NO_GIFTS)
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
@@ -484,6 +505,7 @@ internal class Npc3Screen(
     private fun buy(index: Int, click: ClickType) {
         val offer = shownOffers.getOrNull(index) ?: return
         if (DragonCoinUnlocks.isMarked(offer.magicItem.itemStack)) return buyDragonCoin(offer)
+        if (isClosed(offer)) return refuseClosed()
         purchase(offer, if (offer.buyStacks && click == ClickType.SHIFT_LEFT) offer.magicItem.itemStack.maxStackSize.coerceAtLeast(1) else 1)
     }
 
@@ -679,9 +701,9 @@ internal class Npc3Screen(
         }
 
         /** The row's icon: its material, or a PAPER item wearing the row's item_model (a district crest). */
-        private fun optionIcon(option: HubRow): ItemStack {
+        private fun optionIcon(option: HubRow, hint: String): ItemStack {
             val model = option.iconModel?.let { NamespacedKey.fromString(it) }
-            return item(if (model != null) Material.PAPER else option.icon, option.label, listOf(option.hint)).apply {
+            return item(if (model != null) Material.PAPER else option.icon, option.label, listOf(hint)).apply {
                 if (model != null) setData(DataComponentTypes.ITEM_MODEL, model)
             }
         }

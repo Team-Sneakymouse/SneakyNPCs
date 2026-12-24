@@ -28,8 +28,10 @@ from npc2_render import portrait_from_skin  # noqa: E402
 ROOT = Path(__file__).resolve().parent
 ART = ROOT / "npc2_art"
 # NPC skins from the knowledge base (lom-knowledge world/reference/npc-skins, pulled from Citizens saves.yml)
-SKINS = ROOT.parents[2] / "knowledge/world/reference/npc-skins"
-UR_SKINS = ROOT.parents[2] / "skins/out/npc"  # UR beach NPC skins + mineskin.json (slim/classic)
+# the workspace folder with knowledge/ and skins/: two up from a checkout in repos/, further from a worktree
+WORKSPACE = next((p for p in ROOT.parents if (p / "knowledge").is_dir()), ROOT.parents[2])
+SKINS = WORKSPACE / "knowledge/world/reference/npc-skins"
+UR_SKINS = WORKSPACE / "skins/out/npc"  # UR beach NPC skins + mineskin.json (slim/classic)
 WIDTHS = ROOT.parent / "src/main/resources/npc3_font.txt"
 TEXT_TTF = "C:/Windows/Fonts/LiberationSansNarrow-Bold.ttf"
 S = 4  # texels per GUI px
@@ -502,6 +504,21 @@ MONEY_BOXES = ((7.5, 18, 78.5, 33.5), (97.5, 18, 168.5, 33.5))   # bank page, co
 WALLET_BOX = (7.5, 18, 168.5, 33.5)
 MONEY_FIRST_ROW, MONEY_FIRST_COL = 1, 4
 MONEY_DROP = (0, 5)
+# The wallet's pages (Npc3Money): a tab for each in row 5, cols 3-8, first the coins and then the kinds of special notes.
+# A page of special notes has a picture of its note over cols 0-3, its notes' sockets in row 1 from col 4 with their
+# values under them, and the "Put in" button over cols 4-8 of row 3.
+WALLET_TABS = (3, 4, 5, 6, 7, 8)
+NOTE_FRAME = (7.5, 36, 77.5, 88)
+NOTE_AT = (12, 48)              # the 60 x 28 note picture in the frame
+NOTES_ROW, PUT_ALL_ROW = 1, 3
+# kind -> (picture on its page and tab, its notes' values), in SneakyEconomy's order (Lom.NOTE_KINDS)
+NOTE_KINDS = {
+    "spacevegas": ("Space Vegas", "special_note/casino_", ("1k", "10k", "100k", "1m"), "1k"),
+    "lacka": ("Lacka", "special_note/lacka_", ("100", "1k", "10k", "100k", "1m"), "1k"),
+    "princess": ("Princess", "special_note/princess_", ("10k", "100k", "1m", "100m"), "100k"),
+    "micebucks": ("Mice Bucks", "cash_note/cash_", ("1", "5", "10", "25", "100"), "100"),
+    "radical": ("Radical", "special_note/radical_", ("5k", "50k", "500k", "5m"), "5m"),
+}
 
 
 def money_box(im, box, pal=GOATTOWN):
@@ -511,7 +528,8 @@ def money_box(im, box, pal=GOATTOWN):
     metal_ring(im, box, 3, 0.75, pal)
 
 
-def money(wallet, pal=GOATTOWN):
+def money(wallet, pal=GOATTOWN, tabs=False, notes=0):
+    """The bank page, or the [wallet]: with [tabs] as its pages are now, the page of a kind with that many [notes]."""
     im = window(pal, 29)
     header(im, pal)
     for box in (WALLET_BOX,) if wallet else MONEY_BOXES:
@@ -520,7 +538,16 @@ def money(wallet, pal=GOATTOWN):
         socket(im, *slot_xy(*MONEY_DROP), pal)
     else:
         socket(im, *slot_xy(4, 0), pal)
-    for r in range(MONEY_FIRST_ROW, MONEY_FIRST_ROW + 3):
+    if tabs:
+        for c in WALLET_TABS:
+            socket(im, *slot_xy(c, MONEY_DROP[1]), pal)
+    if notes:
+        money_box(im, NOTE_FRAME, pal)
+        for c in range(MONEY_FIRST_COL, MONEY_FIRST_COL + notes):
+            socket(im, *slot_xy(c, NOTES_ROW), pal)
+        x, y = slot_xy(MONEY_FIRST_COL, PUT_ALL_ROW)
+        plaque(im, (x - 0.5, y - 0.5, x + 88.5, y + 16.5), pal)
+    for r in range(MONEY_FIRST_ROW, MONEY_FIRST_ROW + (0 if notes else 3)):
         x, y = slot_xy(0, r)
         plaque(im, (x - 0.5, y - 0.5, x + 69.5, y + 16.5), pal)
         for c in range(MONEY_FIRST_COL, 9):
@@ -535,6 +562,23 @@ def money(wallet, pal=GOATTOWN):
     solid = Image.new("RGBA", im.size, pal["metal"] + (255,))
     solid.alpha_composite(im)
     return split(solid)
+
+
+def tab_on(pal=GOATTOWN):
+    """The bright rim around the tab of the page that is open: 20 x 20 GUI px over its slot and 2 px around."""
+    im = Image.new("RGBA", (20 * S, 20 * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, 20 * S - 1, 20 * S - 1], 8, outline=pal["metal_dark"], width=8)
+    d.rounded_rectangle([2, 2, 20 * S - 3, 20 * S - 3], 7, outline=pal["metal_light"], width=5)
+    return im
+
+
+def note_picture(assets: Path, kind, size=None):
+    """The front of a kind's note, 120 x 56 texels as its item has it."""
+    _, texture, _, shown = NOTE_KINDS[kind]
+    plugin = "sneakywishes" if kind == "micebucks" else "sneakyeconomy"
+    folder = assets.parents[3] / f"{plugin}/resourcepack/assets/lom/textures/item"
+    return Image.open(folder / f"{texture}{size or shown}.png").convert("RGBA").crop((0, 0, 120, 56))
 
 
 def plaque(im, box, pal=GOATTOWN):
@@ -668,6 +712,11 @@ SHIFT_BASE = 0xE110  # E110-E117: -1 .. -128, E118-E11F: +1 .. +128
 SPACE = 3
 KERN = 0xE120        # -1: the plugin puts it after every glyph, undoing the client's +1, so letters sit at their own spacing
 ART_BASE = 0xE200    # hub top, hub bottom, shop top, shop bottom, talk top, talk bottom (typing, 1, 2, 3 options), quest, journal, bank top, bank/wallet bottom, wallet top (full: E210 is taken)
+# the wallet's pages: names for their tops (only keys of the tile lines, never drawn), and the pictures that are one glyph
+# each: the open tab's rim and each kind's note
+WALLET_ART_BASE = 0xE3F0
+TAB_ON = 0xE500
+NOTE_BASE = 0xE501
 PORTRAIT_BASE = 0xE400  # one glyph per PORTRAITS entry, after the window tiles
 # Each window half is cut into TILE x TILE texel glyphs from TILE_BASE on: the vanilla font atlas is 256x256 per page, so a
 # whole 704 px half only rendered while ImmediatelyFast's atlas resizing was on (it turns off for packs with text shaders).
@@ -778,9 +827,14 @@ def build(assets: Path):
     # the money screens (E20D-E20F), appended after the journal: the bank page's top, the bottom both share, the wallet's top
     bank_top, money_bottom = money(wallet=False)
     arts += [("bank_top", bank_top, 0), ("bank_bottom", money_bottom, TOP_H), ("wallet_top", money(wallet=True)[0], 0)]
+    # wallet_top is for jars from before the wallet had pages; drop it once live has this build
+    keys = [ART_BASE + i for i in range(len(arts))]
+    pages = [("wallet_coins_top", money(True, tabs=True)[0], 0)] + [(f"wallet_notes_{n}_top", money(True, tabs=True, notes=n)[0], 0) for n in (4, 5)]
+    keys += [WALLET_ART_BASE + i for i in range(len(pages))]
+    arts += pages
     providers, widths, art_images, tiles = [], {}, {}, []
     code = TILE_BASE
-    for i, (name, im, y) in enumerate(arts):
+    for key, (name, im, y) in zip(keys, arts):
         art_images[name] = im
         for ty in range(0, im.height, TILE):
             for tx in range(0, im.width, TILE):
@@ -791,8 +845,16 @@ def build(assets: Path):
                 providers.append({"type": "bitmap", "file": f"lom:font/npc3/{name}_{tx // TILE}_{ty // TILE}.png",
                                   "height": tile.height // S, "ascent": 13 - y - ty // S, "chars": [chr(code)]})
                 widths[code] = advance(tile, tile.height // S)
-                tiles.append((ART_BASE + i, code, tx // S))
+                tiles.append((key, code, tx // S))
                 code += 1
+    assert code <= WALLET_ART_BASE, "the window tiles run into the codes after them"
+    single = [("wallet_tab_on", tab_on(), slot_xy(0, MONEY_DROP[1])[1] - 2)]
+    single += [(f"note_{kind}", note_picture(assets, kind).resize((240, 112), Image.NEAREST), NOTE_AT[1]) for kind in NOTE_KINDS]
+    for i, (name, im, y) in enumerate(single):
+        art_images[name] = im
+        im.save(tex / f"{name}.png", optimize=True)
+        providers.append({"type": "bitmap", "file": f"lom:font/npc3/{name}.png", "height": im.height // S, "ascent": 13 - y, "chars": [chr(TAB_ON + i)]})
+        widths[TAB_ON + i] = advance(im, im.height // S)
     pics = portraits(tex)
     for i, name in enumerate(PORTRAIT_ORDER):
         pics[name].save(tex / f"portrait_{name}.png", optimize=True)
@@ -1069,6 +1131,60 @@ def money_pictures(assets: Path):
     return out
 
 
+def wallet_preview(path, built, assets, page=None, said=None):
+    """A page of the wallet, the coins' or a kind's, with example amounts and some notes carried, placed like Npc3Money."""
+    art, pics, widths, cells, nwidths, ncells = built
+    cells = {**cells, **{code: pic.resize((MONEY_H * S, MONEY_H * S), Image.NEAREST) for code, pic in money_symbols(assets).items()}}
+    pad = 8
+    out = Image.new("RGBA", ((W + pad * 2) * S, (TOP_H + BOTTOM_H + pad * 2) * S), (24, 24, 28, 255))
+    T = lambda x, y, s, col: draw(out, cells, widths, pad + x, pad + y, s, col)
+    R = lambda x, y, s, col: T(x - width_of(widths, s), y, s, col)
+    C = lambda x, y, s, col: T(x - width_of(widths, s) // 2, y, s, col)
+    put = lambda pic, xy: out.alpha_composite(pic, (int((pad + xy[0]) * S), int((pad + xy[1]) * S)))
+    coins, amounts = money_pictures(assets), {"spacevegas": 131_000, "lacka": 2_450_700, "princess": 100_120_000, "micebucks": 1_386, "radical": 55_000}
+
+    def note(kind, size=None):
+        im = Image.new("RGBA", (16 * S, 16 * S), (0, 0, 0, 0))
+        im.alpha_composite(note_picture(assets, kind, size).resize((60, 28), Image.LANCZOS), (2, 18))
+        return im.rotate(6, Image.BICUBIC)
+
+    sizes = NOTE_KINDS[page][2] if page else ()
+    put(art[f"wallet_notes_{len(sizes)}_top" if page else "wallet_coins_top"], (0, 0))
+    put(art["bank_bottom"], (0, TOP_H))
+    x, y = slot_xy(WALLET_TABS[list(NOTE_KINDS).index(page) + 1 if page else 0], MONEY_DROP[1])
+    put(art["wallet_tab_on"], (x - 2, y - 2))
+    draw(out, ncells, nwidths, pad + 9, pad + NAME_Y, "Wallet", GOLD, NAME_H, NAME_CELL)
+    R(167, 6, "Lionel", MUTED)
+    T(12, 22, NOTE_KINDS[page][0] if page else "Coins", GOLD)
+    R(164, 22, f"{amounts[page]:,}" if page else f"1,284{chr(0xED60)} 12{chr(0xED61)} 5{chr(0xED62)}", CREAM)
+    if page:
+        put(art[f"note_{page}"], NOTE_AT)
+        for c, size in enumerate(sizes, MONEY_FIRST_COL):
+            put(note(page, size), slot_xy(c, NOTES_ROW))
+            C(slot_xy(c, 0)[0] + 8, 56, size, MUTED)
+        C(124, 76, "Put in all you carry", GOLD)
+    else:
+        for c, label in enumerate(MONEY_LABELS, MONEY_FIRST_COL):
+            C(slot_xy(c, 0)[0] + 8, 90, label, MUTED)
+        for r, (coin, label) in enumerate(MONEY_ROWS, MONEY_FIRST_ROW):
+            T(slot_xy(0, r)[0] + 3, slot_xy(0, r)[1] + 4, label, GOLD)
+            for c in range(len(MONEY_LABELS)):
+                put(coins[coin, c], slot_xy(MONEY_FIRST_COL + c, r))
+    if said:
+        C(88, 93 if page else 98, said, (140, 214, 120))
+    else:
+        C(88, 93 if page else 98, f"Shift-click your {'notes' if page else 'money'} to put {'them' if page else 'it'} in.", MUTED)
+    T(29, 112, "Drop", MUTED)
+    put(coins["gold", 0], slot_xy(WALLET_TABS[0], 5))
+    for c, kind in zip(WALLET_TABS[1:], NOTE_KINDS):
+        put(note(kind), slot_xy(c, 5))
+    for i, kind in enumerate(NOTE_KINDS):
+        put(note(kind, NOTE_KINDS[kind][2][0]), bottom_xy(i, 0))
+        R(bottom_xy(i, 0)[0] + 17, bottom_xy(i, 0)[1] + 9, str(3 + 7 * i), (255, 255, 255))
+    put(coins["gold", 0], bottom_xy(0, 3))
+    out.save(path)
+
+
 def money_preview(path, built, assets, wallet, message=None, arrow_left=False):
     """The bank page or ([wallet]) the wallet page with example amounts and some items carried, placed like Npc3Money."""
     art, pics, widths, cells, nwidths, ncells = built
@@ -1324,7 +1440,9 @@ if __name__ == "__main__":
         quest_preview(str(Path(sys.argv[2]).with_name("npc3_quests_preview.png")), built)
         journal_preview(str(Path(sys.argv[2]).with_name("npc3_journal_preview.png")), built)
         money_preview(str(Path(sys.argv[2]).with_name("npc3_bank_preview.png")), built, assets, wallet=False)
-        money_preview(str(Path(sys.argv[2]).with_name("npc3_wallet_preview.png")), built, assets, wallet=True)
+        wallet_preview(str(Path(sys.argv[2]).with_name("npc3_wallet_preview.png")), built, assets)
+        for kind in NOTE_KINDS:
+            wallet_preview(str(Path(sys.argv[2]).with_name(f"npc3_wallet_{kind}_preview.png")), built, assets, kind)
         sheet_im = Image.new("RGBA", (72 * len(icons) + 8, 96), (24, 24, 28, 255))
         for i, im in enumerate(icons.values()):
             sheet_im.alpha_composite(im, (8 + i * 72, 16))

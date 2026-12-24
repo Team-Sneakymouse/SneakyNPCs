@@ -23,6 +23,7 @@ object SneakNPCCommand {
         root.then(OpenGUI3Command.createCommand("opengui3"))
         root.then(OpenGUI3Command.createCommand("talk", OpenGUI3Command.Page.TALK))
         root.then(OpenGUI3Command.createCommand("backissues", OpenGUI3Command.Page.BACK_ISSUES))
+        root.then(OpenGUI3Command.createCommand("weedseeds", OpenGUI3Command.Page.WEED_SEEDS))
         root.then(OpenGUI3Command.createResetCommand())
         root.then(QuestCommand.createCommand())
         root.then(com.danidipp.sneakynpcs.commands.QuestLogCommand.adminCommand())

@@ -75,7 +75,7 @@ dependencies {
 		isTransitive = false
 	}
 	testCompileOnly("io.github.team-sneakymouse:sneakyitems:2026.12.24-7fcb61d5d871")
-	testCompileOnly("io.github.team-sneakymouse:sneakyvariables:$sneakyVariablesVersion")
+	testImplementation("io.github.team-sneakymouse:sneakyvariables:$sneakyVariablesVersion") { isTransitive = false }
 	testRuntimeOnly("io.papermc.paper:paper-api:26.2.build.121-stable")
 	testRuntimeOnly("io.github.team-sneakymouse:magicspells:2026.11.08-eca39854a666") {
 		isTransitive = false

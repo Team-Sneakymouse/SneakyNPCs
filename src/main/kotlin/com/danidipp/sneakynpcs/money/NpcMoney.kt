@@ -25,7 +25,8 @@ import java.util.logging.Logger
  *
  * - **Buying** (shops, the tailor) is [Counter.charge] into `world/sneakynpcs:buy`: carried cash, then the wallet of the
  *   character worn. The bank never pays. A price in Dragon Coins or medals comes from the player's bank (the economy's
- *   home for a player currency). A carried credit card that takes the whole coin price pays instead ([Cards]). A
+ *   home for a player currency). A carried credit card that takes the whole coin price pays instead ([Cards]), unless a
+ *   payer of the economy pays (statement 102): then nothing of the player's does, their card neither. A
  *   purchase on a card that can't be delivered is credited back to the card; cash and wallet money are kept, as on main.
  * - **Selling** to an NPC is new money from `world/sneakynpcs:sell` into the wallet of the character worn, at most what
  *   the NPC's till allows. The till is SneakyNPCs' own number, not an account (statement 67).
@@ -177,8 +178,7 @@ class NpcMoney(
 
     private fun chargeOf(player: UUID, price: Money, reason: String, bought: Bought?): Charge {
         val charge = Charge.of(player, price, Account.world(reason), reason)
-        if (bought == null || PURCHASE == null) return charge
-        return PURCHASE.invoke(charge, bought.merchant, bought.what) as Charge
+        return if (bought == null) charge else charge.purchase(bought.merchant, bought.what)
     }
 
     /** Whether the economy takes this price from a world account, so nothing of [player]'s is charged. */
@@ -457,13 +457,6 @@ class NpcMoney(
     fun isPlayerCurrency(currency: Currency): Boolean = currency.scope() == Scope.PLAYER
 
     companion object {
-        /** `Charge.purchase`, which says in words what a charge is for; null in a SneakyEconomy from before it (PR 87). */
-        private val PURCHASE: java.lang.reflect.Method? = try {
-            Charge::class.java.getMethod("purchase", String::class.java, String::class.java)
-        } catch (older: NoSuchMethodException) {
-            null
-        }
-
         const val COIN = "coin"
         const val BUY = "sneakynpcs:buy"
         const val SELL = "sneakynpcs:sell"

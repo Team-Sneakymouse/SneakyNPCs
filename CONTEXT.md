@@ -57,7 +57,7 @@ A kind of money of SneakyEconomy: coin (penny, silver and gold are 1, 50 and 250
 _Avoid_: Money item
 
 **Wallet**:
-The coin balance of the character a player wears, kept by SneakyEconomy. Shops and the tailor take carried cash first and the wallet second; sales pay into it.
+The coin balance of the character a player wears, kept by SneakyEconomy. Shops and the tailor take carried cash first and the wallet second, unless a payer of the economy pays in the player's place; sales pay into it.
 _Avoid_: Purse, bank
 
 **NPC Wallet**:

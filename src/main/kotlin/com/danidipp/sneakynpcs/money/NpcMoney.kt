@@ -25,7 +25,8 @@ import java.util.logging.Logger
  *
  * - **Buying** (shops, the tailor) is [Counter.charge] into `world/sneakynpcs:buy`: carried cash, then the wallet of the
  *   character worn. The bank never pays. A price in Dragon Coins or medals comes from the player's bank (the economy's
- *   home for a player currency). A carried credit card that takes the whole coin price pays instead ([Cards]). A
+ *   home for a player currency). A carried credit card that takes the whole coin price pays instead ([Cards]), unless a
+ *   payer of the economy pays (statement 102): then nothing of the player's does, their card neither. A
  *   purchase on a card that can't be delivered is credited back to the card; cash and wallet money are kept, as on main.
  * - **Selling** to an NPC is new money from `world/sneakynpcs:sell` into the wallet of the character worn, at most what
  *   the NPC's till allows. The till is SneakyNPCs' own number, not an account (statement 67).
@@ -135,11 +136,12 @@ class NpcMoney(
      * arrived. A coin price goes on a carried card that takes all of it, if [cards] has one; otherwise carried cash, then
      * the worn character's wallet (a player currency: their bank) pay into `world/sneakynpcs:buy`. Nothing is handed over
      * before the payment went through. A card's charge for what can't be handed over is credited back; cash and wallet
-     * money are not given back, as on main. [price] must be more than nothing.
+     * money are not given back, as on main. [price] must be more than nothing. When someone else pays what [player] buys
+     * (a payer of the economy: Mommy's Credit Card), no card of theirs is charged. [bought] says what it is, for whoever pays.
      */
-    fun buy(player: UUID, price: Money, cards: Cards?, deliver: (onCard: Boolean) -> Boolean): Answer {
+    fun buy(player: UUID, price: Money, cards: Cards?, bought: Charge.Purchase? = null, deliver: (onCard: Boolean) -> Boolean): Answer {
         if (wallet(player) == null) return Answer.NoCharacter
-        if (price.currency() == coin && cards != null) {
+        if (price.currency() == coin && cards != null && !othersPay(player, price, bought)) {
             val gold = Math.floorDiv(price.amount() + goldUnits - 1, goldUnits)
             val card = cards.charge(gold)
             if (card != null) {
@@ -148,7 +150,7 @@ class NpcMoney(
                 return Answer.Undelivered
             }
         }
-        val charged = charge(player, price, BUY)
+        val charged = charge(player, price, BUY, bought)
         if (charged !is Answer.Done) return charged
         return if (deliver(false)) charged else Answer.Undelivered
     }
@@ -157,10 +159,10 @@ class NpcMoney(
      * [player] pays [price] into `world/<reason>`: carried cash, then the wallet (a player currency: the bank). A payment
      * the economy refuses (not one the player is merely short for) is logged: who, how much and why.
      */
-    fun charge(player: UUID, price: Money, reason: String = BUY): Answer {
+    fun charge(player: UUID, price: Money, reason: String = BUY, bought: Charge.Purchase? = null): Answer {
         if (wallet(player) == null) return Answer.NoCharacter
         val paid = try {
-            counter.charge(Charge.of(player, price, Account.world(reason), reason))
+            counter.charge(chargeOf(player, price, reason, bought))
         } catch (e: RuntimeException) {
             return failed("charging $player $price for $reason", e)
         }
@@ -169,6 +171,19 @@ class NpcMoney(
         }
         if (!paid.paid()) return paid.refused().map<Answer> { Answer.Refused(it) }.orElse(Answer.Short(paid.missing()))
         return Answer.Done()
+    }
+
+    private fun chargeOf(player: UUID, price: Money, reason: String, bought: Charge.Purchase?): Charge {
+        val charge = Charge.of(player, price, Account.world(reason), reason)
+        return if (bought == null) charge else charge.purchase(bought.merchant(), bought.what())
+    }
+
+    /** Whether the economy takes this price from a world account, so nothing of [player]'s is charged. */
+    private fun othersPay(player: UUID, price: Money, bought: Charge.Purchase?): Boolean = try {
+        counter.quote(chargeOf(player, price, BUY, bought)).parts().let { parts -> parts.isNotEmpty() && parts.all { it.from().isWorld } }
+    } catch (e: RuntimeException) {
+        log?.log(Level.WARNING, "SneakyNPCs: the economy couldn't say who pays ${price.longForm()} for $player", e)
+        false
     }
 
     /**

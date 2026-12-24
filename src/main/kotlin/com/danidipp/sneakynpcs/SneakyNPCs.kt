@@ -133,7 +133,7 @@ class SneakyNPCs : JavaPlugin() {
         Bukkit.getServer().pluginManager.registerEvents(NPCGui.GuiListener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Screen.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Talk.Listener, this)
-        Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Gift.Listener, this)
+        Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Papers.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Journal.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.QuestingJournal, this)

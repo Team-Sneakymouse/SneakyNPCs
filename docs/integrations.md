@@ -118,14 +118,20 @@ Nadiya Azveltara sells the seeds of five strains a day (Rob, 2026-12-24), on a s
 An offer whose item is marked `pdc-permanent.dragon_coin_item` (SneakyDragonCoins' Dragon Coin items, Rob 2026-12-18)
 sells differently (`shop/DragonCoinItems.kt`, called from `ShopTransactionService.purchase`):
 
-- left-click, not unlocked: after an "Are you sure?" the shop price unlocks it for the account and SneakyDragonCoins
+- left-click asks first: "Are you buying this for yourself or as a gift for others?" Which step leads where is
+  `screens3/DragonCoinFlow.kt`; its pop-ups and the drawn paper picker are in `screens3/Npc3Gift.kt`. Every step has a way
+  back and a Cancel to the shop, a step's buttons work once, and nothing is paid before the last yes.
+- for yourself: a confirmation with the item's picture, then the shop price unlocks it for the account and SneakyDragonCoins
   hands over its one working copy (`DragonCoinsApi.unlock`). No room is no reason to refuse: the copy waits there.
-- left-click, unlocked: opens the Dragon Coin inventory (`/dcitems`), where the copy is called back.
-- right-click: buys it as a gift (`screens3/Npc3Gift.kt`): pick a wrapping paper, write To and From, say yes. The result
-  is a sealed SneakyChristmas present (`SneakyWrappingPaperApi.dragonCoinGift`) with a one-time gift id
+- unlocked already: the same question offers their copy (the Dragon Coin inventory, `/dcitems`) or another as a gift.
+- as a gift (right-click goes straight there): pick a wrapping paper, write To and From, and confirm with a picture of the
+  present. The result is a sealed SneakyChristmas present (`SneakyWrappingPaperApi.dragonCoinGift`) with a one-time gift id
   (`DragonCoinsApi.newGift`). It unlocks the item for whoever unwraps it, not for the buyer.
+- at the last yes the offer is looked up again (`shop/CurrentOffer.kt`): gone or at another price, nothing is bought. The
+  purchase itself checks the shop switch, the unlock, the stock and the room.
+- pictures in the pop-ups and the picker are copies without any item data, so none of them is a present or an item to take.
 - without SneakyDragonCoins (or while it can't read its unlocks) marked items aren't sold; without SneakyChristmas there
-  are no gifts.
+  are no gifts, so nothing is asked and a click goes right to the confirmation (or the copy).
 
 `DragonCoinsApi` is called by reflection (`ReflectiveDragonCoinUnlocks`), like the presents (`ReflectiveGiftWrap`). Mr. Chapeau sells
 them in his Magical Goods; some of the plugins they come from repeat the price, as the offer's `note` says.

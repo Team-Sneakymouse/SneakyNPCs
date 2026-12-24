@@ -72,6 +72,9 @@ class SneakyNPCs : JavaPlugin() {
     /** Every NPC as it is now. */
     val npcs: NpcSnapshot get() = content?.snapshot ?: NpcSnapshot.EMPTY
 
+    /** Talks for people who aren't players here; other plugins get it with `TalkScreens.get()`. */
+    internal val talkScreens = com.danidipp.sneakynpcs.api.TalkScreens({ npcs })
+
     override fun onLoad() {
         instance = this
     }

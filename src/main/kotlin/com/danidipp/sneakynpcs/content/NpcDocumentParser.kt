@@ -68,6 +68,7 @@ object NpcDocumentParser {
             wallet = wallet,
             till = f.obj("till")?.let(::till),
             journal = f.flag("journal") ?: true,
+            buysContraband = f.flag("buysContraband") ?: false,
             rows = parsed,
             jobs = jobs(f),
             dialogue = dialogue,

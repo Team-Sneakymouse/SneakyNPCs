@@ -9,7 +9,6 @@ import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
 import com.danidipp.sneakynpcs.money.Pockets
-import com.nisovin.magicspells.MagicSpells
 import com.sneakyeconomy.api.Charge
 import com.sneakyeconomy.api.ShortfallText
 import com.sneakyeconomy.api.money.Money
@@ -42,10 +41,9 @@ class ShopTransactionService(
     private val creditCards: CreditCardPayments = NoCreditCards,
     private val dragonCoinItems: DragonCoinUnlocks = NoDragonCoinUnlocks,
     private val giftWrap: GiftWrap = NoGiftWrap,
+    private val contraband: Contraband = SneakyItemsContraband,
 ) {
-    private val expiresAtKey by lazy(LazyThreadSafetyMode.NONE) {
-        NamespacedKey(MagicSpells.getInstance(), "expires_at")
-    }
+    private val expiresAtKey = NamespacedKey("magicspells", "expires_at")
 
     sealed class PurchaseResult {
         data class Success(
@@ -340,6 +338,10 @@ class ShopTransactionService(
         val unitValue = money.coinUnitValue(storedValue.currencyId) ?: return SellResult.Failure("This item cannot be sold.")
         // an NPC whose till isn't in coin (red_gems) can't pay for a coin-priced item
         if (!npc.wallet.buys) return SellResult.Failure("This NPC cannot buy that item.")
+        // Rob, 2026-12-24: contraband, also inside a bag or a box, is only for the underworld
+        if (!npc.buysContraband) contraband.within(offeredStack)?.let { found ->
+            return SellResult.Failure(contrabandRefusal(npc.name.substringBefore(' '), found.takeIf { it !== offeredStack }?.let(::plainName)))
+        }
         // Rob, 2026-12-11: no single item worth more than 555 gold can be sold (full value, before wear; stacks are fine).
         val goldValue = money.coinUnitValue("gold")
         if (goldValue != null && exceedsSellCap(storedValue.amount.toLong(), unitValue, goldValue)) {
@@ -383,7 +385,13 @@ class ShopTransactionService(
         return worth > BigInteger.valueOf(SELL_CAP_GOLD).multiply(BigInteger.valueOf(goldValue))
     }
 
+    private fun plainName(stack: ItemStack) = PlainTextComponentSerializer.plainText().serialize(stack.effectiveName())
+
     companion object {
+        /** What a regular NPC says to contraband, or to an item that has some [inside]. */
+        fun contrabandRefusal(seller: String, inside: String?): String =
+            if (inside == null) "$seller doesn't buy contraband." else "There's contraband inside ($inside). $seller doesn't buy contraband."
+
         /** The most one item may be worth, in gold, and still be sold to an NPC (Rob, 2026-12-11). */
         const val SELL_CAP_GOLD = 555L
         const val SELL_CAP_MESSAGE = "The Grand Paladin Order forbids the sale of items worth more than 555 gold"

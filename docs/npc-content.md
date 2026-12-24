@@ -61,6 +61,7 @@ Fields marked * are required. An unknown key is a problem that is reported, and 
 | `wallet` | 1 to 3 currency units under "Your Wallet"; penny, silver and gold without it |
 | `till` | What the NPC can pay out per player; without it, or in anything but coin, the NPC buys nothing |
 | `journal` | `false`: the first shop doesn't sell the Questing Journal |
+| `buysContraband` | `true`: an underworld NPC. It buys contraband like anything else with its till; without it the NPC refuses contraband, and whatever has some inside. What is contraband is SneakyItems' business (its README, "Contraband") |
 | `rows`* | The hub's rows from the top, at most 4 |
 | `jobs` | The old ordered quests; the game uses only their ids |
 | `dialogue` | The conversation, in the format of [dialogue.md](dialogue.md). The database keeps no order of keys, so the quest log's order is its `questOrder` |

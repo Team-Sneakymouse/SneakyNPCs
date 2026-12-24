@@ -319,7 +319,18 @@ internal class Npc3Screen(
             inv.setItem(PREV_SLOT, button("Previous page"))
             inv.setItem(NEXT_SLOT, button("Next page"))
         }
-        inv.setItem(SELL_SLOT, button("Sell", listOf("Drop an item here to sell it", "Right-click drops one", "Or shift-click it in your inventory", "You are paid into your wallet")))
+        inv.setItem(SELL_SLOT, sellButton())
+    }
+
+    /** The sell box; its first line is why the last sale was [refused]. */
+    private fun sellButton(refused: String? = null): ItemStack {
+        val button = button("Sell", listOf("Drop an item here to sell it", "Right-click drops one", "Or shift-click it in your inventory", "You are paid into your wallet",
+            if (npc.buysContraband) "Contraband? No questions asked" else "No contraband"))
+        if (refused != null) button.editMeta { meta ->
+            val why = Component.text(refused, NamedTextColor.RED).decoration(TextDecoration.ITALIC, false)
+            meta.lore(listOf(why) + meta.lore().orEmpty())
+        }
+        return button
     }
 
     private fun displayItem(offer: ShopMenuItem, playerData: PlayerData?): ItemStack {
@@ -472,7 +483,11 @@ internal class Npc3Screen(
                 player.sendMessage(Component.text("You sold ${offered.amount}x ${itemName(offered)} for ${result.payoutAmount} ${ShopMessageFormatter.formatCurrencyId(result.currencyId)}, paid into your wallet", NamedTextColor.GRAY))
                 show(Page.SHOP)
             }
-            is ShopTransactionService.SellResult.Failure -> fail(result.message)
+            is ShopTransactionService.SellResult.Failure -> {
+                fail(result.message)
+                // also in the window, where chat is easily missed
+                if (page == Page.SHOP) inventory.setItem(SELL_SLOT, sellButton(result.message))
+            }
         }
     }
 

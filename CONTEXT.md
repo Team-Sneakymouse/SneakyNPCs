@@ -44,6 +44,10 @@ _Avoid_: Shop item, listing, product
 An item priced in a currency that allows player-to-NPC selling.
 _Avoid_: Offer, shop offer
 
+**Contraband**:
+An item that SneakyItems calls contraband, or one with such an item inside. Only an underworld NPC (`buysContraband` in its document) buys it; any NPC may sell it.
+_Avoid_: Illegal item
+
 **Sell Transaction**:
 A completed or attempted transaction where the player sells a Sellable Item to an NPC.
 _Avoid_: Sale, sell offer, buyback

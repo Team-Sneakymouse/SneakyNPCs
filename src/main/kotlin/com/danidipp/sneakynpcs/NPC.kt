@@ -21,6 +21,8 @@ data class NPC(
     val wallet: NpcWalletConfig = NpcWalletConfig.NONE,
     /** false: the first shop doesn't carry the Questing Journal */
     val sellsJournal: Boolean = true,
+    /** true: an underworld NPC, which buys contraband like anything else; the others refuse it */
+    val buysContraband: Boolean = false,
     /** the hub's rows from the top */
     val rows: List<HubRow> = emptyList(),
     /** the ids of the old ordered quests, reached by command and placeholder */

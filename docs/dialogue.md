@@ -119,6 +119,7 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   per tick (1 = 20 a second). Text pauses after `. ! ?` and `, ; :`.
 - **editor**: node positions for the editor; the plugin ignores them.
 - **quests**: titles and summaries for the quest log (see "Quest log" below).
+- **account** (`true`): remembered for the whole account instead of for each character (Memory).
 - **questOrder** (`["brick_q_lunch", "xq_book_carry"]`): the order of this NPC's quests in the quest log. The database
   keeps no order of keys, so a quest that isn't in it comes after the others, in no fixed order.
 
@@ -229,6 +230,10 @@ district Jimmys listed in `knowledge/world/NPC_SKINS.md` (ids 23-73) are gone fr
 Kept on the player per character (`sneakynpcs:talk/<character uuid>`, see `talk/DialogueMemory.kt`): flags (shared by
 every NPC, so one NPC's talk can unlock another's), once-only answers picked (and once-only actions, `do/...`),
 once-only nodes heard and today's chance rolls. Memory is per character on purpose: an alt can redo a Jimmy's quests.
+
+A dialogue with `"account": true` is remembered for the whole account (`sneakynpcs:talk/account`): its flags, once-only
+answers and nodes, chance rolls and daily limits are the same for every character. Professor Oakley's is, since
+Sneakymon belong to the account (Rob, 2026-12-25). Set it before a dialogue ships: what characters did before stays theirs.
 
 ## Chronicle
 

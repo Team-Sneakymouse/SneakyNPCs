@@ -11,96 +11,106 @@ import org.bukkit.persistence.PersistentDataType
  * once-only nodes already heard and today's chance rolls. Entries are `flag/<name>`, `once/<npc>/<option id>`,
  * `node/<npc>/<node id>`, `roll/<npc>/<spot>=<day>:<0|1>` (one per spot; a new day replaces it) and
  * `daily/<npc>/<option id>=<day>:<count>` (picks today of an answer with a `daily` limit).
+ *
+ * What an NPC with an [Dialogue.account] dialogue remembers is under `sneakynpcs:talk/account` instead, for all of the
+ * account's characters. A flag set there counts for each of them, whichever NPC asks.
  */
 object DialogueMemory {
-    private fun key(player: Player) = NamespacedKey("sneakynpcs", "talk/${Npc3Memory.characterId(player)}")
+    private fun key(player: Player, account: Boolean) =
+        NamespacedKey("sneakynpcs", if (account) "talk/account" else "talk/${Npc3Memory.characterId(player)}")
 
-    private fun read(player: Player): MutableSet<String> =
-        player.persistentDataContainer.get(key(player), PersistentDataType.STRING)
+    private fun read(player: Player, account: Boolean): MutableSet<String> =
+        player.persistentDataContainer.get(key(player, account), PersistentDataType.STRING)
             ?.split('\n')?.filter { it.isNotBlank() }?.toMutableSet() ?: mutableSetOf()
 
-    private fun write(player: Player, entries: Set<String>) {
-        if (entries.isEmpty()) player.persistentDataContainer.remove(key(player))
-        else player.persistentDataContainer.set(key(player), PersistentDataType.STRING, entries.sorted().joinToString("\n"))
+    private fun write(player: Player, account: Boolean, entries: Set<String>) {
+        if (entries.isEmpty()) player.persistentDataContainer.remove(key(player, account))
+        else player.persistentDataContainer.set(key(player, account), PersistentDataType.STRING, entries.sorted().joinToString("\n"))
     }
 
-    private fun has(player: Player, entry: String) = entry in read(player)
+    private fun has(player: Player, account: Boolean, entry: String) = entry in read(player, account)
 
-    private fun set(player: Player, entry: String, on: Boolean) {
-        val entries = read(player)
-        if (if (on) entries.add(entry) else entries.remove(entry)) write(player, entries)
+    private fun set(player: Player, account: Boolean, entry: String, on: Boolean) {
+        val entries = read(player, account)
+        if (if (on) entries.add(entry) else entries.remove(entry)) write(player, account, entries)
     }
 
     private fun npc(id: String) = id.lowercase()
 
-    fun hasFlag(player: Player, flag: String) = has(player, "flag/${flag.lowercase()}")
+    fun hasFlag(player: Player, flag: String) = flags(player).has(flag)
 
-    /** The current character's flags, read once: for checking many of them in one go. */
-    fun flags(player: Player): Flags = Flags(read(player))
+    /** The current character's flags and the account's, read once: for checking many of them in one go. */
+    fun flags(player: Player): Flags = Flags(read(player, false) + read(player, true))
 
     class Flags internal constructor(private val entries: Set<String>) {
         fun has(flag: String) = "flag/${flag.lowercase()}" in entries
     }
 
-    fun setFlag(player: Player, flag: String, on: Boolean) = set(player, "flag/${flag.lowercase()}", on)
+    /** [account]: the dialogue that says so is remembered for the whole account. A flag taken away is gone from both. */
+    fun setFlag(player: Player, flag: String, on: Boolean, account: Boolean = false) {
+        set(player, account, "flag/${flag.lowercase()}", on)
+        if (!on) set(player, !account, "flag/${flag.lowercase()}", false)
+    }
 
-    fun pickedOnce(player: Player, npcId: String, optionId: String) = has(player, "once/${npc(npcId)}/$optionId")
-    fun markPicked(player: Player, npcId: String, optionId: String) = set(player, "once/${npc(npcId)}/$optionId", true)
+    fun pickedOnce(player: Player, npcId: String, account: Boolean, optionId: String) = has(player, account, "once/${npc(npcId)}/$optionId")
+    fun markPicked(player: Player, npcId: String, account: Boolean, optionId: String) = set(player, account, "once/${npc(npcId)}/$optionId", true)
 
-    fun heardNode(player: Player, npcId: String, nodeId: String) = has(player, "node/${npc(npcId)}/$nodeId")
-    fun markHeard(player: Player, npcId: String, nodeId: String) = set(player, "node/${npc(npcId)}/$nodeId", true)
+    fun heardNode(player: Player, npcId: String, account: Boolean, nodeId: String) = has(player, account, "node/${npc(npcId)}/$nodeId")
+    fun markHeard(player: Player, npcId: String, account: Boolean, nodeId: String) = set(player, account, "node/${npc(npcId)}/$nodeId", true)
 
     /**
      * The chance roll for [spot] on [day] (epoch day): rolled once per character, NPC, spot and day, then kept, so
      * closing and reopening the talk doesn't re-roll it. [roll] makes a fresh one.
      */
-    fun roll(player: Player, npcId: String, spot: String, day: Long, roll: () -> Boolean): Boolean {
+    fun roll(player: Player, npcId: String, account: Boolean, spot: String, day: Long, roll: () -> Boolean): Boolean {
         val prefix = "roll/${npc(npcId)}/$spot="
-        val entries = read(player)
+        val entries = read(player, account)
         val old = entries.firstOrNull { it.startsWith(prefix) }
         val parts = old?.removePrefix(prefix)?.split(':')
         if (parts != null && parts.getOrNull(0)?.toLongOrNull() == day) return parts.getOrNull(1) == "1"
         val hit = roll()
         if (old != null) entries.remove(old)
         entries.add("$prefix$day:${if (hit) 1 else 0}")
-        write(player, entries)
+        write(player, account, entries)
         return hit
     }
 
     /** How often this character picked [optionId] of [npcId] on epoch [day] (for answers with a `daily` limit). */
-    fun pickedToday(player: Player, npcId: String, optionId: String, day: Long): Int {
+    fun pickedToday(player: Player, npcId: String, account: Boolean, optionId: String, day: Long): Int {
         val prefix = "daily/${npc(npcId)}/$optionId="
-        val parts = read(player).firstOrNull { it.startsWith(prefix) }?.removePrefix(prefix)?.split(':')
+        val parts = read(player, account).firstOrNull { it.startsWith(prefix) }?.removePrefix(prefix)?.split(':')
         return if (parts?.getOrNull(0)?.toLongOrNull() == day) parts.getOrNull(1)?.toIntOrNull() ?: 0 else 0
     }
 
     /** Counts one more pick of [optionId] today; a new day starts the count over. */
-    fun markPickedToday(player: Player, npcId: String, optionId: String, day: Long) {
+    fun markPickedToday(player: Player, npcId: String, account: Boolean, optionId: String, day: Long) {
         val prefix = "daily/${npc(npcId)}/$optionId="
-        val count = pickedToday(player, npcId, optionId, day) + 1
-        val entries = read(player)
+        val count = pickedToday(player, npcId, account, optionId, day) + 1
+        val entries = read(player, account)
         entries.removeIf { it.startsWith(prefix) }
         entries.add("$prefix$day:$count")
-        write(player, entries)
+        write(player, account, entries)
     }
 
     /** True the first time today (epoch [day]) this character talks to [npcId]; then remembers it. */
-    fun firstTalkToday(player: Player, npcId: String, day: Long): Boolean {
+    fun firstTalkToday(player: Player, npcId: String, account: Boolean, day: Long): Boolean {
         val prefix = "day/${npc(npcId)}="
-        val entries = read(player)
+        val entries = read(player, account)
         val old = entries.firstOrNull { it.startsWith(prefix) }
         if (old == "$prefix$day") return false
         if (old != null) entries.remove(old)
         entries.add("$prefix$day")
-        write(player, entries)
+        write(player, account, entries)
         return true
     }
 
-    /** Forgets the current character's talk memory: everything, or only what concerns one NPC (flags stay then). */
-    fun reset(player: Player, npcId: String? = null): Int {
-        val entries = read(player)
+    /** Forgets the current character's talk memory and the account's: everything, or only what concerns one NPC (flags stay then). */
+    fun reset(player: Player, npcId: String? = null): Int = reset(player, npcId, false) + reset(player, npcId, true)
+
+    private fun reset(player: Player, npcId: String?, account: Boolean): Int {
+        val entries = read(player, account)
         val gone = if (npcId == null) entries.toSet() else entries.filter { it.startsWith("once/${npc(npcId)}/") || it.startsWith("node/${npc(npcId)}/") || it.startsWith("roll/${npc(npcId)}/") || it.startsWith("daily/${npc(npcId)}/") || it.startsWith("day/${npc(npcId)}=") }.toSet()
-        write(player, entries - gone)
+        write(player, account, entries - gone)
         return gone.size
     }
 }

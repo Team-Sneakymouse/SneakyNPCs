@@ -91,7 +91,7 @@ internal class Npc3Talk(
         }
         val entry = dialogue.entries.firstOrNull { it.node in dialogue.nodes && passes(it.conditions) } ?: return false
         // a chat opener only the first time today; after that straight to the main menu, the entry's own node (Rob, 2026-12-03)
-        val chat = entry.also.isNotEmpty() && DialogueMemory.firstTalkToday(player, npc.id, java.time.LocalDate.now().toEpochDay())
+        val chat = entry.also.isNotEmpty() && DialogueMemory.firstTalkToday(player, npc.id, dialogue.account, java.time.LocalDate.now().toEpochDay())
         enter(when {
             entry.also.isEmpty() -> entry.node
             chat -> pickOpener(entry.also)
@@ -104,9 +104,9 @@ internal class Npc3Talk(
         if (!com.danidipp.sneakynpcs.api.ClosedNpcs.allows(npc.id, player)) return player.closeInventory()
         val next = dialogue.nodes[id] ?: return leave()
         node = next
-        if (!next.once || !DialogueMemory.heardNode(player, npc.id, next.id)) {
+        if (!next.once || !DialogueMemory.heardNode(player, npc.id, dialogue.account, next.id)) {
             run(next.actions)
-            if (next.once) DialogueMemory.markHeard(player, npc.id, next.id)
+            if (next.once) DialogueMemory.markHeard(player, npc.id, dialogue.account, next.id)
         }
         options = visible(next)
         pages = wrap(fill(pickText(next))).ifEmpty { listOf(listOf("")) }
@@ -230,7 +230,7 @@ internal class Npc3Talk(
                 items[i] = button(o.text, listOfNotNull(
                     if (startsQuest(o)) "This will start a new quest!" else null,
                     if (o.once) "You can only say this once" else null,
-                    o.daily?.let { "${it - DialogueMemory.pickedToday(player, npc.id, o.id, today())} left today" },
+                    o.daily?.let { "${it - DialogueMemory.pickedToday(player, npc.id, dialogue.account, o.id, today())} left today" },
                 ), locked)
             }
         }
@@ -323,8 +323,8 @@ internal class Npc3Talk(
     }
 
     private fun picked(option: DialogueOption, from: String) {
-        if (option.once) DialogueMemory.markPicked(player, npc.id, option.id)
-        if (option.daily != null) DialogueMemory.markPickedToday(player, npc.id, option.id, today())
+        if (option.once) DialogueMemory.markPicked(player, npc.id, dialogue.account, option.id)
+        if (option.daily != null) DialogueMemory.markPickedToday(player, npc.id, dialogue.account, option.id, today())
         ChronicleEvent.of("sneakynpcs.talk_choice").actor(player).targetNamed("npc:${npc.id.lowercase()}")
             .detail("node", from).detail("option", option.id).detail("once", option.once).text(option.text).fire()
         run(option.actions, cashPaid = true)
@@ -357,8 +357,8 @@ internal class Npc3Talk(
 
     private fun visible(n: DialogueNode): List<DialogueOption> =
         n.options.filter {
-            !(it.once && DialogueMemory.pickedOnce(player, npc.id, it.id)) &&
-                !(it.daily != null && DialogueMemory.pickedToday(player, npc.id, it.id, today()) >= it.daily) &&
+            !(it.once && DialogueMemory.pickedOnce(player, npc.id, dialogue.account, it.id)) &&
+                !(it.daily != null && DialogueMemory.pickedToday(player, npc.id, dialogue.account, it.id, today()) >= it.daily) &&
                 passes(it.conditions)
         }
             .sortedBy { it.next != Dialogue.HUB } // "Quests and Shop" is always answer 1 (Rob, 2026-12-03)
@@ -374,7 +374,7 @@ internal class Npc3Talk(
             is Condition.Reputation -> reputation().let { rep -> (c.min == null || rep >= c.min) && (c.max == null || rep <= c.max) }
             is Condition.Permission -> player.hasPermission(c.permission)
             is Condition.Tag -> (placeholder("%sneakycharacters_character_hastag_${c.tag}%")?.lowercase() in setOf("true", "yes", "1")) == c.has
-            is Condition.Chance -> DialogueMemory.roll(player, npc.id, c.key, java.time.LocalDate.now().toEpochDay()) { Random.nextDouble(100.0) < c.percent }
+            is Condition.Chance -> DialogueMemory.roll(player, npc.id, dialogue.account, c.key, java.time.LocalDate.now().toEpochDay()) { Random.nextDouble(100.0) < c.percent }
             is Condition.Has -> carried(c.item) >= c.amount
         }
     }
@@ -383,8 +383,8 @@ internal class Npc3Talk(
     private fun run(actions: List<Action>, cashPaid: Boolean = false) {
         for (a in actions) {
             when (a) {
-                is Action.Once -> if (!DialogueMemory.pickedOnce(player, npc.id, "do/${a.key}")) {
-                    DialogueMemory.markPicked(player, npc.id, "do/${a.key}")
+                is Action.Once -> if (!DialogueMemory.pickedOnce(player, npc.id, dialogue.account, "do/${a.key}")) {
+                    DialogueMemory.markPicked(player, npc.id, dialogue.account, "do/${a.key}")
                     run(listOf(a.action), cashPaid)
                 }
                 is Action.GiveItem -> give(a)
@@ -393,7 +393,7 @@ internal class Npc3Talk(
                 is Action.Reputation -> plugin.persistenceManager.changeReputation(player, npc.id, a.amount)
                 is Action.SetFlag -> {
                     if (a.set && a.flag.endsWith(Dialogue.DONE) && !DialogueMemory.hasFlag(player, a.flag)) questCompleted = true
-                    DialogueMemory.setFlag(player, a.flag, a.set)
+                    DialogueMemory.setFlag(player, a.flag, a.set, dialogue.account)
                 }
                 is Action.Command -> {
                     val command = fillPapi(a.command.replace("%player%", player.name)).removePrefix("/")
@@ -413,7 +413,7 @@ internal class Npc3Talk(
         .groupBy { it.item }.all { (item, takes) -> carried(item) >= takes.sumOf { it.amount } }
 
     private fun cashCost(actions: List<Action>) =
-        TalkCosts.cash(actions, plugin.money::isCash) { DialogueMemory.pickedOnce(player, npc.id, "do/${it.key}") }
+        TalkCosts.cash(actions, plugin.money::isCash) { DialogueMemory.pickedOnce(player, npc.id, dialogue.account, "do/${it.key}") }
 
     /** An answer's cash; a refusal is only logged, because an answer that can't be paid shows its node again silently. */
     private fun payCash(cost: Map<String, Int>): Boolean {

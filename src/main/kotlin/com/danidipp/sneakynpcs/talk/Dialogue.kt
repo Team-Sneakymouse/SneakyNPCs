@@ -23,6 +23,8 @@ data class Dialogue(
     val quests: List<Quest> = emptyList(),
     /** cross-NPC arc steps this dialogue hands out (`quests` entries with `taken`), often handed in at another NPC */
     val steps: List<Quest> = emptyList(),
+    /** remembered for the whole account, not for each character: its flags, once-only answers and daily limits */
+    val account: Boolean = false,
 ) {
     /** the nodes `@chat` picks from: the daily openers plus the `chat` list */
     val chatPool: List<String> get() = ((entries.lastOrNull { it.also.isNotEmpty() }?.pool ?: emptyList()) + chat).distinct().filter { it in nodes }
@@ -77,6 +79,7 @@ data class Dialogue(
                 chat = f.texts("chat") ?: emptyList(),
                 quests = quests,
                 steps = steps,
+                account = f.flag("account") ?: false,
             )
             f.done()
             return dialogue

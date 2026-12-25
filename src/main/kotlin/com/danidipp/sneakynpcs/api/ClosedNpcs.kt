@@ -1,11 +1,14 @@
 package com.danidipp.sneakynpcs.api
 
 import com.danidipp.sneakynpcs.NPCGui
+import com.danidipp.sneakynpcs.screens3.Npc3Journal
 import com.danidipp.sneakynpcs.screens3.Npc3Papers
+import com.danidipp.sneakynpcs.screens3.Npc3QuestLog
 import com.danidipp.sneakynpcs.screens3.Npc3Screen
 import com.danidipp.sneakynpcs.screens3.Npc3Talk
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
+import org.bukkit.inventory.Inventory
 import java.util.concurrent.ConcurrentHashMap
 import java.util.function.Predicate
 
@@ -22,11 +25,12 @@ object ClosedNpcs {
     fun close(npc: String, still: Predicate<Player>) {
         closed[npc.lowercase()] = still
         for (player in Bukkit.getOnlinePlayers()) {
-            val shut = when (val holder = player.openInventory.topInventory.getHolder(false)) {
+            val shut = when (val holder = (player.openInventory.topInventory as Inventory?)?.getHolder(false)) {
                 is Npc3Screen -> !allows(holder.npcId, player)
                 is Npc3Talk -> !allows(holder.npcId, player)
                 is NPCGui -> !allows(holder.npc.id, player)
-                is Npc3Papers -> !still.test(player) // doesn't know whose shop it wraps for
+                // these don't know whose they show: a list of quests was made when it opened
+                is Npc3Papers, is Npc3QuestLog, is Npc3Journal -> !still.test(player)
                 else -> false
             }
             if (shut) player.closeInventory()
@@ -43,5 +47,5 @@ object ClosedNpcs {
     fun allows(npc: String, player: Player): Boolean = closed[npc.lowercase()]?.test(player) ?: true
 
     /** Whether [npc] is open for everybody, also for people who aren't players here. */
-    internal fun allowsAll(npc: String): Boolean = npc.lowercase() !in closed
+    internal fun allowsAll(npc: String): Boolean = !closed.containsKey(npc.lowercase())
 }

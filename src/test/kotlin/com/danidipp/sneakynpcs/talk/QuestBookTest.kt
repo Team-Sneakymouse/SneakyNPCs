@@ -1,6 +1,7 @@
 package com.danidipp.sneakynpcs.talk
 
 import com.danidipp.sneakynpcs.NPC
+import com.danidipp.sneakynpcs.api.ClosedNpcs
 import com.danidipp.sneakynpcs.content.Fields
 import com.danidipp.sneakynpcs.content.Findings
 import com.danidipp.sneakynpcs.content.NpcSnapshot
@@ -34,7 +35,27 @@ class QuestBookTest {
     }
 
     @AfterTest
-    fun tearDown() = MockBukkit.unmock()
+    fun tearDown() {
+        ClosedNpcs.open("Slums")
+        MockBukkit.unmock()
+    }
+
+    @Test
+    fun `quests of an NPC that's shut are hidden until it opens, and none is forgotten`() {
+        for (d in npcs.dialogues) for (flag in d.quests.first().takenFlags) DialogueMemory.setFlag(player, flag, true)
+        val before = QuestBook.active(player, npcs).map { it.quest.id }
+        val other = "Brickton_q_1"
+
+        ClosedNpcs.close("slums") { it.name == "somebody else" }
+        assertEquals(listOf(other), QuestBook.active(player, npcs).map { it.quest.id })
+
+        ClosedNpcs.close("Slums") { it == player }
+        assertEquals(before, QuestBook.active(player, npcs).map { it.quest.id })
+
+        ClosedNpcs.close("slums") { false }
+        ClosedNpcs.open("SLUMS")
+        assertEquals(before, QuestBook.active(player, npcs).map { it.quest.id })
+    }
 
     @Test
     fun `active quests are the accepted ones that aren't finished`() {

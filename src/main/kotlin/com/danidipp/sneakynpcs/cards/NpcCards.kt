@@ -35,6 +35,7 @@ import org.bukkit.persistence.PersistentDataType
  */
 internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
     private val cityKey = OptionalApi("SneakyPowerSystems", "com.sneakymouse.sneakypowersystems.grid.CityKey")
+    private val gossip = OptionalApi("SneakyGossipGirl", "com.sneakygossipgirl.api.GossipPapers")
     private val businessKey = NamespacedKey(plugin, "cards_business")
     private val signedKey = NamespacedKey(plugin, "cards_small_print")
     private val duesKey = NamespacedKey(plugin, "cards_dues")
@@ -99,8 +100,13 @@ internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
         var off = shrug + if (hasBusiness(p, npc)) BUSINESS_OFF else 0
         if (CardBonus.on(p, SLUMS) && district(p.location) == "slums") off += SLUMS_OFF
         if (keyHolder(p) != null) off += KEY_OFF
+        if (inTheNews(p)) off += PRESS_OFF
         return off.coerceAtMost(CardRules.MOST_OFF)
     }
+
+    /** No Such Thing as Bad Press: today's Gossip Girl has a story about the character they play. */
+    private fun inTheNews(p: Player): Boolean = CardBonus.on(p, PRESS) && gossip.call("storyAbout", listOf(Player::class.java, Long::class.javaPrimitiveType!!), p,
+        CardRules.midnight(System.currentTimeMillis()) - 24 * 60 * MINUTE) == true
 
     /** Whose key opens the district [p] stands in (Key to the City, SneakyPowerSystems), or null. */
     fun keyHolder(p: Player): String? = cityKey.call("holder", listOf(Location::class.java), p.location) as? String
@@ -297,6 +303,8 @@ internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
         private const val SMIRK_OFF = 15
         private const val SLUMS_OFF = 15
         private const val KEY_OFF = 5
+        private const val PRESS = "no-such-thing-as-bad-press"
+        private const val PRESS_OFF = 10
         private const val NIGHT_MORE = 20
         private const val SIGNED_MORE = 30
         private const val TAB_MOST = 500L

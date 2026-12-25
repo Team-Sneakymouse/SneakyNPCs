@@ -157,6 +157,7 @@ them in his Magical Goods; some of the plugins they come from repeat the price, 
 | the-smirk | click the portrait with both hands empty: every other shrug gives 15% off until the window closes, one shrug a window |
 | slum-tower-penthouse | 15% off while standing in the Slums; once a day 5 gold turn up in the pocket there |
 | Key to the City | 5% off for everyone in the district (SneakyPowerSystems' `grid.CityKey.holder`) |
+| no-such-thing-as-bad-press | 10% off everywhere for the rest of the day when a Gossip Girl paper of that day has a story about the character they play (SneakyGossipGirl's `GossipPapers.storyAbout`) |
 | kaiba-corp-hostile-takeover | the first purchase of the day from 1,000 to 50,000 gold costs 5% less |
 | put-it-on-monica-s-tab | right-click an offer: once a day something up to 500 gold is free; at midnight between 1 gold and all of it is taken back, from the bank too. No new tab while one is open |
 | black-dragon-black-market | sales pay 20% more at night |

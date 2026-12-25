@@ -12,6 +12,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import org.bukkit.NamespacedKey
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import org.mockbukkit.mockbukkit.MockBukkit
@@ -69,6 +70,37 @@ class QuestBookTest {
     }
 
     @Test
+    fun `what an account dialogue remembers counts for every character`() {
+        val character = NamespacedKey("sneakynpcs", "talk/${player.uniqueId}")
+        val quest = npcs.dialogues.first().quests.first()
+        DialogueMemory.setFlag(player, "own", true)
+        for (flag in quest.takenFlags) DialogueMemory.setFlag(player, flag, true, account = true)
+        DialogueMemory.markPicked(player, "Oakley", true, "gift")
+        DialogueMemory.markPickedToday(player, "Oakley", true, "tip", 5)
+
+        player.persistentDataContainer.remove(character) // another character: nothing of their own yet
+        assertFalse(DialogueMemory.hasFlag(player, "own"))
+        assertEquals(listOf(quest.id), QuestBook.active(player, npcs).map { it.quest.id })
+        assertTrue(DialogueMemory.pickedOnce(player, "oakley", true, "gift"))
+        assertEquals(1, DialogueMemory.pickedToday(player, "oakley", true, "tip", 5))
+        assertFalse(DialogueMemory.pickedOnce(player, "oakley", false, "gift"), "other dialogues remember each character")
+
+        for (flag in quest.doneFlags) DialogueMemory.setFlag(player, flag, true, account = true)
+        assertTrue(QuestBook.active(player, npcs).isEmpty())
+        DialogueMemory.setFlag(player, quest.doneFlags.first(), false)
+        assertFalse(DialogueMemory.hasFlag(player, quest.doneFlags.first()), "taken away from both")
+        DialogueMemory.reset(player)
+        assertFalse(DialogueMemory.hasFlag(player, quest.takenFlags.first()))
+    }
+
+    @Test
+    fun `a dialogue is for each character unless it says account`() {
+        fun read(json: String) = Findings().let { found -> Dialogue.read("Oakley", Fields(JsonParser.parseString(json).asJsonObject, "dialogue", found)) }
+        assertFalse(read("{\"nodes\": {\"hi\": {\"text\": \"Hi\"}}}").account)
+        assertTrue(read("{\"account\": true, \"nodes\": {\"hi\": {\"text\": \"Hi\"}}}").account)
+    }
+
+    @Test
     fun `a quest for a Sneakymon is ready once the player has one, and takes nothing`() {
         val owned = mutableSetOf<String>()
         val json = """{"entries": [{"node": "tin", "if": [{"type": "flag", "flag": "oak_q_1_taken"}, {"type": "has", "item": "sneakymon/rarlbelar"}]}, {"node": "hi"}],
@@ -94,7 +126,7 @@ class QuestBookTest {
     }
 
     @Test
-    fun `listing the active quests reads the talk memory once`() {
+    fun `listing the active quests reads the character's and the account's talk memory once`() {
         var reads = 0
         val counting = object : Player by player {
             override fun getPersistentDataContainer() = this@QuestBookTest.player.persistentDataContainer.also { reads++ }
@@ -102,6 +134,6 @@ class QuestBookTest {
 
         QuestBook.active(counting, npcs)
 
-        assertEquals(1, reads)
+        assertEquals(2, reads)
     }
 }

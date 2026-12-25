@@ -72,6 +72,8 @@ class SneakyNPCs : JavaPlugin() {
     val bulkPricingRank: BulkPricingRank = ReflectiveBulkPricingRank()
     val friendlyPeasantRank: FriendlyPeasantRank = ReflectiveFriendlyPeasantRank()
     lateinit var bankService: BankService
+    /** The Duel Disks' card bonuses at NPCs. */
+    internal lateinit var cards: com.danidipp.sneakynpcs.cards.NpcCards
     /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
     lateinit var money: NpcMoney
     /** The wallet's pages of special notes. */
@@ -113,6 +115,7 @@ class SneakyNPCs : JavaPlugin() {
         npcWalletService = NpcWalletService(money.coin)
         shopItemStockService = ShopItemStockService()
         inventoryTransactionLogger = CoreProtectInventoryTransactionLogger.create(this) ?: NoOpInventoryTransactionLogger
+        cards = com.danidipp.sneakynpcs.cards.NpcCards(this)
         shopTransactionService = ShopTransactionService(
             money,
             balanceService,
@@ -124,6 +127,7 @@ class SneakyNPCs : JavaPlugin() {
             dragonCoinItems,
             giftWrap,
             isClosed = dragonCoinShops::closes,
+            cards = cards,
         )
         bankService = BankService(this)
 
@@ -134,6 +138,7 @@ class SneakyNPCs : JavaPlugin() {
             it.registrar().register(com.danidipp.sneakynpcs.commands.QuestLogCommand.playerCommand().build(), "Your quest log: every NPC quest you've taken on")
         }
         //events
+        cards.start()
         Bukkit.getServer().pluginManager.registerEvents(NPCGui.GuiListener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Screen.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Talk.Listener, this)

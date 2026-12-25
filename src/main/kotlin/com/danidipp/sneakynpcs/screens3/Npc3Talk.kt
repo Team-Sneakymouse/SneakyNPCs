@@ -366,7 +366,7 @@ internal class Npc3Talk(
             .map { it.copy(text = fill(it.text)) }
             .ifEmpty { listOf(DialogueOption("_farewell", "Farewell.", null, false, emptyList(), emptyList())) }
 
-    private fun reputation() = plugin.persistenceManager.dataCache[player.uniqueId]?.getReputation(npc.id) ?: 0.0
+    private fun reputation() = plugin.cards.reputation(player, npc.id, plugin.persistenceManager.dataCache[player.uniqueId]?.getReputation(npc.id) ?: 0.0)
 
     private fun passes(conditions: List<Condition>) = conditions.all { c ->
         when (c) {

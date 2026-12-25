@@ -8,6 +8,7 @@ import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.READY_GREEN
 import com.danidipp.sneakynpcs.talk.QuestBook
+import com.danidipp.sneakynpcs.talk.Sneakymon
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
 import io.papermc.paper.datacomponent.DataComponentTypes
 import net.kyori.adventure.text.Component
@@ -258,7 +259,7 @@ internal class Npc3QuestLog(
         private val names = java.util.concurrent.ConcurrentHashMap<String, String>()
 
         /** "item-boxedpizza" -> the item's name ("Boxed Pizza"), remembered once known */
-        fun itemName(item: String): String = names[item] ?: run {
+        fun itemName(item: String): String = names[item] ?: Sneakymon.speciesOf(item)?.let { Sneakymon.source.name(it) ?: it } ?: run {
             val stack = com.sneakyitems.util.magicitems.MagicItems.getMagicItemFromString(item)?.itemStack
             val name = stack?.let { PlainTextComponentSerializer.plainText().serialize(it.effectiveName()) }
                 ?: item.removePrefix("item-").replaceFirstChar { it.uppercase() }

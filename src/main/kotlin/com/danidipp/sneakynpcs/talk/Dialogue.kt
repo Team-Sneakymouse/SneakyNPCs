@@ -276,7 +276,7 @@ sealed interface Condition {
     data class Tag(val tag: String, val has: Boolean) : Condition
     /** rolled once per character per day for its spot ([key]), so reopening the talk doesn't re-roll it */
     data class Chance(val percent: Double, val key: String = "") : Condition
-    /** carries at least [amount] of MagicItem [item] (a quest turn-in; pair it with [Action.TakeItem]) */
+    /** carries at least [amount] of MagicItem [item] (a quest turn-in; pair it with [Action.TakeItem]), or has a [Sneakymon] species */
     data class Has(val item: String, val amount: Int) : Condition
 }
 

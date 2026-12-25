@@ -89,7 +89,9 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   Cecilia Briggs' SEXY ball uses it (5 a day).
 - **if** conditions: `flag` / `noflag` (`flag`), `rep` (`min`, `max` or both, reputation with this NPC), `permission`,
   `tag` (a `/chartag` key, `not: true` to invert), `chance` (`percent`), `has` (`item`: MagicItem id, `amount`:
-  the character carries at least that many).
+  the character carries at least that many). `has` with `sneakymon/<species>` as its item (`sneakymon/rarlbelar`) asks for
+  a Sneakymon of that species in the player's device, party or not, in any form. The player only shows it, so there is
+  nothing to `take`. Without SneakySneakymon nobody has one.
 - **chance** is rolled once per character, NPC, spot (that entry or answer, and the condition's place in its list) and
   day, then remembered, so closing and reopening the talk doesn't re-roll it. A new roll comes the next day.
 - **Reputation stops at 0** (Rob, 2026-12-03): penalties can't push it below 0, and older negative saves read as 0.
@@ -110,7 +112,7 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   place in the list, so don't reorder a shipped answer's actions. Every positive `rep` is once-only, on the answer or
   the action (the checker refuses repeatable +rep); penalties may repeat.
 - **Turn-ins**: an answer that takes items must check for them with `has` for at least the same amount (the checker
-  insists). When it's picked the plugin checks again; if the items are gone the node just reopens without the answer.
+  insists; a Sneakymon is only shown). When it's picked the plugin checks again; if the items are gone the node just reopens without the answer.
 - **voice**: blip sound, base pitch and random spread, volume, and a blip every `every` letters. **speed**: letters
   per tick (1 = 20 a second). Text pauses after `. ! ?` and `, ; :`.
 - **editor**: node positions for the editor; the plugin ignores them.

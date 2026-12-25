@@ -143,7 +143,10 @@ were reloaded and on `/sneakynpcs reload`, and rewritten when it differs:
 
 ```json
 {
-  "items": { "item-seeds": { "name": "Seeds", "maxStack": 64, "value": { "currency": "penny", "amount": 1 } } },
+  "items": {
+    "item-seeds": { "name": "Seeds", "maxStack": 64, "value": { "currency": "penny", "amount": 1 } },
+    "sneakymon/rarlbelar": { "name": "Sneakymon: Rarlbelar", "maxStack": 1 }
+  },
   "currencies": [ { "id": "coin", "units": ["penny", "silver", "gold"] } ],
   "shopCurrencies": ["penny", "silver", "gold", "dragoncoins", "holywrit"],
   "portraits": ["carl", "jimmy"],

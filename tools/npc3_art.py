@@ -790,6 +790,7 @@ PORTRAITS = {
     "ur_fox_sunsword": "ur:fox_sunsword",
     "jessebelle": "ur:jessebelle_bellini",  # the Grove's florist (slim; not on MineSkin)
     "ursa": "pic:ursa",  # Ursa Arkadios is a ModelEngine bear, so his picture is npc3_art/ursa.png (workspace models/ursa_arkadios)
+    "professoroakley": "pic:professoroakley",  # a SneakySneakymon mannequin, not a Citizens NPC (workspace reference/jimmy/professor_oakley)
 }
 PORTRAIT_ORDER = list(PORTRAITS)  # Npc3Portraits
 

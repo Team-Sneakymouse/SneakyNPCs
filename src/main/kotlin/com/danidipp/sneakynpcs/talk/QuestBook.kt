@@ -56,11 +56,12 @@ object QuestBook {
         active(player).firstOrNull { it.npcId.equals(npcId, ignoreCase = true) && ready(player, it.quest) }
 
     /**
-     * How many of MagicItem [item] the player carries. Cash (coins, notes, gold bars) counts only where the economy's
+     * How many of MagicItem [item] the player carries; for a species ([Sneakymon]) 1 if they have one. Cash (coins, notes, gold bars) counts only where the economy's
      * counter takes it from (storage slots and the off-hand), so a step is never offered that the counter then refuses.
      */
     fun carried(player: Player, item: String): Int {
         if (isCash(item)) return Pockets.count(player, item)
+        Sneakymon.speciesOf(item)?.let { return if (Sneakymon.source.owns(player, it)) 1 else 0 }
         return player.inventory.contents.sumOf { s -> if (s != null && MagicItemBehaviorKeys.readMagicItemName(s) == item) s.amount else 0 }
     }
 
@@ -97,6 +98,7 @@ object QuestBook {
 
     /** A picture of MagicItem [item] for a screen ([amount] capped to a stack), or null if it doesn't exist. */
     fun icon(player: Player, item: String, amount: Int = 1): ItemStack? {
+        Sneakymon.speciesOf(item)?.let { return Sneakymon.source.icon(it) }
         val magic = MagicItems.getMagicItemFromString(item) ?: return null
         return magic.createFor(player, 1).apply { this.amount = amount.coerceIn(1, maxStackSize.coerceAtLeast(1)) }
     }

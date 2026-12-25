@@ -29,6 +29,11 @@ COND = {"flag", "noflag", "rep", "permission", "tag", "chance", "has"}
 ACT = {"item", "take", "money", "rep", "flag", "unflag", "command", "sound"}
 
 
+def shown(condition):
+    """A has check for a Sneakymon, which the player shows and keeps."""
+    return condition.get("type") == "has" and str(condition.get("item")).startswith("sneakymon/")
+
+
 def width(t):
     return sum(W.get(ord(c) if 32 <= ord(c) <= 126 else 63, 0) for c in t)
 
@@ -96,7 +101,7 @@ def check(npc, d, seen_once):
         for c in lst or []:
             if c.get("type") not in COND:
                 errs.append(f"{where}: unknown condition {c.get('type')}")
-            if c.get("type") == "has" and c.get("item") not in KNOWN:
+            if c.get("type") == "has" and c.get("item") not in KNOWN and not shown(c):
                 errs.append(f"{where}: unknown item {c.get('item')}")
     for e in entries:
         conds("entry", e.get("if"))
@@ -152,7 +157,7 @@ def check(npc, d, seen_once):
                     errs.append(f"{where}: takes {amount}x {item} but only checks for {has.get(item, 0)} (add a has condition)")
             for a in o.get("do", []) or []:
                 f = a.get("flag") or ""
-                if a.get("type") == "flag" and "_q_" in f and f.endswith("_done") and not takes:
+                if a.get("type") == "flag" and "_q_" in f and f.endswith("_done") and not takes and not any(shown(c) for c in o.get("if") or []):
                     errs.append(f"{where}: completes quest {f[:-5]} without taking anything (add has + take)")
             if not o.get("once") and any(a.get("type") == "rep" and (a.get("amount") or 0) > 0 and not a.get("once") for a in o.get("do", [])):
                 errs.append(f"{where}: +rep on a repeatable answer (rep farming; make the answer or the rep action once-only)")

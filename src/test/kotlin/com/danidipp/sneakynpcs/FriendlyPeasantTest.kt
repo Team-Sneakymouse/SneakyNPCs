@@ -9,6 +9,7 @@ class FriendlyPeasantTest {
     @Test
     fun `a gain is 1 percent bigger per rank`() {
         assertEquals(10.0, FriendlyPeasant.gain(10.0) { 0 })
+        assertEquals(0.119, FriendlyPeasant.gain(0.119) { 0 })  // exactly: dialogue compares it
         assertEquals(10.1, FriendlyPeasant.gain(10.0) { 1 }, 1e-9)
         assertEquals(12.5, FriendlyPeasant.gain(10.0) { 25 }, 1e-9)
     }

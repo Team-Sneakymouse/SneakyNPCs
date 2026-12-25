@@ -10,7 +10,7 @@ import org.bukkit.entity.Player
 object FriendlyPeasant {
     /** What a change of [amount] comes to at this [rank], which is only asked for when it's a gain. */
     fun gain(amount: Double, rank: () -> Int): Double =
-        if (amount > 0) amount * (100 + rank().coerceIn(0, 100)) / 100 else amount
+        if (amount > 0) amount + amount * (rank().coerceIn(0, 100) / 100.0) else amount
 }
 
 /** A player's rank in Friendly Neighborhood Peasant. */

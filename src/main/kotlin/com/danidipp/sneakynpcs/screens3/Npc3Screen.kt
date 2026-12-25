@@ -338,7 +338,7 @@ internal class Npc3Screen(
         val live = wares
         if (live != null) {
             shownWares = live.page(shopPage * PRODUCT_SLOTS.size, PRODUCT_SLOTS.size)
-            shownWares.forEachIndexed { i, ware -> inv.setItem(PRODUCT_SLOTS[i], displayWare(ware)) }
+            shownWares.forEachIndexed { i, ware -> inv.setItem(PRODUCT_SLOTS[i], displayWare(live, ware)) }
         } else {
             val shown = shopOfferPage(visibleOffers(), shopPage, PRODUCT_SLOTS.size).offers
             shownOffers = shown
@@ -369,7 +369,7 @@ internal class Npc3Screen(
     }
 
     /** One of the [wares]: the item itself, or the sold-out sign, with its own lore and its price either way. */
-    private fun displayWare(ware: LiveWare): ItemStack = ware.item.clone().apply {
+    private fun displayWare(from: LiveWares, ware: LiveWare): ItemStack = ware.item.clone().apply {
         if (ware.soldOut) setData(DataComponentTypes.ITEM_MODEL, NamespacedKey.minecraft("barrier"))
         editMeta { meta ->
             fun line(text: String, colour: NamedTextColor) = Component.text(text, colour).decoration(TextDecoration.ITALIC, false)
@@ -377,7 +377,7 @@ internal class Npc3Screen(
             val lore = meta.lore().orEmpty().filterNot { "\uE001" in PlainTextComponentSerializer.plainText().serialize(it) }.toMutableList()
             lore.add(Component.empty())
             lore.add(line("Price: ", NamedTextColor.GRAY).append(line(priceText(ware.price), NamedTextColor.GOLD)))
-            if (ware.soldOut) lore.add(line("Sold out today", NamedTextColor.RED))
+            if (ware.soldOut) lore.add(line(from.soldOutText, NamedTextColor.RED))
             meta.lore(lore)
         }
     }

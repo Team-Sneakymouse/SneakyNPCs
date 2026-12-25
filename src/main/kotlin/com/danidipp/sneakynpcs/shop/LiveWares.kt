@@ -20,6 +20,9 @@ interface LiveWares {
     /** What [ware] is called in a ShopPurchaseEvent. */
     fun itemId(ware: LiveWare): String
 
+    /** What a player reads on one that is sold out, and when they click it. */
+    val soldOutText: String get() = "Sold out today."
+
     /** [ware] was paid and handed over. */
     fun sold(ware: LiveWare) = Unit
 }

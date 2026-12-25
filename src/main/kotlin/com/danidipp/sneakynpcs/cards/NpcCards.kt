@@ -53,6 +53,7 @@ internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
         plugin.server.pluginManager.registerEvents(this, plugin)
         plugin.server.onlinePlayers.forEach(::noteDues)
         plugin.server.scheduler.runTaskTimer(plugin, Runnable(::everySecond), 40, 20)
+        CardSwitch.listen(plugin, ::switchedOff)
     }
 
     private fun say(p: Player, text: String) = p.sendMessage(Component.text(text, NamedTextColor.GRAY))
@@ -200,16 +201,23 @@ internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
     private fun addDue(p: Player, due: Due) = keep(p, dues(p) + due)
 
     private fun noteDues(p: Player) {
-        val next = dues(p).minOfOrNull { it.due }
+        if (CardBonus.switchedOff(SMALL_PRINT)) p.persistentDataContainer.remove(signedKey)
+        if (CardBonus.switchedOff(GRANNY)) family.remove(p.uniqueId)
+        val next = dues(p).minOfOrNull { if (CardBonus.switchedOff(if (it.owed) TAB else LADY)) 0L else it.due }
         if (next == null) waiting.remove(p.uniqueId) else waiting[p.uniqueId] = next
     }
 
+    /** Staff switched combos off: what they left with players ends now; whoever is away, when they're back ([noteDues]). */
+    fun switchedOff() = plugin.server.onlinePlayers.forEach(::noteDues)
+
     /** Settles what is due. What the economy doesn't take now stays and is tried again in ten minutes. */
     private fun settle(p: Player, now: Long) {
-        val (ready, later) = dues(p).partition { it.due <= now }
+        val (ready, later) = dues(p).partition { it.due <= now || CardBonus.switchedOff(if (it.owed) TAB else LADY) }
         keep(p, later)
         for (due in ready) {
-            val amount = gold(due.gold)
+            if (due.owed && CardBonus.switchedOff(TAB)) continue   // staff ended it: nobody pays for that
+            // her 3.50 goes back when staff ended it
+            val amount = if (!due.owed && CardBonus.switchedOff(LADY)) threeFifty() else gold(due.gold)
             val answer = if (due.owed) money.cardDebt(p.uniqueId, amount) else money.cardPay(p.uniqueId, amount)
             if (answer !is NpcMoney.Answer.Done) addDue(p, due.copy(due = now + 10 * MINUTE))
             else if (due.owed) say(p, "Monica settles the tab: ${MoneyText.fullString(amount)}.")
@@ -233,8 +241,8 @@ internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
         waiting.filterValues { it <= now }.keys.toList().forEach { id -> Bukkit.getPlayer(id)?.let { settle(it, now) } ?: waiting.remove(id) }
         CardBonus.holders(LADY).forEach { lady(it, now) }
         CardBonus.holders(SLUMS).forEach { p ->
-            if (CardBonus.used(p, SLUMS, "day") == 0 && district(p.location) == "slums" && CardBonus.use(p, SLUMS, "day", 1) &&
-                money.cardPay(p.uniqueId, gold(5)) is NpcMoney.Answer.Done
+            if (CardBonus.used(p, SLUMS, "day") == 0 && district(p.location) == "slums" &&
+                money.cardPay(p.uniqueId, gold(5)) is NpcMoney.Answer.Done && CardBonus.use(p, SLUMS, "day", 1)
             ) say(p, "Somebody had a hand in your pocket. There are 5 Gold more in it than before.")
         }
         CardBonus.holders(JIMMIES).forEach { jimmies(it, now) }
@@ -250,10 +258,11 @@ internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
             .append(Component.text("[Give her 3.50]", NamedTextColor.GOLD).clickEvent(give).hoverEvent(HoverEvent.showText(Component.text("3 Gold and 25 Silver")))))
     }
 
+    private fun threeFifty(): Money = money.coin.amount(gold(1).amount() * 7 / 2)
+
     private fun give(p: Player) {
         if (!CardBonus.on(p, LADY) || CardBonus.used(p, LADY, "day") > 0) return
-        val price = gold(1).amount() * 7 / 2
-        val answer = money.cardFee(p.uniqueId, money.coin.amount(price))
+        val answer = money.cardFee(p.uniqueId, threeFifty())
         if (answer !is NpcMoney.Answer.Done) return say(p, NpcMoney.message(answer) ?: "She couldn't take it.")
         CardBonus.use(p, LADY, "day", 1)
         val now = System.currentTimeMillis()

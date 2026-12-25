@@ -25,6 +25,9 @@ internal object CardBonus {
     /** Starts an active bonus's wait; false while it still runs. */
     fun ready(p: Player, id: String, millis: Long) = ask(false) { SneakyCardGamesApi.bonusReady(p, id, millis) }
 
+    /** Whether staff switched it off for the whole server. */
+    fun switchedOff(id: String) = ask(false) { SneakyCardGamesApi.bonusSwitchedOff(id) }
+
     /** Everybody online with this bonus on. */
     fun holders(id: String): List<Player> = ask(emptyList()) { SneakyCardGamesApi.bonusHolders(id) }
 }

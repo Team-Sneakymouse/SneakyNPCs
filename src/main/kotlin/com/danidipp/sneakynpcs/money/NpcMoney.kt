@@ -265,8 +265,11 @@ class NpcMoney(
         val answer = cardFee(player, amount)
         if (answer !is Answer.Short) return answer
         val held = bankBalance(player) ?: return answer
-        return if (held < amount) answer
-        else post(player, Transfer.of(CARD_BONUS, Account.bank(player), Account.world(CARD_BONUS), amount).by(player))
+        val wallet = wallet(player) ?: return Answer.NoCharacter
+        if (held < answer.missing) return answer
+        // the bank hands over what is missing; should the rest then not go through, that is in their own wallet
+        val topped = post(player, Transfer.of(CARD_BONUS, Account.bank(player), wallet, answer.missing).by(player))
+        return if (topped is Answer.Done) cardFee(player, amount) else topped
     }
 
     // ------------------------------------------------------------------ the bank counter

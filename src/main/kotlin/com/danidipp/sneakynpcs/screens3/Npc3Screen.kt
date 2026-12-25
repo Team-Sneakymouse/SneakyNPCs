@@ -24,6 +24,7 @@ import com.danidipp.sneakynpcs.shop.LiveWare
 import com.danidipp.sneakynpcs.shop.LiveWares
 import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
 import com.danidipp.sneakynpcs.shop.ShopPrice
+import com.danidipp.sneakynpcs.shop.ShopPrices
 import com.danidipp.sneakynpcs.shop.ShopRequirementEvaluation
 import com.danidipp.sneakynpcs.shop.ShopTransactionService
 import com.danidipp.sneakynpcs.shop.Standing
@@ -427,7 +428,7 @@ internal class Npc3Screen(
             if (isClosed(offer)) lore.add(Component.text(DragonCoinShops.CLOSED, NamedTextColor.RED).decoration(TextDecoration.ITALIC, false))
             else {
                 if (offer.buyStacks) lore.add(Component.text("Shift-click to buy a stack", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
-                if (!DragonCoinUnlocks.isMarked(stack) && plugin.cards.hasTab(player)) lore.add(Component.text("Right-click to put it on Monica's tab", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
+                if (!DragonCoinUnlocks.isMarked(stack) && offer.price.currencyId !in ShopPrices.ITEM_PRICES && plugin.cards.hasTab(player)) lore.add(Component.text("Right-click to put it on Monica's tab", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
                 plugin.cards.keyHolder(player)?.let { lore.add(Component.text("5% off, courtesy of $it", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)) }
             }
             meta.lore(lore)
@@ -581,7 +582,8 @@ internal class Npc3Screen(
                 Npc3Memory.rememberPurchase(player, npc.id, name)
                 player.playSound(player.location, "lom:buy", 1f, 1f)
                 val paid = result.card?.let { " on your 💳 ${it.cardName} (${"%,d".format(it.gold)}g princess debt)" } ?: ""
-                player.sendMessage(Component.text("You bought $name for ${priceText(ware.price)}$paid", NamedTextColor.GRAY))
+                val less = result.cut?.let { ", less $it (Hostile Takeover)" } ?: ""
+                player.sendMessage(Component.text("You bought $name for ${priceText(ware.price)}$less$paid", NamedTextColor.GRAY))
             }
             is ShopTransactionService.PurchaseResult.Failure -> fail(result.message, result.lines)
         }
@@ -603,8 +605,9 @@ internal class Npc3Screen(
                 val total = if (offer.regularPrice != null) priceText(offer.price, result.deliveredQuantity.toLong())
                 else "${offer.price.amount.toLong() * result.deliveredQuantity} ${ShopMessageFormatter.formatCurrencyId(offer.price.currencyId)}"
                 val paid = result.card?.let { " on your 💳 ${it.cardName} (${"%,d".format(it.gold)}g princess debt)" } ?: if (result.onTab) " on Monica's tab" else ""
+                val less = result.cut?.let { ", less $it (Hostile Takeover)" } ?: ""
                 val saved = offer.regularPrice?.let { " (discounted, was ${priceText(it, result.deliveredQuantity.toLong())})" } ?: ""
-                player.sendMessage(Component.text("You bought ${result.deliveredQuantity}x $name for $total$saved$paid", NamedTextColor.GRAY))
+                player.sendMessage(Component.text("You bought ${result.deliveredQuantity}x $name for $total$saved$less$paid", NamedTextColor.GRAY))
                 show(Page.SHOP)
             }
             is ShopTransactionService.PurchaseResult.Failure -> fail(result.message, result.lines)

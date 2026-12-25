@@ -129,13 +129,13 @@ class ShopCardsTest {
     }
 
     @Test
-    fun `a debt comes from the bank when the wallet is too small, and moves nothing when both are`() {
+    fun `a debt takes the wallet first and the rest from the bank, and moves nothing when both are too small`() {
         eco.set(wallet, 10 * GOLD)
         eco.set(Account.bank(player.uniqueId), 5 * GOLD)
         assertIs<NpcMoney.Answer.Short>(money.cardDebt(player.uniqueId, money.coin.amount(100 * GOLD)))
-        eco.set(Account.bank(player.uniqueId), 500 * GOLD)
+        eco.set(Account.bank(player.uniqueId), 95 * GOLD)
         assertIs<NpcMoney.Answer.Done>(money.cardDebt(player.uniqueId, money.coin.amount(100 * GOLD)))
-        assertEquals(400 * GOLD, eco.get(Account.bank(player.uniqueId)))
-        assertEquals(10 * GOLD, eco.get(wallet))
+        assertEquals(5 * GOLD, eco.get(Account.bank(player.uniqueId)))
+        assertEquals(0L, eco.get(wallet))
     }
 }

@@ -100,7 +100,7 @@ Every row has a `type`* and may have `label`, `hint` and `icon` (an item model);
   Offers from the old files keep the key they had (`rootMenu/options/1/items/item-seeds`, `jar_item-kegSmall`); a new
   one is `<shop id>/<item id>`.
 - `item`*: a SneakyItems id. A shop lists an item once.
-- `price`: without it, the item's stored value. `discount`: `percent` (1 to 100) or `price` (below the regular one).
+- `price`: without it, the item's stored value. `discount`: `percent` (1 to 100) or `price` (below the regular one). District Blocks (the `item-block-…` offers of a shop that sells exactly one `item-deed-…`) also cost less for players with the Building perk Bulk Pricing (SneakyLeveling), by themselves; nothing to set here.
 - `stacks`: sold by the stack; without it signs, fences, gates and trapdoors are.
 - `stock`, like `till`: all of its fields.
 - A key of an offer that is there but null or blank makes the document unreadable: it may have been meant as a

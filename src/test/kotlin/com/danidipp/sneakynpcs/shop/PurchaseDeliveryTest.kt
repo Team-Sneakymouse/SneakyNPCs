@@ -80,6 +80,14 @@ class PurchaseDeliveryTest {
     }
 
     @Test
+    fun `Bulk Pricing charges the reduced price to the penny`() {
+        val block = offer(Material.STONE).copy(itemId = "item-block-stone", price = ShopPrice("silver", 2))
+        val reduced = BulkPricing.apply(listOf(block), listOf(block, block.copy(itemId = "item-deed-grove"))) { 1 }.single()
+        assertIs<ShopTransactionService.PurchaseResult.Success>(service(ItemStack(Material.GOLD_NUGGET)).purchase(player, data, npc, reduced, 3))
+        assertEquals(10 * GOLD - 3 * 99, eco.get(wallet))
+    }
+
+    @Test
     fun `what fits stays in the inventory and only the rest is dropped, in stacks of a legal size`() {
         for (slot in 1..2) player.inventory.setItem(slot, null)
         val result = service(ItemStack(Material.GOLD_NUGGET, 128)).purchase(player, data, npc, offer(Material.DIAMOND_SWORD), 3)

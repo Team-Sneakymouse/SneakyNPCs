@@ -15,6 +15,7 @@ import com.danidipp.sneakynpcs.money.Pockets
 import com.sneakyeconomy.api.Charge
 import com.sneakyeconomy.api.ShortfallText
 import com.sneakyeconomy.api.money.Money
+import com.sneakyeconomy.api.money.MoneyText
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
 import com.sneakyitems.util.magicitems.MagicItems

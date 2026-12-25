@@ -103,7 +103,7 @@ Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-
 Nadiya Azveltara sells the seeds of five strains a day (Rob, 2026-12-24), on a shop page of their own like the past issues above. Players read "beans", because "seed" means a flower seed; the code and the ids keep "seed":
 
 ```json
-{ "type": "external", "label": "Beans", "hint": "Five a day. You get one.", "icon": "lom:sneakydrugs_seed", "command": "sneakynpcs weedseeds NadiyaAzveltara %player_name%" }
+{ "type": "external", "label": "Beans", "hint": "Five kinds. One a day.", "icon": "lom:sneakydrugs_seed", "command": "sneakynpcs weedseeds NadiyaAzveltara %player_name%" }
 ```
 
 - **Which strains:** `SneakyDrugsApi.ordinarySeeds()` (by reflection) names every strain that doesn't have to be bred, so new ones follow by themselves. `shop/DailySeeds.kt` draws five for the Shop Date, the same for everyone. The draw comes from the date and the strain ids, so nothing is saved and a restart changes nothing.

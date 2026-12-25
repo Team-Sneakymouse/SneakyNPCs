@@ -24,7 +24,7 @@ class BulkPricingTest {
     private fun offer(item: String, price: ShopPrice, regular: ShopPrice? = null) =
         ShopMenuItem(item, MagicItem(ItemStack(Material.STONE), null), "shop/$item", false, emptyList(), price, regular, limits = null)
 
-    private val deed = offer("item-deed-brickton", ShopPrice("gold", 100))
+    private val deed by lazy { offer("item-deed-brickton", ShopPrice("gold", 100)) }
 
     private fun apply(offers: List<ShopMenuItem>, rank: () -> Int) = BulkPricing.apply(offers, offers + deed, rank)
 

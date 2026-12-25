@@ -98,12 +98,12 @@ Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-
 - The state is SneakyVariables' global `sneakynpcs_dragoncoin_shops_closed` (1 is closed), so it survives restarts. The servers on one database share it; Dev and Live each have their own.
 - Dragon Coins spent in other plugins (SneakyKites' kite skins) aren't affected.
 
-## Weed seeds of the day (SneakyDrugs, optional)
+## Beans of the day (SneakyDrugs, optional)
 
-Nadiya Azveltara sells the seeds of five strains a day (Rob, 2026-12-24), on a shop page of their own like the past issues above:
+Nadiya Azveltara sells the seeds of five strains a day (Rob, 2026-12-24), on a shop page of their own like the past issues above. Players read "beans", because "seed" means a flower seed; the code and the ids keep "seed":
 
 ```json
-{ "type": "external", "label": "Weed seeds", "hint": "Five kinds a day", "icon": "lom:sneakydrugs_seed", "command": "sneakynpcs weedseeds NadiyaAzveltara %player_name%" }
+{ "type": "external", "label": "Beans", "hint": "Five kinds a day", "icon": "lom:sneakydrugs_seed", "command": "sneakynpcs weedseeds NadiyaAzveltara %player_name%" }
 ```
 
 - **Which strains:** `SneakyDrugsApi.ordinarySeeds()` (by reflection) names every strain that doesn't have to be bred, so new ones follow by themselves. `shop/DailySeeds.kt` draws five for the Shop Date, the same for everyone. The draw comes from the date and the strain ids, so nothing is saved and a restart changes nothing.

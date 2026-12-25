@@ -73,7 +73,7 @@ object OpenGUI3Command {
                 when (page) {
                     Page.HUB -> return@Runnable Npc3Screen(plugin, npc, player).open()
                     Page.BACK_ISSUES -> return@Runnable Npc3Screen(plugin, npc, player).openWares("Past issues", plugin.backIssues)
-                    Page.WEED_SEEDS -> return@Runnable Npc3Screen(plugin, npc, player).openWares("Today's seeds", plugin.dailySeeds(player))
+                    Page.WEED_SEEDS -> return@Runnable Npc3Screen(plugin, npc, player).openWares("Today's beans", plugin.dailySeeds(player))
                     Page.TALK -> Unit
                 }
                 val dialogue = npc.dialogue

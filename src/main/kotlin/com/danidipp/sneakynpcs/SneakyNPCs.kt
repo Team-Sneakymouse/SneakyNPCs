@@ -70,6 +70,7 @@ class SneakyNPCs : JavaPlugin() {
     /** SneakyDrugs' seeds that aren't bred (optional plugin, by reflection). */
     private val ordinarySeeds = ReflectiveOrdinarySeeds()
     val bulkPricingRank: BulkPricingRank = ReflectiveBulkPricingRank()
+    val friendlyPeasantRank: FriendlyPeasantRank = ReflectiveFriendlyPeasantRank()
     lateinit var bankService: BankService
     /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
     lateinit var money: NpcMoney

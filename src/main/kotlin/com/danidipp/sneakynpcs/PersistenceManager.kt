@@ -5,6 +5,7 @@ import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.Bukkit
 import org.bukkit.configuration.InvalidConfigurationException
 import org.bukkit.configuration.file.YamlConfiguration
+import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerJoinEvent
@@ -210,6 +211,11 @@ class PersistenceManager(val plugin: SneakyNPCs): Listener {
     private val cache = PlayerDataCache(::loadPlayerData)
     val dataCache: ConcurrentMap<UUID, PlayerData> get() = cache.loaded
     val saveTask: BukkitTask;
+
+    /** Every reputation change a player's own actions bring, on the character they play: a gain grows with their perk. */
+    fun changeReputation(player: Player, npcId: String, amount: Double) {
+        dataCache[player.uniqueId]?.addReputation(npcId, FriendlyPeasant.gain(amount) { plugin.friendlyPeasantRank.of(player) })
+    }
 
     init {
         val dataFolder = plugin.dataFolder.resolve("players")

@@ -105,6 +105,8 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   the player came from is shown again and its actions run again (unless it is a `once` node). A node's `take` of cash
   runs in its place like any other `take`: it takes what the player carries, up to the amount, and a shortfall or a
   refusal is logged while the node's other actions run and the talk goes on.
+- A `rep` gain is the regular amount: the Charisma perk Friendly Neighborhood Peasant (SneakyLeveling) makes it up to 25%
+  bigger by itself (`FriendlyPeasant.kt`). Losses stay as written.
 - **once** on an action (`{"type": "rep", "amount": 2, "once": true}`): that action runs only the first time this
   character picks the answer (or hears the node); the answer itself stays. Keyed by the answer id and the action's
   place in the list, so don't reorder a shipped answer's actions. Every positive `rep` is once-only, on the answer or

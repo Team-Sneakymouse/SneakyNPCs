@@ -21,6 +21,11 @@ class RequirementService(
         return true
     }
 
+    /** The most reputation that [requirements] ask for and the player hasn't got, null when none does. */
+    fun missingReputation(requirements: List<ShopItemRequirement>, evaluation: ShopRequirementEvaluation): ReputationGap? =
+        requirements.filterIsInstance<ReputationShopRequirement>().filterNot { requirementMet(it, evaluation) }
+            .maxOfOrNull { it.minimum }?.let { ReputationGap(it, evaluation.owningNpcReputation) }
+
     private fun requirementMet(requirement: ShopItemRequirement, evaluation: ShopRequirementEvaluation): Boolean {
         return when (requirement) {
             is VariableShopRequirement -> {

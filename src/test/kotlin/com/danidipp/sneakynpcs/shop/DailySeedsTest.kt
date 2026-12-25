@@ -7,6 +7,7 @@ import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.GOLD
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.shop.ShopTransactionService.PurchaseResult
 import com.sneakyeconomy.api.Account
+import com.sneakyeconomy.api.money.MoneyText
 import com.sneakyvariables.api.BlockPos
 import com.sneakyvariables.api.BlockVariable
 import com.sneakyvariables.api.OwnerRef
@@ -18,7 +19,6 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
-import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import net.kyori.adventure.text.Component
@@ -29,23 +29,21 @@ import org.bukkit.persistence.PersistentDataType
 import org.mockbukkit.mockbukkit.MockBukkit
 import org.mockbukkit.mockbukkit.entity.PlayerMock
 
-/** Nadiya's weed seeds: five strains a day out of those SneakyDrugs allows, and one of each for each character. */
+/** Nadiya's weed seeds: five strains a day out of those SneakyDrugs allows, and one bean a day for each character. */
 class DailySeedsTest {
     /** MockBukkit has no effectiveName, which the receipt needs: a test that calls it is skipped, not failed. */
-    private class Seed(private val strain: String, silver: Int?) : ItemStack(Material.WHEAT_SEEDS) {
-        private val price = silver
-
+    private class Seed(private val strain: String) : ItemStack(Material.WHEAT_SEEDS) {
         init {
             editPersistentDataContainer {
                 it.set(NamespacedKey("test", "strain"), PersistentDataType.STRING, strain)
-                if (silver == null) return@editPersistentDataContainer
+                // what an NPC pays for one, which is not what it costs
                 it.set(NamespacedKey("magicspells", "magicspellpermanentdata_store_value_currency"), PersistentDataType.STRING, "silver")
-                it.set(NamespacedKey("magicspells", "magicspellpermanentdata_store_value_amount"), PersistentDataType.STRING, "$silver")
+                it.set(NamespacedKey("magicspells", "magicspellpermanentdata_store_value_amount"), PersistentDataType.STRING, "5")
             }
         }
 
         override fun effectiveName(): Component = Component.text(strain)
-        override fun clone(): ItemStack = Seed(strain, price)
+        override fun clone(): ItemStack = Seed(strain)
     }
 
     /** What SneakyVariables keeps for one character. It outlives a [DailySeeds], as the database outlives a restart. */
@@ -68,7 +66,7 @@ class DailySeedsTest {
     private val strains = (1..10).map { "strain$it" }
     private val eco = FakeEconomy()
     private val npc = NPC("NadiyaAzveltara", "Nadiya Azveltara", style = "nadiyaazveltara")
-    private var allowed: Map<String, ItemStack> = emptyMap()
+    private var allowed: Map<String, PricedSeed> = emptyMap()
     private var day = LocalDate.of(2026, 12, 24)
     private lateinit var player: PlayerMock
     private lateinit var wallet: Account
@@ -77,11 +75,11 @@ class DailySeedsTest {
     @BeforeTest
     fun setUp() {
         player = MockBukkit.mock().addPlayer()
-        allowed = strains.associateWith { Seed(it, 5) }
+        allowed = strains.associateWith { bean(it) }
         val character = UUID.randomUUID()
         eco.online(player.uniqueId, character)
         wallet = Account.wallet(character)
-        eco.set(wallet, 10 * GOLD)
+        eco.set(wallet, 5000L * GOLD)
         service = ShopTransactionService(
             NpcMoney(eco, eco, eco), BalanceService(), RequirementService(), NpcWalletService(FakeEconomy.COIN),
             ShopItemStockService(), NoOpInventoryTransactionLogger,
@@ -91,6 +89,7 @@ class DailySeedsTest {
     @AfterTest
     fun tearDown() = MockBukkit.unmock()
 
+    private fun bean(strain: String, gold: Int = 400) = PricedSeed(Seed(strain), gold)
     private fun seeds(kept: VariableOwner?) = DailySeeds({ allowed }, { day }) { kept }
     private fun DailySeeds.all() = page(0, 36)
     private fun DailySeeds.ids() = all().map { it.id }
@@ -121,7 +120,7 @@ class DailySeedsTest {
     @Test
     fun `the draw is the same after a restart, for everyone and in any order`() {
         val first = seeds(Kept()).ids()
-        allowed = strains.reversed().associateWith { Seed(it, 5) }
+        allowed = strains.reversed().associateWith { bean(it) }
         assertEquals(first, seeds(Kept()).ids())
         // written down, so that a change of the draw itself shows: it would reshuffle a running day
         assertEquals(listOf("strain5", "strain8", "strain10", "strain9", "strain3"), first)
@@ -130,45 +129,59 @@ class DailySeedsTest {
     @Test
     fun `a strain that comes or goes during the day moves at most one`() {
         val before = seeds(Kept()).ids()
-        allowed = allowed + ("newstrain" to Seed("newstrain", 5))
+        allowed = allowed + ("newstrain" to bean("newstrain"))
         assertTrue(seeds(Kept()).ids().count { it in before } >= 4)
-        allowed = (strains - before[0]).associateWith { Seed(it, 5) }
+        allowed = (strains - before[0]).associateWith { bean(it) }
         val after = seeds(Kept()).ids()
         assertEquals(5, after.size)
         assertEquals(before.drop(1), after.take(4))
     }
 
     @Test
-    fun `a seed is sold at its stored value and one without isn't sold`() {
-        assertTrue(seeds(Kept()).all().all { it.price == ShopPrice("silver", 5) && !it.soldOut })
-        allowed = mapOf("a" to Seed("a", 5), "free" to Seed("free", null), "zero" to Seed("zero", 0))
-        assertEquals(listOf("a"), seeds(Kept()).ids())
+    fun `a bean costs what SneakyDrugs asks, and one without a price isn't sold`() {
+        val stacks = listOf("a", "b", "free", "none", "absurd").associateWith { Seed(it) }
+        allowed = ReflectiveOrdinarySeeds.priced(stacks, mapOf("a" to 400, "b" to 1_000_000L, "free" to 0, "absurd" to Long.MAX_VALUE, "gone" to 7))
+        assertEquals(mapOf("a" to ShopPrice("gold", 400), "b" to ShopPrice("gold", 1_000_000)), seeds(Kept()).all().associate { it.id to it.price })
+        // a SneakyDrugs from before the prices
+        assertTrue(ReflectiveOrdinarySeeds.priced(stacks, null).isEmpty())
     }
 
     @Test
-    fun `one of each, five in all, also after a restart`() {
+    fun `a bean for a million gold is paid to the penny, or not at all`() {
+        allowed = mapOf("dear" to bean("dear", 1_000_000))
+        val price = 1_000_000L * GOLD
+        assertEquals(2_500_000_000L, price, "more pennies than an Int holds")
+        val dear = seeds(Kept()).all().single()
+        assertEquals("1,000,000g", MoneyText.fullString(FakeEconomy.COIN.amount(price)))
+        eco.set(wallet, price - 1)
+        val kept = Kept()
+        refused(seeds(kept), dear)
+        assertEquals("", kept.text)
+        eco.set(wallet, price + 7)
+        assertIs<PurchaseResult.Success>(service.purchaseLive(player, npc, seeds(kept), dear))
+        assertEquals(7L, eco.get(wallet))
+        assertEquals(1, carried())
+    }
+
+    @Test
+    fun `one bean a day, whichever, also after a restart`() {
         val kept = Kept()
         val shown = seeds(kept).all()
-        for ((i, seed) in shown.withIndex()) {
-            assertIs<PurchaseResult.Success>(service.purchaseLive(player, npc, seeds(kept), seed))
-            assertEquals(i + 1, carried())
-            refused(seeds(kept), seed) // a second of the strain, from a page drawn before the first
-        }
-        assertTrue(seeds(kept).all().all { it.soldOut })
-        // a sixth: a strain that came during the day
-        allowed = (1..60).map { "late$it" }.associateWith { Seed(it, 5) }
-        val sixth = seeds(Kept()).all().first()
-        assertTrue(assertNotNull(seeds(kept).find(sixth.id)).soldOut)
-        refused(seeds(kept), sixth)
-        // another character has their own five
-        assertIs<PurchaseResult.Success>(service.purchaseLive(player, npc, seeds(Kept()), sixth))
+        assertEquals(5, shown.size)
+        assertIs<PurchaseResult.Success>(service.purchaseLive(player, npc, seeds(kept), shown[2]))
+        assertEquals(1, carried())
+        assertTrue(seeds(kept).all().let { it.size == 5 && it.all { bean -> bean.soldOut } })
+        // from a page drawn before the first
+        shown.forEach { refused(seeds(kept), it) }
+        // another character has their own
+        assertIs<PurchaseResult.Success>(service.purchaseLive(player, npc, seeds(Kept()), shown[2]))
     }
 
     @Test
     fun `a page left open past midnight sells what today has`() {
         val kept = Kept()
         val yesterday = seeds(kept).all()
-        yesterday.forEach { assertIs<PurchaseResult.Success>(service.purchaseLive(player, npc, seeds(kept), it)) }
+        assertIs<PurchaseResult.Success>(service.purchaseLive(player, npc, seeds(kept), yesterday.first()))
         do day = day.plusDays(1) while (seeds(kept).ids().toSet() == yesterday.map { it.id }.toSet())
         val today = seeds(kept)
         val gone = yesterday.first { it.id !in today.ids() }

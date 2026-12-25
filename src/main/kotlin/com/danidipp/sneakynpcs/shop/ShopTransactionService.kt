@@ -189,7 +189,7 @@ class ShopTransactionService(
      */
     fun purchaseLive(player: Player, npc: NPC, wares: LiveWares, shown: LiveWare): PurchaseResult {
         val ware = wares.find(shown.id) ?: return PurchaseResult.Failure("That isn't for sale any more.")
-        if (ware.soldOut) return PurchaseResult.Failure("This item is sold out.")
+        if (ware.soldOut) return PurchaseResult.Failure(wares.soldOutText)
         if (ware.price != shown.price) return PurchaseResult.Failure("The price has changed. Look again.")
         val copy = ware.item.clone().apply { amount = 1 }
         if (!balanceService.canFitItem(player.inventory, copy, 1)) return PurchaseResult.Failure("Not enough inventory space.")

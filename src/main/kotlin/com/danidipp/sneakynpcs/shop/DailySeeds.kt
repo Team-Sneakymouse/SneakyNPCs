@@ -10,23 +10,37 @@ import java.time.LocalDate
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 
-/** One seed of every strain that may be sold, by strain id: SneakyDrugs decides which (never one that has to be bred). */
+/** A strain's [seed] and what it costs, in whole gold. */
+class PricedSeed(val seed: ItemStack, val gold: Int)
+
+/** One seed of every strain that may be sold, by strain id: SneakyDrugs decides which (never one that has to be bred) and for how much. */
 fun interface OrdinarySeeds {
-    fun all(): Map<String, ItemStack>
+    fun all(): Map<String, PricedSeed>
 }
 
-/** SneakyDrugs' `SneakyDrugsApi.ordinarySeeds`, by reflection, so the plugin stays optional. */
+/**
+ * SneakyDrugs' `SneakyDrugsApi.ordinarySeeds` and `beanPrices` (strain id to whole gold), by reflection, so the plugin
+ * stays optional. A strain without a price isn't sold: with a SneakyDrugs from before `beanPrices`, none is.
+ */
 class ReflectiveOrdinarySeeds : OrdinarySeeds {
     private val api = OptionalApi("SneakyDrugs", "com.sneakydrugs.api.SneakyDrugsApi")
 
-    override fun all(): Map<String, ItemStack> = buildMap {
-        for ((id, seed) in api.call("ordinarySeeds") as? Map<*, *> ?: return@buildMap) if (id is String && seed is ItemStack) put(id, seed)
+    override fun all(): Map<String, PricedSeed> = priced(api.call("ordinarySeeds"), api.call("beanPrices"))
+
+    companion object {
+        fun priced(seeds: Any?, prices: Any?): Map<String, PricedSeed> = buildMap {
+            val gold = prices as? Map<*, *> ?: return@buildMap
+            for ((id, seed) in seeds as? Map<*, *> ?: return@buildMap) {
+                val price = (gold[id] as? Number)?.toLong()?.takeIf { it in 1..Int.MAX_VALUE } ?: continue
+                if (id is String && seed is ItemStack) put(id, PricedSeed(seed, price.toInt()))
+            }
+        }
     }
 }
 
 /**
  * The weed seeds Nadiya sells (Rob, 2026-12-24): [STRAINS_A_DAY] strains drawn for the Shop Date, the same for everyone,
- * each at its stored value. [bought] keeps what was bought today, by whoever the limit counts for ([limitOf]).
+ * each at SneakyDrugs' price for it. A character buys [SEEDS_A_DAY] of them. [bought] keeps what was bought today, by whoever the limit counts for ([limitOf]).
  */
 class DailySeeds(
     private val seeds: OrdinarySeeds,
@@ -38,6 +52,8 @@ class DailySeeds(
     override fun find(id: String) = wares().find { it.id == id }
     override fun itemId(ware: LiveWare) = "weed-seed-${ware.id}"
 
+    override val soldOutText get() = "One bean a day. Come back tomorrow."
+
     override fun sold(ware: LiveWare) {
         val day = today()
         bought()?.setString(VARIABLE, "$day|" + (boughtOn(day).orEmpty() + ware.id).joinToString(","))
@@ -45,12 +61,11 @@ class DailySeeds(
 
     private fun wares(): List<LiveWare> {
         val day = today()
-        // a seed without a price isn't sold, so it doesn't take one of the places either
-        val priced = seeds.all().mapNotNull { (id, seed) -> StoredValue.of(seed)?.takeIf { it.amount > 0 }?.let { id to LiveWare(id, seed, it, false) } }.toMap()
+        val priced = seeds.all()
         val had = boughtOn(day)
         return draw(priced.keys, day).map { id ->
             val ware = priced.getValue(id)
-            LiveWare(id, ware.item, ware.price, soldOut = had == null || had.size >= SEEDS_A_DAY || id in had)
+            LiveWare(id, ware.seed, ShopPrice("gold", ware.gold), soldOut = had == null || had.size >= SEEDS_A_DAY || id in had)
         }
     }
 
@@ -63,9 +78,9 @@ class DailySeeds(
     companion object {
         const val STRAINS_A_DAY = 5
 
-        // The limit, all of it: one seed of each strain and SEEDS_A_DAY in all, for each character. For each account
+        // The limit, all of it: SEEDS_A_DAY in all (Rob, 2026-12-24) and one of each strain, for each character. For each account
         // instead: Scope.PLAYER and player(player). For the whole shop: Scope.GLOBAL and global().
-        const val SEEDS_A_DAY = 5
+        const val SEEDS_A_DAY = 1
         private val LIMIT_SCOPE = Scope.CHARACTER
         fun limitOf(player: Player): VariableOwner? = SneakyVariables.api().character(player)
 

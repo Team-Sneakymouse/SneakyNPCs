@@ -81,6 +81,8 @@ internal class Npc3Screen(
 
     override fun getInventory() = inventory
 
+    val npcId get() = npc.id
+
     fun open() = show(Page.HUB)
 
     /** The shop page with [wares], called [label]; back and Esc lead to the hub as from any shop. */
@@ -93,6 +95,7 @@ internal class Npc3Screen(
     }
 
     private fun show(next: Page) {
+        if (!com.danidipp.sneakynpcs.api.ClosedNpcs.allows(npc.id, player)) return player.closeInventory()
         page = next
         val title = when (next) {
             Page.HUB -> hubTitle()

@@ -81,6 +81,8 @@ internal class Npc3Talk(
 
     override fun getInventory() = inventory
 
+    val npcId get() = npc.id
+
     /** Starts the talk at its first passing entry, or straight at node [at] (a quest turn-in from the Quests row). */
     fun open(at: String? = null): Boolean {
         if (at != null && at in dialogue.nodes) {
@@ -99,6 +101,7 @@ internal class Npc3Talk(
     }
 
     private fun enter(id: String, first: Boolean = false) {
+        if (!com.danidipp.sneakynpcs.api.ClosedNpcs.allows(npc.id, player)) return player.closeInventory()
         val next = dialogue.nodes[id] ?: return leave()
         node = next
         if (!next.once || !DialogueMemory.heardNode(player, npc.id, next.id)) {

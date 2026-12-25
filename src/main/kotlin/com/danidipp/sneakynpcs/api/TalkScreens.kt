@@ -29,13 +29,15 @@ class TalkScreens internal constructor(private val npcs: () -> NpcSnapshot, priv
     }
 
     /** Everybody who has something to say to a stranger. */
-    fun speakers(): List<Speaker> = talks().keys.mapNotNull { id -> npcs()[id]?.let { Speaker(id, it.name, it.title) } }
+    fun speakers(): List<Speaker> = talks().keys.filter(ClosedNpcs::allowsAll).mapNotNull { id -> npcs()[id]?.let { Speaker(id, it.name, it.title) } }
 
     /** How a talk with [npc] begins, or null when they have nothing to say to a stranger. */
-    fun start(npc: String): Said? = talks()[npc]?.start(pick)?.told()
+    fun start(npc: String): Said? = open(npc)?.start(pick)?.told()
 
     /** What follows [answer] (0 is the first) to [node], or null when that ends the talk, or isn't there any more. */
-    fun answer(npc: String, node: String, answer: Int): Said? = talks()[npc]?.answer(node, answer, pick)?.told()
+    fun answer(npc: String, node: String, answer: Int): Said? = open(npc)?.answer(node, answer, pick)?.told()
+
+    private fun open(npc: String) = talks()[npc]?.takeIf { ClosedNpcs.allowsAll(npc) }
 
     private fun PlainTalk.Said.told() = Said(node, text, answers)
 

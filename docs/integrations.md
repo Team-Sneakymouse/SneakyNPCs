@@ -87,6 +87,15 @@ Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-
 - The papers have no stored value, so no shop buys them back.
 - Without SneakyGossipGirl, or with one from before it had past issues, the page says "Nothing for sale".
 
+## NPCs another plugin has shut (`api.ClosedNpcs`)
+
+A plugin whose NPC isn't ready for players yet (SneakySneakymon's Professor Oakley) shuts it with `ClosedNpcs.close("professoroakley") { player -> ... }`, by reflection from the main thread; the predicate says who still gets in. `ClosedNpcs.open(id)` ends it.
+
+- `/sneakynpcs opengui`, `talk`, `backissues` and `weedseeds` open nothing for that NPC and say nothing: the plugin that shut it tells the player. Windows that were open close.
+- Quests from it, and steps handed in at it, are in no quest log, journal or reminder. Their flags and progress stay.
+- `TalkScreens` has nothing of it for the website, whoever is still let in.
+- Nothing is saved: the plugin shuts it again whenever SneakyNPCs starts.
+
 ## Closing the Dragon Coin shops
 
 `/sneakynpcs dragoncoinshops off` closes everything priced in Dragon Coins at every NPC at once, `on` opens it again, and `status` (or nothing) says which it is. `toggle` flips it; scripts use `on` and `off`. All of it works from the console. The permission is `sneakynpcs.dragoncoinshops`, which works without `sneakynpcs` and doesn't come with it.

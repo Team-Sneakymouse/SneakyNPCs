@@ -19,7 +19,7 @@ fun interface OrdinarySeeds {
 }
 
 /**
- * SneakyDrugs' `SneakyDrugsApi.ordinarySeeds` and `beanPrices` (strain id to whole gold), by reflection, so the plugin
+ * SneakyDrugs' `SneakyDrugsApi.ordinarySeeds` and `beanPrices` (strain id to pennies, more than an Int holds), by reflection, so the plugin
  * stays optional. A strain without a price isn't sold: with a SneakyDrugs from before `beanPrices`, none is.
  */
 class ReflectiveOrdinarySeeds : OrdinarySeeds {
@@ -28,11 +28,15 @@ class ReflectiveOrdinarySeeds : OrdinarySeeds {
     override fun all(): Map<String, PricedSeed> = priced(api.call("ordinarySeeds"), api.call("beanPrices"))
 
     companion object {
+        private const val PENNIES_PER_GOLD = 2500L
+
+        /** The [seeds] with their [prices] in pennies, which are asked in whole gold, rounded up. */
         fun priced(seeds: Any?, prices: Any?): Map<String, PricedSeed> = buildMap {
-            val gold = prices as? Map<*, *> ?: return@buildMap
+            val pennies = prices as? Map<*, *> ?: return@buildMap
             for ((id, seed) in seeds as? Map<*, *> ?: return@buildMap) {
-                val price = (gold[id] as? Number)?.toLong()?.takeIf { it in 1..Int.MAX_VALUE } ?: continue
-                if (id is String && seed is ItemStack) put(id, PricedSeed(seed, price.toInt()))
+                val price = (pennies[id] as? Long)?.takeIf { it > 0 } ?: continue
+                val gold = Math.ceilDiv(price, PENNIES_PER_GOLD)
+                if (id is String && seed is ItemStack && gold <= Int.MAX_VALUE) put(id, PricedSeed(seed, gold.toInt()))
             }
         }
     }

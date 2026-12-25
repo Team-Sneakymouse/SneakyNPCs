@@ -139,9 +139,9 @@ class DailySeedsTest {
 
     @Test
     fun `a bean costs what SneakyDrugs asks, and one without a price isn't sold`() {
-        val stacks = listOf("a", "b", "free", "none", "absurd").associateWith { Seed(it) }
-        allowed = ReflectiveOrdinarySeeds.priced(stacks, mapOf("a" to 400, "b" to 1_000_000L, "free" to 0, "absurd" to Long.MAX_VALUE, "gone" to 7))
-        assertEquals(mapOf("a" to ShopPrice("gold", 400), "b" to ShopPrice("gold", 1_000_000)), seeds(Kept()).all().associate { it.id to it.price })
+        val stacks = listOf("a", "b", "odd", "free", "none", "absurd").associateWith { Seed(it) }
+        allowed = ReflectiveOrdinarySeeds.priced(stacks, mapOf("a" to 1_000_000L, "b" to 12_500_000_000L, "odd" to 2501L, "free" to 0L, "absurd" to Long.MAX_VALUE, "gone" to 7L))
+        assertEquals(mapOf("a" to ShopPrice("gold", 400), "b" to ShopPrice("gold", 5_000_000), "odd" to ShopPrice("gold", 2)), seeds(Kept()).all().associate { it.id to it.price })
         // a SneakyDrugs from before the prices
         assertTrue(ReflectiveOrdinarySeeds.priced(stacks, null).isEmpty())
     }

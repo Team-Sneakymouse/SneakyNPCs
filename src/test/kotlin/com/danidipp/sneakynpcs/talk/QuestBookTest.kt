@@ -9,8 +9,10 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.bukkit.entity.Player
+import org.bukkit.inventory.ItemStack
 import org.mockbukkit.mockbukkit.MockBukkit
 import org.mockbukkit.mockbukkit.entity.PlayerMock
 
@@ -43,6 +45,31 @@ class QuestBookTest {
 
         assertTrue(open.id in active)
         assertTrue(finished.id !in active)
+    }
+
+    @Test
+    fun `a quest for a Sneakymon is ready once the player has one, and takes nothing`() {
+        val owned = mutableSetOf<String>()
+        val json = """{"entries": [{"node": "tin", "if": [{"type": "flag", "flag": "oak_q_1_taken"}, {"type": "has", "item": "sneakymon/rarlbelar"}]}, {"node": "hi"}],
+            "nodes": {"tin": {"text": "Is that one?"}, "hi": {"text": "Hi", "do": [{"type": "flag", "flag": "oak_q_1_taken"}]}}}"""
+        val quest = Dialogue.read("Oakley", Fields(JsonParser.parseString(json).asJsonObject, "dialogue", Findings())).quests.single()
+
+        assertFalse(QuestBook.ready(player, quest), "without SneakySneakymon")
+        val without = Sneakymon.source
+        Sneakymon.source = object : Sneakymon.Source {
+            override fun species() = listOf("rarlbelar")
+            override fun owns(player: Player, species: String) = species in owned
+            override fun name(species: String): String? = null
+            override fun icon(species: String): ItemStack? = null
+        }
+        try {
+            assertFalse(QuestBook.ready(player, quest))
+            owned += "rarlbelar"
+            assertTrue(QuestBook.ready(player, quest))
+            assertTrue(QuestBook.take(player, "sneakymon/rarlbelar", 1).isEmpty())
+        } finally {
+            Sneakymon.source = without
+        }
     }
 
     @Test

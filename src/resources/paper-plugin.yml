@@ -54,6 +54,10 @@ dependencies:
     SneakyChristmas:
       load: BEFORE
       required: false
+    # quests that ask for a Sneakymon (talk/Sneakymon.kt, by reflection)
+    SneakySneakymon:
+      load: BEFORE
+      required: false
     PlaceholderAPI:
       load: BEFORE
       required: false

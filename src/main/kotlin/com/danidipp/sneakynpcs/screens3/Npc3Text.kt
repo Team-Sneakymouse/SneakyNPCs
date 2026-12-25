@@ -140,6 +140,15 @@ internal class Npc3Text {
             return "${cut.trimEnd()}.."
         }
 
+        /** [name] on one line, or on two when it's longer than [max] px; a line that still doesn't fit is cut ([fit]). */
+        fun lines(name: String, max: Int): List<String> {
+            if (width(name) <= max) return listOf(name)
+            val words = name.split(' ')
+            // as many words as fit go first, at least one
+            val first = (words.size downTo 1).firstOrNull { width(words.take(it).joinToString(" ")) <= max } ?: 1
+            return listOf(words.take(first), words.drop(first)).filter { it.isNotEmpty() }.map { fit(it.joinToString(" "), max) }
+        }
+
         private fun line(y: Int) = Key.key("lom", "npc3/line_${y.coerceIn(FIRST_LINE, 222)}")
     }
 }
@@ -184,6 +193,8 @@ internal object Npc3Layout {
     const val WALLET_COINS_TOP = '\uE3F0'
     const val WALLET_NOTES_4_TOP = '\uE3F1'
     const val WALLET_NOTES_5_TOP = '\uE3F2'
+    /** the list of ten by name ([Npc3List]); its bottom is [MONEY_BOTTOM] */
+    const val LIST_TOP = '\uE3F3'
     /** the rim around the open page's tab, and the large note of each kind (tools/npc3_art.py NOTE_KINDS) */
     const val WALLET_TAB_ON = '\uE500'
     val notes = mapOf("spacevegas" to '\uE501', "lacka" to '\uE502', "princess" to '\uE503', "micebucks" to '\uE504', "radical" to '\uE505')

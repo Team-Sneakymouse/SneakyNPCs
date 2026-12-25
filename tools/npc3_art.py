@@ -1,6 +1,6 @@
 """Art and fonts for NPC Screens 3 (/sneakynpcs opengui3) into a craftengine-resources checkout.
 
-    uv run --no-project --with pillow python tools/npc3_art.py <craftengine-resources> [preview.png]
+    uv run --no-project --with pillow python tools/npc3_art.py <craftengine-resources> [preview.png] [--dragoncoins <SneakyDragonCoins/src/main/resources/npc3_list.txt>]
 
 Same technique as SneakyRoamin's /roamin menu: each screen's art is two title glyphs at 4x (font `lom:npc3/art`), the
 chest part (176x128 GUI px) and the player's inventory part below it (176x100), so the whole window is drawn smooth
@@ -509,6 +509,8 @@ MONEY_DROP = (0, 5)
 # values under them, and the "Put in" button over cols 4-8 of row 3.
 WALLET_TABS = (3, 4, 5, 6, 7, 8)
 NOTE_FRAME = (7.5, 36, 77.5, 88)
+# The list (pick_list): two columns of five, the item in a socket and its name in the columns after it.
+LIST_ROWS, LIST_COLS, LIST_SPLIT = 5, (0, 5), 93.5
 NOTE_AT = (12, 48)              # the 60 x 28 note picture in the frame
 NOTES_ROW, PUT_ALL_ROW = 1, 3
 # kind -> (picture on its page and tab, its notes' values), in SneakyEconomy's order (Lom.NOTE_KINDS)
@@ -562,6 +564,38 @@ def money(wallet, pal=GOATTOWN, tabs=False, notes=0):
     solid = Image.new("RGBA", im.size, pal["metal"] + (255,))
     solid.alpha_composite(im)
     return split(solid)
+
+
+def pick_list(pal=GOATTOWN):
+    """A page of up to ten things by name (the wrapping papers, and SneakyDragonCoins' /dcitems): a socket in cols 0 and 5
+    of rows 0-4 with the name beside it, back and the pages in row 5. Only the top: the bottom is the money screens'."""
+    im = window(pal, 29)
+    header(im, pal)
+    for r in range(LIST_ROWS):
+        for c in LIST_COLS:
+            socket(im, *slot_xy(c, r), pal)
+    ImageDraw.Draw(im).line([(LIST_SPLIT * S, 22 * S), (LIST_SPLIT * S, 104 * S)], fill=pal["rule"], width=2)
+    nav_row(im, pal)
+    solid = Image.new("RGBA", im.size, pal["metal"] + (255,))   # see money()
+    solid.alpha_composite(im)
+    return split(solid)[0]
+
+
+def list_rim():
+    """A rim around a socket of the list, 18 x 18 GUI px, in greys: the plugin's text colour tints it."""
+    im = Image.new("RGBA", (18 * S, 18 * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, 18 * S - 1, 18 * S - 1], 2 * S, outline=(110, 110, 110), width=7)
+    d.rounded_rectangle([1, 1, 18 * S - 2, 18 * S - 2], 2 * S, outline=(255, 255, 255), width=5)
+    return im
+
+
+def list_close(pal=GOATTOWN):
+    """The red close box, to lie over the list's back socket where there is nothing to go back to."""
+    im = Image.new("RGBA", (18 * S + 1, 18 * S + 1), (0, 0, 0, 0))
+    socket(im, 1, 1, pal, kind="close")
+    cross(im, 1, 1)
+    return im.crop((0, 0, 18 * S, 18 * S))
 
 
 def tab_on(pal=GOATTOWN):
@@ -717,6 +751,11 @@ ART_BASE = 0xE200    # hub top, hub bottom, shop top, shop bottom, talk top, tal
 WALLET_ART_BASE = 0xE3F0
 TAB_ON = 0xE500
 NOTE_BASE = 0xE501
+# the list, in codes of their own that stay put whatever is added elsewhere (SneakyDragonCoins draws it too): the name of
+# its top in the tile lines, its tiles, then the rim of each row and the close box
+LIST_ART = 0xE3F3
+LIST_TILE_BASE = 0xE600
+LIST_RIM, LIST_CLOSE = 0xE640, 0xE645
 PORTRAIT_BASE = 0xE400  # one glyph per PORTRAITS entry, after the window tiles
 # Each window half is cut into TILE x TILE texel glyphs from TILE_BASE on: the vanilla font atlas is 256x256 per page, so a
 # whole 704 px half only rendered while ImmediatelyFast's atlas resizing was on (it turns off for packs with text shaders).
@@ -832,10 +871,15 @@ def build(assets: Path):
     pages = [("wallet_coins_top", money(True, tabs=True)[0], 0)] + [(f"wallet_notes_{n}_top", money(True, tabs=True, notes=n)[0], 0) for n in (4, 5)]
     keys += [WALLET_ART_BASE + i for i in range(len(pages))]
     arts += pages
+    keys.append(LIST_ART)
+    arts.append(("list_top", pick_list(), 0))
     providers, widths, art_images, tiles = [], {}, {}, []
     code = TILE_BASE
     for key, (name, im, y) in zip(keys, arts):
         art_images[name] = im
+        if key == LIST_ART:
+            assert code <= WALLET_ART_BASE, "the window tiles run into the codes after them"
+            code = LIST_TILE_BASE
         for ty in range(0, im.height, TILE):
             for tx in range(0, im.width, TILE):
                 tile = im.crop((tx, ty, min(tx + TILE, im.width), min(ty + TILE, im.height)))
@@ -847,7 +891,14 @@ def build(assets: Path):
                 widths[code] = advance(tile, tile.height // S)
                 tiles.append((key, code, tx // S))
                 code += 1
-    assert code <= WALLET_ART_BASE, "the window tiles run into the codes after them"
+    assert code <= LIST_RIM, "the list's tiles run into its rims"
+    rim, close = list_rim(), list_close()
+    art_images.update(list_rim=rim, list_close=close)
+    rim.save(tex / "list_rim.png", optimize=True)
+    close.save(tex / "list_close.png", optimize=True)
+    for char, name, row in [(LIST_RIM + r, "list_rim", r) for r in range(LIST_ROWS)] + [(LIST_CLOSE, "list_close", 5)]:
+        providers.append({"type": "bitmap", "file": f"lom:font/npc3/{name}.png", "height": 18, "ascent": 13 - (slot_xy(0, row)[1] - 1), "chars": [chr(char)]})
+        widths[char] = 19
     single = [("wallet_tab_on", tab_on(), slot_xy(0, MONEY_DROP[1])[1] - 2)]
     single += [(f"note_{kind}", note_picture(assets, kind).resize((240, 112), Image.NEAREST), NOTE_AT[1]) for kind in NOTE_KINDS]
     for i, (name, im, y) in enumerate(single):
@@ -1401,6 +1452,74 @@ def card_wrap(widths, text, room, most=5):
     return lines[:most]
 
 
+def list_lines(widths, name, room):
+    """A name on one line, or two when it's longer; what still doesn't fit ends in ".." (Npc3Text.lines)."""
+    if width_of(widths, name) <= room:
+        return [name]
+    words, first = name.split(" "), ""
+    while words and width_of(widths, f"{first} {words[0]}".strip()) <= room:
+        first = f"{first} {words.pop(0)}".strip()
+    first = first or words.pop(0)
+    rest = " ".join(words)
+    out = []
+    for line in filter(None, (first, rest)):
+        if width_of(widths, line) > room:
+            while width_of(widths, line + "..") > room:
+                line = line[:-1]
+            line = line.rstrip() + ".."
+        out.append(line)
+    return out
+
+
+LIST_TEXT = {0: (28, 91), 5: (118, 169)}   # from, to: the names beside each column of sockets
+STATE_HERE, STATE_OUT = (140, 214, 120), (240, 128, 96)
+
+
+def list_preview(path, built, title, right, entries, page, legend=(), close=False):
+    """The list with [entries] (name, picture file or None, state colour or None), placed like Npc3Gift and /dcitems."""
+    art, _, widths, cells, nwidths, ncells = built
+    pad = 8
+    out = Image.new("RGBA", ((W + pad * 2) * S, (TOP_H + BOTTOM_H + pad * 2) * S), (24, 24, 28, 255))
+    T = lambda x, y, s, col: draw(out, cells, widths, pad + x, pad + y, s, col)
+    put = lambda pic, xy: out.alpha_composite(pic, (int((pad + xy[0]) * S), int((pad + xy[1]) * S)))
+    put(art["list_top"], (0, 0))
+    put(art["bank_bottom"], (0, TOP_H))
+    draw(out, ncells, nwidths, pad + 9, pad + NAME_Y, title, GOLD, NAME_H, NAME_CELL)
+    T(167 - width_of(widths, right), 6, right, MUTED)
+    for i, (name, file, state) in enumerate(entries):
+        c, r = LIST_COLS[i // LIST_ROWS], i % LIST_ROWS
+        x, y = slot_xy(c, r)
+        if state:
+            rim = Image.merge("RGBA", [ch.point(lambda v, k=k: v * k // 255) for ch, k in zip(art["list_rim"].split()[:3], state)] + [art["list_rim"].getchannel("A")])
+            put(rim, (x - 1, y - 1))
+        if file:
+            pic = Image.open(file).convert("RGBA")
+            pic = pic.crop(pic.getchannel("A").getbbox())
+            pic.thumbnail((15 * S, 15 * S), Image.LANCZOS)
+            put(pic, (x + 8 - pic.width / S / 2, y + 8 - pic.height / S / 2))
+        x0, x1 = LIST_TEXT[c]
+        lines = list_lines(widths, name, x1 - x0)
+        for k, line in enumerate(lines):
+            T(x0, y + (4 if len(lines) == 1 else 8 * k), line, state or CREAM)
+    if close:
+        put(art["list_close"], (slot_xy(0, 5)[0] - 1, slot_xy(0, 5)[1] - 1))
+    T(70 - width_of(widths, page) // 2, 112, page, CREAM)
+    for k, (text, colour) in enumerate(legend):
+        T(102, 108 + 9 * k, text, colour)
+    out.save(path)
+
+
+def list_font(path, built_widths_file=WIDTHS):
+    """What SneakyDragonCoins needs to draw the list with this font: the text, the header, the list's art."""
+    keep = {LIST_ART, 0xE20E}
+    lines = built_widths_file.read_text(encoding="utf-8").splitlines()
+    tiles = [ln for ln in lines if ln.startswith("tile ") and int(ln.split()[1]) in keep]
+    codes = {int(ln.split()[2]) for ln in tiles} | set(range(32, 127)) | set(range(LIST_RIM, LIST_CLOSE + 1))
+    rows = [ln for ln in lines if ln[:1].isdigit() and int(ln.split()[0]) in codes] + [ln for ln in lines if ln.startswith("name ")] + tiles
+    Path(path).write_text("# Generated by SneakyNPCs' tools/npc3_art.py (--dragoncoins): the lom:npc3 glyphs the Dragon Coin inventory uses.\n"
+                          + "\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+
+
 def editor_assets(path, built):
     """Everything the Dashboard's dialogue editor needs to draw the talk screen exactly like the game: art, portraits, fonts."""
     import base64, io
@@ -1432,8 +1551,13 @@ def editor_assets(path, built):
 
 
 if __name__ == "__main__":
+    dragoncoins = sys.argv.pop(sys.argv.index("--dragoncoins") + 1) if "--dragoncoins" in sys.argv else None
+    if dragoncoins:
+        sys.argv.remove("--dragoncoins")
     assets = Path(sys.argv[1]) / "plugins/sneakynpcs/resourcepack/assets/lom"
     built = build(assets)
+    if dragoncoins:
+        list_font(dragoncoins)
     icons = hub_icons(assets)
     if len(sys.argv) > 2:
         preview(sys.argv[2], built)

@@ -5,6 +5,7 @@ import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.screens3.Npc3Layout
 import com.danidipp.sneakynpcs.shop.ShopPrices
 import com.danidipp.sneakynpcs.shop.StoredValue
+import com.danidipp.sneakynpcs.talk.Sneakymon
 import com.google.gson.JsonObject
 import com.google.gson.JsonArray
 import com.sneakyeconomy.api.SneakyEconomy
@@ -44,6 +45,13 @@ object Catalogue {
                         addProperty("amount", value.amount)
                     })
                 }
+            })
+        }
+        // what a `has` can ask for besides items, so that the editors know the names
+        for (species in Sneakymon.source.species().sorted()) {
+            add(Sneakymon.PREFIX + species, JsonObject().apply {
+                addProperty("name", "Sneakymon: ${Sneakymon.source.name(species) ?: species}")
+                addProperty("maxStack", 1)
             })
         }
     }

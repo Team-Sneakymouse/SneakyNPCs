@@ -46,7 +46,7 @@ An `external` row has exactly one of `spell` or `command`:
 - `"spell": "<id>"` invokes `ms cast as <Minecraft player name> <id>` as console. The spell is looked up on each click: if MagicSpells doesn't have it, the player is told the option is unavailable and nothing is dispatched. An unknown id is only reported when the NPC loads.
 - `"command": "<command>"` dispatches the command as console after expanding PlaceholderAPI placeholders, for example `"command": "nadiyaslots open %player_name%"`. External commands always run from the console. Without PlaceholderAPI, a command that contains placeholders is not dispatched and the player is told to report it.
 
-`sneakynpcs backissues <npc> <player>` opens the shop page of that NPC with Gossip Girl's past issues, for an `external` row (below).
+`sneakynpcs backissues <npc> <player>` opens the shop page of that NPC with Gossip Girl's past issues, and `sneakynpcs weedseeds <npc> <player>` with the weed seeds of the day, both for an `external` row (below).
 
 `TailorMenu` depends on [SneakyMannequins](https://github.com/Team-Sneakymouse/SneakyMannequins): it reads `%sneakymannequins_skin_session_uid%` and invokes `sneakymannequins:mannequin item shirt`, `pants`, or `shirt pants` as the player. Missing mannequin/item permissions are granted temporarily around dispatch and removed afterward. The external and tailor handoffs close the Menu before dispatching on the next tick. The tailor's price is kept when the player goes offline before that tick or the command can't be dispatched, as before the economy.
 
@@ -68,9 +68,15 @@ The coin and note items are SneakyEconomy's cash items.
 
 Shop purchases priced in coin go on a pony credit card the player carries that takes the whole price, before carried cash or the wallet are touched, the same order as a SneakyHorses auction bid. When a payer of SneakyEconomy pays the price (its statement 102; SneakySDG's Mommy's Credit Card), the shop asks for that first and charges no card of the player's. The shop and the tailor tell the economy who sells and what (`Charge.purchase`), for the payer's list. The cards are [SneakyHorses](https://github.com/Team-Sneakymouse/SneakyHorses) items; the debt is kept in [SneakyMobile](https://github.com/Team-Sneakymouse/SneakyMobile)'s one debt ledger (since 2026-12-06), where it's paid off through the Banking app. `shop/CreditCardPayments.kt` calls `com.sneakymouse.sneakymobile.api.DebtApi` (`charge`, `refund`, `cardName`). The ledger counts whole gold, so a price that isn't whole gold rounds up. SneakyMobile is an optional dependency joined to the classpath; without it no card pays. A card purchase that can't be delivered has its charge credited back to the card and what arrived taken back. A purchase paid with cash or the wallet (or Holy Writ) that can't be delivered keeps the payment and what arrived, as before the economy. The tailor doesn't use cards.
 
+## Talks for strangers (`api.TalkScreens`)
+
+SneakyMoonwell shows some talks on a web page, to visitors who aren't players. `TalkScreens.get()` tells it who has something to say to a stranger (`speakers`), how a talk begins (`start`) and what follows an answer (`answer`). Main thread only.
+
+It's an allow list (`talk/PlainTalk.kt`): the first entry without conditions, nodes that do nothing but make sounds and have no `%placeholder%`, and answers without conditions, limits (`once`, `daily`) or actions that lead to such a node, to `@chat` or to the end. So nothing in it gives, takes, sells, starts a quest, runs a command or looks at a player, and nothing is saved or told to the Chronicle. A new kind of condition or action stays out until it's let in there. `{name}` stays in the text for whoever shows it.
+
 ## Gossip Girl's past issues (SneakyGossipGirl, optional)
 
-Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-12-24). Players publish new ones all the time, so they aren't offers in her document: the row runs a command that opens the normal shop page (`Npc3Screen.openBackIssues`) with what SneakyGossipGirl says there is (`com.sneakygossipgirl.api.GossipBackIssues`, by reflection, `shop/BackIssues.kt`).
+Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-12-24). Players publish new ones all the time, so they aren't offers in her document: the row runs a command that opens the normal shop page (`Npc3Screen.openWares`) with what SneakyGossipGirl says there is (`com.sneakygossipgirl.api.GossipBackIssues`, by reflection, `shop/BackIssues.kt`).
 
 ```json
 { "type": "external", "label": "Gossip Girl", "hint": "Every past issue", "icon": "lom:sneakygossipgirl_paper", "command": "sneakynpcs backissues CindilynLotus %player_name%" }
@@ -81,19 +87,51 @@ Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-
 - The papers have no stored value, so no shop buys them back.
 - Without SneakyGossipGirl, or with one from before it had past issues, the page says "Nothing for sale".
 
+## Closing the Dragon Coin shops
+
+`/sneakynpcs dragoncoinshops off` closes everything priced in Dragon Coins at every NPC at once, `on` opens it again, and `status` (or nothing) says which it is. `toggle` flips it; scripts use `on` and `off`. All of it works from the console. The permission is `sneakynpcs.dragoncoinshops`, which works without `sneakynpcs` and doesn't come with it.
+
+- The price decides (`shop/DragonCoinShops.kt`), never the NPC: the NPC's offers in other money, its talk and its quests go on. A Dragon Coin item priced in gold is still sold.
+- `ShopTransactionService` refuses purchases, presents and the tailor, also from a window or pop-up that was open before. Nothing is taken.
+- A shop whose offers are all closed says "Closed for now" in red on the NPC's hub row and on its shop page. Each closed offer says "The Dragon Coin shop is closed for now."
+- `/dcitems` still opens from an item the player has unlocked, and presents bought before can be unwrapped.
+- The state is SneakyVariables' global `sneakynpcs_dragoncoin_shops_closed` (1 is closed), so it survives restarts. The servers on one database share it; Dev and Live each have their own.
+- Dragon Coins spent in other plugins (SneakyKites' kite skins) aren't affected.
+
+## Beans of the day (SneakyDrugs, optional)
+
+Nadiya Azveltara sells the seeds of five strains a day (Rob, 2026-12-24), on a shop page of their own like the past issues above. Players read "beans", because "seed" means a flower seed; the code and the ids keep "seed":
+
+```json
+{ "type": "external", "label": "Beans", "hint": "Five kinds. One a day.", "icon": "lom:sneakydrugs_seed", "command": "sneakynpcs weedseeds NadiyaAzveltara %player_name%" }
+```
+
+- **Which strains:** `SneakyDrugsApi.ordinarySeeds()` (by reflection) names every strain that doesn't have to be bred, so new ones follow by themselves. `shop/DailySeeds.kt` draws five for the Shop Date, the same for everyone. The draw comes from the date and the strain ids, so nothing is saved and a restart changes nothing.
+- **Price:** `SneakyDrugsApi.beanPrices()` (by reflection), strain id to pennies, asked in whole gold. The value stored on the seed is only what an NPC pays for one. A strain without a price isn't sold.
+- **Limit:** each character can buy one a day, whichever of the five. What they bought today is the SneakyVariables text `sneakynpcs_weed_seeds_bought` (`<date>|<strain>,<strain>`). How many, and whether it counts per character, account or for the whole shop, is in one place: the companion of `DailySeeds`.
+- A click looks the seed up again first, so a page left open past midnight sells nothing that isn't in today's five. `ShopPurchaseEvent` calls a seed `weed-seed-<strain>`.
+- Without SneakyDrugs, or with one from before `beanPrices`, the page says "Nothing for sale". While the character's values are still loading, everything shows as sold out.
+- Anything she should always sell (growing tools, a guide) is a normal offer in her shop's document, no code.
+
 ## Dragon Coin items (SneakyDragonCoins, optional)
 
 An offer whose item is marked `pdc-permanent.dragon_coin_item` (SneakyDragonCoins' Dragon Coin items, Rob 2026-12-18)
 sells differently (`shop/DragonCoinItems.kt`, called from `ShopTransactionService.purchase`):
 
-- left-click, not unlocked: after an "Are you sure?" the shop price unlocks it for the account and SneakyDragonCoins
+- left-click asks first: "Are you buying this for yourself or as a gift for others?" Which step leads where is
+  `screens3/DragonCoinFlow.kt`; its pop-ups and the drawn paper picker are in `screens3/Npc3Gift.kt`. Every step has a way
+  back and a Cancel to the shop, a step's buttons work once, and nothing is paid before the last yes.
+- for yourself: a confirmation with the item's picture, then the shop price unlocks it for the account and SneakyDragonCoins
   hands over its one working copy (`DragonCoinsApi.unlock`). No room is no reason to refuse: the copy waits there.
-- left-click, unlocked: opens the Dragon Coin inventory (`/dcitems`), where the copy is called back.
-- right-click: buys it as a gift (`screens3/Npc3Gift.kt`): pick a wrapping paper, write To and From, say yes. The result
-  is a sealed SneakyChristmas present (`SneakyWrappingPaperApi.dragonCoinGift`) with a one-time gift id
+- unlocked already: the same question offers their copy (the Dragon Coin inventory, `/dcitems`) or another as a gift.
+- as a gift (right-click goes straight there): pick a wrapping paper, write To and From, and confirm with a picture of the
+  present. The result is a sealed SneakyChristmas present (`SneakyWrappingPaperApi.dragonCoinGift`) with a one-time gift id
   (`DragonCoinsApi.newGift`). It unlocks the item for whoever unwraps it, not for the buyer.
+- at the last yes the offer is looked up again (`shop/CurrentOffer.kt`): gone or at another price, nothing is bought. The
+  purchase itself checks the shop switch, the unlock, the stock and the room.
+- pictures in the pop-ups and the picker are copies without any item data, so none of them is a present or an item to take.
 - without SneakyDragonCoins (or while it can't read its unlocks) marked items aren't sold; without SneakyChristmas there
-  are no gifts.
+  are no gifts, so nothing is asked and a click goes right to the confirmation (or the copy).
 
 `DragonCoinsApi` is called by reflection (`ReflectiveDragonCoinUnlocks`), like the presents (`ReflectiveGiftWrap`). Mr. Chapeau sells
 them in his Magical Goods; some of the plugins they come from repeat the price, as the offer's `note` says.

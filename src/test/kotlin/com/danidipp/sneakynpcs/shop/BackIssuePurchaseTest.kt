@@ -27,7 +27,7 @@ import org.mockbukkit.mockbukkit.entity.PlayerMock
 
 /** Gossip Girl's past issues: paid like any offer, asked for again at the click, and never charged without a paper. */
 class BackIssuePurchaseTest {
-    private class Shelf(var now: BackIssue?) : BackIssues {
+    private class Shelf(var now: LiveWare?) : BackIssues {
         override fun count() = if (now == null) 0 else 1
         override fun page(from: Int, count: Int) = listOfNotNull(now)
         override fun find(id: String) = now?.takeIf { it.id == id }
@@ -39,7 +39,7 @@ class BackIssuePurchaseTest {
     private lateinit var wallet: Account
     private lateinit var service: ShopTransactionService
 
-    private fun issue(gold: Int, soldOut: Boolean = false) = BackIssue("abc", ItemStack(Material.PAPER), ShopPrice("gold", gold), soldOut)
+    private fun issue(gold: Int, soldOut: Boolean = false) = LiveWare("abc", ItemStack(Material.PAPER), ShopPrice("gold", gold), soldOut)
 
     @BeforeTest
     fun setUp() {
@@ -59,8 +59,8 @@ class BackIssuePurchaseTest {
 
     private fun papers() = player.inventory.contents.filterNotNull().filter { it.type == Material.PAPER }.sumOf { it.amount }
 
-    private fun refused(shelf: Shelf, shown: BackIssue) {
-        assertIs<PurchaseResult.Failure>(service.purchaseBackIssue(player, npc, shelf, shown))
+    private fun refused(shelf: Shelf, shown: LiveWare) {
+        assertIs<PurchaseResult.Failure>(service.purchaseLive(player, npc, shelf, shown))
         assertEquals(10 * GOLD, eco.get(wallet), "nothing is charged")
         assertEquals(0, papers())
     }
@@ -71,7 +71,7 @@ class BackIssuePurchaseTest {
         MockBukkit.getMock()!!.pluginManager.registerEvents(object : Listener {
             @EventHandler fun on(e: ShopPurchaseEvent) { events += e }
         }, MockBukkit.createMockPlugin())
-        assertIs<PurchaseResult.Success>(service.purchaseBackIssue(player, npc, Shelf(issue(4)), issue(4)))
+        assertIs<PurchaseResult.Success>(service.purchaseLive(player, npc, Shelf(issue(4)), issue(4)))
         assertEquals(6 * GOLD, eco.get(wallet))
         assertEquals(1, papers())
         assertEquals(BackIssues.ITEM_ID to 1, events.single().let { it.shopItemId to it.quantity })

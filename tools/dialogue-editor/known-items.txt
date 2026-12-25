@@ -1800,3 +1800,13 @@ item-granpaCard_mister_fantastic_autograph
 item-granpaCard_frozone
 item-granpaCard_rattata
 item-knifecase-basic
+item-sneakymon-berry-shrink
+item-sneakymon-berry-slow
+item-sneakymon-berry-unfriend
+item-sneakymon-berry-unlucky
+item-sneakymon-berry-void
+item-sneakymon-chip-pack
+item-sneakymon-gem
+item-sneakymon-gem-cursed
+item-sneakymon-radical-candy
+item-sneakymon-trap-pack

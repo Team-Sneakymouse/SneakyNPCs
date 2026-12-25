@@ -244,6 +244,31 @@ class NpcMoney(
         return Answer.Done()
     }
 
+    // ------------------------------------------------------------------ card bonuses
+
+    /** New money from `world/sneakynpcs:card-bonus` into the worn character's wallet. */
+    fun cardPay(player: UUID, amount: Money): Answer {
+        if (wallet(player) == null) return Answer.NoCharacter
+        val posted = try {
+            counter.pay(player, amount, Account.world(CARD_BONUS), CARD_BONUS)
+        } catch (e: RuntimeException) {
+            return failed("paying $player $amount for a card bonus", e)
+        }
+        return if (posted.ok()) Answer.Done() else Answer.Refused(posted)
+    }
+
+    /** [amount] of [player]'s own carried cash and wallet goes to `world/sneakynpcs:card-bonus`. */
+    fun cardFee(player: UUID, amount: Money): Answer = charge(player, amount, CARD_BONUS)
+
+    /** What [player] owes on the tab: as [cardFee], and from their bank when they carry too little. */
+    fun cardDebt(player: UUID, amount: Money): Answer {
+        val answer = cardFee(player, amount)
+        if (answer !is Answer.Short) return answer
+        val held = bankBalance(player) ?: return answer
+        return if (held < amount) answer
+        else post(player, Transfer.of(CARD_BONUS, Account.bank(player), Account.world(CARD_BONUS), amount).by(player))
+    }
+
     // ------------------------------------------------------------------ the bank counter
 
     /** A balance a money screen puts cash into and takes it out of. */
@@ -463,6 +488,7 @@ class NpcMoney(
         const val CASH_TO_WALLET = "sneakynpcs:cash-to-wallet"
         const val WALLET_TO_CASH = "sneakynpcs:wallet-to-cash"
         const val QUEST = "sneakynpcs:quest"
+        const val CARD_BONUS = "sneakynpcs:card-bonus"
         const val QUEST_COST = "sneakynpcs:quest-cost"
 
         /** A refusal in words, for the player. */

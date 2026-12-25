@@ -23,6 +23,8 @@ Every price, payout, bank balance and cash item goes through [SneakyEconomy](htt
 | Special notes put in on the wallet page | `world/sneakyeconomy:special-notes` | `sneakyeconomy:notes/<character>` | `sneakyeconomy:notes-in` |
 | Special notes taken out on the wallet page | `sneakyeconomy:notes/<character>`, over `sneakyeconomy:notes-moving` | notes in hand | `sneakyeconomy:notes-out`, `sneakyeconomy:notes-arrived` |
 | Dialogue cash and money | `world/sneakynpcs:quest` | items in hand; the wallet (coin) or the bank (Dragon Coins, Street Cred, medals) | `sneakynpcs:quest` |
+| Card bonuses that pay (Three-Fifty, the Slums pickpocket) | `world/sneakynpcs:card-bonus` | the wallet | `sneakynpcs:card-bonus` |
+| Card bonuses that cost (Three-Fifty, Monica's tab) | carried cash, the wallet; the tab also the bank | `world/sneakynpcs:card-bonus` | `sneakynpcs:card-bonus` |
 | Dialogue cash costs | carried cash items | `world/sneakynpcs:quest-cost` | `sneakynpcs:quest-cost` |
 
 Prices and item stored values (`store_value_currency`) name a unit of an economy currency (`penny`, `silver`, `gold`, `dragoncoins`, `streetcred`, `medals`, `goldbar`). `holywrit` (and, on Dev, `red_gems`) stays an item price outside the economy: the shop takes those items (`ShopPrices.ITEM_PRICES`). Only items priced in coin can be sold. An NPC's `till.currency` is a coin unit; an NPC whose till is in anything else (SneakySneakymon's `red_gems`) buys nothing from players.
@@ -144,3 +146,23 @@ sells differently (`shop/DragonCoinItems.kt`, called from `ShopTransactionServic
 
 `DragonCoinsApi` is called by reflection (`ReflectiveDragonCoinUnlocks`), like the presents (`ReflectiveGiftWrap`). Mr. Chapeau sells
 them in his Magical Goods; some of the plugins they come from repeat the price, as the offer's `note` says.
+
+## Duel Disk card bonuses (SneakyCardGames, optional)
+
+`cards/NpcCards.kt` asks `SneakyCardGamesApi` for the bonuses a player's cards switch on; all of them are per account. `CardRules.kt` has the numbers. Discounts change the prices of the shop page (`CardRules.cheaper`), only for coin prices and never more than 40% together, so a player pays what they saw. What a sale pays on top comes out of the same till.
+
+| Combo | What it does |
+| --- | --- |
+| do-you-like-business | click the shopkeeper's portrait on the hub: 15% off there for the rest of the day, one shop a day |
+| the-smirk | click the portrait with both hands empty: every other shrug gives 15% off until the window closes, one shrug a window |
+| slum-tower-penthouse | 15% off while standing in the Slums; once a day 5 gold turn up in the pocket there |
+| Key to the City | 5% off for everyone in the district (SneakyPowerSystems' `grid.CityKey.holder`) |
+| kaiba-corp-hostile-takeover | the first purchase of the day from 1,000 to 50,000 gold costs 5% less |
+| put-it-on-monica-s-tab | right-click an offer: once a day something up to 500 gold is free; at midnight between 1 gold and all of it is taken back, from the bank too. No new tab while one is open |
+| black-dragon-black-market | sales pay 20% more at night |
+| the-small-print | right-click the sell box with an empty cursor to sign: an hour of 30% more, then the first sale after that day pays nothing |
+| your-great-grandmother-s-tab | the first NPC of the day where it opens an offer counts the player one standing higher for 10 minutes |
+| i-need-about-three-fifty | a lady asks for 3.50 gold; between then and midnight 350 gold arrive |
+| random-jimmies | NPCs with Jimmy in their name greet the player; one an hour hands over goo, a bone or scraps |
+
+Open tabs, promised finds, the signature and the shop that has the card are in the player's own data (`sneakynpcs:cards_*`), so they survive a restart; money that is due while the player is away moves when they are back.

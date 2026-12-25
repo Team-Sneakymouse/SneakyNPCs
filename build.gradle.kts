@@ -61,6 +61,9 @@ dependencies {
 	compileOnly("io.github.team-sneakymouse:sneakydb-api:$sneakyDbVersion")
 	// WalletScreen, the service that opens the wallet page from /char and from purses
 	compileOnly("io.github.team-sneakymouse:sneakycharactermanager-paper:2026.12.16-81967ead90a3") { isTransitive = false }
+	// the Duel Disks' card bonuses and which district somebody is in; both optional at runtime
+	compileOnly("io.github.team-sneakymouse:sneakycardgames:2026.12.25-7221be190662") { isTransitive = false }
+	compileOnly("io.github.team-sneakymouse:sneakyplots:2026.12.25-8504e5a5cdf4") { isTransitive = false }
 	testImplementation(kotlin("test"))
 	// purchases and quest flags run against a mock player and inventory
 	testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v26.2:4.117.0")

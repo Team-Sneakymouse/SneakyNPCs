@@ -59,6 +59,8 @@ class ShopTransactionService(
             val card: CardCharge? = null,
             /** On Monica's tab: nothing was paid. */
             val onTab: Boolean = false,
+            /** What cards took off the price shown, in words. */
+            val cut: String? = null,
         ) : PurchaseResult()
         /** [message] in words; [lines], when the economy said more (statement 95), are what the player is shown instead. */
         data class Failure(val message: String, val lines: List<Component> = emptyList()) : PurchaseResult()
@@ -272,6 +274,7 @@ class ShopTransactionService(
             return deliver(false)?.let { PurchaseResult.Failure(it) } ?: PurchaseResult.Success(effectiveQuantity)
         }
 
+        if (onTab && unitPrice.currencyId in ShopPrices.ITEM_PRICES) return PurchaseResult.Failure("That can't go on the tab.")
         ShopPrices.ITEM_PRICES[unitPrice.currencyId]?.let { itemId ->
             return payInItems(player, itemId, totalAmount, effectiveQuantity) { deliver(false) }
         }
@@ -297,8 +300,8 @@ class ShopTransactionService(
         val answer = money.buy(player.uniqueId, price, creditCard, bought) { onCard -> deliver(onCard)?.also { undelivered = it } == null }
         if (cut != null && (answer is Answer.Done || answer is Answer.OnCard)) cards.bought(player, cut)
         return when (answer) {
-            is Answer.Done -> PurchaseResult.Success(effectiveQuantity)
-            is Answer.OnCard -> PurchaseResult.Success(effectiveQuantity, CardCharge(answer.card, creditCards.cardName(answer.card), answer.gold))
+            is Answer.Done -> PurchaseResult.Success(effectiveQuantity, cut = cut?.let(MoneyText::fullString))
+            is Answer.OnCard -> PurchaseResult.Success(effectiveQuantity, CardCharge(answer.card, creditCards.cardName(answer.card), answer.gold), cut = cut?.let(MoneyText::fullString))
             // paid and not handed over: the card's charge was credited back, cash and wallet money are kept (as on main)
             Answer.Undelivered -> PurchaseResult.Failure(undelivered)
             else -> moneyFailure(player, price, answer)?.let { (message, lines) -> PurchaseResult.Failure(message, lines) }

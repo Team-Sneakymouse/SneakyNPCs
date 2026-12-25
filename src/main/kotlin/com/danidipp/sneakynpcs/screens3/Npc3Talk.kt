@@ -387,7 +387,7 @@ internal class Npc3Talk(
                 is Action.GiveItem -> give(a)
                 is Action.TakeItem -> if (!plugin.money.isCash(a.item)) take(a) else if (!cashPaid) takeCash(a)
                 is Action.Money -> moneyReward(a)
-                is Action.Reputation -> plugin.persistenceManager.dataCache[player.uniqueId]?.addReputation(npc.id, a.amount)
+                is Action.Reputation -> plugin.persistenceManager.changeReputation(player, npc.id, a.amount)
                 is Action.SetFlag -> {
                     if (a.set && a.flag.endsWith(Dialogue.DONE) && !DialogueMemory.hasFlag(player, a.flag)) questCompleted = true
                     DialogueMemory.setFlag(player, a.flag, a.set)

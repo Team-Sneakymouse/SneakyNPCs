@@ -15,6 +15,7 @@ import com.sneakyeconomy.api.Charge
 import com.sneakyeconomy.api.Counter
 import com.sneakyitems.util.magicitems.MagicItem
 import java.util.UUID
+import net.kyori.adventure.text.Component
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -77,6 +78,18 @@ class PurchaseDeliveryTest {
         assertEquals(7 * GOLD, eco.get(wallet))
         assertEquals(listOf(Material.APPLE to 3), dropped().map { it.type to it.amount })
         assertEquals(97, stock.getRemainingQuantity(data, npc.id, "entry", limits))
+    }
+
+    @Test
+    fun `Bulk Pricing charges the reduced price to the penny`() {
+        // MockBukkit has no effectiveName, which a purchase tells the bank as its name
+        val stone = object : ItemStack(Material.STONE) {
+            override fun effectiveName() = Component.text("Stone")
+        }
+        val block = offer(Material.STONE).copy(magicItem = MagicItem(stone, null), itemId = "item-block-stone", price = ShopPrice("silver", 2))
+        val reduced = BulkPricing.apply(listOf(block), listOf(block, block.copy(itemId = "item-deed-grove"))) { 1 }.single()
+        assertIs<ShopTransactionService.PurchaseResult.Success>(service(ItemStack(Material.GOLD_NUGGET)).purchase(player, data, npc, reduced, 3))
+        assertEquals(10 * GOLD - 3 * 99, eco.get(wallet))
     }
 
     @Test

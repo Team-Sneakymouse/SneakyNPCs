@@ -10,12 +10,14 @@ import com.danidipp.sneakynpcs.content.NpcSnapshot
 import com.danidipp.sneakynpcs.content.NpcStore
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.shop.BackIssues
+import com.danidipp.sneakynpcs.shop.BulkPricingRank
 import com.danidipp.sneakynpcs.shop.DailySeeds
 import com.danidipp.sneakynpcs.shop.BalanceService
 import com.danidipp.sneakynpcs.shop.DragonCoinShops
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
 import com.danidipp.sneakynpcs.shop.GiftWrap
 import com.danidipp.sneakynpcs.shop.ReflectiveBackIssues
+import com.danidipp.sneakynpcs.shop.ReflectiveBulkPricingRank
 import com.danidipp.sneakynpcs.shop.ReflectiveDragonCoinUnlocks
 import com.danidipp.sneakynpcs.shop.ReflectiveGiftWrap
 import com.danidipp.sneakynpcs.shop.ReflectiveOrdinarySeeds
@@ -67,6 +69,7 @@ class SneakyNPCs : JavaPlugin() {
     val backIssues: BackIssues = ReflectiveBackIssues()
     /** SneakyDrugs' seeds that aren't bred (optional plugin, by reflection). */
     private val ordinarySeeds = ReflectiveOrdinarySeeds()
+    val bulkPricingRank: BulkPricingRank = ReflectiveBulkPricingRank()
     lateinit var bankService: BankService
     /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
     lateinit var money: NpcMoney

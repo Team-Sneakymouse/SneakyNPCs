@@ -14,6 +14,7 @@ import com.danidipp.sneakynpcs.NPCGui
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
+import com.danidipp.sneakynpcs.shop.BulkPricing
 import com.danidipp.sneakynpcs.shop.CurrentOffer
 import com.danidipp.sneakynpcs.shop.DragonCoinShops
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
@@ -287,7 +288,9 @@ internal class Npc3Screen(
     private fun visibleOffers(shop: ShopMenu? = this.shop): List<ShopMenuItem> {
         if (shop == null) return emptyList()
         val evaluation = ShopRequirementEvaluation(player, reputation())
-        val offers = shop.items.filter { plugin.requirementService.offerVisible(it.requirements, evaluation) }
+        val offers = BulkPricing.apply(shop.items.filter { plugin.requirementService.offerVisible(it.requirements, evaluation) }, shop.items) {
+            plugin.bulkPricingRank.of(player)
+        }
         // every NPC sells the Questing Journal at the end of their first shop (Rob, 2026-12-03)
         return if (shop === firstShop && npc.sellsJournal) QuestingJournal.withJournal(offers) else offers
     }
@@ -564,10 +567,11 @@ internal class Npc3Screen(
                     player.sendMessage(Component.text("You bought and unlocked the $name for ${priceText(offer.price)}. If you lose it, call it back with /dcitems.", NamedTextColor.GRAY))
                     return show(Page.SHOP)
                 }
-                val total = offer.price.amount.toLong() * result.deliveredQuantity
+                val total = if (offer.regularPrice != null) priceText(offer.price, result.deliveredQuantity.toLong())
+                else "${offer.price.amount.toLong() * result.deliveredQuantity} ${ShopMessageFormatter.formatCurrencyId(offer.price.currencyId)}"
                 val paid = result.card?.let { " on your 💳 ${it.cardName} (${"%,d".format(it.gold)}g princess debt)" } ?: ""
                 val saved = offer.regularPrice?.let { " (discounted, was ${priceText(it, result.deliveredQuantity.toLong())})" } ?: ""
-                player.sendMessage(Component.text("You bought ${result.deliveredQuantity}x $name for $total ${ShopMessageFormatter.formatCurrencyId(offer.price.currencyId)}$saved$paid", NamedTextColor.GRAY))
+                player.sendMessage(Component.text("You bought ${result.deliveredQuantity}x $name for $total$saved$paid", NamedTextColor.GRAY))
                 show(Page.SHOP)
             }
             is ShopTransactionService.PurchaseResult.Failure -> fail(result.message, result.lines)

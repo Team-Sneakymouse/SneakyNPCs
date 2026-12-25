@@ -26,6 +26,7 @@ import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.ShopRequirementEvaluation
 import com.danidipp.sneakynpcs.shop.ShopTransactionService
+import com.danidipp.sneakynpcs.shop.Standing
 import com.danidipp.sneakynpcs.shop.discountPercentOff
 import com.sneakyeconomy.api.money.MoneyText
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
@@ -157,11 +158,11 @@ internal class Npc3Screen(
                 if (locked || closed) Npc3Layout.LOCKED_RED else if (ready) Npc3Layout.READY_GREEN else MUTED)
         }
 
-        val next = nextStanding(rep)
+        val next = Standing.after(rep)
         t.text(Npc3Layout.PANEL_LEFT, 94, "Reputation", GOLD)
         t.right(Npc3Layout.PANEL_RIGHT, 94, "${rep.toInt()} / $MAX_REP", CREAM)
         bar(t, Npc3Layout.PANEL_LEFT, 104, Npc3Layout.BAR_SEGMENTS, rep / MAX_REP, GOLD)
-        t.text(Npc3Layout.PANEL_LEFT, 114, if (next != null) "${next.second - rep.toInt()} more to become ${next.first}" else "${firstName()} counts you a confidant", MUTED)
+        t.text(Npc3Layout.PANEL_LEFT, 114, if (next != null) "${next.from - rep.toInt()} more to become ${next.title}" else "${firstName()} counts you a confidant", MUTED)
 
         t.text(Npc3Layout.PANEL_LEFT, 141, "Your Wallet", GOLD)
         purse().take(3).forEachIndexed { i, (id, line) ->
@@ -235,8 +236,8 @@ internal class Npc3Screen(
             for (col in 4..8) inv.setItem(Npc3Layout.slot(col, i), label)
         }
         val rep = reputation()
-        val next = nextStanding(rep)
-        val repItem = button("Reputation: ${rep.toInt()}", listOfNotNull(standing(rep), next?.let { "${it.second - rep.toInt()} more to ${it.first}" }))
+        val next = Standing.after(rep)
+        val repItem = button("Reputation: ${rep.toInt()}", listOfNotNull(standing(rep), next?.let { "${it.from - rep.toInt()} more to ${it.title}" }))
         for (slot in 36 until 54) inv.setItem(slot, repItem)
     }
 
@@ -407,10 +408,22 @@ internal class Npc3Screen(
                 stack.amount = minOf(left, stack.maxStackSize.coerceAtLeast(1))
             }
         }
+        val gap = reputationGap(offer)
+        val dailyLeft = offer.daily?.let { plugin.dailyPurchases.left(player, npc.id, it) }
+        if (dailyLeft == 0) {
+            stack.setData(DataComponentTypes.ITEM_MODEL, NamespacedKey.minecraft("barrier"))
+            stack.amount = 1
+        }
         stack.editMeta { meta ->
             val lore = meta.lore()?.toMutableList() ?: mutableListOf()
             lore.add(Component.empty())
             lore.addAll(dragonCoinLines(offer) ?: listOf(priceLine(offer)))
+            fun line(text: String, colour: NamedTextColor) = Component.text(text, colour).decoration(TextDecoration.ITALIC, false)
+            gap?.lines()?.forEach { lore.add(line(it, NamedTextColor.RED)) }
+            offer.daily?.let {
+                if (dailyLeft == 0) lore.add(line(it.reached, NamedTextColor.RED))
+                else if (dailyLeft != null) lore.add(line("$dailyLeft of ${it.max} ${it.of} left today", NamedTextColor.GRAY))
+            }
             if (isClosed(offer)) lore.add(Component.text(DragonCoinShops.CLOSED, NamedTextColor.RED).decoration(TextDecoration.ITALIC, false))
             else {
                 if (offer.buyStacks) lore.add(Component.text("Shift-click to buy a stack", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
@@ -421,6 +434,10 @@ internal class Npc3Screen(
         }
         return stack
     }
+
+    /** The reputation [offer] needs and the player hasn't got; null when it isn't that. */
+    private fun reputationGap(offer: ShopMenuItem) =
+        plugin.requirementService.missingReputation(offer.requirements, ShopRequirementEvaluation(player, reputation()))
 
     /** A Dragon Coin item's lines: its price, whether the account has it, and what the clicks do. Null for any other offer. */
     private fun dragonCoinLines(offer: ShopMenuItem): List<Component>? {
@@ -454,6 +471,8 @@ internal class Npc3Screen(
         val owned = dc.has(player, offer.itemId)
         val closed = isClosed(offer)
         if (closed && (asGift || !owned)) return refuseClosed()
+        // before the questions, not after them; an item they have leads to its copy whatever they think of them here
+        if (asGift || !owned) reputationGap(offer)?.let { return fail(it.sentence(npc.name)) }
         // while the shop is closed an item they have still leads to its copy
         val papers = if (closed) emptyList() else plugin.giftWrap.papers()
         if (asGift && papers.isEmpty()) return fail(DragonCoinUnlocks.NO_GIFTS)
@@ -781,18 +800,7 @@ internal class Npc3Screen(
             }
         }
 
-        private val STANDINGS = listOf("Stranger" to 0, "Familiar" to 10, "Friend" to 50, "Confidant" to 100)
-
-        private fun nextStanding(rep: Double) = STANDINGS.firstOrNull { it.second > rep }
-
-
-        private fun standing(rep: Double) = when {
-            rep < 0 -> "Wary"
-            rep < 10 -> "Stranger"
-            rep < 50 -> "Familiar"
-            rep < 100 -> "Friend"
-            else -> "Confidant"
-        }
+        private fun standing(rep: Double) = Standing.of(rep).title
 
         @EventHandler
         fun onClick(event: InventoryClickEvent) {

@@ -89,6 +89,7 @@ Every row has a `type`* and may have `label`, `hint` and `icon` (an item model);
   "discount": { "percent": 25 },
   "stacks": true,
   "stock": { "max": 50, "restockSeconds": 12000, "restockAmount": 1 },
+  "daily": { "max": 5, "of": "eggs" },
   "requirements": [ { "variable": "skillFishing", "min": 3, "hide": true }, { "reputation": 10 } ],
   "availability": { "weekdays": ["monday"], "daysOfMonth": [1], "everyNthDayOfYear": 3, "randomGroup": "hats", "chance": 0.2 },
   "disabled": false,
@@ -103,10 +104,14 @@ Every row has a `type`* and may have `label`, `hint` and `icon` (an item model);
 - `price`: without it, the item's stored value. `discount`: `percent` (1 to 100) or `price` (below the regular one). District Blocks (the `item-block-…` offers of a shop that sells exactly one `item-deed-…`) also cost less for players with the Building perk Bulk Pricing (SneakyLeveling), by themselves; nothing to set here.
 - `stacks`: sold by the stack; without it signs, fences, gates and trapdoors are.
 - `stock`, like `till`: all of its fields.
+- `daily`: at most `max` a day (the Shop Date, a fixed UTC-7) for each account, whichever character buys. It counts
+  every offer of the NPC with the same `of` together. `of` is the plural players read ("You've bought your 5 eggs for
+  today.") and what is saved, so don't change it during a day. `stock` is each character's own and refills by the clock.
 - A key of an offer that is there but null or blank makes the document unreadable: it may have been meant as a
   restriction or a price. To leave something out, leave out its key. The same holds inside a dialogue;
   elsewhere null is the same as no key.
-- `requirements`: all must hold. `hide` hides the offer from a player who fails it, instead of greying it.
+- `requirements`: all must hold. `hide` hides the offer from a player who fails it; without it the offer shows and
+  can't be bought. Too little reputation is said on the offer and when it's clicked: what is needed, and what they have.
 - `availability`: decided when the NPC loads, by the Shop Date; any one condition is enough. A `randomGroup` shows one
   of its offers a day.
 - `disabled`: kept, not shown.

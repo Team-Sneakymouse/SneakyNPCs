@@ -6,6 +6,7 @@ import com.danidipp.sneakynpcs.menus.ExternalMenuAction
 import com.danidipp.sneakynpcs.menus.TailorButtonConfig
 import com.danidipp.sneakynpcs.shop.ShopDiscount
 import com.danidipp.sneakynpcs.shop.ShopItemRequirement
+import com.danidipp.sneakynpcs.shop.DailyLimit
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.talk.Dialogue
 
@@ -49,6 +50,7 @@ data class NpcDocument(
         /** null: what [stacksByDefault] says */
         val stacks: Boolean?,
         val stock: ShopItemLimitConfig?,
+        val daily: DailyLimit?,
         val requirements: List<ShopItemRequirement>,
         val availability: ShopOfferAvailabilityConfig?,
         val disabled: Boolean,

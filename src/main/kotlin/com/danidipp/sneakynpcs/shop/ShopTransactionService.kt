@@ -48,6 +48,7 @@ class ShopTransactionService(
     /** Whether nothing at this price is sold now ([DragonCoinShops.closes]). */
     private val isClosed: (ShopPrice) -> Boolean = { false },
     private val cards: ShopCards = NoShopCards,
+    private val dailyPurchases: DailyPurchases = DailyPurchases { null },
 ) {
     private val expiresAtKey = NamespacedKey("magicspells", "expires_at")
 
@@ -114,15 +115,13 @@ class ShopTransactionService(
         onTab: Boolean = false,
     ): PurchaseResult {
         if (quantity <= 0) return PurchaseResult.Failure("Invalid quantity.")
-        val requirementEvaluation = ShopRequirementEvaluation(player, cards.reputation(player, npc.id, playerData.getReputation(npc.id)))
-        if (!requirementService.requirementsMet(shopItem.requirements, requirementEvaluation)) {
-            return PurchaseResult.Failure("You do not meet the requirements.")
-        }
+        refusal(player, playerData, npc, shopItem)?.let { return it }
+        val wanted = minOf(quantity, shopItem.daily?.let { dailyPurchases.left(player, npc.id, it) } ?: quantity)
         val landed = Landed()
         val result = if (DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) {
             purchaseDragonCoinItem(player, playerData, npc, shopItem, landed)
         } else {
-            purchasePaid(player, playerData, npc, shopItem, quantity, landed, onTab)
+            purchasePaid(player, playerData, npc, shopItem, wanted, landed, onTab)
         }
         // only a purchase that went through, after its own bookkeeping, and only for what is in the inventory
         if (result is PurchaseResult.Success && landed.slots.isNotEmpty()) {
@@ -130,6 +129,16 @@ class ShopTransactionService(
             Bukkit.getPluginManager().callEvent(ShopPurchaseEvent(player, npc.id, shopItem.itemId, item, landed.slots.values.sum(), landed.slots))
         }
         return result
+    }
+
+    /** Why [shopItem] isn't for this player now, whatever they can pay: reputation first, then the rest. */
+    private fun refusal(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem): PurchaseResult.Failure? {
+        val evaluation = ShopRequirementEvaluation(player, cards.reputation(player, npc.id, playerData.getReputation(npc.id)))
+        requirementService.missingReputation(shopItem.requirements, evaluation)?.let { return PurchaseResult.Failure(it.sentence(npc.name)) }
+        if (!requirementService.requirementsMet(shopItem.requirements, evaluation)) return PurchaseResult.Failure("You do not meet the requirements.")
+        val daily = shopItem.daily ?: return null
+        val left = dailyPurchases.left(player, npc.id, daily) ?: return PurchaseResult.Failure(DailyPurchases.UNREADABLE)
+        return if (left <= 0) PurchaseResult.Failure(daily.reached) else null
     }
 
     /** Where the items of one purchase landed in the inventory ([PurchasedSlots]); stays empty until [deliver] handed them over. */
@@ -150,7 +159,7 @@ class ShopTransactionService(
         return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, 1) {
             val before = PurchasedSlots.amounts(player.inventory.storageContents)
             if (!dc.unlock(player, shopItem.itemId)) return@pay DragonCoinUnlocks.UNAVAILABLE
-            countStock(playerData, npc, shopItem)
+            countStock(player, playerData, npc, shopItem)
             landed.slots = PurchasedSlots.added(before, PurchasedSlots.amounts(player.inventory.storageContents))
             inventoryTransactionLogger.log(player = player, addedItems = listOf(shopItem.magicItem.itemStack.clone().apply { amount = 1 }))
             null
@@ -166,9 +175,7 @@ class ShopTransactionService(
         if (isClosed(shopItem.price)) return PurchaseResult.Failure(DragonCoinShops.CLOSED)
         val dc = dragonCoinItems
         if (!DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) return PurchaseResult.Failure("That can't be bought as a gift.")
-        if (!requirementService.requirementsMet(shopItem.requirements, ShopRequirementEvaluation(player, cards.reputation(player, npc.id, playerData.getReputation(npc.id))))) {
-            return PurchaseResult.Failure("You do not meet the requirements.")
-        }
+        refusal(player, playerData, npc, shopItem)?.let { return it }
         if (!dc.available) return PurchaseResult.Failure(DragonCoinUnlocks.UNAVAILABLE)
         if (player.inventory.storageContents.none { it == null || it.isEmpty }) return PurchaseResult.Failure("Not enough inventory space.")
         resolveEffectivePurchaseQuantity(playerData, npc.id, shopItem.stockEntryId, shopItem.limits, 1)
@@ -181,7 +188,7 @@ class ShopTransactionService(
             return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, 1) {
                 handedOver = true
                 player.inventory.addItem(present.clone()).values.forEach { drop(player, it) }
-                countStock(playerData, npc, shopItem)
+                countStock(player, playerData, npc, shopItem)
                 inventoryTransactionLogger.log(player = player, addedItems = listOf(present))
                 null
             }
@@ -219,8 +226,9 @@ class ShopTransactionService(
     }
 
     /** Counts one sold [shopItem] against the Stock, which was checked before it was paid. */
-    private fun countStock(playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem) {
+    private fun countStock(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem) {
         shopItemStockService.consumeForPurchase(playerData, npc.id, shopItem.stockEntryId, shopItem.limits, 1)
+        shopItem.daily?.let { dailyPurchases.add(player, npc.id, it, 1) }
     }
 
     /** A purchase for money (or Holy Writ), after the requirements were checked. */
@@ -330,6 +338,7 @@ class ShopTransactionService(
             }
             is ShopItemStockService.ConsumeResult.Success -> Unit
         }
+        shopItem.daily?.let { dailyPurchases.add(player, npc.id, it, quantity) }
         leftovers.values.forEach { drop(player, it) }
         landed.slots = placed
         inventoryTransactionLogger.log(player = player, addedItems = listOf(purchasableStack.clone()))

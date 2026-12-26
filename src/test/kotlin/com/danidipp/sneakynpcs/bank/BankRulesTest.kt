@@ -24,8 +24,19 @@ class BankRulesTest {
     }
 
     @Test
+    fun `a number may be in thousands or millions`() {
+        for (text in listOf("100k g", "100k", "100K gold", "100 k g", "100kg", "0.1m g")) {
+            assertEquals(TypedAmount.Of(gold(100_000)), read(text), "'$text'")
+        }
+        assertEquals(TypedAmount.Of(gold(1_000_000)), read("1M g"))
+        assertEquals(TypedAmount.Of(gold(1_000_000)), read("1,000k"))
+        assertEquals(TypedAmount.Of(gold(1_500)), read("1.5k"))
+        assertEquals(TypedAmount.Of(COIN.amount(2_000 * GOLD + 30_000 * 50)), read("2k g 30k s"))
+    }
+
+    @Test
     fun `anything unreadable, zero, negative or another currency moves nothing`() {
-        for (text in listOf("", "lots", "1.5k", "0", "0 gold", "-5", "-5 gold", "1,00", "150 dragoncoins", "99999999999999999999")) {
+        for (text in listOf("", "lots", "1.5", "1.5 gold", "1.2345k", "1.2.3k", "1,00k g", "5k3g", "k", "k g", "0k", "-5k g", "5k dragoncoins", "99999999999999999m", "0", "0 gold", "-5", "-5 gold", "1,00", "150 dragoncoins", "99999999999999999999")) {
             assertEquals(TypedAmount.Unreadable, read(text), "'$text'")
         }
     }

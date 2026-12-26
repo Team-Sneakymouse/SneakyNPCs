@@ -4,7 +4,6 @@ import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.NoOpInventoryTransactionLogger
 import com.danidipp.sneakynpcs.NpcWalletConfig
 import com.danidipp.sneakynpcs.PlayerData
-import com.danidipp.sneakynpcs.menus.BankMenu
 import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.money.FakeEconomy
 import com.danidipp.sneakynpcs.money.FakeEconomy.Companion.GOLD
@@ -28,7 +27,7 @@ class TillPurchaseTest {
     private val eco = FakeEconomy()
     private val tills = NpcWalletService(FakeEconomy.COIN)
     // restocks 1 gold an hour, far longer than the test runs
-    private val npc = NPC("jimmy", "jimmy", false, NpcWalletConfig("gold", 100L, 3600L, 1L), BankMenu())
+    private val npc = NPC("jimmy", "Jimmy", style = "x", wallet = NpcWalletConfig("gold", 100L, 3600L, 1L))
     private val data = PlayerData(UUID.randomUUID(), mutableSetOf(), mutableMapOf(), mutableMapOf(), mutableMapOf())
     private lateinit var player: PlayerMock
 

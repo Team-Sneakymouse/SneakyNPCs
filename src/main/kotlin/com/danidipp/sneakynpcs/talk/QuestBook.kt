@@ -1,6 +1,7 @@
 package com.danidipp.sneakynpcs.talk
 
 import com.danidipp.sneakynpcs.SneakyNPCs
+import com.danidipp.sneakynpcs.api.ClosedNpcs
 import com.danidipp.sneakynpcs.content.NpcSnapshot
 import com.danidipp.sneakynpcs.money.Pockets
 import com.sneakyitems.util.magicitems.MagicItemBehaviorKeys
@@ -23,10 +24,12 @@ object QuestBook {
     private fun taken(flags: DialogueMemory.Flags, quest: Quest) = quest.takenFlags.isNotEmpty() && quest.takenFlags.all(flags::has)
     private fun done(flags: DialogueMemory.Flags, quest: Quest) = quest.doneFlags.any(flags::has)
 
-    /** Every quest the current character accepted and hasn't handed in, NPC by NPC. */
+    /** Every quest the current character accepted and hasn't handed in, NPC by NPC; none from or for an NPC that's shut ([ClosedNpcs]). */
     fun active(player: Player, npcs: NpcSnapshot = SneakyNPCs.getInstance().npcs): List<Active> {
         val flags = DialogueMemory.flags(player)
-        return npcs.dialogues.flatMap { d -> (d.quests + d.steps).filter { taken(flags, it) && !done(flags, it) }.map { at(flags, npcs, d, it) } }
+        return npcs.dialogues.filter { ClosedNpcs.allows(it.npcId, player) }
+            .flatMap { d -> (d.quests + d.steps).filter { taken(flags, it) && !done(flags, it) }.map { at(flags, npcs, d, it) } }
+            .filter { ClosedNpcs.allows(it.npcId, player) }
     }
 
     /**

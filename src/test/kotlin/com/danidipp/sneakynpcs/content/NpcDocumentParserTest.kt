@@ -5,6 +5,7 @@ import com.danidipp.sneakynpcs.ShopOfferAvailabilityConfig
 import com.danidipp.sneakynpcs.ShopWeekday
 import com.danidipp.sneakynpcs.content.NpcDocument.RowContent
 import com.danidipp.sneakynpcs.menus.ExternalMenuAction
+import com.danidipp.sneakynpcs.shop.DailyLimit
 import com.danidipp.sneakynpcs.shop.ReputationShopRequirement
 import com.danidipp.sneakynpcs.shop.ShopDiscount
 import com.danidipp.sneakynpcs.shop.ShopPrice
@@ -39,6 +40,13 @@ class NpcDocumentParserTest {
         assertBroken(document(shop(offer(more))), *problems.map { "rows[0].offers[0].$it" }.toTypedArray())
 
     private fun assertBrokenJob(job: String, vararg problems: String) = assertBroken(document(more = """, "jobs": [$job]"""), *problems.map { "jobs[0]$it" }.toTypedArray())
+
+    @Test
+    fun `an offer may have a daily limit`() {
+        val npc = read(document(shop(offer(""""daily": {"max": 5, "of": "eggs"}"""))))
+        val shop = npc.rows.single().content as NpcDocument.RowContent.Shop
+        assertEquals(DailyLimit(5, "eggs"), shop.offers.single().daily)
+    }
 
     @Test
     fun `the least an NPC needs`() {
@@ -149,6 +157,9 @@ class NpcDocumentParserTest {
         assertBrokenOffer(""""stock": {"max": 0, "restockSeconds": 0, "restockAmount": 0}""", "stock.max: must be at least 1, not 0")
         assertBrokenOffer(""""stock": {"max": 5, "restockSeconds": 0, "restockAmount": 1}""", "stock.restockSeconds: must be above 0 when restockAmount is")
         assertBrokenOffer(""""stock": {"max": 5}""", "stock.restockSeconds: is required", "stock.restockAmount: is required")
+        assertBrokenOffer(""""daily": {"max": 0, "of": "eggs"}""", "daily.max: must be at least 1, not 0")
+        assertBrokenOffer(""""daily": {"max": 5}""", "daily.of: is required")
+        assertBrokenOffer(""""daily": {"max": 5, "of": "a=b"}""", "daily.of: must not contain | , = or /")
         assertBroken(document(shop(offer(""""requirements": [{"variable": "a", "min": 1, "reputation": 2}]"""))), "rows[0].offers[0].requirements[0]: must have exactly one of variable and reputation")
         assertBrokenOffer(""""requirements": [{"variable": "a"}, {"reputation": -1}]""", "requirements[0].min: is required", "requirements[1].reputation: must be at least 0")
         assertBrokenOffer(""""availability": {"weekdays": ["mon"], "daysOfMonth": [0, "1"], "everyNthDayOfYear": 0, "chance": 1.5}""",

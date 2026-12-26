@@ -12,6 +12,7 @@ import com.danidipp.sneakynpcs.menus.TailorButtonConfig
 import com.danidipp.sneakynpcs.shop.ReputationShopRequirement
 import com.danidipp.sneakynpcs.shop.ShopDiscount
 import com.danidipp.sneakynpcs.shop.ShopItemRequirement
+import com.danidipp.sneakynpcs.shop.DailyLimit
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.VariableShopRequirement
 import com.danidipp.sneakynpcs.talk.Dialogue
@@ -167,6 +168,7 @@ object NpcDocumentParser {
             discount = f.obj("discount")?.let(::discount),
             stacks = f.flag("stacks"),
             stock = f.obj("stock")?.let(::stock),
+            daily = f.obj("daily")?.let(::daily),
             requirements = f.objects("requirements")?.mapNotNull(::requirement) ?: emptyList(),
             availability = f.obj("availability")?.let(::availability),
             disabled = f.flag("disabled") ?: false,
@@ -192,6 +194,14 @@ object NpcDocumentParser {
         restocks(f, stock.restockIntervalSeconds, stock.restockAmount.toLong())
         f.doneExact()
         return stock
+    }
+
+    private fun daily(f: Fields): DailyLimit {
+        val daily = DailyLimit(f.required("max", 1) { f.int(it, 1..Int.MAX_VALUE) }, f.requiredText("of"))
+        // what was bought is saved as <npc>/<of>=<count>,...
+        if (daily.of.any { it in "|,=/" }) f.error("of", "must not contain | , = or /")
+        f.doneExact()
+        return daily
     }
 
     private fun requirement(f: Fields): ShopItemRequirement? {

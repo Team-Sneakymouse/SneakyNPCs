@@ -72,6 +72,8 @@ class SneakyNPCs : JavaPlugin() {
     val bulkPricingRank: BulkPricingRank = ReflectiveBulkPricingRank()
     val friendlyPeasantRank: FriendlyPeasantRank = ReflectiveFriendlyPeasantRank()
     lateinit var bankService: BankService
+    /** The Duel Disks' card bonuses at NPCs. */
+    internal lateinit var cards: com.danidipp.sneakynpcs.cards.NpcCards
     /** All money goes through SneakyEconomy, a required dependency enabled before this plugin. */
     lateinit var money: NpcMoney
     /** The wallet's pages of special notes. */
@@ -86,6 +88,9 @@ class SneakyNPCs : JavaPlugin() {
 
     /** The weed seeds of the day, as [player] can buy them. */
     fun dailySeeds(player: org.bukkit.entity.Player) = DailySeeds(ordinarySeeds) { DailySeeds.limitOf(player) }
+
+    /** What each account bought today of the offers with a daily limit. */
+    internal val dailyPurchases = com.danidipp.sneakynpcs.shop.DailyPurchases { SneakyVariables.api().player(it) }
 
     /** Talks for people who aren't players here; other plugins get it with `TalkScreens.get()`. */
     internal val talkScreens = com.danidipp.sneakynpcs.api.TalkScreens({ npcs })
@@ -108,11 +113,13 @@ class SneakyNPCs : JavaPlugin() {
         persistenceManager = PersistenceManager(this)
         balanceService = BalanceService()
         SneakyVariables.api().define(this, DailySeeds.DEFINITION)
+        SneakyVariables.api().define(this, com.danidipp.sneakynpcs.shop.DailyPurchases.DEFINITION)
         // a requirement on an old money variable reads the player's bank through the economy
         requirementService = RequirementService { player, name -> money.moneyVariableValue(player.uniqueId, name) ?: Variables.getNumber(player, name) }
         npcWalletService = NpcWalletService(money.coin)
         shopItemStockService = ShopItemStockService()
         inventoryTransactionLogger = CoreProtectInventoryTransactionLogger.create(this) ?: NoOpInventoryTransactionLogger
+        cards = com.danidipp.sneakynpcs.cards.NpcCards(this)
         shopTransactionService = ShopTransactionService(
             money,
             balanceService,
@@ -124,6 +131,8 @@ class SneakyNPCs : JavaPlugin() {
             dragonCoinItems,
             giftWrap,
             isClosed = dragonCoinShops::closes,
+            cards = cards,
+            dailyPurchases = dailyPurchases,
         )
         bankService = BankService(this)
 
@@ -134,6 +143,7 @@ class SneakyNPCs : JavaPlugin() {
             it.registrar().register(com.danidipp.sneakynpcs.commands.QuestLogCommand.playerCommand().build(), "Your quest log: every NPC quest you've taken on")
         }
         //events
+        cards.start()
         Bukkit.getServer().pluginManager.registerEvents(NPCGui.GuiListener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Screen.Listener, this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Talk.Listener, this)

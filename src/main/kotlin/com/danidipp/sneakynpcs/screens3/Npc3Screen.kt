@@ -6,6 +6,7 @@ import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.PlayerData
 import com.danidipp.sneakynpcs.RowAction
 import com.danidipp.sneakynpcs.SneakyNPCs
+import com.danidipp.sneakynpcs.cards.CardRules
 import com.danidipp.sneakynpcs.menus.ShopMenu
 import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.menus.formatBankDisplayAmount
@@ -23,8 +24,10 @@ import com.danidipp.sneakynpcs.shop.LiveWare
 import com.danidipp.sneakynpcs.shop.LiveWares
 import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
 import com.danidipp.sneakynpcs.shop.ShopPrice
+import com.danidipp.sneakynpcs.shop.ShopPrices
 import com.danidipp.sneakynpcs.shop.ShopRequirementEvaluation
 import com.danidipp.sneakynpcs.shop.ShopTransactionService
+import com.danidipp.sneakynpcs.shop.Standing
 import com.danidipp.sneakynpcs.shop.discountPercentOff
 import com.sneakyeconomy.api.money.MoneyText
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
@@ -81,7 +84,15 @@ internal class Npc3Screen(
 
     override fun getInventory() = inventory
 
-    fun open() = show(Page.HUB)
+    val npcId get() = npc.id
+
+    /** Percent off for a shrug at the portrait, for as long as this window is open; null before one. */
+    private var shrug: Int? = null
+
+    fun open() {
+        plugin.cards.greeted(player, npc, plugin.persistenceManager.dataCache[player.uniqueId]?.getReputation(npc.id) ?: 0.0)
+        show(Page.HUB)
+    }
 
     /** The shop page with [wares], called [label]; back and Esc lead to the hub as from any shop. */
     fun openWares(label: String, wares: LiveWares) {
@@ -93,6 +104,7 @@ internal class Npc3Screen(
     }
 
     private fun show(next: Page) {
+        if (!com.danidipp.sneakynpcs.api.ClosedNpcs.allows(npc.id, player)) return player.closeInventory()
         page = next
         val title = when (next) {
             Page.HUB -> hubTitle()
@@ -147,11 +159,11 @@ internal class Npc3Screen(
                 if (locked || closed) Npc3Layout.LOCKED_RED else if (ready) Npc3Layout.READY_GREEN else MUTED)
         }
 
-        val next = nextStanding(rep)
+        val next = Standing.after(rep)
         t.text(Npc3Layout.PANEL_LEFT, 94, "Reputation", GOLD)
         t.right(Npc3Layout.PANEL_RIGHT, 94, "${rep.toInt()} / $MAX_REP", CREAM)
         bar(t, Npc3Layout.PANEL_LEFT, 104, Npc3Layout.BAR_SEGMENTS, rep / MAX_REP, GOLD)
-        t.text(Npc3Layout.PANEL_LEFT, 114, if (next != null) "${next.second - rep.toInt()} more to become ${next.first}" else "${firstName()} counts you a confidant", MUTED)
+        t.text(Npc3Layout.PANEL_LEFT, 114, if (next != null) "${next.from - rep.toInt()} more to become ${next.title}" else "${firstName()} counts you a confidant", MUTED)
 
         t.text(Npc3Layout.PANEL_LEFT, 141, "Your Wallet", GOLD)
         purse().take(3).forEachIndexed { i, (id, line) ->
@@ -214,10 +226,10 @@ internal class Npc3Screen(
         return tillLines().ifEmpty { listOf("Empty") } + listOfNotNull(tillPerHour(), refill)
     }
 
-    private fun reputation() = plugin.persistenceManager.dataCache[player.uniqueId]?.getReputation(npc.id) ?: 0.0
+    private fun reputation() = plugin.cards.reputation(player, npc.id, plugin.persistenceManager.dataCache[player.uniqueId]?.getReputation(npc.id) ?: 0.0)
 
     private fun fillHub(inv: Inventory) {
-        val portrait = button(npc.name, listOfNotNull(npc.title.takeIf { it.isNotBlank() }))
+        val portrait = button(npc.name, listOfNotNull(npc.title.takeIf { it.isNotBlank() }) + plugin.cards.portraitLines(player, npc))
         for (row in 0..3) for (col in 0..2) inv.setItem(Npc3Layout.slot(col, row), portrait)
         npc.rows.forEachIndexed { i, option ->
             inv.setItem(Npc3Layout.slot(3, i), optionIcon(option, if (isClosed(option)) DragonCoinShops.SIGN else option.hint))
@@ -225,8 +237,8 @@ internal class Npc3Screen(
             for (col in 4..8) inv.setItem(Npc3Layout.slot(col, i), label)
         }
         val rep = reputation()
-        val next = nextStanding(rep)
-        val repItem = button("Reputation: ${rep.toInt()}", listOfNotNull(standing(rep), next?.let { "${it.second - rep.toInt()} more to ${it.first}" }))
+        val next = Standing.after(rep)
+        val repItem = button("Reputation: ${rep.toInt()}", listOfNotNull(standing(rep), next?.let { "${it.from - rep.toInt()} more to ${it.title}" }))
         for (slot in 36 until 54) inv.setItem(slot, repItem)
     }
 
@@ -288,9 +300,9 @@ internal class Npc3Screen(
     private fun visibleOffers(shop: ShopMenu? = this.shop): List<ShopMenuItem> {
         if (shop == null) return emptyList()
         val evaluation = ShopRequirementEvaluation(player, reputation())
-        val offers = BulkPricing.apply(shop.items.filter { plugin.requirementService.offerVisible(it.requirements, evaluation) }, shop.items) {
+        val offers = CardRules.cheaper(BulkPricing.apply(shop.items.filter { plugin.requirementService.offerVisible(it.requirements, evaluation) }, shop.items) {
             plugin.bulkPricingRank.of(player)
-        }
+        }, plugin.cards.percentOff(player, npc, shrug ?: 0))
         // every NPC sells the Questing Journal at the end of their first shop (Rob, 2026-12-03)
         return if (shop === firstShop && npc.sellsJournal) QuestingJournal.withJournal(offers) else offers
     }
@@ -363,7 +375,7 @@ internal class Npc3Screen(
     /** The sell box; its first line is why the last sale was [refused]. */
     private fun sellButton(refused: String? = null): ItemStack {
         val button = button("Sell", listOf("Drop an item here to sell it", "Right-click drops one", "Or shift-click it in your inventory", "You are paid into your wallet",
-            if (npc.buysContraband) "Contraband? No questions asked" else "No contraband"))
+            if (npc.buysContraband) "Contraband? No questions asked" else "No contraband") + plugin.cards.saleLines(player))
         if (refused != null) button.editMeta { meta ->
             val why = Component.text(refused, NamedTextColor.RED).decoration(TextDecoration.ITALIC, false)
             meta.lore(listOf(why) + meta.lore().orEmpty())
@@ -397,16 +409,36 @@ internal class Npc3Screen(
                 stack.amount = minOf(left, stack.maxStackSize.coerceAtLeast(1))
             }
         }
+        val gap = reputationGap(offer)
+        val dailyLeft = offer.daily?.let { plugin.dailyPurchases.left(player, npc.id, it) }
+        if (dailyLeft == 0) {
+            stack.setData(DataComponentTypes.ITEM_MODEL, NamespacedKey.minecraft("barrier"))
+            stack.amount = 1
+        }
         stack.editMeta { meta ->
             val lore = meta.lore()?.toMutableList() ?: mutableListOf()
             lore.add(Component.empty())
             lore.addAll(dragonCoinLines(offer) ?: listOf(priceLine(offer)))
+            fun line(text: String, colour: NamedTextColor) = Component.text(text, colour).decoration(TextDecoration.ITALIC, false)
+            gap?.lines()?.forEach { lore.add(line(it, NamedTextColor.RED)) }
+            offer.daily?.let {
+                if (dailyLeft == 0) lore.add(line(it.reached, NamedTextColor.RED))
+                else if (dailyLeft != null) lore.add(line("$dailyLeft of ${it.max} ${it.of} left today", NamedTextColor.GRAY))
+            }
             if (isClosed(offer)) lore.add(Component.text(DragonCoinShops.CLOSED, NamedTextColor.RED).decoration(TextDecoration.ITALIC, false))
-            else if (offer.buyStacks) lore.add(Component.text("Shift-click to buy a stack", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
+            else {
+                if (offer.buyStacks) lore.add(Component.text("Shift-click to buy a stack", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
+                if (!DragonCoinUnlocks.isMarked(stack) && offer.price.currencyId !in ShopPrices.ITEM_PRICES && plugin.cards.hasTab(player)) lore.add(Component.text("Right-click to put it on Monica's tab", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
+                plugin.cards.keyHolder(player)?.let { lore.add(Component.text("5% off, courtesy of $it", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)) }
+            }
             meta.lore(lore)
         }
         return stack
     }
+
+    /** The reputation [offer] needs and the player hasn't got; null when it isn't that. */
+    private fun reputationGap(offer: ShopMenuItem) =
+        plugin.requirementService.missingReputation(offer.requirements, ShopRequirementEvaluation(player, reputation()))
 
     /** A Dragon Coin item's lines: its price, whether the account has it, and what the clicks do. Null for any other offer. */
     private fun dragonCoinLines(offer: ShopMenuItem): List<Component>? {
@@ -440,6 +472,8 @@ internal class Npc3Screen(
         val owned = dc.has(player, offer.itemId)
         val closed = isClosed(offer)
         if (closed && (asGift || !owned)) return refuseClosed()
+        // before the questions, not after them; an item they have leads to its copy whatever they think of them here
+        if (asGift || !owned) reputationGap(offer)?.let { return fail(it.sentence(npc.name)) }
         // while the shop is closed an item they have still leads to its copy
         val papers = if (closed) emptyList() else plugin.giftWrap.papers()
         if (asGift && papers.isEmpty()) return fail(DragonCoinUnlocks.NO_GIFTS)
@@ -548,7 +582,8 @@ internal class Npc3Screen(
                 Npc3Memory.rememberPurchase(player, npc.id, name)
                 player.playSound(player.location, "lom:buy", 1f, 1f)
                 val paid = result.card?.let { " on your 💳 ${it.cardName} (${"%,d".format(it.gold)}g princess debt)" } ?: ""
-                player.sendMessage(Component.text("You bought $name for ${priceText(ware.price)}$paid", NamedTextColor.GRAY))
+                val less = result.cut?.let { ", less $it (Hostile Takeover)" } ?: ""
+                player.sendMessage(Component.text("You bought $name for ${priceText(ware.price)}$less$paid", NamedTextColor.GRAY))
             }
             is ShopTransactionService.PurchaseResult.Failure -> fail(result.message, result.lines)
         }
@@ -556,9 +591,9 @@ internal class Npc3Screen(
         show(Page.SHOP)
     }
 
-    private fun purchase(offer: ShopMenuItem, quantity: Int) {
+    private fun purchase(offer: ShopMenuItem, quantity: Int, onTab: Boolean = false) {
         val playerData = plugin.persistenceManager.dataCache[player.uniqueId] ?: return fail("Failed to fetch your data. Please tell Dani.")
-        when (val result = plugin.shopTransactionService.purchase(player, playerData, npc, offer, quantity)) {
+        when (val result = plugin.shopTransactionService.purchase(player, playerData, npc, offer, quantity, onTab)) {
             is ShopTransactionService.PurchaseResult.Success -> {
                 val name = itemName(offer.magicItem.itemStack)
                 Npc3Memory.rememberPurchase(player, npc.id, name)
@@ -569,9 +604,10 @@ internal class Npc3Screen(
                 }
                 val total = if (offer.regularPrice != null) priceText(offer.price, result.deliveredQuantity.toLong())
                 else "${offer.price.amount.toLong() * result.deliveredQuantity} ${ShopMessageFormatter.formatCurrencyId(offer.price.currencyId)}"
-                val paid = result.card?.let { " on your 💳 ${it.cardName} (${"%,d".format(it.gold)}g princess debt)" } ?: ""
+                val paid = result.card?.let { " on your 💳 ${it.cardName} (${"%,d".format(it.gold)}g princess debt)" } ?: if (result.onTab) " on Monica's tab" else ""
+                val less = result.cut?.let { ", less $it (Hostile Takeover)" } ?: ""
                 val saved = offer.regularPrice?.let { " (discounted, was ${priceText(it, result.deliveredQuantity.toLong())})" } ?: ""
-                player.sendMessage(Component.text("You bought ${result.deliveredQuantity}x $name for $total$saved$paid", NamedTextColor.GRAY))
+                player.sendMessage(Component.text("You bought ${result.deliveredQuantity}x $name for $total$saved$less$paid", NamedTextColor.GRAY))
                 show(Page.SHOP)
             }
             is ShopTransactionService.PurchaseResult.Failure -> fail(result.message, result.lines)
@@ -584,7 +620,7 @@ internal class Npc3Screen(
             is ShopTransactionService.SellResult.Success -> {
                 plugin.inventoryTransactionLogger.log(player = player, removedItems = listOf(offered.clone()))
                 player.playSound(player.location, "lom:buy", 1f, 1f)
-                player.sendMessage(Component.text("You sold ${offered.amount}x ${itemName(offered)} for ${result.payoutAmount} ${ShopMessageFormatter.formatCurrencyId(result.currencyId)}, paid into your wallet", NamedTextColor.GRAY))
+                player.sendMessage(Component.text("You sold ${offered.amount}x ${itemName(offered)} for ${result.payoutAmount} ${ShopMessageFormatter.formatCurrencyId(result.currencyId)}, paid into your wallet${result.extra?.let { ", and ${MoneyText.fullString(it)} on top" } ?: ""}", NamedTextColor.GRAY))
                 show(Page.SHOP)
             }
             is ShopTransactionService.SellResult.Failure -> {
@@ -616,6 +652,11 @@ internal class Npc3Screen(
         when (page) {
             Page.HUB -> {
                 if (raw == 54 + HOTBAR + 4) return player.closeInventory()
+                if (raw < 36 && raw % 9 < 3) {
+                    val got = plugin.cards.clickPortrait(player, npc, shrug != null)
+                    if (got != null) shrug = got
+                    return fillHub(inventory)
+                }
                 if (raw >= 54 || raw % 9 < 3) return
                 val option = npc.rows.getOrNull(raw / 9) ?: return
                 when (val action = option.action) {
@@ -649,7 +690,10 @@ internal class Npc3Screen(
                     } ?: when (event.click) {
                         ClickType.LEFT, ClickType.SHIFT_LEFT -> buy(PRODUCT_SLOTS.indexOf(raw), event.click)
                         ClickType.RIGHT, ClickType.SHIFT_RIGHT -> shownOffers.getOrNull(PRODUCT_SLOTS.indexOf(raw))
-                            ?.takeIf { DragonCoinUnlocks.isMarked(it.magicItem.itemStack) }?.let { buyDragonCoin(it, asGift = true) }
+                            ?.let {
+                                if (DragonCoinUnlocks.isMarked(it.magicItem.itemStack)) buyDragonCoin(it, asGift = true)
+                                else if (!isClosed(it) && plugin.cards.hasTab(player)) purchase(it, 1, onTab = true)
+                            }
                         else -> Unit
                     }
                 }
@@ -691,7 +735,10 @@ internal class Npc3Screen(
 
     private fun sellFromCursor(event: InventoryClickEvent) {
         val cursor = event.cursor
-        if (cursor.type.isAir || cursor.amount <= 0) return
+        if (cursor.type.isAir || cursor.amount <= 0) {
+            if (event.click == ClickType.RIGHT && plugin.cards.sign(player)) inventory.setItem(SELL_SLOT, sellButton())
+            return
+        }
         val one = event.action == InventoryAction.PLACE_ONE || event.click == ClickType.RIGHT
         val offered = cursor.clone().apply { amount = if (one) 1 else cursor.amount }
         sell(offered) {
@@ -756,18 +803,7 @@ internal class Npc3Screen(
             }
         }
 
-        private val STANDINGS = listOf("Stranger" to 0, "Familiar" to 10, "Friend" to 50, "Confidant" to 100)
-
-        private fun nextStanding(rep: Double) = STANDINGS.firstOrNull { it.second > rep }
-
-
-        private fun standing(rep: Double) = when {
-            rep < 0 -> "Wary"
-            rep < 10 -> "Stranger"
-            rep < 50 -> "Familiar"
-            rep < 100 -> "Friend"
-            else -> "Confidant"
-        }
+        private fun standing(rep: Double) = Standing.of(rep).title
 
         @EventHandler
         fun onClick(event: InventoryClickEvent) {

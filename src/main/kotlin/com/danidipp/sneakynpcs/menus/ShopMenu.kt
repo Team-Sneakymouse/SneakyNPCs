@@ -1,6 +1,7 @@
 package com.danidipp.sneakynpcs.menus
 
 import com.danidipp.sneakynpcs.ShopItemLimitConfig
+import com.danidipp.sneakynpcs.shop.DailyLimit
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.ShopItemRequirement
 import com.sneakyitems.util.magicitems.MagicItem
@@ -18,6 +19,8 @@ data class ShopMenuItem(
     /** The price before the discount, shown struck through; null when the offer has no discount. */
     val regularPrice: ShopPrice? = null,
     val limits: ShopItemLimitConfig?,
+    /** What an account may buy a day, together with the NPC's other offers of its kind. */
+    val daily: DailyLimit? = null,
 )
 
 internal fun formatBankDisplayAmount(amount: Long): String = "%,d".format(Locale.US, amount)

@@ -2,6 +2,7 @@
 package com.danidipp.sneakynpcs.commands
 
 import com.danidipp.sneakynpcs.SneakyNPCs
+import com.danidipp.sneakynpcs.api.ClosedNpcs
 import com.danidipp.sneakynpcs.screens3.Npc3Screen
 import com.danidipp.sneakynpcs.screens3.Npc3Talk
 import com.danidipp.sneakynpcs.talk.DialogueMemory
@@ -62,6 +63,7 @@ object OpenGUI3Command {
             sender.sendMessage(plugin.prefix.append(Component.text("NPC with ID '$typed' not found.", NamedTextColor.RED)))
             return
         }
+        if (!ClosedNpcs.allows(npc.id, player)) return // the plugin that shut it says why
         plugin.persistenceManager.getPlayerData(player.uniqueId).whenComplete { _, throwable ->
             Bukkit.getScheduler().runTask(plugin, Runnable {
                 if (!player.isOnline) return@Runnable

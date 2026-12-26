@@ -2,6 +2,7 @@ package com.danidipp.sneakynpcs.bank
 
 import com.sneakyeconomy.api.money.Currency
 import com.sneakyeconomy.api.money.Money
+import java.math.BigDecimal
 import java.util.Locale
 
 /** One picture on a money screen: a click takes one of cash item [itemId] out, a shift-click a stack. [label] heads its column. */
@@ -45,22 +46,38 @@ object BankRules {
     fun rowOf(itemId: String): MoneyRow? = ROWS.firstOrNull { row -> row.offers.any { it.itemId == itemId } }
 
     /** The forms a typed amount may take, for the dialog's hint. Every one of them works. */
-    const val HINT = "Type an amount: 500 · 2g 30s · 5 gold · all"
+    const val HINT = "Type an amount: 500 · 100k · 2g 30s · 5 gold · all"
 
     /** What an amount that can't be read tells the player. */
-    const val UNREADABLE = "Type an amount above zero: a number of gold (500), coins (2g 30s, 3 silver 10 pennies) or all."
+    const val UNREADABLE = "Type an amount above zero: a number of gold (500, 100k, 1.5m), coins (2g 30s, 3 silver 10 pennies) or all."
 
     /** A bare whole number, with or without thousands commas: gold. */
     private val BARE_NUMBER = Regex("""\d+|\d{1,3}(,\d{3})+""")
 
+    /** A number in thousands or millions, the way the bank notes are named: "100k", "1.5m", "1,000 k". */
+    private val SHORT_NUMBER = Regex("""(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*([km])""", RegexOption.IGNORE_CASE)
+
+    /** [typed] with every [SHORT_NUMBER] written out, or null if one isn't a whole number ("1.2345k"). */
+    private fun writtenOut(typed: String): String? {
+        var whole = true
+        val text = SHORT_NUMBER.replace(typed) { number ->
+            val (count, fraction, suffix) = number.destructured
+            val value = BigDecimal(count.replace(",", "") + fraction).movePointRight(if (suffix.equals("k", ignoreCase = true)) 3 else 6)
+            if (value.stripTrailingZeros().scale() > 0) whole = false
+            // the space keeps digits typed right after the suffix out of the number: "5k3g" isn't 50,003 gold
+            value.toBigInteger().toString() + " "
+        }
+        return if (whole) text.trim() else null
+    }
+
     /**
      * Reads what a player typed: "all"; a bare whole number, which is gold ("500" is 500 gold); or what the economy
-     * reads ([parse]: "5 gold", "2g 30s", "3 silver, 10 pennies"). Anything else, zero, a negative amount or another
-     * currency than [coin] is [TypedAmount.Unreadable].
+     * reads ([parse]: "5 gold", "2g 30s", "3 silver, 10 pennies"). Any number may be in thousands or millions ("100k",
+     * "1.5m g"). Anything else, zero, a negative amount or another currency than [coin] is [TypedAmount.Unreadable].
      */
     fun readAmount(text: String, coin: Currency, parse: (String) -> Money?): TypedAmount {
-        val typed = text.trim()
-        if (typed.equals("all", ignoreCase = true)) return TypedAmount.All
+        if (text.trim().equals("all", ignoreCase = true)) return TypedAmount.All
+        val typed = writtenOut(text.trim()) ?: return TypedAmount.Unreadable
         val money = if (BARE_NUMBER.matches(typed)) {
             val gold = typed.replace(",", "").toLongOrNull() ?: return TypedAmount.Unreadable
             try {

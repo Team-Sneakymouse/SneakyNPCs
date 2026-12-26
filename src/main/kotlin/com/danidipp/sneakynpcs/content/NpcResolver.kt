@@ -143,6 +143,7 @@ class NpcResolver(private val things: ServerThings, private val shopDate: LocalD
                 price = offer.discount?.applyTo(regular) ?: regular,
                 regularPrice = regular.takeIf { offer.discount != null },
                 limits = offer.stock,
+                daily = offer.daily,
             )
         }
 

@@ -5,6 +5,9 @@ import com.danidipp.sneakynpcs.InventoryTransactionLogger
 import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.PlayerData
 import com.danidipp.sneakynpcs.api.ShopPurchaseEvent
+import com.danidipp.sneakynpcs.cards.CardRules
+import com.danidipp.sneakynpcs.cards.NoShopCards
+import com.danidipp.sneakynpcs.cards.ShopCards
 import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.money.NpcMoney.Answer
@@ -12,6 +15,7 @@ import com.danidipp.sneakynpcs.money.Pockets
 import com.sneakyeconomy.api.Charge
 import com.sneakyeconomy.api.ShortfallText
 import com.sneakyeconomy.api.money.Money
+import com.sneakyeconomy.api.money.MoneyText
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
 import com.sneakyitems.util.magicitems.MagicItems
@@ -44,6 +48,8 @@ class ShopTransactionService(
     private val contraband: Contraband = SneakyItemsContraband,
     /** Whether nothing at this price is sold now ([DragonCoinShops.closes]). */
     private val isClosed: (ShopPrice) -> Boolean = { false },
+    private val cards: ShopCards = NoShopCards,
+    private val dailyPurchases: DailyPurchases = DailyPurchases { null },
 ) {
     private val expiresAtKey = NamespacedKey("magicspells", "expires_at")
 
@@ -52,6 +58,10 @@ class ShopTransactionService(
             val deliveredQuantity: Int,
             /** Set when a pony credit card paid it all. */
             val card: CardCharge? = null,
+            /** On Monica's tab: nothing was paid. */
+            val onTab: Boolean = false,
+            /** What cards took off the price shown, in words. */
+            val cut: String? = null,
         ) : PurchaseResult()
         /** [message] in words; [lines], when the economy said more (statement 95), are what the player is shown instead. */
         data class Failure(val message: String, val lines: List<Component> = emptyList()) : PurchaseResult()
@@ -62,7 +72,7 @@ class ShopTransactionService(
 
     sealed class SellResult {
         /** [payoutAmount] of the item's stored-value unit [currencyId], as main said it ("5 Gold"). */
-        data class Success(val currencyId: String, val payoutAmount: Long) : SellResult()
+        data class Success(val currencyId: String, val payoutAmount: Long, /** what cards added */ val extra: Money? = null) : SellResult()
         data class Failure(val message: String) : SellResult()
     }
 
@@ -106,17 +116,16 @@ class ShopTransactionService(
         npc: NPC,
         shopItem: ShopMenuItem,
         quantity: Int,
+        onTab: Boolean = false,
     ): PurchaseResult {
         if (quantity <= 0) return PurchaseResult.Failure("Invalid quantity.")
-        val requirementEvaluation = ShopRequirementEvaluation(player, playerData.getReputation(npc.id))
-        if (!requirementService.requirementsMet(shopItem.requirements, requirementEvaluation)) {
-            return PurchaseResult.Failure("You do not meet the requirements.")
-        }
+        refusal(player, playerData, npc, shopItem)?.let { return it }
+        val wanted = minOf(quantity, shopItem.daily?.let { dailyPurchases.left(player, npc.id, it) } ?: quantity)
         val landed = Landed()
         val result = if (DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) {
             purchaseDragonCoinItem(player, playerData, npc, shopItem, landed)
         } else {
-            purchasePaid(player, playerData, npc, shopItem, quantity, landed)
+            purchasePaid(player, playerData, npc, shopItem, wanted, landed, onTab)
         }
         // only a purchase that went through, after its own bookkeeping, and only for what is in the inventory
         if (result is PurchaseResult.Success && landed.slots.isNotEmpty()) {
@@ -124,6 +133,16 @@ class ShopTransactionService(
             Bukkit.getPluginManager().callEvent(ShopPurchaseEvent(player, npc.id, shopItem.itemId, item, landed.slots.values.sum(), landed.slots))
         }
         return result
+    }
+
+    /** Why [shopItem] isn't for this player now, whatever they can pay: reputation first, then the rest. */
+    private fun refusal(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem): PurchaseResult.Failure? {
+        val evaluation = ShopRequirementEvaluation(player, cards.reputation(player, npc.id, playerData.getReputation(npc.id)))
+        requirementService.missingReputation(shopItem.requirements, evaluation)?.let { return PurchaseResult.Failure(it.sentence(npc.name)) }
+        if (!requirementService.requirementsMet(shopItem.requirements, evaluation)) return PurchaseResult.Failure("You do not meet the requirements.")
+        val daily = shopItem.daily ?: return null
+        val left = dailyPurchases.left(player, npc.id, daily) ?: return PurchaseResult.Failure(DailyPurchases.UNREADABLE)
+        return if (left <= 0) PurchaseResult.Failure(daily.reached) else null
     }
 
     /** Where the items of one purchase landed in the inventory ([PurchasedSlots]); stays empty until [deliver] handed them over. */
@@ -144,7 +163,7 @@ class ShopTransactionService(
         return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, 1) {
             val before = PurchasedSlots.amounts(player.inventory.storageContents)
             if (!dc.unlock(player, shopItem.itemId)) return@pay DragonCoinUnlocks.UNAVAILABLE
-            countStock(playerData, npc, shopItem)
+            countStock(player, playerData, npc, shopItem)
             landed.slots = PurchasedSlots.added(before, PurchasedSlots.amounts(player.inventory.storageContents))
             inventoryTransactionLogger.log(player = player, addedItems = listOf(shopItem.magicItem.itemStack.clone().apply { amount = 1 }))
             null
@@ -160,9 +179,7 @@ class ShopTransactionService(
         if (isClosed(shopItem.price)) return PurchaseResult.Failure(DragonCoinShops.CLOSED)
         val dc = dragonCoinItems
         if (!DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) return PurchaseResult.Failure("That can't be bought as a gift.")
-        if (!requirementService.requirementsMet(shopItem.requirements, ShopRequirementEvaluation(player, playerData.getReputation(npc.id)))) {
-            return PurchaseResult.Failure("You do not meet the requirements.")
-        }
+        refusal(player, playerData, npc, shopItem)?.let { return it }
         if (!dc.available) return PurchaseResult.Failure(DragonCoinUnlocks.UNAVAILABLE)
         if (player.inventory.storageContents.none { it == null || it.isEmpty }) return PurchaseResult.Failure("Not enough inventory space.")
         resolveEffectivePurchaseQuantity(playerData, npc.id, shopItem.stockEntryId, shopItem.limits, 1)
@@ -175,7 +192,7 @@ class ShopTransactionService(
             return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, 1) {
                 handedOver = true
                 player.inventory.addItem(present.clone()).values.forEach { drop(player, it) }
-                countStock(playerData, npc, shopItem)
+                countStock(player, playerData, npc, shopItem)
                 inventoryTransactionLogger.log(player = player, addedItems = listOf(present))
                 null
             }
@@ -213,12 +230,13 @@ class ShopTransactionService(
     }
 
     /** Counts one sold [shopItem] against the Stock, which was checked before it was paid. */
-    private fun countStock(playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem) {
+    private fun countStock(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem) {
         shopItemStockService.consumeForPurchase(playerData, npc.id, shopItem.stockEntryId, shopItem.limits, 1)
+        shopItem.daily?.let { dailyPurchases.add(player, npc.id, it, 1) }
     }
 
     /** A purchase for money (or Holy Writ), after the requirements were checked. */
-    private fun purchasePaid(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem, quantity: Int, landed: Landed): PurchaseResult {
+    private fun purchasePaid(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem, quantity: Int, landed: Landed, onTab: Boolean): PurchaseResult {
         val effectiveQuantity = resolveEffectivePurchaseQuantity(
             playerData = playerData,
             npcId = npc.id,
@@ -232,7 +250,7 @@ class ShopTransactionService(
             return PurchaseResult.Failure("Not enough inventory space.")
         }
         // null when handed over, otherwise why not; a purchase on a card takes back what arrived, any other drops what doesn't fit
-        return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, effectiveQuantity) { onCard ->
+        return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, effectiveQuantity, onTab) { onCard ->
             deliver(player, playerData, npc, shopItem, purchasableStack, effectiveQuantity, takeBack = onCard, landed)
         }
     }
@@ -247,6 +265,7 @@ class ShopTransactionService(
         unitPrice: ShopPrice,
         ware: ItemStack,
         effectiveQuantity: Int,
+        onTab: Boolean = false,
         deliver: (Boolean) -> String?,
     ): PurchaseResult {
         if (isClosed(unitPrice)) return PurchaseResult.Failure(DragonCoinShops.CLOSED)
@@ -257,13 +276,23 @@ class ShopTransactionService(
             return deliver(false)?.let { PurchaseResult.Failure(it) } ?: PurchaseResult.Success(effectiveQuantity)
         }
 
+        if (onTab && unitPrice.currencyId in ShopPrices.ITEM_PRICES) return PurchaseResult.Failure("That can't go on the tab.")
         ShopPrices.ITEM_PRICES[unitPrice.currencyId]?.let { itemId ->
             return payInItems(player, itemId, totalAmount, effectiveQuantity) { deliver(false) }
         }
 
-        val price = money.price(unitPrice.currencyId, totalAmount)
+        val full = money.price(unitPrice.currencyId, totalAmount)
             ?: return PurchaseResult.Failure("This item has an invalid currency.")
-        val cards = object : NpcMoney.Cards {
+        if (onTab) {
+            if (!cards.tabTakes(player, full)) return PurchaseResult.Failure("That can't go on the tab.")
+            // like a purchase on a credit card: what doesn't fit is taken back
+            deliver(true)?.let { return PurchaseResult.Failure(it) }
+            cards.onTab(player, full)
+            return PurchaseResult.Success(effectiveQuantity, onTab = true)
+        }
+        val cut = cards.cut(player, full)
+        val price = if (cut == null) full else full.minus(cut)
+        val creditCard = object : NpcMoney.Cards {
             override fun charge(gold: Long): String? = creditCards.charge(player, gold)
             override fun credit(card: String, gold: Long) = creditCards.refund(player, card, gold)
         }
@@ -271,10 +300,11 @@ class ShopTransactionService(
         val name = PlainTextComponentSerializer.plainText().serialize(ware.effectiveName())
         val bought = Charge.Purchase(npc.name, "$name x$effectiveQuantity")
         SaleNames.say(player, npc.name)
-        val answer = money.buy(player.uniqueId, price, cards, bought) { onCard -> deliver(onCard)?.also { undelivered = it } == null }
+        val answer = money.buy(player.uniqueId, price, creditCard, bought) { onCard -> deliver(onCard)?.also { undelivered = it } == null }
+        if (cut != null && (answer is Answer.Done || answer is Answer.OnCard)) cards.bought(player, cut)
         return when (answer) {
-            is Answer.Done -> PurchaseResult.Success(effectiveQuantity)
-            is Answer.OnCard -> PurchaseResult.Success(effectiveQuantity, CardCharge(answer.card, creditCards.cardName(answer.card), answer.gold))
+            is Answer.Done -> PurchaseResult.Success(effectiveQuantity, cut = cut?.let(MoneyText::fullString))
+            is Answer.OnCard -> PurchaseResult.Success(effectiveQuantity, CardCharge(answer.card, creditCards.cardName(answer.card), answer.gold), cut = cut?.let(MoneyText::fullString))
             // paid and not handed over: the card's charge was credited back, cash and wallet money are kept (as on main)
             Answer.Undelivered -> PurchaseResult.Failure(undelivered)
             else -> moneyFailure(player, price, answer)?.let { (message, lines) -> PurchaseResult.Failure(message, lines) }
@@ -314,6 +344,7 @@ class ShopTransactionService(
             }
             is ShopItemStockService.ConsumeResult.Success -> Unit
         }
+        shopItem.daily?.let { dailyPurchases.add(player, npc.id, it, quantity) }
         leftovers.values.forEach { drop(player, it) }
         landed.slots = placed
         inventoryTransactionLogger.log(player = player, addedItems = listOf(purchasableStack.clone()))
@@ -403,15 +434,21 @@ class ShopTransactionService(
             return SellResult.Success(storedValue.currencyId, 0L)
         }
 
-        val payout = money.coin.amount(totalBase)
+        if (cards.paysNothing(player)) {
+            take()
+            cards.paidNothing(player)
+            return SellResult.Success(storedValue.currencyId, 0L)
+        }
         val till = npcWalletService.available(playerData, npc)
         SaleNames.say(player, npc.name)
+        val extra = CardRules.saleExtra(totalBase, cards.salePercent(player), till)
+        val payout = money.coin.amount(totalBase + extra)
         val answer = money.sell(player.uniqueId, payout, till) {
             take()
-            npcWalletService.spendForSale(playerData, npc, totalBase)
+            npcWalletService.spendForSale(playerData, npc, totalBase + extra)
         }
         return when (answer) {
-            is Answer.Done -> SellResult.Success(storedValue.currencyId, unitsPerItem * offeredStack.amount)
+            is Answer.Done -> SellResult.Success(storedValue.currencyId, unitsPerItem * offeredStack.amount, money.coin.amount(extra).takeIf { it.isPositive })
             else -> SellResult.Failure(NpcMoney.message(answer) ?: "This NPC can't buy that.")
         }
     }

@@ -58,6 +58,15 @@ dependencies:
     SneakySneakymon:
       load: BEFORE
       required: false
+    # card bonuses (cards/): asked while the server runs, so there is no order for them
+    SneakyCardGames:
+      load: OMIT
+      required: false
+      join-classpath: true
+    SneakyPlots:
+      load: OMIT
+      required: false
+      join-classpath: true
     PlaceholderAPI:
       load: BEFORE
       required: false

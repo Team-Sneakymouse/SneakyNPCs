@@ -23,6 +23,8 @@ Every price, payout, bank balance and cash item goes through [SneakyEconomy](htt
 | Special notes put in on the wallet page | `world/sneakyeconomy:special-notes` | `sneakyeconomy:notes/<character>` | `sneakyeconomy:notes-in` |
 | Special notes taken out on the wallet page | `sneakyeconomy:notes/<character>`, over `sneakyeconomy:notes-moving` | notes in hand | `sneakyeconomy:notes-out`, `sneakyeconomy:notes-arrived` |
 | Dialogue cash and money | `world/sneakynpcs:quest` | items in hand; the wallet (coin) or the bank (Dragon Coins, Street Cred, medals) | `sneakynpcs:quest` |
+| Card bonuses that pay (Three-Fifty, the Slums pickpocket) | `world/sneakynpcs:card-bonus` | the wallet | `sneakynpcs:card-bonus` |
+| Card bonuses that cost (Three-Fifty, Monica's tab) | carried cash, the wallet; the tab also the bank | `world/sneakynpcs:card-bonus` | `sneakynpcs:card-bonus` |
 | Dialogue cash costs | carried cash items | `world/sneakynpcs:quest-cost` | `sneakynpcs:quest-cost` |
 
 Prices and item stored values (`store_value_currency`) name a unit of an economy currency (`penny`, `silver`, `gold`, `dragoncoins`, `streetcred`, `medals`, `goldbar`). `holywrit` (and, on Dev, `red_gems`) stays an item price outside the economy: the shop takes those items (`ShopPrices.ITEM_PRICES`). Only items priced in coin can be sold. An NPC's `till.currency` is a coin unit; an NPC whose till is in anything else (SneakySneakymon's `red_gems`) buys nothing from players.
@@ -56,7 +58,7 @@ Two pages of one window (`screens3/Npc3Money.kt`, art and fonts from `tools/npc3
 
 - **Out:** a click on a picture takes one of that coin or note out (the coin, or a note of 1k, 10k, 100k or 1m, in pennies, silver or gold). A shift-click takes a stack, or as much of one as the money and the room allow. The wallet page takes it from the wallet. The bank page takes it from the bank, and what the bank is short of from the wallet, in one transfer. Nothing moves unless all of it is paid for and fits in the inventory.
 - **In:** a shift-click on a stack of coins or notes in the player's own inventory puts that stack into the bank (bank page) or the wallet (wallet page). On the wallet page, money dropped on the empty slot goes in too: left-click the whole stack, right-click one, a number key that hotbar stack. The stack is removed, booked with `Counter.retire` and put back at once when the economy refuses it; it never lies in the slot. Every other item stays where it is, also special money (casino dollars, checks, gold bars); the wallet's other pages take the special notes.
-- **Between bank and wallet:** the arrow between the two balances of the bank page points where the money goes: right into the wallet (how it starts), left into the bank. A right-click turns it, a left-click opens a dialog (`Npc3BankDialog`) for the amount: a number of gold, "2g 30s", or all. It is one transfer between the two accounts, all of it or nothing, and only for the character worn when the dialog opened. Cancel, Esc and every answer open the bank page again with the arrow as it was; closing the game moves nothing.
+- **Between bank and wallet:** the arrow between the two balances of the bank page points where the money goes: right into the wallet (how it starts), left into the bank. A right-click turns it, a left-click opens a dialog (`Npc3BankDialog`) for the amount: a number of gold, "2g 30s", or all; a number may be in thousands or millions ("100k", "1.5m g"). It is one transfer between the two accounts, all of it or nothing, and only for the character worn when the dialog opened. Cancel, Esc and every answer open the bank page again with the arrow as it was; closing the game moves nothing.
 - A coin or note counts in its own coin everywhere on both pages: "1,000 pennies", never 20 silver. Its hover text has two lines: what a click hands out, and what a shift-click does ("Shift +" and the left-click symbol, "99,000 pennies"), which is the number the money and the room allow at that moment.
 - The inventory below is the player's own and works as usual. The upper part holds only pictures and blanks: nothing can be placed in, dragged across or collected from it. A click another plugin has cancelled moves no money.
 - **Special notes:** the wallet page has six tabs in its last row: the coins, and Space Vegas, Lacka, Princess, Mice Bucks (SneakyWishes' Cash notes) and Radical. Each shows that kind's own balance and hands out its own notes, one with a click and a stack with a shift-click. Notes go in with a shift-click on a stack, on the empty slot, or all that is carried with "Put in all you carry"; a page takes only its own kind. The balances are SneakyEconomy's (`SneakyEconomy.notes()`, statement 103), which moves the items itself and answers a few ticks later, when they are safe. A click before that does nothing. No price is paid from them, and they are not offered as currencies to the NPC editors.
@@ -86,6 +88,15 @@ Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-
 - A click pays like any shop purchase (credit card, carried cash, wallet) and calls `ShopPurchaseEvent`. The issue is looked up again first: gone, sold out or dearer than what was shown, nothing is charged and the page is drawn again.
 - The papers have no stored value, so no shop buys them back.
 - Without SneakyGossipGirl, or with one from before it had past issues, the page says "Nothing for sale".
+
+## NPCs another plugin has shut (`api.ClosedNpcs`)
+
+A plugin whose NPC isn't ready for players yet (SneakySneakymon's Professor Oakley) shuts it with `ClosedNpcs.close("professoroakley") { player -> ... }`, by reflection from the main thread; the predicate says who still gets in. `ClosedNpcs.open(id)` ends it.
+
+- `/sneakynpcs opengui`, `talk`, `backissues` and `weedseeds` open nothing for that NPC and say nothing: the plugin that shut it tells the player. Windows that were open close.
+- Quests from it, and steps handed in at it, are in no quest log, journal or reminder. Their flags and progress stay.
+- `TalkScreens` has nothing of it for the website, whoever is still let in.
+- Nothing is saved: the plugin shuts it again whenever SneakyNPCs starts.
 
 ## Closing the Dragon Coin shops
 
@@ -135,3 +146,24 @@ sells differently (`shop/DragonCoinItems.kt`, called from `ShopTransactionServic
 
 `DragonCoinsApi` is called by reflection (`ReflectiveDragonCoinUnlocks`), like the presents (`ReflectiveGiftWrap`). Mr. Chapeau sells
 them in his Magical Goods; some of the plugins they come from repeat the price, as the offer's `note` says.
+
+## Duel Disk card bonuses (SneakyCardGames, optional)
+
+`cards/NpcCards.kt` asks `SneakyCardGamesApi` for the bonuses a player's cards switch on; all of them are per account. `CardRules.kt` has the numbers. Discounts change the prices of the shop page (`CardRules.cheaper`), only for coin prices and never more than 40% together, so a player pays what they saw. What a sale pays on top comes out of the same till.
+
+| Combo | What it does |
+| --- | --- |
+| do-you-like-business | click the shopkeeper's portrait on the hub: 15% off there for the rest of the day, one shop a day |
+| the-smirk | click the portrait with both hands empty: every other shrug gives 15% off until the window closes, one shrug a window |
+| slum-tower-penthouse | 15% off while standing in the Slums; once a day 5 gold turn up in the pocket there |
+| Key to the City | 5% off for everyone in the district (SneakyPowerSystems' `grid.CityKey.holder`) |
+| no-such-thing-as-bad-press | 10% off everywhere for the rest of the day when a Gossip Girl paper of that day has a story about the character they play (SneakyGossipGirl's `GossipPapers.storyAbout`) |
+| kaiba-corp-hostile-takeover | the first purchase of the day from 1,000 to 50,000 gold costs 5% less |
+| put-it-on-monica-s-tab | right-click an offer: once a day something up to 500 gold is free; at midnight between 1 gold and all of it is taken back, from the bank too. No new tab while one is open |
+| black-dragon-black-market | sales pay 20% more at night |
+| the-small-print | right-click the sell box with an empty cursor to sign: an hour of 30% more, then the first sale after that day pays nothing |
+| your-great-grandmother-s-tab | the first NPC of the day where it opens an offer counts the player one standing higher for 10 minutes |
+| i-need-about-three-fifty | a lady asks for 3.50 gold; between then and midnight 350 gold arrive |
+| random-jimmies | NPCs with Jimmy in their name greet the player; one an hour hands over goo, a bone or scraps |
+
+Open tabs, promised finds, the signature and the shop that has the card are in the player's own data (`sneakynpcs:cards_*`), so they survive a restart; money that is due while the player is away moves when they are back.

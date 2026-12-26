@@ -84,6 +84,7 @@ class ShopTransactionService(
      * sells what, for a payer of the economy that pays in their place.
      */
     fun charge(player: Player, price: ShopPrice, bought: Charge.Purchase): ChargeResult {
+        SaleNames.say(player, "Tailor")
         if (!money.knowsUnit(price.currencyId)) return ChargeResult("This action has an invalid currency.")
         if (price.amount < 0) return ChargeResult("Invalid configured price.")
         if (isClosed(price)) return ChargeResult(DragonCoinShops.CLOSED)
@@ -298,6 +299,7 @@ class ShopTransactionService(
         var undelivered = "Not enough inventory space."
         val name = PlainTextComponentSerializer.plainText().serialize(ware.effectiveName())
         val bought = Charge.Purchase(npc.name, "$name x$effectiveQuantity")
+        SaleNames.say(player, npc.name)
         val answer = money.buy(player.uniqueId, price, creditCard, bought) { onCard -> deliver(onCard)?.also { undelivered = it } == null }
         if (cut != null && (answer is Answer.Done || answer is Answer.OnCard)) cards.bought(player, cut)
         return when (answer) {
@@ -438,6 +440,7 @@ class ShopTransactionService(
             return SellResult.Success(storedValue.currencyId, 0L)
         }
         val till = npcWalletService.available(playerData, npc)
+        SaleNames.say(player, npc.name)
         val extra = CardRules.saleExtra(totalBase, cards.salePercent(player), till)
         val payout = money.coin.amount(totalBase + extra)
         val answer = money.sell(player.uniqueId, payout, till) {

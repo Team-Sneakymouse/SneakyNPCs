@@ -149,6 +149,10 @@ internal class Npc3Text {
             return listOf(words.take(first), words.drop(first)).filter { it.isNotEmpty() }.map { fit(it.joinToString(" "), max) }
         }
 
+        /**
+         * Text at a new height looks blurry until the height is in craftengine-resources `plugins/sneakynpcs/text-heights.yml`
+         * ("Text heights" in its `plugins/README.md`).
+         */
         private fun line(y: Int) = Key.key("lom", "npc3/line_${y.coerceIn(FIRST_LINE, 222)}")
     }
 }

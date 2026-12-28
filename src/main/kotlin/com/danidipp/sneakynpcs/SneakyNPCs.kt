@@ -16,15 +16,15 @@ import com.danidipp.sneakynpcs.shop.BalanceService
 import com.danidipp.sneakynpcs.shop.DragonCoinShops
 import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
 import com.danidipp.sneakynpcs.shop.GiftWrap
-import com.danidipp.sneakynpcs.shop.ReflectiveBackIssues
-import com.danidipp.sneakynpcs.shop.ReflectiveBulkPricingRank
-import com.danidipp.sneakynpcs.shop.ReflectiveDragonCoinUnlocks
-import com.danidipp.sneakynpcs.shop.ReflectiveGiftWrap
-import com.danidipp.sneakynpcs.shop.ReflectiveOrdinarySeeds
 import com.danidipp.sneakynpcs.shop.NpcWalletService
 import com.danidipp.sneakynpcs.shop.RequirementService
 import com.danidipp.sneakynpcs.shop.ShopItemStockService
 import com.danidipp.sneakynpcs.shop.ShopTransactionService
+import com.danidipp.sneakynpcs.shop.SneakyChristmasGiftWrap
+import com.danidipp.sneakynpcs.shop.SneakyDragonCoinsUnlocks
+import com.danidipp.sneakynpcs.shop.SneakyDrugsOrdinarySeeds
+import com.danidipp.sneakynpcs.shop.SneakyGossipGirlBackIssues
+import com.danidipp.sneakynpcs.shop.SneakyLevelingBulkPricingRank
 import com.danidipp.sneakynpcs.shop.SneakyMobileCreditCards
 import com.nisovin.magicspells.MagicSpells
 import com.sneakydb.SneakyDBApi
@@ -59,18 +59,18 @@ class SneakyNPCs : JavaPlugin() {
     lateinit var shopItemStockService: ShopItemStockService
     lateinit var inventoryTransactionLogger: InventoryTransactionLogger
     lateinit var shopTransactionService: ShopTransactionService
-    /** SneakyDragonCoins' Dragon Coin item unlocks (optional plugin, by reflection). */
-    val dragonCoinItems: DragonCoinUnlocks = ReflectiveDragonCoinUnlocks()
+    /** SneakyDragonCoins' Dragon Coin item unlocks (optional plugin). */
+    val dragonCoinItems: DragonCoinUnlocks = SneakyDragonCoinsUnlocks()
     /** The switch that closes everything sold for Dragon Coins (`/sneakynpcs dragoncoinshops`). */
     val dragonCoinShops = DragonCoinShops { SneakyVariables.api().global() }
-    /** SneakyChristmas' presents, for Dragon Coin items bought as a gift (optional plugin, by reflection). */
-    val giftWrap: GiftWrap = ReflectiveGiftWrap()
-    /** SneakyGossipGirl's past issues (optional plugin, by reflection). */
-    val backIssues: BackIssues = ReflectiveBackIssues()
-    /** SneakyDrugs' seeds that aren't bred (optional plugin, by reflection). */
-    private val ordinarySeeds = ReflectiveOrdinarySeeds()
-    val bulkPricingRank: BulkPricingRank = ReflectiveBulkPricingRank()
-    val friendlyPeasantRank: FriendlyPeasantRank = ReflectiveFriendlyPeasantRank()
+    /** SneakyChristmas' presents, for Dragon Coin items bought as a gift (optional plugin). */
+    val giftWrap: GiftWrap = SneakyChristmasGiftWrap()
+    /** SneakyGossipGirl's past issues (optional plugin). */
+    val backIssues: BackIssues = SneakyGossipGirlBackIssues()
+    /** SneakyDrugs' seeds that aren't bred (optional plugin). */
+    private val ordinarySeeds = SneakyDrugsOrdinarySeeds()
+    val bulkPricingRank: BulkPricingRank = SneakyLevelingBulkPricingRank()
+    val friendlyPeasantRank: FriendlyPeasantRank = SneakyLevelingFriendlyPeasantRank()
     lateinit var bankService: BankService
     /** The Duel Disks' card bonuses at NPCs. */
     internal lateinit var cards: com.danidipp.sneakynpcs.cards.NpcCards

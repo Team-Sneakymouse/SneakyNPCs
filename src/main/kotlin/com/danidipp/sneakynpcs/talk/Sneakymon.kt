@@ -1,6 +1,7 @@
 package com.danidipp.sneakynpcs.talk
 
 import com.danidipp.sneakynpcs.shop.OptionalApi
+import com.sneakymouse.sneakysneakymon.SneakymonApi
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 
@@ -18,19 +19,18 @@ object Sneakymon {
         fun icon(species: String): ItemStack?
     }
 
-    var source: Source = ReflectiveSneakymon()
+    var source: Source = SneakySneakymonSource()
 
     /** The species [item] asks for, or null when it's an item. */
     fun speciesOf(item: String): String? = if (item.startsWith(PREFIX)) item.removePrefix(PREFIX) else null
 }
 
-/** SneakySneakymon's `SneakymonApi`, by reflection, so the plugin stays optional: nobody has a Sneakymon without it. */
-private class ReflectiveSneakymon : Sneakymon.Source {
-    private val api = OptionalApi("SneakySneakymon", "com.sneakymouse.sneakysneakymon.SneakymonApi")
-    private val id = listOf(String::class.java)
+/** SneakySneakymon's [SneakymonApi]; the plugin is optional: nobody has a Sneakymon without it. */
+private class SneakySneakymonSource : Sneakymon.Source {
+    private val api = OptionalApi("SneakySneakymon")
 
-    override fun species() = (api.call("species") as? List<*>)?.filterIsInstance<String>().orEmpty()
-    override fun owns(player: Player, species: String) = api.call("owns", listOf(Player::class.java, String::class.java), player, species) == true
-    override fun name(species: String) = api.call("speciesName", id, species) as? String
-    override fun icon(species: String) = api.call("speciesIcon", id, species) as? ItemStack
+    override fun species() = api.call("species") { SneakymonApi.species() }.orEmpty()
+    override fun owns(player: Player, species: String) = api.call("owns") { SneakymonApi.owns(player, species) } == true
+    override fun name(species: String): String? = api.call("speciesName") { SneakymonApi.speciesName(species) }
+    override fun icon(species: String): ItemStack? = api.call("speciesIcon") { SneakymonApi.speciesIcon(species) }
 }

@@ -52,8 +52,8 @@ dependencies {
 	}
 	compileOnly("io.github.team-sneakymouse:sneakyitems:2026.12.24-7fcb61d5d871")
 	compileOnly("io.github.team-sneakymouse:sneakyutils:2026.11.28-589857918c9b")
-	// Shops: purchases go on a carried pony credit card (SneakyMobile's DebtApi, the one debt ledger); optional at runtime
-	compileOnly("io.github.team-sneakymouse:sneakymobile:2026.12.07-f9d1d134995e") { isTransitive = false }
+	// Shops: purchases go on a carried pony credit card (SneakyMobile's DebtApi, the one debt ledger), and sales are named; optional at runtime
+	compileOnly("io.github.team-sneakymouse:sneakymobile:2026.12.28-f0350ebe7a08") { isTransitive = false }
 	compileOnly("io.github.team-sneakymouse:sneakyvariables:$sneakyVariablesVersion")
 	// All money goes through SneakyEconomy (required at runtime); the build compiles against its API only
 	compileOnly("io.github.team-sneakymouse:sneakyeconomy-api:$sneakyEconomyVersion")
@@ -64,6 +64,19 @@ dependencies {
 	// the Duel Disks' card bonuses and which district somebody is in; both optional at runtime
 	compileOnly("io.github.team-sneakymouse:sneakycardgames:2026.12.25-5522f1e0e3da") { isTransitive = false }
 	compileOnly("io.github.team-sneakymouse:sneakyplots:2026.12.25-8504e5a5cdf4") { isTransitive = false }
+	// Dragon Coin items and the presents they go in when bought as a gift; both optional at runtime
+	compileOnly("io.github.team-sneakymouse:sneakydragoncoins:2026.12.26-9b71be15de51") { isTransitive = false }
+	compileOnly("io.github.team-sneakymouse:sneakychristmas:2026.12.28-63372e39c1d0") { isTransitive = false }
+	// quests that ask for a Sneakymon; optional at runtime
+	compileOnly("io.github.team-sneakymouse:sneakysneakymon:2026.12.25-30bdb625f88d") { isTransitive = false }
+	// ranks in Bulk Pricing and Friendly Neighborhood Peasant; optional at runtime
+	compileOnly("io.github.team-sneakymouse:sneakyleveling:2026.12.28-0cba06d82e16") { isTransitive = false }
+	// beans of the day; optional at runtime
+	compileOnly("io.github.team-sneakymouse:sneakydrugs:2026.12.28-8512e2fbcc47") { isTransitive = false }
+	// past issues, and who is in the news; optional at runtime
+	compileOnly("io.github.team-sneakymouse:sneakygossipgirl:2026.12.26-7838d39823b2") { isTransitive = false }
+	// whose key opens the district; optional at runtime
+	compileOnly("io.github.team-sneakymouse:sneakypowersystems:2026.12.28-9b9fc1b78c75") { isTransitive = false }
 	testImplementation(kotlin("test"))
 	// purchases and quest flags run against a mock player and inventory
 	testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v26.2:4.117.0")

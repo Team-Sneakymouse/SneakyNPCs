@@ -78,7 +78,7 @@ It's an allow list (`talk/PlainTalk.kt`): the first entry without conditions, no
 
 ## Gossip Girl's past issues (SneakyGossipGirl, optional)
 
-Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-12-24). Players publish new ones all the time, so they aren't offers in her document: the row runs a command that opens the normal shop page (`Npc3Screen.openWares`) with what SneakyGossipGirl says there is (`com.sneakygossipgirl.api.GossipBackIssues`, by reflection, `shop/BackIssues.kt`).
+Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-12-24). Players publish new ones all the time, so they aren't offers in her document: the row runs a command that opens the normal shop page (`Npc3Screen.openWares`) with what SneakyGossipGirl says there is (`com.sneakygossipgirl.api.GossipBackIssues`, `shop/BackIssues.kt`).
 
 ```json
 { "type": "external", "label": "Gossip Girl", "hint": "Every past issue", "icon": "lom:sneakygossipgirl_paper", "command": "sneakynpcs backissues CindilynLotus %player_name%" }
@@ -91,7 +91,7 @@ Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-
 
 ## NPCs another plugin has shut (`api.ClosedNpcs`)
 
-A plugin whose NPC isn't ready for players yet (SneakySneakymon's Professor Oakley) shuts it with `ClosedNpcs.close("professoroakley") { player -> ... }`, by reflection from the main thread; the predicate says who still gets in. `ClosedNpcs.open(id)` ends it.
+A plugin whose NPC isn't ready for players yet (SneakySneakymon's Professor Oakley) shuts it with `ClosedNpcs.close("professoroakley") { player -> ... }`, on the main thread while SneakyNPCs is enabled; the predicate says who still gets in. `ClosedNpcs.open(id)` ends it. Import it, and declare SneakyNPCs with `load: OMIT`, `required: false` and `join-classpath: true`.
 
 - `/sneakynpcs opengui`, `talk`, `backissues` and `weedseeds` open nothing for that NPC and say nothing: the plugin that shut it tells the player. Windows that were open close.
 - Quests from it, and steps handed in at it, are in no quest log, journal or reminder. Their flags and progress stay.
@@ -117,8 +117,8 @@ Nadiya Azveltara sells the seeds of five strains a day (Rob, 2026-12-24), on a s
 { "type": "external", "label": "Beans", "hint": "Five kinds. One a day.", "icon": "lom:sneakydrugs_seed", "command": "sneakynpcs weedseeds NadiyaAzveltara %player_name%" }
 ```
 
-- **Which strains:** `SneakyDrugsApi.ordinarySeeds()` (by reflection) names every strain that doesn't have to be bred, so new ones follow by themselves. `shop/DailySeeds.kt` draws five for the Shop Date, the same for everyone. The draw comes from the date and the strain ids, so nothing is saved and a restart changes nothing.
-- **Price:** `SneakyDrugsApi.beanPrices()` (by reflection), strain id to pennies, asked in whole gold. The value stored on the seed is only what an NPC pays for one. A strain without a price isn't sold.
+- **Which strains:** `SneakyDrugsApi.ordinarySeeds()` names every strain that doesn't have to be bred, so new ones follow by themselves. `shop/DailySeeds.kt` draws five for the Shop Date, the same for everyone. The draw comes from the date and the strain ids, so nothing is saved and a restart changes nothing.
+- **Price:** `SneakyDrugsApi.beanPrices()`, strain id to pennies, asked in whole gold. The value stored on the seed is only what an NPC pays for one. A strain without a price isn't sold.
 - **Limit:** each character can buy one a day, whichever of the five. What they bought today is the SneakyVariables text `sneakynpcs_weed_seeds_bought` (`<date>|<strain>,<strain>`). How many, and whether it counts per character, account or for the whole shop, is in one place: the companion of `DailySeeds`.
 - A click looks the seed up again first, so a page left open past midnight sells nothing that isn't in today's five. `ShopPurchaseEvent` calls a seed `weed-seed-<strain>`.
 - Without SneakyDrugs, or with one from before `beanPrices`, the page says "Nothing for sale". While the character's values are still loading, everything shows as sold out.
@@ -144,7 +144,7 @@ sells differently (`shop/DragonCoinItems.kt`, called from `ShopTransactionServic
 - without SneakyDragonCoins (or while it can't read its unlocks) marked items aren't sold; without SneakyChristmas there
   are no gifts, so nothing is asked and a click goes right to the confirmation (or the copy).
 
-`DragonCoinsApi` is called by reflection (`ReflectiveDragonCoinUnlocks`), like the presents (`ReflectiveGiftWrap`). Mr. Chapeau sells
+`SneakyDragonCoinsUnlocks` calls `DragonCoinsApi`, `SneakyChristmasGiftWrap` the presents' API. Mr. Chapeau sells
 them in his Magical Goods; some of the plugins they come from repeat the price, as the offer's `note` says.
 
 ## Duel Disk card bonuses (SneakyCardGames, optional)

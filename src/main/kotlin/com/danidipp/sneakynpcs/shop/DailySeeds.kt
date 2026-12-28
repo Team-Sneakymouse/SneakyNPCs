@@ -1,6 +1,7 @@
 package com.danidipp.sneakynpcs.shop
 
 import com.danidipp.sneakynpcs.currentShopDate
+import com.sneakydrugs.api.SneakyDrugsApi
 import com.sneakyvariables.api.Scope
 import com.sneakyvariables.api.SneakyVariables
 import com.sneakyvariables.api.VariableDefinition
@@ -19,24 +20,27 @@ fun interface OrdinarySeeds {
 }
 
 /**
- * SneakyDrugs' `SneakyDrugsApi.ordinarySeeds` and `beanPrices` (strain id to pennies, more than an Int holds), by reflection, so the plugin
- * stays optional. A strain without a price isn't sold: with a SneakyDrugs from before `beanPrices`, none is.
+ * SneakyDrugs' [SneakyDrugsApi.ordinarySeeds] and [SneakyDrugsApi.beanPrices] (strain id to pennies, more than an Int holds); the plugin is
+ * optional: no seeds without it. A strain without a price isn't sold: with a SneakyDrugs from before `beanPrices`, none is.
  */
-class ReflectiveOrdinarySeeds : OrdinarySeeds {
-    private val api = OptionalApi("SneakyDrugs", "com.sneakydrugs.api.SneakyDrugsApi")
+class SneakyDrugsOrdinarySeeds : OrdinarySeeds {
+    private val api = OptionalApi("SneakyDrugs")
 
-    override fun all(): Map<String, PricedSeed> = priced(api.call("ordinarySeeds"), api.call("beanPrices"))
+    override fun all(): Map<String, PricedSeed> = priced(
+        api.call("ordinarySeeds") { SneakyDrugsApi.ordinarySeeds() },
+        api.call("beanPrices") { SneakyDrugsApi.beanPrices() },
+    )
 
     companion object {
         private const val PENNIES_PER_GOLD = 2500L
 
         /** The [seeds] with their [prices] in pennies, which are asked in whole gold, rounded up. */
-        fun priced(seeds: Any?, prices: Any?): Map<String, PricedSeed> = buildMap {
-            val pennies = prices as? Map<*, *> ?: return@buildMap
-            for ((id, seed) in seeds as? Map<*, *> ?: return@buildMap) {
-                val price = (pennies[id] as? Long)?.takeIf { it > 0 } ?: continue
+        fun priced(seeds: Map<String, ItemStack>?, prices: Map<String, Long>?): Map<String, PricedSeed> = buildMap {
+            if (seeds == null || prices == null) return@buildMap
+            for ((id, seed) in seeds) {
+                val price = prices[id]?.takeIf { it > 0 } ?: continue
                 val gold = Math.ceilDiv(price, PENNIES_PER_GOLD)
-                if (id is String && seed is ItemStack && gold <= Int.MAX_VALUE) put(id, PricedSeed(seed, gold.toInt()))
+                if (gold <= Int.MAX_VALUE) put(id, PricedSeed(seed, gold.toInt()))
             }
         }
     }

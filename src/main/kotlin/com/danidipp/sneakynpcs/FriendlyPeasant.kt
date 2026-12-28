@@ -1,6 +1,7 @@
 package com.danidipp.sneakynpcs
 
 import com.danidipp.sneakynpcs.shop.OptionalApi
+import com.sneakyleveling.api.SneakyLevelingApi
 import org.bukkit.entity.Player
 
 /**
@@ -18,10 +19,10 @@ fun interface FriendlyPeasantRank {
     fun of(player: Player): Int
 }
 
-/** SneakyLeveling's `SneakyLevelingApi.nodeRank`, by reflection, so the plugin stays optional: 0 without it. */
-class ReflectiveFriendlyPeasantRank : FriendlyPeasantRank {
-    private val api = OptionalApi("SneakyLeveling", "com.sneakyleveling.api.SneakyLevelingApi")
+/** SneakyLeveling's [SneakyLevelingApi.nodeRank]; the plugin is optional: 0 without it. */
+class SneakyLevelingFriendlyPeasantRank : FriendlyPeasantRank {
+    private val api = OptionalApi("SneakyLeveling")
 
     override fun of(player: Player): Int =
-        api.call("nodeRank", listOf(Player::class.java, String::class.java, String::class.java), player, "charisma", "friendly_neighborhood_peasant") as? Int ?: 0
+        api.call("nodeRank") { SneakyLevelingApi.nodeRank(player, "charisma", "friendly_neighborhood_peasant") } ?: 0
 }

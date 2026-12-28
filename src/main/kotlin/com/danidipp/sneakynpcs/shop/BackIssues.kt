@@ -1,5 +1,6 @@
 package com.danidipp.sneakynpcs.shop
 
+import com.sneakygossipgirl.api.GossipBackIssues
 import org.bukkit.inventory.ItemStack
 
 /**
@@ -16,20 +17,18 @@ interface BackIssues : LiveWares {
     }
 }
 
-/** SneakyGossipGirl's `GossipBackIssues`, by reflection, so the plugin stays optional. */
-class ReflectiveBackIssues : BackIssues {
-    private val api = OptionalApi("SneakyGossipGirl", "com.sneakygossipgirl.api.GossipBackIssues")
+/** SneakyGossipGirl's [GossipBackIssues]; the plugin is optional: no issues without it. */
+class SneakyGossipGirlBackIssues : BackIssues {
+    private val api = OptionalApi("SneakyGossipGirl")
 
-    override fun count() = api.call("count") as? Int ?: 0
-    override fun page(from: Int, count: Int) = (api.call("offers", listOf(INT, INT), from, count) as? List<*>)?.mapNotNull(::read).orEmpty()
-    override fun find(id: String) = read(api.call("offer", listOf(String::class.java), id))
+    override fun count() = api.call("count") { GossipBackIssues.count() } ?: 0
+    override fun page(from: Int, count: Int) = api.call("offers") { GossipBackIssues.offers(from, count) }?.mapNotNull(::read).orEmpty()
+    override fun find(id: String) = read(api.call("offer") { GossipBackIssues.offer(id) })
 
     companion object {
-        private val INT = Int::class.javaPrimitiveType!!
-
         /** Null for anything that isn't an issue with a price: nothing is ever sold for less than was meant. */
-        internal fun read(offer: Any?): LiveWare? {
-            val o = offer as? Map<*, *> ?: return null
+        internal fun read(offer: Map<String, Any>?): LiveWare? {
+            val o = offer ?: return null
             val amount = (o["amount"] as? Int)?.takeIf { it > 0 } ?: return null
             return LiveWare(o["id"] as? String ?: return null, o["item"] as? ItemStack ?: return null, ShopPrice(o["unit"] as? String ?: return null, amount), o["soldOut"] != false)
         }

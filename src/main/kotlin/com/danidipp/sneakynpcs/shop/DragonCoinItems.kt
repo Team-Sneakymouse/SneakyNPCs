@@ -1,9 +1,10 @@
 package com.danidipp.sneakynpcs.shop
 
+import com.sneakychristmas.wrapping.api.SneakyWrappingPaperApi
+import com.sneakydragoncoins.api.DragonCoinsApi
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
-import java.lang.reflect.Method
 import java.util.logging.Level
 
 /**
@@ -65,41 +66,35 @@ object NoGiftWrap : GiftWrap {
     override fun wrap(buyer: Player, item: ItemStack, tag: GiftTag, giftId: String): ItemStack? = null
 }
 
-/** [className] of the optional plugin [plugin], whose static methods are looked up when used. Failed calls answer null. */
-internal class OptionalApi(private val plugin: String, private val className: String) {
-    private val methods = HashMap<String, Method>()
-
-    fun call(name: String, types: List<Class<*>> = emptyList(), vararg args: Any?): Any? {
-        val owner = Bukkit.getPluginManager().getPlugin(plugin)?.takeIf { it.isEnabled } ?: return null
-        return runCatching {
-            methods.getOrPut(name) { owner.javaClass.classLoader.loadClass(className).getMethod(name, *types.toTypedArray()) }.invoke(null, *args)
-        }.onFailure { Bukkit.getLogger().log(Level.WARNING, "[SneakyNPCs] $plugin: $name failed", it) }.getOrNull()
+/** The API of the optional plugin [plugin]: its classes are only touched while it is enabled. Failed calls answer null. */
+internal class OptionalApi(private val plugin: String) {
+    /** What [ask] answers; [name] is what the log calls it when it fails. */
+    fun <T> call(name: String, ask: () -> T): T? {
+        if (!Bukkit.getPluginManager().isPluginEnabled(plugin)) return null
+        return runCatching(ask)
+            .onFailure { Bukkit.getLogger().log(Level.WARNING, "[SneakyNPCs] $plugin: $name failed", it) }.getOrNull()
     }
 }
 
-private val PLAYER = Player::class.java
-private val STRING = String::class.java
+/** SneakyDragonCoins' [DragonCoinsApi]; the plugin is optional: nothing is sold without it. */
+class SneakyDragonCoinsUnlocks : DragonCoinUnlocks {
+    private val api = OptionalApi("SneakyDragonCoins")
 
-/** SneakyDragonCoins' `DragonCoinsApi`, by reflection, so the plugin stays optional. */
-class ReflectiveDragonCoinUnlocks : DragonCoinUnlocks {
-    private val api = OptionalApi("SneakyDragonCoins", "com.sneakydragoncoins.api.DragonCoinsApi")
-
-    override val available: Boolean get() = api.call("itemsAvailable") == true
-    override fun has(player: Player, itemId: String) = api.call("hasUnlock", listOf(PLAYER, STRING), player, itemId) == true
-    override fun unlock(player: Player, itemId: String) = api.call("unlock", listOf(PLAYER, STRING), player, itemId) == true
-    override fun openItems(player: Player) { api.call("openItems", listOf(PLAYER), player) }
-    override fun newGift(buyer: Player, itemId: String) = api.call("newGift", listOf(PLAYER, STRING), buyer, itemId) as? String
-    override fun cancelGift(giftId: String) { api.call("cancelGift", listOf(STRING), giftId) }
+    override val available: Boolean get() = api.call("itemsAvailable") { DragonCoinsApi.itemsAvailable() } == true
+    override fun has(player: Player, itemId: String) = api.call("hasUnlock") { DragonCoinsApi.hasUnlock(player, itemId) } == true
+    override fun unlock(player: Player, itemId: String) = api.call("unlock") { DragonCoinsApi.unlock(player, itemId) } == true
+    override fun openItems(player: Player) { api.call("openItems") { DragonCoinsApi.openItems(player) } }
+    override fun newGift(buyer: Player, itemId: String) = api.call("newGift") { DragonCoinsApi.newGift(buyer, itemId) }
+    override fun cancelGift(giftId: String) { api.call("cancelGift") { DragonCoinsApi.cancelGift(giftId) } }
 }
 
-/** SneakyChristmas' `SneakyWrappingPaperApi`, by reflection, so the plugin stays optional. */
-class ReflectiveGiftWrap : GiftWrap {
-    private val api = OptionalApi("SneakyChristmas", "com.sneakychristmas.wrapping.api.SneakyWrappingPaperApi")
+/** SneakyChristmas' [SneakyWrappingPaperApi]; the plugin is optional: no gifts without it. */
+class SneakyChristmasGiftWrap : GiftWrap {
+    private val api = OptionalApi("SneakyChristmas")
 
-    override fun papers() = (api.call("papers") as? List<*>)?.filterIsInstance<String>().orEmpty()
-    override fun paperName(paper: String) = api.call("paperName", listOf(STRING), paper) as? String
-    override fun paperIcon(paper: String) = api.call("paperIcon", listOf(STRING), paper) as? ItemStack
+    override fun papers() = api.call("papers") { SneakyWrappingPaperApi.papers() }.orEmpty()
+    override fun paperName(paper: String) = api.call("paperName") { SneakyWrappingPaperApi.paperName(paper) }
+    override fun paperIcon(paper: String) = api.call("paperIcon") { SneakyWrappingPaperApi.paperIcon(paper) }
     override fun wrap(buyer: Player, item: ItemStack, tag: GiftTag, giftId: String) =
-        api.call("dragonCoinGift", listOf(PLAYER, ItemStack::class.java, STRING, STRING, STRING, STRING),
-            buyer, item, tag.paper, tag.to, tag.from, giftId) as? ItemStack
+        api.call("dragonCoinGift") { SneakyWrappingPaperApi.dragonCoinGift(buyer, item, tag.paper, tag.to, tag.from, giftId) }
 }

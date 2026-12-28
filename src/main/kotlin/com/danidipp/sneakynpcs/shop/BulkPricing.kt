@@ -1,6 +1,7 @@
 package com.danidipp.sneakynpcs.shop
 
 import com.danidipp.sneakynpcs.menus.ShopMenuItem
+import com.sneakyleveling.api.SneakyLevelingApi
 import org.bukkit.entity.Player
 
 /**
@@ -57,10 +58,10 @@ fun interface BulkPricingRank {
     fun of(player: Player): Int
 }
 
-/** SneakyLeveling's `SneakyLevelingApi.nodeRank`, by reflection, so the plugin stays optional: 0 without it. */
-class ReflectiveBulkPricingRank : BulkPricingRank {
-    private val api = OptionalApi("SneakyLeveling", "com.sneakyleveling.api.SneakyLevelingApi")
+/** SneakyLeveling's [SneakyLevelingApi.nodeRank]; the plugin is optional: 0 without it. */
+class SneakyLevelingBulkPricingRank : BulkPricingRank {
+    private val api = OptionalApi("SneakyLeveling")
 
     override fun of(player: Player): Int =
-        api.call("nodeRank", listOf(Player::class.java, String::class.java, String::class.java), player, "building", "bulk_pricing") as? Int ?: 0
+        api.call("nodeRank") { SneakyLevelingApi.nodeRank(player, "building", "bulk_pricing") } ?: 0
 }

@@ -78,7 +78,7 @@ class BulkPricingTest {
     @Test
     fun `no SneakyLeveling means no rank`() {
         val server = org.bukkit.Bukkit.getServer() as org.mockbukkit.mockbukkit.ServerMock
-        assertEquals(0, ReflectiveBulkPricingRank().of(server.addPlayer()))
+        assertEquals(0, SneakyLevelingBulkPricingRank().of(server.addPlayer()))
         assertNull(server.pluginManager.getPlugin("SneakyLeveling"))
     }
 }

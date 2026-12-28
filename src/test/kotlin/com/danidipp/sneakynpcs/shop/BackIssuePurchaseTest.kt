@@ -93,7 +93,7 @@ class BackIssuePurchaseTest {
 
     @Test
     fun `without SneakyGossipGirl there is nothing`() {
-        val none = ReflectiveBackIssues()
+        val none = SneakyGossipGirlBackIssues()
         assertEquals(0, none.count())
         assertTrue(none.page(0, 36).isEmpty())
         assertNull(none.find("abc"))
@@ -102,11 +102,11 @@ class BackIssuePurchaseTest {
     @Test
     fun `an answer that isn't an issue with a price is left out`() {
         val good = mapOf("id" to "abc", "item" to ItemStack(Material.PAPER), "unit" to "silver", "amount" to 5, "soldOut" to false)
-        val read = assertNotNull(ReflectiveBackIssues.read(good))
+        val read = assertNotNull(SneakyGossipGirlBackIssues.read(good))
         assertEquals(ShopPrice("silver", 5), read.price)
         assertFalse(read.soldOut)
-        for (key in listOf("id", "item", "unit", "amount")) assertNull(ReflectiveBackIssues.read(good - key), key)
-        assertNull(ReflectiveBackIssues.read(good + ("amount" to 0)))
-        assertTrue(assertNotNull(ReflectiveBackIssues.read(good - "soldOut")).soldOut, "unknown is not for sale")
+        for (key in listOf("id", "item", "unit", "amount")) assertNull(SneakyGossipGirlBackIssues.read(good - key), key)
+        assertNull(SneakyGossipGirlBackIssues.read(good + ("amount" to 0)))
+        assertTrue(assertNotNull(SneakyGossipGirlBackIssues.read(good - "soldOut")).soldOut, "unknown is not for sale")
     }
 }

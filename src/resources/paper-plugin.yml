@@ -39,31 +39,53 @@ dependencies:
     CoreProtect:
       load: BEFORE
       required: false
-    SneakyMannequins:
-      load: BEFORE
-      required: false
+    # Other feature plugins, all optional and in no order: nothing at startup or shutdown needs them, and each is looked for
+    # when it's used.
+    # pony credit cards, and whose shop a sale was at (shop/CreditCardPayments.kt, shop/SaleNames.kt)
     SneakyMobile:
-      load: BEFORE
+      load: OMIT
       required: false
       join-classpath: true
-    # Dragon Coin items: unlocks and gifts (shop/DragonCoinItems.kt, by reflection)
+    # Dragon Coin items: unlocks and gifts (shop/DragonCoinItems.kt)
     SneakyDragonCoins:
-      load: BEFORE
+      load: OMIT
       required: false
-    # the presents they go in when bought as a gift (shop/DragonCoinItems.kt, by reflection)
+      join-classpath: true
+    # the presents they go in when bought as a gift (shop/DragonCoinItems.kt)
     SneakyChristmas:
-      load: BEFORE
+      load: OMIT
       required: false
-    # quests that ask for a Sneakymon (talk/Sneakymon.kt, by reflection)
+      join-classpath: true
+    # quests that ask for a Sneakymon (talk/Sneakymon.kt)
     SneakySneakymon:
-      load: BEFORE
+      load: OMIT
       required: false
-    # card bonuses (cards/): asked while the server runs, so there is no order for them
+      join-classpath: true
+    # ranks in Bulk Pricing and Friendly Neighborhood Peasant (shop/BulkPricing.kt, FriendlyPeasant.kt)
+    SneakyLeveling:
+      load: OMIT
+      required: false
+      join-classpath: true
+    # beans of the day (shop/DailySeeds.kt)
+    SneakyDrugs:
+      load: OMIT
+      required: false
+      join-classpath: true
+    # past issues (shop/BackIssues.kt), and who is in the news (cards/NpcCards.kt)
+    SneakyGossipGirl:
+      load: OMIT
+      required: false
+      join-classpath: true
+    # card bonuses (cards/), with the district somebody is in and whose key opens it
     SneakyCardGames:
       load: OMIT
       required: false
       join-classpath: true
     SneakyPlots:
+      load: OMIT
+      required: false
+      join-classpath: true
+    SneakyPowerSystems:
       load: OMIT
       required: false
       join-classpath: true

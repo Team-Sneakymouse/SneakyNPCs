@@ -7,7 +7,9 @@ import com.danidipp.sneakynpcs.shop.OptionalApi
 import com.danidipp.sneakynpcs.shop.ReputationShopRequirement
 import com.sneakyeconomy.api.money.Money
 import com.sneakyeconomy.api.money.MoneyText
+import com.sneakygossipgirl.api.GossipPapers
 import com.sneakyitems.util.magicitems.MagicItems
+import com.sneakymouse.sneakypowersystems.grid.CityKey
 import com.sneakyplots.api.SneakyPlotsApi
 import java.time.Duration
 import java.util.UUID
@@ -34,8 +36,8 @@ import org.bukkit.persistence.PersistentDataType
  * What must outlive a restart (a tab, a promised find, a signature, a card handed over) is in the account's own data.
  */
 internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
-    private val cityKey = OptionalApi("SneakyPowerSystems", "com.sneakymouse.sneakypowersystems.grid.CityKey")
-    private val gossip = OptionalApi("SneakyGossipGirl", "com.sneakygossipgirl.api.GossipPapers")
+    private val cityKey = OptionalApi("SneakyPowerSystems")
+    private val gossip = OptionalApi("SneakyGossipGirl")
     private val businessKey = NamespacedKey(plugin, "cards_business")
     private val signedKey = NamespacedKey(plugin, "cards_small_print")
 
@@ -105,11 +107,11 @@ internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
     }
 
     /** No Such Thing as Bad Press: today's Gossip Girl has a story about the character they play. */
-    private fun inTheNews(p: Player): Boolean = CardBonus.on(p, PRESS) && gossip.call("storyAbout", listOf(Player::class.java, Long::class.javaPrimitiveType!!), p,
-        CardRules.midnight(System.currentTimeMillis()) - 24 * 60 * MINUTE) == true
+    private fun inTheNews(p: Player): Boolean = CardBonus.on(p, PRESS) &&
+        gossip.call("storyAbout") { GossipPapers.storyAbout(p, CardRules.midnight(System.currentTimeMillis()) - 24 * 60 * MINUTE) } == true
 
     /** Whose key opens the district [p] stands in (Key to the City, SneakyPowerSystems), or null. */
-    fun keyHolder(p: Player): String? = cityKey.call("holder", listOf(Location::class.java), p.location) as? String
+    fun keyHolder(p: Player): String? = cityKey.call("holder") { CityKey.holder(p.location) }
 
     /** An NPC's window opens: once a day it takes [p] for their own great-grandmother, if that opens an offer. */
     fun greeted(p: Player, npc: NPC, real: Double) {

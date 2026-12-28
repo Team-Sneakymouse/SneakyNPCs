@@ -159,11 +159,11 @@ them in his Magical Goods; some of the plugins they come from repeat the price, 
 | Key to the City | 5% off for everyone in the district (SneakyPowerSystems' `grid.CityKey.holder`) |
 | no-such-thing-as-bad-press | 10% off everywhere for the rest of the day when a Gossip Girl paper of that day has a story about the character they play (SneakyGossipGirl's `GossipPapers.storyAbout`) |
 | kaiba-corp-hostile-takeover | the first purchase of the day from 1,000 to 50,000 gold costs 5% less |
-| put-it-on-monica-s-tab | right-click an offer: once a day something up to 500 gold is free; at midnight between 1 gold and all of it is taken back, from the bank too. No new tab while one is open |
+| put-it-on-monica-s-tab | right-click an offer: once a day something up to 500 gold is free; at midnight between 1 gold and all of it is taken back from the character who took the thing, from the bank too. While another character is played the bill waits, and is paid once when that one is played again. When they have too little, nothing is taken and it's tried again every ten minutes. No new tab for the account while one is open |
 | black-dragon-black-market | sales pay 20% more at night |
 | the-small-print | right-click the sell box with an empty cursor to sign: an hour of 30% more, then the first sale after that day pays nothing |
 | your-great-grandmother-s-tab | the first NPC of the day where it opens an offer counts the player one standing higher for 10 minutes |
 | i-need-about-three-fifty | a lady asks for 3.50 gold; between then and midnight 350 gold arrive |
 | random-jimmies | NPCs with Jimmy in their name greet the player; one an hour hands over goo, a bone or scraps |
 
-Open tabs, promised finds, the signature and the shop that has the card are in the player's own data (`sneakynpcs:cards_*`), so they survive a restart; money that is due while the player is away moves when they are back.
+Open tabs, promised finds, the signature and the shop that has the card are in the player's own data (`sneakynpcs:cards_*`), so they survive a restart; money that is due while the player is away moves when they are back, a tab when they play its character (its id is the fourth part of the entry).

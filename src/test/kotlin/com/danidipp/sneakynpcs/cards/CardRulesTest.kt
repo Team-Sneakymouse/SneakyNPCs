@@ -42,7 +42,7 @@ class CardRulesTest {
 
     @Test
     fun `dues are read back as they were written`() {
-        val dues = listOf(Due(true, 12, 99), Due(false, 350, 1_000))
+        val dues = listOf(Due(true, 12, 99), Due(true, 12, 99, "c0ffee-1"), Due(false, 350, 1_000))
         assertEquals(dues, Due.read(Due.write(dues)))
         assertEquals(emptyList(), Due.read(null))
         assertNull(Due.of("owed:-5:1"))

@@ -117,6 +117,9 @@ class NpcMoney(
         null
     }
 
+    /** The id of the character [player] wears; null while they wear none or the wallet isn't loaded yet. */
+    fun payingCharacter(player: UUID): String? = wallet(player)?.takeIf(books::here)?.owner()
+
     /** What the worn character's wallet holds; null while [player] wears none or the wallet isn't loaded yet. */
     fun walletBalance(player: UUID): Money? = wallet(player)?.let { balanceOf(it, coin) }
 

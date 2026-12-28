@@ -45,15 +45,21 @@ internal object CardRules {
     fun payback(gold: Long, roll: Double): Long = 1 + (roll * gold).toLong().coerceIn(0, gold - 1)
 }
 
-/** Money that still has to move for a player: [gold] at [due] (millis), found by them or [owed] by them. */
-internal data class Due(val owed: Boolean, val gold: Long, val due: Long) {
-    override fun toString() = "${if (owed) "owed" else "found"}:$gold:$due"
+/**
+ * Money that still has to move for a player: [gold] at [due] (millis), found by them or [owed] by them. What is owed is
+ * paid by the character [who] took the thing (Rob, 2026-12-28) and waits while another is played; without one, by whoever is.
+ */
+internal data class Due(val owed: Boolean, val gold: Long, val due: Long, val who: String? = null) {
+    override fun toString() = "${if (owed) "owed" else "found"}:$gold:$due${who?.let { ":$it" }.orEmpty()}"
+
+    /** Whether it moves [now] that the player wears [worn], whose wallet is there. */
+    fun isReady(now: Long, worn: String?): Boolean = due <= now && (!owed || worn != null && (who == null || who == worn))
 
     companion object {
         fun of(text: String): Due? {
             val parts = text.split(':')
-            if (parts.size != 3 || parts[0] != "owed" && parts[0] != "found") return null
-            return Due(parts[0] == "owed", parts[1].toLongOrNull()?.takeIf { it > 0 } ?: return null, parts[2].toLongOrNull() ?: return null)
+            if (parts.size !in 3..4 || parts[0] != "owed" && parts[0] != "found") return null
+            return Due(parts[0] == "owed", parts[1].toLongOrNull()?.takeIf { it > 0 } ?: return null, parts[2].toLongOrNull() ?: return null, parts.getOrNull(3))
         }
 
         fun read(text: String?): List<Due> = text.orEmpty().split(',').mapNotNull(::of)

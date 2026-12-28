@@ -38,7 +38,6 @@ internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
     private val gossip = OptionalApi("SneakyGossipGirl", "com.sneakygossipgirl.api.GossipPapers")
     private val businessKey = NamespacedKey(plugin, "cards_business")
     private val signedKey = NamespacedKey(plugin, "cards_small_print")
-    private val duesKey = NamespacedKey(plugin, "cards_dues")
 
     private val shrugs = HashMap<UUID, Int>()
     private val family = HashMap<UUID, Pair<String, Long>>()
@@ -145,12 +144,13 @@ internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
     fun hasTab(p: Player) = CardBonus.on(p, TAB) && CardBonus.used(p, TAB, "day") == 0 && !owes(p)
 
     override fun tabTakes(player: Player, price: Money): Boolean =
-        price.currency() == money.coin && price.isPositive && price <= gold(TAB_MOST) && hasTab(player)
+        price.currency() == money.coin && price.isPositive && price <= gold(TAB_MOST) && hasTab(player) &&
+            money.payingCharacter(player.uniqueId) != null   // the bill goes to that character
 
     override fun onTab(player: Player, price: Money) {
         if (!CardBonus.use(player, TAB, "day", 1)) return
         val whole = Math.ceilDiv(price.amount(), gold(1).amount())
-        addDue(player, Due(true, CardRules.payback(whole, Random.nextDouble()), CardRules.midnight(System.currentTimeMillis())))
+        addDue(player, Due(true, CardRules.payback(whole, Random.nextDouble()), CardRules.midnight(System.currentTimeMillis()), money.payingCharacter(player.uniqueId)))
         say(player, "Monica nods: it's on her tab. At midnight she wants some of it back, between 1 gold and all of it.")
     }
 
@@ -191,14 +191,14 @@ internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
 
     // ------------------------------------------------------------------ money that comes later
 
-    private fun dues(p: Player) = Due.read(p.persistentDataContainer.get(duesKey, PersistentDataType.STRING))
+    private val book by lazy { CardDues(money, NamespacedKey(plugin, "cards_dues")) }
 
-    private fun keep(p: Player, dues: List<Due>) {
-        if (dues.isEmpty()) p.persistentDataContainer.remove(duesKey) else p.persistentDataContainer.set(duesKey, PersistentDataType.STRING, Due.write(dues))
+    private fun dues(p: Player) = book.of(p)
+
+    private fun addDue(p: Player, due: Due) {
+        book.add(p, due)
         noteDues(p)
     }
-
-    private fun addDue(p: Player, due: Due) = keep(p, dues(p) + due)
 
     private fun noteDues(p: Player) {
         if (CardBonus.switchedOff(SMALL_PRINT)) p.persistentDataContainer.remove(signedKey)
@@ -210,19 +210,14 @@ internal class NpcCards(private val plugin: SneakyNPCs) : ShopCards, Listener {
     /** Staff switched combos off: what they left with players ends now; whoever is away, when they're back ([noteDues]). */
     fun switchedOff() = plugin.server.onlinePlayers.forEach(::noteDues)
 
-    /** Settles what is due. What the economy doesn't take now stays and is tried again in ten minutes. */
     private fun settle(p: Player, now: Long) {
-        val (ready, later) = dues(p).partition { it.due <= now || CardBonus.switchedOff(if (it.owed) TAB else LADY) }
-        keep(p, later)
-        for (due in ready) {
-            if (due.owed && CardBonus.switchedOff(TAB)) continue   // staff ended it: nobody pays for that
-            // her 3.50 goes back when staff ended it
-            val amount = if (!due.owed && CardBonus.switchedOff(LADY)) threeFifty() else gold(due.gold)
-            val answer = if (due.owed) money.cardDebt(p.uniqueId, amount) else money.cardPay(p.uniqueId, amount)
-            if (answer !is NpcMoney.Answer.Done) addDue(p, due.copy(due = now + 10 * MINUTE))
-            else if (due.owed) say(p, "Monica settles the tab: ${MoneyText.fullString(amount)}.")
+        val moved = book.settle(p, now, { CardBonus.switchedOff(if (it.owed) TAB else LADY) }, threeFifty())
+        noteDues(p)
+        for ((due, amount) in moved) {
+            if (due.owed) say(p, "Monica settles the tab: ${MoneyText.fullString(amount)}.")
             else say(p, "There are ${MoneyText.fullString(amount)} in your wallet, with a note: \"For the nice one.\"")
         }
+        if (moved.any { it.first.owed }) p.saveData()   // a crash must not bring a paid bill back
     }
 
     @EventHandler

@@ -3,6 +3,9 @@
 ## What it is
 The NPC windows. `NPCGui`, the old chest menu, is left only behind the tailor and external rows. Each screen is a 6-row chest whose **title draws the whole window** as font glyphs: art, portrait and live text. **opengui3** is the current one and copies SneakyRoamin's `/roamin` technique: smooth 4x art drawn as two title glyphs (top 128 px, bottom 100 px) covering both the chest and the player inventory, with items sitting in drawn sockets.
 
+## Status (2026-12-28): Monica's tab bills the character who took the thing
+`cards/CardDues.kt` settles what is due. A bill keeps the id of its character, waits while another one is played and is paid once when that one is played again (`CardDuesTest`). A bill from before has no character and is paid by whoever is played. Untested in game.
+
 ## Status (2026-12-24): buying Dragon Coin items, and the drawn list
 Buying a Dragon Coin item asks whom it is for, then confirms with a picture (`docs/integrations.md`, "Dragon Coin items"; previews `docs/npc3_dragoncoin_*_preview.png`, mock-ups of the game's own pop-ups). The wrapping papers are a drawn list, ten to a page by picture and name (`Npc3List`, `Npc3Papers`, previews `docs/npc3_papers_preview*.png`). New art: E3F3 (the list's top, tiles E600-E617; its bottom is E20E) and E640-E645 (a rim per row that the text colour tints, and a close box). **SneakyDragonCoins draws `/dcitems` with the same glyphs**, so keep those codes. It has their widths in `npc3_list.txt`, written by `npc3_art.py ... --dragoncoins <file>`: run that again when the text fonts change. `list_preview` in the tool draws the previews (item pictures from the workspace's `work/chaos-library`). Untested in game.
 

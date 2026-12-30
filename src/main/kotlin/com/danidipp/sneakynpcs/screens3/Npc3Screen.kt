@@ -138,7 +138,7 @@ internal class Npc3Screen(
 
     private fun hubTitle(): Component {
         readyQuest = if (npc.rows.any { it.action == RowAction.Quests }) com.danidipp.sneakynpcs.talk.QuestBook.readyAt(player, npc.id) else null
-        questLicensed = npc.rows.none { it.action == RowAction.Quests } || com.danidipp.sneakynpcs.talk.QuestingLicense.has(player)
+        questLicensed = npc.rows.none { it.action == RowAction.Quests } || com.danidipp.sneakynpcs.talk.QuestingLicense.allows(player, npc.id)
         val t = header(Npc3Layout.HUB_TOP)
         val nameEnd = Npc3Layout.NAME_X + Npc3Text.nameWidth(npc.name)
         if (npc.title.isNotBlank() && nameEnd + 8 + Npc3Text.width(npc.title) <= Npc3Layout.RIGHT) {
@@ -196,7 +196,7 @@ internal class Npc3Screen(
 
     /** The Quests row: straight to the turn-in if one of this NPC's quests is ready, else the quest log. */
     private fun openQuests() {
-        if (!com.danidipp.sneakynpcs.talk.QuestingLicense.has(player)) return com.danidipp.sneakynpcs.talk.QuestingLicense.refuse(player)
+        if (!com.danidipp.sneakynpcs.talk.QuestingLicense.allows(player, npc.id)) return com.danidipp.sneakynpcs.talk.QuestingLicense.refuse(player)
         val ready = com.danidipp.sneakynpcs.talk.QuestBook.readyAt(player, npc.id)
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
         if (ready != null && Npc3Talk(plugin, npc, player, ready.dialogue).open(ready.quest.turnIn)) return

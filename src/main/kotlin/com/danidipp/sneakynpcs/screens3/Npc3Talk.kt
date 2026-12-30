@@ -223,7 +223,7 @@ internal class Npc3Talk(
     private fun bottomItems(): Array<ItemStack?> {
         val items = arrayOfNulls<ItemStack>(36)
         if (state == State.CHOOSING) {
-            val licensed = QuestingLicense.has(player)
+            val licensed = QuestingLicense.allows(player, npc.id)
             for (i in 0 until 27) {
                 val o = optionAt(i) ?: continue
                 val locked = !licensed && QuestingLicense.questing(o)
@@ -313,7 +313,7 @@ internal class Npc3Talk(
 
     private fun choose(option: DialogueOption) {
         // no Questing License: quest answers are locked, pick another (Rob, 2026-12-04)
-        if (QuestingLicense.questing(option) && !QuestingLicense.has(player)) return QuestingLicense.refuse(player)
+        if (QuestingLicense.questing(option) && !QuestingLicense.allows(player, npc.id)) return QuestingLicense.refuse(player)
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
         val from = node?.id ?: ""
         // a turn-in: the items must still be there (they may have been dropped since the answers showed)

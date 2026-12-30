@@ -11,13 +11,21 @@ import org.bukkit.entity.Player
  * pick Talk answers that start or hand in a quest, nor open an NPC's Quests row. Those show "[Need Questing License!]"
  * in red and play lom:fail_wrong when clicked. Read through PlaceholderAPI (`%sneakywishes_license_questing%`), so
  * there is no compile dependency; with SneakyWishes or PlaceholderAPI off, nobody is locked out.
+ * The NPCs in [FREE] never ask for it.
  */
 object QuestingLicense {
     const val TYPE = "questing"
     const val NEED = "[Need Questing License!]"
+    /** NPCs whose quests need no license: Professor Oakley (Rob, 2026-12-30) */
+    private val FREE = setOf("professoroakley")
     private const val FAIL_SOUND = "lom:fail_wrong"
 
-    fun has(player: Player): Boolean {
+    fun needed(npc: String): Boolean = npc.lowercase() !in FREE
+
+    /** True when [player] may start and hand in quests at [npc]. */
+    fun allows(player: Player, npc: String): Boolean = !needed(npc) || has(player)
+
+    private fun has(player: Player): Boolean {
         val pm = Bukkit.getPluginManager()
         if (!pm.isPluginEnabled("SneakyWishes") || !pm.isPluginEnabled("PlaceholderAPI")) return true
         return PlaceholderAPI.setPlaceholders(player, "%sneakywishes_license_$TYPE%").trim().equals("true", ignoreCase = true)

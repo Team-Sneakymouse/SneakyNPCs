@@ -80,6 +80,7 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   flag) and the hub's Quests row need a carried Questing License (SneakyWishes type `questing`, read through
   `%sneakywishes_license_questing%`). Without one they show **[Need Questing License!]** in red and clicking plays
   `lom:fail_wrong`; pick another answer. Monica Rupert killing you voids the license.
+  Professor Oakley's quests need none (Rob, 2026-12-30; `FREE` in `QuestingLicense`).
 - **Empty isn't left out:** a key of an entry, node, answer, condition or action that is there but null or blank makes the
   document unreadable (only `text` and `next` may be blank), so a slip never lifts a check, a cost or a limit.
 - **once** on an answer: once per character (keyed by its `id`, so never reuse an id or change a shipped one).

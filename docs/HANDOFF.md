@@ -83,7 +83,8 @@ Rob confirmed opengui3 works in game ("really good"), so the MythicHUD tile fix 
 - **No panels inside panels**: Rob's explicit dislike. Put things straight on the board; a rule or a bar track is fine.
 - **One board**: `window()` draws the full 228 px height once and `split()` cuts it at 128. Two separately drawn halves gave a visible band.
 - **"Inventory" label**: the client draws it after the title, so art can't cover it. The strap's face is exactly `#404040`, the label's colour, and the label has no shadow, so it vanishes. A lang override or shader would hide it on every chest, so that was rejected.
-- **Reputation out of 100** matches the old NPCGui progress bar. The stored rep is uncapped, and the bar clamps.
+- **Reputation out of 100** up to Confidant. The stored rep is uncapped and offers may need more, so from 100 the bar runs to
+  the next offer it opens (`shop/ReputationBar.kt`); with none left it's full and shows only the number.
 - Commit straight to `main` in both repos (Rob: "dani wont mind").
 
 ## Gotchas

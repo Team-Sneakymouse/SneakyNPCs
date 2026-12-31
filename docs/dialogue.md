@@ -15,11 +15,17 @@ documents, change them, check them, and save them on Dev with `save_npc` ([npc-c
 ```bash
 psql ... -Atc "SELECT jsonb_object_agg(id, document) FROM sneakynpcs.npcs" > npcs.json
 python tools/dialogue-check.py npcs.json
+python tools/dialogue_walk.py npcs.json
 ```
 
 The checker wants every NPC at once: it checks links, answers, page fit, unreachable nodes, once ids across NPCs, item
 ids against `tools/dialogue-editor/known-items.txt`, takes without has, repeatable +rep and quests that can't be turned
 in. `--layout` lays the trees out for the Dashboard's editor.
+
+`dialogue_walk.py` plays the conversations instead: it takes and hands in every quest, with every answer and flag it
+meets on the way, and reports quests that stay in a menu after they were taken, quests nobody can take or finish, lines
+whose answers can all be gone, circles of lines with no way back to the main menu, and scenes that open by chance again
+and again. Its own test: `python tools/test_dialogue_walk.py`.
 
 `/sneakynpcs talk <npc> [player]` opens a conversation directly; `/sneakynpcs talkreset [player] [npc]` forgets the
 current character's once-only answers and heard nodes (and, without an npc, their flags) for testing.
@@ -33,7 +39,7 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   Rob's UR wiki. Research notes per character in the workspace `skins/quests/<slug>/lore.md`, overview
   `skins/quests/overview.html` (`build_overview.py`). They are
   bound to their Citizens NPCs by `/npcsync apply ur_beach` (SneakyHoldover `click` key). Some read each other's
-  flags (Galen's Nisovin census, Templeton/Phinease medicine, Lann watching Sallazhar).
+  flags (Galen's Nisovin census, Templeton/Phineas medicine, Lann watching Sallazhar).
 - The editor's playtest has a **Carrying** box (`item-goo x3, item-bowl`) for `has` checks; `take` removes from it. Actions have a **once** box.
 
 ## Format
@@ -72,8 +78,12 @@ current character's once-only answers and heard nodes (and, without an npc, thei
 - **text**: `{name}` is the character's name (SneakyCharacterManager's `%sneakycharacters_character_name_noformat%`, falling back to the display name); PlaceholderAPI placeholders work; a newline starts a new line. Ten lines
   fit on a page (the first six beside the portrait).
 - **options**: up to three show. An answer is skipped when its `if` fails or it is `once` and this character already
-  picked it; the rest move up. With none left the NPC offers "Farewell." `next` is a node id, `@hub` (back to the hub),
+  picked it; the rest move up. With none left the NPC says "Farewell."
+  when that line is the main menu or a paid hand-in, and elsewhere "Never mind.", back to the main menu. `next` is a node id, `@hub` (back to the hub),
   or left out (the window closes).
+- **Taken quests leave the menu** (Rob, 2026-12-31): an answer that leads to the offer of a quest the character already
+  took is hidden, as is taking it again, also when the document forgot the `noflag` (`TalkMenu`). Only lines that do
+  nothing but offer count: one with other topics on it stays. Write the `noflag` anyway, the Dashboard's playtest needs it.
 - **Quest answers**: an answer that sets a quest's taken flag the character doesn't have yet says "This will start a
   new quest!" in its tooltip (Rob, 2026-12-03).
 - **Questing License** (Rob, 2026-12-04): answers that start or hand in a quest (they set a quest's taken or done
@@ -93,6 +103,7 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   the character carries at least that many). `has` with `sneakymon/<species>` as its item (`sneakymon/rarlbelar`) asks for
   a Sneakymon of that species in the player's device, party or not, in any form. The player only shows it, so there is
   nothing to `take`. Without SneakySneakymon nobody has one.
+- An entry with a `chance` opens the talk at most once a day, since its roll holds all day (2026-12-31).
 - **chance** is rolled once per character, NPC, spot (that entry or answer, and the condition's place in its list) and
   day, then remembered, so closing and reopening the talk doesn't re-roll it. A new roll comes the next day.
 - **Reputation stops at 0** (Rob, 2026-12-03): penalties can't push it below 0, and older negative saves read as 0.
@@ -114,6 +125,10 @@ current character's once-only answers and heard nodes (and, without an npc, thei
   character picks the answer (or hears the node); the answer itself stays. Keyed by the answer id and the action's
   place in the list, so don't reorder a shipped answer's actions. Every positive `rep` is once-only, on the answer or
   the action (the checker refuses repeatable +rep); penalties may repeat.
+- **Hand-ins take exactly what they ask and pay, or take nothing** (`HandIn`, 2026-12-31): the rewards are made and the
+  economy says yes before the items leave, the quest is done before the first reward is handed over, and a reward that
+  doesn't fit drops at the player's feet. A character whose hand-in once took the items and stopped (its once-only answer
+  spent, the quest taken but not done) gets the rewards the next time they talk to that NPC.
 - **Turn-ins**: an answer that takes items must check for them with `has` for at least the same amount (the checker
   insists; a Sneakymon is only shown). When it's picked the plugin checks again; if the items are gone the node just reopens without the answer.
 - **voice**: blip sound, base pitch and random spread, volume, and a blip every `every` letters. **speed**: letters

@@ -86,17 +86,21 @@ object QuestBook {
     }
 
     /** Gives [amount] of MagicItem [item] (what doesn't fit drops at their feet); null if the item doesn't exist. */
-    fun give(player: Player, item: String, amount: Int): ItemStack? {
-        val magic = MagicItems.getMagicItemFromString(item) ?: return null
-        val template = magic.createFor(player, amount)
-        var remaining = amount
-        val max = template.maxStackSize.coerceAtLeast(1)
+    fun give(player: Player, item: String, amount: Int): ItemStack? = make(player, item, amount)?.also { hand(player, it) }
+
+    /** Makes [amount] of MagicItem [item] for [player] without giving it to them (as one stack, however big); null if it doesn't exist. */
+    fun make(player: Player, item: String, amount: Int): ItemStack? =
+        MagicItems.getMagicItemFromString(item)?.createFor(player, amount)?.also { it.amount = amount }
+
+    /** Hands over [items] in stacks of the item's size; what doesn't fit drops at [player]'s feet. */
+    fun hand(player: Player, items: ItemStack) {
+        val max = items.maxStackSize.coerceAtLeast(1)
+        var remaining = items.amount
         while (remaining > 0) {
-            val stack = template.clone().apply { this.amount = minOf(max, remaining) }
+            val stack = items.clone().apply { this.amount = minOf(max, remaining) }
             remaining -= stack.amount
             player.inventory.addItem(stack).values.forEach { player.world.dropItemNaturally(player.location, it) }
         }
-        return template.clone().apply { this.amount = amount }
     }
 
     /** A picture of MagicItem [item] for a screen ([amount] capped to a stack), or null if it doesn't exist. */

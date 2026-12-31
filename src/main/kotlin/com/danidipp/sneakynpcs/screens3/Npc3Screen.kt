@@ -22,6 +22,7 @@ import com.danidipp.sneakynpcs.shop.DragonCoinUnlocks
 import com.danidipp.sneakynpcs.shop.GiftTag
 import com.danidipp.sneakynpcs.shop.LiveWare
 import com.danidipp.sneakynpcs.shop.LiveWares
+import com.danidipp.sneakynpcs.shop.ReputationBar
 import com.danidipp.sneakynpcs.shop.ShopMessageFormatter
 import com.danidipp.sneakynpcs.shop.ShopPrice
 import com.danidipp.sneakynpcs.shop.ShopPrices
@@ -159,11 +160,11 @@ internal class Npc3Screen(
                 if (locked || closed) Npc3Layout.LOCKED_RED else if (ready) Npc3Layout.READY_GREEN else MUTED)
         }
 
-        val next = Standing.after(rep)
+        val standingBar = reputationBar(rep)
         t.text(Npc3Layout.PANEL_LEFT, 94, "Reputation", GOLD)
-        t.right(Npc3Layout.PANEL_RIGHT, 94, "${rep.toInt()} / $MAX_REP", CREAM)
-        bar(t, Npc3Layout.PANEL_LEFT, 104, Npc3Layout.BAR_SEGMENTS, rep / MAX_REP, GOLD)
-        t.text(Npc3Layout.PANEL_LEFT, 114, if (next != null) "${next.from - rep.toInt()} more to become ${next.title}" else "${firstName()} counts you a confidant", MUTED)
+        t.right(Npc3Layout.PANEL_RIGHT, 94, standingBar.count, CREAM)
+        bar(t, Npc3Layout.PANEL_LEFT, 104, Npc3Layout.BAR_SEGMENTS, standingBar.fill, GOLD)
+        t.text(Npc3Layout.PANEL_LEFT, 114, standingBar.next ?: "${firstName()} counts you a confidant", MUTED)
 
         t.text(Npc3Layout.PANEL_LEFT, 141, "Your Wallet", GOLD)
         purse().take(3).forEachIndexed { i, (id, line) ->
@@ -228,6 +229,8 @@ internal class Npc3Screen(
 
     private fun reputation() = plugin.cards.reputation(player, npc.id, plugin.persistenceManager.dataCache[player.uniqueId]?.getReputation(npc.id) ?: 0.0)
 
+    private fun reputationBar(rep: Double) = ReputationBar(rep, npc.shops.flatMap { shop -> shop.items.map { it.requirements } })
+
     private fun fillHub(inv: Inventory) {
         val portrait = button(npc.name, listOfNotNull(npc.title.takeIf { it.isNotBlank() }) + plugin.cards.portraitLines(player, npc))
         for (row in 0..3) for (col in 0..2) inv.setItem(Npc3Layout.slot(col, row), portrait)
@@ -237,8 +240,7 @@ internal class Npc3Screen(
             for (col in 4..8) inv.setItem(Npc3Layout.slot(col, i), label)
         }
         val rep = reputation()
-        val next = Standing.after(rep)
-        val repItem = button("Reputation: ${rep.toInt()}", listOfNotNull(standing(rep), next?.let { "${it.from - rep.toInt()} more to ${it.title}" }))
+        val repItem = button("Reputation: ${rep.toInt()}", listOfNotNull(standing(rep), reputationBar(rep).next))
         for (slot in 36 until 54) inv.setItem(slot, repItem)
     }
 
@@ -790,7 +792,6 @@ internal class Npc3Screen(
         private fun itemName(stack: ItemStack): String =
             PlainTextComponentSerializer.plainText().serialize(stack.effectiveName())
 
-        private const val MAX_REP = 100
         private val COIN_COLOURS = mapOf("penny" to 0xD9895B, "silver" to 0xD2D6DA, "gold" to 0xFFC93C, "dragoncoins" to 0xFF8A80)
 
         /** "3h 20m", "45m", "under a minute" */

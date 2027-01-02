@@ -170,7 +170,7 @@ internal class Npc3QuestLog(
             val details = button(a.quest.title, listOf(npcName(a.npcId)) + Npc3TalkLayout.cardWrap(a.quest.summary, 150, 6) + listOf(statusLine(a).first))
             for (i in 0 until 27) items[i] = details
             val on = a.key in tracked
-            val track = button(trackLabel(on), listOf(if (on) "Take it off the right of your screen" else "Show what's left to do at the right of your screen", TRACK_HINT))
+            val track = button(trackLabel(on), listOf(if (on) "Take it off the right of your screen" else "Show what's left to do at the right of your screen", TRACK_HINT), NamedTextColor.GREEN)
             for (i in TRACK) items[i] = track
         }
         items[CLOSE] = button("Close")
@@ -307,13 +307,13 @@ internal class Npc3QuestLog(
             name
         }
 
-        fun button(name: String, lore: List<String> = emptyList()) = item(Material.PAPER, name, lore).apply {
+        fun button(name: String, lore: List<String> = emptyList(), colour: NamedTextColor = NamedTextColor.YELLOW) = item(Material.PAPER, name, lore, colour).apply {
             setData(DataComponentTypes.ITEM_MODEL, NamespacedKey("lom", "invisible"))
         }
 
-        fun item(material: Material, name: String, lore: List<String> = emptyList()) = ItemStack(material).apply {
+        fun item(material: Material, name: String, lore: List<String> = emptyList(), colour: NamedTextColor = NamedTextColor.YELLOW) = ItemStack(material).apply {
             editMeta { meta ->
-                meta.displayName(Component.text(name, NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false))
+                meta.displayName(Component.text(name, colour).decoration(TextDecoration.ITALIC, false))
                 meta.lore(lore.filter { it.isNotEmpty() }.map {
                     val mouse = if (it.startsWith(LEFT_CLICK) || it.startsWith(RIGHT_CLICK)) 1 else 0
                     val grey = Component.text(it.drop(mouse), NamedTextColor.GRAY)

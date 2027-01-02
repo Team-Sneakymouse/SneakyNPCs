@@ -225,7 +225,7 @@ class QuestTrackerTest {
         carried["goat"] = 3
         assertEquals(TrackedQuest("Old McDonald's Farm", listOf(TrackedQuest.Goal("Return to Old McDonald")), ready = true), lines(farm))
         // a step that asks for nothing, and a quest nobody can say the goal of
-        assertEquals(listOf(TrackedQuest.Goal("Talk to Old McDonald")), lines(farm.copy(items = emptyList(), step = true)).goals)
+        assertEquals(TrackedQuest(farm.title, listOf(TrackedQuest.Goal("Talk to Old McDonald")), ready = true), lines(farm.copy(items = emptyList(), step = true)))
         assertEquals(listOf(TrackedQuest.Goal("Find his animals.")), lines(farm.copy(items = emptyList())).goals)
     }
 }

@@ -168,7 +168,7 @@ internal class Npc3Journal(
             val status = button(statusLine(a).first, listOf("Hand quests in at the NPC who gave them"))
             for (r in 0 until NEED_ROWS) for (col in 5..8) items[r * 9 + col] = status
             val on = a.key in tracked
-            val track = button(trackLabel(on), listOf(if (on) "Take it off the right of your screen" else "Show what's left to do at the right of your screen", TRACK_HINT))
+            val track = button(trackLabel(on), listOf(if (on) "Take it off the right of your screen" else "Show what's left to do at the right of your screen", TRACK_HINT), NamedTextColor.GREEN)
             for (i in TRACK) items[i] = track
         }
         items[CLOSE] = button("Close the journal")

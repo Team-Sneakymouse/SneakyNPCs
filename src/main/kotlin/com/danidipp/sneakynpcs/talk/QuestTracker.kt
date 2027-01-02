@@ -30,7 +30,7 @@ internal data class TrackedQuest(val name: String, val goals: List<Goal>, val re
             val quest = a.quest
             if (quest.items.isEmpty()) {
                 val what = if (quest.step || quest.summary.isBlank()) "Talk to $npcName" else quest.summary
-                return TrackedQuest(quest.title, listOf(Goal(what)))
+                return TrackedQuest(quest.title, listOf(Goal(what)), ready = quest.step && quest.turnIn != null)
             }
             val goals = quest.items.map { Goal(itemName(it.item), have(it.item).coerceIn(0, it.amount), it.amount) }
             if (quest.turnIn != null && goals.all { it.have >= it.want }) return TrackedQuest(quest.title, listOf(Goal("Return to $npcName")), ready = true)

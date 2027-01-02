@@ -16,6 +16,9 @@ import org.bukkit.persistence.PersistentDataType
  * account's characters. A flag set there counts for each of them, whichever NPC asks.
  */
 object DialogueMemory {
+    /** Told after a player's flags may have changed; set on enable ([QuestTracker]). */
+    internal var changed: (Player) -> Unit = {}
+
     private fun key(player: Player, account: Boolean) =
         NamespacedKey("sneakynpcs", if (account) "talk/account" else "talk/${Npc3Memory.characterId(player)}")
 
@@ -50,6 +53,7 @@ object DialogueMemory {
     fun setFlag(player: Player, flag: String, on: Boolean, account: Boolean = false) {
         set(player, account, "flag/${flag.lowercase()}", on)
         if (!on) set(player, !account, "flag/${flag.lowercase()}", false)
+        changed(player)
     }
 
     fun pickedOnce(player: Player, npcId: String, account: Boolean, optionId: String) = has(player, account, "once/${npc(npcId)}/$optionId")
@@ -105,7 +109,7 @@ object DialogueMemory {
     }
 
     /** Forgets the current character's talk memory and the account's: everything, or only what concerns one NPC (flags stay then). */
-    fun reset(player: Player, npcId: String? = null): Int = reset(player, npcId, false) + reset(player, npcId, true)
+    fun reset(player: Player, npcId: String? = null): Int = (reset(player, npcId, false) + reset(player, npcId, true)).also { changed(player) }
 
     private fun reset(player: Player, npcId: String?, account: Boolean): Int {
         val entries = read(player, account)

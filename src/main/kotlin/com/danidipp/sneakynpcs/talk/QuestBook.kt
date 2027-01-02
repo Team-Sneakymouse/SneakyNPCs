@@ -15,8 +15,11 @@ import org.bukkit.inventory.ItemStack
  * the talk screen and the quest log share.
  */
 object QuestBook {
-    /** [npcId]: the NPC it's handed in at, [dialogue]: that NPC's */
-    data class Active(val npcId: String, val dialogue: Dialogue, val quest: Quest)
+    /** [npcId]: the NPC it's handed in at, [dialogue]: that NPC's, [from]: the NPC whose dialogue has the quest */
+    data class Active(val npcId: String, val dialogue: Dialogue, val quest: Quest, val from: String = npcId) {
+        /** Names this quest among everybody's: two NPCs may each have a step with the same id. */
+        val key get() = "$from/${quest.id}"
+    }
 
     /** Which item ids are cash of SneakyEconomy; set on enable. */
     var isCash: (String) -> Boolean = { false }
@@ -24,22 +27,30 @@ object QuestBook {
     private fun taken(flags: DialogueMemory.Flags, quest: Quest) = quest.takenFlags.isNotEmpty() && quest.takenFlags.all(flags::has)
     private fun done(flags: DialogueMemory.Flags, quest: Quest) = quest.doneFlags.any(flags::has)
 
-    /** Every quest the current character accepted and hasn't handed in, NPC by NPC; none from or for an NPC that's shut ([ClosedNpcs]). */
+    /** Every quest the current character accepted and hasn't handed in, NPC by NPC; none from or for an NPC that's shut ([ClosedNpcs]), or for one that's missing. */
     fun active(player: Player, npcs: NpcSnapshot = SneakyNPCs.getInstance().npcs): List<Active> {
         val flags = DialogueMemory.flags(player)
         return npcs.dialogues.filter { ClosedNpcs.allows(it.npcId, player) }
-            .flatMap { d -> (d.quests + d.steps).filter { taken(flags, it) && !done(flags, it) }.map { at(flags, npcs, d, it) } }
+            .flatMap { d -> (d.quests + d.steps).filter { taken(flags, it) && !done(flags, it) }.mapNotNull { at(flags, npcs, d, it) } }
             .filter { ClosedNpcs.allows(it.npcId, player) }
+    }
+
+    /** Whether the character's flags say quest [key] ([Active.key]) is over: handed in, or not theirs any more. One no NPC has now isn't. */
+    fun over(player: Player, key: String, npcs: NpcSnapshot): Boolean {
+        val quests = npcs.dialogues.filter { key.startsWith(it.npcId + "/") }.flatMap { d -> (d.quests + d.steps).filter { "${d.npcId}/${it.id}" == key } }
+        if (quests.isEmpty()) return false
+        val flags = DialogueMemory.flags(player)
+        return quests.none { taken(flags, it) && !done(flags, it) }
     }
 
     /**
      * Where [quest] (from [giver]) is handed in: a cross-NPC step goes to its `at` NPC, at the first of its
      * hand-in nodes whose entry flags pass for this character (a node that isn't an entry always counts), with that
-     * entry's `has` checks as its items.
+     * entry's `has` checks as its items. Null while that NPC isn't there.
      */
-    private fun at(flags: DialogueMemory.Flags, npcs: NpcSnapshot, giver: Dialogue, quest: Quest): Active {
+    private fun at(flags: DialogueMemory.Flags, npcs: NpcSnapshot, giver: Dialogue, quest: Quest): Active? {
         if (!quest.step) return Active(giver.npcId, giver, quest)
-        val target = quest.at?.let { npcs.find(it)?.dialogue } ?: giver
+        val target = if (quest.at == null) giver else npcs.find(quest.at)?.dialogue ?: return null
         val candidates = quest.nodes.ifEmpty {
             target.entries.filter { e -> quest.takenFlags.all { Condition.Flag(it, true) in e.conditions } }.map { it.node }
         }.filter { it in target.nodes }
@@ -47,7 +58,7 @@ object QuestBook {
         fun flagsPass(e: Dialogue.Entry) = e.conditions.filterIsInstance<Condition.Flag>().all { flags.has(it.flag) == it.set }
         val node = candidates.firstOrNull { n -> entry(n)?.let(::flagsPass) ?: true } ?: candidates.firstOrNull()
         val items = node?.let(::entry)?.conditions?.filterIsInstance<Condition.Has>().orEmpty()
-        return Active(target.npcId, target, quest.copy(turnIn = node, items = items))
+        return Active(target.npcId, target, quest.copy(turnIn = node, items = items), giver.npcId)
     }
 
     /** Carries everything [quest] asks for (and it has a turn-in to go to); a cross-NPC step that asks for nothing is always ready. */

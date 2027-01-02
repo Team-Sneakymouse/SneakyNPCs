@@ -192,7 +192,8 @@ Rob: track up to five quests in the quest log, and see what's left to do in the 
   that asks for nothing. They come from the dialogue, so a quest needs nothing extra to be tracked.
 - The list is made again a tick after something it depends on: SneakyItems' `CarriedItemChangeEvent` for an item it counts
   (any item for a quest that wants cash), a talk flag, a character switch, a reload of the NPCs. It is sent only when it
-  changed. Nothing looks at players who track nothing. A Sneakymon that is still missing is asked for every 5 s.
+  changed. For players who track nothing that is one look at their saved list. Sneakymon a tracked quest asks for are
+  looked up every 5 s, as nothing tells when one is caught or traded away.
 - SneakyHud draws it (`SneakyHudApi.trackedQuests`, its README "Tracked quests"). Without it, or with one from before the
   list, tracking works in the windows and nothing shows on the HUD.
 

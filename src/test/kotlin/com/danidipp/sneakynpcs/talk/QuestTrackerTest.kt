@@ -137,6 +137,14 @@ class QuestTrackerTest {
         assertEquals(2, sent.size)
         assertTrue(sent.last().all { it.ready })
         assertEquals("Return to Brickton", sent.last().first().goals.single().text)
+
+        owned -= "goo" // traded away
+        tracker.sneakymonCheck()
+        tick()
+        assertTrue(sent.last().none { it.ready })
+
+        tracker.stop()
+        assertEquals(emptyList(), sent.last())
     }
 
     @Test

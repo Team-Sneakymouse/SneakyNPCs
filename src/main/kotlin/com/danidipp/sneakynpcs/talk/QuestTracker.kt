@@ -47,9 +47,9 @@ internal data class TrackedQuest(val name: String, val goals: List<Goal>, val re
  * is part of it: it means nothing without the flags that say which quests are on the go. A quest leaves it when those say
  * it is over; one that can't be seen right now (its NPC is shut, or the NPCs aren't loaded yet) only waits.
  *
- * Nothing here looks at anybody who tracks nothing. The list is worked out again a tick after something that can change it:
- * a carried item it counts, a talk flag, a character switch, the NPCs. Only a Sneakymon somebody doesn't have yet is asked
- * for now and then ([sneakymonCheck]), as nothing tells when they catch it. Main thread only.
+ * Somebody who tracks nothing costs a look at their saved list now and then (a talk flag, a reload), no more. The list is worked out again a tick after something that can change it:
+ * a carried item it counts, a talk flag, a character switch, the NPCs. Only Sneakymon are asked
+ * for now and then ([sneakymonCheck]), as nothing tells when somebody catches one or trades it away. Main thread only.
  */
 internal class QuestTracker(
     private val plugin: Plugin,
@@ -137,6 +137,13 @@ internal class QuestTracker(
     /** Every few seconds: looks again for those whose quest asks for a Sneakymon. */
     fun sneakymonCheck() {
         for ((id, list) in shown) if (list.wantsSneakymon) Bukkit.getPlayer(id)?.let(::refreshSoon)
+    }
+
+    /** The plugin goes: takes the lists off the screens. */
+    fun stop() {
+        for (id in shown.keys) Bukkit.getPlayer(id)?.let { show(it, emptyList()) }
+        shown.clear()
+        pending.clear()
     }
 
     @EventHandler

@@ -170,11 +170,13 @@ class SneakyNPCs : JavaPlugin() {
         }
     }
 
+    private var sneakymonCheck: AutoCloseable? = null
+
     private fun startQuestTracker() {
         server.pluginManager.registerEvents(questTracker, this)
         com.danidipp.sneakynpcs.talk.DialogueMemory.changed = questTracker::refreshSoon
         com.danidipp.sneakynpcs.api.ClosedNpcs.changed = questTracker::refreshAll
-        com.sneakyutils.SneakyUtils.getTriggers().every(this, com.danidipp.sneakynpcs.talk.QuestTracker.SNEAKYMON_TICKS) { questTracker.sneakymonCheck() }
+        sneakymonCheck = com.sneakyutils.SneakyUtils.getTriggers().every(this, com.danidipp.sneakynpcs.talk.QuestTracker.SNEAKYMON_TICKS) { questTracker.sneakymonCheck() }
     }
 
     /** The wallet page, for the plugins that have a button for it: /char (SneakyCharacterManager) and purses (SneakyWishes). */
@@ -193,6 +195,12 @@ class SneakyNPCs : JavaPlugin() {
         logger.warning("Disabling SneakyNPCs")
         runCatching { subscription?.close() }
         content = null
+        sneakymonCheck?.let { check -> // only once it was started
+            runCatching { check.close() }
+            com.danidipp.sneakynpcs.talk.DialogueMemory.changed = {}
+            com.danidipp.sneakynpcs.api.ClosedNpcs.changed = {}
+            runCatching { questTracker.stop() }
+        }
         runCatching { SneakyVariables.api().undefineAll(this) }
         runCatching { com.sneakyitems.api.SneakyItemsAPI.clearOwner(this) } // the Questing Journal definition
         if (this::persistenceManager.isInitialized) {

@@ -134,7 +134,7 @@ internal class Npc3QuestLog(
             val ready = QuestBook.ready(player, a.quest)
             val lore = listOf(npcName(a.npcId)) + Npc3TalkLayout.cardWrap(a.quest.summary, 150, 4).filter { it.isNotBlank() } +
                 listOf(if (index == selected && handInHere(a)) "Click to hand it in" else "Click to see it below",
-                    "Right-click to ${trackLabel(a.quest.id in tracked).lowercase()} it")
+                    "$RIGHT_CLICK ${trackLabel(a.quest.id in tracked)}")
             val icon = item(if (ready) Material.ENCHANTED_BOOK else Material.WRITABLE_BOOK, a.quest.title, lore)
             inv.setItem(Npc3Layout.slot(0, row), icon)
             val label = button(a.quest.title, lore)
@@ -285,6 +285,8 @@ internal class Npc3QuestLog(
         /** the Track button: the hotbar's last four slots */
         private val TRACK = 27 + 5..27 + 8
         private const val TRACK_X = 99
+        /** the pack's picture of the right mouse button, drawn white in lore */
+        private const val RIGHT_CLICK = "\uE001"
         private const val RIBBON_X = 105
 
         fun trackLabel(tracked: Boolean) = if (tracked) "Untrack" else "Track"
@@ -311,7 +313,11 @@ internal class Npc3QuestLog(
         fun item(material: Material, name: String, lore: List<String> = emptyList()) = ItemStack(material).apply {
             editMeta { meta ->
                 meta.displayName(Component.text(name, NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false))
-                meta.lore(lore.filter { it.isNotEmpty() }.map { Component.text(it, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false) })
+                meta.lore(lore.filter { it.isNotEmpty() }.map {
+                    val text = it.removePrefix(RIGHT_CLICK)
+                    val grey = Component.text(text, NamedTextColor.GRAY)
+                    (if (text == it) grey else Component.text(RIGHT_CLICK, NamedTextColor.WHITE).append(grey)).decoration(TextDecoration.ITALIC, false)
+                })
             }
         }
 

@@ -14,14 +14,18 @@ object QuestCash {
      * player's feet). Returns the stacks given, for the transaction log; on a refusal the player is told, the server log
      * says who and how much, and nothing is given.
      */
-    fun give(plugin: SneakyNPCs, player: Player, item: String, amount: Int, source: String): List<ItemStack> {
+    fun give(plugin: SneakyNPCs, player: Player, item: String, amount: Int, source: String): List<ItemStack> =
+        issue(plugin, player, item, amount, source)?.let { Pockets.give(player, it) } ?: emptyList()
+
+    /** The first half of [give]: the economy issues the cash, and [Pockets.give] still has to hand it over. Null on a refusal. */
+    fun issue(plugin: SneakyNPCs, player: Player, item: String, amount: Int, source: String): Map<String, Int>? {
         return when (val answer = plugin.money.questCash(player.uniqueId, mapOf(item to amount))) {
-            is NpcMoney.Answer.Done -> Pockets.give(player, answer.items)
+            is NpcMoney.Answer.Done -> answer.items
             else -> {
                 val message = NpcMoney.message(answer)
                 plugin.logger.severe("$source: ${amount}x $item for ${player.name} was not handed over: $message")
                 player.sendMessage(plugin.prefix.append(Component.text("Your ${amount}x $item was not handed over: $message", NamedTextColor.RED)))
-                emptyList()
+                null
             }
         }
     }

@@ -10,7 +10,8 @@ import org.bukkit.persistence.PersistentDataType
  * (`sneakynpcs:talk/<character uuid>`): flags set by dialogue (shared by every NPC), once-only options already picked
  * once-only nodes already heard and today's chance rolls. Entries are `flag/<name>`, `once/<npc>/<option id>`,
  * `node/<npc>/<node id>`, `roll/<npc>/<spot>=<day>:<0|1>` (one per spot; a new day replaces it) and
- * `daily/<npc>/<option id>=<day>:<count>` (picks today of an answer with a `daily` limit).
+ * `daily/<npc>/<option id>=<day>:<count>` (picks today of an answer with a `daily` limit), `day/<npc>=<day>` (the last
+ * day they talked) and `scene/<npc>/<node id>=<day>` (the last day a scene that opens by chance opened the talk).
  *
  * What an NPC with an [Dialogue.account] dialogue remembers is under `sneakynpcs:talk/account` instead, for all of the
  * account's characters. A flag set there counts for each of them, whichever NPC asks.
@@ -97,8 +98,13 @@ object DialogueMemory {
     }
 
     /** True the first time today (epoch [day]) this character talks to [npcId]; then remembers it. */
-    fun firstTalkToday(player: Player, npcId: String, account: Boolean, day: Long): Boolean {
-        val prefix = "day/${npc(npcId)}="
+    fun firstTalkToday(player: Player, npcId: String, account: Boolean, day: Long): Boolean = firstToday(player, account, "day/${npc(npcId)}=", day)
+
+    /** True the first time today (epoch [day]) [npcId] opens a talk with scene [node]; then remembers it. */
+    fun firstTimeToday(player: Player, npcId: String, account: Boolean, node: String, day: Long): Boolean =
+        firstToday(player, account, "scene/${npc(npcId)}/$node=", day)
+
+    private fun firstToday(player: Player, account: Boolean, prefix: String, day: Long): Boolean {
         val entries = read(player, account)
         val old = entries.firstOrNull { it.startsWith(prefix) }
         if (old == "$prefix$day") return false
@@ -113,7 +119,7 @@ object DialogueMemory {
 
     private fun reset(player: Player, npcId: String?, account: Boolean): Int {
         val entries = read(player, account)
-        val gone = if (npcId == null) entries.toSet() else entries.filter { it.startsWith("once/${npc(npcId)}/") || it.startsWith("node/${npc(npcId)}/") || it.startsWith("roll/${npc(npcId)}/") || it.startsWith("daily/${npc(npcId)}/") || it.startsWith("day/${npc(npcId)}=") }.toSet()
+        val gone = if (npcId == null) entries.toSet() else entries.filter { it.startsWith("once/${npc(npcId)}/") || it.startsWith("node/${npc(npcId)}/") || it.startsWith("roll/${npc(npcId)}/") || it.startsWith("daily/${npc(npcId)}/") || it.startsWith("scene/${npc(npcId)}/") || it.startsWith("day/${npc(npcId)}=") }.toSet()
         write(player, account, entries - gone)
         return gone.size
     }

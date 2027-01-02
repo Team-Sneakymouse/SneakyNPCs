@@ -5,7 +5,10 @@ import com.danidipp.sneakynpcs.NPC
 import com.danidipp.sneakynpcs.SneakyNPCs
 import com.danidipp.sneakynpcs.money.NpcMoney
 import com.danidipp.sneakynpcs.money.QuestCash
+import com.danidipp.sneakynpcs.money.Pockets
+import com.danidipp.sneakynpcs.talk.HandIn
 import com.danidipp.sneakynpcs.talk.TalkCosts
+import com.danidipp.sneakynpcs.talk.TalkMenu
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.CREAM
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
@@ -85,11 +88,12 @@ internal class Npc3Talk(
 
     /** Starts the talk at its first passing entry, or straight at node [at] (a quest turn-in from the Quests row). */
     fun open(at: String? = null): Boolean {
+        settle()
         if (at != null && at in dialogue.nodes) {
             enter(at, first = true)
             return true
         }
-        val entry = dialogue.entries.firstOrNull { it.node in dialogue.nodes && passes(it.conditions) } ?: return false
+        val entry = TalkMenu.start(dialogue, { passes(it.conditions) }) { DialogueMemory.firstTimeToday(player, npc.id, dialogue.account, it, today()) } ?: return false
         // a chat opener only the first time today; after that straight to the main menu, the entry's own node (Rob, 2026-12-03)
         val chat = entry.also.isNotEmpty() && DialogueMemory.firstTalkToday(player, npc.id, dialogue.account, java.time.LocalDate.now().toEpochDay())
         enter(when {
@@ -316,18 +320,32 @@ internal class Npc3Talk(
         if (QuestingLicense.questing(option) && !QuestingLicense.allows(player, npc.id)) return QuestingLicense.refuse(player)
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
         val from = node?.id ?: ""
-        // a turn-in: the items must still be there (they may have been dropped since the answers showed)
-        if (!passes(option.conditions.filterIsInstance<Condition.Has>()) || !canPay(option.actions)) return enter(from)
+        // the answer must still stand: its items may have been dropped, or it was picked, since the answers showed
+        if (node?.let(::visible)?.none { it.id == option.id } != false || !canPay(option.actions)) return enter(from)
+        if (HandIn.takes(option)) {
+            val pack = InventoryPack(option) { mark(option, from) }
+            if (HandIn(pack).run(due(option.actions))) goOn(option) else enter(from)
+            return
+        }
         // the answer's coins, notes and gold bars go to the economy first; refused, it goes as if they were missing
         if (!TalkCosts.step(cashCost(option.actions), ::payCash) { picked(option, from) }) enter(from)
     }
 
     private fun picked(option: DialogueOption, from: String) {
+        mark(option, from)
+        run(option.actions, cashPaid = true)
+        goOn(option)
+    }
+
+    /** Remembers that [option] was picked, and tells the Chronicle. */
+    private fun mark(option: DialogueOption, from: String) {
         if (option.once) DialogueMemory.markPicked(player, npc.id, dialogue.account, option.id)
         if (option.daily != null) DialogueMemory.markPickedToday(player, npc.id, dialogue.account, option.id, today())
         ChronicleEvent.of("sneakynpcs.talk_choice").actor(player).targetNamed("npc:${npc.id.lowercase()}")
             .detail("node", from).detail("option", option.id).detail("once", option.once).text(option.text).fire()
-        run(option.actions, cashPaid = true)
+    }
+
+    private fun goOn(option: DialogueOption) {
         when (val next = option.next) {
             null -> leave()
             Dialogue.HUB -> backToHub()
@@ -356,13 +374,11 @@ internal class Npc3Talk(
     // --- conditions, actions, text
 
     private fun visible(n: DialogueNode): List<DialogueOption> =
-        n.options.filter {
+        TalkMenu.visible(dialogue, n, { DialogueMemory.hasFlag(player, it) }) {
             !(it.once && DialogueMemory.pickedOnce(player, npc.id, dialogue.account, it.id)) &&
                 !(it.daily != null && DialogueMemory.pickedToday(player, npc.id, dialogue.account, it.id, today()) >= it.daily) &&
                 passes(it.conditions)
         }
-            .sortedBy { it.next != Dialogue.HUB } // "Quests and Shop" is always answer 1 (Rob, 2026-12-03)
-            .take(Dialogue.MAX_OPTIONS)
             .map { it.copy(text = fill(it.text)) }
             .ifEmpty { listOf(DialogueOption("_farewell", "Farewell.", null, false, emptyList(), emptyList())) }
 
@@ -376,6 +392,58 @@ internal class Npc3Talk(
             is Condition.Tag -> (placeholder("%sneakycharacters_character_hastag_${c.tag}%")?.lowercase() in setOf("true", "yes", "1")) == c.has
             is Condition.Chance -> DialogueMemory.roll(player, npc.id, dialogue.account, c.key, java.time.LocalDate.now().toEpochDay()) { Random.nextDouble(100.0) < c.percent }
             is Condition.Has -> carried(c.item) >= c.amount
+        }
+    }
+
+    /** [actions] as they run now: a `once` action that already ran is left out, a new one is marked and unwrapped. */
+    private fun due(actions: List<Action>): List<Action> = actions.mapNotNull { a ->
+        if (a !is Action.Once) a
+        else if (DialogueMemory.pickedOnce(player, npc.id, dialogue.account, "do/${a.key}")) null
+        else a.action
+    }
+
+    /** A hand-in out of and into this player's inventory ([HandIn]). [mark]: remembers the answer as picked. */
+    private inner class InventoryPack(private val option: DialogueOption, private val mark: () -> Unit) : HandIn.Pack<ItemStack> {
+        override fun carried(item: String) = this@Npc3Talk.carried(item)
+        override fun isCash(item: String) = plugin.money.isCash(item)
+        override fun make(item: String, amount: Int) = com.danidipp.sneakynpcs.talk.QuestBook.make(player, item, amount)
+        override fun take(item: String, amount: Int) = com.danidipp.sneakynpcs.talk.QuestBook.take(player, item, amount)
+        override fun size(stack: ItemStack) = stack.amount
+        override fun putBack(stacks: List<ItemStack>) = stacks.forEach { com.danidipp.sneakynpcs.talk.QuestBook.hand(player, it) }
+        override fun taken(stacks: List<ItemStack>) {
+            if (stacks.isNotEmpty()) plugin.inventoryTransactionLogger.log(player = player, removedItems = stacks, addedItems = emptyList())
+        }
+        override fun payCash(cost: Map<String, Int>) = this@Npc3Talk.payCash(cost)
+        override fun refundCash(cost: Map<String, Int>) {
+            cost.forEach { (item, n) -> QuestCash.give(plugin, player, item, n, "Dialogue '${npc.id}', giving back") }
+        }
+        override fun issue(reward: Action): (() -> Unit)? {
+            if (reward is Action.Money) return if (moneyReward(reward)) ({}) else null
+            reward as Action.GiveItem
+            val items = QuestCash.issue(plugin, player, reward.item, reward.amount, "Dialogue '${npc.id}'") ?: return null
+            return {
+                val given = Pockets.give(player, items)
+                if (given.isNotEmpty()) plugin.inventoryTransactionLogger.log(player = player, addedItems = given)
+            }
+        }
+        override fun finish(flags: List<Action.SetFlag>) {
+            mark()
+            option.actions.filterIsInstance<Action.Once>().forEach { DialogueMemory.markPicked(player, npc.id, dialogue.account, "do/${it.key}") }
+            run(flags)
+        }
+        override fun hand(reward: ItemStack) {
+            com.danidipp.sneakynpcs.talk.QuestBook.hand(player, reward)
+            plugin.inventoryTransactionLogger.log(player = player, removedItems = emptyList(), addedItems = listOf(reward))
+        }
+        override fun other(action: Action) = run(listOf(action))
+        override fun problem(text: String) = plugin.logger.severe("Dialogue '${npc.id}', answer '${option.id}' by ${player.name}: $text")
+    }
+
+    /** Pays out hand-ins that took this character's items and never finished ([HandIn.stuck]), without taking them again. */
+    private fun settle() {
+        for (o in HandIn.stuck(dialogue, { DialogueMemory.pickedOnce(player, npc.id, dialogue.account, it) }, { DialogueMemory.hasFlag(player, it) })) {
+            val paid = HandIn(InventoryPack(o) {}).run(due(o.actions).filter { it !is Action.TakeItem })
+            if (paid) plugin.logger.info("Dialogue '${npc.id}': ${player.name} got the reward of '${o.id}', whose items were taken earlier")
         }
     }
 
@@ -422,12 +490,12 @@ internal class Npc3Talk(
         return false
     }
 
-    /** A typed money action, paid through the economy. */
-    private fun moneyReward(a: Action.Money) {
-        NpcMoney.message(plugin.money.questReward(player.uniqueId, a.unit, a.amount))?.let { message ->
-            plugin.logger.severe("Dialogue '${npc.id}': ${a.amount} ${a.unit} for ${player.name} was not paid: $message")
-            player.sendMessage(plugin.prefix.append(Component.text("Your ${a.amount} ${a.unit} reward was not paid: $message", NamedTextColor.RED)))
-        }
+    /** A typed money action, paid through the economy; false (the player is told) when it refuses. */
+    private fun moneyReward(a: Action.Money): Boolean {
+        val message = NpcMoney.message(plugin.money.questReward(player.uniqueId, a.unit, a.amount)) ?: return true
+        plugin.logger.severe("Dialogue '${npc.id}': ${a.amount} ${a.unit} for ${player.name} was not paid: $message")
+        player.sendMessage(plugin.prefix.append(Component.text("Your ${a.amount} ${a.unit} reward was not paid: $message", NamedTextColor.RED)))
+        return false
     }
 
     private fun take(a: Action.TakeItem) {

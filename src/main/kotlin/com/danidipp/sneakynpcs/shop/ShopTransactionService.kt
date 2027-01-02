@@ -122,7 +122,7 @@ class ShopTransactionService(
         refusal(player, playerData, npc, shopItem)?.let { return it }
         val wanted = minOf(quantity, shopItem.daily?.let { dailyPurchases.left(player, npc.id, it) } ?: quantity)
         val landed = Landed()
-        val result = if (DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) {
+        val result = if (DragonCoinUnlocks.isUnlock(shopItem)) {
             purchaseDragonCoinItem(player, playerData, npc, shopItem, landed)
         } else {
             purchasePaid(player, playerData, npc, shopItem, wanted, landed, onTab)
@@ -156,7 +156,7 @@ class ShopTransactionService(
      */
     private fun purchaseDragonCoinItem(player: Player, playerData: PlayerData, npc: NPC, shopItem: ShopMenuItem, landed: Landed): PurchaseResult {
         val dc = dragonCoinItems
-        if (!dc.available) return PurchaseResult.Failure(DragonCoinUnlocks.UNAVAILABLE)
+        if (!dc.sells(shopItem)) return PurchaseResult.Failure(DragonCoinUnlocks.UNAVAILABLE)
         if (dc.has(player, shopItem.itemId)) return PurchaseResult.Failure(DragonCoinUnlocks.OWNED)
         resolveEffectivePurchaseQuantity(playerData, npc.id, shopItem.stockEntryId, shopItem.limits, 1)
             ?: return PurchaseResult.Failure("This item is sold out.")
@@ -178,16 +178,16 @@ class ShopTransactionService(
         // asked here too, not only in pay, so no present is made for nothing
         if (isClosed(shopItem.price)) return PurchaseResult.Failure(DragonCoinShops.CLOSED)
         val dc = dragonCoinItems
-        if (!DragonCoinUnlocks.isMarked(shopItem.magicItem.itemStack)) return PurchaseResult.Failure("That can't be bought as a gift.")
+        if (!DragonCoinUnlocks.isUnlock(shopItem)) return PurchaseResult.Failure("That can't be bought as a gift.")
         refusal(player, playerData, npc, shopItem)?.let { return it }
-        if (!dc.available) return PurchaseResult.Failure(DragonCoinUnlocks.UNAVAILABLE)
+        if (!dc.sells(shopItem)) return PurchaseResult.Failure(DragonCoinUnlocks.UNAVAILABLE)
         if (player.inventory.storageContents.none { it == null || it.isEmpty }) return PurchaseResult.Failure("Not enough inventory space.")
         resolveEffectivePurchaseQuantity(playerData, npc.id, shopItem.stockEntryId, shopItem.limits, 1)
             ?: return PurchaseResult.Failure("This item is sold out.")
         val giftId = dc.newGift(player, shopItem.itemId) ?: return PurchaseResult.Failure(DragonCoinUnlocks.UNAVAILABLE)
         var handedOver = false
         try {
-            val present = giftWrap.wrap(player, shopItem.magicItem.itemStack.clone().apply { amount = 1 }, tag, giftId)
+            val present = giftWrap.wrap(player, DragonCoinUnlocks.marked(shopItem.magicItem.itemStack), tag, giftId)
                 ?: return PurchaseResult.Failure(DragonCoinUnlocks.NO_GIFTS)
             return pay(player, npc, shopItem.price, shopItem.magicItem.itemStack, 1) {
                 handedOver = true

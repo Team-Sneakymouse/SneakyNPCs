@@ -2,9 +2,12 @@ package com.danidipp.sneakynpcs.shop
 
 import com.sneakychristmas.wrapping.api.SneakyWrappingPaperApi
 import com.sneakydragoncoins.api.DragonCoinsApi
+import com.danidipp.sneakynpcs.menus.ShopMenuItem
 import org.bukkit.Bukkit
+import org.bukkit.NamespacedKey
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
+import org.bukkit.persistence.PersistentDataType
 import java.util.logging.Level
 
 /**
@@ -14,8 +17,13 @@ import java.util.logging.Level
  * unlocks it for whoever opens it.
  */
 interface DragonCoinUnlocks {
+    /** Whether [offer], one of [isUnlock]'s, can be sold now. */
+    fun sells(offer: ShopMenuItem): Boolean = available && (!isToy(offer) || isAccountItem(offer.itemId))
+
     /** Whether SneakyDragonCoins is here and can read its unlocks; if not, marked items aren't sold at all. */
     val available: Boolean
+    /** Whether [itemId] is an unmarked account item (a toy) that can be unlocked now. */
+    fun isAccountItem(itemId: String): Boolean = false
     fun has(player: Player, itemId: String): Boolean
     /** Unlocks [itemId] and hands [player] their copy (or keeps it in the Dragon Coin inventory when there's no room). */
     fun unlock(player: Player, itemId: String): Boolean
@@ -34,6 +42,19 @@ interface DragonCoinUnlocks {
         /** Whether [stack] is marked as a Dragon Coin item (any PDC namespace, as SneakyItems' namespace may vary). */
         fun isMarked(stack: ItemStack?): Boolean =
             stack != null && !stack.isEmpty && stack.persistentDataContainer.keys.any { it.key == MARKER }
+
+        /** A toy for Dragon Coins (Rob, 2027-01-02): SneakyInventoryUtils keeps it, without a mark or a working copy. */
+        fun isToy(offer: ShopMenuItem): Boolean = offer.price.currencyId == DragonCoinShops.UNIT &&
+            offer.itemId.startsWith("toy-") && !isMarked(offer.magicItem.itemStack)
+
+        /** Whether [offer] is sold once per account. A toy always is, also when nobody can unlock it: then it isn't sold. */
+        fun isUnlock(offer: ShopMenuItem): Boolean = isMarked(offer.magicItem.itemStack) || isToy(offer)
+
+        /** [stack] for a present: marked, so that the present gives away the unlock and not [stack] too. */
+        fun marked(stack: ItemStack): ItemStack = stack.clone().apply {
+            amount = 1
+            if (!isMarked(this)) editPersistentDataContainer { it.set(NamespacedKey("magicspells", MARKER), PersistentDataType.STRING, "true") }
+        }
     }
 }
 
@@ -81,6 +102,7 @@ class SneakyDragonCoinsUnlocks : DragonCoinUnlocks {
     private val api = OptionalApi("SneakyDragonCoins")
 
     override val available: Boolean get() = api.call("itemsAvailable") { DragonCoinsApi.itemsAvailable() } == true
+    override fun isAccountItem(itemId: String) = api.call("isAccountItem") { DragonCoinsApi.isAccountItem(itemId) } == true
     override fun has(player: Player, itemId: String) = api.call("hasUnlock") { DragonCoinsApi.hasUnlock(player, itemId) } == true
     override fun unlock(player: Player, itemId: String) = api.call("unlock") { DragonCoinsApi.unlock(player, itemId) } == true
     override fun openItems(player: Player) { api.call("openItems") { DragonCoinsApi.openItems(player) } }

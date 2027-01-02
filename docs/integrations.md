@@ -149,6 +149,10 @@ sells differently (`shop/DragonCoinItems.kt`, called from `ShopTransactionServic
 - without SneakyDragonCoins (or while it can't read its unlocks) marked items aren't sold; without SneakyChristmas there
   are no gifts, so nothing is asked and a click goes right to the confirmation (or the copy).
 
+**Toys** (Rob, 2027-01-02): an offer of a `toy-…` item priced in Dragon Coins sells the same way without the mark. The toy
+stays SneakyInventoryUtils' (`toyOwned…`), which SneakyDragonCoins asks (`DragonCoinsApi.isAccountItem`). While nobody can
+unlock it, it isn't sold; it never goes over the counter as a plain item.
+
 `SneakyDragonCoinsUnlocks` calls `DragonCoinsApi`, `SneakyChristmasGiftWrap` the presents' API. Mr. Chapeau sells
 them in his Magical Goods; some of the plugins they come from repeat the price, as the offer's `note` says.
 

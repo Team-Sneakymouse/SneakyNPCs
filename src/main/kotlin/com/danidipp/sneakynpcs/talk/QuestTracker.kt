@@ -55,6 +55,7 @@ internal class QuestTracker(
     private val plugin: Plugin,
     private val npcs: () -> NpcSnapshot,
     private val itemName: (String) -> String,
+    private val characterId: (Player) -> String = Npc3Memory::characterId,
     /** Puts a list on a player's screen; false when there's no HUD for it. */
     private val show: (Player, List<TrackedQuest>) -> Boolean = QuestHud(plugin)::show,
 ) : Listener {
@@ -72,7 +73,7 @@ internal class QuestTracker(
     private val shown = HashMap<UUID, Shown>()
     private val pending = LinkedHashSet<UUID>()
 
-    private fun key(player: Player) = NamespacedKey("sneakynpcs", "tracked/${Npc3Memory.characterId(player)}")
+    private fun key(player: Player) = NamespacedKey("sneakynpcs", "tracked/${characterId(player)}")
 
     private fun read(player: Player): List<String> =
         player.persistentDataContainer.get(key(player), PersistentDataType.STRING)?.split('\n')?.filter { it.isNotBlank() }.orEmpty()
@@ -85,23 +86,26 @@ internal class QuestTracker(
     private fun list(player: Player, ids: List<String>): List<QuestBook.Active> {
         if (ids.isEmpty()) return emptyList()
         val active = QuestBook.active(player, npcs())
-        return ids.mapNotNull { id -> active.firstOrNull { it.quest.id == id } }.take(MOST)
+        return ids.mapNotNull { id -> active.firstOrNull { it.key == id } }.take(MOST)
     }
 
-    /** The ids of the quests the current character tracks and can see, oldest first. */
-    fun tracked(player: Player): List<String> = list(player, read(player)).map { it.quest.id }
+    /** The quests the current character tracks and can see ([QuestBook.Active.key]), oldest first. */
+    fun tracked(player: Player): List<String> = list(player, read(player)).map { it.key }
 
-    /** Tracks quest [id], or stops when it is tracked. */
+    /**
+     * Tracks quest [id] ([QuestBook.Active.key]), or stops when it is tracked. Those that wait for their NPC move behind it:
+     * when one is back while five others show, it waits for a place instead of pushing one off.
+     */
     fun toggle(player: Player, id: String): Answer {
         val ids = read(player)
         val now = tracked(player)
         val answer = when {
             id in now -> Answer.STOPPED
             now.size >= MOST -> return Answer.FULL
-            QuestBook.active(player, npcs()).none { it.quest.id == id } -> return Answer.GONE
+            QuestBook.active(player, npcs()).none { it.key == id } -> return Answer.GONE
             else -> Answer.TRACKED
         }
-        write(player, if (answer == Answer.STOPPED) ids - id else ids - id + id)
+        write(player, if (answer == Answer.STOPPED) ids - id else now + id + (ids - now.toSet() - id))
         refreshSoon(player)
         return answer
     }
@@ -130,7 +134,7 @@ internal class QuestTracker(
         val list = list(player, ids)
         val quests = list.map { a -> TrackedQuest.of(a, npcs().nameOf(a.npcId), itemName) { QuestBook.carried(player, it) } }
         val sent = if (quests == before?.sent) quests else quests.takeIf { show(player, it) }
-        if (list.isEmpty()) shown.remove(id)
+        if (ids.isEmpty()) shown.remove(id)
         else shown[id] = Shown(sent, list.flatMapTo(HashSet()) { a -> a.quest.items.map { it.item } })
     }
 

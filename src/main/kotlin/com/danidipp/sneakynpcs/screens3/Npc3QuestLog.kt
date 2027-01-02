@@ -92,7 +92,7 @@ internal class Npc3QuestLog(
             val chosen = page * ROWS + row == selected
             val ready = QuestBook.ready(player, a.quest)
             // light green, gold once ready; no "ready!" or "1 of 2" (Rob, 2026-12-03). The chosen row's giver is brighter.
-            val on = a.quest.id in tracked
+            val on = a.key in tracked
             if (on) t.art(Npc3Layout.trackRibbon(row), RIBBON_X)
             t.text(TEXT_X, y, Npc3Text.fit(a.quest.title, if (on) RIBBON_X - 2 - TEXT_X else TEXT_W), if (ready) GOLD else READY_GREEN)
             t.text(TEXT_X, y + 8, Npc3Text.fit(npcName(a.npcId), TEXT_W), if (chosen) CREAM else MUTED)
@@ -107,7 +107,7 @@ internal class Npc3QuestLog(
                 .forEachIndexed { i, line -> t.text(Npc3Layout.PANEL_LEFT, 152 + 10 * i, line, CREAM) }
             val (line, colour) = notice?.let { it to Npc3Layout.LOCKED_RED } ?: statusLine(a)
             t.center(88, 185, Npc3Text.fit(line, 156), colour)
-            val on = a.quest.id in tracked
+            val on = a.key in tracked
             t.art(if (on) Npc3Layout.TRACK_BUTTON_ON else Npc3Layout.TRACK_BUTTON, TRACK_X)
             t.center(TRACK_X + 35, 201, trackLabel(on), if (on) CREAM else GOLD)
             t.text(Npc3Layout.PANEL_LEFT, 201, "Tracked ${tracked.size}/${QuestTracker.MOST}", MUTED)
@@ -133,8 +133,8 @@ internal class Npc3QuestLog(
             val a = quests.getOrNull(index) ?: break
             val ready = QuestBook.ready(player, a.quest)
             val lore = listOf(npcName(a.npcId)) + Npc3TalkLayout.cardWrap(a.quest.summary, 150, 4).filter { it.isNotBlank() } +
-                listOf(if (index == selected && handInHere(a)) "Click to hand it in" else "Click to see it below",
-                    "$RIGHT_CLICK ${trackLabel(a.quest.id in tracked)}")
+                listOf(if (index == selected && handInHere(a)) "$LEFT_CLICK Hand it in" else "$LEFT_CLICK See it below",
+                    "$RIGHT_CLICK ${trackLabel(a.key in tracked)}")
             val icon = item(if (ready) Material.ENCHANTED_BOOK else Material.WRITABLE_BOOK, a.quest.title, lore)
             inv.setItem(Npc3Layout.slot(0, row), icon)
             val label = button(a.quest.title, lore)
@@ -169,7 +169,7 @@ internal class Npc3QuestLog(
         if (a != null) {
             val details = button(a.quest.title, listOf(npcName(a.npcId)) + Npc3TalkLayout.cardWrap(a.quest.summary, 150, 6) + listOf(statusLine(a).first))
             for (i in 0 until 27) items[i] = details
-            val on = a.quest.id in tracked
+            val on = a.key in tracked
             val track = button(trackLabel(on), listOf(if (on) "Take it off the right of your screen" else "Show what's left to do at the right of your screen", TRACK_HINT))
             for (i in TRACK) items[i] = track
         }
@@ -239,7 +239,7 @@ internal class Npc3QuestLog(
     }
 
     private fun track(a: QuestBook.Active) {
-        if (plugin.questTracker.toggle(player, a.quest.id) == QuestTracker.Answer.FULL) notice = TRACK_FULL
+        if (plugin.questTracker.toggle(player, a.key) == QuestTracker.Answer.FULL) notice = TRACK_FULL
         click()
         redraw()
     }
@@ -285,7 +285,8 @@ internal class Npc3QuestLog(
         /** the Track button: the hotbar's last four slots */
         private val TRACK = 27 + 5..27 + 8
         private const val TRACK_X = 99
-        /** the pack's picture of the right mouse button, drawn white in lore */
+        /** the pack's pictures of the mouse buttons, drawn white in lore */
+        private const val LEFT_CLICK = "\uE000"
         private const val RIGHT_CLICK = "\uE001"
         private const val RIBBON_X = 105
 
@@ -314,9 +315,9 @@ internal class Npc3QuestLog(
             editMeta { meta ->
                 meta.displayName(Component.text(name, NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false))
                 meta.lore(lore.filter { it.isNotEmpty() }.map {
-                    val text = it.removePrefix(RIGHT_CLICK)
-                    val grey = Component.text(text, NamedTextColor.GRAY)
-                    (if (text == it) grey else Component.text(RIGHT_CLICK, NamedTextColor.WHITE).append(grey)).decoration(TextDecoration.ITALIC, false)
+                    val mouse = if (it.startsWith(LEFT_CLICK) || it.startsWith(RIGHT_CLICK)) 1 else 0
+                    val grey = Component.text(it.drop(mouse), NamedTextColor.GRAY)
+                    (if (mouse == 0) grey else Component.text(it.take(mouse), NamedTextColor.WHITE).append(grey)).decoration(TextDecoration.ITALIC, false)
                 })
             }
         }

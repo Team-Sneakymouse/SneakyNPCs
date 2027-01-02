@@ -30,6 +30,7 @@ class QuestTrackerTest {
     private lateinit var player: PlayerMock
     private lateinit var tracker: QuestTracker
     private var npcs = NpcSnapshot(listOf(npc("Brickton", 7), npc("Slums", 2)))
+    private var character = "jimmy"
     private val sent = ArrayList<List<TrackedQuest>>()
     private val owned = HashSet<String>()
     /** How often the tracker looked at the NPCs: it hasn't worked anything out without. */
@@ -41,7 +42,7 @@ class QuestTrackerTest {
         server = MockBukkit.mock()
         player = server.addPlayer()
         val plugin = MockBukkit.createMockPlugin()
-        tracker = QuestTracker(plugin, { looks++; npcs }, { it.removePrefix(Sneakymon.PREFIX) }) { _, quests -> sent.add(quests) }
+        tracker = QuestTracker(plugin, { looks++; npcs }, { it.removePrefix(Sneakymon.PREFIX) }, { character }) { _, quests -> sent.add(quests) }
         DialogueMemory.changed = tracker::refreshSoon
         ClosedNpcs.changed = tracker::refreshAll
         Sneakymon.source = object : Sneakymon.Source {
@@ -69,29 +70,29 @@ class QuestTrackerTest {
 
     @Test
     fun `five can be tracked, a sixth is refused, and pressing again stops`() {
-        for (i in listOf(3, 1, 5, 2, 7)) assertEquals(Answer.TRACKED, tracker.toggle(player, "Brickton_q_$i"))
-        assertEquals(Answer.FULL, tracker.toggle(player, "Brickton_q_4"))
-        assertEquals(listOf(3, 1, 5, 2, 7).map { "Brickton_q_$it" }, tracker.tracked(player), "in the order they were chosen")
+        for (i in listOf(3, 1, 5, 2, 7)) assertEquals(Answer.TRACKED, tracker.toggle(player, "Brickton/Brickton_q_$i"))
+        assertEquals(Answer.FULL, tracker.toggle(player, "Brickton/Brickton_q_4"))
+        assertEquals(listOf(3, 1, 5, 2, 7).map { "Brickton/Brickton_q_$it" }, tracker.tracked(player), "in the order they were chosen")
 
-        assertEquals(Answer.STOPPED, tracker.toggle(player, "Brickton_q_1"))
-        assertEquals(Answer.TRACKED, tracker.toggle(player, "Brickton_q_4"))
-        assertEquals(listOf(3, 5, 2, 7, 4).map { "Brickton_q_$it" }, tracker.tracked(player))
-        assertEquals(Answer.STOPPED, tracker.toggle(player, "Brickton_q_3"))
+        assertEquals(Answer.STOPPED, tracker.toggle(player, "Brickton/Brickton_q_1"))
+        assertEquals(Answer.TRACKED, tracker.toggle(player, "Brickton/Brickton_q_4"))
+        assertEquals(listOf(3, 5, 2, 7, 4).map { "Brickton/Brickton_q_$it" }, tracker.tracked(player))
+        assertEquals(Answer.STOPPED, tracker.toggle(player, "Brickton/Brickton_q_3"))
         assertEquals(Answer.GONE, tracker.toggle(player, "no_such_quest"))
     }
 
     @Test
     fun `a handed in quest and a dropped one leave for good`() {
-        listOf("Brickton_q_1", "Brickton_q_2", "Brickton_q_3").forEach { tracker.toggle(player, it) }
+        listOf("Brickton/Brickton_q_1", "Brickton/Brickton_q_2", "Brickton/Brickton_q_3").forEach { tracker.toggle(player, it) }
         DialogueMemory.setFlag(player, "Brickton_q_1_done", true)
         DialogueMemory.setFlag(player, "Brickton_q_2_taken", false)
         tick()
         assertEquals(1, sent.last().size)
-        assertEquals(listOf("Brickton_q_3"), tracker.tracked(player))
+        assertEquals(listOf("Brickton/Brickton_q_3"), tracker.tracked(player))
 
         take("Brickton_q_2") // taken again later: not tracked by itself
         tick()
-        assertEquals(listOf("Brickton_q_3"), tracker.tracked(player))
+        assertEquals(listOf("Brickton/Brickton_q_3"), tracker.tracked(player))
 
         DialogueMemory.reset(player)
         tick()
@@ -100,8 +101,8 @@ class QuestTrackerTest {
 
     @Test
     fun `quests of an NPC that's shut, or not loaded yet, wait`() {
-        tracker.toggle(player, "Slums_q_1")
-        tracker.toggle(player, "Brickton_q_1")
+        tracker.toggle(player, "Slums/Slums_q_1")
+        tracker.toggle(player, "Brickton/Brickton_q_1")
         tick()
         assertEquals(2, sent.last().size)
 
@@ -110,7 +111,7 @@ class QuestTrackerTest {
         assertEquals(1, sent.last().size)
         ClosedNpcs.open("Slums")
         tick()
-        assertEquals(listOf("Slums_q_1", "Brickton_q_1"), tracker.tracked(player))
+        assertEquals(listOf("Slums/Slums_q_1", "Brickton/Brickton_q_1"), tracker.tracked(player))
 
         val loaded = npcs
         npcs = NpcSnapshot.EMPTY
@@ -122,10 +123,49 @@ class QuestTrackerTest {
     }
 
     @Test
+    fun `an NPC that opens again pushes nobody off the list`() {
+        val five = (1..5).map { "Brickton/Brickton_q_$it" }
+        tracker.toggle(player, "Slums/Slums_q_1")
+        ClosedNpcs.close("Slums") { false }
+        for (id in five) assertEquals(Answer.TRACKED, tracker.toggle(player, id))
+        tick()
+        ClosedNpcs.open("Slums")
+        tick()
+        assertEquals(five, tracker.tracked(player))
+
+        tracker.toggle(player, five[0])
+        assertEquals(five.drop(1) + "Slums/Slums_q_1", tracker.tracked(player), "it gets the free place")
+    }
+
+    @Test
+    fun `while everything tracked waits the empty list is sent once`() {
+        tracker.toggle(player, "Slums/Slums_q_1")
+        tick()
+        ClosedNpcs.close("Slums") { false }
+        repeat(3) { tracker.refreshSoon(player); tick() }
+        assertEquals(listOf(1, 0), sent.map { it.size })
+    }
+
+    @Test
+    fun `two NPCs' steps with the same id are two quests`() {
+        fun step(npc: String) = NPC(npc, npc, style = "x", dialogue = Dialogue.read(npc, Fields(JsonParser.parseString(
+            """{"entries": [{"node": "hi"}], "nodes": {"hi": {"text": "Hi"}},
+                "quests": {"xq_book": {"title": "Book of $npc", "summary": "Read it.", "taken": "${npc}_book", "done": "${npc}_read"}}}""").asJsonObject, "dialogue", Findings())))
+        npcs = NpcSnapshot(listOf(step("Brickton"), step("Slums")))
+        listOf("Brickton", "Slums").forEach { DialogueMemory.setFlag(player, "${it}_book", true) }
+        tracker.toggle(player, "Slums/xq_book")
+        tick()
+        assertEquals("Book of Slums", sent.last().single().name)
+        DialogueMemory.setFlag(player, "Slums_read", true)
+        tick()
+        assertEquals(emptyList(), sent.last())
+    }
+
+    @Test
     fun `the list is sent once per tick and only when it changed`() {
         assertEquals(0, sent.size, "nothing for somebody who tracks nothing")
-        tracker.toggle(player, "Brickton_q_1")
-        tracker.toggle(player, "Brickton_q_2")
+        tracker.toggle(player, "Brickton/Brickton_q_1")
+        tracker.toggle(player, "Brickton/Brickton_q_2")
         tick()
         assertEquals(1, sent.size)
         repeat(3) { tracker.refreshSoon(player); tick() }
@@ -157,19 +197,21 @@ class QuestTrackerTest {
             return looks - before
         }
         assertEquals(0, carried("item-goo"), "tracks nothing")
-        tracker.toggle(player, "Brickton_q_1")
+        tracker.toggle(player, "Brickton/Brickton_q_1")
         tick()
         assertEquals(0, carried("item-brick"))
         assertTrue(carried("item-goo") > 0)
     }
 
     @Test
-    fun `what is tracked is another character's own`() {
-        tracker.toggle(player, "Brickton_q_1")
-        val other = server.addPlayer()
-        DialogueMemory.setFlag(other, "Brickton_q_1_taken", true)
-        assertEquals(emptyList(), tracker.tracked(other))
-        assertTrue(player.persistentDataContainer.keys.any { it.key == "tracked/${player.uniqueId}" })
+    fun `each character of an account tracks their own`() {
+        tracker.toggle(player, "Brickton/Brickton_q_1")
+        character = "cheetoh"
+        assertEquals(emptyList(), tracker.tracked(player))
+        tracker.toggle(player, "Brickton/Brickton_q_2")
+        assertEquals(listOf("Brickton/Brickton_q_2"), tracker.tracked(player))
+        character = "jimmy"
+        assertEquals(listOf("Brickton/Brickton_q_1"), tracker.tracked(player))
     }
 
     @Test

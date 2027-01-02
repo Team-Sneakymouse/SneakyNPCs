@@ -185,9 +185,10 @@ Rob: track up to five quests in the quest log, and see what's left to do in the 
 - The **Track** button beside the quest log's X is for the chosen quest, and says **Untrack** while it is tracked; a
   right-click on a row does the same. A sixth press says "Five tracked already. Untrack one first." in red in the window.
   A tracked quest has a ribbon on its row.
-- `talk/QuestTracker.kt` keeps the ids per character on the player (`sneakynpcs:tracked/<character uuid>`), beside the
+- `talk/QuestTracker.kt` keeps `<NPC>/<quest id>` per character on the player (`sneakynpcs:tracked/<character uuid>`), beside the
   flags that say which quests are on the go. A quest leaves when those flags say it is handed in or no longer taken. While
-  its NPC is shut (`ClosedNpcs`) or the NPCs aren't loaded it only waits, and doesn't count towards the five.
+  its NPC is shut (`ClosedNpcs`) or the NPCs aren't loaded it only waits, and doesn't count towards the five. Once back it
+  waits on while five others show.
 - Lines: each `has` item by its name with "have/want"; "Return to <NPC>" once all is carried; "Talk to <NPC>" for a step
   that asks for nothing. They come from the dialogue, so a quest needs nothing extra to be tracked.
 - The list is made again a tick after something it depends on: SneakyItems' `CarriedItemChangeEvent` for an item it counts

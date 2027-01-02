@@ -15,8 +15,11 @@ import org.bukkit.inventory.ItemStack
  * the talk screen and the quest log share.
  */
 object QuestBook {
-    /** [npcId]: the NPC it's handed in at, [dialogue]: that NPC's */
-    data class Active(val npcId: String, val dialogue: Dialogue, val quest: Quest)
+    /** [npcId]: the NPC it's handed in at, [dialogue]: that NPC's, [from]: the NPC whose dialogue has the quest */
+    data class Active(val npcId: String, val dialogue: Dialogue, val quest: Quest, val from: String = npcId) {
+        /** Names this quest among everybody's: two NPCs may each have a step with the same id. */
+        val key get() = "$from/${quest.id}"
+    }
 
     /** Which item ids are cash of SneakyEconomy; set on enable. */
     var isCash: (String) -> Boolean = { false }
@@ -32,9 +35,9 @@ object QuestBook {
             .filter { ClosedNpcs.allows(it.npcId, player) }
     }
 
-    /** Whether the character's flags say quest [id] is over: handed in, or not theirs any more. An [id] no NPC has now isn't. */
-    fun over(player: Player, id: String, npcs: NpcSnapshot): Boolean {
-        val quests = npcs.dialogues.flatMap { d -> (d.quests + d.steps).filter { it.id == id } }
+    /** Whether the character's flags say quest [key] ([Active.key]) is over: handed in, or not theirs any more. One no NPC has now isn't. */
+    fun over(player: Player, key: String, npcs: NpcSnapshot): Boolean {
+        val quests = npcs.dialogues.filter { key.startsWith(it.npcId + "/") }.flatMap { d -> (d.quests + d.steps).filter { "${d.npcId}/${it.id}" == key } }
         if (quests.isEmpty()) return false
         val flags = DialogueMemory.flags(player)
         return quests.none { taken(flags, it) && !done(flags, it) }
@@ -55,7 +58,7 @@ object QuestBook {
         fun flagsPass(e: Dialogue.Entry) = e.conditions.filterIsInstance<Condition.Flag>().all { flags.has(it.flag) == it.set }
         val node = candidates.firstOrNull { n -> entry(n)?.let(::flagsPass) ?: true } ?: candidates.firstOrNull()
         val items = node?.let(::entry)?.conditions?.filterIsInstance<Condition.Has>().orEmpty()
-        return Active(target.npcId, target, quest.copy(turnIn = node, items = items))
+        return Active(target.npcId, target, quest.copy(turnIn = node, items = items), giver.npcId)
     }
 
     /** Carries everything [quest] asks for (and it has a turn-in to go to); a cross-NPC step that asks for nothing is always ready. */

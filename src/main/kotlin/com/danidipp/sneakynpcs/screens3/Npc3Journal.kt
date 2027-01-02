@@ -116,7 +116,7 @@ internal class Npc3Journal(
         Npc3TalkLayout.cardWrap(status, PAGE_W, 3).forEachIndexed { i, line -> t.text(PAGE_X, 141 + 9 * i, line, colour) }
         t.text(PAGE_X, 175, "Hand quests in at the", INK_FADED)
         t.text(PAGE_X, 184, "NPC who gave them.", INK_FADED)
-        t.text(PAGE_X, 201, "[ ${trackLabel(a.quest.id in tracked)} ]", if (a.quest.id in tracked) INK_FADED else INK)
+        t.text(PAGE_X, 201, "[ ${trackLabel(a.key in tracked)} ]", if (a.key in tracked) INK_FADED else INK)
         return t.build()
     }
 
@@ -167,7 +167,7 @@ internal class Npc3Journal(
             a.quest.items.take(NEED_ROWS).forEachIndexed { r, need -> items[r * 9] = needIcon(need.item, need.amount) }
             val status = button(statusLine(a).first, listOf("Hand quests in at the NPC who gave them"))
             for (r in 0 until NEED_ROWS) for (col in 5..8) items[r * 9 + col] = status
-            val on = a.quest.id in tracked
+            val on = a.key in tracked
             val track = button(trackLabel(on), listOf(if (on) "Take it off the right of your screen" else "Show what's left to do at the right of your screen", TRACK_HINT))
             for (i in TRACK) items[i] = track
         }
@@ -229,7 +229,7 @@ internal class Npc3Journal(
     }
 
     private fun track(a: QuestBook.Active) {
-        if (plugin.questTracker.toggle(player, a.quest.id) == QuestTracker.Answer.FULL) notice = TRACK_FULL
+        if (plugin.questTracker.toggle(player, a.key) == QuestTracker.Answer.FULL) notice = TRACK_FULL
         player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
         redraw()
     }

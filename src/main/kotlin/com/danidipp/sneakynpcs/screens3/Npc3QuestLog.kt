@@ -8,6 +8,7 @@ import com.danidipp.sneakynpcs.screens3.Npc3Layout.GOLD
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.MUTED
 import com.danidipp.sneakynpcs.screens3.Npc3Layout.READY_GREEN
 import com.danidipp.sneakynpcs.talk.QuestBook
+import com.danidipp.sneakynpcs.talk.QuestTracker
 import com.danidipp.sneakynpcs.talk.Sneakymon
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
 import io.papermc.paper.datacomponent.DataComponentTypes
@@ -31,7 +32,8 @@ import org.bukkit.inventory.ItemStack
  * The quest log (the hub's Quests row, /questlog, /sneakynpcs quests): every dialogue quest the current character
  * accepted and hasn't handed in ([QuestBook]), five a page, each with what it asks for and whether they carry it now.
  * The chosen quest's details show over the hidden inventory. Players collect the items themselves; there's no crafting
- * (Rob, 2026-12-03).
+ * (Rob, 2026-12-03). The button beside the X tracks the chosen quest on the HUD, or stops (Rob, 2027-01-02;
+ * [com.danidipp.sneakynpcs.talk.QuestTracker]); a right-click on a row does the same.
  * Opened from an NPC's hub ([from]), that NPC's quests come first, and a ready one of theirs can be handed in from
  * here (it opens their talk at the turn-in); Esc goes back to their hub.
  */
@@ -44,12 +46,16 @@ internal class Npc3QuestLog(
     private var quests: List<QuestBook.Active> = emptyList()
     private var page = 0
     private var selected = 0
+    private var tracked: List<String> = emptyList()
+    /** Shown in red in place of the chosen quest's status, until the next click. */
+    private var notice: String? = null
     private var switching = false
     private var ended = false
 
     override fun getInventory() = inventory
 
     fun open() {
+        plugin.questTracker.refreshSoon(player)
         load()
         openWindow()
     }
@@ -59,6 +65,7 @@ internal class Npc3QuestLog(
         val all = QuestBook.active(player)
         // this NPC's quests first, and among them the ones ready to hand in
         quests = all.sortedWith(compareBy({ !it.npcId.equals(here, ignoreCase = true) }, { !(it.npcId.equals(here, ignoreCase = true) && QuestBook.ready(player, it.quest)) }))
+        tracked = plugin.questTracker.tracked(player)
         selected = selected.coerceIn(0, (quests.size - 1).coerceAtLeast(0))
         page = page.coerceIn(0, pages() - 1)
     }
@@ -85,7 +92,9 @@ internal class Npc3QuestLog(
             val chosen = page * ROWS + row == selected
             val ready = QuestBook.ready(player, a.quest)
             // light green, gold once ready; no "ready!" or "1 of 2" (Rob, 2026-12-03). The chosen row's giver is brighter.
-            t.text(TEXT_X, y, Npc3Text.fit(a.quest.title, TEXT_W), if (ready) GOLD else READY_GREEN)
+            val on = a.quest.id in tracked
+            if (on) t.art(Npc3Layout.trackRibbon(row), RIBBON_X)
+            t.text(TEXT_X, y, Npc3Text.fit(a.quest.title, if (on) RIBBON_X - 2 - TEXT_X else TEXT_W), if (ready) GOLD else READY_GREEN)
             t.text(TEXT_X, y + 8, Npc3Text.fit(npcName(a.npcId), TEXT_W), if (chosen) CREAM else MUTED)
         }
         t.center(70, 112, "${page + 1} / ${pages()}", CREAM)
@@ -96,8 +105,12 @@ internal class Npc3QuestLog(
             t.right(Npc3Layout.PANEL_RIGHT, 141, Npc3Text.fit(npcName(a.npcId), 70), MUTED)
             Npc3TalkLayout.cardWrap(a.quest.summary.ifBlank { "${npcName(a.npcId)} asked you for this." }, SUMMARY_W, 3)
                 .forEachIndexed { i, line -> t.text(Npc3Layout.PANEL_LEFT, 152 + 10 * i, line, CREAM) }
-            val (line, colour) = statusLine(a)
+            val (line, colour) = notice?.let { it to Npc3Layout.LOCKED_RED } ?: statusLine(a)
             t.center(88, 185, Npc3Text.fit(line, 156), colour)
+            val on = a.quest.id in tracked
+            t.art(if (on) Npc3Layout.TRACK_BUTTON_ON else Npc3Layout.TRACK_BUTTON, TRACK_X)
+            t.center(TRACK_X + 35, 201, trackLabel(on), if (on) CREAM else GOLD)
+            t.text(Npc3Layout.PANEL_LEFT, 201, "Tracked ${tracked.size}/${QuestTracker.MOST}", MUTED)
         } else {
             t.center(88, 160, "Your quests will show here.", MUTED)
         }
@@ -120,7 +133,8 @@ internal class Npc3QuestLog(
             val a = quests.getOrNull(index) ?: break
             val ready = QuestBook.ready(player, a.quest)
             val lore = listOf(npcName(a.npcId)) + Npc3TalkLayout.cardWrap(a.quest.summary, 150, 4).filter { it.isNotBlank() } +
-                listOf(if (index == selected && handInHere(a)) "Click to hand it in" else "Click to see it below")
+                listOf(if (index == selected && handInHere(a)) "Click to hand it in" else "Click to see it below",
+                    "Right-click to ${trackLabel(a.quest.id in tracked).lowercase()} it")
             val icon = item(if (ready) Material.ENCHANTED_BOOK else Material.WRITABLE_BOOK, a.quest.title, lore)
             inv.setItem(Npc3Layout.slot(0, row), icon)
             val label = button(a.quest.title, lore)
@@ -155,6 +169,9 @@ internal class Npc3QuestLog(
         if (a != null) {
             val details = button(a.quest.title, listOf(npcName(a.npcId)) + Npc3TalkLayout.cardWrap(a.quest.summary, 150, 6) + listOf(statusLine(a).first))
             for (i in 0 until 27) items[i] = details
+            val on = a.quest.id in tracked
+            val track = button(trackLabel(on), listOf(if (on) "Take it off the right of your screen" else "Show what's left to do at the right of your screen", TRACK_HINT))
+            for (i in TRACK) items[i] = track
         }
         items[CLOSE] = button("Close")
         return items
@@ -187,9 +204,11 @@ internal class Npc3QuestLog(
     private fun onClick(event: InventoryClickEvent) {
         val raw = event.rawSlot
         if (raw < 0) return
+        notice = null
         if (raw >= 54) {
             val slot = raw - 54
             if (slot == CLOSE) return leave()
+            if (slot in TRACK) return quests.getOrNull(selected)?.let(::track) ?: Unit
             if (slot < 27) quests.getOrNull(selected)?.takeIf { handInHere(it) }?.let { handIn(it) }
             return
         }
@@ -207,12 +226,22 @@ internal class Npc3QuestLog(
             row < ROWS -> {
                 val index = page * ROWS + row
                 val a = quests.getOrNull(index) ?: return
+                if (event.isRightClick) {
+                    selected = index
+                    return track(a)
+                }
                 if (index == selected && handInHere(a)) return handIn(a)
                 selected = index
                 click()
                 redraw()
             }
         }
+    }
+
+    private fun track(a: QuestBook.Active) {
+        if (plugin.questTracker.toggle(player, a.quest.id) == QuestTracker.Answer.FULL) notice = TRACK_FULL
+        click()
+        redraw()
     }
 
     private fun click() = player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
@@ -253,6 +282,14 @@ internal class Npc3QuestLog(
         private val PREV = Npc3Layout.slot(2, 5)
         private val NEXT = Npc3Layout.slot(4, 5)
         private const val CLOSE = 27 + 4
+        /** the Track button: the hotbar's last four slots */
+        private val TRACK = 27 + 5..27 + 8
+        private const val TRACK_X = 99
+        private const val RIBBON_X = 105
+
+        fun trackLabel(tracked: Boolean) = if (tracked) "Untrack" else "Track"
+        const val TRACK_FULL = "Five tracked already. Untrack one first."
+        const val TRACK_HINT = "You can track five quests at once"
 
         private val mask get() = Npc3Screen.mask
 

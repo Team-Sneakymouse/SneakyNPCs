@@ -18,6 +18,9 @@ import java.util.function.Predicate
  * says so, each time SneakyNPCs starts; nothing is saved here. Main thread only. docs/integrations.md.
  */
 object ClosedNpcs {
+    /** Told after an NPC is shut or opened; set on enable. */
+    internal var changed: () -> Unit = {}
+
     private val closed = ConcurrentHashMap<String, Predicate<Player>>()
 
     /** Shuts [npc] (any case) for everybody but whom [still] lets in, windows that are open now included. */
@@ -35,11 +38,13 @@ object ClosedNpcs {
             }
             if (shut) player.closeInventory()
         }
+        changed()
     }
 
     @JvmStatic
     fun open(npc: String) {
         closed.remove(npc.lowercase())
+        changed()
     }
 
     /** Whether [player] gets anything from [npc] now. */

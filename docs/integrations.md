@@ -89,6 +89,11 @@ Cindilyn Lotus sells every issue of the newspaper that ever came out (Rob, 2026-
 - The papers have no stored value, so no shop buys them back.
 - Without SneakyGossipGirl, or with one from before it had past issues, the page says "Nothing for sale".
 
+## Tracked quests on the HUD (SneakyHud, optional)
+
+`talk/QuestTracker.kt` hands SneakyHud finished lines (`SneakyHudApi.trackedQuests` with `HudQuest` and `HudGoal`): this plugin
+decides what is tracked, counted and said, SneakyHud how it fits. Details in `docs/dialogue.md`, "Tracked quests".
+
 ## NPCs another plugin has shut (`api.ClosedNpcs`)
 
 A plugin whose NPC isn't ready for players yet (SneakySneakymon's Professor Oakley) shuts it with `ClosedNpcs.close("professoroakley") { player -> ... }`, on the main thread while SneakyNPCs is enabled; the predicate says who still gets in. `ClosedNpcs.open(id)` ends it. Import it, and declare SneakyNPCs with `load: OMIT`, `required: false` and `join-classpath: true`.

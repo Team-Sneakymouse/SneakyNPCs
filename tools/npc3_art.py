@@ -318,11 +318,11 @@ def nav_row(im, pal):
         chevron(im, x, y, kind != "next", pal, shaft=kind == "back")
 
 
-def close_box(im, pal):
+def close_box(im, pal, studs=(1, 7)):
     x, y = bottom_xy(4, 3)
     socket(im, x, y, pal, kind="close")
     cross(im, x, y)
-    for c in (1, 7):
+    for c in studs:
         stud(im, 8 + 18 * c + 8, y + 8, 2.4, pal)
 
 
@@ -340,8 +340,30 @@ def questlog(pal=GOATTOWN):
             d.line([(27 * S, y), (113 * S, y)], fill=pal["rule"], width=1)
     nav_row(im, pal)
     strap(im, pal)
-    close_box(im, pal)
+    close_box(im, pal, studs=())  # how many are tracked and the Track button are beside it
     return split(im)
+
+
+# the quest log's Track button over the hotbar's last four slots, and the ribbon on the row of a quest that's tracked
+TRACK_BOX = (99, 195, 71, 20)
+RIBBON_X = 105
+
+
+def track_button(on, pal=GOATTOWN):
+    """The button's plaque without its word; [on] lit, for a quest that is tracked."""
+    im = Image.new("RGBA", (TRACK_BOX[2] * S, TRACK_BOX[3] * S), (0, 0, 0, 0))
+    plaque(im, (1, 1, TRACK_BOX[2] - 1.5, TRACK_BOX[3] - 1.5), dict(pal, row_top=(86, 122, 58), row=(48, 82, 42)) if on else pal)
+    return im
+
+
+def track_ribbon(pal=GOATTOWN):
+    """A small brass bookmark, 7 x 9 GUI px."""
+    im = Image.new("RGBA", (7 * S, 9 * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(2, 0), (25, 0), (25, 34), (13, 24), (2, 34)], fill=pal["metal_dark"])
+    d.polygon([(5, 3), (22, 3), (22, 28), (13, 20), (5, 28)], fill=pal["metal"])
+    d.line([(7, 4), (7, 23)], fill=pal["metal_light"], width=3)
+    return im
 
 
 # Questing Journal (Npc3Journal): an open book. Leather cover showing as a frame round two parchment pages, page
@@ -902,6 +924,8 @@ def build(assets: Path):
         widths[char] = 19
     single = [("wallet_tab_on", tab_on(), slot_xy(0, MONEY_DROP[1])[1] - 2)]
     single += [(f"note_{kind}", note_picture(assets, kind).resize((240, 112), Image.NEAREST), NOTE_AT[1]) for kind in NOTE_KINDS]
+    single += [(name, track_button(on), TRACK_BOX[1]) for name, on in (("track_button", False), ("track_button_on", True))]
+    single += [("track_ribbon", track_ribbon(), slot_xy(0, r)[1] - 1) for r in range(QUEST_ROWS)]
     for i, (name, im, y) in enumerate(single):
         art_images[name] = im
         im.save(tex / f"{name}.png", optimize=True)
@@ -1141,9 +1165,10 @@ def quest_preview(path, built):
     out.alpha_composite(art["quest_top"], (ox * S, pad * S))
     out.alpha_composite(art["quest_bottom"], (ox * S, (pad + TOP_H) * S))
     draw(out, ncells, nwidths, ox + 9, pad + NAME_Y, "Quest Log", GOLD, NAME_H, NAME_CELL)
-    R(ox, 167, 6, "3 on the go", MUTED)
-    rows = (("Jimmy's Lunch", "Jimmy Brickton - ready!", GOLD, 2), ("Five Rats", "Jimmy Brickton - 2 of 5", CREAM, 1),
-            ("The Mixtape", "Jimmy Slums - 0 of 3", CREAM, 1))
+    R(ox, 167, 6, "6 on the go", MUTED)
+    rows = (("Jimmy's Lunch", "Jimmy Brickton", GOLD, 2), ("Five Rats", "Jimmy Brickton", (140, 214, 120), 1),
+            ("The Mixtape", "Jimmy Slums", (140, 214, 120), 1),
+            ("The Long Way Home", "Royal Jimmy", (140, 214, 120), 0), ("Goat Census", "Goat Town Jimmy", (140, 214, 120), 3))
     for r, (title, sub, col, n) in enumerate(rows):
         x, y = slot_xy(0, r)
         item(ox, x, y)
@@ -1151,15 +1176,36 @@ def quest_preview(path, built):
         T(ox, 28, y + 8, sub, (140, 214, 120) if "ready" in sub else MUTED)
         for c in QUEST_ITEM_COLS[:n]:
             item(ox, *slot_xy(c, r))
-    C(ox, 70, 112, "1 / 1", CREAM)
+    C(ox, 70, 112, "1 / 2", CREAM)
     T(ox, 8, 128, "Inventory", LABEL_GREY)
     T(ox, 10, 141, "Jimmy's Lunch", GOLD)
     R(ox, 166, 141, "Jimmy Brickton", MUTED)
-    for k, line in enumerate(("Jimmy's starving and the pizza place won't deliver", "to his alley. Bring him a boxed pizza and a cola", "before he eats a brick.")):
+    for k, line in enumerate(("Jimmy's starving and the pizza place won't", "deliver to his alley. Bring him a boxed pizza", "and a cola before he eats a brick.")):
         T(ox, 10, 152 + 10 * k, line, CREAM)
     C(ox, 88, 185, "Take it to Jimmy Brickton", (140, 214, 120))
-
+    for r in (0, 2):
+        out.alpha_composite(art["track_ribbon"], ((ox + RIBBON_X) * S, (pad + slot_xy(0, r)[1] - 1) * S))
+    out.alpha_composite(art["track_button_on"], ((ox + TRACK_BOX[0]) * S, (pad + TRACK_BOX[1]) * S))
+    C(ox, TRACK_BOX[0] + 35, 201, "Untrack", CREAM)
+    T(ox, 10, 201, "Tracked 2/5", MUTED)
     out.save(path)
+
+    # the window again with a quest that isn't tracked chosen, and five tracked already
+    both = Image.new("RGBA", (out.width * 2, out.height), (24, 24, 28, 255))
+    both.alpha_composite(out)
+    for r in (3, 4):
+        out.alpha_composite(art["track_ribbon"], ((ox + RIBBON_X) * S, (pad + slot_xy(0, r)[1] - 1) * S))
+    out.alpha_composite(art["quest_bottom"], (ox * S, (pad + TOP_H) * S))
+    T(ox, 8, 128, "Inventory", LABEL_GREY)
+    T(ox, 10, 141, "Five Rats", (140, 214, 120))
+    R(ox, 166, 141, "Jimmy Brickton", MUTED)
+    T(ox, 10, 152, "Jimmy wants five rats. Don't ask.", CREAM)
+    C(ox, 88, 185, "Five tracked already. Untrack one first.", (224, 71, 60))
+    out.alpha_composite(art["track_button"], ((ox + TRACK_BOX[0]) * S, (pad + TRACK_BOX[1]) * S))
+    C(ox, TRACK_BOX[0] + 35, 201, "Track", GOLD)
+    T(ox, 10, 201, "Tracked 5/5", MUTED)
+    both.alpha_composite(out, (out.width, 0))
+    both.save(path)
 
 
 MONEY_LABELS = ("1", "1k", "10k", "100k", "1m")
@@ -1330,6 +1376,7 @@ def journal_preview(path, built):
         T(92, 141 + 9 * k, line, INK_GREEN)
     for k, line in enumerate(("Hand quests in at the", "NPC who gave them.")):
         T(92, 175 + 9 * k, line, INK_FADED)
+    T(92, 201, "[ Track ]", INK)
     out.save(path)
 
 

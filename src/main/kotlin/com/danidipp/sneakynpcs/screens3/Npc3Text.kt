@@ -202,6 +202,10 @@ internal object Npc3Layout {
     /** the rim around the open page's tab, and the large note of each kind (tools/npc3_art.py NOTE_KINDS) */
     const val WALLET_TAB_ON = '\uE500'
     val notes = mapOf("spacevegas" to '\uE501', "lacka" to '\uE502', "princess" to '\uE503', "micebucks" to '\uE504', "radical" to '\uE505')
+    /** the quest log's Track button, the same lit while the quest is tracked, and the ribbon on a tracked quest's row */
+    const val TRACK_BUTTON = '\uE506'
+    const val TRACK_BUTTON_ON = '\uE507'
+    fun trackRibbon(row: Int) = '\uE508' + row
     const val INK = 0x4A2E1A
     const val INK_FADED = 0x8C6C4A
     const val INK_RED = 0x96241E

@@ -69,6 +69,8 @@ dependencies {
 	compileOnly("io.github.team-sneakymouse:sneakychristmas:2026.12.28-63372e39c1d0") { isTransitive = false }
 	// quests that ask for a Sneakymon; optional at runtime
 	compileOnly("io.github.team-sneakymouse:sneakysneakymon:2026.12.25-30bdb625f88d") { isTransitive = false }
+	// the list of tracked quests; optional at runtime
+	compileOnly("io.github.team-sneakymouse:sneakyhud:2027.01.02-43732ded404b") { isTransitive = false }
 	// ranks in Bulk Pricing and Friendly Neighborhood Peasant; optional at runtime
 	compileOnly("io.github.team-sneakymouse:sneakyleveling:2026.12.28-0cba06d82e16") { isTransitive = false }
 	// beans of the day; optional at runtime

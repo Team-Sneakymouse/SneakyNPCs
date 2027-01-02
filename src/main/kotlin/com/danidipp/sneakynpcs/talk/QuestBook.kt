@@ -32,6 +32,14 @@ object QuestBook {
             .filter { ClosedNpcs.allows(it.npcId, player) }
     }
 
+    /** Whether the character's flags say quest [id] is over: handed in, or not theirs any more. An [id] no NPC has now isn't. */
+    fun over(player: Player, id: String, npcs: NpcSnapshot): Boolean {
+        val quests = npcs.dialogues.flatMap { d -> (d.quests + d.steps).filter { it.id == id } }
+        if (quests.isEmpty()) return false
+        val flags = DialogueMemory.flags(player)
+        return quests.none { taken(flags, it) && !done(flags, it) }
+    }
+
     /**
      * Where [quest] (from [giver]) is handed in: a cross-NPC step goes to its `at` NPC, at the first of its
      * hand-in nodes whose entry flags pass for this character (a node that isn't an entry always counts), with that

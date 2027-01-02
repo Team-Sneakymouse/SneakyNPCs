@@ -61,6 +61,11 @@ dependencies:
       load: OMIT
       required: false
       join-classpath: true
+    # the list of tracked quests (talk/QuestTracker.kt)
+    SneakyHud:
+      load: OMIT
+      required: false
+      join-classpath: true
     # ranks in Bulk Pricing and Friendly Neighborhood Peasant (shop/BulkPricing.kt, FriendlyPeasant.kt)
     SneakyLeveling:
       load: OMIT

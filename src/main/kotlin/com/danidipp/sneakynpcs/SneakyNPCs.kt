@@ -95,6 +95,9 @@ class SneakyNPCs : JavaPlugin() {
     /** Talks for people who aren't players here; other plugins get it with `TalkScreens.get()`. */
     internal val talkScreens = com.danidipp.sneakynpcs.api.TalkScreens({ npcs })
 
+    /** The quests players track, on their HUD. */
+    internal val questTracker by lazy { com.danidipp.sneakynpcs.talk.QuestTracker(this, { npcs }, com.danidipp.sneakynpcs.screens3.Npc3QuestLog::itemName) }
+
     override fun onLoad() {
         instance = this
     }
@@ -153,6 +156,7 @@ class SneakyNPCs : JavaPlugin() {
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.QuestingJournal, this)
         com.danidipp.sneakynpcs.screens3.QuestingJournal.register(this)
         com.danidipp.sneakynpcs.talk.QuestBook.isCash = money::isCash
+        startQuestTracker()
         Bukkit.getServer().pluginManager.registerEvents(persistenceManager, this)
         Bukkit.getServer().pluginManager.registerEvents(ItemListener(), this)
         Bukkit.getServer().pluginManager.registerEvents(com.danidipp.sneakynpcs.screens3.Npc3Money.Listener, this)
@@ -164,6 +168,13 @@ class SneakyNPCs : JavaPlugin() {
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             Placeholders().register();
         }
+    }
+
+    private fun startQuestTracker() {
+        server.pluginManager.registerEvents(questTracker, this)
+        com.danidipp.sneakynpcs.talk.DialogueMemory.changed = questTracker::refreshSoon
+        com.danidipp.sneakynpcs.api.ClosedNpcs.changed = questTracker::refreshAll
+        com.sneakyutils.SneakyUtils.getTriggers().every(this, com.danidipp.sneakynpcs.talk.QuestTracker.SNEAKYMON_TICKS) { questTracker.sneakymonCheck() }
     }
 
     /** The wallet page, for the plugins that have a button for it: /char (SneakyCharacterManager) and purses (SneakyWishes). */
@@ -240,6 +251,7 @@ class SneakyNPCs : JavaPlugin() {
                 val message = LoadMessages.problems(status, status.id in report.kept)
                 if (status.loaded) componentLogger.warn(message) else componentLogger.error(message)
             }
+            questTracker.refreshAll()
             val broken = report.statuses.count { !it.loaded }
             if (!report.everything) return logger.info("Reloaded ${report.statuses.joinToString { it.id }.ifEmpty { "a deleted NPC" }}")
             logger.info("Loaded ${report.statuses.size - broken} NPCs, $broken can't be read (${report.kept.size} of them stay as they were)")

@@ -3,6 +3,9 @@
 ## What it is
 The NPC windows. `NPCGui`, the old chest menu, is left only behind the tailor and external rows. Each screen is a 6-row chest whose **title draws the whole window** as font glyphs: art, portrait and live text. **opengui3** is the current one and copies SneakyRoamin's `/roamin` technique: smooth 4x art drawn as two title glyphs (top 128 px, bottom 100 px) covering both the chest and the player inventory, with items sitting in drawn sockets.
 
+## Status (2027-01-02): tracked quests
+A **Track** button beside the quest log's X (and `[ Track ]` in the Questing Journal, and a right-click on a row) puts up to five quests on the HUD with their counts. `talk/QuestTracker.kt` owns what is tracked and the wording, SneakyHud draws it (`docs/dialogue.md`, "Tracked quests"). New art: E506-E507 (the button, lit while tracked) and E508-E50C (a ribbon per row); the quest log's bottom lost its two studs. Preview `docs/npc3_quests_preview.png`. Untested in game.
+
 ## Status (2026-12-28): Monica's tab bills the character who took the thing
 `cards/CardDues.kt` settles what is due. A bill keeps the id of its character, waits while another one is played and is paid once when that one is played again (`CardDuesTest`). A bill from before has no character and is paid by whoever is played. Untested in game.
 
@@ -75,6 +78,7 @@ Rob confirmed opengui3 works in game ("really good"), so the MythicHUD tile fix 
 - `shop/NpcWalletService.kt`: wallet restock; `fill()` gives the fraction and the time it's full again.
 - `tools/npc3_art.py`: draws all art, fonts and the preview, and writes `src/main/resources/npc3_font.txt`. The palette dict `GOATTOWN` and layout constants are at the top.
 - `docs/npc3_preview.png`: the latest preview (hub left, shop right).
+- `talk/QuestTracker.kt`: the tracked quests and when their list on the HUD is made again.
 - `screens3/Npc3QuestLog.kt`: the quest log (masked bottom, retitled in place); `talk/QuestBook.kt` (active quests, carry/take/give).
 - `NPC.kt` (`HubRow`) and `content/NpcResolver.kt`: the hub's rows, and what a row shows when its document doesn't say.
 

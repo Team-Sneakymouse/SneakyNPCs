@@ -154,6 +154,7 @@ dialogue should have a `quests` row. The quest log names an NPC by title + name 
   quest the current character accepted and hasn't finished, five a page, with what each asks for and how much of it
   they carry; the chosen quest's summary and status below. From an NPC's hub that NPC's quests come first, a second
   click on a ready one of theirs hands it in, and Esc goes back to the hub.
+- **Track** (Rob, 2027-01-02): see "Tracked quests" below.
 - **Where quests come from** (`talk/Dialogue.kt` `findQuests`, `talk/QuestBook.kt`): any action that sets
   `<quest>_taken` makes a quest. Its turn-in is the entry that opens on `<quest>_taken` with `has` checks (the
   `<short>_tin` notice or an older payoff scene), else the answer that checks `has` and sets `<quest>_done`. Its items
@@ -177,6 +178,24 @@ dialogue should have a `quests` row. The quest log names an NPC by title + name 
 - Art: `tools/npc3_art.py` `questlog()` (glyphs E209-E20A, appended after the talk art); preview
   `docs/npc3_quests_preview.png`.
 
+## Tracked quests (2027-01-02)
+
+Rob: track up to five quests in the quest log, and see what's left to do in the top right under the Bricktok cards.
+
+- The **Track** button beside the quest log's X is for the chosen quest, and says **Untrack** while it is tracked; a
+  right-click on a row does the same. A sixth press says "Five tracked already. Untrack one first." in red in the window.
+  A tracked quest has a ribbon on its row.
+- `talk/QuestTracker.kt` keeps the ids per character on the player (`sneakynpcs:tracked/<character uuid>`), beside the
+  flags that say which quests are on the go. A quest leaves when those flags say it is handed in or no longer taken. While
+  its NPC is shut (`ClosedNpcs`) or the NPCs aren't loaded it only waits, and doesn't count towards the five.
+- Lines: each `has` item by its name with "have/want"; "Return to <NPC>" once all is carried; "Talk to <NPC>" for a step
+  that asks for nothing. They come from the dialogue, so a quest needs nothing extra to be tracked.
+- The list is made again a tick after something it depends on: SneakyItems' `CarriedItemChangeEvent` for an item it counts
+  (any item for a quest that wants cash), a talk flag, a character switch, a reload of the NPCs. It is sent only when it
+  changed. Nothing looks at players who track nothing. A Sneakymon that is still missing is asked for every 5 s.
+- SneakyHud draws it (`SneakyHudApi.trackedQuests`, its README "Tracked quests"). Without it, or with one from before the
+  list, tracking works in the windows and nothing shows on the HUD.
+
 ## Questing Journal (2026-12-03)
 
 Rob: a quest item every NPC sells, a 3D book that opens a book-style quest log.
@@ -192,7 +211,7 @@ Rob: a quest item every NPC sells, a 3D book that opens a book-style quest log.
   quest log drawn as an open book in the opengui3 title-art style (chest title glyphs + `Npc3Mask`, like
   `Npc3QuestLog`). Left page: five quests a page (ready ones first), giver and progress; the page corners (row 5,
   cols 0 and 8) flip pages. Right page: the chosen quest's giver, title and summary. Below the binding strap: what it
-  asks for (item, have / need) and where to take it. Read only; no hand-in from the book.
+  asks for (item, have / need) and where to take it. No hand-in from the book; `[ Track ]` beside the wax seal tracks the chosen quest.
 - **Why title art, not a CraftEngine GUI**: CraftEngine has no player-facing inventory GUI API we use, and the house
   rule is not to call its API from plugins (team-development-policy `paper-items.md`). The opengui3 technique is the
   house style and already does masking and in-place retitling.

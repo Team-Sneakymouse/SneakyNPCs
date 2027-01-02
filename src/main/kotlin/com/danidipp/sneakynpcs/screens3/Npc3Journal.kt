@@ -11,7 +11,11 @@ import com.danidipp.sneakynpcs.screens3.Npc3Layout.QUEST_GREEN
 import com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener.button
 import com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener.item
 import com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener.itemName
+import com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener.trackLabel
+import com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener.TRACK_FULL
+import com.danidipp.sneakynpcs.screens3.Npc3QuestLog.Listener.TRACK_HINT
 import com.danidipp.sneakynpcs.talk.QuestBook
+import com.danidipp.sneakynpcs.talk.QuestTracker
 import com.sneakyutils.util.DisplayOnlyInventoryHolder
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -32,7 +36,8 @@ import org.bukkit.inventory.ItemStack
  * window in the opengui3 title-art style. Left page: the quests the current character accepted and hasn't handed in
  * ([QuestBook.active]), five a page, with who gave each and how much of it they carry; the page corners flip pages.
  * Right page: the chosen quest's title, giver and summary. Below the binding strap (the masked inventory): what it
- * asks for and how many the player has, and where to take it. Read only: quests are handed in at the NPC.
+ * asks for and how many the player has, and where to take it. Quests are handed in at the NPC; all it changes is
+ * which are tracked on the HUD (Rob, 2027-01-02), with the words beside the wax seal.
  */
 internal class Npc3Journal(
     private val plugin: SneakyNPCs,
@@ -42,11 +47,15 @@ internal class Npc3Journal(
     private var quests: List<QuestBook.Active> = emptyList()
     private var page = 0
     private var selected = 0
+    private var tracked: List<String> = emptyList()
+    /** Shown in red in place of the chosen quest's status, until the next click. */
+    private var notice: String? = null
     private var switching = false
 
     override fun getInventory() = inventory
 
     fun open() {
+        plugin.questTracker.refreshSoon(player)
         load()
         player.playSound(player.location, Sound.ITEM_BOOK_PAGE_TURN, 1f, 1f)
         openWindow()
@@ -55,6 +64,7 @@ internal class Npc3Journal(
     private fun load() {
         // ready ones first, so the book opens on what can be handed in
         quests = QuestBook.active(player).sortedBy { !QuestBook.ready(player, it.quest) }
+        tracked = plugin.questTracker.tracked(player)
         selected = selected.coerceIn(0, (quests.size - 1).coerceAtLeast(0))
         page = page.coerceIn(0, pages() - 1)
     }
@@ -102,10 +112,11 @@ internal class Npc3Journal(
             t.text(NEED_X, y + 9, "${have.coerceAtMost(need.amount)} / ${need.amount}", if (have >= need.amount) INK_GREEN else INK_RED)
         }
         if (a.quest.items.size > NEED_ROWS) t.text(LIST_X, 199, "+${a.quest.items.size - NEED_ROWS} more", INK_FADED)
-        val (status, colour) = statusLine(a)
+        val (status, colour) = notice?.let { it to INK_RED } ?: statusLine(a)
         Npc3TalkLayout.cardWrap(status, PAGE_W, 3).forEachIndexed { i, line -> t.text(PAGE_X, 141 + 9 * i, line, colour) }
         t.text(PAGE_X, 175, "Hand quests in at the", INK_FADED)
         t.text(PAGE_X, 184, "NPC who gave them.", INK_FADED)
+        t.text(PAGE_X, 201, "[ ${trackLabel(a.quest.id in tracked)} ]", if (a.quest.id in tracked) INK_FADED else INK)
         return t.build()
     }
 
@@ -156,6 +167,9 @@ internal class Npc3Journal(
             a.quest.items.take(NEED_ROWS).forEachIndexed { r, need -> items[r * 9] = needIcon(need.item, need.amount) }
             val status = button(statusLine(a).first, listOf("Hand quests in at the NPC who gave them"))
             for (r in 0 until NEED_ROWS) for (col in 5..8) items[r * 9 + col] = status
+            val on = a.quest.id in tracked
+            val track = button(trackLabel(on), listOf(if (on) "Take it off the right of your screen" else "Show what's left to do at the right of your screen", TRACK_HINT))
+            for (i in TRACK) items[i] = track
         }
         items[CLOSE] = button("Close the journal")
         return items
@@ -188,8 +202,10 @@ internal class Npc3Journal(
     private fun onClick(event: InventoryClickEvent) {
         val raw = event.rawSlot
         if (raw < 0) return
+        notice = null
         if (raw >= 54) {
             if (raw - 54 == CLOSE) player.closeInventory()
+            if (raw - 54 in TRACK) quests.getOrNull(selected)?.let(::track)
             return
         }
         val row = raw / 9
@@ -212,6 +228,12 @@ internal class Npc3Journal(
         }
     }
 
+    private fun track(a: QuestBook.Active) {
+        if (plugin.questTracker.toggle(player, a.quest.id) == QuestTracker.Answer.FULL) notice = TRACK_FULL
+        player.playSound(player.location, "lom:ui.button.click", 1f, 1f)
+        redraw()
+    }
+
     companion object Listener : org.bukkit.event.Listener {
         private const val ROWS = 5
         private const val LIST_X = 13
@@ -230,6 +252,8 @@ internal class Npc3Journal(
         private val NEXT = Npc3Layout.slot(8, 5)
         /** the wax seal on the hotbar's last slot */
         private const val CLOSE = 27 + 8
+        /** the words beside the seal */
+        private val TRACK = 27 + 5..27 + 7
 
         private val mask get() = Npc3Screen.mask
 

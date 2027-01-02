@@ -430,7 +430,7 @@ internal class Npc3Screen(
             if (isClosed(offer)) lore.add(Component.text(DragonCoinShops.CLOSED, NamedTextColor.RED).decoration(TextDecoration.ITALIC, false))
             else {
                 if (offer.buyStacks) lore.add(Component.text("Shift-click to buy a stack", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
-                if (!DragonCoinUnlocks.isMarked(stack) && offer.price.currencyId !in ShopPrices.ITEM_PRICES && plugin.cards.hasTab(player)) lore.add(Component.text("Right-click to put it on Monica's tab", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
+                if (!DragonCoinUnlocks.isUnlock(offer) && offer.price.currencyId !in ShopPrices.ITEM_PRICES && plugin.cards.hasTab(player)) lore.add(Component.text("Right-click to put it on Monica's tab", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false))
                 plugin.cards.keyHolder(player)?.let { lore.add(Component.text("5% off, courtesy of $it", NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false)) }
             }
             meta.lore(lore)
@@ -444,18 +444,19 @@ internal class Npc3Screen(
 
     /** A Dragon Coin item's lines: its price, whether the account has it, and what the clicks do. Null for any other offer. */
     private fun dragonCoinLines(offer: ShopMenuItem): List<Component>? {
-        if (!DragonCoinUnlocks.isMarked(offer.magicItem.itemStack)) return null
+        if (!DragonCoinUnlocks.isUnlock(offer)) return null
+        val toy = DragonCoinUnlocks.isToy(offer)
         val dc = plugin.dragonCoinItems
         fun line(text: String, colour: NamedTextColor) = Component.text(text, colour).decoration(TextDecoration.ITALIC, false)
-        val owned = dc.available && dc.has(player, offer.itemId)
+        val owned = dc.sells(offer) && dc.has(player, offer.itemId)
         val closed = isClosed(offer)
         val gifts = !closed && plugin.giftWrap.papers().isNotEmpty()
         return buildList {
             add(priceLine(offer))
             if (owned) add(line("Unlocked: it's in your Dragon Coin items", NamedTextColor.GREEN))
             else {
-                add(line("Unlocks it for your account, with one", NamedTextColor.GRAY))
-                add(line("copy you can always call back.", NamedTextColor.GRAY))
+                add(line(if (toy) "Unlocks it for your account. Take one" else "Unlocks it for your account, with one", NamedTextColor.GRAY))
+                add(line(if (toy) "out of your Account Items any time." else "copy you can always call back.", NamedTextColor.GRAY))
             }
             // the pack's mouse button symbols
             if (owned || !closed) add(line("\uE000 ", NamedTextColor.WHITE).append(line(when {
@@ -470,7 +471,7 @@ internal class Npc3Screen(
     /** Buys a Dragon Coin item, step by step ([DragonCoinFlow]); [asGift] skips the question whom it is for. */
     private fun buyDragonCoin(offer: ShopMenuItem, asGift: Boolean) {
         val dc = plugin.dragonCoinItems
-        if (!dc.available) return fail(DragonCoinUnlocks.UNAVAILABLE)
+        if (!dc.sells(offer)) return fail(DragonCoinUnlocks.UNAVAILABLE)
         val owned = dc.has(player, offer.itemId)
         val closed = isClosed(offer)
         if (closed && (asGift || !owned)) return refuseClosed()
@@ -571,7 +572,7 @@ internal class Npc3Screen(
 
     private fun buy(index: Int, click: ClickType) {
         val offer = shownOffers.getOrNull(index) ?: return
-        if (DragonCoinUnlocks.isMarked(offer.magicItem.itemStack)) return buyDragonCoin(offer, asGift = false)
+        if (DragonCoinUnlocks.isUnlock(offer)) return buyDragonCoin(offer, asGift = false)
         if (isClosed(offer)) return refuseClosed()
         purchase(offer, if (offer.buyStacks && click == ClickType.SHIFT_LEFT) offer.magicItem.itemStack.maxStackSize.coerceAtLeast(1) else 1)
     }
@@ -600,8 +601,9 @@ internal class Npc3Screen(
                 val name = itemName(offer.magicItem.itemStack)
                 Npc3Memory.rememberPurchase(player, npc.id, name)
                 player.playSound(player.location, "lom:buy", 1f, 1f)
-                if (DragonCoinUnlocks.isMarked(offer.magicItem.itemStack)) {
-                    player.sendMessage(Component.text("You bought and unlocked the $name for ${priceText(offer.price)}. If you lose it, call it back with /dcitems.", NamedTextColor.GRAY))
+                if (DragonCoinUnlocks.isUnlock(offer)) {
+                    val later = if (DragonCoinUnlocks.isToy(offer)) "Take out another with /dcitems." else "If you lose it, call it back with /dcitems."
+                    player.sendMessage(Component.text("You bought and unlocked the $name for ${priceText(offer.price)}. $later", NamedTextColor.GRAY))
                     return show(Page.SHOP)
                 }
                 val total = if (offer.regularPrice != null) priceText(offer.price, result.deliveredQuantity.toLong())
@@ -693,7 +695,7 @@ internal class Npc3Screen(
                         ClickType.LEFT, ClickType.SHIFT_LEFT -> buy(PRODUCT_SLOTS.indexOf(raw), event.click)
                         ClickType.RIGHT, ClickType.SHIFT_RIGHT -> shownOffers.getOrNull(PRODUCT_SLOTS.indexOf(raw))
                             ?.let {
-                                if (DragonCoinUnlocks.isMarked(it.magicItem.itemStack)) buyDragonCoin(it, asGift = true)
+                                if (DragonCoinUnlocks.isUnlock(it)) buyDragonCoin(it, asGift = true)
                                 else if (!isClosed(it) && plugin.cards.hasTab(player)) purchase(it, 1, onTab = true)
                             }
                         else -> Unit

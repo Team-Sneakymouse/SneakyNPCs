@@ -65,7 +65,7 @@ dependencies {
 	compileOnly("io.github.team-sneakymouse:sneakycardgames:2026.12.25-5522f1e0e3da") { isTransitive = false }
 	compileOnly("io.github.team-sneakymouse:sneakyplots:2026.12.25-8504e5a5cdf4") { isTransitive = false }
 	// Dragon Coin items and the presents they go in when bought as a gift; both optional at runtime
-	compileOnly("io.github.team-sneakymouse:sneakydragoncoins:2026.12.26-9b71be15de51") { isTransitive = false }
+	compileOnly("io.github.team-sneakymouse:sneakydragoncoins:2027.01.02-6c69ed152546") { isTransitive = false }
 	compileOnly("io.github.team-sneakymouse:sneakychristmas:2026.12.28-63372e39c1d0") { isTransitive = false }
 	// quests that ask for a Sneakymon; optional at runtime
 	compileOnly("io.github.team-sneakymouse:sneakysneakymon:2026.12.25-30bdb625f88d") { isTransitive = false }

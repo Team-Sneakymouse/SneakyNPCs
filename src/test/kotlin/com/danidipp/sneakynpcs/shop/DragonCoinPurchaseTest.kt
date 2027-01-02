@@ -30,6 +30,8 @@ import org.mockbukkit.mockbukkit.entity.PlayerMock
 class DragonCoinPurchaseTest {
     private class Unlocks : DragonCoinUnlocks {
         override var available = true
+        val toys = mutableSetOf<String>()
+        override fun isAccountItem(itemId: String) = itemId in toys
         val unlocked = mutableSetOf<String>()
         val gifts = mutableSetOf<String>()
         override fun has(player: Player, itemId: String) = itemId in unlocked
@@ -40,7 +42,11 @@ class DragonCoinPurchaseTest {
     }
 
     private class Wrap(var works: Boolean = true) : GiftWrap by NoGiftWrap {
-        override fun wrap(buyer: Player, item: ItemStack, tag: GiftTag, giftId: String) = if (works) ItemStack(Material.PAPER) else null
+        var inside: ItemStack? = null
+        override fun wrap(buyer: Player, item: ItemStack, tag: GiftTag, giftId: String): ItemStack? {
+            inside = item
+            return if (works) ItemStack(Material.PAPER) else null
+        }
     }
 
     private val eco = FakeEconomy()
@@ -113,6 +119,35 @@ class DragonCoinPurchaseTest {
         for (slot in 0 until player.inventory.size) player.inventory.setItem(slot, ItemStack(Material.STONE, 64))
         assertIs<PurchaseResult.Failure>(service.purchaseGift(player, data, npc, offer, tag))
         assertEquals(10 * GOLD, eco.get(wallet))
+    }
+
+    /** An unmarked toy for 20 of the 100 Dragon Coins in the bank. */
+    private fun toy() = ShopMenuItem("toy-stackit", MagicItem(ItemStack(Material.STICK), null), "toy", false, emptyList(), ShopPrice("dragoncoins", 20), limits = null)
+        .also { eco.set(Account.bank(player.uniqueId), 100, FakeEconomy.DRAGON_COINS) }
+
+    private fun coins() = eco.get(Account.bank(player.uniqueId), FakeEconomy.DRAGON_COINS)
+
+    @Test
+    fun `a toy is unlocked once, or given as a present that holds no second one`() {
+        val toy = toy()
+        dc.toys += toy.itemId
+        assertIs<PurchaseResult.Success>(service.purchase(player, data, npc, toy, 5))
+        assertEquals(setOf("toy-stackit"), dc.unlocked)
+        assertEquals(80, coins())
+        assertIs<PurchaseResult.Failure>(service.purchase(player, data, npc, toy, 1))
+        assertIs<PurchaseResult.Success>(service.purchaseGift(player, data, npc, toy, tag))
+        assertTrue(DragonCoinUnlocks.isMarked(wrap.inside), "the present gives the unlock, not the item in it")
+        assertTrue(!DragonCoinUnlocks.isMarked(toy.magicItem.itemStack), "the offer itself is untouched")
+        assertEquals(60, coins())
+    }
+
+    @Test
+    fun `a toy nobody can unlock is never sold as a plain item`() {
+        val toy = toy()
+        assertIs<PurchaseResult.Failure>(service.purchase(player, data, npc, toy, 1))
+        assertIs<PurchaseResult.Failure>(service.purchaseGift(player, data, npc, toy, tag))
+        assertEquals(100, coins())
+        assertTrue(player.inventory.isEmpty)
     }
 
     @Test

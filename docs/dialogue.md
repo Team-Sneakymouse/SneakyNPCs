@@ -187,7 +187,7 @@ Rob: track up to five quests in the quest log, and see what's left to do in the 
   A tracked quest has a ribbon on its row.
 - `talk/QuestTracker.kt` keeps `<NPC>/<quest id>` per character on the player (`sneakynpcs:tracked/<character uuid>`), beside the
   flags that say which quests are on the go. A quest leaves when those flags say it is handed in or no longer taken. While
-  its NPC is shut (`ClosedNpcs`) or the NPCs aren't loaded it only waits, and doesn't count towards the five. Once back it
+  its NPC is shut (`ClosedNpcs`), missing or not loaded it only waits, and doesn't count towards the five. Once back it
   waits on while five others show.
 - Lines: each `has` item by its name with "have/want"; "Return to <NPC>" once all is carried; "Talk to <NPC>" for a step
   that asks for nothing. They come from the dialogue, so a quest needs nothing extra to be tracked.

@@ -27,11 +27,11 @@ object QuestBook {
     private fun taken(flags: DialogueMemory.Flags, quest: Quest) = quest.takenFlags.isNotEmpty() && quest.takenFlags.all(flags::has)
     private fun done(flags: DialogueMemory.Flags, quest: Quest) = quest.doneFlags.any(flags::has)
 
-    /** Every quest the current character accepted and hasn't handed in, NPC by NPC; none from or for an NPC that's shut ([ClosedNpcs]). */
+    /** Every quest the current character accepted and hasn't handed in, NPC by NPC; none from or for an NPC that's shut ([ClosedNpcs]), or for one that's missing. */
     fun active(player: Player, npcs: NpcSnapshot = SneakyNPCs.getInstance().npcs): List<Active> {
         val flags = DialogueMemory.flags(player)
         return npcs.dialogues.filter { ClosedNpcs.allows(it.npcId, player) }
-            .flatMap { d -> (d.quests + d.steps).filter { taken(flags, it) && !done(flags, it) }.map { at(flags, npcs, d, it) } }
+            .flatMap { d -> (d.quests + d.steps).filter { taken(flags, it) && !done(flags, it) }.mapNotNull { at(flags, npcs, d, it) } }
             .filter { ClosedNpcs.allows(it.npcId, player) }
     }
 
@@ -46,11 +46,11 @@ object QuestBook {
     /**
      * Where [quest] (from [giver]) is handed in: a cross-NPC step goes to its `at` NPC, at the first of its
      * hand-in nodes whose entry flags pass for this character (a node that isn't an entry always counts), with that
-     * entry's `has` checks as its items.
+     * entry's `has` checks as its items. Null while that NPC isn't there.
      */
-    private fun at(flags: DialogueMemory.Flags, npcs: NpcSnapshot, giver: Dialogue, quest: Quest): Active {
+    private fun at(flags: DialogueMemory.Flags, npcs: NpcSnapshot, giver: Dialogue, quest: Quest): Active? {
         if (!quest.step) return Active(giver.npcId, giver, quest)
-        val target = quest.at?.let { npcs.find(it)?.dialogue } ?: giver
+        val target = if (quest.at == null) giver else npcs.find(quest.at)?.dialogue ?: return null
         val candidates = quest.nodes.ifEmpty {
             target.entries.filter { e -> quest.takenFlags.all { Condition.Flag(it, true) in e.conditions } }.map { it.node }
         }.filter { it in target.nodes }

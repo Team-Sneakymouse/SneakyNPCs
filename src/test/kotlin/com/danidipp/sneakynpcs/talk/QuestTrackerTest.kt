@@ -162,6 +162,25 @@ class QuestTrackerTest {
     }
 
     @Test
+    fun `a step for an NPC that's missing waits instead of sending the player to the giver`() {
+        val giver = NPC("Brickton", "Brickton", style = "x", dialogue = Dialogue.read("Brickton", Fields(JsonParser.parseString(
+            """{"entries": [{"node": "hi"}], "nodes": {"hi": {"text": "Hi"}},
+                "quests": {"xq_book": {"title": "Book", "summary": "Bring it.", "taken": "book", "done": "read", "at": "Slums"}}}""").asJsonObject, "dialogue", Findings())))
+        npcs = NpcSnapshot(listOf(giver, npc("Slums", 1)))
+        DialogueMemory.setFlag(player, "book", true)
+        assertEquals(Answer.TRACKED, tracker.toggle(player, "Brickton/xq_book"))
+        tick()
+        assertEquals("Talk to Slums", sent.last().single().goals.single().text)
+
+        npcs = NpcSnapshot(listOf(giver))
+        tracker.refreshAll(); tick()
+        assertEquals(emptyList(), sent.last())
+        npcs = NpcSnapshot(listOf(giver, npc("Slums", 1)))
+        tracker.refreshAll(); tick()
+        assertEquals(1, sent.last().size)
+    }
+
+    @Test
     fun `the list is sent once per tick and only when it changed`() {
         assertEquals(0, sent.size, "nothing for somebody who tracks nothing")
         tracker.toggle(player, "Brickton/Brickton_q_1")

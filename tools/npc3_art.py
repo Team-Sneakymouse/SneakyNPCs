@@ -1173,7 +1173,7 @@ def quest_preview(path, built):
         x, y = slot_xy(0, r)
         item(ox, x, y)
         T(ox, 28, y, title, col)
-        T(ox, 28, y + 8, sub, (140, 214, 120) if "ready" in sub else MUTED)
+        T(ox, 28, y + 8, sub, CREAM if r == 0 else MUTED)
         for c in QUEST_ITEM_COLS[:n]:
             item(ox, *slot_xy(c, r))
     C(ox, 70, 112, "1 / 2", CREAM)
@@ -1193,6 +1193,8 @@ def quest_preview(path, built):
     # the window again with a quest that isn't tracked chosen, and five tracked already
     both = Image.new("RGBA", (out.width * 2, out.height), (24, 24, 28, 255))
     both.alpha_composite(out)
+    for r in (0, 1):  # the chosen row's NPC is the light one
+        T(ox, 28, slot_xy(0, r)[1] + 8, rows[r][1], CREAM if r == 1 else MUTED)
     for r in (3, 4):
         out.alpha_composite(art["track_ribbon"], ((ox + RIBBON_X) * S, (pad + slot_xy(0, r)[1] - 1) * S))
     out.alpha_composite(art["quest_bottom"], (ox * S, (pad + TOP_H) * S))
